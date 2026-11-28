@@ -18,7 +18,7 @@ Merge e deploy autonomi autorizzati dal proprietario (2026-11-28). Agente di ser
 ## Prossimi passi
 1. s5-f31-link → review, merge, deploy frontend.
 2. Lanciare #83 screenshot (task 4cf8b783), poi chiedere al proprietario la prova con screen reader e chiudere #83.
-3. Wave 2 (#1028–#1032): attendere le specifiche del nuovo strumento «Prepariamoci al futuro» (sostituisce il Consiglio orientativo).
+3. Wave 2 (#1028–#1032): attendere le specifiche del nuovo strumento «Pensare il futuro» (sostituisce il Consiglio orientativo).
 
 ## Blocchi e rischi
 - Costi Claude 7d in WARNING: un agente economico alla volta.

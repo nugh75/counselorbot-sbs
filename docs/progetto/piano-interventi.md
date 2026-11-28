@@ -26,7 +26,7 @@
 
 | # | Macro-Tema | Milestone collegate | Issue aperte | Stato sintetico | Ondata |
 |---|---|---|---|---|---|
-| 1 | [Orientamento formativo e modulo «Prepariamoci al futuro»](#macro-tema-1--orientamento-formativo-e-modulo-prepariamoci-al-futuro) | [#52](https://github.com/nugh75/counselorbot-sbs/milestone/52), [#36](https://github.com/nugh75/counselorbot-sbs/milestone/36) (+ `#1027` senza ms) | **8** | `Pronta` / `In corso / residui` (`#587`) | Wave 1–2 |
+| 1 | [Orientamento formativo e modulo «Pensare il futuro»](#macro-tema-1--orientamento-formativo-e-modulo-prepariamoci-al-futuro) | [#52](https://github.com/nugh75/counselorbot-sbs/milestone/52), [#36](https://github.com/nugh75/counselorbot-sbs/milestone/36) (+ `#1027` senza ms) | **8** | `Pronta` / `In corso / residui` (`#587`) | Wave 1–2 |
 | 2 | [Governance, ciclo di vita e ottimizzazione dei Prompt](#macro-tema-2--governance-ciclo-di-vita-e-ottimizzazione-dei-prompt) | [#45](https://github.com/nugh75/counselorbot-sbs/milestone/45), [#1](https://github.com/nugh75/counselorbot-sbs/milestone/1) | **8** | `Pronta` (`#776–#779`), `Da valutare / sequenziale` (`#57–#60`) | Wave 1–3 |
 | 3 | [Qualità tecnica, test, lint e chiusura residui UI](#macro-tema-3--qualità-tecnica-test-lint-e-chiusura-residui-ui) | [#22](https://github.com/nugh75/counselorbot-sbs/milestone/22), [#42](https://github.com/nugh75/counselorbot-sbs/milestone/42), [#21](https://github.com/nugh75/counselorbot-sbs/milestone/21) | **3** | `In corso / residui` | Wave 1 |
 | 4 | [Distribuzione autonoma, profili di installazione e app Desktop](#macro-tema-4--distribuzione-autonoma-profili-di-installazione-e-app-desktop) | [#10](https://github.com/nugh75/counselorbot-sbs/milestone/10), [#34](https://github.com/nugh75/counselorbot-sbs/milestone/34) | **5** | `In corso / residui` (`#208`, `#209`, `#505`), `Pronta` (`#210`, `#212`) | Wave 3 |
@@ -87,18 +87,18 @@ flowchart LR
 
 ---
 
-## Macro-Tema 1 — Orientamento formativo e modulo «Prepariamoci al futuro»
+## Macro-Tema 1 — Orientamento formativo e modulo «Pensare il futuro»
 
 **Totale: 8 issue aperte** · **Milestone:** [#52](https://github.com/nugh75/counselorbot-sbs/milestone/52) (`5 open / 0 closed`), [#36](https://github.com/nugh75/counselorbot-sbs/milestone/36) (`2 open / 2 closed`) + 1 senza milestone.
 
-### 1A. Modulo «Prepariamoci al futuro» (Milestone [#52](https://github.com/nugh75/counselorbot-sbs/milestone/52))
+### 1A. Modulo «Pensare il futuro» (Milestone [#52](https://github.com/nugh75/counselorbot-sbs/milestone/52))
 
 Ordine consigliato: `#1028` → `#1029` → `#1030` + `#1031` → `#1032`.
 
 - [ ] [#1028](https://github.com/nugh75/counselorbot-sbs/issues/1028) — `feat(futuro): system prompt maieutico, approccio evolutivo e separazione vista docente/studente`
   - **Stato:** `Pronta` (progettazione aperta il 24/11/2026).
   - **Nota operativa:** passare dal consiglio prescrittivo alla consapevolezza dialogica, valorizzando passioni extra-scuola, competenze trasversali e reversibilità; mantenere la vista analitica solo lato docente in continuità con [`docs/operations/orientation-recommendation.md`](../operations/orientation-recommendation.md).
-- [ ] [#1029](https://github.com/nugh75/counselorbot-sbs/issues/1029) — `feat(futuro): flusso conversazionale a 3 step per "Prepariamoci al futuro"`
+- [ ] [#1029](https://github.com/nugh75/counselorbot-sbs/issues/1029) — `feat(futuro): flusso conversazionale a 3 step per "Pensare il futuro"`
   - **Stato:** `Pronta` (dipende dal contratto di `#1028`).
   - **Nota operativa:** definire la state machine (Step 1 aggancio motivazionale → Step 2 self-recognition → Step 3 proiezione 3 scenari), persistenza/ripresa sessione e uso implicito dei questionari senza sintesi ridondanti.
 - [ ] [#1030](https://github.com/nugh75/counselorbot-sbs/issues/1030) — `feat(futuro): meccanica di "Riconoscimento e Scelta" (auto-percezione vs analisi AI)`
@@ -237,7 +237,7 @@ Ordine consigliato: `#1028` → `#1029` → `#1030` + `#1031` → `#1032`.
    - Completare **#911** (Playwright) e verificare i 3 residui di **#83** (chiusura Milestone [#42](https://github.com/nugh75/counselorbot-sbs/milestone/42)).
    - Completare la pagina «Salute dei prompt» con **#776 → #778 → #777 → #779** (chiusura Milestone [#45](https://github.com/nugh75/counselorbot-sbs/milestone/45)).
 2. **Wave 2 — Valore didattico e orientamento:**
-   - Avviare il nuovo modulo **«Prepariamoci al futuro»** in sequenza: **#1028 → #1029 → #1030 + #1031 → #1032** (Milestone [#52](https://github.com/nugh75/counselorbot-sbs/milestone/52)).
+   - Avviare il nuovo modulo **«Pensare il futuro»** in sequenza: **#1028 → #1029 → #1030 + #1031 → #1032** (Milestone [#52](https://github.com/nugh75/counselorbot-sbs/milestone/52)).
    - Completare **#587** (livelli DM 328/2022) e sviluppare **#588** (RIASEC) + **#1027** (condivisione selettiva chat con Consiglio di classe).
 3. **Wave 3 — Ottimizzazione Prompt e Profili di installazione:**
    - Serie sequenziale **#57 → #58 → #59 → #60** (Milestone [#1](https://github.com/nugh75/counselorbot-sbs/milestone/1)).
