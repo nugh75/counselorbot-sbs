@@ -82,6 +82,9 @@ import { ADVANCE_STEP, stripControlMarkers, stripControlMarkersForDisplay } from
 import { chatPreferenceLabel, essentialSteps, essentialReplyPhase, essentialAdvancesOnSignal, essentialSignalAdvances, essentialPhasesFor, isEssentialInstrument, isEssentialSummaryPhase, type ResponseFormat, type GuidedPath } from '@/lib/chat-preferences';
 import { isGoalInstrument, type GoalDraft } from '@/lib/goal-draft';
 import { GoalDraftCard } from '@/components/qsa/GoalDraftCard';
+import { FuturoCards } from '@/components/qsa/FuturoCards';
+import { FuturoScenarios } from '@/components/qsa/FuturoScenarios';
+import { parseFuturoCards, parseFuturoScenarios, type FuturoCard, type FuturoScenario } from '@/lib/futuro-blocks';
 import { DocenzaClassBar, readStoredDocenzaGroupIds } from '@/components/qsa/DocenzaClassBar';
 import { initialDocenzaGroupIds, initialDocenzaTargets } from '@/lib/docenza-groups';
 import { readStoredDocenzaTargets } from '@/components/qsa/DocenzaTargetPicker';
@@ -525,6 +528,8 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
     // Bozza del libretto dalla sintesi dell'Evento significativo.
     const [eventBookletDraft, setEventBookletDraft] = useState<EventBookletDraft | null>(null);
     const [goalDraftValue, setGoalDraftValue] = useState<GoalDraft | null>(null);
+    const [futuroCards, setFuturoCards] = useState<FuturoCard[]>([]);
+    const [futuroScenarios, setFuturoScenarios] = useState<FuturoScenario[]>([]);
     const [userMessagesInPhase, setUserMessagesInPhase] = useState(0);
     const [recommendations, setRecommendations] = useState<RecommendationCatalog>(EMPTY_RECOMMENDATIONS);
     // In ordine di disegno: la barra laterale li elenca cosi', i messaggi li raggruppano.
@@ -1129,6 +1134,10 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
                 adoptRecommendations(result.recommendations);
                 if (result.event_booklet) setEventBookletDraft(result.event_booklet);
                 if (result.goal_draft) setGoalDraftValue(result.goal_draft);
+                if (questionnaireType === 'FUTURO') {
+                    setFuturoCards(parseFuturoCards(result.futuro_cards));
+                    setFuturoScenarios(parseFuturoScenarios(result.futuro_scenarios));
+                }
                 setLastFeedbackTargets(result.strategy_ids, result.response_id);
                 refreshIdeaWorkspace(result.idea_revision_id);
                 if (isIdea) setIdeaDrew(result.idea_revision_id != null);
@@ -1325,6 +1334,10 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
             adoptRecommendations(result.recommendations);
             if (result.event_booklet) setEventBookletDraft(result.event_booklet);
             if (result.goal_draft) setGoalDraftValue(result.goal_draft);
+            if (questionnaireType === 'FUTURO') {
+                setFuturoCards(parseFuturoCards(result.futuro_cards));
+                setFuturoScenarios(parseFuturoScenarios(result.futuro_scenarios));
+            }
             setLastFeedbackTargets(result.strategy_ids, result.response_id);
             if (!activeExploration && !result.exploration) {
                 refreshIdeaWorkspace(result.idea_revision_id);
@@ -2074,6 +2087,22 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
                             revisitSlugRef.current = item.slug;
                             void handleSend({ preventDefault: () => undefined }, item.name || '');
                         }} />
+                )}
+                {questionnaireType === 'FUTURO' && !activeExploration && !voiceMode && currentPhase === 'futuro-riconosco' && futuroCards.length > 0 && (
+                    <FuturoCards
+                        key={futuroCards.map(card => `${card.text}:${card.note}`).join('|')}
+                        cards={futuroCards}
+                        disabled={isLoading}
+                        onSend={(text) => void handleSend({ preventDefault: () => undefined }, text)}
+                    />
+                )}
+                {questionnaireType === 'FUTURO' && !activeExploration && !voiceMode && currentPhase === 'futuro-scenari' && futuroScenarios.length > 0 && (
+                    <FuturoScenarios
+                        key={futuroScenarios.map(scenario => `${scenario.title}:${scenario.story}`).join('|')}
+                        scenarios={futuroScenarios}
+                        disabled={isLoading}
+                        onSend={(text) => void handleSend({ preventDefault: () => undefined }, text)}
+                    />
                 )}
                 {currentPhase === FIXED_CONCLUSION_ID && !activeExploration && !voiceMode && isEventInstrument(questionnaireType) && (
                     <EventMilestoneCard sessionId={sessionId} draft={eventBookletDraft} />

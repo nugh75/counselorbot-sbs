@@ -20,6 +20,7 @@ import { addCompletedProfile, clearCompletedProfiles } from '@/lib/profile-track
 import { LearnerProfileCard } from '@/components/profile/LearnerProfileCard';
 import { ResultReadingCard } from '@/components/profile/ResultReadingCard';
 import { PortfolioCard } from '@/components/profile/PortfolioCard';
+import { FuturoNoticePanel } from '@/components/futuro/FuturoNoticePanel';
 import { PersonalAreaHome } from '@/components/profile/PersonalAreaHome';
 import { ClassViewSwitcher } from '@/components/layout/ClassViewSwitcher';
 import { useUserAccess } from '@/lib/use-user-access';
@@ -790,6 +791,7 @@ export default function ProfilePage() {
                         </Card>
 
                         <ResultReadingCard key={selectedSession.session_id} sessionId={selectedSession.session_id} questionnaireType={selectedSession.questionnaire_type} scores={selectedSession.scores} onDraftStateChange={onReadingDraftChange} />
+                        {selectedSession.questionnaire_type === 'FUTURO' && <FuturoNoticePanel key={`futuro-notice:${selectedSession.session_id}`} base="/api/user/futuro-notice" />}
                     </>
                 ) : (
                     <p className="text-sm text-ink-muted">{t('profile.selectSession')}</p>

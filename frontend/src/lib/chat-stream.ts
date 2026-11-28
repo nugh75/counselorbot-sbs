@@ -10,6 +10,7 @@ import { CONTROL_MARKERS, extractControlSignals, stripControlMarkersForDisplay, 
 import type { RecommendationCatalog } from '@/lib/recommendations';
 import type { EventBookletDraft } from '@/lib/event-booklet';
 import type { GoalDraft } from '@/lib/goal-draft';
+import type { FuturoCard, FuturoScenario } from '@/lib/futuro-blocks';
 import type { ExplorationEvent } from '@/lib/guided-navigation';
 
 export interface ChatStreamResult {
@@ -24,6 +25,8 @@ export interface ChatStreamResult {
     recommendations?: RecommendationCatalog;
     event_booklet?: EventBookletDraft | null;
     goal_draft?: GoalDraft | null;
+    futuro_cards?: FuturoCard[];
+    futuro_scenarios?: FuturoScenario[];
     // Segnali di controllo del modello (es. AVANZA_STEP): mai nel testo.
     control_signals: ControlSignal[];
 }
@@ -82,6 +85,8 @@ export async function streamChat(
     let recommendations: RecommendationCatalog | undefined;
     let eventBooklet: EventBookletDraft | null | undefined;
     let goalDraftValue: GoalDraft | null | undefined;
+    let futuroCards: FuturoCard[] | undefined;
+    let futuroScenarios: FuturoScenario[] | undefined;
     let exploration: ExplorationEvent | null | undefined;
     let serverSignals: string[] = [];
     // Ogni testo che esce di qui passa dal filtro comune dei segnali.
@@ -102,7 +107,7 @@ export async function streamChat(
                 const json = line.slice(5).trim();
                 if (!json) continue;
 
-                let evt: { exploration?: ExplorationEvent | null; delta?: string; display?: string; reasoning?: string; done?: boolean; incomplete?: boolean; response?: string; session_id?: string; conversation_id?: string; strategy_ids?: string[]; response_id?: string; idea_revision_id?: number; sources?: string[]; recommendations?: RecommendationCatalog; event_booklet?: EventBookletDraft | null; goal_draft?: GoalDraft | null; control_signals?: string[]; error?: string; error_code?: string };
+                let evt: { exploration?: ExplorationEvent | null; delta?: string; display?: string; reasoning?: string; done?: boolean; incomplete?: boolean; response?: string; session_id?: string; conversation_id?: string; strategy_ids?: string[]; response_id?: string; idea_revision_id?: number; sources?: string[]; recommendations?: RecommendationCatalog; event_booklet?: EventBookletDraft | null; goal_draft?: GoalDraft | null; futuro_cards?: FuturoCard[]; futuro_scenarios?: FuturoScenario[]; control_signals?: string[]; error?: string; error_code?: string };
                 try {
                     evt = JSON.parse(json);
                 } catch {
@@ -142,6 +147,8 @@ export async function streamChat(
                     recommendations = evt.recommendations;
                     eventBooklet = evt.event_booklet;
                     goalDraftValue = evt.goal_draft;
+                    futuroCards = evt.futuro_cards;
+                    futuroScenarios = evt.futuro_scenarios;
                     exploration = evt.exploration;
                 }
             }
@@ -161,5 +168,5 @@ export async function streamChat(
     const { visible, signals } = extractControlSignals(full);
     const known = serverSignals.filter((name): name is ControlSignal => (CONTROL_MARKERS as readonly string[]).includes(name));
     const controlSignals = [...new Set<ControlSignal>([...known, ...signals])];
-    return { exploration, control_signals: controlSignals, response: visible, session_id: sessionId, conversation_id: conversationId, strategy_ids: strategyIds, response_id: responseId, idea_revision_id: ideaRevisionId, sources, recommendations, event_booklet: eventBooklet, goal_draft: goalDraftValue };
+    return { exploration, control_signals: controlSignals, response: visible, session_id: sessionId, conversation_id: conversationId, strategy_ids: strategyIds, response_id: responseId, idea_revision_id: ideaRevisionId, sources, recommendations, event_booklet: eventBooklet, goal_draft: goalDraftValue, futuro_cards: futuroCards, futuro_scenarios: futuroScenarios };
 }

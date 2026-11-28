@@ -314,8 +314,14 @@ privati: la persona li riceve come dati, sceglie e modifica; al passo 6 la chat
 avviene solo su azione esplicita con l'API degli obiettivi esistente. La lettura
 «Come pensa il futuro» è descrittiva, con citazioni verificate, visibile allo
 studente proprietario e ai docenti della classe; entrambi possono aggiungere
-note append-only, senza modificare quelle altrui. Dettagli, blocchi strutturati,
-API e autorizzazioni in `docs/operations/pensare-il-futuro.md`.
+note append-only, senza modificare quelle altrui. Nell'interfaccia le card sono
+selezionabili da tastiera (il tipo reale/affine/opposto/distrattore non compare
+mai), gli scenari si scelgono o si modificano prima dell'invio, la bozza di
+obiettivo si salva solo con «Salva come obiettivo». La lettura compare nella
+pagina Compilazioni dello studente per le sessioni FUTURO e nella scheda
+docente «Pensare il futuro» della pagina classe, accanto al vecchio Consiglio
+orientativo. Dettagli, blocchi strutturati, API e autorizzazioni in
+`docs/operations/pensare-il-futuro.md`.
 
 **Passo «Strategie e consigli».** Nei percorsi a fattori (QSA, QSAr, ZTPI,
 QPCS, QPCC, QAP) dopo la sintesi c'è il passo «Strategie e consigli» (sei

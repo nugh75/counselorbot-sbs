@@ -90,6 +90,26 @@ e restituisce 409. Le tabelle `futuro_notices` (una riga per blocco) e
 | POST | `.../futuro-notice?chunk=HASH` | genera un blocco |
 | GET/POST | `.../futuro-notice/notes` | legge / aggiunge una nota |
 
+## Interfaccia
+
+- **Chat studente.** Al passo `futuro-riconosco` la risposta apre una griglia di
+  card selezionabili (pulsanti con `aria-pressed`); il `kind` resta interno e
+  non viene mai mostrato. «Invia la scelta» manda in chat un messaggio naturale
+  con le card scelte. Al passo `futuro-scenari` compaiono tre card con titolo,
+  racconto e passi: «Scelgo questo» invia la scelta, «Modifica» apre un campo
+  precompilato che la persona corregge prima di inviare. Al passo
+  `futuro-passo` la bozza dell'obiettivo usa lo stesso `GoalDraftCard` degli
+  Obiettivi: il salvataggio avviene solo su «Salva come obiettivo».
+- **Lettura condivisa.** `FuturoNoticePanel` mostra stato, sezioni, citazioni
+  verificate, spunti per il colloquio e note; la generazione segue i chunk
+  pendenti come il Noticing. Studente: nella pagina Compilazioni, sotto i
+  risultati di una sessione FUTURO. Docente: scheda «Pensare il futuro» nella
+  pagina classe, accanto a «Consiglio orientativo», con l'elenco studenti e lo
+  stesso pannello. Le note mostrano autore, ruolo e data e sono append-only.
+- **Testi.** Le stringhe dell'interfaccia vivono in
+  `frontend/src/lib/i18n-futuro.ts` nelle sei lingue. Nessun testo parla di
+  voti, etichette o diagnosi.
+
 ## Migrazioni idempotenti
 
 - Passi: `chat_logic._ensure_questionnaire_guided_steps` semina i sette passi
