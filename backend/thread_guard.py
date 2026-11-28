@@ -422,6 +422,11 @@ def _clip(text: str, limit: int) -> str:
 # --- evaluation ---
 ENABLED_KEY = "thread_guard_enabled"
 PRESET_KEY = "thread_guard_preset_id"
+# Dove il guardiano ha davvero qualcosa da dire. Assente = ogni step di ogni
+# strumento, cioe' il comportamento di sempre; `selected` limita a strumenti e
+# step elencati; `never` lo spegne senza toccare il preset.
+SCOPE_KEY = "thread_guard_scope"
+SCOPE_MODES = ("always", "selected", "never")
 # Un giudizio non vale un turno: oltre questo il verdetto arriverebbe comunque
 # tardi, e il turno seguente lo scarterebbe come stantio.
 TIMEOUT_SECONDS = 45
@@ -491,6 +496,42 @@ Judge only from what you are given, and when in doubt answer ok: true."""
 def enabled(db) -> bool:
     row = db.query(models.Config).filter(models.Config.key == ENABLED_KEY).first()
     return (row.value or "").strip().lower() in ("1", "true", "yes", "on") if row else False
+
+
+def scope(db) -> dict:
+    """La politica configurata, con il default che conserva ogni step (oggi)."""
+    default = {"mode": "always", "instruments": [], "steps": []}
+    row = db.query(models.Config).filter(models.Config.key == SCOPE_KEY).first()
+    raw = (row.value or "").strip() if row else ""
+    if not raw:
+        return default
+    try:
+        data = json.loads(raw)
+    except (TypeError, ValueError):
+        return default
+    if not isinstance(data, dict):
+        return default
+    mode = str(data.get("mode") or "always").strip().lower()
+    if mode not in SCOPE_MODES:
+        mode = "always"
+    return {
+        "mode": mode,
+        "instruments": [str(item).strip() for item in (data.get("instruments") or []) if str(item).strip()],
+        "steps": [str(item).strip() for item in (data.get("steps") or []) if str(item).strip()],
+    }
+
+
+def scope_allows(db, *, questionnaire_type: str | None, step_id: str | None) -> bool:
+    """True se questo turno rientra nella politica; `selected` richiede un match."""
+    policy = scope(db)
+    if policy["mode"] == "always":
+        return True
+    if policy["mode"] == "never":
+        return False
+    instrument = (questionnaire_type or "").strip().upper()
+    wanted_instruments = {item.upper() for item in policy["instruments"]}
+    wanted_steps = set(policy["steps"])
+    return instrument in wanted_instruments or (step_id or "") in wanted_steps
 
 
 SUPPORTED_PROVIDERS: tuple[tuple[str, str, bool], ...] = (
@@ -572,11 +613,37 @@ def get_guard_configuration(db) -> dict:
         "preset_id": preset_id,
         "is_provider_active": is_active,
         "active_providers": active_providers(db),
+        "scope": scope(db),
     }
 
 
-def save_guard_configuration(db, *, enabled: bool, provider: str | None, model: str | None) -> dict:
-    """Imposta abilitazione e provider+modello del guardiano validando che il provider sia attivo."""
+def _save_scope(db, data: dict | None) -> None:
+    """Salva la politica di ambito, rifiutando una `selected` senza destinazioni."""
+    if data is None:
+        return
+    if not isinstance(data, dict):
+        raise ValueError("La politica di ambito deve essere un oggetto JSON.")
+    mode = str(data.get("mode") or "always").strip().lower()
+    if mode not in SCOPE_MODES:
+        raise ValueError("Modalita' di ambito non valida: usa always, selected o never.")
+    instruments = [str(item).strip() for item in (data.get("instruments") or []) if str(item).strip()]
+    steps = [str(item).strip() for item in (data.get("steps") or []) if str(item).strip()]
+    if mode == "selected" and not (instruments or steps):
+        raise ValueError("L'ambito 'selected' richiede almeno uno strumento o uno step.")
+    payload = json.dumps({"mode": mode, "instruments": instruments, "steps": steps}, ensure_ascii=False)
+    row = db.query(models.Config).filter(models.Config.key == SCOPE_KEY).first()
+    if row is None:
+        db.add(models.Config(
+            key=SCOPE_KEY, value=payload,
+            description="Where the thread guard runs: always, selected instruments/steps, or never.",
+        ))
+    else:
+        row.value = payload
+
+
+def save_guard_configuration(db, *, enabled: bool, provider: str | None, model: str | None,
+                             scope: dict | None = None) -> dict:
+    """Imposta abilitazione, provider+modello e ambito validando che il provider sia attivo."""
     clean_provider = (provider or "").strip().lower() or None
     clean_model = (model or "").strip() or None
 
@@ -625,6 +692,7 @@ def save_guard_configuration(db, *, enabled: bool, provider: str | None, model: 
     else:
         e_conf.value = "true" if enabled else "false"
 
+    _save_scope(db, scope)
     db.commit()
     return get_guard_configuration(db)
 
@@ -657,6 +725,8 @@ def evaluate(
     can refuse it and a failing provider cannot become a failing turn.
     """
     if not enabled(db):
+        return []
+    if not scope_allows(db, questionnaire_type=questionnaire_type, step_id=step_id):
         return []
     target = preset(db)
     if target is None:

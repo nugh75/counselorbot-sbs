@@ -352,6 +352,71 @@ def test_a_verdict_is_stored_and_returned(db):
     assert db.query(models.Log).filter(models.Log.action == thread_guard.ACTION).count() == 1
 
 
+def _called():
+    seen = {"n": 0}
+
+    def call(**kwargs):
+        seen["n"] += 1
+        return _raw()
+
+    return seen, call
+
+
+def test_scope_defaults_to_every_step(db):
+    _config(db, thread_guard.ENABLED_KEY, "true")
+    _config(db, thread_guard.PRESET_KEY, str(_preset(db).id))
+    seen, call = _called()
+    assert thread_guard.scope(db) == {"mode": "always", "instruments": [], "steps": []}
+    _evaluate(db, call)
+    assert seen["n"] == 1
+
+
+def test_scope_never_skips_the_call_without_touching_the_preset(db):
+    _config(db, thread_guard.ENABLED_KEY, "true")
+    _config(db, thread_guard.PRESET_KEY, str(_preset(db).id))
+    _config(db, thread_guard.SCOPE_KEY, json.dumps({"mode": "never"}))
+    assert _evaluate(db, _refuse) == []
+    assert thread_guard.preset(db) is not None
+
+
+def test_scope_selected_matches_instrument_or_step(db):
+    _config(db, thread_guard.ENABLED_KEY, "true")
+    _config(db, thread_guard.PRESET_KEY, str(_preset(db).id))
+    _config(db, thread_guard.SCOPE_KEY, json.dumps({
+        "mode": "selected", "instruments": ["ZTPI"], "steps": ["cognitive"],
+    }))
+    by_step = _called()
+    _evaluate(db, by_step[1], questionnaire_type="QSA", step_id="cognitive")
+    assert by_step[0]["n"] == 1
+    assert _evaluate(db, _refuse, questionnaire_type="QSA", step_id="affective") == []
+    by_instrument = _called()
+    _evaluate(db, by_instrument[1], questionnaire_type="ztpi", step_id="ztpi-t1")
+    assert by_instrument[0]["n"] == 1
+
+
+def test_scope_is_saved_and_validated(db, monkeypatch):
+    monkeypatch.setattr(thread_guard, "is_provider_active", lambda _db, p: p == "ollama")
+    saved = thread_guard.save_guard_configuration(
+        db, enabled=False, provider="ollama", model="qwen3.8:latest",
+        scope={"mode": "selected", "instruments": ["QSA"], "steps": ["cognitive"]},
+    )
+    assert saved["scope"] == {"mode": "selected", "instruments": ["QSA"], "steps": ["cognitive"]}
+    with pytest.raises(ValueError, match="Modalita"):
+        thread_guard.save_guard_configuration(
+            db, enabled=False, provider="ollama", model="qwen3.8:latest", scope={"mode": "bogus"},
+        )
+    with pytest.raises(ValueError, match="selected"):
+        thread_guard.save_guard_configuration(
+            db, enabled=False, provider="ollama", model="qwen3.8:latest",
+            scope={"mode": "selected", "instruments": [], "steps": []},
+        )
+    # Senza `scope` la politica salvata resta quella.
+    kept = thread_guard.save_guard_configuration(
+        db, enabled=False, provider="ollama", model="qwen3.8:latest",
+    )
+    assert kept["scope"]["mode"] == "selected"
+
+
 @pytest.mark.parametrize("failure", [
     lambda **kwargs: (_ for _ in ()).throw(TimeoutError("too slow")),
     lambda **kwargs: (_ for _ in ()).throw(RuntimeError("provider down")),

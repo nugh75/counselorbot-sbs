@@ -41,32 +41,41 @@ def select(candidates: list[SkillBinding], ctx: SkillContext) -> tuple[list[Skil
     optional = [b for b in candidates if b.skill.routing not in {"always", "support", "primary"}]
 
     trace = []
-    selected_primary = primary
     # Nel passo «Strategie e consigli» strategie e letture sono lo stesso
     # comportamento: passano entrambe, senza scegliere (#749).
-    if len(primary) > 1 and ctx.intent != "strategies":
-        fallback = sorted(primary, key=lambda b: (b.sort_order, b.slug))[:1]
-        chosen = _llm_select(primary, ctx, 1)
-        if chosen is None:
-            selected_primary = fallback
-            trace.append({"router": "fallback", "group": "primary", "chosen": [b.slug for b in fallback]})
-        else:
-            selected_primary = chosen
-            trace.append({"router": "llm", "group": "primary", "chosen": [b.slug for b in chosen]})
+    if ctx.intent == "strategies":
+        selected_primary = primary
+    else:
+        selected_primary, primary_trace = _choose(primary, 1, ctx, "primary")
+        if primary_trace:
+            trace.append(primary_trace)
 
     from .engine import _config_int
 
     threshold = _config_int(ctx.db, "skills_router_threshold", 3)
-    if len(optional) <= threshold:
-        return structural + selected_primary + optional, trace
+    selected_optional, optional_trace = _choose(optional, threshold, ctx, "optional")
+    if optional_trace:
+        trace.append(optional_trace)
+    return structural + selected_primary + selected_optional, trace
 
-    fallback = sorted(optional, key=lambda b: (b.sort_order, b.slug))[:threshold]
-    chosen = _llm_select(optional, ctx, threshold)
+
+def _choose(group: list[SkillBinding], limit: int, ctx: SkillContext, label: str):
+    """Sceglie senza chiamare il modello quando la scelta è già decisa.
+
+    Un solo candidato è per forza quello giusto, e un gruppo che entra tutto nel
+    limite non richiede una scelta. Solo oltre il limite il modello può cambiare
+    l'esito: allora si chiama, e un guasto degrada sul fallback deterministico.
+    Un limite a 0 non ammette opzionali: nessuna skill e nessuna chiamata.
+    """
+    if limit <= 0:
+        return [], None
+    if len(group) <= limit:
+        return group, None
+    fallback = sorted(group, key=lambda b: (b.sort_order, b.slug))[:limit]
+    chosen = _llm_select(group, ctx, limit)
     if chosen is None:
-        trace.append({"router": "fallback", "group": "optional", "chosen": [b.slug for b in fallback]})
-        return structural + selected_primary + fallback, trace
-    trace.append({"router": "llm", "group": "optional", "chosen": [b.slug for b in chosen]})
-    return structural + selected_primary + chosen, trace
+        return fallback, {"router": "fallback", "group": label, "chosen": [b.slug for b in fallback]}
+    return chosen, {"router": "llm", "group": label, "chosen": [b.slug for b in chosen]}
 
 
 def _llm_select(optional: list[SkillBinding], ctx: SkillContext, limit: int) -> list[SkillBinding] | None:

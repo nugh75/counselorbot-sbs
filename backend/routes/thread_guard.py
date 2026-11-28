@@ -19,6 +19,8 @@ class ThreadGuardUpdateRequest(BaseModel):
     enabled: bool
     provider: str | None = None
     model: str | None = None
+    # Assente = conserva la politica salvata; il default resta "sempre".
+    scope: dict | None = None
 
 
 @router.get("/admin/thread-guard")
@@ -43,6 +45,7 @@ def update_guard_settings(
             enabled=payload.enabled,
             provider=payload.provider,
             model=payload.model,
+            scope=payload.scope,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
