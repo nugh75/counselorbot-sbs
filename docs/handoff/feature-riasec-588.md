@@ -33,7 +33,7 @@ Implementazione completa sul branch `feature/riasec-588`; PR da aprire. Nessun m
 ## Prossimi passi
 - Aprire la PR (non bozza), aggiungerla al project board, chiedere revisione DeepSeek.
 - Decidere con il proprietario: chat guidata RIASEC (qui volutamente assente) e
-  integrazione nello step «Mi riconosco?» di «Prepariamoci al futuro» (#1030).
+  integrazione nello step «Mi riconosco?» di «Pensare il futuro» (#1030).
 - Validare psicometricamente le traduzioni it/es/fr/sv; verificare la resa del
   tedesco nella UI.
 - Valutare un ramo RIASEC nella vista amministrativa `QuestionnaireResultsViewer`

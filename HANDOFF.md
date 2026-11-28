@@ -8,7 +8,7 @@ Il Timoniere tiene il proprio stato vivo in `docs/handoff/timoniere.md`.
 
 ## Obiettivo
 Completare il piano in `docs/progetto/piano-interventi.md`: chiudere i residui
-di Wave 1 e avviare Wave 2 (nuovo strumento «Prepariamoci al futuro»).
+di Wave 1 e avviare Wave 2 (nuovo strumento «Pensare il futuro»).
 
 ## Fatto
 - [x] Milestone #22 (`#773` ESLint) e #45 (`#776`–`#779` Salute dei prompt).
@@ -27,7 +27,7 @@ di Wave 1 e avviare Wave 2 (nuovo strumento «Prepariamoci al futuro»).
   screen reader reale, che fa il proprietario.
 
 ## Prossimi passi
-- Wave 2 (`#1028`–`#1032`): «Prepariamoci al futuro» è un nuovo strumento per
+- Wave 2 (`#1028`–`#1032`): «Pensare il futuro» è un nuovo strumento per
   studente e docente che sostituisce il Consiglio orientativo. Il docente lo usa
   per redigere il documento di orientamento. Non avviarlo prima che arrivino le
   specifiche del proprietario.

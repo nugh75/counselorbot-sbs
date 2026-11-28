@@ -286,7 +286,7 @@ La lingua tedesca riprende la traduzione pubblicata della Short Form tedesca
 sono **traduzioni CounselorBot da validare**. Lo strumento non ha chat guidata
 in questo lotto e non alimenta il vecchio Consiglio orientativo; i punteggi sono
 disponibili con le API standard degli strumenti per il futuro step «Mi
-riconosco?» di «Prepariamoci al futuro».
+riconosco?» di «Pensare il futuro».
 
 Crediti richiesti dalla O*NET Tools Developer License: “This page includes
 information from the O*NET Career Exploration Tools by the U.S. Department of
