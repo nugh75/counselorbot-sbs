@@ -165,7 +165,8 @@ def _scenarios(data: dict | None) -> list[dict]:
         story = _text(item.get("story"), MAX_SCENARIO_STORY)
         if not title and not story:
             continue
-        steps = [_text(step, MAX_STEP_TEXT) for step in item.get("steps", []) if isinstance(item.get("steps"), list)]
+        raw_steps = item.get("steps")
+        steps = [_text(step, MAX_STEP_TEXT) for step in raw_steps] if isinstance(raw_steps, list) else []
         scenarios.append({"title": title, "story": story, "steps": [step for step in steps if step][:MAX_SCENARIO_STEPS]})
     return scenarios[:MAX_SCENARIOS]
 
