@@ -59,12 +59,14 @@ def normalize_personal_code(value: str) -> str:
 
 
 class RateLimiter:
-    """Finestre di 60 s per IP e per classe, blocco dell'IP dopo errori consecutivi (§4.3)."""
+    """Finestre di 60 s per IP, classe e username, con blocco dopo errori consecutivi (§4.3)."""
 
     WINDOW = 60.0
     IP_LIMIT = 10
     CLASS_LIMIT = 60
+    USER_LIMIT = 5
     LOCK_AFTER = 10
+    USER_LOCK_AFTER = 5
     LOCK_SECONDS = 15 * 60
     _MAX_KEYS = 4096
 
@@ -90,16 +92,30 @@ class RateLimiter:
         window.append(now)
         return None
 
+    def _check_locked(self, key, limit: int, now: float) -> Optional[int]:
+        locked = self._locked_until.get(key)
+        if locked is not None:
+            if locked > now:
+                return max(1, int(locked - now) + 1)
+            del self._locked_until[key]
+        return self._take(key, limit, now)
+
+    def _record_failure(self, key, lock_after: int) -> None:
+        count = self._failures.get(key, 0) + 1
+        if count >= lock_after:
+            self._locked_until[key] = time.monotonic() + self.LOCK_SECONDS
+            count = 0
+        self._failures[key] = count
+
     def check_ip(self, ip: str) -> Optional[int]:
         """Secondi di attesa, o None se il tentativo e' ammesso (e contato)."""
-        now = time.monotonic()
         with self._lock:
-            locked = self._locked_until.get(ip)
-            if locked is not None:
-                if locked > now:
-                    return max(1, int(locked - now) + 1)
-                del self._locked_until[ip]
-            return self._take(("ip", ip), self.IP_LIMIT, now)
+            return self._check_locked(("ip", ip), self.IP_LIMIT, time.monotonic())
+
+    def check_user(self, username: str) -> Optional[int]:
+        """Limite per username, indipendente dall'IP (login d'istituto, #209)."""
+        with self._lock:
+            return self._check_locked(("user", username), self.USER_LIMIT, time.monotonic())
 
     def check_class(self, group_id: int) -> Optional[int]:
         with self._lock:
@@ -107,15 +123,19 @@ class RateLimiter:
 
     def failure(self, ip: str) -> None:
         with self._lock:
-            count = self._failures.get(ip, 0) + 1
-            if count >= self.LOCK_AFTER:
-                self._locked_until[ip] = time.monotonic() + self.LOCK_SECONDS
-                count = 0
-            self._failures[ip] = count
+            self._record_failure(("ip", ip), self.LOCK_AFTER)
 
     def success(self, ip: str) -> None:
         with self._lock:
-            self._failures.pop(ip, None)
+            self._failures.pop(("ip", ip), None)
+
+    def user_failure(self, username: str) -> None:
+        with self._lock:
+            self._record_failure(("user", username), self.USER_LOCK_AFTER)
+
+    def user_success(self, username: str) -> None:
+        with self._lock:
+            self._failures.pop(("user", username), None)
 
 
 limiter = RateLimiter()

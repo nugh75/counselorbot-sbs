@@ -20,6 +20,7 @@ from fastapi.responses import JSONResponse
 from . import (
     auth,
     database,
+    institute_auth,
     install_profile,
     local_auth,
     local_pairing,
@@ -239,6 +240,7 @@ from importlib import import_module
 
 import_module("backend.migrations.20261128_student_group_image_url").migrate(database.engine)
 import_module("backend.migrations.20261128_local_session_admin_flag").migrate(database.engine)
+import_module("backend.migrations.20261128_institute_accounts").migrate(database.engine)
 import_module("backend.migrations.20261128_class_council_shares").migrate(database.engine)
 import_module("backend.migrations.20261009_teacher_institutes").migrate(database.engine)
 import_module("backend.migrations.20261009_institute_credentials").migrate(database.engine)
@@ -2169,6 +2171,8 @@ app.include_router(shell_internal.router)
 app.include_router(local_auth.internal_router)
 app.include_router(local_auth.router)
 app.include_router(local_pairing.router)
+app.include_router(institute_auth.router)
+app.include_router(institute_auth.admin_router)
 app.include_router(admin_routes.router)
 app.include_router(survey_routes.router)
 app.include_router(chat_routes.router)

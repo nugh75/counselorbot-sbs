@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { BookOpen, Compass, Settings, FileText, ClipboardList, ShieldAlert, BarChart3, ListChecks, Database, BrainCircuit, GraduationCap, Coins, SlidersHorizontal, Gauge, Users, Award, MessageCircleQuestion, Wand2, PanelLeftClose, PanelLeftOpen, CalendarDays, Eye, FolderOpen, Bot, Download, Mic, Image as ImageIcon } from 'lucide-react';
+import { BookOpen, Compass, Settings, FileText, ClipboardList, ShieldAlert, BarChart3, ListChecks, Database, BrainCircuit, GraduationCap, Coins, SlidersHorizontal, Gauge, Users, UserCog, Award, MessageCircleQuestion, Wand2, PanelLeftClose, PanelLeftOpen, CalendarDays, Eye, FolderOpen, Bot, Download, Mic, Image as ImageIcon } from 'lucide-react';
 import { ConfigForm, writeSectionParam } from '@/components/admin/ConfigForm';
 import { LogViewer } from '@/components/admin/LogViewer';
 import { CostStats } from '@/components/admin/CostStats';
@@ -36,8 +36,9 @@ import { GuidedStepQuestionsPanel } from '@/components/admin/GuidedStepQuestions
 import { PromptExportPanel } from '@/components/admin/PromptExportPanel';
 import { PromptHealthPage } from '@/components/admin/PromptHealthPage';
 import { UsersSummaryPanel } from '@/components/admin/UsersSummaryPanel';
+import { InstituteUsersPanel } from '@/components/admin/InstituteUsersPanel';
 import { AudioModelsPanel } from '@/components/admin/AudioModelsPanel';
-import { getRealIdentity } from '@/lib/auth';
+import { getRealIdentity, isInstituteAuth } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { BackButton } from '@/components/ui/BackButton';
 import { Button } from '@/components/ui/Button';
@@ -99,6 +100,11 @@ export default function AdminPage() {
                 { id: 'administrationPlans', label: t('admin.tab.administrationPlans'), icon: CalendarDays },
                 { id: 'groupsClasses', label: t('admin.tab.groupsClasses'), icon: Users },
                 { id: 'usersSummary', label: t('admin.tab.usersSummary'), icon: Users },
+                ...(isInstituteAuth() ? [{
+                    id: 'instituteUsers' as const,
+                    label: { it: 'Utenti d’istituto', en: 'Institute users', es: 'Usuarios del centro', fr: 'Utilisateurs de l’établissement', de: 'Nutzer der Einrichtung', sv: 'Skolans användare' }[lang],
+                    icon: UserCog,
+                }] : []),
             ],
         },
         {
@@ -304,6 +310,7 @@ export default function AdminPage() {
                         {activeTab === 'administrationPlans' && <AdministrationPlansPanel />}
                         {activeTab === 'groupsClasses' && <div className="space-y-6">{classAdmin && <AdminClassesPanel />}<GroupsPanel basePath="/admin/classi" /></div>}
                         {activeTab === 'usersSummary' && <UsersSummaryPanel />}
+                        {activeTab === 'instituteUsers' && <InstituteUsersPanel />}
                         {activeTab === 'training' && <TrainingDatasetPanel />}
                         {activeTab === 'pqbl' && <PqblAdminPanel />}
                         {activeTab === 'validation' && <ValidationExportPanel />}

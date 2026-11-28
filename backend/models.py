@@ -1616,6 +1616,49 @@ class LocalStudent(Base):
     approved_at = Column(UTCDateTime, nullable=True)
 
 
+class InstituteAccount(Base):
+    """Account del fornitore «institute» del server di scuola (#209).
+
+    Ruoli: ``institute_admin`` (admin d'istituto), ``teacher`` (docente),
+    ``student`` (studente). Solo l'hash Argon2 della password; il primo admin
+    nasce dal comando ``python -m backend.manage create-admin``.
+    """
+
+    __tablename__ = "institute_accounts"
+    __table_args__ = (
+        CheckConstraint(
+            "role IN ('institute_admin', 'teacher', 'student')",
+            name="ck_institute_account_role",
+        ),
+    )
+    id = Column(Integer, primary_key=True)
+    username = Column(String(64), nullable=False, unique=True, index=True)
+    password_hash = Column(String(255), nullable=False)
+    role = Column(String(20), nullable=False)
+    display_name = Column(String(120), nullable=True)
+    is_active = Column(Boolean, nullable=False, default=True, server_default="true")
+    must_change_password = Column(Boolean, nullable=False, default=False, server_default="false")
+    created_at = Column(UTCDateTime, nullable=False)
+    updated_at = Column(UTCDateTime, nullable=False)
+
+
+class InstitutePasswordReset(Base):
+    """Link monouso di reimpostazione (#209): nel database solo lo SHA-256."""
+
+    __tablename__ = "institute_password_resets"
+    id = Column(Integer, primary_key=True)
+    account_id = Column(
+        Integer,
+        ForeignKey("institute_accounts.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    token_hash = Column(String(64), nullable=False, unique=True)
+    created_at = Column(UTCDateTime, nullable=False)
+    expires_at = Column(UTCDateTime, nullable=False)
+    used_at = Column(UTCDateTime, nullable=True)
+
+
 class Skill(Base):
     """Unita' dichiarativa iniettabile nel prompt della chat.
 

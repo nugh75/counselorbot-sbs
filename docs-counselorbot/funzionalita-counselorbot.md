@@ -41,8 +41,12 @@ risponde solo dal PC, mai dal tunnel (i controlli del profilo docente sono
 caricati solo quando servono, così il forum resta isolato). I profili di
 installazione (`COUNSELORBOT_PROFILE`) separano i ruoli: sul PC del docente il
 docente è admin; sul profilo **server di scuola** (`school-server`) il docente
-non è admin e l'admin d'istituto è un ruolo distinto, con il fornitore
-«istituto» e la creazione del primo admin in #209/#212. Sulla Console/ai4auth
+non è admin e l'admin d'istituto è un ruolo distinto. Il fornitore «istituto»
+(#209) offre account e password per admin d'istituto, docenti e studenti; il
+primo admin si crea da terminale con `python -m backend.manage create-admin`
+(password chiesta in modo interattivo, mai nel `.env`), l'admin gestisce gli
+utenti dal pannello e reimposta le password con una password temporanea o un
+link monouso, e il login è limitato per IP e username. Sulla Console/ai4auth
 l'admin resta separato da docente e studente: le rotte admin rispondono 403 a
 docente e studente e la voce Amministrazione non compare. La matrice è in
 [Profili di installazione e ruoli admin](../docs/operations/installation-profiles.md).

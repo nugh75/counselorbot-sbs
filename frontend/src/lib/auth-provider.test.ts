@@ -24,7 +24,14 @@ test('the desktop local provider never sends sign-in or sign-out to ai4auth', ()
     });
 });
 
-test('without the local provider the ai4auth flow is unchanged', () => {
+test('the institute provider also stays on this host', () => {
+    withRuntimeConfig({ authProvider: 'institute' }, () => {
+        assert.equal(loginHref('/docente'), '/login');
+        assert.equal(logoutHref(), '/logout');
+    });
+});
+
+test('without an internal provider the ai4auth flow is unchanged', () => {
     withRuntimeConfig({}, () => {
         const login = new URL(loginHref('/docente'));
         assert.equal(login.origin, 'https://auth.ai4educ.org');

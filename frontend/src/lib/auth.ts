@@ -13,6 +13,8 @@ export interface Identity {
     is_admin: boolean;
     is_researcher?: boolean;
     authenticated: boolean;
+    auth_provider?: string;
+    must_change_password?: boolean;
 }
 
 // --- Anteprima ruoli / profili di prova (view as): l'admin puo' usare uno dei
@@ -157,14 +159,23 @@ export function isLocalAuth(): boolean {
     return getRuntimeConfig().authProvider === 'local';
 }
 
-// Destinazione del pulsante Accedi/Login. In locale non si esce mai da questo
-// host: /login usa la sessione `cb_session` e, se manca, spiega come aprirla.
-export function loginHref(returnPath: string = '/admin'): string {
-    return isLocalAuth() ? '/login' : ai4authLoginUrl(returnPath);
+// Fornitore d'istituto (#209): login con account e password sul server di scuola.
+export function isInstituteAuth(): boolean {
+    return getRuntimeConfig().authProvider === 'institute';
 }
 
-// Uscita: in locale revoca la sessione sul backend e torna alla home; in
-// produzione resta il logout ai4auth che distrugge il cookie di dominio.
+function usesInternalAuth(): boolean {
+    return isLocalAuth() || isInstituteAuth();
+}
+
+// Destinazione del pulsante Accedi/Login. Con i fornitori interni non si esce
+// mai da questo host: /login usa la sessione `cb_session`.
+export function loginHref(returnPath: string = '/admin'): string {
+    return usesInternalAuth() ? '/login' : ai4authLoginUrl(returnPath);
+}
+
+// Uscita: con i fornitori interni revoca la sessione sul backend e torna alla
+// home; in produzione resta il logout ai4auth che distrugge il cookie di dominio.
 export function logoutHref(): string {
-    return isLocalAuth() ? '/logout' : getAuthUrls().logoutUrl;
+    return usesInternalAuth() ? '/logout' : getAuthUrls().logoutUrl;
 }
