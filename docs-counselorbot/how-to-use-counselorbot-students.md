@@ -58,6 +58,21 @@ There is no score or diagnosis. At the end you can review and edit a **Timeline
 milestone draft**, then explicitly save it. The AI does not save the reflection for you.
 These guided conversations are different from adding a dated event to your calendar.
 
+## Thinking about the future
+
+**Pensare il futuro / Thinking about the future (FUTURO)** is a seven-step
+conversation: the agreement, what lights you up, how you look at the future,
+whether you recognise yourself, the world you would like, three possible futures
+and one first step. There are no scores, labels or diagnoses, and every choice is
+reversible. At step 3 you can select the strength cards that feel like you; at
+step 5 you can choose one of three possible futures or edit its title, story and
+steps before sending it. At step 6 the chat proposes saving your first step as a
+personal goal, but it is saved only when you press «Salva come obiettivo».
+
+The descriptive reading «Come pensa il futuro» appears in **Completed
+questionnaires** when you select a FUTURO session. It quotes your own words, and
+you and your teachers can add notes, always keeping the author, role and date.
+
 ## Inside the guided chat
 
 Write a question when needed. The bar below the chat goes back, repeats the current
