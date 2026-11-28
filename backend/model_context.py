@@ -130,8 +130,18 @@ def validate_output_capacity(plan) -> None:
 _SECTION = re.compile(r"(?m)^\[[A-Z][A-Z _-]*\]")
 
 
-def _without_background(system: str) -> tuple[str, list[str]]:
-    """Only optional theory and navigation lists; never sources or map contracts."""
+def _without_background(system: str, meta: str = "") -> tuple[str, list[str]]:
+    """Only optional theory and navigation lists; never sources or map contracts.
+
+    The meta block carries its own bracketed headings: they belong to the
+    theory, not to the next top-level section, so the whole block is removed.
+    """
+    if meta and meta in system:
+        start = system.index(meta)
+        end = start + len(meta)
+        while end < len(system) and system[end] in "\r\n":
+            end += 1
+        return (system[:start] + system[end:]).strip(), ["optional_theory"]
     matches = list(_SECTION.finditer(system))
     removed = []
     for i in range(len(matches) - 1, -1, -1):
@@ -139,6 +149,10 @@ def _without_background(system: str) -> tuple[str, list[str]]:
         if match.group() != "[META SYSTEM PROMPT]":
             continue
         end = matches[i + 1].start() if i + 1 < len(matches) else len(system)
+        # A heading on the line right after [META SYSTEM PROMPT] is the meta's
+        # own title, not a boundary between blocks.
+        if i + 1 < len(matches) and not system[match.end():matches[i + 1].start()].strip():
+            end = matches[i + 2].start() if i + 2 < len(matches) else len(system)
         system = system[:match.start()] + system[end:]
         removed.append("optional_theory")
     return system.strip(), removed
@@ -270,7 +284,7 @@ def fit_context(system: str, message: str, history: list, profile: dict, output_
             report["history_messages_dropped"] += start
             history = history[start:]
     if profile.get("compact"):
-        system, removed = _without_background(system)
+        system, removed = _without_background(system, fragments.get("meta", ""))
         report["removed"].extend(removed)
     window = profile.get("context_tokens")
     budget = profile.get("input_tokens")
@@ -280,7 +294,7 @@ def fit_context(system: str, message: str, history: list, profile: dict, output_
     def size():
         return estimate_tokens(system) + estimate_tokens(message) + sum(estimate_tokens(t["content"]) for t in history)
     if budget and size() > budget:
-        system, removed = _without_background(system)
+        system, removed = _without_background(system, fragments.get("meta", ""))
         report["removed"].extend(removed)
         # Remove complete old exchanges, retaining chronological native roles.
         while history and size() > budget:
