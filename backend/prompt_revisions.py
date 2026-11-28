@@ -236,6 +236,7 @@ def _factory_defaults() -> dict:
         prompt_config.DEFAULT_IDEA_GUIDED_STEPS,
         prompt_config.DEFAULT_EVENTO_STUDIO_GUIDED_STEPS,
         prompt_config.DEFAULT_EVENTO_PROFESSIONALE_GUIDED_STEPS,
+        prompt_config.DEFAULT_FUTURO_GUIDED_STEPS,
         prompt_config.DEFAULT_OBIETTIVO_STUDIO_GUIDED_STEPS,
         prompt_config.DEFAULT_OBIETTIVO_DOCENZA_GUIDED_STEPS,
         prompt_config.DEFAULT_QPCS_GUIDED_STEPS,

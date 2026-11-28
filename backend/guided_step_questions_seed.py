@@ -464,6 +464,49 @@ for _questionnaire_type, _prefix in (("OBIETTIVO_STUDIO", "obbstudio"), ("OBIETT
         f"{_prefix}-{_suffix}": list(_questions) for _suffix, _questions in _OBIETTIVO_STEP_QUESTIONS.items()
     }
 
+
+# --- Pensare il futuro: domande suggerite per i sette passi ---
+_FUTURO_STEP_QUESTIONS = {
+    "patto": [
+        "Come funziona questo percorso?",
+        "Accetto, cominciamo",
+        "Cosa faremo e cosa no?",
+    ],
+    "accende": [
+        "Mi perdo il tempo quando…",
+        "Lo faccio anche senza un voto…",
+        "Quello che imparo lì è…",
+    ],
+    "sguardo": [
+        "Il futuro mi fa sentire…",
+        "Più che altro spero che…",
+        "Mi preoccupa che…",
+    ],
+    "riconosco": [
+        "Mi riconosco in…",
+        "Questa non sono io…",
+        "Perché mi proponi questa?",
+    ],
+    "mondo": [
+        "Ci sta a cuore che…",
+        "Chi potrebbe fare qualcosa è…",
+        "Una piccola azione sarebbe…",
+    ],
+    "scenari": [
+        "Lo scenario che scelgo è…",
+        "Vorrei cambiare il finale…",
+        "Come lo rendo più mio?",
+    ],
+    "passo": [
+        "Potrei provare a…",
+        "Entro due settimane farò…",
+        "Lo salvo come obiettivo?",
+    ],
+}
+DEFAULT_GUIDED_STEP_QUESTIONS["FUTURO"] = {
+    f"futuro-{suffix}": list(questions) for suffix, questions in _FUTURO_STEP_QUESTIONS.items()
+}
+
 # Fresh Italian defaults agree with the phase-safe public projection.
 for _instrument, _steps in DEFAULT_GUIDED_STEP_QUESTIONS.items():
     for _step_id in _steps:

@@ -519,6 +519,68 @@ for _lang, _texts in _EVENTO_TEXTS.items():
     GUIDED_TEXT_I18N[_lang].update(_texts)
 
 
+# Pensare il futuro: testi di chiusura del percorso.
+_FUTURO_TEXTS: Dict[str, Dict[str, str]] = {
+    "en": {
+        "text_futuro_questions_intro": (
+            "We have gone through the path on how you think about the future. "
+            "Now you can ask for clarifications on the summary or explore the first step you chose."
+        ),
+        "text_futuro_conclusion": (
+            "You have completed the «Thinking about the future» path. "
+            "You can save the first step among your personal goals and return to it whenever you want. "
+            "Continue to choose your next step."
+        ),
+    },
+    "es": {
+        "text_futuro_questions_intro": (
+            "Hemos recorrido juntos el camino sobre cómo piensas el futuro. "
+            "Ahora puedes pedir aclaraciones sobre la síntesis o profundizar en el primer paso que elegiste."
+        ),
+        "text_futuro_conclusion": (
+            "Has completado el recorrido «Pensar el futuro». "
+            "Puedes guardar el primer paso entre tus objetivos personales y retomarlo cuando quieras. "
+            "Continúa para elegir el siguiente paso."
+        ),
+    },
+    "fr": {
+        "text_futuro_questions_intro": (
+            "Nous avons parcouru ensemble le chemin sur ta façon de penser l’avenir. "
+            "Tu peux maintenant demander des précisions sur la synthèse ou approfondir le premier pas que tu as choisi."
+        ),
+        "text_futuro_conclusion": (
+            "Tu as terminé le parcours « Penser l’avenir ». "
+            "Tu peux enregistrer le premier pas parmi tes objectifs personnels et y revenir quand tu veux. "
+            "Continue pour choisir la prochaine étape."
+        ),
+    },
+    "de": {
+        "text_futuro_questions_intro": (
+            "Wir haben gemeinsam den Weg dazu durchlaufen, wie du über die Zukunft denkst. "
+            "Jetzt kannst du Fragen zur Zusammenfassung stellen oder den ersten Schritt vertiefen, den du gewählt hast."
+        ),
+        "text_futuro_conclusion": (
+            "Du hast den Weg «An die Zukunft denken» abgeschlossen. "
+            "Du kannst den ersten Schritt unter deinen persönlichen Zielen speichern und jederzeit darauf zurückkommen. "
+            "Fahre fort, um den nächsten Schritt zu wählen."
+        ),
+    },
+    "sv": {
+        "text_futuro_questions_intro": (
+            "Vi har tillsammans gått igenom vägen om hur du tänker på framtiden. "
+            "Nu kan du be om förtydliganden av sammanfattningen eller fördjupa det första steg du valde."
+        ),
+        "text_futuro_conclusion": (
+            "Du har slutfört vägen «Tänka på framtiden». "
+            "Du kan spara det första steget bland dina personliga mål och återvända till det när du vill. "
+            "Fortsätt för att välja nästa steg."
+        ),
+    },
+}
+for _lang, _texts in _FUTURO_TEXTS.items():
+    GUIDED_TEXT_I18N[_lang].update(_texts)
+
+
 def localized_key(base_key: str, language: Optional[str]) -> str:
     """Italian (and missing/unknown) -> base key; other supported langs -> suffixed key."""
     lang = (language or "it").lower()

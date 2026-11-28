@@ -121,6 +121,7 @@ from .routes import forum as forum_routes
 from .routes import frozen_sessions as frozen_sessions_routes
 from .routes import goals as goals_routes
 from .routes import groups as groups_routes
+from .routes import futuro as futuro_routes
 from .routes import guided_step_questions as guided_step_questions_routes
 from .routes import idea_map as idea_map_routes
 from .routes import institution_categories as institution_categories_routes
@@ -1050,6 +1051,7 @@ def _run_seed_and_migrations():
                 apply_diagram_symbol_policy,
                 apply_english_skill_instructions_policy,
                 apply_event_paths_policy,
+                apply_futuro_path_policy,
                 apply_idea_concept_policy,
                 apply_idea_edge_keys_policy,
                 apply_idea_focus_policy,
@@ -1078,6 +1080,7 @@ def _run_seed_and_migrations():
             idea_changed = apply_idea_focus_policy(db)
             idea_edges_changed = apply_idea_edge_keys_policy(db)
             event_paths_changed = apply_event_paths_policy(db)
+            futuro_paths_changed = apply_futuro_path_policy(db)
             obiettivo_engine_changed = apply_obiettivo_engine_policy(db)
             idea_concept_changed = apply_idea_concept_policy(db)
             wayfinder_changed = apply_idea_wayfinder_policy(db)
@@ -1091,7 +1094,7 @@ def _run_seed_and_migrations():
                     or idea_concept_changed or wayfinder_changed
                     or diagram_semantic_icons_changed
                     or diagram_factor_symbols_changed
-                    or budget_changed or event_paths_changed or obiettivo_engine_changed
+                    or budget_changed or event_paths_changed or futuro_paths_changed or obiettivo_engine_changed
                     or strategies_changed):
                 logger.info("Seed skill completato")
         except Exception as e:
@@ -1497,11 +1500,17 @@ def _run_seed_and_migrations():
         # significativo e i due percorsi Obiettivo. Una tantum: una scelta
         # successiva dell'admin resta.
         from .counselor_scope import (
+            extend_futuro_counselors,
             extend_interview_counselors,
             extend_obiettivo_counselors,
         )
         extend_interview_counselors(db)
         extend_obiettivo_counselors(db)
+        extend_futuro_counselors(db)
+
+        # «Pensare il futuro»: lettura descrittiva e note condivise.
+        from .futuro_notice import ensure_tables as ensure_futuro_notice_tables
+        ensure_futuro_notice_tables(db)
 
         # Seed catalogo strumenti (item + regole di scala) se non già presente.
         # Idempotente per strumento: salta quelli già seminati/editati.
@@ -2193,6 +2202,7 @@ app.include_router(orientation_routes.router)
 app.include_router(cross_synthesis_routes.router)
 app.include_router(portfolio_routes.router)
 app.include_router(goals_routes.router)
+app.include_router(futuro_routes.router)
 app.include_router(readings_routes.router)
 app.include_router(milestones_routes.router)
 app.include_router(personal_strategies_routes.router)

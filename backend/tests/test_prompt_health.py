@@ -31,7 +31,7 @@ _admin_url = urlunsplit((_base.scheme, _base.netloc, "/postgres", _base.query, _
 
 INSTRUMENTS = (
     "QSA", "QSAr", "ZTPI", "SAVICKAS", "QPCS", "QPCC", "QAP", "IDEA",
-    "EVENTO_STUDIO", "EVENTO_PROFESSIONALE", "OBIETTIVO_STUDIO", "OBIETTIVO_DOCENZA",
+    "EVENTO_STUDIO", "EVENTO_PROFESSIONALE", "FUTURO", "OBIETTIVO_STUDIO", "OBIETTIVO_DOCENZA",
 )
 
 # Findings on the factory texts of today's main, reviewed in PR #760. The list

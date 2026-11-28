@@ -59,7 +59,7 @@ _STEP_COUNT_RE = re.compile(rf"\bin {_NUM} steps\b", re.IGNORECASE)
 _AREA_RE = re.compile(r"\bArea (\d+)/(\d+)\b")
 _PLACEHOLDER_RE = re.compile(r"\{\{\s*([a-zA-Z_][\w]*)\s*\}\}|(?<!\{)\{([a-z_][a-z0-9_]*)\}(?!\})")
 _FACTOR_RE = re.compile(r"\b([A-Z]\d{1,2}r?)\b")
-_STEP_PREFIXES = ("sl", "qsar", "ztpi", "savickas", "evstudio", "evprof", "obbstudio", "obbdocenza", "qpcs", "qpcc", "qap", "idea")
+_STEP_PREFIXES = ("sl", "qsar", "ztpi", "savickas", "evstudio", "evprof", "futuro", "obbstudio", "obbdocenza", "qpcs", "qpcc", "qap", "idea")
 _STEP_REF_RE = re.compile(r"\b(?:%s)-[a-z0-9]+(?:-[a-z0-9]+)*\b" % "|".join(_STEP_PREFIXES))
 
 

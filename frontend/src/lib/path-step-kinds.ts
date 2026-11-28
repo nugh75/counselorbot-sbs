@@ -8,7 +8,7 @@ export const TEMPLATE_STEP_KINDS: StepKind[] = STEP_KINDS.filter(kind => kind !=
 export const ADMINISTRATION_QUESTIONNAIRES = ['QSA', 'QSAr', 'ZTPI', 'QPCS', 'QPCC', 'QAP'];
 // The app's «Percorsi guidati»: guided chats without a questionnaire, tool steps until
 // the guided chat type exists (#177).
-export const STANDALONE_GUIDED_CHATS = ['SAVICKAS', 'EVENTO_STUDIO', 'EVENTO_PROFESSIONALE', 'OBIETTIVO_STUDIO', 'IDEA'];
+export const STANDALONE_GUIDED_CHATS = ['SAVICKAS', 'EVENTO_STUDIO', 'EVENTO_PROFESSIONALE', 'FUTURO', 'OBIETTIVO_STUDIO', 'IDEA'];
 
 interface ToolRow { key: string; kind: 'instrument' | 'personal'; category: string }
 

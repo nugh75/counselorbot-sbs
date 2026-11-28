@@ -11,7 +11,7 @@ import { useI18n } from '@/lib/i18n-context';
 import { Button } from '@/components/ui/Button';
 
 // Ordine di presentazione degli strumenti (gli altri seguono in coda).
-const INSTRUMENT_ORDER = ['QSA', 'QSAr', 'ZTPI', 'SAVICKAS', 'EVENTO_STUDIO', 'EVENTO_PROFESSIONALE', 'OBIETTIVO_STUDIO', 'OBIETTIVO_DOCENZA', 'QPCS', 'QPCC', 'QAP', 'IDEA'];
+const INSTRUMENT_ORDER = ['QSA', 'QSAr', 'ZTPI', 'SAVICKAS', 'EVENTO_STUDIO', 'EVENTO_PROFESSIONALE', 'FUTURO', 'OBIETTIVO_STUDIO', 'OBIETTIVO_DOCENZA', 'QPCS', 'QPCC', 'QAP', 'IDEA'];
 
 interface GuidedStep {
     questionnaire_type: string;

@@ -234,7 +234,7 @@ def _add_static_warnings(
 
 
 # Interviste il cui passo si chiude con il marcatore di avanzamento.
-_ADVANCE_MARKER_INSTRUMENTS = ("SAVICKAS", "EVENTO_STUDIO", "EVENTO_PROFESSIONALE")
+_ADVANCE_MARKER_INSTRUMENTS = ("SAVICKAS", "EVENTO_STUDIO", "EVENTO_PROFESSIONALE", "FUTURO")
 
 
 def _scores_context_from_result(result: models.QuestionnaireResult | None) -> str:

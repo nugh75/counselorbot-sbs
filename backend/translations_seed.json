@@ -2829,6 +2829,197 @@
           "När är det läge att se över det?"
         ]
       }
+    },
+    "FUTURO": {
+      "futuro-patto": {
+        "en": [
+          "How does this path work?",
+          "I accept, let's begin",
+          "What will we do and what will we not do?"
+        ],
+        "es": [
+          "¿Cómo funciona este recorrido?",
+          "Acepto, empecemos",
+          "¿Qué haremos y qué no haremos?"
+        ],
+        "fr": [
+          "Comment fonctionne ce parcours ?",
+          "J’accepte, commençons",
+          "Que ferons-nous et que ne ferons-nous pas ?"
+        ],
+        "de": [
+          "Wie funktioniert dieser Weg?",
+          "Ich stimme zu, fangen wir an",
+          "Was werden wir tun und was nicht?"
+        ],
+        "sv": [
+          "Hur fungerar den här vägen?",
+          "Jag accepterar, låt oss börja",
+          "Vad ska vi göra och vad ska vi inte göra?"
+        ]
+      },
+      "futuro-accende": {
+        "en": [
+          "I lose track of time when…",
+          "I do it even without a grade…",
+          "What I learn there is…"
+        ],
+        "es": [
+          "Pierdo la noción del tiempo cuando…",
+          "Lo hago incluso sin una nota…",
+          "Lo que aprendo allí es…"
+        ],
+        "fr": [
+          "Je perds la notion du temps quand…",
+          "Je le fais même sans note…",
+          "Ce que j’y apprends, c’est…"
+        ],
+        "de": [
+          "Ich verliere das Zeitgefühl, wenn…",
+          "Ich mache es auch ohne Note…",
+          "Was ich dort lerne, ist…"
+        ],
+        "sv": [
+          "Jag tappar tidsuppfattningen när…",
+          "Jag gör det även utan betyg…",
+          "Det jag lär mig där är…"
+        ]
+      },
+      "futuro-sguardo": {
+        "en": [
+          "The future makes me feel…",
+          "More than anything I hope that…",
+          "What worries me is…"
+        ],
+        "es": [
+          "El futuro me hace sentir…",
+          "Sobre todo espero que…",
+          "Lo que me preocupa es…"
+        ],
+        "fr": [
+          "L’avenir me fait sentir…",
+          "Surtout, j’espère que…",
+          "Ce qui m’inquiète, c’est…"
+        ],
+        "de": [
+          "Die Zukunft lässt mich fühlen…",
+          "Vor allem hoffe ich, dass…",
+          "Was mir Sorgen macht, ist…"
+        ],
+        "sv": [
+          "Framtiden får mig att känna…",
+          "Mest av allt hoppas jag att…",
+          "Det som oroar mig är…"
+        ]
+      },
+      "futuro-riconosco": {
+        "en": [
+          "I recognise myself in…",
+          "This is not me…",
+          "Why are you proposing this one?"
+        ],
+        "es": [
+          "Me reconozco en…",
+          "Esta no soy yo…",
+          "¿Por qué me propones esta?"
+        ],
+        "fr": [
+          "Je me reconnais dans…",
+          "Ce n’est pas moi…",
+          "Pourquoi me proposes-tu celle-ci ?"
+        ],
+        "de": [
+          "Ich erkenne mich wieder in…",
+          "Das bin nicht ich…",
+          "Warum schlägst du mir diese vor?"
+        ],
+        "sv": [
+          "Jag känner igen mig i…",
+          "Det här är inte jag…",
+          "Varför föreslår du den här?"
+        ]
+      },
+      "futuro-mondo": {
+        "en": [
+          "What matters to me is that…",
+          "Those who could act are…",
+          "A small action would be…"
+        ],
+        "es": [
+          "Me importa que…",
+          "Quienes podrían actuar son…",
+          "Una pequeña acción sería…"
+        ],
+        "fr": [
+          "Ce qui me tient à cœur, c’est que…",
+          "Ceux qui pourraient agir sont…",
+          "Une petite action serait…"
+        ],
+        "de": [
+          "Mir liegt am Herzen, dass…",
+          "Die handeln könnten, sind…",
+          "Eine kleine Aktion wäre…"
+        ],
+        "sv": [
+          "Det som ligger mig varmt om hjärtat är att…",
+          "De som skulle kunna agera är…",
+          "En liten handling skulle vara…"
+        ]
+      },
+      "futuro-scenari": {
+        "en": [
+          "The scenario I choose is…",
+          "I would like to change the ending…",
+          "How do I make it more mine?"
+        ],
+        "es": [
+          "El escenario que elijo es…",
+          "Me gustaría cambiar el final…",
+          "¿Cómo lo hago más mío?"
+        ],
+        "fr": [
+          "Le scénario que je choisis est…",
+          "J’aimerais changer la fin…",
+          "Comment le rendre plus mien ?"
+        ],
+        "de": [
+          "Das Szenario, das ich wähle, ist…",
+          "Ich möchte das Ende ändern…",
+          "Wie mache ich es mehr zu meinem?"
+        ],
+        "sv": [
+          "Det scenario jag väljer är…",
+          "Jag skulle vilja ändra slutet…",
+          "Hur gör jag det mer till mitt?"
+        ]
+      },
+      "futuro-passo": {
+        "en": [
+          "I could try to…",
+          "Within two weeks I will…",
+          "Shall I save it as an objective?"
+        ],
+        "es": [
+          "Podría probar a…",
+          "En dos semanas haré…",
+          "¿Lo guardo como objetivo?"
+        ],
+        "fr": [
+          "Je pourrais essayer de…",
+          "Dans deux semaines, je vais…",
+          "Je l’enregistre comme objectif ?"
+        ],
+        "de": [
+          "Ich könnte versuchen zu…",
+          "In zwei Wochen werde ich…",
+          "Soll ich es als Ziel speichern?"
+        ],
+        "sv": [
+          "Jag skulle kunna prova att…",
+          "Om två veckor ska jag…",
+          "Ska jag spara det som ett mål?"
+        ]
+      }
     }
   },
   "assistant_questions": {

@@ -5,6 +5,7 @@ from .event_booklet import DIRECTIVE as EVENT_BOOKLET_DIRECTIVE
 from .event_booklet import is_event_instrument
 from .goal_draft import directive as goal_draft_directive
 from .goal_draft import is_goal_instrument
+from .futuro_blocks import directive as futuro_directive
 from .questionnaire_description import CONTRACT as DESCRIPTION_CONTRACT
 
 QUESTIONNAIRE_DIALOGUES = frozenset({"QSA", "QSAR", "ZTPI", "QPCS", "QPCC", "QAP", "SAVICKAS"})
@@ -398,6 +399,10 @@ def turn_contract(*, language: str, questionnaire_type: str, phase: str | None,
     ]
     if questionnaire_type == "IDEA":
         lines[-1] = "Do not prescribe unrelated learning strategies. Develop the person's idea from their evidence and choices; provide the agreed production actions at closure."
+    if questionnaire_type.upper() == "FUTURO" and phase:
+        extra = futuro_directive(phase)
+        if extra:
+            lines.append(extra)
     if synthesis:
         lines.append("Integrate the entire journey evidence, including early answers and later corrections. "
                      "Distinguish counselor proposals from student commitments; never turn an unaccepted proposal into an agreed plan.")

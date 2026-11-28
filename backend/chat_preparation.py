@@ -580,6 +580,11 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
         message=request.message or "", language=request.language or "it",
     )
 
+    if questionnaire_type.upper() == "FUTURO":
+        from .futuro_context import implicit_questionnaire_context
+        block = implicit_questionnaire_context(db, (identity or {}).get("username"))
+        if block and block not in system_prompt:
+            system_prompt += "\n\n" + block
     system_prompt += conversation_tail
     for level in level_systems:
         level_systems[level] += conversation_tail

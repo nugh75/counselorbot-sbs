@@ -25,8 +25,9 @@ SEEDED_INSTRUMENTS = ("QSA", "QSAr", "ZTPI", "QPCS", "QPCC", "QAP", "SAVICKAS")
 # i due Evento significativo e i due percorsi Obiettivo, che non hanno strategie
 # certificate proprie.
 EVENT_INSTRUMENTS = ("EVENTO_STUDIO", "EVENTO_PROFESSIONALE")
+FUTURO_INSTRUMENT = "FUTURO"
 OBIETTIVO_INSTRUMENTS = ("OBIETTIVO_STUDIO", "OBIETTIVO_DOCENZA")
-ENGINE_INSTRUMENTS = SEEDED_INSTRUMENTS + ("IDEA",) + EVENT_INSTRUMENTS + OBIETTIVO_INSTRUMENTS
+ENGINE_INSTRUMENTS = SEEDED_INSTRUMENTS + ("IDEA",) + EVENT_INSTRUMENTS + (FUTURO_INSTRUMENT,) + OBIETTIVO_INSTRUMENTS
 
 CERTIFIED_ADVICE_INSTRUCTIONS_EN = """## Student advice contract
 
@@ -193,6 +194,7 @@ DIAGRAM_FACTOR_SYMBOLS_POLICY_MARKER = "skills_diagram_factor_symbols_v1"
 PREVIOUS_SEMANTIC_INSTRUCTIONS_SHA256 = "d92dc5a59f870714f48963acbf57587f86889d48414aae06cd7146b23e5d7c64"
 IDEA_FOCUS_POLICY_MARKER = "skills_idea_focus_v2"
 EVENT_PATHS_POLICY_MARKER = "skills_event_paths_v1"
+FUTURO_POLICY_MARKER = "skills_futuro_v1"
 OBIETTIVO_ENGINE_POLICY_MARKER = "skills_obiettivo_instruments_v1"
 IDEA_WAYFINDER_POLICY_MARKER = "skills_idea_wayfinder_v1"
 IDEA_CONCEPT_POLICY_MARKER = "skills_idea_concept_v1"
@@ -886,6 +888,35 @@ def apply_idea_edge_keys_policy(db) -> bool:
         key=IDEA_EDGE_KEYS_POLICY_MARKER,
         value="applied",
         description="One-time migration: the IDEA skill uses source/target edge keys.",
+    ))
+    db.commit()
+    return updated
+
+
+def apply_futuro_path_policy(db) -> bool:
+    """Accoda «Pensare il futuro» alla lista del motore, una volta sola.
+
+    Le installazioni esistenti hanno `skills_engine_instruments` scritto: senza
+    questa migrazione il percorso nuovo resterebbe fuori dal motore di skill.
+    Il marker impedisce di rimetterlo se l'admin lo toglie.
+    """
+    marker = db.query(models.Config).filter(models.Config.key == FUTURO_POLICY_MARKER).first()
+    if marker is not None:
+        return False
+    row = db.query(models.Config).filter(models.Config.key == "skills_engine_instruments").first()
+    updated = False
+    if row is not None:
+        try:
+            current = json.loads(row.value or "[]")
+        except (TypeError, ValueError):
+            current = []
+        if isinstance(current, list) and FUTURO_INSTRUMENT not in current:
+            row.value = json.dumps(current + [FUTURO_INSTRUMENT])
+            updated = True
+    db.add(models.Config(
+        key=FUTURO_POLICY_MARKER,
+        value="applied",
+        description="Migrazione una tantum: «Pensare il futuro» nella lista degli strumenti del motore di skill.",
     ))
     db.commit()
     return updated

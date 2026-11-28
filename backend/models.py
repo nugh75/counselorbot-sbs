@@ -2876,3 +2876,40 @@ class PrivacyPurpose(Base):
     active = Column(Boolean, nullable=False, default=False)
     retention_policy_key = Column(String(64), nullable=True)
     document_kind = Column(String(64), nullable=True)
+
+
+class FuturoNotice(Base):
+    """Append-only descriptive reading of a student's FUTURO conversation.
+
+    One row per analysed chunk, like the whole-journey noticing: the GET merges
+    the rows and rechecks every quote against the current sources. Kept out of
+    the operational logs and their retention.
+    """
+    __tablename__ = 'futuro_notices'
+    __table_args__ = (Index('ix_futuro_notice_scope', 'scope_key', 'language', 'id'),)
+    id = Column(Integer, primary_key=True)
+    group_id = Column(Integer, ForeignKey('student_groups.id', ondelete='CASCADE'), nullable=False, index=True)
+    student_username = Column(String, nullable=False, index=True)
+    scope_key = Column(String, nullable=False)
+    language = Column(String(2), nullable=False)
+    chunk = Column(String, nullable=False)
+    author_username = Column(String, nullable=True)
+    payload = Column(JSON, nullable=False)
+    created_at = Column(UTCDateTime, server_default=func.now(), nullable=False)
+
+
+class FuturoNoticeNote(Base):
+    """Append-only note on a FUTURO notice, by the student or a teacher of the class.
+
+    Rows are never updated or deleted through the API: the author, role and text
+    of every contribution stay readable as written.
+    """
+    __tablename__ = 'futuro_notice_notes'
+    __table_args__ = (Index('ix_futuro_notice_notes_scope', 'group_id', 'student_username', 'id'),)
+    id = Column(Integer, primary_key=True)
+    group_id = Column(Integer, ForeignKey('student_groups.id', ondelete='CASCADE'), nullable=False, index=True)
+    student_username = Column(String, nullable=False, index=True)
+    author_username = Column(String, nullable=False)
+    author_role = Column(String(16), nullable=False)
+    text = Column(Text, nullable=False)
+    created_at = Column(UTCDateTime, server_default=func.now(), nullable=False)

@@ -301,6 +301,22 @@ information. USDOL/ETA has not approved, endorsed, or tested these
 modifications.” Fonte: O*NET Interest Profiler Short Form (v1),
 https://www.onetcenter.org/IPSF.html.
 
+**«Pensare il futuro» (FUTURO).** È il percorso guidato che sostituisce il
+vecchio Consiglio orientativo. Sette passi maieutici — patto, cosa mi accende,
+come guardo il futuro, mi riconosco?, il mondo che vorrei, tre futuri possibili,
+un primo passo — in sei lingue, senza voti, etichette o diagnosi e con scelte
+reversibili. L'età e la scuola, se la persona le indica nel patto, calibrano il
+linguaggio; i risultati dei questionari restano contesto implicito e non vengono
+riassunti. Al passo 3 il modello propone card private di punti di forza
+(reali, affini, opposti o distrattori) e al passo 5 tre scenari narrativi
+privati: la persona li riceve come dati, sceglie e modifica; al passo 6 la chat
+**propone** di salvare il primo passo come obiettivo personale, ma la scrittura
+avviene solo su azione esplicita con l'API degli obiettivi esistente. La lettura
+«Come pensa il futuro» è descrittiva, con citazioni verificate, visibile allo
+studente proprietario e ai docenti della classe; entrambi possono aggiungere
+note append-only, senza modificare quelle altrui. Dettagli, blocchi strutturati,
+API e autorizzazioni in `docs/operations/pensare-il-futuro.md`.
+
 **Passo «Strategie e consigli».** Nei percorsi a fattori (QSA, QSAr, ZTPI,
 QPCS, QPCC, QAP) dopo la sintesi c'è il passo «Strategie e consigli» (sei
 lingue), prima di **Domande e Approfondimenti**. I passi sui fattori e le

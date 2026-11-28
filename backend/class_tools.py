@@ -24,7 +24,7 @@ ACTIVITY_TOOL_KEYS = tuple(key for key, (category, _) in PERSONAL_TOOL_KEYS.item
 # The app's built-in guided paths («Percorsi guidati»). Without an instrument row
 # they are class tools of the guided category, on unless the class switches them
 # off; with a row, the instrument rules apply.
-GUIDED_PATH_KEYS = ("SAVICKAS", "EVENTO_STUDIO", "EVENTO_PROFESSIONALE", "OBIETTIVO_STUDIO", "IDEA")
+GUIDED_PATH_KEYS = ("SAVICKAS", "EVENTO_STUDIO", "EVENTO_PROFESSIONALE", "FUTURO", "OBIETTIVO_STUDIO", "IDEA")
 # Same names as the frontend's `q.<KEY>.fullName`.
 GUIDED_PATH_LABELS = {
     "SAVICKAS": {"it": "Intervista Savickas di Career Counseling", "en": "Savickas Career Counseling Interview",
@@ -37,6 +37,9 @@ GUIDED_PATH_LABELS = {
     "EVENTO_PROFESSIONALE": {"it": "Evento significativo professionale", "en": "Significant professional event",
                              "es": "Evento significativo profesional", "fr": "Événement professionnel significatif",
                              "de": "Bedeutsames berufliches Ereignis", "sv": "Betydelsefull professionell händelse"},
+    "FUTURO": {"it": "Pensare il futuro", "en": "Thinking about the future",
+               "es": "Pensar el futuro", "fr": "Penser l’avenir",
+               "de": "An die Zukunft denken", "sv": "Tänka på framtiden"},
     "OBIETTIVO_STUDIO": {"it": "Il mio obiettivo di apprendimento", "en": "My learning objective",
                          "es": "Mi objetivo de aprendizaje", "fr": "Mon objectif d’apprentissage",
                          "de": "Mein Lernziel", "sv": "Mitt inlärningsmål"},

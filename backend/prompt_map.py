@@ -60,7 +60,7 @@ WHEN_ADMIN = "admin"
 # Stesso ordine dell'esportazione dei prompt (routes/admin.py).
 INSTRUMENT_ORDER = [
     "QSA", "QSAr", "ZTPI", "SAVICKAS", "EVENTO_STUDIO", "EVENTO_PROFESSIONALE",
-    "OBIETTIVO_STUDIO", "OBIETTIVO_DOCENZA", "QPCS", "QPCC", "QAP", "IDEA",
+    "FUTURO", "OBIETTIVO_STUDIO", "OBIETTIVO_DOCENZA", "QPCS", "QPCC", "QAP", "IDEA",
 ]
 QUESTIONS_PHASE = "questions"
 CONCLUSION_PHASE = "conclusion"

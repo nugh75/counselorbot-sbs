@@ -24,6 +24,7 @@ export const ACTIVE_QUESTIONNAIRE_IDS: readonly QuestionnaireType[] = [
     'SAVICKAS',
     'EVENTO_STUDIO',
     'EVENTO_PROFESSIONALE',
+    'FUTURO',
     'OBIETTIVO_STUDIO',
     'OBIETTIVO_DOCENZA',
     'IDEA',
@@ -36,7 +37,7 @@ export const TOOL_CATEGORIES: readonly ToolCategoryDefinition[] = [
     },
     {
         id: 'guided',
-        questionnaireIds: ['SAVICKAS', 'EVENTO_STUDIO', 'EVENTO_PROFESSIONALE', 'OBIETTIVO_STUDIO', 'IDEA'],
+        questionnaireIds: ['SAVICKAS', 'EVENTO_STUDIO', 'EVENTO_PROFESSIONALE', 'FUTURO', 'OBIETTIVO_STUDIO', 'IDEA'],
     },
 ];
 

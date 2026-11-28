@@ -20,6 +20,8 @@ RESTRICTED_CONFIG_KEY = "counselor_restricted_instruments"
 DEFAULT_RESTRICTED = ("IDEA",)
 EVENT_PATHS_MARKER = "counselor_scope_event_paths_v1"
 EVENT_INSTRUMENTS = ("EVENTO_STUDIO", "EVENTO_PROFESSIONALE")
+FUTURO_MARKER = "counselor_scope_futuro_v1"
+FUTURO_INSTRUMENT = "FUTURO"
 OBIETTIVO_PATHS_MARKER = "counselor_scope_obiettivi_v1"
 OBIETTIVO_INSTRUMENTS = ("OBIETTIVO_STUDIO", "OBIETTIVO_DOCENZA")
 
@@ -70,6 +72,35 @@ def suitable_names(counselors, questionnaire_type: str | None, restricted: set[s
         for counselor in counselors
         if getattr(counselor, "is_active", True) and suits(counselor, questionnaire_type, restricted)
     ]
+
+
+def extend_futuro_counselors(db) -> bool:
+    """Chi serve le interviste narrative serve anche «Pensare il futuro», una volta sola.
+
+    Stessa logica della migrazione dei percorsi Evento: un counselor con lista
+    vuota li serve gia'; uno con lista esplicita che nomina SAVICKAS e' stato
+    scelto per le conversazioni narrative. Il marker impedisce di rimetterlo se
+    l'admin poi lo toglie.
+    """
+    from . import models
+
+    if db.query(models.Config).filter(models.Config.key == FUTURO_MARKER).first() is not None:
+        return False
+    updated = False
+    for counselor in db.query(models.Counselor).all():
+        declared = list(counselor.questionnaire_types or [])
+        codes = {str(item).upper() for item in declared}
+        if "SAVICKAS" not in codes or FUTURO_INSTRUMENT in codes:
+            continue
+        counselor.questionnaire_types = declared + [FUTURO_INSTRUMENT]
+        updated = True
+    db.add(models.Config(
+        key=FUTURO_MARKER,
+        value="applied",
+        description="Migrazione una tantum: i counselor che servono SAVICKAS servono anche «Pensare il futuro».",
+    ))
+    db.commit()
+    return updated
 
 
 def extend_interview_counselors(db) -> bool:

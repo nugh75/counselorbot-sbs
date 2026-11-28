@@ -207,7 +207,7 @@ def test_named_source_reader_cannot_be_imported_by_generic_exporters():
         tree = ast.parse(path.read_text())
         if any(isinstance(node, ast.ImportFrom) and node.module == 'noticing_sources' for node in ast.walk(tree)):
             importers.append(path.name)
-    assert importers == ['student_noticing.py']
+    assert sorted(importers) == ['futuro_notice.py', 'student_noticing.py']
 
 
 def test_assistant_context_explains_replies_but_cannot_be_quoted_as_student_words(journey):

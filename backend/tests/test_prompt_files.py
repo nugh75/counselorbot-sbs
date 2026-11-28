@@ -25,6 +25,8 @@ for _name in getattr(prompt_config, "_OBIETTIVO_STEP_FILE_NAMES", {}).values():
     REFERENCED.add(_name)
 for _mapping in getattr(prompt_config, "_OBIETTIVO_STEP_VARIANTS", {}).values():
     REFERENCED.update(_mapping.values())
+for _name in getattr(prompt_config, "_FUTURO_STEP_FILES", {}).values():
+    REFERENCED.add(_name)
 
 
 def test_every_referenced_prompt_file_exists():
@@ -65,6 +67,7 @@ def test_every_guided_step_has_a_prompt():
         prompt_config.DEFAULT_IDEA_GUIDED_STEPS,
         prompt_config.DEFAULT_EVENTO_STUDIO_GUIDED_STEPS,
         prompt_config.DEFAULT_EVENTO_PROFESSIONALE_GUIDED_STEPS,
+        prompt_config.DEFAULT_FUTURO_GUIDED_STEPS,
         prompt_config.DEFAULT_QPCS_GUIDED_STEPS,
         prompt_config.DEFAULT_QPCC_GUIDED_STEPS,
         prompt_config.DEFAULT_QAP_GUIDED_STEPS,

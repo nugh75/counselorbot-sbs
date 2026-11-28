@@ -30,6 +30,7 @@ from .. import (
     control_markers,
     database,
     event_booklet,
+    futuro_blocks,
     goal_draft,
     model_pricing,
     models,
@@ -103,6 +104,8 @@ from ..prompt_config import (
     DEFAULT_GUIDED_TEXT_EVENTO_PROFESSIONALE_QUESTIONS_INTRO,
     DEFAULT_GUIDED_TEXT_EVENTO_STUDIO_CONCLUSION,
     DEFAULT_GUIDED_TEXT_EVENTO_STUDIO_QUESTIONS_INTRO,
+    DEFAULT_GUIDED_TEXT_FUTURO_CONCLUSION,
+    DEFAULT_GUIDED_TEXT_FUTURO_QUESTIONS_INTRO,
     DEFAULT_GUIDED_TEXT_OBBDOCENZA_CONCLUSION,
     DEFAULT_GUIDED_TEXT_OBBDOCENZA_QUESTIONS_INTRO,
     DEFAULT_GUIDED_TEXT_OBBSTUDIO_CONCLUSION,
@@ -324,6 +327,8 @@ _EVENT_GUIDED_TEXTS = {
                       "text_evento_studio_conclusion", DEFAULT_GUIDED_TEXT_EVENTO_STUDIO_CONCLUSION),
     "EVENTO_PROFESSIONALE": ("text_evento_professionale_questions_intro", DEFAULT_GUIDED_TEXT_EVENTO_PROFESSIONALE_QUESTIONS_INTRO,
                              "text_evento_professionale_conclusion", DEFAULT_GUIDED_TEXT_EVENTO_PROFESSIONALE_CONCLUSION),
+    "FUTURO": ("text_futuro_questions_intro", DEFAULT_GUIDED_TEXT_FUTURO_QUESTIONS_INTRO,
+               "text_futuro_conclusion", DEFAULT_GUIDED_TEXT_FUTURO_CONCLUSION),
 }
 
 # Obiettivo di apprendimento: stesso schema dei percorsi a intervista.
@@ -806,11 +811,14 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
     response_content, control_signals = control_markers.extract(response_content)
     booklet_draft = None
     goal_draft_value = None
+    futuro_draft = {"cards": [], "scenarios": []}
     draft_mod = _draft_module(questionnaire_type)
     if draft_mod is event_booklet:
         response_content, booklet_draft = event_booklet.extract(response_content)
     elif draft_mod is goal_draft:
         response_content, goal_draft_value = goal_draft.extract(response_content)
+    if futuro_blocks.is_futuro(questionnaire_type):
+        response_content, futuro_draft = futuro_blocks.extract(response_content)
     raw_recommendations = response_content
     response_content, recommended = recommendation_blocks.extract(
         response_content, readings=reading_candidates, strategies=strategy_candidates,
@@ -857,6 +865,7 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
     )
     if request.exploration:
         booklet_draft = goal_draft_value = None
+        futuro_draft = {"cards": [], "scenarios": []}
 
     # Transcript verbatim role-tagged per la sessione (Fase 2).
     if request.internal_message:
@@ -1003,6 +1012,8 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
         "recommendations": recommendations_for_response,
         "event_booklet": booklet_draft,
         "goal_draft": goal_draft_value,
+        "futuro_cards": futuro_draft["cards"],
+        "futuro_scenarios": futuro_draft["scenarios"],
         "control_signals": control_signals,
         "exploration": exploration_event,
     }
@@ -1218,6 +1229,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
         draft_mod = _draft_module(questionnaire_type)
         booklet_draft = None
         goal_draft_value = None
+        futuro_draft = {"cards": [], "scenarios": []}
         control_signals = []
         recommended = {"reading": [], "strategy": []}
         idea_revision_id = None
@@ -1259,6 +1271,8 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                     display_response = recommendation_blocks.strip_for_display(display_response)
                     if draft_mod is not None:
                         display_response = draft_mod.strip_for_display(display_response)
+                    if futuro_blocks.is_futuro(questionnaire_type):
+                        display_response = futuro_blocks.strip_for_display(display_response)
                     display_response = control_markers.strip_for_display(display_response)
                     display_response, truncated = _limit_visible_words(display_response, effective_response_length)
                     event = {"display": display_response}
@@ -1320,6 +1334,8 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                 raw_response, booklet_draft = event_booklet.extract(raw_response)
             elif draft_mod is goal_draft:
                 raw_response, goal_draft_value = goal_draft.extract(raw_response)
+            if futuro_blocks.is_futuro(questionnaire_type):
+                raw_response, futuro_draft = futuro_blocks.extract(raw_response)
             raw_recommendations = raw_response
             raw_response, recommended = recommendation_blocks.extract(
                 raw_response, readings=reading_candidates, strategies=strategy_candidates,
@@ -1379,6 +1395,8 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                         retry, booklet_draft = event_booklet.extract(retry)
                     elif draft_mod is goal_draft:
                         retry, goal_draft_value = goal_draft.extract(retry)
+                    if futuro_blocks.is_futuro(questionnaire_type):
+                        retry, futuro_draft = futuro_blocks.extract(retry)
                     raw_recommendations = retry
                     retry, retry_recommended = recommendation_blocks.extract(
                         retry, readings=reading_candidates, strategies=strategy_candidates,
@@ -1416,7 +1434,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                 or (request.phase or "").endswith("-profilo")
             )
             if truncated and not is_profile_turn and questionnaire_type != IDEA_INSTRUMENT:
-                yield f"data: {_json.dumps({'done': True, 'incomplete': True, 'response': response_content, 'session_id': session_id, 'conversation_id': conversation_id, 'event_booklet': booklet_draft, 'goal_draft': goal_draft_value, 'control_signals': control_signals})}\n\n"
+                yield f"data: {_json.dumps({'done': True, 'incomplete': True, 'response': response_content, 'session_id': session_id, 'conversation_id': conversation_id, 'event_booklet': booklet_draft, 'goal_draft': goal_draft_value, 'futuro_cards': futuro_draft['cards'], 'futuro_scenarios': futuro_draft['scenarios'], 'control_signals': control_signals})}\n\n"
                 return
 
             exploration_event, control_signals = exploration_transition(request, control_signals, title=step_title, has_content=bool(response_content.strip()))
@@ -1483,7 +1501,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                 finally:
                     recommendation_db.close()
 
-            yield f"data: {_json.dumps({'done': True, 'response': response_content, 'session_id': session_id, 'conversation_id': conversation_id, 'strategy_ids': strategy_ids, 'certified_strategy_ids': recommended['strategy'], 'response_id': response_id, 'idea_revision_id': idea_revision_id, 'recommendations': recommendations_for_response, 'event_booklet': booklet_draft, 'goal_draft': goal_draft_value, 'control_signals': control_signals, 'exploration': exploration_event})}\n\n"
+            yield f"data: {_json.dumps({'done': True, 'response': response_content, 'session_id': session_id, 'conversation_id': conversation_id, 'strategy_ids': strategy_ids, 'certified_strategy_ids': recommended['strategy'], 'response_id': response_id, 'idea_revision_id': idea_revision_id, 'recommendations': recommendations_for_response, 'event_booklet': booklet_draft, 'goal_draft': goal_draft_value, 'futuro_cards': futuro_draft['cards'], 'futuro_scenarios': futuro_draft['scenarios'], 'control_signals': control_signals, 'exploration': exploration_event})}\n\n"
         except Exception as e:
             stream_chunks = chunks[1:] if request.partial_response else chunks
             raw_this_stream = "".join(stream_chunks).strip()
@@ -1531,7 +1549,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                     exploration_id=request.exploration.id if request.exploration else None,
                 )
                 response_id = _log_stream(response_content, usage_info, recommended, control_signals)
-                yield f"data: {_json.dumps({'done': True, 'response': response_content, 'session_id': session_id, 'conversation_id': conversation_id, 'strategy_ids': strategy_ids, 'certified_strategy_ids': (recommended or {}).get('strategy', []), 'response_id': response_id, 'idea_revision_id': idea_revision_id, 'recommendations': {'reading': [], 'strategy': []}, 'event_booklet': booklet_draft, 'goal_draft': goal_draft_value, 'control_signals': control_signals or []})}\n\n"
+                yield f"data: {_json.dumps({'done': True, 'response': response_content, 'session_id': session_id, 'conversation_id': conversation_id, 'strategy_ids': strategy_ids, 'certified_strategy_ids': (recommended or {}).get('strategy', []), 'response_id': response_id, 'idea_revision_id': idea_revision_id, 'recommendations': {'reading': [], 'strategy': []}, 'event_booklet': booklet_draft, 'goal_draft': goal_draft_value, 'futuro_cards': futuro_draft['cards'], 'futuro_scenarios': futuro_draft['scenarios'], 'control_signals': control_signals or []})}\n\n"
                 return
 
             try:
@@ -1550,7 +1568,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
             if visible_all and ("token limit" in err_str or "output token limit" in err_str or "interrotta" in err_str):
                 logger.warning(f"Stream chat session {session_id} interrotto con testo visibile presente ({len(visible_all)} car.): {e}")
                 response_content = visible_all
-                yield f"data: {_json.dumps({'done': True, 'incomplete': True, 'response': response_content, 'session_id': session_id, 'conversation_id': conversation_id, 'event_booklet': booklet_draft, 'goal_draft': goal_draft_value, 'control_signals': control_signals or []})}\n\n"
+                yield f"data: {_json.dumps({'done': True, 'incomplete': True, 'response': response_content, 'session_id': session_id, 'conversation_id': conversation_id, 'event_booklet': booklet_draft, 'goal_draft': goal_draft_value, 'futuro_cards': futuro_draft['cards'], 'futuro_scenarios': futuro_draft['scenarios'], 'control_signals': control_signals or []})}\n\n"
                 return
             logger.error(f"Errore stream chat session {session_id}: {e}")
             yield f"data: {_json.dumps({'error': str(e), **({'error_code': e.code} if isinstance(e, AIError) and e.code else {})})}\n\n"
