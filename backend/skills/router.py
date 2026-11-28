@@ -65,8 +65,11 @@ def _choose(group: list[SkillBinding], limit: int, ctx: SkillContext, label: str
     Un solo candidato è per forza quello giusto, e un gruppo che entra tutto nel
     limite non richiede una scelta. Solo oltre il limite il modello può cambiare
     l'esito: allora si chiama, e un guasto degrada sul fallback deterministico.
+    Un limite a 0 non ammette opzionali: nessuna skill e nessuna chiamata.
     """
-    if len(group) <= max(limit, 1):
+    if limit <= 0:
+        return [], None
+    if len(group) <= limit:
         return group, None
     fallback = sorted(group, key=lambda b: (b.sort_order, b.slug))[:limit]
     chosen = _llm_select(group, ctx, limit)

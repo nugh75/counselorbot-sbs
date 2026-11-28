@@ -102,14 +102,15 @@ condizioni delle skill lasciano al massimo una skill primaria per intenzione e
 al massimo due opzionali, entro la soglia. La regola deterministica rende
 esplicito il caso già deciso e lo copre con un test:
 
-- un **solo candidato** in un gruppo è per forza quello giusto, anche con
-  soglia configurata a 0;
-- un gruppo che **entra tutto nel limite** non richiede una scelta.
+- un **solo candidato** in un gruppo con soglia ≥ 1 è per forza quello giusto;
+- un gruppo che **entra tutto nel limite** non richiede una scelta;
+- una soglia **0** non ammette skill opzionali: nessuna skill e nessuna chiamata.
 
 | Scenario | Prima | Dopo |
 |---|---:|---:|
 | Configurazione di serie, 101 turni × 6 lingue | 0 chiamate | 0 chiamate |
-| Un solo candidato opzionale, soglia 0 | 1 chiamata (~161 token ingresso, 10 uscita) | 0 chiamate |
+| Un solo candidato opzionale, soglia ≥ 1 | 0 chiamate | 0 chiamate |
+| Soglia 0 con un opzionale | 1 chiamata (~161 token ingresso, 10 uscita), nessuna skill | 0 chiamate, nessuna skill |
 
 Oltre il limite il modello può ancora cambiare l'esito, quindi la chiamata
 resta; un guasto continua a degradare sul fallback deterministico.
