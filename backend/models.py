@@ -100,6 +100,10 @@ class LocalSession(Base):
     token_hash = Column(String(64), nullable=False, unique=True)
     username = Column(String, nullable=False, index=True)
     kind = Column(String(16), nullable=False)
+    # Ruolo admin per-sessione (#208): sul server di scuola l'admin d'istituto
+    # e' distinto dal docente. Sul PC del docente il docente resta admin per
+    # profilo (ADR-0002 §3.3), a prescindere da questo flag.
+    is_admin = Column(Boolean, nullable=False, default=False, server_default="false")
     device_label = Column(String, nullable=True)
     created_at = Column(UTCDateTime, nullable=False)
     last_seen_at = Column(UTCDateTime, nullable=False)
