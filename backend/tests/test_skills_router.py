@@ -94,6 +94,17 @@ def test_below_threshold_no_llm_call():
     assert trace == []
 
 
+def test_a_single_optional_candidate_never_calls_the_model_even_at_threshold_zero():
+    # Una sola skill applicabile e' per forza quella giusta: la soglia a 0 non
+    # deve forzare una chiamata per una scelta che non esiste.
+    service = RecordingService('[]')
+    candidates = [_binding("b")]
+    selected, trace = select(candidates, _ctx(service, config={"skills_router_threshold": "0"}))
+    assert service.calls == 0
+    assert [b.slug for b in selected] == ["b"]
+    assert trace == []
+
+
 def test_primary_skills_are_mutually_exclusive_even_below_threshold():
     service = RecordingService('["reading"]')
     candidates = [
