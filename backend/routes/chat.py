@@ -230,6 +230,12 @@ def _watch_thread(prepared, request, db, *, session_id, username, effective_mess
     """
     if request.exploration or not thread_guard.enabled(db):
         return
+    if not thread_guard.scope_allows(
+        db,
+        questionnaire_type=getattr(prepared, "questionnaire_type", None),
+        step_id=request.phase or None,
+    ):
+        return
     step = getattr(prepared, "step", None)
     recommended = recommended or {}
     thread_guard.schedule(

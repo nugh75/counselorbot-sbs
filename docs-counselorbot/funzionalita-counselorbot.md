@@ -1190,6 +1190,16 @@ il server convalida la disponibilità del provider e associa o crea automaticame
 con flag `disable_thinking=True` per preservare il formato JSON di analisi. In caso di errore o
 indisponibilità temporanea del provider durante una conversazione, il guardiano gestisce l'eccezione
 in modalità degradata (fail-safe) preservando i segnali di controllo attivi senza mai interrompere o bloccare l'esperienza di chat dello studente.
+
+L'ambito del controllo automatico è configurabile tramite la chiave `thread_guard_scope`
+(JSON `{"mode": "always" | "selected" | "never", "instruments": [...], "steps": [...]}`).
+In assenza della chiave il default è `always`, cioè ogni step di ogni strumento, identico
+al comportamento precedente; `selected` limita il controllo agli strumenti o agli step
+elencati (una modalità `selected` senza destinazioni viene rifiutata), `never` lo sospende
+senza modificare il preset. L'endpoint `GET /admin/thread-guard` restituisce anche `scope`
+e `PUT` lo accetta come campo facoltativo, conservando la politica salvata quando è assente.
+La misura separata delle chiamate ausiliarie e le raccomandazioni (non applicate d'ufficio)
+sono in `docs/prompting/auxiliary-calls-59.md`.
 All'interno della progressiva convergenza verso il facilitatore metacognitivo,
 la direttiva `[ANCHOR]` nei prompt di fabbrica dei fattori (QSA, QSAr, ZTPI, QPCS, QPCC, QAP)
 è stata rimossa poiché la regola della domanda riflessiva ed esperienziale viene assorbita
