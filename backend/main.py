@@ -110,7 +110,6 @@ from .routes import class_access as class_access_routes
 from .routes import class_council as class_council_routes
 from .routes import class_meetings as class_meetings_routes
 from .routes import class_paths as class_paths_routes
-from .routes import orientation_recommendation as orientation_recommendation_routes
 from .routes import counselors as counselors_routes
 from .routes import cross_synthesis as cross_synthesis_routes
 from .routes import diagram as diagram_routes
@@ -273,6 +272,7 @@ import_module("backend.migrations.20261027_class_response_format").migrate(datab
 import_module("backend.migrations.20261028_deep_dive_attempts").migrate(database.engine)
 import_module("backend.migrations.20261031_drop_dead_prompts").migrate(database.engine)
 import_module("backend.migrations.20261116_class_data_integrity").migrate(database.engine)
+import_module("backend.migrations.20261129_drop_orientation_recommendations").migrate(database.engine)
 
 
 @asynccontextmanager
@@ -2254,6 +2254,5 @@ app.include_router(class_paths_routes.router)
 app.include_router(path_templates_routes.router)
 app.include_router(class_meetings_routes.router)
 app.include_router(class_council_routes.router)
-app.include_router(orientation_recommendation_routes.router)
 app.include_router(thread_guard_routes.router)
 

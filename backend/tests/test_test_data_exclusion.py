@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from backend import auth, class_council, class_noticing, database, models
-from backend.routes import admin, administration_plans, goals, groups, orientation_recommendation
+from backend.routes import admin, administration_plans, goals, groups
 from backend.tests.artifact_database import artifact_session
 
 TEACHER = dict(username="teacher", name="Teacher", authenticated=True, is_admin=True, groups=["docenti"])
@@ -40,7 +40,7 @@ def api():
         db.commit()
         identity = dict(TEACHER)
         app = FastAPI()
-        for module in (admin, administration_plans, goals, groups, orientation_recommendation):
+        for module in (admin, administration_plans, goals, groups):
             app.include_router(module.router)
         app.dependency_overrides[database.get_db] = lambda: db
         for dep in (auth.get_identity, auth.get_current_user, auth.get_current_plan_manager,
@@ -100,12 +100,10 @@ def test_noticing_and_class_advice_skip_owner_and_demo(api):
     assert class_council._members(db, group.id) == ["alice"]
 
 
-def test_goals_and_orientation_skip_owner_and_demo(api):
+def test_goals_skip_owner_and_demo(api):
     client, db, identity, group, _ = api
     goal_users = {goal["username"] for goal in client.get(f"/teacher/groups/{group.id}/goals").json()}
     assert goal_users == {"alice"}
-    rows = client.get(f"/teacher/groups/{group.id}/orientation-recommendations").json()
-    assert [row["username"] for row in rows] == ["alice"]
 
 
 def test_admin_log_stats_and_export_skip_practice_and_demo_turns(api):
