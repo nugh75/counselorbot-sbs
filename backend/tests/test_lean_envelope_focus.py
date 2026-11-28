@@ -24,9 +24,6 @@ from backend.prompt_contract import (
     SELF_QUESTIONING_SENTINEL,
     OBJECTIVE_FOCUS_SENTINEL,
     turn_contract,
-    _facilitation_contract,
-    _self_questioning_contract,
-    _objective_focus_contract,
 )
 from backend.tests.test_smoke import _TestSession, _ensure_guided_steps
 from backend.tests.artifact_database import artifact_session
@@ -171,12 +168,16 @@ def test_absence_of_site_guide_rag_chunks_in_guided_chats(runtime_db, monkeypatc
 
 def test_format_rule_in_interviews_and_guided_contracts():
     # #750 (A01): the format chosen in the chat wins; without it, prose.
+    # #57: the rule is stated once, in the assembled turn contract.
     texts = (
         turn_contract(language="it", questionnaire_type="QPCS", phase="qpcs-area1", advice_allowed=False),
-        _facilitation_contract("area"),
-        _self_questioning_contract("area"),
-        _objective_focus_contract("OBIETTIVO_STUDIO", "definition"),
+        turn_contract(language="it", questionnaire_type="QSA", phase="sl-elaboration",
+                      advice_allowed=False, reflection_stage="area", facilitation_contract_enabled=True),
+        turn_contract(language="it", questionnaire_type="QSA", phase="sl-elaboration",
+                      advice_allowed=False, reflection_stage="area", facilitation_contract_enabled=False),
+        turn_contract(language="it", questionnaire_type="OBIETTIVO_STUDIO", phase="obbstudio-partenza",
+                      advice_allowed=False, objective_stage="definition"),
     )
     for text in texts:
-        assert FORMAT_RULE in text
+        assert text.count(FORMAT_RULE) == 1
         assert "Never use bullet points" not in text

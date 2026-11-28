@@ -137,7 +137,7 @@ def test_missing_step_marker_only_on_a_closing_reply():
 def test_plan_records_ids_and_hashes_never_text():
     configs = _configs()
     factor = configs["prompt_factor"]
-    envelope = factor + "\n\n[TURN CONTRACT]\nAsk at most ONE focused question, then wait."
+    envelope = factor + "\n\n[TURN CONTRACT]\nAt most ONE open question per turn."
     plan = prompt_usage.plan_turn("guided", envelope, configs, instrument="QSA", step="sl-social", language="it",
                                   always=("prompt_factor",))
     assert plan.prompts["config:prompt_factor"] == prompt_usage._hash(factor)
