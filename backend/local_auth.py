@@ -21,6 +21,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from . import database, models
+from .install_profile import school_server
 from .request_origin import request_origin
 
 COOKIE_NAME = "cb_session"
@@ -28,7 +29,8 @@ TEACHER_LINK_TTL_SECONDS = 60
 SESSION_TTL = {"teacher": timedelta(days=30), "student": timedelta(days=180)}
 LAST_SEEN_INTERVAL = timedelta(hours=1)
 TEACHER_USERNAME = "docente"
-TEACHER_GROUPS = ["docenti", "admins"]
+TEACHER_GROUP = "docenti"
+ADMIN_GROUP = "admins"
 
 # Link monouso del docente: hash -> scadenza (time.monotonic). In memoria, come
 # i contatori di ADR-0002 §4.3: un solo worker, si azzerano al riavvio.
@@ -64,13 +66,15 @@ def consume_teacher_link(token: str) -> bool:
     return expires is not None and expires > time.monotonic()
 
 
-def create_session(db: Session, username: str, kind: str, device_label: Optional[str] = None) -> str:
+def create_session(db: Session, username: str, kind: str, device_label: Optional[str] = None,
+                   is_admin: bool = False) -> str:
     token = secrets.token_urlsafe(32)
     now = _now()
     db.add(models.LocalSession(
         token_hash=_hash(token),
         username=username,
         kind=kind,
+        is_admin=bool(is_admin) if kind == "teacher" else False,
         device_label=device_label,
         created_at=now,
         last_seen_at=now,
@@ -93,14 +97,22 @@ def set_session_cookie(response: Response, token: str, kind: str, is_local: bool
     )
 
 
+def _teacher_is_admin(row: models.LocalSession) -> bool:
+    # Sul PC del docente il docente e' admin (ADR-0002 §3.3); il default resta
+    # invariato. Sul server di scuola l'admin d'istituto e' distinto (#208): solo
+    # la sessione marcata admin lo e', le sessioni docente no.
+    return (not school_server()) or bool(row.is_admin)
+
+
 def _identity(row: models.LocalSession, student: Optional[models.LocalStudent] = None) -> dict:
     if row.kind == "teacher":
+        is_admin = _teacher_is_admin(row)
         return {
             "email": "",
-            "username": TEACHER_USERNAME,
+            "username": row.username or TEACHER_USERNAME,
             "name": "Docente",
-            "groups": list(TEACHER_GROUPS),
-            "is_admin": True,
+            "groups": [TEACHER_GROUP] + ([ADMIN_GROUP] if is_admin else []),
+            "is_admin": is_admin,
             "is_researcher": False,
             "authenticated": True,
         }
