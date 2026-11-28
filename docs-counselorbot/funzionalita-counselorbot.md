@@ -1,6 +1,6 @@
 # CounselorBot: funzionalità e interfaccia attuali
 
-Aggiornato: 26 ottobre 2026. Questo è il riferimento operativo dell’Assistente
+Aggiornato: 28 novembre 2026. Questo è il riferimento operativo dell’Assistente
 CounselorBot e della Bussola. Descrive funzioni effettivamente disponibili; la
 visibilità può dipendere dal ruolo, dalla lingua e dalla configurazione. Non è
 un elenco di azioni che l’assistente può eseguire al posto della persona.
@@ -38,7 +38,15 @@ rigenerazione del codice personale in `/docente/dispositivi`. Se il tunnel non
 ha un indirizzo pubblico, il link generato viene segnalato e va rigenerato.
 Sul PC il docente è amministratore; l'amministrazione
 risponde solo dal PC, mai dal tunnel (i controlli del profilo docente sono
-caricati solo quando servono, così il forum resta isolato). Prompt Lab, Telegram, l'assistente
+caricati solo quando servono, così il forum resta isolato). I profili di
+installazione (`COUNSELORBOT_PROFILE`) separano i ruoli: sul PC del docente il
+docente è admin; sul profilo **server di scuola** (`school-server`) il docente
+non è admin e l'admin d'istituto è un ruolo distinto, con il fornitore
+«istituto» e la creazione del primo admin in #209/#212. Sulla Console/ai4auth
+l'admin resta separato da docente e studente: le rotte admin rispondono 403 a
+docente e studente e la voce Amministrazione non compare. La matrice è in
+[Profili di installazione e ruoli admin](../docs/operations/installation-profiles.md).
+Prompt Lab, Telegram, l'assistente
 ChatGPT, le voci Piper e la sincronizzazione con Console non sono disponibili
 nell'app. Gli installer desktop vengono distribuiti nelle Release GitHub.
 Le chiamate API generali del frontend ora scelgono il backend a ogni richiesta,
