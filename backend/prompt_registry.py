@@ -341,7 +341,7 @@ _CODE_ENTRIES = (
         id="code:turn_contract", kind="code", key="turn_contract", consumer="backend.prompt_contract:turn_contract",
         surfaces=_GUIDED, order=ORDER_CONTRACT, marker="[TURN CONTRACT]", level=LEVEL_FIRST,
         rules=(
-            _q(0, 1, "Ask at most ONE focused question, then wait."),
+            _q(0, 1, "At most ONE open question per turn."),
             _r("strategies", "none", "Introduce no new practical action in this turn."),
             _r("strategies", "certified_or_approved", "Offer new practical actions only from the certified candidates supplied for this turn or, when "),
             _r("step_marker", "forbidden", "Use no [[AVANZA_STEP]] marker or fixed sequence."),
