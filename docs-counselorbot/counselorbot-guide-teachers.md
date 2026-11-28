@@ -122,6 +122,23 @@ second look and what to try next time, followed by a final summary. The person
 reviews, edits and explicitly saves the resulting Timeline milestone draft. This is distinct
 from adding an event to the personal calendar or sharing a teacher-assignment response.
 
+## «Pensare il futuro» (FUTURO)
+
+**FUTURO — Pensare il futuro / Thinking about the future** is the guided path
+that replaces the old orientation recommendation. It is a maieutic conversation in
+seven steps: agreement, what lights me up, how I look at the future, do I recognise
+myself?, the world I would like, three possible futures and a first step. There are
+no scores, labels or diagnoses, and every choice is reversible. Age and school,
+when the person gives them in the agreement, calibrate the language; questionnaire
+results remain implicit background and are not summarised again.
+
+At step 3 the model proposes private strength cards and at step 5 three private
+narrative scenarios; the person chooses and edits them. At step 6 the chat
+**proposes** saving the first step as a personal goal, but nothing is written
+without the person's explicit action. The descriptive reading «Come pensa il
+futuro» is visible to the student and to the class teachers, with verified quotes;
+both can add append-only notes. See `docs/operations/pensare-il-futuro.md`.
+
 ## Administration console
 
 Administrators configure technical features in the administration console.
