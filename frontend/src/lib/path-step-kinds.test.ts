@@ -23,6 +23,6 @@ test('six step kinds, meetings not yet in templates, older questionnaire tools r
 test('guided paths: enabled catalog rows plus built-in ones without a row', () => {
     const tools = [{ ...row('SAVICKAS', 'instrument', 'guided'), enabled: false }, { ...row('QSA', 'instrument', 'guided'), enabled: true },
         { ...row('tavolo', 'personal', 'personal'), enabled: true }];
-    assert.deepEqual(guidedChatKeys(tools), ['EVENTO_STUDIO', 'EVENTO_PROFESSIONALE', 'OBIETTIVO_STUDIO', 'IDEA']);
-    assert.deepEqual(guidedChatKeys([]).length, 5);
+    assert.deepEqual(guidedChatKeys(tools), ['EVENTO_STUDIO', 'EVENTO_PROFESSIONALE', 'FUTURO', 'OBIETTIVO_STUDIO', 'IDEA']);
+    assert.deepEqual(guidedChatKeys([]).length, 6);
 });

@@ -19,7 +19,7 @@ from datetime import date
 
 logger = logging.getLogger(__name__)
 
-GOAL_INSTRUMENTS = ("OBIETTIVO_STUDIO", "OBIETTIVO_DOCENZA")
+GOAL_INSTRUMENTS = ("OBIETTIVO_STUDIO", "OBIETTIVO_DOCENZA", "FUTURO")
 MAX_TEXT = 1500
 MAX_TITLE = 160
 
@@ -35,6 +35,7 @@ _PLAN = {
     "OBIETTIVO_STUDIO": "the first steps and the if-then plan as agreed",
     "OBIETTIVO_DOCENZA": ("the class activities as agreed, and the proof with its criterion and check "
                           "moment if one was chosen"),
+    "FUTURO": "the small first step as agreed: what to try, with whom and when, in about two weeks",
 }
 
 _DIRECTIVE = (

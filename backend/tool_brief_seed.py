@@ -192,6 +192,23 @@ TOOL_BRIEFS: dict[str, str] = {
         "anyone, and does not set the teacher's own personal learning objective (that is "
         "OBIETTIVO_STUDIO)."
     ),
+    "FUTURO": (
+        "WHAT IT LOOKS AT — How a person thinks about the future: what lights them up outside school, "
+        "how they look at the future, which strengths they recognise, the world they would like, the "
+        "futures they can imagine and one small first step. Questionnaire results, when present, remain "
+        "implicit background and are never summarised again.\n"
+        "WHAT YOU GET — A guided path in seven steps (agreement, what lights me up, how I look at the "
+        "future, do I recognise myself?, the world I would like, three possible futures, a first step) "
+        "with strength cards and three narrative scenarios the person can choose and change. No score, "
+        "no label, no diagnosis. At the end the first step can become a personal goal only if the person "
+        "chooses to save it.\n"
+        "WHEN IT IS THE RIGHT MOMENT — When a student or a person is unsure about the future, wants to "
+        "connect what they care about to concrete possibilities, or needs to explore direction without "
+        "pressure; suitable for orientation and for the teacher's guidance document.\n"
+        "WHAT IT DOES NOT DO — It does not measure career adaptability (that is QAP), build one precise "
+        "learning objective (that is OBIETTIVO_STUDIO), tell the whole career story (that is SAVICKAS) "
+        "or assess anyone else involved: other people are named by role only."
+    ),
     "IDEA": (
         "WHAT IT LOOKS AT — One idea, decision or project the student already carries, and works to "
         "bring it into focus: what it actually is, what it depends on, what is missing, what the "

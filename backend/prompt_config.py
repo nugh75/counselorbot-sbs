@@ -290,6 +290,27 @@ DEFAULT_GUIDED_TEXT_EVENTO_PROFESSIONALE_CONCLUSION = (
     "Continua per scegliere il prossimo passaggio."
 )
 
+# --- Pensare il futuro (FUTURO) ---
+# Un solo percorso guidato in sette passi (0 Patto ... 6 Un primo passo). Il
+# passo 3 propone card private di punti di forza, il passo 5 tre scenari, il
+# passo 6 una bozza di obiettivo: i testi di fabbrica vivono in backend/prompts/.
+DEFAULT_SYSTEM_PROMPT_FUTURO_INTERVIEW = _text("default_system_prompt_futuro_interview")
+
+DEFAULT_SYSTEM_PROMPT_FUTURO_SUMMARY = _text("default_system_prompt_futuro_summary")
+
+META_FUTURO_FUTURE_THINKING = _text("meta_futuro_future_thinking")
+
+DEFAULT_GUIDED_TEXT_FUTURO_QUESTIONS_INTRO = (
+    "Abbiamo attraversato insieme il percorso sul tuo modo di pensare il futuro. "
+    "Ora puoi chiedere chiarimenti sulla sintesi o approfondire il primo passo che hai scelto."
+)
+
+DEFAULT_GUIDED_TEXT_FUTURO_CONCLUSION = (
+    "Hai completato il percorso «Pensare il futuro». "
+    "Puoi salvare il primo passo tra i tuoi obiettivi personali e riprenderlo quando vuoi. "
+    "Continua per scegliere il prossimo passaggio."
+)
+
 
 # --- Obiettivo di apprendimento (OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA) ---
 # Due strumenti con lo stesso percorso: cambia solo se l'obiettivo è quello di
@@ -549,6 +570,18 @@ SYSTEM_PROMPT_DEFINITIONS: List[Dict[str, str]] = [
         "label": "Prompt Evento significativo Sintesi Finale",
         "description": "Prompt di sistema per la sintesi finale dei percorsi Evento significativo",
         "default": DEFAULT_SYSTEM_PROMPT_EVENTO_SUMMARY,
+    },
+    {
+        "key": "prompt_futuro_interview",
+        "label": "Prompt Pensare il futuro Conversazione",
+        "description": "Prompt di sistema per la conduzione del percorso Pensare il futuro",
+        "default": DEFAULT_SYSTEM_PROMPT_FUTURO_INTERVIEW,
+    },
+    {
+        "key": "prompt_futuro_summary",
+        "label": "Prompt Pensare il futuro Sintesi Finale",
+        "description": "Prompt di sistema per la sintesi finale del percorso Pensare il futuro",
+        "default": DEFAULT_SYSTEM_PROMPT_FUTURO_SUMMARY,
     },
     {
         "key": "prompt_obiettivo_interview",
@@ -1179,6 +1212,18 @@ GUIDED_STATIC_TEXT_DEFINITIONS: List[Dict[str, str]] = [
         "default": DEFAULT_GUIDED_TEXT_EVENTO_PROFESSIONALE_CONCLUSION,
     },
     {
+        "key": "text_futuro_questions_intro",
+        "label": "Pensare il futuro - Messaggio intro fase Domande",
+        "description": "Messaggio introduttivo della fase domande per FUTURO",
+        "default": DEFAULT_GUIDED_TEXT_FUTURO_QUESTIONS_INTRO,
+    },
+    {
+        "key": "text_futuro_conclusion",
+        "label": "Pensare il futuro - Messaggio Conclusione",
+        "description": "Messaggio statico finale della guided chat FUTURO",
+        "default": DEFAULT_GUIDED_TEXT_FUTURO_CONCLUSION,
+    },
+    {
         "key": "text_obbstudio_questions_intro",
         "label": "Obiettivo di apprendimento - Messaggio intro fase Domande",
         "description": "Messaggio introduttivo della fase domande per OBIETTIVO_STUDIO",
@@ -1276,6 +1321,8 @@ MODE_TO_SYSTEM_PROMPT_KEY: Dict[str, str] = {
     "qpcs-factor": "prompt_qpcs_factor",
     "evento-interview": "prompt_evento_interview",
     "evento-summary": "prompt_evento_summary",
+    "futuro-interview": "prompt_futuro_interview",
+    "futuro-summary": "prompt_futuro_summary",
     "obiettivo-interview": "prompt_obiettivo_interview",
     "obiettivo-summary": "prompt_obiettivo_summary",
     "qpcc-factor": "prompt_qpcc_factor",
@@ -1373,6 +1420,12 @@ META_SYSTEM_PROMPT_DEFINITIONS: List[Dict[str, str]] = [
         "label": "Meta system prompt Evento significativo professionale",
         "description": "Contesto aggiuntivo iniettato come [META SYSTEM PROMPT] per lo strumento EVENTO_PROFESSIONALE",
         "default": META_EVENTO_REFLECTIVE_PRACTICE,
+    },
+    {
+        "key": "prompt_meta_FUTURO",
+        "label": "Meta system prompt Pensare il futuro",
+        "description": "Contesto aggiuntivo iniettato come [META SYSTEM PROMPT] per lo strumento FUTURO",
+        "default": META_FUTURO_FUTURE_THINKING,
     },
     {
         "key": "prompt_meta_QPCS",
@@ -2206,6 +2259,47 @@ def _evento_guided_steps(questionnaire_type: str) -> List[Dict]:
 DEFAULT_EVENTO_STUDIO_GUIDED_STEPS: List[Dict] = _evento_guided_steps("EVENTO_STUDIO")
 
 DEFAULT_EVENTO_PROFESSIONALE_GUIDED_STEPS: List[Dict] = _evento_guided_steps("EVENTO_PROFESSIONALE")
+
+
+# --- Default Pensare il futuro guided steps (seeded into guided_steps table) ---
+_FUTURO_STEP_FILES = {
+    "patto": "futuro_step_patto",
+    "accende": "futuro_step_accende",
+    "sguardo": "futuro_step_sguardo",
+    "riconosco": "futuro_step_riconosco",
+    "mondo": "futuro_step_mondo",
+    "scenari": "futuro_step_scenari",
+    "passo": "futuro_step_passo",
+}
+
+# (suffisso id, ordine, etichetta, modo, colore)
+_FUTURO_STEP_SPECS = (
+    ("patto", 0, "0. Patto", "futuro-interview", "cyan"),
+    ("accende", 1, "1. Cosa mi accende", "futuro-interview", "blue"),
+    ("sguardo", 2, "2. Come guardo il futuro", "futuro-interview", "indigo"),
+    ("riconosco", 3, "3. Mi riconosco?", "futuro-interview", "green"),
+    ("mondo", 4, "4. Il mondo che vorrei", "futuro-interview", "amber"),
+    ("scenari", 5, "5. Tre futuri possibili", "futuro-interview", "purple"),
+    ("passo", 6, "6. Un primo passo", "futuro-summary", "rose"),
+)
+
+
+def _futuro_guided_steps() -> List[Dict]:
+    return [
+        {
+            "id": f"futuro-{suffix}",
+            "sort_order": sort_order,
+            "label": label,
+            "prompt": _text(_FUTURO_STEP_FILES[suffix]),
+            "system_prompt_mode": mode,
+            "color_theme": color,
+            "questionnaire_type": "FUTURO",
+        }
+        for suffix, sort_order, label, mode, color in _FUTURO_STEP_SPECS
+    ]
+
+
+DEFAULT_FUTURO_GUIDED_STEPS: List[Dict] = _futuro_guided_steps()
 
 
 # --- Default Obiettivo di apprendimento guided steps (seeded into guided_steps table) ---

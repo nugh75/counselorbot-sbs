@@ -385,6 +385,41 @@ for _prefix in ("evstudio", "evprof"):
         STEP_LABEL_I18N[f"{_prefix}-{_suffix}"] = dict(_labels)
 
 
+# --- FUTURO: «Pensare il futuro», sette passi ---
+_FUTURO_STEP_LABELS: Dict[str, Dict[str, str]] = {
+    "patto": {
+        "en": "0. Agreement", "es": "0. Pacto", "fr": "0. Pacte",
+        "de": "0. Vereinbarung", "sv": "0. Överenskommelse",
+    },
+    "accende": {
+        "en": "1. What lights me up", "es": "1. Lo que me enciende", "fr": "1. Ce qui m’anime",
+        "de": "1. Was mich begeistert", "sv": "1. Det som tänder mig",
+    },
+    "sguardo": {
+        "en": "2. How I look at the future", "es": "2. Cómo miro el futuro", "fr": "2. Comment je regarde l’avenir",
+        "de": "2. Wie ich auf die Zukunft schaue", "sv": "2. Hur jag ser på framtiden",
+    },
+    "riconosco": {
+        "en": "3. Do I recognise myself?", "es": "3. ¿Me reconozco?", "fr": "3. Est-ce que je me reconnais ?",
+        "de": "3. Erkenne ich mich wieder?", "sv": "3. Känner jag igen mig?",
+    },
+    "mondo": {
+        "en": "4. The world I would like", "es": "4. El mundo que querría", "fr": "4. Le monde que je voudrais",
+        "de": "4. Die Welt, die ich mir wünsche", "sv": "4. Världen jag skulle vilja ha",
+    },
+    "scenari": {
+        "en": "5. Three possible futures", "es": "5. Tres futuros posibles", "fr": "5. Trois avenirs possibles",
+        "de": "5. Drei mögliche Zukünfte", "sv": "5. Tre möjliga framtider",
+    },
+    "passo": {
+        "en": "6. A first step", "es": "6. Un primer paso", "fr": "6. Un premier pas",
+        "de": "6. Ein erster Schritt", "sv": "6. Ett första steg",
+    },
+}
+for _suffix, _labels in _FUTURO_STEP_LABELS.items():
+    STEP_LABEL_I18N[f"futuro-{_suffix}"] = dict(_labels)
+
+
 # --- OBIETTIVO_STUDIO / OBIETTIVO_DOCENZA: fasi d'azione, per strumento ---
 # Studio parla in prima persona, Docenza dei destinatari: le etichette vivono in
 # obiettivo_layout insieme alla lettura delle etichette di fabbrica precedenti.

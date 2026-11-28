@@ -14,6 +14,7 @@ const INTERVIEW_PATHS: Readonly<Record<string, InterviewPath>> = {
     QAP: { agreementStepId: 'qap-intro', finalStepId: 'qap-sintesi' },
     EVENTO_STUDIO: { agreementStepId: 'evstudio-patto', finalStepId: 'evstudio-final' },
     EVENTO_PROFESSIONALE: { agreementStepId: 'evprof-patto', finalStepId: 'evprof-final' },
+    FUTURO: { agreementStepId: 'futuro-patto', finalStepId: 'futuro-passo' },
     // Obiettivi: presentazione e accordo sono un unico passaggio iniziale.
     OBIETTIVO_STUDIO: { agreementStepId: 'obbstudio-intro', finalStepId: 'obbstudio-final' },
     OBIETTIVO_DOCENZA: { agreementStepId: 'obbdocenza-intro', finalStepId: 'obbdocenza-final' },

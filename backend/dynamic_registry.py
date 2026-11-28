@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 # Set storici di ripiego per garantire assoluta backward-compatibility
 HISTORIC_INSTRUMENT_CODES: frozenset[str] = frozenset({
     "QSA", "QSAr", "ZTPI", "SAVICKAS", "QPCS", "QPCC", "QAP", "IDEA",
-    "EVENTO_STUDIO", "EVENTO_PROFESSIONALE", "OBIETTIVO_STUDIO", "OBIETTIVO_DOCENZA",
+    "EVENTO_STUDIO", "EVENTO_PROFESSIONALE", "FUTURO", "OBIETTIVO_STUDIO", "OBIETTIVO_DOCENZA",
 })
 
 # Cache in-memory

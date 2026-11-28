@@ -50,7 +50,7 @@ logger = logging.getLogger(__name__)
 # I percorsi Obiettivo restano fuori: la sintesi precompila gli obiettivi.
 HISTORIC_SURVEY_TYPES = (
     "QSA", "QSAr", "ZTPI", "SAVICKAS", "QPCS", "QPCC", "QAP", "RIASEC", "IDEA",
-    "EVENTO_STUDIO", "EVENTO_PROFESSIONALE",
+    "EVENTO_STUDIO", "EVENTO_PROFESSIONALE", "FUTURO",
 )
 INSTRUMENT_TYPES = DynamicInstrumentSet(HISTORIC_SURVEY_TYPES)
 
@@ -719,6 +719,7 @@ def _final_step_summary(
         "IDEA": "idea-synthesis",
         "EVENTO_STUDIO": "evstudio-final",
         "EVENTO_PROFESSIONALE": "evprof-final",
+        "FUTURO": "futuro-passo",
         "OBIETTIVO_STUDIO": "obbstudio-final",
         "OBIETTIVO_DOCENZA": "obbdocenza-final",
     }

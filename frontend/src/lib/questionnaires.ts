@@ -16,6 +16,7 @@ export type QuestionnaireType =
     | 'SAVICKAS'
     | 'EVENTO_STUDIO'
     | 'EVENTO_PROFESSIONALE'
+    | 'FUTURO'
     | 'OBIETTIVO_STUDIO'
     | 'OBIETTIVO_DOCENZA'
     | 'IDEA'
@@ -213,6 +214,18 @@ export const QUESTIONNAIRES: Record<QuestionnaireType, QuestionnaireConfig> = {
         invertedFactors: [],
         color: 'bg-chart-2',
         icon: 'briefcase',
+        agentOnly: true,
+    },
+    FUTURO: {
+        id: 'FUTURO',
+        name: 'Pensare il futuro',
+        fullName: 'Pensare il futuro',
+        description: 'Percorso guidato per riflettere su come guardi il futuro: ciò che ti accende, il tuo sguardo, i punti di forza, il mondo che vorresti, tre futuri possibili e un primo passo',
+        factorPrefix: [],
+        factors: [],
+        invertedFactors: [],
+        color: 'bg-chart-accent',
+        icon: 'compass',
         agentOnly: true,
     },
     OBIETTIVO_STUDIO: {
