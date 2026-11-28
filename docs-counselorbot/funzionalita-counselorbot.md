@@ -4125,6 +4125,20 @@ un prompt di 1° livello richiede una doppia conferma con avviso esplicito sulle
 conseguenze (`confirm_first_level`). Nessuna modifica ai dati o alla Guida
 interfaccia.
 
+### Regole comuni dei prompt in una sola sede (#57)
+
+Le regole valide in ogni turno (una sola domanda, formato visibile, spiegazioni
+solo su richiesta, niente teorie non richieste, niente disclaimer difensivi)
+vivono una sola volta nel contratto di turno. I contratti di fase — facilitazione
+metacognitiva, auto-interrogazione, obiettivo — e la chat libera non le ripetono
+più: aggiungono solo ciò che è specifico della fase. Gli step conservano
+obiettivi, domande, fattori e vincoli propri. L'effetto visibile è solo nella
+**Salute dei prompt**: il testo di fabbrica della chat libera cambia e, sulle
+istanze che lo avevano personalizzato, compare come proposta #776 da accettare,
+ignorare o unire; i prompt mai personalizzati si aggiornano da soli. Il confronto
+statico prima/dopo di token e istruzioni è in
+[`docs/prompting/shared-directives-57.md`](../prompting/shared-directives-57.md).
+
 ### Modalità maintainer per promozione a testo di fabbrica (#777)
 
 Sulle sole istanze configurate esplicitamente come istanza maintainer

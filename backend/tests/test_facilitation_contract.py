@@ -91,14 +91,20 @@ def test_facilitation_contract_pedagogical_invariants_across_stages():
         assert "metacognitive facilitator" in contract.lower()
         assert "interrogate and reinterpret their own experience" in contract.lower()
 
-        # No ceremonial pleasantries, therapeutic clichés or meta-disclaimers
+        # No ceremonial pleasantries or therapeutic clichés.
         assert "never use ceremonial pleasantries" in contract.lower()
         assert "thank you for sharing" in contract.lower()
         assert "sure." in contract.lower()
-        assert "it is a hypothesis, not a truth" in contract.lower()
-        assert "without judgement" in contract.lower()
-        assert "this is not a diagnosis" in contract.lower()
         assert "step 0" in contract.lower()
+
+        # Meta-disclaimers are stated once, in the shared turn contract (#57).
+        assembled = turn_contract(
+            language="it", questionnaire_type="QSA", phase="cognitive", advice_allowed=False,
+            reflection_stage=stage, facilitation_contract_enabled=True,
+        )
+        assert "it is a hypothesis, not a truth" in assembled.lower()
+        assert "without judgement" in assembled.lower()
+        assert "this is not a diagnosis" in assembled.lower()
 
         # Never force insight
         assert "never force an insight" in contract.lower()

@@ -10,9 +10,7 @@ from pathlib import Path
 from backend import prompt_config
 from backend.chat_preferences import apply_response_format
 from backend.prompt_contract import (
-    _facilitation_contract,
     _objective_focus_contract,
-    _self_questioning_contract,
     turn_contract,
 )
 from backend.qsa_essential import OBBDOCENZA_PHASES, OBBSTUDIO_PHASES, QSA_PHASES, directive
@@ -38,15 +36,18 @@ def test_an_offered_action_takes_the_single_question():
 
 
 def test_the_chosen_format_wins_over_the_prose_default():
+    # #57: the format rule lives once, in the turn contract; the phase contracts
+    # add no duplicate copy of it.
     texts = (
         _contract(advice_allowed=False),
-        _facilitation_contract("area"),
-        _self_questioning_contract("area"),
-        _objective_focus_contract("OBIETTIVO_STUDIO", "definition"),
+        _contract(advice_allowed=False, reflection_stage="area", facilitation_contract_enabled=True),
+        _contract(advice_allowed=False, reflection_stage="area", facilitation_contract_enabled=False),
+        turn_contract(language="it", questionnaire_type="OBIETTIVO_STUDIO", phase="obbstudio-partenza",
+                      advice_allowed=False, objective_stage="definition"),
     )
     for text in texts:
         assert "Never use bullet points" not in text
-        assert "[VISIBLE RESPONSE FORMAT]" in text
+        assert text.count("[VISIBLE RESPONSE FORMAT]") == 1
         assert "the IDEA final plan stays numbered" in text
 
 

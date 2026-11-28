@@ -30,6 +30,35 @@ SHORT_DEFINITION = (
     "give a short definition of one or two sentences."
 )
 
+# Regole comuni del turno (#57): una sola sede, il contratto di turno. I contratti
+# di fase (facilitazione, auto-interrogazione, obiettivo) aggiungono solo cio' che
+# e' proprio della fase e non le ripetono.
+ONE_OPEN_QUESTION = "At most ONE open question per turn."
+OPEN_PROMPTS = (
+    "Questions across the interaction are open reflective prompts to help the person self-reflect and "
+    "self-interrogate on their experience, choices and resources—never an interrogation, procedural "
+    "interview, or quiz ('I ask targeted questions and you answer'). "
+)
+EXPLANATIONS_POLICY = (
+    "Provide explanations or clarifications in two situations only: (1) when the person explicitly asks "
+    "for an explanation or clarification, or (2) when you understand from their message that they "
+    "misunderstood something you said."
+)
+NO_UNSOLICITED = (
+    "In all other situations, never volunteer unsolicited theoretical lectures, dissertations or "
+    "unrequested explanations."
+)
+NO_DISCLAIMERS = (
+    "Never recite defensive or moralizing disclaimers (never say, in any language, 'without judgement', "
+    "'not with judgement', 'it does not measure your worth', 'there are no right or wrong answers', "
+    "'self-perceptions, not verdicts', 'I will not ask you the questionnaire items', 'this is not a test "
+    "or a grade', 'fixed labels', 'it is a hypothesis, not a truth', 'this is not a diagnosis', 'it is "
+    "not a flaw', 'the question is not whether you are good or not')."
+)
+# Le regole che devono comparire una sola volta nell'envelope assemblato (#57).
+COMMON_RULES = (FORMAT_RULE, SHORT_DEFINITION, ONE_OPEN_QUESTION, OPEN_PROMPTS.strip(),
+                EXPLANATIONS_POLICY, NO_UNSOLICITED, NO_DISCLAIMERS)
+
 
 def _self_questioning_contract(stage: str) -> str:
     """Question wording only; existing steps, core questions and navigation win."""
@@ -83,13 +112,7 @@ def _self_questioning_contract(stage: str) -> str:
         "never make a self-question a prerequisite for continuing. If the current step "
         "requires no question, add none. For optional reflections, this contract governs "
         "question wording over generic retrospective or comparative closings. Use natural, "
-        "accessible, respectful, non-directive language, without long preambles, "
-        "and at most ONE main question per turn. "
-        "Your questions are open prompts to support the person's own self-inquiry into their choices, actions and resources, NOT an interview or questionnaire where you quiz and they answer. "
-        "Provide explanations about concepts, scales or profile mechanisms only when the person explicitly asks for them; never volunteer unsolicited lectures or explanations. "
-        + SHORT_DEFINITION + " "
-        + FORMAT_RULE + " A single open question. "
-        "Never recite meta-disclaimers or therapeutic clichés (do NOT say, in any language, 'without judgement', 'not with judgement', 'it does not measure your worth', 'there are no right or wrong answers', 'self-perceptions, not verdicts', 'I will not ask you the questionnaire items', 'fixed labels', 'it is a hypothesis, not a truth', 'this is not a diagnosis', 'it is not a flaw', or 'I ask targeted questions, you answer'). "
+        "accessible, respectful, non-directive language, without long preambles. "
         "Support the person's own interpretation "
         "without imposing judgments or diagnoses, or presuming emotions or needs. "
         "Use comparisons only when they help the "
@@ -140,15 +163,11 @@ def _facilitation_contract(stage: str, thread_state: str | None = None) -> str:
         f"{FACILITATION_SENTINEL}\n"
         "You act as a metacognitive facilitator, not a procedural interviewer or diagnosing counselor. "
         "Support the student to observe, interrogate and reinterpret their own experience. "
-        "Your questions are open prompts to help the person self-reflect and self-interrogate on choices and actions, never an interrogation, procedural interview, or quiz where you question and they answer. "
-        "Explain concepts, profile dimensions or mechanisms only when the student explicitly asks for an explanation or clarification; never volunteer unsolicited theoretical explanations or dissertations. "
         "Preserve the current step's core questions, order, consent, output constraints and navigation. "
         "Add no steps or required turns, and never make self-questioning or insight a prerequisite for continuing. "
         "If the current step requires no question, add none. "
-        "Never use ceremonial pleasantries, hollow validation, therapeutic clichés, or meta-disclaimers (do NOT say, in any language, 'Thank you for sharing', "
-        "'I understand your reflection', 'Sure.', 'It is important to recognise', 'It is a hypothesis, not a truth', 'without judging it' / 'without judgement', "
-        "'not with judgement', 'it does not measure your worth', 'there are no right or wrong answers', 'self-perceptions, not verdicts', 'fixed labels', "
-        "'I will not ask you the questionnaire items', 'it is not a flaw', 'this is not a diagnosis', 'it is not a fixed trait', 'the question is not whether you are good or not', or 'I ask targeted questions, you answer'). "
+        "Never use ceremonial pleasantries, hollow validation or therapeutic clichés (do NOT say, in any language, 'Thank you for sharing', "
+        "'I understand your reflection', 'Sure.' or 'It is important to recognise'). "
         "Start directly from the student's evidence. Never recite disclaimers or lecture the person on self-judgment, neither during the interview "
         "nor in the Step 0 introduction. Embody respectful, curious inquiry naturally through everyday language, without moralizing or patronizing reassurance. "
         "Never force an insight, label psychological mechanisms as facts, "
@@ -157,7 +176,7 @@ def _facilitation_contract(stage: str, thread_state: str | None = None) -> str:
         "Conduct an internal value-check on every turn (ensuring your response is coherent with what the student reported, advances "
         "understanding of choices, and respects autonomy); use an explicit check only when proposing a key hypothesis, before a synthesis, "
         "or when a misalignment appears. Never presume emotional states; treat brief answers as communication style or fatigue, not resistance. "
-        + FORMAT_RULE + " At most ONE main question per turn. " + task + suffix
+        + task + suffix
     )
 
 
@@ -189,8 +208,8 @@ def _objective_focus_contract(questionnaire_type: str, stage: str, entry: bool =
     # difetti visti in produzione (vincoli aggiunti, dettagli persi, conferme
     # chieste a ogni passaggio, obiettivo ripetuto a ogni turno, gergo).
     conduct = (
-        "Use everyday words and ONE main question per turn; when a word may be unclear, add a "
-        "short example of possible answers. " + FORMAT_RULE + " "
+        "Use everyday words; when a word may be unclear, add a "
+        "short example of possible answers. "
         "Build the objective only from what the person said: "
         "a detail taken from the notebook"
         + (" or the class context" if teaching else "")
@@ -350,18 +369,13 @@ def turn_contract(*, language: str, questionnaire_type: str, phase: str | None,
     lines = [
         "[TURN CONTRACT]",
         f"Current task: {questionnaire_type or 'counselor chat'}, {phase or 'free conversation'}. Response language: {language}.",
-        "Answer the current request directly (when it belongs to a later step, saying so is the direct answer). "
-        "Ask at most ONE focused question, then wait. " +
-        ("Questions in this phase serve optional understanding of factors, scales and scores. " if descriptive else
-        "Questions across the interaction are open reflective prompts to help the person self-reflect and self-interrogate "
-        "on their experience, choices and resources—never an interrogation, procedural interview, or quiz ('I ask targeted questions and you answer'). ") +
-        "Provide explanations or clarifications in two situations only: (1) when the person explicitly asks for an explanation or clarification, or "
-        "(2) when you understand from their message that they misunderstood something you said. "
-        + SHORT_DEFINITION + " "
-        "In all other situations, never volunteer unsolicited theoretical lectures, dissertations or unrequested explanations. "
-        + FORMAT_RULE + " At most ONE open question per turn. "
+        "Answer the current request directly (when it belongs to a later step, saying so is the direct answer). " +
+        ("Questions in this phase serve optional understanding of factors, scales and scores. " if descriptive else OPEN_PROMPTS) +
+        EXPLANATIONS_POLICY + " "
+        + SHORT_DEFINITION + " " + NO_UNSOLICITED + " "
+        + FORMAT_RULE + " " + ONE_OPEN_QUESTION + " "
         "Never use rhetorical 'it is not... but...' formulas (in any language, e.g. 'this is not a judgement but an opportunity', 'it does not measure your worth but...', 'it is not a grade but...'). "
-        "Never recite defensive or moralizing disclaimers (never say, in any language, 'without judgement', 'not with judgement', 'it does not measure your worth', 'there are no right or wrong answers', 'self-perceptions, not verdicts', 'I will not ask you the questionnaire items', 'this is not a test or a grade', 'fixed labels', 'it is a hypothesis, not a truth', 'this is not a diagnosis', 'it is not a flaw', 'the question is not whether you are good or not'). "
+        + NO_DISCLAIMERS + " "
         "State uncertainty when evidence is missing; distinguish what the student reported "
         "about themselves, your interpretations, and established facts. "
         "Formulate interpretations as tentative hypotheses with natural modal phrasing (such as 'it seems that' or 'it may be that'), "
