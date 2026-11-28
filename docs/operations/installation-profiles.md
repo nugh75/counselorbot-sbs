@@ -63,6 +63,14 @@ Nessuna email è richiesta; il self-service via email resta #604.
 Il login è limitato per IP e per username (finestra di 60 s, blocco temporaneo
 dopo errori consecutivi) e risponde `429` con `Retry-After`.
 
+Sul profilo `school-server` `COUNSELORBOT_FRONTEND_SECRET` è **obbligatorio**:
+il frontend firma con quel segreto l'IP del client (`x-counselorbot-client-ip`).
+Senza il segreto il limite per IP collassa su un unico contatore condiviso da
+tutti gli utenti (fail-closed, non aggirabile, ma con rischio di blocchi
+accidentali). Impostare anche `COUNSELORBOT_PUBLIC_ORIGIN` con l'URL pubblico
+del server: i link di reset generati dall'admin diventano assoluti
+(`https://…/reimposta-password#t=…`) invece che relativi.
+
 Con il fornitore locale le rotte admin restano raggiungibili solo da
 `X-CounselorBot-Origin: local` (difesa in profondità di teacher-pc, ADR-0002
 §2.7). L'esposizione di rete del server di scuola è parte di #212.

@@ -30,6 +30,12 @@ Implementato e verificato. PR aperta, non mergiata.
   `docs-counselorbot/funzionalita-counselorbot.md`.
 
 ## Verifiche
+- Review indipendente GLM-5.3 superata (nessun finding bloccante); i quattro
+  finding non bloccanti N1–N4 sono corretti in questo branch: cambio password
+  self-service revoca le altre sessioni (tiene la corrente), ogni cambio
+  password consuma i link di reset pendenti, login con hash fittizio per gli
+  account inesistenti/disattivati, obbligo di `COUNSELORBOT_FRONTEND_SECRET` e
+  `COUNSELORBOT_PUBLIC_ORIGIN` documentato per `school-server`.
 - Postgres effimero `postgres:16-alpine` (s12-209-pg, porta 55432, rimosso).
 - Backend: `test_institute_auth.py` 14 passati (login/ruoli, 403 admin, rate
   limit, reset temp/link scaduto e riusato, CLI stdin, provider su profilo
