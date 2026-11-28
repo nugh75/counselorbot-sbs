@@ -42,6 +42,9 @@ MAX_PASSWORD_LENGTH = 128
 _USERNAME = re.compile(r"^[a-z0-9][a-z0-9._-]{2,63}$")
 
 limiter = RateLimiter()
+# Hash Argon2 fisso per il login di account inesistenti/disattivati: il lavoro
+# di verifica avviene comunque, evitando l'enumerazione degli username via timing.
+_DUMMY_PASSWORD_HASH = auth.get_password_hash(secrets.token_urlsafe(32))
 
 
 def _hash(token: str) -> str:
@@ -99,11 +102,21 @@ def _account_by_username(db: Session, username: str) -> Optional[models.Institut
     ).first()
 
 
-def _revoke_sessions(db: Session, username: str) -> None:
-    db.query(models.LocalSession).filter(
+def _revoke_sessions(db: Session, username: str, keep_token_hash: Optional[str] = None) -> None:
+    query = db.query(models.LocalSession).filter(
         models.LocalSession.username == username,
         models.LocalSession.revoked_at.is_(None),
-    ).update({models.LocalSession.revoked_at: _now()}, synchronize_session=False)
+    )
+    if keep_token_hash is not None:
+        query = query.filter(models.LocalSession.token_hash != keep_token_hash)
+    query.update({models.LocalSession.revoked_at: _now()}, synchronize_session=False)
+
+
+def _consume_reset_links(db: Session, account_id: int) -> None:
+    db.query(models.InstitutePasswordReset).filter(
+        models.InstitutePasswordReset.account_id == account_id,
+        models.InstitutePasswordReset.used_at.is_(None),
+    ).update({models.InstitutePasswordReset.used_at: _now()}, synchronize_session=False)
 
 
 def _provider() -> None:
@@ -186,12 +199,12 @@ def login(payload: LoginRequest, request: Request, db: Session = Depends(databas
         raise _rate_limited(retry)
 
     account = _account_by_username(db, username)
-    valid = (
-        account is not None
-        and account.is_active
-        and auth.verify_password(payload.password, account.password_hash)
+    active = account is not None and account.is_active
+    password_ok = auth.verify_password(
+        payload.password,
+        account.password_hash if active else _DUMMY_PASSWORD_HASH,
     )
-    if not valid:
+    if not (active and password_ok):
         limiter.failure(ip)
         limiter.user_failure(username)
         # Nessuna differenza tra utente inesistente, disattivato e password errata.
@@ -242,6 +255,9 @@ def change_password(payload: ChangePasswordRequest, request: Request,
     account.password_hash = auth.get_password_hash(_validate_password(payload.new_password))
     account.must_change_password = False
     account.updated_at = _now()
+    token = request.cookies.get(local_auth.COOKIE_NAME)
+    _revoke_sessions(db, account.username, keep_token_hash=_hash(token) if token else None)
+    _consume_reset_links(db, account.id)
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
@@ -272,7 +288,7 @@ def reset_with_token(payload: ResetRequest, request: Request,
     account.password_hash = auth.get_password_hash(new_password)
     account.must_change_password = False
     account.updated_at = now
-    row.used_at = now
+    _consume_reset_links(db, account.id)
     _revoke_sessions(db, account.username)
     db.commit()
     limiter.success(ip)
@@ -381,6 +397,7 @@ def reset_password(account_id: int, payload: Optional[ResetPasswordRequest] = No
         account.password_hash = auth.get_password_hash(_validate_password(payload.temporary_password))
         account.must_change_password = True
         account.updated_at = now
+        _consume_reset_links(db, account.id)
         _revoke_sessions(db, account.username)
         db.commit()
         return {"mode": "temporary_password"}

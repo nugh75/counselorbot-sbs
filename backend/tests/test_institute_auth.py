@@ -226,6 +226,50 @@ def test_reset_link_is_single_use_and_expires(institute, db):
     }).status_code == 400
 
 
+def test_change_password_revokes_other_sessions_but_keeps_current(institute, db):
+    _account(db, "prof-sessioni", "teacher")
+    assert _login(institute, "prof-sessioni").status_code == 200
+    other = institute.cookies.get(local_auth.COOKIE_NAME)
+    assert _login(institute, "prof-sessioni").status_code == 200
+    current = institute.cookies.get(local_auth.COOKIE_NAME)
+    assert other != current
+
+    assert institute.post("/institute-auth/change-password", json={
+        "current_password": PASSWORD, "new_password": "password-nuova",
+    }).status_code == 204
+    assert _me(institute)["authenticated"] is True
+    institute.cookies.set(local_auth.COOKIE_NAME, other)
+    assert _me(institute)["authenticated"] is False
+
+
+def test_password_change_consumes_pending_reset_links(institute, db):
+    _as_admin(institute, db)
+    account = _account(db, "prof-link-pendente", "teacher")
+    response = institute.post(f"/institute-admin/users/{account.id}/reset-password", json={})
+    token = response.json()["link"].split("#t=", 1)[1]
+
+    assert _login(institute, "prof-link-pendente").status_code == 200
+    assert institute.post("/institute-auth/change-password", json={
+        "current_password": PASSWORD, "new_password": "password-nuova",
+    }).status_code == 204
+    assert institute.post("/institute-auth/reset", json={
+        "token": token, "new_password": "password-altra",
+    }).status_code == 400
+
+
+def test_login_verifies_dummy_hash_for_unknown_user(institute, db, monkeypatch):
+    calls = []
+    real_verify = auth.verify_password
+
+    def spy(password, hashed):
+        calls.append(hashed)
+        return real_verify(password, hashed)
+
+    monkeypatch.setattr(auth, "verify_password", spy)
+    assert _login(institute, "non-esiste").status_code == 401
+    assert calls == [institute_auth._DUMMY_PASSWORD_HASH]
+
+
 def test_institute_routes_are_404_without_the_provider(institute, monkeypatch):
     monkeypatch.setattr(auth, "AUTH_PROVIDER", "ai4auth")
     assert institute.post("/institute-auth/login", json={
