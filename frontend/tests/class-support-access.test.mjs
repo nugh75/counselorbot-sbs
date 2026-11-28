@@ -107,7 +107,7 @@ test('An existing Compass session is readable after disabling, without resuming 
         await f.page.getByRole('log').getByText('Your saved Compass conversation.').waitFor();
         assert.equal(await f.page.locator('#bussola-composer').count(), 0);
         assert.equal(await f.page.getByRole('button', { name: 'Start a new orientation', exact: true }).count(), 0);
-        assert.equal(await f.page.locator('#orientation-recommendations').getByRole('heading', { name: /\bQSA\b/ }).count(), 0);
+        assert.equal(await f.page.locator('#bussola-recommendations').getByRole('heading', { name: /\bQSA\b/ }).count(), 0);
         assert.deepEqual(writes, []);
         assert.deepEqual(f.errors, []);
     } finally { await f.context.close(); }

@@ -15,7 +15,7 @@ import { resumeHref, useResumeEntries } from '@/lib/use-resume-entries';
 import { getDynamicToolCategories, resolveActiveStudentTools, resolveCatalogSections, TEACHER_AREA_INSTRUMENT_IDS } from '@/lib/tool-catalog';
 import { isToolAllowed } from '@/lib/user-access';
 import { latestPausedByTool, suggestTools, type PausedChat } from '@/lib/catalog-status';
-import { fetchOrientationSession, fetchOrientationStatus, type OrientationRecommendation } from '@/lib/orientation-api';
+import { fetchOrientationSession, fetchOrientationStatus, type OrientationSessionRecommendation } from '@/lib/orientation-api';
 import { useInstrumentCatalog } from '@/lib/use-instrument-catalog';
 import { useUserAccess } from '@/lib/use-user-access';
 import { Callout } from '@/components/ui/Callout';
@@ -58,7 +58,7 @@ export function InstrumentCatalog({
     const pausedByTool = useMemo(() => latestPausedByTool(frozen), [frozen]);
     // Strumenti indicati dall'ultima Bussola: senza Bussola (o senza login) la
     // richiesta fallisce e i consigli usano solo le chat in pausa.
-    const [orientation, setOrientation] = useState<OrientationRecommendation[]>([]);
+    const [orientation, setOrientation] = useState<OrientationSessionRecommendation[]>([]);
     useEffect(() => {
         let alive = true;
         void (async () => {

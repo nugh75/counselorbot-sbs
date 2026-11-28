@@ -180,7 +180,6 @@ export const classSettingsTexts = {
     statusInactive: ['Inattiva', 'Inactive', 'Inactiva', 'Inactive', 'Inaktiv', 'Inaktiv'],
     shared: ['Condivisa', 'Shared', 'Compartida', 'Partagée', 'Geteilt', 'Delad'],
     council: ['Consiglio di classe', 'Class council', 'Consejo de clase', 'Conseil de classe', 'Klassenkonferenz', 'Klasskonferens'],
-    orientation: ['Consiglio orientativo', 'Guidance recommendation', 'Consejo orientador', 'Recommandation d’orientation', 'Orientierungsempfehlung', 'Studievägledande rekommendation'],
     futuro: ['Pensare il futuro', 'Thinking about the future', 'Pensar el futuro', 'Penser l’avenir', 'Über die Zukunft nachdenken', 'Tänka på framtiden'],
     noticing: ['Noticing', 'Noticing', 'Noticing', 'Noticing', 'Noticing', 'Noticing'],
     responseFormatTitle: ["Formato, lunghezza e analisi", "Format, length and reasoning", "Formato, longitud y razonamiento", "Format, longueur et raisonnement", "Format, Länge und Begründung", "Format, längd och resonemang"],
