@@ -51,8 +51,9 @@ test('without the script (server render) the upstream defaults apply', () => {
     assert.deepEqual(getRuntimeConfig(), {});
 });
 
-test('only the desktop local provider is published, never a typo', () => {
+test('only the local and institute providers are published, never a typo', () => {
     assert.deepEqual(runtimeConfigFromEnv({ COUNSELORBOT_AUTH_PROVIDER: ' local ' }), { authProvider: 'local' });
+    assert.deepEqual(runtimeConfigFromEnv({ COUNSELORBOT_AUTH_PROVIDER: 'institute' }), { authProvider: 'institute' });
     assert.deepEqual(runtimeConfigFromEnv({ COUNSELORBOT_AUTH_PROVIDER: 'ai4auth' }), {});
     assert.deepEqual(runtimeConfigFromEnv({ COUNSELORBOT_AUTH_PROVIDER: 'bogus' }), {});
 });
