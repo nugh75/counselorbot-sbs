@@ -8,8 +8,9 @@ import { cardsMessage, toggleCard, type FuturoCard } from '@/lib/futuro-blocks';
 import { Button } from '@/components/ui/Button';
 
 // Card selezionabili del passo «Mi riconosco?». Il `kind` (real/near/...)
-// resta nel dato e non viene mai mostrato: la persona vede solo il testo e la
-// nota con cui il modello motiva la proposta.
+// resta nel dato e non viene mai mostrato, e la nota che spiega su cosa si
+// basa la proposta resta interna: per le card opposte o distrattore
+// rivelerebbe la natura della card e svuoterebbe l'esercizio.
 export function FuturoCards({ cards, disabled, onSend }: {
     cards: FuturoCard[];
     disabled: boolean;
@@ -39,7 +40,6 @@ export function FuturoCards({ cards, disabled, onSend }: {
                         )}
                     >
                         <span className="block font-semibold">{card.text}</span>
-                        {card.note && <span className="mt-1 block text-xs text-ink-muted"><span className="font-semibold">{futuroText(lang, 'cards.notePrefix')}</span> {card.note}</span>}
                     </button>
                 </li>;
             })}

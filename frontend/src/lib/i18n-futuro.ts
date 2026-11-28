@@ -22,7 +22,6 @@ const texts = {
         'Von den vorgeschlagenen Karten erkenne ich diese wieder:',
         'Bland de föreslagna korten känner jag igen dessa:',
     ],
-    'cards.notePrefix': ['Perché la propongo:', 'Why I propose it:', 'Por qué la propongo:', 'Pourquoi je la propose :', 'Warum ich sie vorschlage:', 'Varför jag föreslår den:'],
 
     'scenarios.title': ['Tre futuri possibili', 'Three possible futures', 'Tres futuros posibles', 'Trois avenirs possibles', 'Drei mögliche Zukünfte', 'Tre möjliga framtider'],
     'scenarios.intro': [

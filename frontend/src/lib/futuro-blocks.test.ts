@@ -32,6 +32,7 @@ test('selection toggles and the sent message never contains the kind', () => {
     assert.match(message, /Ascolto gli altri/);
     assert.match(message, /Mi organizzo con calma/);
     for (const kind of ['real', 'near', 'opposite', 'distractor']) assert.equal(message.includes(kind), false, kind);
+    for (const note of cards.map(card => card.note).filter(Boolean)) assert.equal(message.includes(note), false, note);
     assert.equal(cardsMessage('it', cards, []), '');
 });
 
@@ -66,9 +67,11 @@ test('FUTURO reuses the goal draft contract at the last step', () => {
     assert.equal(isGoalInstrument('SAVICKAS'), false);
 });
 
-test('the card component exposes selection but never renders the kind', () => {
+test('the card component exposes selection but never renders the kind or the note', () => {
     const source = readFileSync(new URL('../components/qsa/FuturoCards.tsx', import.meta.url), 'utf8');
     assert.match(source, /aria-pressed=\{pressed\}/);
     assert.match(source, /type="button"/);
     assert.doesNotMatch(source, /\.kind\b/);
+    assert.doesNotMatch(source, /card\.note/);
+    assert.doesNotMatch(source, /notePrefix/);
 });
