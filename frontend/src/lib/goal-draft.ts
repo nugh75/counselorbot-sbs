@@ -3,7 +3,7 @@
 // corregge e salva: senza conferma non si scrive niente. La bozza precompila
 // gli Obiettivi personali (POST /api/user/goals), non il libretto.
 
-export const GOAL_INSTRUMENTS = ['OBIETTIVO_STUDIO', 'OBIETTIVO_DOCENZA'] as const;
+export const GOAL_INSTRUMENTS = ['OBIETTIVO_STUDIO', 'OBIETTIVO_DOCENZA', 'FUTURO'] as const;
 
 export interface GoalDraft {
     title: string;
