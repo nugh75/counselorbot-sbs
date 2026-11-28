@@ -3356,8 +3356,11 @@ a un nome esatto di provider/modello. Totale, Ristretto e Minimo sono i livelli
 iniziali. Salvataggio dei livelli e delle assegnazioni è esplicito; un errore
 conserva la bozza. Nessun modello riceve un livello automaticamente. Lo step
 mantiene la precedenza per i componenti esclusi; il messaggio corrente e i
-contratti obbligatori sono conservati. Configurazione, stime e limiti della
-verifica automatica: `docs/operations/model-context-levels.md`.
+contratti obbligatori sono conservati. Con un profilo compatto la teoria
+facoltativa viene omessa per intero, intestazioni interne comprese; mandato
+dello step, evidenze personali, fonti certificate e contratti JSON restano.
+Configurazione, stime e limiti della verifica automatica:
+`docs/operations/model-context-levels.md`.
 
 Prompt Lab conserva negli snapshot questi livelli e le assegnazioni e adatta
 ogni prova al modello scelto. Il risultato conserva il rapporto dei token del
