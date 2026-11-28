@@ -1,6 +1,6 @@
 # Handoff — admin roles per profilo (#208)
 Agente: s10-admin-208 · Branch: feature/admin-roles-per-profile-208
-Task diario: 1aac771b-4a2c-444c-abf0-a10f6e4b3a4f · PR: —
+Task diario: 1aac771b-4a2c-444c-abf0-a10f6e4b3a4f · PR: https://github.com/nugh75/counselorbot-sbs/pull/1058
 Aggiornato: 2026-11-28
 
 ## Stato
