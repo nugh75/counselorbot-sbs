@@ -288,9 +288,8 @@ di tipo; il codice a tre lettere compare solo nella vista docente dei risultati.
 La lingua tedesca riprende la traduzione pubblicata della Short Form tedesca
 (CC BY 4.0, Roemer, Lewis & Rounds 2023); italiano, spagnolo, francese e svedese
 sono **traduzioni CounselorBot da validare**. Lo strumento non ha chat guidata
-in questo lotto e non alimenta il vecchio Consiglio orientativo; i punteggi sono
-disponibili con le API standard degli strumenti per il futuro step «Mi
-riconosco?» di «Pensare il futuro».
+in questo lotto; i punteggi sono disponibili con le API standard degli strumenti
+per lo step «Mi riconosco?» di «Pensare il futuro».
 
 Crediti richiesti dalla O*NET Tools Developer License: “This page includes
 information from the O*NET Career Exploration Tools by the U.S. Department of
@@ -301,8 +300,8 @@ information. USDOL/ETA has not approved, endorsed, or tested these
 modifications.” Fonte: O*NET Interest Profiler Short Form (v1),
 https://www.onetcenter.org/IPSF.html.
 
-**«Pensare il futuro» (FUTURO).** È il percorso guidato che sostituisce il
-vecchio Consiglio orientativo. Sette passi maieutici — patto, cosa mi accende,
+**«Pensare il futuro» (FUTURO).** È il percorso guidato di orientamento
+formativo. Sette passi maieutici — patto, cosa mi accende,
 come guardo il futuro, mi riconosco?, il mondo che vorrei, tre futuri possibili,
 un primo passo — in sei lingue, senza voti, etichette o diagnosi e con scelte
 reversibili. L'età e la scuola, se la persona le indica nel patto, calibrano il
@@ -319,8 +318,8 @@ selezionabili da tastiera (il tipo reale/affine/opposto/distrattore non compare
 mai), gli scenari si scelgono o si modificano prima dell'invio, la bozza di
 obiettivo si salva solo con «Salva come obiettivo». La lettura compare nella
 pagina Compilazioni dello studente per le sessioni FUTURO e nella scheda
-docente «Pensare il futuro» della pagina classe, accanto al vecchio Consiglio
-orientativo. Dettagli, blocchi strutturati, API e autorizzazioni in
+docente «Pensare il futuro» della pagina classe. Dettagli, blocchi strutturati,
+API e autorizzazioni in
 `docs/operations/pensare-il-futuro.md`.
 
 **Passo «Strategie e consigli».** Nei percorsi a fattori (QSA, QSAr, ZTPI,
@@ -1561,8 +1560,7 @@ studenti non hanno email: resta l’abbinamento e la sezione non compare.
 gli account dimostrativi dell’anteprima admin (`studente.demo`, `docente.demo` e gli
 altri) e l’account del docente proprietario non contano come studenti della classe:
 restano fuori dal numero di iscritti, dagli elenchi studenti della classe e del
-piano, dal noticing di classe, dal consiglio di classe, dagli obiettivi condivisi e
-dal consiglio orientativo. Il link d’invito non iscrive più il proprietario della
+piano, dal noticing di classe, dal consiglio di classe e dagli obiettivi condivisi. Il link d’invito non iscrive più il proprietario della
 classe né un account dimostrativo (risposta 403, la pagina mostra il messaggio di
 codice non valido). Statistiche ed export dei log admin escludono i turni delle chat
 di prova e degli account dimostrativi; il visualizzatore dei log e i costi li
@@ -2231,9 +2229,8 @@ progettazione, palestra e risorse sono a tinta piena senza gradienti né sfocatu
 spaziature su griglia di 8, due soli pesi, niente maiuscolo, niente varianti
 scure scritte a mano (il tema scuro arriva dai token) e controlli alti almeno
 44px. La rimozione di un modello di percorso, di un taccuino di prova o di un
-profilo del repertorio, la revoca di un link per il consiglio di classe e la
-finalizzazione di un consiglio orientativo chiedono conferma nel punto
-dell’azione invece che con la finestra del browser; restano native le domande
+profilo del repertorio e la revoca di un link per il consiglio di classe
+chiedono conferma nel punto dell’azione invece che con la finestra del browser; restano native le domande
 sulle modifiche non salvate e sull’eliminazione di un percorso. Testi, passi e
 comportamento non cambiano.
 
@@ -2614,37 +2611,15 @@ not revoked) in a read-only «Shared conversations» section; each view remains 
 rest of the council. The student sees in the personal area what is shared, for which class and
 until when, without prior consent. Private workspaces and unshared goals stay out.
 
-**Guidance recommendation (consiglio orientativo).** The **Guidance recommendation**
-(CounselorBot: «Consiglio orientativo») tab on `/docente/classi/{id}` lets the authorised
-class teachers (owner, co-teachers, administrators) write ONE internal document per
-student for the class council. It explains several possible school pathways and
-connects each to the student's documented strengths, interests and attitudes,
-using open language such as “you could consider” and “you could also explore”.
-It never prescribes a school or a single programme, even with sufficient evidence,
-and does not rank the alternatives. Each possibility explains what is studied and
-how the student's resources could be useful there. If the available information
-is insufficient, the draft says so explicitly and identifies what to explore
-further; it must not invent links to fill out the alternatives.
-The document never reaches the
-student, never enters the read-only class-council link and never enters any student page;
-the only output is the PDF a teacher downloads explicitly («Scarica PDF»). The draft
-button asks the model for a proposal built ONLY from data the teacher already sees in
-the council view — questionnaire results and their report summaries from this class,
-operational-plan progress, assignments with shared submissions and teacher feedback,
-and class-shared goals (the personal notebook and results from other classes are excluded).
-The privacy gateway identifies the student as the data subject and the teacher as the
-requesting actor, with the orientation purpose; strict policy can block generation.
-If there are no descriptive questionnaire summaries, teacher feedback or shared
-goals, the draft button returns an insufficient-information statement without
-calling the model: raw scores and activity progress alone do not support these
-connections. With descriptive material, the model still assesses whether it
-supports more than one possibility; a single supported link must not become a
-prescribed choice. The prompt forbids invented data and family references; the proposal is shown for review, «Use draft» copies it into the editable
-text, and saving remains an explicit action that the teacher flags as born from an AI
-draft. Saves take the current revision: a stale save answers 409 so the teacher can reload; switching students warns about
-unsaved edits or proposals, including before leaving the tab. Documents for former members remain readable and downloadable but cannot
-be edited or regenerated. The teacher can mark the document final (with author and date stamp) and go back to
-draft later. The teacher interface guide describes this workflow in six languages. Contract and limits: `docs/operations/orientation-recommendation.md`.
+**«Pensare il futuro» (FUTURO).** The **Thinking about the future** tab on
+`/docente/classi/{id}` opens the FUTURO conversation's descriptive reading
+«Come pensa il futuro»: sections with quotes verified against the student's own
+words, 3–4 prompts for the conversation, and append-only notes with author, role
+and date. Teachers of the class read the notice and add notes; the student finds
+the same reading in **Completed questionnaires** when a FUTURO session is
+selected. The reading is descriptive, never an assessment: no grades, labels or
+diagnoses. Contract, structured blocks and authorisations:
+`docs/operations/pensare-il-futuro.md`.
 
 **Operational plans builder (P1, #96).** The **Operational plans** tab on `/docente/classi/{id}`
 provides the teacher-side builder for independent operational-plan steps (`class_paths`

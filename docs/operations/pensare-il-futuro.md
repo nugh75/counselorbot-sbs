@@ -1,7 +1,7 @@
 # «Pensare il futuro» (FUTURO)
 
-Percorso guidato a intervista per studente e docente, che **sostituisce il
-vecchio Consiglio orientativo** (la rimozione è il compito 3/3, #1053). Tono
+Percorso guidato a intervista per studente e docente, che sostituisce il
+vecchio documento interno del consiglio di classe (rimosso con #1053). Tono
 maieutico, nessun voto, nessuna etichetta, nessuna diagnosi; le scelte sono
 reversibili. Fondamenti: GreenComp (JRC 2022), Life Design di Soresi e Nota,
 competenze strategiche e prospettiva temporale di Margottini e La Rocca.
@@ -104,8 +104,8 @@ e restituisce 409. Le tabelle `futuro_notices` (una riga per blocco) e
   verificate, spunti per il colloquio e note; la generazione segue i chunk
   pendenti come il Noticing. Studente: nella pagina Compilazioni, sotto i
   risultati di una sessione FUTURO. Docente: scheda «Pensare il futuro» nella
-  pagina classe, accanto a «Consiglio orientativo», con l'elenco studenti e lo
-  stesso pannello. Le note mostrano autore, ruolo e data e sono append-only.
+  pagina classe, con l'elenco studenti e lo stesso pannello. Le note mostrano
+  autore, ruolo e data e sono append-only.
 - **Testi.** Le stringhe dell'interfaccia vivono in
   `frontend/src/lib/i18n-futuro.ts` nelle sei lingue. Nessun testo parla di
   voti, etichette o diagnosi.

@@ -4,8 +4,8 @@ Decisione del proprietario, 24 ottobre 2026: il Noticing deve considerare tutto 
 percorso disponibile, compresi Taccuino, strumenti, Portfolio, azioni, schede,
 incontri e forum. Estende il Noticing della classe già esistente; quello nella
 singola compilazione rimane una lettura esplicitamente locale alla conversazione.
-Il Consiglio orientativo (#664, `docs/operations/orientation-recommendation.md`)
-resta separato e non usa questo Noticing.
+La lettura «Come pensa il futuro» (`docs/operations/pensare-il-futuro.md`)
+resta separata e non usa questo Noticing.
 
 ## Fonti e attribuzione
 

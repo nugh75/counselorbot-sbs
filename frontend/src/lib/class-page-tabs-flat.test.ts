@@ -6,7 +6,7 @@ import { test } from 'node:test';
 const read = (path: string) => readFileSync(new URL(`../components/teacher/${path}`, import.meta.url), 'utf8');
 
 const FILES = [
-    'ClassOverviewTab.tsx', 'OrientationTab.tsx', 'ClassNoticingTab.tsx', 'ClassCouncilTab.tsx',
+    'ClassOverviewTab.tsx', 'ClassFuturoTab.tsx', 'ClassNoticingTab.tsx', 'ClassCouncilTab.tsx',
     'ClassStudentsTab.tsx', 'ClassEmailInvitations.tsx', 'ClassSettingsAudit.tsx', 'ClassImageModal.tsx',
     'ClassCompilationsSection.tsx', 'ClassPairingSection.tsx',
 ];

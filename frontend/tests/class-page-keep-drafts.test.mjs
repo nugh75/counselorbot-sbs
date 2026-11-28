@@ -40,7 +40,7 @@ test('active class tab lives in the URL and falls back to Overview', () => {
     assert.match(detail, /selectTab\(activeTabs\[next\]\)/);
     assert.match(detail, /onSelectTab=\{\(newTab\) => selectTab\(newTab\)\}/);
     // Every tab written to the URL is read back by the initial parser.
-    for (const key of ['students', 'paths', 'forum', 'audit', 'toolsTab', 'council', 'orientation', 'noticing']) {
+    for (const key of ['students', 'paths', 'forum', 'audit', 'toolsTab', 'council', 'futuro', 'noticing']) {
         assert.match(detail, new RegExp(`\\b${key}: '${key}'`), key);
     }
 });

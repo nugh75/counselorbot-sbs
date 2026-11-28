@@ -134,7 +134,7 @@ e nel database (vedi §0.3).
 | **Chat guidate** | System prompt di modalità, meta prompt, prompt di fase, testi statici, istruzioni dei 101 step, direttive globali | `configs`, `guided_steps` | Sì, dalla Mappa dei prompt |
 | **Assistente del sito** | Prompt docente/studente per 4 collezioni, contesti di collezione, scheda strumenti, parametri di retrieval | `configs` | Sì, dalla scheda Configurazione |
 | **Bussola / Compass** | Un unico system prompt inline con catalogo strumenti, contesto piattaforma, taccuino, history e contratto JSON | `backend/orientation.py` | No (codice) |
-| **Servizi AI** | pQBL, sintesi cross-strumento, sintesi Idea, traduzioni, OCR/estrazione, bozza consiglio orientativo, teacher noticing, journey evidence | `configs` o codice | In parte |
+| **Servizi AI** | pQBL, sintesi cross-strumento, sintesi Idea, traduzioni, OCR/estrazione, teacher noticing, notice «Pensare il futuro», journey evidence | `configs` o codice | In parte |
 
 ### 1.3 Pipeline di un turno guidato
 
@@ -1181,7 +1181,7 @@ Prompt inline per la sintesi della mappa idea. Non ha chiave config dedicata.
 |----------|------|--------|
 | Traduzioni | `translation.py` | Prompt di traduzione (inline) |
 | OCR / estrazione QSA | `qsa_extraction.py` | Prompt di estrazione punteggi |
-| Bozza consiglio orientativo | `orientation_advice.py` | Prompt di bozza |
+| Notice «Pensare il futuro» | `futuro_notice.py` | Lettura descrittiva della conversazione FUTURO |
 | Teacher noticing | `teacher_noticing.py` | Prompt di analisi |
 | Journey evidence | `journey_evidence.py` | Prompt di estrazione evidenze |
 | Cross-instrument synthesis | `chat_logic.py` | Prompt di sintesi |

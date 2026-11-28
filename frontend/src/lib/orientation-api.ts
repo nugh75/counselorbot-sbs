@@ -7,7 +7,7 @@ export interface OrientationMessage {
     content: string;
 }
 
-export interface OrientationRecommendation {
+export interface OrientationSessionRecommendation {
     id: string;
     reason: string;
 }
@@ -18,7 +18,7 @@ export interface OrientationSession {
     counselor_id?: number | null;
     status: 'in_progress' | 'completed';
     messages: OrientationMessage[];
-    recommendations: OrientationRecommendation[];
+    recommendations: OrientationSessionRecommendation[];
     created_at: string;
     updated_at?: string | null;
     completed_at?: string | null;

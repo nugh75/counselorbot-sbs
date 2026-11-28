@@ -24,8 +24,7 @@ function parseClassStudents(payload: unknown): ClassStudents {
 }
 
 // «Pensare il futuro» nella classe: elenco studenti e, per ciascuno, la lettura
-// «Come pensa il futuro» con le note condivise. Sta accanto alla vecchia
-// scheda «Consiglio orientativo», che il compito 3/3 rimuoverà.
+// «Come pensa il futuro» con le note condivise.
 export function ClassFuturoTab({ groupId }: { groupId: number }) {
     const { lang, t } = useI18n();
     const resource = useTeacherResource(`/api/admin/groups/${groupId}/students`, parseClassStudents);

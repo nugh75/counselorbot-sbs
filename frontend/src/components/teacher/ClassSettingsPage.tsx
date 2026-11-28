@@ -28,7 +28,6 @@ import { ClassImageModal } from './ClassImageModal';
 import { getClassCoverUrl } from '@/lib/class-cover-presets';
 import { teacherAreaText } from '@/lib/i18n-teacher-area';
 import { ClassCouncilTab } from './ClassCouncilTab';
-import { OrientationTab } from './OrientationTab';
 import { ClassFuturoTab } from './ClassFuturoTab';
 import { ClassNoticingTab } from './ClassNoticingTab';
 import { ClassStudentsTab } from './ClassStudentsTab';
@@ -402,7 +401,7 @@ function ClassDetail({ groupId, admin, adminRoute }: { groupId: number; admin: b
     const l = (key: TextKey) => classSettingsText(lang, key);
     const groups = useTeacherResource('/api/admin/groups', parseClassGroups);
     const settings = useTeacherResource(`/api/teacher/groups/${groupId}/settings`, parseClassSettings);
-    const [tab, setTab] = useState<'overview' | 'students' | 'paths' | 'forum' | 'audit' | 'toolsTab' | 'council' | 'orientation' | 'futuro' | 'noticing'>(() => {
+    const [tab, setTab] = useState<'overview' | 'students' | 'paths' | 'forum' | 'audit' | 'toolsTab' | 'council' | 'futuro' | 'noticing'>(() => {
         const raw = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('tab') : null;
         return ({
             students: 'students',
@@ -413,7 +412,6 @@ function ClassDetail({ groupId, admin, adminRoute }: { groupId: number; admin: b
             forum: 'forum',
             audit: 'audit',
             council: 'council',
-            orientation: 'orientation',
             futuro: 'futuro',
             noticing: 'noticing',
         } as const)[raw as 'students'] ?? 'overview';
@@ -437,7 +435,7 @@ function ClassDetail({ groupId, admin, adminRoute }: { groupId: number; admin: b
         <Button variant="secondary" onClick={() => { void groups.reload(); void settings.reload(); }}>{l('reload')}</Button>
     </Callout>;
     if (!group || !settings.data || settings.data.group_id !== groupId) return loadError;
-    const activeTabs = ['overview', 'students', 'noticing', 'paths', 'forum', 'council', 'orientation', 'futuro', 'audit', 'toolsTab'] as const;
+    const activeTabs = ['overview', 'students', 'noticing', 'paths', 'forum', 'council', 'futuro', 'audit', 'toolsTab'] as const;
     const breadcrumbItems = getClassBreadcrumbs(group.name, groupId, tab, lang, adminRoute);
     return <div className="space-y-6">
         <TeacherBreadcrumbs
@@ -496,9 +494,6 @@ function ClassDetail({ groupId, admin, adminRoute }: { groupId: number; admin: b
         </div>
         <div id="class-panel-council" role="tabpanel" aria-labelledby="class-tab-council" hidden={tab !== 'council'} tabIndex={0}>
             {tab === 'council' && <ClassCouncilTab groupId={groupId} />}
-        </div>
-        <div id="class-panel-orientation" role="tabpanel" aria-labelledby="class-tab-orientation" hidden={tab !== 'orientation'} tabIndex={0}>
-            {tab === 'orientation' && <OrientationTab groupId={groupId} />}
         </div>
         <div id="class-panel-futuro" role="tabpanel" aria-labelledby="class-tab-futuro" hidden={tab !== 'futuro'} tabIndex={0}>
             {tab === 'futuro' && <ClassFuturoTab groupId={groupId} />}

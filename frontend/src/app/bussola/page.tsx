@@ -352,7 +352,7 @@ export default function BussolaPage() {
                                     type="button"
                                     // Qui scrollare la pagina e' l'intento: il pannello sta sotto
                                     // la piega e senza questo non c'era nulla che lo indicasse.
-                                    onClick={() => document.getElementById('orientation-recommendations')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                                    onClick={() => document.getElementById('bussola-recommendations')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
                                     className="inline-flex min-h-control items-center gap-2 text-sm font-semibold text-link hover:underline"
                                 >
                                     {t('orientation.recommendations.jump', { count: session.recommendations.length })}
@@ -396,7 +396,7 @@ export default function BussolaPage() {
                     </Card>
 
                     {session.recommendations.length > 0 && (
-                        <div id="orientation-recommendations">
+                        <div id="bussola-recommendations">
                             <RecommendationSection session={session} onPick={tool => void leaveForTool(tool)} />
                         </div>
                     )}
