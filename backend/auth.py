@@ -18,17 +18,22 @@ from starlette.concurrency import run_in_threadpool
 # `institute` (#212) non esiste ancora: un valore sconosciuto blocca l'avvio
 # invece di lasciare tutti anonimi.
 AUTH_PROVIDER = os.environ.get("AUTH_PROVIDER", "ai4auth").strip().lower() or "ai4auth"
-if AUTH_PROVIDER not in ("ai4auth", "local"):
-    raise RuntimeError(f"AUTH_PROVIDER must be 'ai4auth' or 'local', not {AUTH_PROVIDER!r}")
+if AUTH_PROVIDER not in ("ai4auth", "local", "institute"):
+    raise RuntimeError(
+        f"AUTH_PROVIDER must be 'ai4auth', 'local' or 'institute', not {AUTH_PROVIDER!r}"
+    )
 
 
 def _check_profile_provider() -> None:
     # Il PC del docente non ha ai4auth: senza il fornitore locale nessuno sarebbe admin.
     # Import pigro: il forum importa auth e il suo grafo non deve crescere.
-    from .install_profile import teacher_pc
+    from .install_profile import school_server, teacher_pc
 
     if teacher_pc() and AUTH_PROVIDER != "local":
         raise RuntimeError("COUNSELORBOT_PROFILE=teacher-pc requires AUTH_PROVIDER=local")
+    # Il fornitore d'istituto esiste solo sul server di scuola (#209).
+    if AUTH_PROVIDER == "institute" and not school_server():
+        raise RuntimeError("AUTH_PROVIDER=institute requires COUNSELORBOT_PROFILE=school-server")
 
 
 _check_profile_provider()
@@ -82,6 +87,10 @@ def local_provider_enabled() -> bool:
     return AUTH_PROVIDER == "local"
 
 
+def institute_provider_enabled() -> bool:
+    return AUTH_PROVIDER == "institute"
+
+
 def _anonymous_identity() -> dict:
     return {
         "email": "",
@@ -122,6 +131,14 @@ async def get_identity(request: Request) -> dict:
         if identity is None:
             return _anonymous_identity()
         return {**identity, "auth_provider": "local"}
+
+    if institute_provider_enabled():
+        from . import institute_auth
+
+        identity = await run_in_threadpool(institute_auth.identity_from_request, request)
+        if identity is None:
+            return _anonymous_identity()
+        return {**identity, "auth_provider": "institute"}
 
     supplied_secret = request.headers.get("X-Forwarded-Auth-Secret", "")
     trusted = bool(FORWARD_AUTH_SHARED_SECRET) and secrets.compare_digest(
@@ -201,11 +218,21 @@ async def get_identity_view_as(request: Request, identity: dict = Depends(get_id
     return _apply_view_as(identity, request)
 
 
+# Con una password temporanea si può solo cambiarla (o uscire): il resto
+# dell'app resta chiuso finché la password non è stata scelta dall'utente.
+_PASSWORD_CHANGE_PATHS = {"/institute-auth/change-password", "/institute-auth/logout", "/auth/me"}
+
+
 async def get_current_user(request: Request, identity: dict = Depends(get_identity)) -> dict:
     if not identity["authenticated"]:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Non autenticato",
+        )
+    if identity.get("must_change_password") and request.url.path not in _PASSWORD_CHANGE_PATHS:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="password_change_required",
         )
     return _apply_view_as(identity, request)
 

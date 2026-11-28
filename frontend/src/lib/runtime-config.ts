@@ -3,7 +3,7 @@
 // tunnel cambia a ogni avvio. Il server la espone in /runtime-config.js, che
 // il layout carica prima dell'idratazione; i valori assenti usano i default
 // di createAuthUrls (installazione ai4educ).
-export type AuthProvider = 'local' | 'ai4auth';
+export type AuthProvider = 'local' | 'institute' | 'ai4auth';
 
 export interface RuntimeConfig {
     appUrl?: string;
@@ -32,9 +32,10 @@ export function runtimeConfigFromEnv(env: Record<string, string | undefined>): R
         const value = env[key]?.trim();
         if (value) config[field] = value;
     }
-    // Solo il fornitore locale e' un'opzione pubblica: qualunque altro valore
+    // Solo i fornitori locali sono opzioni pubbliche: qualunque altro valore
     // (o l'assenza) lascia il comportamento ai4auth invariato.
-    if (env.COUNSELORBOT_AUTH_PROVIDER?.trim() === 'local') config.authProvider = 'local';
+    const provider = env.COUNSELORBOT_AUTH_PROVIDER?.trim();
+    if (provider === 'local' || provider === 'institute') config.authProvider = provider;
     return config;
 }
 
