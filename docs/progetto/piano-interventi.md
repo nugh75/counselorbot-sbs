@@ -97,7 +97,7 @@ Ordine consigliato: `#1028` → `#1029` → `#1030` + `#1031` → `#1032`.
 
 - [ ] [#1028](https://github.com/nugh75/counselorbot-sbs/issues/1028) — `feat(futuro): system prompt maieutico, approccio evolutivo e separazione vista docente/studente`
   - **Stato:** `Pronta` (progettazione aperta il 24/11/2026).
-  - **Nota operativa:** passare dal consiglio prescrittivo alla consapevolezza dialogica, valorizzando passioni extra-scuola, competenze trasversali e reversibilità; mantenere la vista analitica solo lato docente in continuità con [`docs/operations/orientation-recommendation.md`](../operations/orientation-recommendation.md).
+  - **Nota operativa:** passare dal consiglio prescrittivo alla consapevolezza dialogica, valorizzando passioni extra-scuola, competenze trasversali e reversibilità; mantenere la vista analitica solo lato docente in continuità con [`docs/operations/pensare-il-futuro.md`](../operations/pensare-il-futuro.md).
 - [ ] [#1029](https://github.com/nugh75/counselorbot-sbs/issues/1029) — `feat(futuro): flusso conversazionale a 3 step per "Pensare il futuro"`
   - **Stato:** `Pronta` (dipende dal contratto di `#1028`).
   - **Nota operativa:** definire la state machine (Step 1 aggancio motivazionale → Step 2 self-recognition → Step 3 proiezione 3 scenari), persistenza/ripresa sessione e uso implicito dei questionari senza sintesi ridondanti.
@@ -111,11 +111,10 @@ Ordine consigliato: `#1028` → `#1029` → `#1030` + `#1031` → `#1032`.
   - **Stato:** `Pronta` (dipende dai payload strutturati di `#1030` e `#1031`).
   - **Nota operativa:** chip/card a selezione multipla (Step 2) e 3 card interattive (Step 3), coerenti con `docs/design.md`, accessibili da tastiera/mobile, i18n a 6 lingue e con fallback testuale.
 
-### 1B. Consiglio orientativo Life-Design e Questionari (Milestone [#36](https://github.com/nugh75/counselorbot-sbs/milestone/36))
+### 1B. Orientamento formativo preesistente (Milestone [#36](https://github.com/nugh75/counselorbot-sbs/milestone/36))
 
-- [ ] [#587](https://github.com/nugh75/counselorbot-sbs/issues/587) — `feat: bozza per il consiglio di orientamento aperta, dinamica e formativa`
-  - **Stato:** `In corso / residui` — la base backend/UI (`backend/orientation_recommendation.py`, `OrientationTab.tsx`, [`docs/operations/orientation-recommendation.md`](../operations/orientation-recommendation.md)) è già in `main`.
-  - **Nota operativa:** completare l'estensione ai 3 profili/livelli normativi DM 328/2022 (Secondaria I grado, Biennio/Triennio II grado) indicata nel commento del 25/10/2026 e verificare la chiusura della milestone.
+- [x] [#587](https://github.com/nugh75/counselorbot-sbs/issues/587) — `feat: bozza per il consiglio di orientamento aperta, dinamica e formativa`
+  - **Stato:** `Superato da #1053` — il vecchio documento interno del consiglio di classe è stato rimosso; «Pensare il futuro» ne prende il posto.
 - [ ] [#588](https://github.com/nugh75/counselorbot-sbs/issues/588) — `feat: questionario interessi vocazionali RIASEC / Holland (O*NET Interest Profiler)`
   - **Stato:** `Pronta`.
   - **Nota operativa:** integrare la batteria in pubblico dominio Mini-IP (30–36 item) sulle 6 dimensioni RIASEC e il codice Holland a 3 lettere.

@@ -137,9 +137,8 @@ narrative scenarios; the person chooses and edits them. At step 6 the chat
 **proposes** saving the first step as a personal goal, but nothing is written
 without the person's explicit action. The descriptive reading «Come pensa il
 futuro» is visible to the student and to the class teachers, with verified quotes;
-both can add append-only notes. In the class page the «Pensare il futuro» tab
-sits next to the old «Consiglio orientativo» recommendation: open a student to
-read the notice and add notes. The student finds the same notice under Completed
+both can add append-only notes. In the class page the «Pensare il futuro» tab opens the
+student list: open a student to read the notice and add notes. The student finds the same notice under Completed
 questionnaires when a FUTURO session is selected. See
 `docs/operations/pensare-il-futuro.md`.
 
