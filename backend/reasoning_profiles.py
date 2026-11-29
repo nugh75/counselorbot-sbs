@@ -164,6 +164,12 @@ _PATTERNS: list[tuple[re.Pattern, ReasoningProfile]] = [
     # esce vuota: serve un budget esplicito.
     (re.compile(r"muse-?glimmer|glimmer"),
      ReasoningProfile("muse-glimmer", True, True, 4000, 1800, no_think_floor=1800)),
+    # inkling-2 (Ollama, 26B): stesso comportamento di muse-glimmer, che ha
+    # sostituito sui counselor locali il 2026-11-29. Pensiero separato in
+    # `thinking`, spegnibile con `think: false`; misurati ~700 caratteri di
+    # pensiero su una domanda banale, quindi serve lo stesso budget esplicito.
+    (re.compile(r"inkling"),
+     ReasoningProfile("inkling", True, True, 4000, 1800, no_think_floor=1800)),
     (re.compile(r"gemini-2\.5|gemini-3|gemini-4|gemini.*think"),
      ReasoningProfile("gemini-thinking", True, True, 6000, 2000)),
     (re.compile(r"claude.*(thinking|3[\.-]7|sonnet-4|opus-4|haiku-4|sonnet-?4|4[\.-]5|5[\.-]5|sonnet-5|haiku-5|opus-5|fable-5)"),
