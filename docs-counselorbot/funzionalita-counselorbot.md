@@ -206,6 +206,14 @@ bloccare e usa il filtro attuale (regole e modello NER locale); l'operatore
 potrà attivare il controllo completo con `PRIVACY_GATEWAY_MODE=strict` quando
 quei blocchi saranno pronti. Non cambiano schermate né percorsi. Nessuna garanzia di anonimizzazione o conformità GDPR.
 
+All'avvio il backend controlla una volta, senza cambiare la policy, che l'host
+Ollama configurato sia locale (`PRIVACY_LOCAL_HOSTS`) e che il modello NER
+(`pii_ner_model`) sia installato: se manca qualcosa logga un solo errore con il
+comando per correggerlo (`ollama pull …`) e lo stato in sola lettura compare in
+`GET /api/admin/config/env-status` (chiave `privacy_gateway`). L'installer del
+server di scuola stampa lo stesso avviso dopo l'health check. Senza host
+fidato o modello le chat verso provider esterni restano bloccate come prima.
+
 Il backend P9 aggiunge documenti versionati, finalità e scelte privacy separate
 con revoca immediata. Le finalità iniziali restano inattive con base `undefined`;
 le informative e le decisioni del titolare/DPO sono **[DA VALIDARE]**. Un consenso

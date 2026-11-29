@@ -329,6 +329,24 @@ async def lifespan(app: FastAPI):
 
     asyncio.create_task(_preload())
 
+    async def _privacy_diagnostics():
+        # Non-blocking: one explicit ERROR if the local NER would block chats.
+        from .privacy import diagnostics
+        try:
+            db = _SessionLocal()
+            try:
+                config = _AIService(db).config
+                await asyncio.get_event_loop().run_in_executor(
+                    None, diagnostics.check,
+                    config.get('ollama_ip'), config.get('pii_ner_model'),
+                )
+            finally:
+                db.close()
+        except Exception as e:
+            logging.getLogger(__name__).warning(f"Diagnostica privacy fallita: {e}")
+
+    asyncio.create_task(_privacy_diagnostics())
+
     # Porta i log dei nostri moduli a INFO.
     # Nota: uvicorn configura il root logger a WARNING dopo l'import ma prima
     # del lifespan, quindi i nostri logger.info() non arrivano a schermo.

@@ -34,10 +34,15 @@ services:
     # login accurate (#209). Raise it only after moving those counters to Redis.
     command: [uvicorn, backend.main:app, --host, 0.0.0.0, --port, "8000", --workers, "1"]
     restart: unless-stopped
+    # Reach an Ollama on the school server host. Without PRIVACY_LOCAL_HOSTS the
+    # gateway treats it as external and blocks every chat (silent NER failure).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     env_file: ${SCHOOL_ENV_FILE:-.env.school}
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       COUNSELORBOT_PROFILE: school-server
+      PRIVACY_LOCAL_HOSTS: ${PRIVACY_LOCAL_HOSTS:-host.docker.internal}
       AUTH_PROVIDER: institute
       COUNSELORBOT_PUBLIC_ORIGIN: ${COUNSELORBOT_PUBLIC_ORIGIN:?Set COUNSELORBOT_PUBLIC_ORIGIN in .env.school}
       COUNSELORBOT_FRONTEND_SECRET: ${COUNSELORBOT_FRONTEND_SECRET:?Set COUNSELORBOT_FRONTEND_SECRET in .env.school}
