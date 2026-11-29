@@ -27,7 +27,11 @@ decisione o un'azione del proprietario, più i seguiti qui sotto.
 - [ ] #83: prova con screen reader reale (proprietario), poi chiudere.
 - [ ] #505: misure sul tunnel Cloudflare nominativo (serve il login Cloudflare del proprietario).
 - [ ] #404 → #405: benchmark modelli OpenRouter (spesa da autorizzare).
-- [ ] #604 reset password self-service (decidere: ai4auth o CounselorBot); #606 ripresa conversazione; #157 import competenzestrategiche.
+- [ ] **#1075 esportazione/importazione di una classe o di uno studente tra istanze** (produzione,
+      server di scuola, app desktop), con lo STESSO motore di import di **#157**
+      (dati scaricati da competenzestrategiche.it): anteprima, abbinamento confermato, idempotenza.
+      Prima decisioni del proprietario su dati inclusi, chi esporta, consenso e formato (vedi issue).
+- [ ] #604 reset password self-service (decidere: ai4auth o CounselorBot); #606 ripresa conversazione.
 - [ ] #135 firma del codice (certificati Windows OV/EV, Apple); #9 nome del prodotto.
 - [ ] Seguiti tecnici: ruolo tutor esteso ad altre viste se emergono bug; NB-2 di #1072
       (risposta `shared`/`invited` rivela se un'email ha un account) da rivalutare se il ruolo
