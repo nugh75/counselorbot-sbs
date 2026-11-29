@@ -1,38 +1,65 @@
-# Handoff: piano di intervento CounselorBot
+# Handoff: CounselorBot — dopo il piano di novembre
+Data: 2026-11-29 | Sessione precedente: Timoniere t-timoniere-fj42 (28–29/11, PR #1046–#1073)
 
-Data: 2026-11-29 | Baseline: `origin/main` (post-PR `#1068`)
+## Objective
+Continuare a migliorare CounselorBot in produzione partendo da uno stato stabile: tutto
+il piano di novembre è mergiato e deployato. Restano solo issue che richiedono una
+decisione o un'azione del proprietario, più i seguiti qui sotto.
 
-Questo file riassume lo stato corrente; i vecchi handoff per branch restano nella
-storia Git e in `docs/handoff/*.md`. Lo stato vivo del Timoniere è in
-`docs/handoff/timoniere.md`.
+## Progress
+- [x] #911 test browser (4 lotti); #83 screenshot guida (#1054).
+- [x] #1027 condivisione chat/estratti col consiglio di classe; #588 RIASEC (O*NET IP-SF, Developer License).
+- [x] «Pensare il futuro» (#1063–#1065, milestone #52): 7 step, card/scenari, notice con note
+      studente+docente; vecchio Consiglio orientativo e tabella `orientation_recommendations` rimossi.
+- [x] Prompt #57–#60 (milestone #1): direttive comuni, compattazione, chiamate ausiliarie, segnale di transizione.
+- [x] Profili #208–#212 (milestone #10): school-server, provider institute, installer = app desktop,
+      pacchetto `deploy/school-server/` (Caddy TLS, backup/restore/update).
+- [x] Chat di produzione riparate: `PRIVACY_LOCAL_HOSTS` nel `.env` + modello NER `qwen3:0.6b`;
+      diagnostica all'avvio (#1071).
+- [x] Modelli locali: counselor su `inkling-2-mini` (Sara, Bianca, Camille, Vera, Iride; Nadia e
+      Sonia senza ragionamento) e `qwen3.8` (Luca, Erik, Luz, Giulio, Clio, Rocco, Omar);
+      riserva qwen3.8; profilo di ragionamento inkling (#1070); muse-glimmer rimosso.
+- [x] Panoramica della classe (#1072, #1073): In breve / Persone / Impostazioni; inviti email
+      (mailto) a studenti e docenti; ruoli co-docente e tutor (sola lettura, fail-closed);
+      link della classe con origine pubblica (tunnel solo su teacher-pc).
+- [ ] Valutare «Pensare il futuro» con studenti reali e rivedere i prompt in base ai risultati.
+- [ ] Provare in produzione la nuova Panoramica: inviti docente/tutor con email reali, accettazione al login.
+- [ ] #83: prova con screen reader reale (proprietario), poi chiudere.
+- [ ] #505: misure sul tunnel Cloudflare nominativo (serve il login Cloudflare del proprietario).
+- [ ] #404 → #405: benchmark modelli OpenRouter (spesa da autorizzare).
+- [ ] #604 reset password self-service (decidere: ai4auth o CounselorBot); #606 ripresa conversazione; #157 import competenzestrategiche.
+- [ ] #135 firma del codice (certificati Windows OV/EV, Apple); #9 nome del prodotto.
+- [ ] Seguiti tecnici: ruolo tutor esteso ad altre viste se emergono bug; NB-2 di #1072
+      (risposta `shared`/`invited` rivela se un'email ha un account) da rivalutare se il ruolo
+      tutor va a esterni; `COUNSELORBOT_PUBLIC_ORIGIN` facoltativa in produzione.
 
-## Fatto (28–29/11, tutto in produzione salvo pacchetti non web)
-- Wave 1: `#911` test browser (4 lotti), `#1047` migrazione copertina classe,
-  `#1052` link assegnazioni nella classe, `#1054` screenshot guida (`#83`).
-- Orientamento: `#1027` condivisione chat/estratti col consiglio di classe,
-  `#588` questionario RIASEC (O*NET IP Short Form, Developer License).
-- **«Pensare il futuro»** (milestone `#52` chiusa): `#1063` percorso a 7 step,
-  prompt, blocchi card/scenari, notice con note studente+docente; `#1064`
-  interfaccia; `#1065` rimozione del vecchio Consiglio orientativo (tabella
-  `orientation_recommendations` eliminata, autorizzato).
-- Prompt (milestone `#1` chiusa): `#57` direttive comuni, `#58` compattazione,
-  `#59` chiamate ausiliarie e `thread_guard_scope`, `#60` segnale di transizione
-  breve (prove con Ollama locale).
-- Profili (milestone `#10` chiusa): `#208` school-server, `#209` provider
-  institute (review indipendente superata), `#210` app desktop come installer,
-  `#212` pacchetto server di scuola (`deploy/school-server/`, Caddy TLS).
+## Problems Encountered
+- La GPU (RTX 5090, 32 GB) non tiene insieme inkling-2-mini e qwen3.8: il passaggio da un
+  counselor all'altro costa 10–20 s alla prima risposta.
+- Il controllo CI «documentation» sul singolo push di una correzione fallisce anche quando
+  quello sulla PR intera è verde: vale il secondo.
+- Limite API GitHub: i cicli fitti su `gh pr view` lo esauriscono; usare REST ogni 60–90 s.
+- Le notifiche dei subagenti al Timoniere tornano spesso `recipient_not_ready`: leggere i pannelli herdr.
 
-## Aperte (servono decisioni o azioni del proprietario)
-- `#83`: prova con uno screen reader reale.
-- `#505`: misure sul tunnel Cloudflare nominativo (serve il login del proprietario).
-- `#404` → `#405`: benchmark OpenRouter (spesa da autorizzare).
-- `#606`, `#604`, `#157`: backlog `future` (`#604` riguarda anche ai4auth).
-- `#135`: firma del codice (certificati da decidere); `#9`: nome del prodotto.
+## Resolutions
+- Chat ferme con frase di riserva generica → cercare `failed before output` nei log; controllare
+  `PRIVACY_LOCAL_HOSTS=piper,host.docker.internal` e `ollama list | grep qwen3:0.6b`;
+  `docker exec counselorbot_backend python -m backend.privacy.diagnostics`.
+- GraphQL 500 → PR e merge via REST (`gh api repos/nugh75/counselorbot-sbs/pulls`, `PUT .../merge`).
+- Test Python: `PYTHONPATH=. python3 -m pytest` (3.12) su Postgres effimero (`postgres:16-alpine`).
 
-## Note operative
-- GitHub GraphQL a volte risponde 500: per PR e merge usare la REST API.
-- Le CI lunghe (build desktop, `tests (postgres)` ~30 min) si possono saltare se
-  i controlli rapidi e i test pertinenti del builder sono verdi; il controllo
-  «documentation» sul singolo push di una correzione può fallire senza motivo
-  reale: vale quello sulla PR intera.
-- Test Python: `PYTHONPATH=. python3 -m pytest` (3.12), Postgres effimero.
+## Decision Log
+- Merge e deploy autonomi; si saltano build desktop e `tests (postgres)` se i controlli rapidi
+  e i test del builder sono verdi — consegna più rapida, il deploy web non dipende dal desktop.
+- Subagenti solo su herdr, mai Agent invisibili; Codex `--yolo` vietato in questo repo — regole del proprietario e della guida Timoniere.
+- «Pensare il futuro» sostituisce il Consiglio orientativo; notice visibile a studente e docente,
+  note di entrambi; «salva come obiettivo» solo su azione dello studente — scelta del proprietario.
+- RIASEC: O*NET Developer License, Short Form 60 item, codice Holland solo al docente — licenza e approccio non etichettante.
+- Tutor fail-closed: le condivisioni tutor valgono solo su GET/HEAD tramite contextvar del
+  metodo — evita di toccare ~55 rotte e protegge anche quelle future (review indipendente superata).
+- Link della classe mai costruito da header della richiesta (X-Forwarded-Host) — falsificabile;
+  il frontend usa `window.location.origin` sui server.
+- Auth d'istituto: primo admin da CLI, reset dall'admin, OIDC fuori scope — decisione del proprietario.
+- Modelli locali grandi (inkling-2-mini, qwen3.8) al posto di muse-glimmer — scelta del proprietario.
+
+Stato vivo del Timoniere: `docs/handoff/timoniere.md`. Memorie di progetto aggiornate (privacy gateway, modelli locali, CI lunghe, «Pensare il futuro»).
