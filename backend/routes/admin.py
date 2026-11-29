@@ -1349,10 +1349,14 @@ async def list_provider_models(provider: str = None, refresh: bool = False, curr
 async def get_env_override_status(current_user: models.User = Depends(auth.get_current_active_admin)):
     """Restituisce quali chiavi config sono sovrascritte da variabili d'ambiente."""
     from ..ai_service import ENV_KEY_MAP
-    return {
+    from ..privacy import diagnostics
+    status = {
         db_key: any(bool(os.environ.get(v)) for v in env_vars)
         for db_key, env_vars in ENV_KEY_MAP.items()
     }
+    # Read-only startup check: host non fidato o modello NER assente (no secrets).
+    status["privacy_gateway"] = diagnostics.state()
+    return status
 
 
 class APIKeyUpdate(BaseModel):
