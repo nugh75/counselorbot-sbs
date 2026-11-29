@@ -6,7 +6,7 @@ import { RoleBadge } from '@/components/ui/RoleBadge';
 import { classCompilationsText } from '@/lib/i18n-class-compilations';
 import { useI18n } from '@/lib/i18n-context';
 import { classSettingsText } from '@/lib/i18n-class-settings';
-import { publicOrigin } from '@/lib/runtime-config';
+import { useClassShareLink } from '@/lib/use-class-share-link';
 import { ClassAddStudent, ClassPendingInvitations, useClassInvitations } from './ClassEmailInvitations';
 import { ClassPracticeStudents } from './ClassPracticeStudents';
 
@@ -15,9 +15,9 @@ import { ClassPracticeStudents } from './ClassPracticeStudents';
 // Test students are the teacher's practice notebooks, never members.
 export function ClassStudentsTab({ groupId, groupName, groupCode }: { groupId: number; groupName: string; groupCode: string }) {
     const { lang } = useI18n();
-    const origin = publicOrigin();
+    const shareLink = useClassShareLink(groupId, groupCode);
     const email = !isLocalAuth(); // no invitations with the local provider (#836)
-    const webLink = origin ? `${origin}/gruppo?g=${groupCode}` : '';
+    const webLink = shareLink.webLink;
     const invitations = useClassInvitations(groupId, groupName, webLink);
     return <>
         <section aria-labelledby="class-real-students-heading" className="space-y-4">

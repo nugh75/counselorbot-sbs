@@ -3,20 +3,21 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Mail, Send, X } from 'lucide-react';
 import { Button, buttonClasses } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Field';
+import { Textarea } from '@/components/ui/Field';
 import { RoleBadge } from '@/components/ui/RoleBadge';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { classSettingsText, type classSettingsTexts } from '@/lib/i18n-class-settings';
 import { guideUIText } from '@/lib/i18n-guide-ui';
-import { fillTemplate, invitationMailto, type GroupInvitation } from '@/lib/class-invitations';
+import { fillTemplate, invitationMailto, parseEmails, type GroupInvitation } from '@/lib/class-invitations';
 
 type TextKey = keyof typeof classSettingsTexts;
 
-// #836: the teacher adds a student by email. The student signs in or signs up
+// #836: the teacher adds students by email. Each student signs in or signs up
 // through ai4auth with that email (own password) and is enrolled on arrival.
-// Two blocks share one state: the add form sits with the real students, the
-// pending list is its own block below them (#838).
+// #846: the message opens in the teacher's mail client and the invitation is
+// marked as sent. One form accepts several addresses, separated by comma or
+// line break, and opens one message with every recipient.
 export function useClassInvitations(groupId: number, groupName: string, webLink: string) {
     const { lang } = useI18n();
     const l = (key: TextKey) => classSettingsText(lang, key);
@@ -29,7 +30,8 @@ export function useClassInvitations(groupId: number, groupName: string, webLink:
     const load = useCallback(async () => {
         try {
             const res = await apiFetch(base);
-            if (res.ok) setInvitations(await res.json());
+            const data: unknown = res.ok ? await res.json() : null;
+            if (Array.isArray(data)) setInvitations(data);
         } catch {
             // The list stays as it was; actions report their own errors.
         }
@@ -39,15 +41,15 @@ export function useClassInvitations(groupId: number, groupName: string, webLink:
         let active = true;
         apiFetch(base)
             .then(res => (res.ok ? res.json() : null))
-            .then(data => { if (active && data) setInvitations(data); })
+            .then(data => { if (active && Array.isArray(data)) setInvitations(data); })
             .catch(() => undefined);
         return () => { active = false; };
     }, [base]);
 
-    const mailto = (to: string) => invitationMailto(
+    const mailto = (to: string | readonly string[]) => invitationMailto(
         to,
         fillTemplate(l('invitationMailSubject'), { class: groupName }),
-        fillTemplate(l('invitationMailBody'), { email: to, link: webLink }),
+        fillTemplate(l('invitationMailBody'), { email: typeof to === 'string' ? to : to.join(', '), link: webLink }),
     );
 
     const run = async (action: () => Promise<Response>, onOk?: (res: Response) => void | Promise<void>) => {
@@ -68,18 +70,37 @@ export function useClassInvitations(groupId: number, groupName: string, webLink:
 
     const add = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (busy || !email.trim()) return;
-        void run(() => apiFetch(base, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: email.trim() }),
-        }), async res => {
-            setEmail('');
-            if (!webLink) return; // no web link: the teacher sends it from the pending list
-            const invitation: GroupInvitation = await res.json();
-            window.location.assign(mailto(invitation.email)); // #846: open the mail client right away
-            await apiFetch(`${base}/${invitation.id}/sent`, { method: 'POST' });
-        });
+        const addresses = parseEmails(email);
+        if (busy || addresses.length === 0) return;
+        void (async () => {
+            setBusy(true);
+            setError('');
+            const created: GroupInvitation[] = [];
+            try {
+                for (const address of addresses) {
+                    const res = await apiFetch(base, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: address }),
+                    });
+                    if (res.status === 409) setError(l('invitationDuplicate'));
+                    else if (!res.ok) setError(l('invitationError'));
+                    else created.push(await res.json());
+                }
+                setEmail('');
+                if (!webLink) return; // no web link: the teacher sends it from the pending list
+                if (created.length === 0) return;
+                window.location.assign(mailto(created.map(invitation => invitation.email)));
+                for (const invitation of created) {
+                    await apiFetch(`${base}/${invitation.id}/sent`, { method: 'POST' });
+                }
+                await load();
+            } catch {
+                setError(l('invitationError'));
+            } finally {
+                setBusy(false);
+            }
+        })();
     };
 
     return { invitations, email, setEmail, busy, error, base, add, run, mailto };
@@ -100,19 +121,19 @@ export function ClassAddStudent({ groupId, state }: { groupId: number; state: Cl
                 </h3>
                 <p className="mt-1 text-xs text-ink-muted">{l('addStudentEmailHint')}</p>
             </div>
-            <form onSubmit={add} className="flex gap-2">
+            <form onSubmit={add} className="flex flex-col gap-2 sm:flex-row sm:items-start">
                 <label htmlFor={`invite-email-${groupId}`} className="sr-only">{l('studentEmail')}</label>
-                <Input
+                <Textarea
                     id={`invite-email-${groupId}`}
-                    type="email"
+                    rows={2}
                     required
                     value={email}
                     onChange={event => setEmail(event.target.value)}
-                    placeholder={l('studentEmail')}
+                    placeholder={l('inviteEmailsPlaceholder')}
                     className="flex-1"
                 />
                 <Button type="submit" variant="secondary" disabled={busy} className="shrink-0">
-                    {l('addStudent')}
+                    {l('inviteAction')}
                 </Button>
             </form>
             {error && <p role="alert" className="text-xs text-warning">{error}</p>}
@@ -120,10 +141,63 @@ export function ClassAddStudent({ groupId, state }: { groupId: number; state: Cl
     );
 }
 
-export function ClassPendingInvitations({ webLink, state }: { webLink: string; state: ClassInvitations }) {
+/** Pending invitations as a compact ruled list, for the People column in the overview. */
+export function ClassPendingInvitationsInline({ webLink, state, showHeading = true }: { webLink: string; state: ClassInvitations; showHeading?: boolean }) {
     const { lang } = useI18n();
     const l = (key: TextKey) => classSettingsText(lang, key);
     const { invitations, busy, base, run, mailto } = state;
+    return (
+        <div className="space-y-2">
+            {showHeading && <h3 className="text-sm font-semibold text-ink">
+                {fillTemplate(l('pendingInvitationsCount'), { count: String(invitations.length) })}
+            </h3>}
+            {invitations.length === 0 ? (
+                <p className="text-xs text-ink-muted">{l('noPendingInvitations')}</p>
+            ) : (
+                <ul className="divide-y divide-line border-y border-line">
+                    {invitations.map(invitation => (
+                        <li key={invitation.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+                            <div className="min-w-0">
+                                <p className="truncate text-sm text-ink">{invitation.email}</p>
+                                <p className="text-xs text-ink-muted">
+                                    {invitation.sent_at
+                                        ? `${l('invitationSent')} ${new Date(invitation.sent_at).toLocaleDateString(lang)}`
+                                        : l('invitationNotSent')}
+                                </p>
+                            </div>
+                            <div className="flex gap-2">
+                                {webLink && (
+                                    <a
+                                        href={mailto(invitation.email)}
+                                        onClick={() => void run(() => apiFetch(`${base}/${invitation.id}/sent`, { method: 'POST' }))}
+                                        className={buttonClasses('secondary')}
+                                    >
+                                        <Send className="h-3.5 w-3.5" aria-hidden />
+                                        {invitation.sent_at ? l('resendInvitation') : l('sendInvitation')}
+                                    </a>
+                                )}
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    disabled={busy}
+                                    onClick={() => void run(() => apiFetch(`${base}/${invitation.id}`, { method: 'DELETE' }))}
+                                    aria-label={`${l('cancelInvitation')}: ${invitation.email}`}
+                                >
+                                    <X className="h-3.5 w-3.5" aria-hidden />
+                                    {l('cancelInvitation')}
+                                </Button>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    );
+}
+
+export function ClassPendingInvitations({ webLink, state }: { webLink: string; state: ClassInvitations }) {
+    const { lang } = useI18n();
+    const l = (key: TextKey) => classSettingsText(lang, key);
     return (
         <section aria-labelledby="class-pending-invitations-heading" className="space-y-3">
             <div className="flex flex-wrap items-center gap-2 border-b border-line-strong pb-2">
@@ -133,48 +207,7 @@ export function ClassPendingInvitations({ webLink, state }: { webLink: string; s
                 </h2>
                 <RoleBadge role="teacher">{guideUIText(lang, 'teacher')}</RoleBadge>
             </div>
-            <div>
-                {invitations.length === 0 ? (
-                    <p className="text-xs text-ink-muted">{l('noPendingInvitations')}</p>
-                ) : (
-                    <ul className="divide-y divide-line border-y border-line">
-                        {invitations.map(invitation => (
-                            <li key={invitation.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
-                                <div className="min-w-0">
-                                    <p className="truncate text-sm text-ink">{invitation.email}</p>
-                                    <p className="text-xs text-ink-muted">
-                                        {invitation.sent_at
-                                            ? `${l('invitationSent')} ${new Date(invitation.sent_at).toLocaleDateString(lang)}`
-                                            : l('invitationNotSent')}
-                                    </p>
-                                </div>
-                                <div className="flex gap-2">
-                                    {webLink && (
-                                        <a
-                                            href={mailto(invitation.email)}
-                                            onClick={() => void run(() => apiFetch(`${base}/${invitation.id}/sent`, { method: 'POST' }))}
-                                            className={buttonClasses('secondary')}
-                                        >
-                                            <Send className="h-3.5 w-3.5" aria-hidden />
-                                            {invitation.sent_at ? l('resendInvitation') : l('sendInvitation')}
-                                        </a>
-                                    )}
-                                    <Button
-                                        type="button"
-                                        variant="ghost"
-                                        disabled={busy}
-                                        onClick={() => void run(() => apiFetch(`${base}/${invitation.id}`, { method: 'DELETE' }))}
-                                        aria-label={`${l('cancelInvitation')}: ${invitation.email}`}
-                                    >
-                                        <X className="h-3.5 w-3.5" aria-hidden />
-                                        {l('cancelInvitation')}
-                                    </Button>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </div>
+            <ClassPendingInvitationsInline webLink={webLink} state={state} showHeading={false} />
         </section>
     );
 }

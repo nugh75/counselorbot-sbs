@@ -1,36 +1,30 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { TargetedGoals } from '@/components/goals/TargetedGoals';
 import { useRouter } from 'next/navigation';
 import {
-    Check,
     ClipboardList,
-    Copy,
     FileText,
     MessageSquare,
     Power,
     Route,
-    Share2,
     Trash2,
-    UserMinus,
-    UserPlus,
     Users,
     Wrench,
 } from 'lucide-react';
-import { apiFetch, isLocalAuth } from '@/lib/auth';
+import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
-import { publicOrigin } from '@/lib/runtime-config';
 import { classSettingsText, type classSettingsTexts } from '@/lib/i18n-class-settings';
-import { learningText } from '@/lib/i18n-assignment-work';
 import { fetchTeacherInstitutions, type Institution } from '@/lib/referrals-api';
 import { ADMIN_CLASSES_HREF } from '@/lib/admin-navigation';
 import { useDraftGuard } from '@/lib/use-draft-guard';
-import { ClassPairingSection } from './ClassPairingSection';
+import { useClassShareLink } from '@/lib/use-class-share-link';
+import { ClassPeopleSection } from './ClassPeopleSection';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { EntryLink, EntrySection } from '@/components/ui/EntryList';
-import type { StudentGroup } from './class-group-types';
+import { classOverviewRole, type StudentGroup } from './class-group-types';
 import type { ClassSettings } from '@/lib/class-settings';
 import { Callout } from '@/components/ui/Callout';
 import { Dialog, DialogBody, DialogFooter } from '@/components/ui/Dialog';
@@ -38,21 +32,6 @@ import { Field, Input, Select, Textarea } from '@/components/ui/Field';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 
 type TextKey = keyof typeof classSettingsTexts;
-
-interface GroupShare {
-    id: number;
-    shared_with_username: string;
-}
-
-interface UserSummaryItem {
-    username: string;
-    display_name: string;
-    in_plans?: boolean;
-    in_groups?: boolean;
-    in_notes?: boolean;
-    in_research_contacts?: boolean;
-    research_contact_id?: number | null;
-}
 
 export interface ClassOverviewTabProps {
     group: StudentGroup;
@@ -68,23 +47,14 @@ export function ClassOverviewTab({
     settings,
     onReload,
     onSelectTab,
+    admin,
     adminRoute,
 }: ClassOverviewTabProps) {
     const router = useRouter();
-    const { lang, t } = useI18n();
+    const { lang } = useI18n();
     const l = (key: TextKey) => classSettingsText(lang, key);
-
-    // Clipboard and platform info
-    const [botUsername, setBotUsername] = useState('');
-    const [copiedKey, setCopiedKey] = useState<string | null>(null);
-
-    // Colleagues sharing state
-    const [shares, setShares] = useState<GroupShare[]>([]);
-    const [allUsers, setAllUsers] = useState<UserSummaryItem[]>([]);
-    const [sharesLoading, setSharesLoading] = useState(true);
-    const [shareBusy, setShareBusy] = useState(false);
-    const [selectedUserToAdd, setSelectedUserToAdd] = useState('');
-    const [shareMessage, setShareMessage] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
+    const shareLink = useClassShareLink(group.id, group.code);
+    const { isTutor, canManage } = classOverviewRole(group.my_role, admin);
 
     // Class details (Anagrafica) state
     const [institutions, setInstitutions] = useState<Institution[]>([]);
@@ -104,22 +74,7 @@ export function ClassOverviewTab({
     const [statusError, setStatusError] = useState('');
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
     const [deleteError, setDeleteError] = useState('');
-
-    // Initial setup: bot info, institutions, shares, users
-    useEffect(() => {
-        let active = true;
-        apiFetch('/api/telegram/bot-info')
-            .then(res => (res.ok ? res.json() : null))
-            .then((info: { enabled: boolean; bot_username: string } | null) => {
-                if (active && info?.enabled && info.bot_username) {
-                    setBotUsername(info.bot_username);
-                }
-            })
-            .catch(() => {});
-        return () => {
-            active = false;
-        };
-    }, []);
+    const [activePlans, setActivePlans] = useState<number | null>(null);
 
     useEffect(() => {
         let active = true;
@@ -135,46 +90,18 @@ export function ClassOverviewTab({
         };
     }, []);
 
-    const loadShares = useCallback(async () => {
-        setSharesLoading(true);
-        try {
-            const res = await apiFetch(`/api/admin/groups/${group.id}/shares`);
-            if (res.ok) {
-                const data = await res.json();
-                setShares(Array.isArray(data) ? data : []);
-            }
-        } catch {
-            // non-fatal
-        } finally {
-            setSharesLoading(false);
-        }
-    }, [group.id]);
-
+    // Active plans (drafts and published) for the class summary line.
     useEffect(() => {
         let active = true;
-        apiFetch(`/api/admin/groups/${group.id}/shares`)
-            .then(async res => {
-                if (!res.ok) return;
-                const data = await res.json();
-                if (active) setShares(Array.isArray(data) ? data : []);
+        apiFetch(`/api/teacher/groups/${group.id}/paths`)
+            .then(async res => (res.ok ? res.json() : null))
+            .then((rows: unknown) => {
+                if (!active || !Array.isArray(rows)) return;
+                setActivePlans(rows.filter(row => (row as { status?: string }).status !== 'archived').length);
             })
-            .catch(() => {})
-            .finally(() => { if (active) setSharesLoading(false); });
+            .catch(() => undefined);
         return () => { active = false; };
     }, [group.id]);
-
-    useEffect(() => {
-        let active = true;
-        apiFetch('/api/admin/users-summary')
-            .then(async res => {
-                if (!res.ok) return;
-                const data = await res.json();
-                const list = data?.users || (Array.isArray(data) ? data : []);
-                if (active) setAllUsers(list);
-            })
-            .catch(() => {});
-        return () => { active = false; };
-    }, []);
 
     // Track dirty state of class details
     const isDirty =
@@ -202,59 +129,6 @@ export function ClassOverviewTab({
             setVisible(group.context_visible_to_students);
         }
     }
-
-    // Copy to clipboard helper
-    const copy = async (key: string, text: string) => {
-        if (typeof navigator !== 'undefined' && navigator.clipboard) {
-            try {
-                await navigator.clipboard.writeText(text);
-                setCopiedKey(key);
-                setTimeout(() => setCopiedKey(null), 1500);
-            } catch {
-                // Ignore clipboard failure
-            }
-        }
-    };
-
-    // Add colleague share
-    const handleAddShare = async () => {
-        if (!selectedUserToAdd || shareBusy) return;
-        setShareBusy(true);
-        setShareMessage(null);
-        try {
-            const res = await apiFetch(`/api/admin/groups/${group.id}/shares`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ shared_with_username: selectedUserToAdd }),
-            });
-            if (!res.ok && res.status !== 409) {
-                throw new Error('share failed');
-            }
-            setSelectedUserToAdd('');
-            await loadShares();
-        } catch {
-            setShareMessage({ kind: 'error', text: l('shareError') });
-        } finally {
-            setShareBusy(false);
-        }
-    };
-
-    // Remove colleague share
-    const handleRemoveShare = async (shareId: number) => {
-        setShareBusy(true);
-        setShareMessage(null);
-        try {
-            const res = await apiFetch(`/api/admin/groups/${group.id}/shares/${shareId}`, {
-                method: 'DELETE',
-            });
-            if (!res.ok) throw new Error('delete share failed');
-            await loadShares();
-        } catch {
-            setShareMessage({ kind: 'error', text: l('shareError') });
-        } finally {
-            setShareBusy(false);
-        }
-    };
 
     // Discard unsaved anagrafica changes
     const handleDiscard = () => {
@@ -356,29 +230,30 @@ export function ClassOverviewTab({
         }
     };
 
-    // Available users to share with
-    const availableUsers = allUsers
-        .filter(u => u.username !== group.owner_username)
-        .filter(u => !shares.some(s => s.shared_with_username === u.username))
-        .sort((a, b) => (a.display_name || a.username).localeCompare(b.display_name || b.username));
-
     // Tools counts for quick links
     const nonAlwaysOnTools = settings.tools.filter(tool => !tool.always_on);
     const enabledToolsCount = nonAlwaysOnTools.filter(
         tool => tool.admin_enabled && !settings.disabled_tool_keys.includes(tool.key)
     ).length;
 
-    const shareOrigin = publicOrigin();
-    // Nascondi il link web se non c'e' un'origine pubblica (tunnel non attivo in desktop).
-    // Telegram non dipende dal tunnel, quindi resta visibile se botUsername e' impostato.
-    const webLink = shareOrigin ? `${shareOrigin}/gruppo?g=${group.code}` : '';
-    const telegramLink = botUsername ? `https://t.me/${botUsername}?start=g_${group.code}` : '';
-    const showWebLink = !!webLink;
+    const teacherCount = 1 + (group.shares_count ?? 0);
+    const summary = [
+        `${group.members_count} ${l('studentsStat')}`,
+        `${teacherCount} ${l('teachersStat')}`,
+        `${l('toolsStat')} ${enabledToolsCount}/${nonAlwaysOnTools.length}`,
+        ...(activePlans === null ? [] : [`${activePlans} ${l('activePlansStat')}`]),
+    ].join(' · ');
 
     return (
         <div className="space-y-6">
-            {/* 1. Quick Links verso le altre tab dell'Hub */}
-            <EntrySection id="class-overview-quicklinks-heading" title={l('quickLinksTitle')}>
+            {isTutor && (
+                <Callout variant="info" title={l('tutorReadOnly')} />
+            )}
+
+            <p className="text-sm text-ink-muted">{summary}</p>
+
+            {/* 1. In breve: scorciatoie verso le altre tab dell'Hub */}
+            <EntrySection id="class-overview-quicklinks-heading" title={l('inBriefTitle')}>
                 <EntryLink idPrefix="class-overview" id="students" href="#" onOpen={() => onSelectTab('students')}
                     illustration={<Users className="h-8 w-8 shrink-0 text-link" aria-hidden />} name={l('enrolledStudents')}
                     description={`${group.members_count} ${l('members')}`} />
@@ -394,421 +269,244 @@ export function ClassOverviewTab({
                     illustration={<ClipboardList className="h-8 w-8 shrink-0 text-link" aria-hidden />} name={l('classAssignments')} description={l('classAssignmentsDesc')} />}
             </EntrySection>
 
-            <TargetedGoals target={{ groupId: group.id }} />
+            {/* 2. Persone: inviti studenti e docenti/tutor */}
+            <ClassPeopleSection
+                group={group}
+                shareLink={shareLink}
+                canManage={canManage}
+                isTutor={isTutor}
+            />
 
-            {/* 2. Invito Studenti */}
-            {isLocalAuth() ? <ClassPairingSection groupId={group.id} /> : <Card variant="flat">
-                <section aria-labelledby="class-invitation-heading" className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
-                        <div>
-                            <h2 id="class-invitation-heading" className="flex items-center gap-2 text-lg font-semibold text-ink">
-                                <UserPlus className="h-5 w-5 text-link" aria-hidden />
-                                {l('inviteStudentsTitle')}
-                            </h2>
-                            <p className="mt-1 text-xs text-ink-muted">{l('inviteStudentsHint')}</p>
+            {/* 3. Impostazioni della classe: anagrafica, obiettivi, stato */}
+            <Card variant="flat">
+                <section aria-labelledby="class-settings-heading" className="space-y-6">
+                    <h2 id="class-settings-heading" className="border-b-2 border-line-section pb-2 text-xl font-semibold text-ink">
+                        {l('classSettingsSectionTitle')}
+                    </h2>
+
+                    <div className="space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h3 className="flex items-center gap-2 text-lg font-semibold text-ink">
+                                <FileText className="h-5 w-5 text-link" aria-hidden />
+                                {l('anagraficaTitle')}
+                            </h3>
+                            {!isTutor && isDirty && (
+                                <StatusBadge tone="warning">{l('dirty')}</StatusBadge>
+                            )}
                         </div>
+
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <Field label={<>{l('className')} *</>}>
+                                <Input
+                                    type="text"
+                                    value={name}
+                                    onChange={e => setName(e.target.value)}
+                                    disabled={saveBusy || isTutor}
+                                    required
+                                />
+                            </Field>
+
+                            <Field label={l('school')}>
+                                <Input
+                                    type="text"
+                                    value={school}
+                                    onChange={e => setSchool(e.target.value)}
+                                    disabled={saveBusy || isTutor}
+                                    placeholder={l('schoolPlaceholder')}
+                                />
+                            </Field>
+
+                            <Field label={l('schoolLevel')}>
+                                <Select
+                                    value={schoolLevel}
+                                    onChange={e => setSchoolLevel(e.target.value)}
+                                    disabled={saveBusy || isTutor}
+                                >
+                                    <option value="">{l('levelNone')}</option>
+                                    <option value="secondaria">{l('levelSecondaria')}</option>
+                                    <option value="universita">{l('levelUniversita')}</option>
+                                    <option value="adulti">{l('levelAdulti')}</option>
+                                </Select>
+                            </Field>
+
+                            <Field label={l('partnerInstitution')}>
+                                <Select
+                                    value={institutionId}
+                                    onChange={e => setInstitutionId(e.target.value)}
+                                    disabled={saveBusy || isTutor}
+                                >
+                                    <option value="">{l('institutionNone')}</option>
+                                    {group.institution_id && !institutions.some(row => row.id === group.institution_id) && (
+                                        <option value={group.institution_id}>{group.institution_name ?? l('partnerInstitution')}</option>
+                                    )}
+                                    {institutions.map(inst => (
+                                        <option key={inst.id} value={String(inst.id)}>
+                                            {inst.name}
+                                        </option>
+                                    ))}
+                                </Select>
+                            </Field>
+
+                            <Field label={l('description')} className="sm:col-span-2">
+                                <Textarea
+                                    rows={3}
+                                    value={description}
+                                    onChange={e => setDescription(e.target.value)}
+                                    disabled={saveBusy || isTutor}
+                                    placeholder={l('descriptionPlaceholder')}
+                                />
+                            </Field>
+
+                            <Field label={l('methodologies')} className="sm:col-span-2">
+                                <Textarea
+                                    rows={3}
+                                    value={methodologies}
+                                    onChange={e => setMethodologies(e.target.value)}
+                                    disabled={saveBusy || isTutor}
+                                    placeholder={l('methodologiesPlaceholder')}
+                                />
+                            </Field>
+
+                            <label className="flex min-h-control items-center gap-4 text-xs text-ink-body sm:col-span-2">
+                                <input
+                                    type="checkbox"
+                                    checked={visible}
+                                    onChange={e => setVisible(e.target.checked)}
+                                    disabled={saveBusy || isTutor}
+                                    className="h-4 w-4 rounded-xs border-line-strong text-link focus:ring-focus"
+                                />
+                                <span>{l('shareContextToStudents')}</span>
+                            </label>
+                        </div>
+
+                        {!isTutor && (
+                            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
+                                <div className="min-w-0 flex-1 text-sm">
+                                    {saveStatus === 'saved' && (
+                                        <p role="status" className="font-semibold text-success">
+                                            {l('classSaved')}
+                                        </p>
+                                    )}
+                                    {saveStatus === 'error' && (
+                                        <p role="alert" className="font-semibold text-danger">
+                                            {saveError || l('classSaveError')}
+                                        </p>
+                                    )}
+                                    {isDirty && saveStatus === null && (
+                                        <p className="text-xs text-ink-muted">{l('dirty')}</p>
+                                    )}
+                                </div>
+                                <div className="flex gap-2">
+                                    {isDirty && (
+                                        <Button
+                                            type="button"
+                                            variant="secondary"
+                                            disabled={saveBusy}
+                                            onClick={handleDiscard}
+                                        >
+                                            {l('cancel')}
+                                        </Button>
+                                    )}
+                                    <Button
+                                        type="button"
+                                        disabled={saveBusy || !isDirty || !name.trim()}
+                                        onClick={() => void handleSave()}
+                                    >
+                                        {saveBusy ? l('saving') : l('save')}
+                                    </Button>
+                                </div>
+                            </div>
+                        )}
                     </div>
 
-                    {/* Codice classe in evidenza */}
-                    <div>
-                        <span className="text-sm font-semibold text-ink-body">{l('classCode')}</span>
-                        <div className="mt-1 flex flex-wrap items-center justify-between gap-4">
-                            <span className="font-mono tracking-widest text-2xl font-semibold text-ink sm:text-3xl">
-                                {group.code}
-                            </span>
+                    <TargetedGoals target={{ groupId: group.id }} />
+
+                    <div className="space-y-3 border-t border-line pt-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h3 className="flex items-center gap-2 text-lg font-semibold text-ink">
+                                <Power className="h-5 w-5 text-link" aria-hidden />
+                                {l('classStatusSectionTitle')}
+                            </h3>
+                            <StatusBadge tone={group.is_active ? 'success' : 'neutral'} dot>
+                                {group.is_active ? l('classStatusActive') : l('classStatusInactive')}
+                            </StatusBadge>
+                        </div>
+                        <p className="text-xs text-ink-muted">
+                            {group.is_active ? l('classStatusActiveHelp') : l('classStatusInactiveHelp')}
+                        </p>
+                        {statusError && (
+                            <p className="text-xs font-semibold text-danger">{statusError}</p>
+                        )}
+                        {!isTutor && !group.is_active && (
                             <Button
                                 type="button"
                                 variant="secondary"
-                                onClick={() => void copy('code', group.code)}
-                                className="inline-flex items-center gap-2"
-                            >
-                                {copiedKey === 'code' ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
-                                {copiedKey === 'code' ? l('copied') : l('copyCode')}
-                            </Button>
-                        </div>
-                    </div>
-
-                    {/* Link di iscrizione Web & Telegram */}
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        {showWebLink ? (
-                            <div className="space-y-2">
-                                <label htmlFor="overview-weblink" className="block text-sm font-semibold text-ink-body">
-                                    {l('webLink')}
-                                </label>
-                                <div className="flex gap-2">
-                                    <Input
-                                        id="overview-weblink"
-                                        readOnly
-                                        value={webLink}
-                                        className="flex-1 bg-surface-sunken font-mono text-xs"
-                                    />
-                                    <Button
-                                        type="button"
-                                        variant="secondary"
-                                        onClick={() => void copy('web', webLink)}
-                                        aria-label={l('copyWebLink')}
-                                        className="shrink-0"
-                                    >
-                                        {copiedKey === 'web' ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
-                                        <span className="hidden sm:inline">{copiedKey === 'web' ? l('copied') : l('copy')}</span>
-                                    </Button>
-                                </div>
-                            </div>
-                        ) : (
-                            <div className="space-y-2">
-                                <p className="text-sm font-semibold text-ink-body">{l('webLink')}</p>
-                                <p className="text-xs text-warning">{l('tunnelInactive')}</p>
-                            </div>
-                        )}
-
-                        {botUsername && (
-                            <div className="space-y-2">
-                                <label htmlFor="overview-telegramlink" className="block text-sm font-semibold text-ink-body">
-                                    {l('telegramLink')}
-                                </label>
-                                <div className="flex gap-2">
-                                    <Input
-                                        id="overview-telegramlink"
-                                        readOnly
-                                        value={telegramLink}
-                                        className="flex-1 bg-surface-sunken font-mono text-xs"
-                                    />
-                                    <Button
-                                        type="button"
-                                        variant="secondary"
-                                        onClick={() => void copy('tg', telegramLink)}
-                                        aria-label={l('copyTelegramLink')}
-                                        className="shrink-0"
-                                    >
-                                        {copiedKey === 'tg' ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
-                                        <span className="hidden sm:inline">{copiedKey === 'tg' ? l('copied') : l('copy')}</span>
-                                    </Button>
-                                </div>
-                            </div>
-                        )}
-                    </div>
-
-                    <p className="text-xs text-ink-muted">
-                        {learningText(lang, 'groupVisibility')}
-                    </p>
-                </section>
-            </Card>}
-
-            {/* 3. Condivisione con Colleghi */}
-            <Card variant="flat">
-                <section aria-labelledby="class-sharing-heading" className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
-                        <div>
-                            <h2 id="class-sharing-heading" className="flex items-center gap-2 text-lg font-semibold text-ink">
-                                <Share2 className="h-5 w-5 text-link" aria-hidden />
-                                {l('shareWithColleagues')}
-                            </h2>
-                            <p className="mt-1 text-xs text-ink-muted">{l('shareHint')}</p>
-                        </div>
-                        <StatusBadge>
-                            {l('owner')}: <span className="text-ink">@{group.owner_username}</span>
-                        </StatusBadge>
-                    </div>
-
-                    {/* Form aggiunta collega */}
-                    <div className="space-y-2">
-                        <label htmlFor="overview-share-select" className="block text-sm font-semibold text-ink-body">
-                            {l('addColleague')}
-                        </label>
-                        <div className="flex flex-wrap gap-2">
-                            <Select
-                                id="overview-share-select"
-                                value={selectedUserToAdd}
-                                onChange={e => setSelectedUserToAdd(e.target.value)}
-                                disabled={shareBusy}
-                                className="min-w-[200px] flex-1 basis-0"
-                            >
-                                <option value="">{l('selectColleague')}</option>
-                                {availableUsers.map(user => (
-                                    <option key={user.username} value={user.username}>
-                                        {user.display_name} (@{user.username})
-                                    </option>
-                                ))}
-                            </Select>
-                            <Button
-                                type="button"
-                                disabled={shareBusy || !selectedUserToAdd}
-                                onClick={() => void handleAddShare()}
-                                className="inline-flex items-center gap-2"
-                            >
-                                <UserPlus className="h-4 w-4" />
-                                {l('shareBtn')}
-                            </Button>
-                        </div>
-                        {shareMessage && (
-                            <p className={`text-xs ${shareMessage.kind === 'error' ? 'text-danger' : 'text-success'}`}>
-                                {shareMessage.text}
-                            </p>
-                        )}
-                    </div>
-
-                    {/* Elenco condivisioni attive */}
-                    <div className="space-y-2">
-                        <h3 className="text-xs font-semibold text-ink-muted">{l('sharedWith')}</h3>
-                        {sharesLoading ? (
-                            <p className="text-xs text-ink-muted">{t('common.loading')}</p>
-                        ) : shares.length === 0 ? (
-                            <p className="rounded-control border border-dashed border-line p-4 text-center text-xs text-ink-muted">
-                                {l('noShares')}
-                            </p>
-                        ) : (
-                            <div className="divide-y divide-line border-y border-line">
-                                {shares.map(share => {
-                                    const user = allUsers.find(u => u.username === share.shared_with_username);
-                                    return (
-                                        <div key={share.id} className="flex items-center justify-between py-4 text-sm">
-                                            <div>
-                                                <span className="font-semibold text-ink">
-                                                    {user?.display_name || share.shared_with_username}
-                                                </span>
-                                                <span className="ml-2 font-mono text-xs text-ink-muted">
-                                                    @{share.shared_with_username}
-                                                </span>
-                                            </div>
-                                            <Button
-                                                type="button"
-                                                variant="secondary"
-                                                disabled={shareBusy}
-                                                onClick={() => void handleRemoveShare(share.id)}
-                                                className="inline-flex items-center gap-1 text-xs text-danger hover:text-danger"
-                                            >
-                                                <UserMinus className="h-3.5 w-3.5" />
-                                                {l('removeShare')}
-                                            </Button>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        )}
-                    </div>
-                </section>
-            </Card>
-
-            {/* 4. Anagrafica & Informazioni di Classe */}
-            <Card variant="flat">
-                <section aria-labelledby="class-details-heading" className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
-                        <div>
-                            <h2 id="class-details-heading" className="flex items-center gap-2 text-lg font-semibold text-ink">
-                                <FileText className="h-5 w-5 text-link" aria-hidden />
-                                {l('classDetailsTitle')}
-                            </h2>
-                            <p className="mt-1 text-xs text-ink-muted">{l('classDetailsHint')}</p>
-                        </div>
-                        {isDirty && (
-                            <StatusBadge tone="warning">
-                                {l('dirty')}
-                            </StatusBadge>
-                        )}
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        {/* Nome classe */}
-                        <Field label={<>{l('className')} *</>}>
-                            <Input
-                                type="text"
-                                value={name}
-                                onChange={e => setName(e.target.value)}
-                                disabled={saveBusy}
-                                required
-                            />
-                        </Field>
-
-                        {/* Scuola */}
-                        <Field label={l('school')}>
-                            <Input
-                                type="text"
-                                value={school}
-                                onChange={e => setSchool(e.target.value)}
-                                disabled={saveBusy}
-                                placeholder={l('schoolPlaceholder')}
-                            />
-                        </Field>
-
-                        {/* Grado / Livello scolastico */}
-                        <Field label={l('schoolLevel')}>
-                            <Select
-                                value={schoolLevel}
-                                onChange={e => setSchoolLevel(e.target.value)}
-                                disabled={saveBusy}
-                            >
-                                <option value="">{l('levelNone')}</option>
-                                <option value="secondaria">{l('levelSecondaria')}</option>
-                                <option value="universita">{l('levelUniversita')}</option>
-                                <option value="adulti">{l('levelAdulti')}</option>
-                            </Select>
-                        </Field>
-
-                        {/* Istituto */}
-                        <Field label={l('partnerInstitution')}>
-                            <Select
-                                value={institutionId}
-                                onChange={e => setInstitutionId(e.target.value)}
-                                disabled={saveBusy}
-                            >
-                                <option value="">{l('institutionNone')}</option>
-                                {group.institution_id && !institutions.some(row => row.id === group.institution_id) && (
-                                    <option value={group.institution_id}>{group.institution_name ?? l('partnerInstitution')}</option>
-                                )}
-                                {institutions.map(inst => (
-                                    <option key={inst.id} value={String(inst.id)}>
-                                        {inst.name}
-                                    </option>
-                                ))}
-                            </Select>
-                        </Field>
-
-                        {/* Descrizione classe */}
-                        <Field label={l('description')} className="sm:col-span-2">
-                            <Textarea
-                                rows={3}
-                                value={description}
-                                onChange={e => setDescription(e.target.value)}
-                                disabled={saveBusy}
-                                placeholder={l('descriptionPlaceholder')}
-                            />
-                        </Field>
-
-                        {/* Metodologie */}
-                        <Field label={l('methodologies')} className="sm:col-span-2">
-                            <Textarea
-                                rows={3}
-                                value={methodologies}
-                                onChange={e => setMethodologies(e.target.value)}
-                                disabled={saveBusy}
-                                placeholder={l('methodologiesPlaceholder')}
-                            />
-                        </Field>
-
-                        {/* Visibilità contesto per studenti */}
-                        <label className="flex min-h-control items-center gap-4 text-xs text-ink-body sm:col-span-2">
-                            <input
-                                type="checkbox"
-                                checked={visible}
-                                onChange={e => setVisible(e.target.checked)}
-                                disabled={saveBusy}
-                                className="h-4 w-4 rounded-xs border-line-strong text-link focus:ring-focus"
-                            />
-                            <span>{l('shareContextToStudents')}</span>
-                        </label>
-                    </div>
-
-                    {/* Barra azioni salvataggio */}
-                    <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
-                        <div className="min-w-0 flex-1 text-sm">
-                            {saveStatus === 'saved' && (
-                                <p role="status" className="font-semibold text-success">
-                                    {l('classSaved')}
-                                </p>
-                            )}
-                            {saveStatus === 'error' && (
-                                <p role="alert" className="font-semibold text-danger">
-                                    {saveError || l('classSaveError')}
-                                </p>
-                            )}
-                            {isDirty && saveStatus === null && (
-                                <p className="text-xs text-ink-muted">{l('dirty')}</p>
-                            )}
-                        </div>
-                        <div className="flex gap-2">
-                            {isDirty && (
-                                <Button
-                                    type="button"
-                                    variant="secondary"
-                                    disabled={saveBusy}
-                                    onClick={handleDiscard}
-                                >
-                                    {l('cancel')}
-                                </Button>
-                            )}
-                            <Button
-                                type="button"
-                                disabled={saveBusy || !isDirty || !name.trim()}
-                                onClick={() => void handleSave()}
-                            >
-                                {saveBusy ? l('saving') : l('save')}
-                            </Button>
-                        </div>
-                    </div>
-                </section>
-            </Card>
-
-            {/* 5. Stato della Classe & Azioni */}
-            <Card variant="flat">
-                <section aria-labelledby="class-status-heading" className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
-                        <div>
-                            <h2 id="class-status-heading" className="flex items-center gap-2 text-lg font-semibold text-ink">
-                                <Power className="h-5 w-5 text-link" aria-hidden />
-                                {l('classStatusTitle')}
-                            </h2>
-                            <p className="mt-1 text-xs text-ink-muted">
-                                {group.is_active ? l('classStatusActiveHelp') : l('classStatusInactiveHelp')}
-                            </p>
-                        </div>
-                        <StatusBadge tone={group.is_active ? 'success' : 'neutral'} dot>
-                            {group.is_active ? l('classStatusActive') : l('classStatusInactive')}
-                        </StatusBadge>
-                    </div>
-
-                    {statusError && (
-                        <p className="text-xs font-semibold text-danger">{statusError}</p>
-                    )}
-
-                    <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                        <div className="space-y-1">
-                            <p className="text-sm font-semibold text-ink">
-                                {group.is_active ? l('deactivateClass') : l('activateClass')}
-                            </p>
-                            <p className="max-w-xl text-xs text-ink-muted">
-                                {group.is_active ? l('deactivateClassDesc') : l('activateClassDesc')}
-                            </p>
-                        </div>
-                        <Button
-                            type="button"
-                            variant="secondary"
-                            disabled={statusBusy}
-                            onClick={() => void handleToggleActive()}
-                        >
-                            {group.is_active ? l('deactivate') : l('activate')}
-                        </Button>
-                    </div>
-
-                    {/* Danger Zone: Cancellazione */}
-                    <Callout variant="danger" icon={null}>
-                        <div className="flex flex-wrap items-center justify-between gap-4">
-                            <div className="space-y-1">
-                                <h3 className="flex items-center gap-2 text-sm font-semibold text-danger-ink">
-                                    <Trash2 className="h-4 w-4 text-danger" />
-                                    {l('deleteClass')}
-                                </h3>
-                                <p className="max-w-xl text-xs text-danger">
-                                    {l('deleteClassWarning')}
-                                </p>
-                                {deleteError && (
-                                    <p className="mt-1 text-xs font-semibold text-danger">
-                                        {deleteError}
-                                    </p>
-                                )}
-                            </div>
-                            <Button
-                                type="button"
-                                variant="danger"
                                 disabled={statusBusy}
-                                onClick={() => {
-                                    setDeleteError('');
-                                    setShowDeleteDialog(true);
-                                }}
+                                onClick={() => void handleToggleActive()}
                             >
-                                {l('deleteClass')}
+                                {l('activate')}
                             </Button>
-                        </div>
-                    </Callout>
+                        )}
+                    </div>
+
+                    {!isTutor && (
+                        <details className="border-t border-line pt-4">
+                            <summary className="flex min-h-control cursor-pointer items-center gap-2 text-sm font-semibold text-danger-ink">
+                                <Trash2 className="h-4 w-4 text-danger" aria-hidden />
+                                {l('dangerZone')}
+                            </summary>
+                            <div className="mt-4 space-y-4">
+                                <p className="text-xs text-ink-muted">{l('dangerZoneHint')}</p>
+
+                                {group.is_active && (
+                                    <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
+                                        <div className="space-y-1">
+                                            <p className="text-sm font-semibold text-ink">{l('deactivateClass')}</p>
+                                            <p className="max-w-xl text-xs text-ink-muted">{l('deactivateClassDesc')}</p>
+                                        </div>
+                                        <Button
+                                            type="button"
+                                            variant="secondary"
+                                            disabled={statusBusy}
+                                            onClick={() => void handleToggleActive()}
+                                        >
+                                            {l('deactivate')}
+                                        </Button>
+                                    </div>
+                                )}
+
+                                <Callout variant="danger" icon={null}>
+                                    <div className="flex flex-wrap items-center justify-between gap-4">
+                                        <div className="space-y-1">
+                                            <h3 className="flex items-center gap-2 text-sm font-semibold text-danger-ink">
+                                                <Trash2 className="h-4 w-4 text-danger" />
+                                                {l('deleteClass')}
+                                            </h3>
+                                            <p className="max-w-xl text-xs text-danger">
+                                                {l('deleteClassWarning')}
+                                            </p>
+                                            {deleteError && (
+                                                <p className="mt-1 text-xs font-semibold text-danger">
+                                                    {deleteError}
+                                                </p>
+                                            )}
+                                        </div>
+                                        <Button
+                                            type="button"
+                                            variant="danger"
+                                            disabled={statusBusy}
+                                            onClick={() => {
+                                                setDeleteError('');
+                                                setShowDeleteDialog(true);
+                                            }}
+                                        >
+                                            {l('deleteClass')}
+                                        </Button>
+                                    </div>
+                                </Callout>
+                            </div>
+                        </details>
+                    )}
 
                     {/* Dialog modale di conferma cancellazione */}
                     {showDeleteDialog && (
