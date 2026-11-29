@@ -29,6 +29,7 @@ CADDY_HTTP_PORT=${CADDY_HTTP_PORT:-80}
 CADDY_HTTPS_PORT=${CADDY_HTTPS_PORT:-443}
 CADDY_BIND=${CADDY_BIND:-0.0.0.0}
 BACKUP_KEEP=${BACKUP_KEEP:-14}
+PRIVACY_LOCAL_HOSTS=${PRIVACY_LOCAL_HOSTS:-host.docker.internal}
 EOF
     echo "Creato $ENV_FILE (segreti casuali)."
 else
@@ -37,6 +38,17 @@ fi
 
 compose up -d --build --wait --wait-timeout 600
 wait_for_health 300
+
+echo
+if compose exec -T backend python -m backend.privacy.diagnostics; then
+    echo "Privacy gateway: host Ollama e modello NER verificati."
+else
+    echo "ATTENZIONE: diagnostica privacy fallita — le chat verso provider esterni" >&2
+    echo "restano bloccate finché non sistemi la configurazione:" >&2
+    echo "  - Ollama deve essere locale: imposta OLLAMA_BASE_URL e aggiungi il suo host" >&2
+    echo "    a PRIVACY_LOCAL_HOSTS in $ENV_FILE (default: host.docker.internal)." >&2
+    echo "  - Installa il modello NER: ollama pull <pii_ner_model> (default qwen3:0.6b)." >&2
+fi
 
 echo
 echo "Server di scuola pronto: $(env_get COUNSELORBOT_PUBLIC_ORIGIN)"

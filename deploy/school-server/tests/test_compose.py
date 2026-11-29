@@ -69,6 +69,8 @@ class ComposeConfigTests(unittest.TestCase):
         self.assertIn("COUNSELORBOT_AUTH_PROVIDER: institute", rendered)
         self.assertIn("caddy", rendered)
         self.assertIn("reverse_proxy", (HERE / "Caddyfile").read_text())
+        self.assertIn("PRIVACY_LOCAL_HOSTS: host.docker.internal", rendered)
+        self.assertIn("host.docker.internal=host-gateway", rendered)
 
     def test_school_scripts_are_executable(self):
         for name in ("install.sh", "backup.sh", "restore.sh", "update.sh"):
