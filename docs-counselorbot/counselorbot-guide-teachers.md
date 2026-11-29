@@ -81,6 +81,19 @@ Groups/classes are independent of questionnaire administrations. `/docente` is t
 management area; `/profilo/classi` lists the user's memberships as a participant,
 including for someone who is also a teacher. Management and participation differ.
 
+The class Overview opens with a short summary and shortcuts to Students, Tools,
+Plans, Forum and Assignments, then **People** and **Class settings**. In People
+the owner copies the class code or link and invites students by email; next to it
+the owner, co-teachers and tutors are listed with their role. One form accepts
+several email addresses, separated by commas or line breaks; the message opens in
+your own mail app with subject and text ready in the interface language, and the
+invitation is then marked as sent. Pending invitations can be sent again or
+cancelled. Teachers can be invited as co-teacher (full access) or tutor
+(read-only). Class settings collect the class details, the goals written for this
+class and the status; the danger zone that archives or deletes the class stays
+collapsed at the bottom. A tutor sees a read-only banner and no edit action.
+CounselorBot sends no email.
+
 Published goal proposals, strategies, readings, films and other resources can be
 assigned to one current participant or an entire managed group, including an empty
 group. Later members see active group assignments. A delivery preserves the chosen

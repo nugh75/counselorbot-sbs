@@ -145,11 +145,34 @@ non condiviso, in tutti i moduli presenti e futuri. Fuori da una richiesta HTTP
 (job, CLI) il tutor non vale. Il ruolo dell'utente (`owner`, `co_teacher`,
 `tutor`) è esposto con la classe per l'interfaccia.
 
-**Link della classe.** Il tunnel serve solo al profilo `teacher-pc`: lì il link
-web esiste con `COUNSELORBOT_PUBLIC_ORIGIN` e, se manca, l'avviso «tunnel non
-attivo» resta corretto. Sui server (produzione, server di scuola) il link usa
-l'origine pubblica del sito (`COUNSELORBOT_PUBLIC_ORIGIN` se impostata,
-altrimenti l'origine della richiesta) e l'avviso del tunnel non compare.
+**Panoramica riorganizzata: persone e impostazioni (2/2).** La scheda Panoramica
+di `/docente/classi/[id]` e `/admin/classi/[id]` apre con una riga di sintesi
+(studenti, docenti, strumenti abilitati, piani attivi) e la sezione **In breve**
+con le scorciatoie a Studenti, Strumenti, Piani, Forum e Assegnazioni. **Persone**
+affianca due elenchi piatti: a sinistra codice e link della classe con copia e
+l'invito studenti per email; a destra proprietario, co-docenti e tutor con ruolo,
+più l'invito di un docente o tutor per email e la scelta del ruolo. Un solo form
+accetta più indirizzi separati da virgola o a capo: dopo l'invito si apre il
+programma di posta del docente con oggetto e testo pronti nella lingua
+dell'interfaccia (nome classe, ruolo e link per i docenti; nome classe, codice e
+link per gli studenti) e ogni invito viene segnato come inviato. L'elenco «In
+attesa» permette di reinviare (riapre il messaggio) o annullare. Con il fornitore
+locale l'invito studenti è sostituito dall'abbinamento dal tunnel e le email ai
+docenti non sono proposte. Sotto, **Impostazioni della classe** raccoglie
+anagrafica, «Obiettivi scritti per questa classe» e stato; la **Zona pericolosa**
+(archivia o elimina la classe) resta in fondo, chiusa di default. Per un tutor
+tutte le azioni di modifica sono nascoste, con l'avviso «Sei tutor di questa
+classe: sola lettura»; il backend rifiuta comunque le scritture. Titoli di
+sezione `h2`, elenchi semantici, focus visibile, comandi da 44 px e nessuno
+scroll orizzontale a 390 px.
+
+**Link della classe.** Il frontend legge `GET /admin/groups/{id}/share-link`. Il
+tunnel serve solo al profilo `teacher-pc`: lì il link web esiste con
+`COUNSELORBOT_PUBLIC_ORIGIN` e, se manca, compare l'avviso «tunnel non attivo».
+Sui server (produzione, server di scuola) l'endpoint restituisce l'origine
+pubblica se configurata; quando è vuota e il tunnel non è richiesto, il link usa
+`window.location.origin`, quindi l'avviso del tunnel non compare mai fuori dal
+desktop docente.
 
 È disponibile il nucleo tecnico P1 del Privacy Layer: definisce tipi, errori
 senza contenuti personali e regole conservative per finalità, consenso e invio
