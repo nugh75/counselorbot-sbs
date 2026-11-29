@@ -21,6 +21,10 @@ Tutto vive in `deploy/school-server/`. Questo stack non si combina con il
   **A** (e **AAAA** se il server ha IPv6) che punta all'indirizzo del server.
 - Almeno 4 GB di RAM e 10 GB di disco liberi (i dati stanno nei volumi Docker).
 - Accesso in uscita a Docker Hub (immagini) e all'API del provider AI scelto.
+- Se usi un provider AI esterno, un **Ollama locale** raggiungibile dal backend
+  (di solito sul server, su `host.docker.internal:11434`) con il modello NER
+  installato: è il filtro che anonimizza i testi prima dell'invio. Senza host
+  fidato o senza modello il gateway blocca le chat esterne (vedi sotto).
 
 Nessuno script usa `sudo`: i passi privilegiati (porte basse) restano
 all'operatore o al daemon Docker.
@@ -51,7 +55,10 @@ cd counselorbot-sbs
    lo sovrascrive**;
 2. costruisce e avvia Postgres, backend, frontend e Caddy;
 3. attende i health check dei container e verifica `https://<dominio>/api/health`;
-4. stampa il comando per creare il primo admin.
+4. esegue la diagnostica privacy del backend: se l'host Ollama non è fidato o
+   il modello NER manca, stampa un avviso con i comandi da correggere (le chat
+   esterne restano bloccate finché non lo sistemi);
+5. stampa il comando per creare il primo admin.
 
 `.env.school` contiene segreti: è in `.gitignore`, non va committato né copiato
 in chiaro. Conservane una copia sicura: cambiare `COUNSELORBOT_FRONTEND_SECRET`
@@ -67,9 +74,35 @@ Variabili principali (`deploy/school-server/.env.school`):
 | `POSTGRES_*` | credenziali e nome del database |
 | `BACKUP_KEEP` | quanti backup conservare (default 14) |
 | `SCHOOL_NETWORK_SUBNET` | sottorete Docker, default `10.203.31.0/24` |
+| `PRIVACY_LOCAL_HOSTS` | host considerati locali dal gateway privacy; default `host.docker.internal`, aggiungi gli altri host Ollama/Piper separati da virgola |
+| `OLLAMA_BASE_URL` | indirizzo di Ollama vista dal backend; se Ollama è sul server usa `http://host.docker.internal:11434` |
 
 `COUNSELORBOT_PROFILE=school-server` e `AUTH_PROVIDER=institute` sono impostati
 dal compose, non vanno messi a mano.
+
+**Senza `PRIVACY_LOCAL_HOSTS`** (o con un host Ollama non elencato) il gateway
+tratta Ollama come esterno: il detector NER rifiuta i testi e ogni chat verso
+un provider esterno viene bloccata. Non è un guasto del provider.
+
+### Modello NER locale
+
+Con un provider AI esterno il backend invia i testi solo dopo il filtro NER
+locale su Ollama. Installa il modello configurato (`pii_ner_model`, default
+`qwen3:0.6b`) e verifica la diagnostica:
+
+```sh
+ollama pull qwen3:0.6b
+docker compose --env-file deploy/school-server/.env.school \
+  -f deploy/school-server/docker-compose.school.yml \
+  exec -T backend python -m backend.privacy.diagnostics
+```
+
+L'ultimo comando stampa un JSON con `ollama_local`, `ner_model_installed` ed
+`error`: esce con codice 0 solo se il gateway può filtrare. Lo stesso stato è
+leggibile dall'admin in `GET /api/admin/config/env-status` (chiave
+`privacy_gateway`, nessun segreto). Se cambi host o modello in
+Amministrazione, aggiorna `PRIVACY_LOCAL_HOSTS` in `.env.school` e ricrea il
+backend (`install.sh`).
 
 ## 3. Primo admin d'istituto
 
@@ -156,6 +189,12 @@ COUNSELORBOT_PUBLIC_ORIGIN=http://127.0.0.1:18780 \
 
 ## 7. Risoluzione dei problemi
 
+- **Le chat rispondono «servizio di riserva» / provider bloccato**: il gateway
+  privacy non riesce a filtrare. Controlla i log del backend (`docker compose
+  ... logs backend`) per l'errore `Privacy gateway` e lancia la diagnostica del
+  paragrafo «Modello NER locale». Di solito manca `PRIVACY_LOCAL_HOSTS` per
+  l'host Ollama oppure il modello NER non è installato (`ollama pull
+  qwen3:0.6b`).
 - **`install.sh` si ferma sull'health check**: guarda `docker compose ... logs caddy backend`.
   Di solito è DNS non ancora propagato, porta 80/443 occupata, o certificato non
   emesso. Con DNS sistemato rilancia `install.sh` (riusa `.env.school`).
