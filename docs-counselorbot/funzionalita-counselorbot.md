@@ -1124,7 +1124,16 @@ passaggio esplicitamente richiesto usa un turno con il solo segnale interno,
 l’apertura del passo successivo fornisce la cornice visibile. Il contratto comune si applica
 anche ai prompt personalizzati senza riscriverli nel database e resta presente
 nei livelli Totale/Ristretto/Minimo. In IDEA l'orientamento riguarda il ramo della
-mappa e il seguito concordato, senza inventare una sequenza fissa. Audit, piano,
+mappa e il seguito concordato, senza inventare una sequenza fissa.
+
+**Cambio di step in QPCS e IDEA (#60).** All'ingresso di un nuovo passo il
+mandato personalizzato resta una sola volta nel system prompt; il turno utente
+porta un segnale di transizione breve con l'indicazione di aprire il passo nuovo,
+senza ripetere il mandato e senza riprendere la domanda precedente. Le prove con
+modello locale mostrano la stessa transizione di prima su QPCS e un esito
+migliore su IDEA, con meno token di ingresso. L'impostazione può tornare al
+comportamento precedente con `step_transition_signal=full`. Dettagli:
+`docs/prompting/step-transition-60.md`. Audit, piano,
 attivazione e limiti delle verifiche: `docs/operations/guided-chat-choice.md`.
 
 **Introduzione della chat guidata (#409).** Al primo ingresso in una chat guidata, IDEA compresa (non anteprima, non sessione congelata), in cima alla conversazione compare una breve scheda uguale per tutti gli strumenti: cosa fa la chat (un tema alla volta, nessuna risposta giusta o sbagliata), quanto dura (circa 20–40 minuti per una prima conversazione, salvataggio automatico dopo ogni risposta), cosa fare (rispondere con parole proprie e inviare con Invio, continuare a scrivere per approfondire), dove stanno i pulsanti avanti/indietro (nella barra sotto la finestra della chat, sulla destra, su desktop, in una barra sotto la casella di scrittura su mobile; non in IDEA) e come chiudere (concludere all’ultimo passaggio o «Congela sessione» dai tre punti). Si chiude con «Ho capito» e non ricompare (preferenza nel browser). Testi in sei lingue.

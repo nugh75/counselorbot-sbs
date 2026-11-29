@@ -3094,6 +3094,14 @@ ROLE_BLOCK = (
 # Sent when a turn carries no student text (e.g. the welcome), so the model answers
 # instead of continuing the prompt.
 OPENING_TURN = "(The student has just opened this step and is waiting for your message.)"
+# Short step-entry signal (#60): the full step mandate stays once in the system
+# prompt; the user turn only says the new step is the one to open. QPCS and IDEA
+# used to repeat the whole mandate in the user turn as well.
+STEP_TRANSITION_SIGNAL = (
+    "[STEP TRANSITION] The student has moved on to the current guided step. "
+    "Open that step now and follow its mandate in the system prompt. "
+    "Do not answer, continue, or reopen the previous step's question."
+)
 
 
 def instruction_parts(request, system_prompt, step_instruction, persona, meta, component_flags):
@@ -3481,11 +3489,26 @@ def build_context_envelope(
         # domanda ancora aperta dello step precedente mentre il turno porta già
         # l'etichetta del nuovo.
         if (getattr(request, "mode", "") or "").startswith(("qpcs-", "idea-")) and effective_message:
-            full_message = (
-                f"{message_scores_context}\n\n{effective_message}".strip()
-                if message_scores_context
-                else effective_message
-            )
+            signal_mode = str(
+                (getattr(ai_service, "config", {}) or {}).get("step_transition_signal", "short")
+            ).strip().lower()
+            # The mandate can only be dropped from the user turn when the
+            # assembled system prompt really carries it. Checking the user
+            # message would only prove the duplication, not that the mandate
+            # survives in the system prompt (step_prompt component enabled).
+            mandate_in_system = bool(resolved_step_prompt) and resolved_step_prompt in system_prompt_final
+            if signal_mode != "full" and mandate_in_system:
+                full_message = (
+                    f"{message_scores_context}\n\n{STEP_TRANSITION_SIGNAL}".strip()
+                    if message_scores_context
+                    else STEP_TRANSITION_SIGNAL
+                )
+            else:
+                full_message = (
+                    f"{message_scores_context}\n\n{effective_message}".strip()
+                    if message_scores_context
+                    else effective_message
+                )
         else:
             full_message = message_scores_context
     else:
