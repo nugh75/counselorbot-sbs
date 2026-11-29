@@ -51,3 +51,9 @@ ricadono automaticamente su 403/404, senza toccarle una per una. `goals` e
   `test_class_access.py::test_unowned_raw_prompt_selector_fails_closed_for_students[/chat]`,
   riprodotto identico su origin/main); paths/meetings/noticing/api-sharing 89/89.
 - Postgres effimero `s22-pg`, poi rimosso. Mai produzione.
+
+## Revisione indipendente (GLM-5.3): SUPERA
+- NB-1 corretto: sui server senza `COUNSELORBOT_PUBLIC_ORIGIN` il backend restituisce `origin=""`
+  e non legge più `X-Forwarded-Host`; il frontend (2/2) usa `window.location.origin`.
+- NB-2 (stato `shared` vs `invited` rivela se un'email ha un account) e NB-3 (grant di lettura al tutor)
+  accettati: impatto basso, coerenti col design.

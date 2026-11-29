@@ -235,9 +235,11 @@ def test_share_link_origin_on_server_and_teacher_pc(api, monkeypatch):
     client, db, state, group = api
     monkeypatch.setenv("COUNSELORBOT_PUBLIC_ORIGIN", "")
     monkeypatch.setattr(install_profile, "PROFILE", "")
-    server = client.get(f"/admin/groups/{group.id}/share-link").json()
-    assert server["origin"] and server["tunnel_required"] is False
-    assert server["web_link"].endswith(f"/gruppo?g={group.code}")
+    server = client.get(f"/admin/groups/{group.id}/share-link",
+                        headers={"X-Forwarded-Host": "evil.example"}).json()
+    # No configured origin on a server: the browser origin is used, never headers.
+    assert server["origin"] == "" and server["tunnel_required"] is False
+    assert server["web_link"] == "" and "evil.example" not in str(server)
 
     monkeypatch.setattr(install_profile, "PROFILE", "teacher-pc")
     pc_no_tunnel = client.get(f"/admin/groups/{group.id}/share-link").json()

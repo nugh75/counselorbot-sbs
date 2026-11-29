@@ -2,7 +2,8 @@
 
 On ``teacher-pc`` the class link only exists through the supervisor tunnel
 (``COUNSELORBOT_PUBLIC_ORIGIN``). On servers (production, school-server) the
-public origin defaults to the request origin, so no "tunnel inactive" warning.
+public origin is ``COUNSELORBOT_PUBLIC_ORIGIN`` or, when unset, the origin of
+the page in the browser; never request headers. No "tunnel inactive" warning.
 """
 import os
 
@@ -13,14 +14,6 @@ def configured_public_origin() -> str:
     return os.environ.get("COUNSELORBOT_PUBLIC_ORIGIN", "").strip().rstrip("/")
 
 
-def request_origin(request) -> str:
-    proto = (request.headers.get("x-forwarded-proto", "").split(",")[0].strip()
-             or request.url.scheme)
-    host = (request.headers.get("x-forwarded-host", "").split(",")[0].strip()
-            or request.headers.get("host", "") or request.url.netloc)
-    return f"{proto}://{host}".rstrip("/") if host else ""
-
-
 def class_share_origin(request) -> tuple[str, bool]:
     """Return ``(origin, tunnel_required)``; an empty origin means no usable link."""
     public = configured_public_origin()
@@ -28,4 +21,7 @@ def class_share_origin(request) -> tuple[str, bool]:
         return public, teacher_pc()
     if teacher_pc():
         return "", True
-    return request_origin(request), False
+    # Server without a configured public origin: never build the link from
+    # request headers (X-Forwarded-Host is client-controlled, review #1072 NB-1).
+    # The frontend falls back to the origin of the page the teacher is on.
+    return "", False
