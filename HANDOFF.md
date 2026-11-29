@@ -66,4 +66,15 @@ decisione o un'azione del proprietario, più i seguiti qui sotto.
 - Auth d'istituto: primo admin da CLI, reset dall'admin, OIDC fuori scope — decisione del proprietario.
 - Modelli locali grandi (inkling-2-mini, qwen3.8) al posto di muse-glimmer — scelta del proprietario.
 
+## Stato alla chiusura (29/11, sera)
+- Nessuna PR aperta; `main` locale = origin; nessun worktree né container di test.
+- Checkout principale: solo `.timoniere.json` modificato (puntatore del Timoniere attivo, gestito
+  da journal-cli): NON committarlo. `opencode.json` riportato all'originale.
+- `srv-deploy` usa GLM-5.3-Flash tramite un `opencode.json` locale: se lo rilanci, riscrivi la
+  config locale (`{"model": "opencode-go/glm-5.3-flash"}`) senza committarla.
+- Pulizia possibile: branch remoti vecchi non mergiati (14–16/11, audit e prototipi di sessioni
+  precedenti, es. `research/*-audit-2026-11`, `feature/plan-attempt-choice-991`,
+  `feature/flat-class-page-tabs-957`): verificare e cancellare con l'ok del proprietario.
+- Comandi Timoniere installati: `j-cli-p tim` (prompt), `journal-cli worktrees`, skill `/timoniere`.
+
 Stato vivo del Timoniere: `docs/handoff/timoniere.md`. Memorie di progetto aggiornate (privacy gateway, modelli locali, CI lunghe, «Pensare il futuro»).
