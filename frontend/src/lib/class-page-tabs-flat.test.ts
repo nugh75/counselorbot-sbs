@@ -8,7 +8,8 @@ const read = (path: string) => readFileSync(new URL(`../components/teacher/${pat
 const FILES = [
     'ClassOverviewTab.tsx', 'ClassFuturoTab.tsx', 'ClassNoticingTab.tsx', 'ClassCouncilTab.tsx',
     'ClassStudentsTab.tsx', 'ClassEmailInvitations.tsx', 'ClassSettingsAudit.tsx', 'ClassImageModal.tsx',
-    'ClassCompilationsSection.tsx', 'ClassPairingSection.tsx',
+    'ClassCompilationsSection.tsx', 'ClassPairingSection.tsx', 'ClassPeopleSection.tsx',
+    'ClassTeacherInvitations.tsx',
 ];
 
 test('class page tabs have no boxed Card, hand-made field or pill', () => {
