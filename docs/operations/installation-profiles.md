@@ -9,6 +9,10 @@ vuota — resta invariato. Il codice è in `backend/install_profile.py`.
 | `teacher-pc` | app desktop docente | `local` (obbligatorio) | il docente **è** admin: `groups=["docenti","admins"]`, `is_admin=true` |
 | `school-server` | server di scuola senza Console | `institute` (#209) | il docente **non** è admin; l'admin d'istituto è un account d'istituto con ruolo `institute_admin` |
 
+L'app desktop che usa `teacher-pc` copre i criteri dell'installer Mac/PC di
+#210: configurazione locale e segreti, chiavi nel portachiavi, avvio, health
+check. Matrice criterio → copertura: [desktop-installer-210.md](desktop-installer-210.md).
+
 ## Matrice ruoli × rotte admin (#208)
 
 Le rotte `get_current_active_admin` (es. `/admin/config/env-status`,
