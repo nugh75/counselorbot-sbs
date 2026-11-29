@@ -170,8 +170,9 @@ def record_notice(db: Session, principal: Principal, document_id: int):
 def _check_sharing_scope(db: Session, student: str, teacher: str, group_id: int):
     group = db.get(models.StudentGroup, group_id)
     member = db.query(models.GroupMembership.id).filter_by(group_id=group_id, username=student).first()
-    share = db.query(models.GroupShare.id).filter_by(group_id=group_id, shared_with_username=teacher).first()
-    if not group or not group.is_active or not member or not (group.owner_username == teacher or share):
+    from ..group_visibility import has_group_share
+    shared = has_group_share(db, group_id, teacher)
+    if not group or not group.is_active or not member or not (group.owner_username == teacher or shared):
         raise AccessDenied()
     if group.institution_id is not None and not db.query(models.InstitutionTeacher.id).filter_by(
         institution_id=group.institution_id, username=teacher, is_active=True,

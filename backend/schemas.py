@@ -1737,6 +1737,12 @@ class GroupInvitationCreate(BaseModel):
     email: str
 
 
+class TeacherInvitationCreate(BaseModel):
+    """Email and role of the colleague invited to the class (co_teacher | tutor)."""
+    email: str
+    role: str = "co_teacher"
+
+
 class ClassForumOptions(BaseModel):
     """Both forum options are sent together (F3, #104)."""
     model_config = {"extra": "forbid"}
@@ -1815,6 +1821,12 @@ class StudentGroupUpdate(BaseModel):
 class GroupShareCreate(BaseModel):
     """Condivisione di una classe con un altro utente."""
     shared_with_username: str
+    role: str = "co_teacher"
+
+
+class GroupShareRoleUpdate(BaseModel):
+    """Cambio del ruolo di una condivisione esistente (proprietario/admin)."""
+    role: str
 
 
 class GroupShareResponse(BaseModel):
@@ -1822,6 +1834,7 @@ class GroupShareResponse(BaseModel):
     group_id: int
     shared_with_username: str
     granted_by_username: str
+    role: str = "co_teacher"
     created_at: Optional[datetime] = None
 
     class Config:

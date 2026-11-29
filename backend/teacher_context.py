@@ -78,16 +78,8 @@ def visible_group_for_teacher(db: Session, username: str, group_id: int) -> mode
         return None
     if group.owner_username == username:
         return group
-    shared = (
-        db.query(models.GroupShare.id)
-        .filter(
-            models.GroupShare.group_id == group_id,
-            # Salvato in minuscolo, come lo legge l'elenco delle classi.
-            models.GroupShare.shared_with_username == username.lower(),
-        )
-        .first()
-    )
-    return group if shared else None
+    from .group_visibility import has_group_share
+    return group if has_group_share(db, group_id, username) else None
 
 
 def verified_goal_targets(

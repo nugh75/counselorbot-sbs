@@ -10,6 +10,7 @@ from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
 from .. import administration_context, auth, database, models, schemas, scoring_service
+from ..group_visibility import has_group_share
 from ..reading_audience import AUDIENCE_BANDS
 from ..test_accounts import is_test_member, real_membership
 from ..user_names import store_user_display_name
@@ -228,11 +229,7 @@ def _validate_group_attach(db: Session, identity, group_id: Optional[int]) -> Op
         username = _username(identity)
         if group.owner_username == username:
             return group.id
-        share = db.query(models.GroupShare).filter(
-            models.GroupShare.group_id == group.id,
-            models.GroupShare.shared_with_username == (username or "").lower(),
-        ).first()
-        if not share:
+        if not has_group_share(db, group.id, username):
             raise HTTPException(status_code=403, detail="Puoi agganciare solo le tue classi o quelle condivise con te")
     return group.id
 

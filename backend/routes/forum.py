@@ -17,7 +17,7 @@ from ..forum_schemas import (
     ForumTopicCreate,
     ForumTopicUpdate,
 )
-from ..group_visibility import _visible_group_query
+from ..group_visibility import _visible_group_query, has_group_share
 
 router = APIRouter()
 
@@ -32,10 +32,7 @@ def _access(db: Session, identity: dict, group_id: int, *, write=False):
     username = identity["username"]
     staff = bool(identity.get("is_admin")) or (
         (auth.is_teacher(identity.get("groups")) or identity.get("is_researcher")) and (
-            group.owner_username == username or db.query(models.GroupShare.id).filter(
-                models.GroupShare.group_id == group_id,
-                models.GroupShare.shared_with_username == username.lower(),
-            ).first() is not None
+            group.owner_username == username or has_group_share(db, group_id, username)
         )
     )
     member = db.query(models.GroupMembership.id).filter(

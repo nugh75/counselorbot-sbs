@@ -170,10 +170,8 @@ def get_active_grant(db: Session, teacher_username: str, student_username: str, 
         return None
 
     is_owner = (group.owner_username == teacher_username)
-    is_shared = db.query(models.GroupShare.id).filter(
-        models.GroupShare.group_id == group_id,
-        models.GroupShare.shared_with_username == teacher_username,
-    ).first() is not None
+    from ..group_visibility import has_group_share
+    is_shared = has_group_share(db, group_id, teacher_username)
 
     if not (is_owner or is_shared):
         return None

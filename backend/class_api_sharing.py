@@ -41,7 +41,10 @@ def _teachers_of(db, student):
     if not groups:
         return set()
     owners = {u for (u,) in db.query(models.StudentGroup.owner_username).filter(models.StudentGroup.id.in_(groups))}
-    shared = {u for (u,) in db.query(models.GroupShare.shared_with_username).filter(models.GroupShare.group_id.in_(groups))}
+    shared = {u for (u,) in db.query(models.GroupShare.shared_with_username).filter(
+        models.GroupShare.group_id.in_(groups),
+        models.GroupShare.role == "co_teacher",
+    )}
     return {u for u in owners | shared if u and u != student}
 
 
