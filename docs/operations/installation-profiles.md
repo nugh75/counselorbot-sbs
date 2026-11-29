@@ -3,6 +3,10 @@
 `COUNSELORBOT_PROFILE` sceglie il profilo (ADR-0001). Il default — variabile
 vuota — resta invariato. Il codice è in `backend/install_profile.py`.
 
+Il pacchetto Docker Compose del server di scuola (Caddy TLS, Postgres, backup,
+aggiornamenti) è descritto passo per passo in
+[school-server.md](school-server.md).
+
 | Profilo | Chi | Auth | Admin |
 |---|---|---|---|
 | *(vuoto)* / `console` | server ai4educ e Console portabile | `ai4auth` (default) | gruppi ai4auth (`admins`, `admin-sync`), separato dal docente |
