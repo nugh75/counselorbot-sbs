@@ -3492,9 +3492,11 @@ def build_context_envelope(
             signal_mode = str(
                 (getattr(ai_service, "config", {}) or {}).get("step_transition_signal", "short")
             ).strip().lower()
-            # The mandate can only be dropped from the user turn when it is
-            # already in the system prompt (step_prompt component enabled).
-            mandate_in_system = bool(resolved_step_prompt) and resolved_step_prompt in effective_message
+            # The mandate can only be dropped from the user turn when the
+            # assembled system prompt really carries it. Checking the user
+            # message would only prove the duplication, not that the mandate
+            # survives in the system prompt (step_prompt component enabled).
+            mandate_in_system = bool(resolved_step_prompt) and resolved_step_prompt in system_prompt_final
             if signal_mode != "full" and mandate_in_system:
                 full_message = (
                     f"{message_scores_context}\n\n{STEP_TRANSITION_SIGNAL}".strip()

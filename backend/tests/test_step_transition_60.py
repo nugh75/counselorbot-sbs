@@ -79,6 +79,28 @@ def test_default_keeps_the_full_mandate_once_and_adds_a_short_signal(database):
         assert (turn.system_prompt_final + "\n\n" + turn.full_message).count(mandate) == 1, step.id
 
 
+def test_short_signal_keeps_the_mandate_when_the_system_prompt_omits_it(database, monkeypatch):
+    """The signal never drops the only copy of the mandate.
+
+    Simulates a system prompt that does not assemble the step instruction while
+    the request still carries it: the user turn must keep the full mandate.
+    """
+    ai = AIService(database)
+    ai.config.update(active_provider="ollama", model_name="test-local", step_transition_signal="short")
+    step = database.query(models.GuidedStep).filter_by(id="qpcs-comunicazione").one()
+    original = chat_logic.instruction_parts
+
+    def without_step_instruction(request, system_prompt, step_instruction, persona, meta, component_flags):
+        return original(request, system_prompt, "", persona, meta, component_flags)
+
+    monkeypatch.setattr(chat_logic, "instruction_parts", without_step_instruction)
+    turn = _entry(database, ai, step)
+    mandate = (step.prompt or "").strip()
+    assert mandate not in turn.system_prompt_final
+    assert mandate in turn.full_message
+    assert STEP_TRANSITION_SIGNAL not in turn.full_message
+
+
 def test_qpcs_scores_still_travel_in_the_user_turn(database):
     ai = AIService(database)
     ai.config.update(active_provider="ollama", model_name="test-local")
@@ -102,17 +124,19 @@ def test_full_mode_restores_the_previous_double_injection(database):
         assert (turn.system_prompt_final + "\n\n" + turn.full_message).count(mandate) == 2, step.id
 
 
-def test_step_prompt_component_off_never_adds_the_signal(database):
+def test_step_prompt_component_off_keeps_the_mandate_in_the_user_turn(database):
     ai = AIService(database)
-    ai.config.update(active_provider="ollama", model_name="test-local")
+    ai.config.update(active_provider="ollama", model_name="test-local", step_transition_signal="short")
     step = database.query(models.GuidedStep).filter_by(id="idea-evidence").one()
     key = chat_logic.prompt_component_config_key("IDEA", step.id)
     database.add(models.Config(key=key, value='{"step_prompt": false}'))
     database.flush()
     try:
         turn = _entry(database, ai, step)
+        mandate = (step.prompt or "").strip()
+        assert mandate not in turn.system_prompt_final
+        assert mandate in turn.full_message
         assert STEP_TRANSITION_SIGNAL not in turn.full_message
-        assert (step.prompt or "").strip() not in turn.system_prompt_final
     finally:
         database.query(models.Config).filter_by(key=key).delete()
         database.flush()
