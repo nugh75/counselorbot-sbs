@@ -1,0 +1,142 @@
+# School server without Console (#212). Standalone: this stack does not combine
+# with the repository docker-compose.yml and never touches the counselorbot_*
+# production containers. Caddy terminates TLS (Let's Encrypt) and forwards
+# everything to the frontend, which already proxies /api/* to the backend and
+# signs the client IP with COUNSELORBOT_FRONTEND_SECRET (#209).
+# Install with ./install.sh; it writes .env.school (never committed).
+name: counselorbot-school
+
+services:
+  postgres:
+    image: ${COUNSELORBOT_POSTGRES_IMAGE:-postgres:15}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env.school}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.school}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env.school}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - internal
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+      args:
+        PYTHON_BASE_IMAGE: ${COUNSELORBOT_PYTHON_BASE_IMAGE:-python:3.12-slim}
+    # A single worker keeps the in-memory per-IP rate limiter of the institute
+    # login accurate (#209). Raise it only after moving those counters to Redis.
+    command: [uvicorn, backend.main:app, --host, 0.0.0.0, --port, "8000", --workers, "1"]
+    restart: unless-stopped
+    env_file: ${SCHOOL_ENV_FILE:-.env.school}
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      COUNSELORBOT_PROFILE: school-server
+      AUTH_PROVIDER: institute
+      COUNSELORBOT_PUBLIC_ORIGIN: ${COUNSELORBOT_PUBLIC_ORIGIN:?Set COUNSELORBOT_PUBLIC_ORIGIN in .env.school}
+      COUNSELORBOT_FRONTEND_SECRET: ${COUNSELORBOT_FRONTEND_SECRET:?Set COUNSELORBOT_FRONTEND_SECRET in .env.school}
+      SESSION_MEMORY_DIR: /app/session_memory
+      RAG_DOCS_DIR: /app/docs
+      RAG_INDEX_DIR: /app/rag_index
+      COUNSELORBOT_DOCS_DIR: /app/docs-counselorbot
+      QSA_PDF_STORAGE_DIR: /app/uploads/qsa
+      IDEA_SOURCES_STORAGE_DIR: /app/uploads/idea-sources
+      RAG_DYNAMIC_COLLECTIONS_DIR: /app/rag-collections
+      CHATGPT_CREDENTIALS_DIR: /app/chatgpt_credentials
+      PERSONAL_API_CREDENTIALS_DIR: /app/personal_api_credentials
+      OLLAMA_PRELOAD: "false"
+    volumes:
+      - session_memory:/app/session_memory
+      - ../../knowledge:/app/knowledge:ro
+      # Bind the tracked docs so `update.sh` refreshes them; uploads persist too.
+      - ../../docs:/app/docs
+      - ../../docs-counselorbot:/app/docs-counselorbot
+      - rag_collections:/app/rag-collections
+      - rag_index:/app/rag_index
+      - uploads:/app/uploads
+      - chatgpt_credentials:/app/chatgpt_credentials
+      - personal_api_credentials:/app/personal_api_credentials
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 20s
+      timeout: 10s
+      retries: 6
+      start_period: 180s
+    networks:
+      - internal
+
+  frontend:
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile
+      args:
+        NODE_BASE_IMAGE: ${COUNSELORBOT_NODE_BASE_IMAGE:-node:22-alpine}
+        BACKEND_ORIGIN: http://backend:8000
+    restart: unless-stopped
+    environment:
+      BACKEND_ORIGIN: http://backend:8000
+      NEXT_TELEMETRY_DISABLED: "1"
+      COUNSELORBOT_AUTH_PROVIDER: institute
+      COUNSELORBOT_PUBLIC_ORIGIN: ${COUNSELORBOT_PUBLIC_ORIGIN:?Set COUNSELORBOT_PUBLIC_ORIGIN in .env.school}
+      COUNSELORBOT_FRONTEND_SECRET: ${COUNSELORBOT_FRONTEND_SECRET:?Set COUNSELORBOT_FRONTEND_SECRET in .env.school}
+      COUNSELORBOT_APP_URL: ${COUNSELORBOT_PUBLIC_ORIGIN:?Set COUNSELORBOT_PUBLIC_ORIGIN in .env.school}
+      COUNSELORBOT_PROJECT_ID: school-server
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 10s
+      retries: 6
+      start_period: 60s
+    networks:
+      - internal
+
+  caddy:
+    image: ${COUNSELORBOT_CADDY_IMAGE:-caddy:2-alpine}
+    restart: unless-stopped
+    environment:
+      SCHOOL_SITE_ADDRESS: ${SCHOOL_SITE_ADDRESS:?Set SCHOOL_SITE_ADDRESS in .env.school}
+      CADDY_AUTO_HTTPS_DIRECTIVE: ${CADDY_AUTO_HTTPS_DIRECTIVE:-}
+    ports:
+      - "${CADDY_BIND:-0.0.0.0}:${CADDY_HTTP_PORT:-80}:${CADDY_HTTP_PORT:-80}"
+      - "${CADDY_BIND:-0.0.0.0}:${CADDY_HTTPS_PORT:-443}:${CADDY_HTTPS_PORT:-443}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+    networks:
+      - internal
+
+volumes:
+  postgres_data:
+  session_memory:
+  rag_collections:
+  rag_index:
+  uploads:
+  chatgpt_credentials:
+  personal_api_credentials:
+  caddy_data:
+  caddy_config:
+
+networks:
+  internal:
+    # Explicit pool: on hosts that already use every predefined Docker pool,
+    # Letting Docker pick fails with "all predefined address pools have been
+    # fully subnetted". Change only if 10.203.31.0/24 overlaps your network.
+    ipam:
+      config:
+        - subnet: ${SCHOOL_NETWORK_SUBNET:-10.203.31.0/24}

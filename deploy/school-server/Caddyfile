@@ -1,0 +1,24 @@
+# School server reverse proxy (#212).
+# Production: SCHOOL_SITE_ADDRESS is the school domain, so Caddy obtains and
+# renews a Let's Encrypt certificate automatically (ports 80/443 must reach it).
+# Test: SCHOOL_SITE_ADDRESS=:18780 and CADDY_AUTO_HTTPS_DIRECTIVE=auto_https off
+# serve plain HTTP on a high port without touching 80/443.
+{
+	{$CADDY_AUTO_HTTPS_DIRECTIVE}
+}
+
+{$SCHOOL_SITE_ADDRESS} {
+	encode zstd gzip
+
+	# Same upload limit as the production nginx (QSA 10 MB, pQBL 100 MB).
+	request_body {
+		max_size 100MB
+	}
+
+	# The frontend proxies /api/* to the backend and signs the client IP for
+	# the institute login rate limiter (#209), so keep every path here.
+	reverse_proxy frontend:3000 {
+		# Never buffer SSE chat streams.
+		flush_interval -1
+	}
+}
