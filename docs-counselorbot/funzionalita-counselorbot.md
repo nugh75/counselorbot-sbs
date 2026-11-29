@@ -4206,3 +4206,11 @@ aggiunta da una migrazione dedicata e idempotente
 altra migrazione. Le migrazioni successive leggono le classi tramite ORM: su un
 database creato prima delle copertine, la prima lettura non fallisce più per la
 colonna mancante.
+
+### Profilo di ragionamento per inkling-2-mini
+
+Il modello locale `inkling-2-mini` (Ollama), che dal 29/11/2026 sostituisce
+`muse-glimmer` sui counselor locali, ha un profilo di ragionamento dedicato in
+`backend/reasoning_profiles.py`. Come per muse-glimmer, il budget di output
+riserva spazio alla risposta visibile anche quando il pensiero è spento, così la
+risposta non arriva vuota.

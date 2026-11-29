@@ -21,7 +21,7 @@ from backend import openrouter_capabilities
 
 
 def test_local_models_are_known_reasoners():
-    for model in ("muse-glimmer:30b", "qwen3.8:latest"):
+    for model in ("muse-glimmer:30b", "qwen3.8:latest", "inkling-2-mini:latest"):
         profile = classify(model)
         assert profile is not None, f"{model} non riconosciuto: budget calcolato alla cieca"
         assert profile.is_reasoning is True, model
@@ -36,6 +36,16 @@ def test_muse_glimmer_reserves_room_for_the_visible_answer():
     plan = resolve_plan("muse-glimmer:30b", disable_thinking=False, requested_max_tokens=700)
     assert plan.enabled is True
     assert plan.max_tokens > 700
+
+
+def test_inkling_reserves_room_like_muse_glimmer():
+    """inkling-2-mini ha sostituito muse-glimmer sui counselor locali: pensiero
+    separato e spegnibile, stesso rischio di risposta visibile vuota."""
+    assert classify("inkling-2-mini:latest").family == "inkling"
+    assert resolve_plan("inkling-2-mini:latest", disable_thinking=False,
+                        requested_max_tokens=700).max_tokens > 700
+    assert resolve_plan("inkling-2-mini:latest", disable_thinking=True,
+                        requested_max_tokens=256).max_tokens >= 1800
 
 
 def test_disabled_thinking_still_reserves_room_on_a_reasoning_model():
