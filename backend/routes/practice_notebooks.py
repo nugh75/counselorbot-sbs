@@ -69,7 +69,10 @@ async def list_class_practice_notebooks(
 
     response.headers["Cache-Control"] = "private, no-store"
     notebook = models.TeacherPracticeNotebook
-    co_teachers = select(models.GroupShare.shared_with_username).where(models.GroupShare.group_id == group.id)
+    co_teachers = select(models.GroupShare.shared_with_username).where(
+        models.GroupShare.group_id == group.id,
+        models.GroupShare.role == "co_teacher",
+    )
     rows = db.query(notebook).filter(
         notebook.archived_at.is_(None),
         or_(notebook.owner_username == group.owner_username, func.lower(notebook.owner_username).in_(co_teachers)),

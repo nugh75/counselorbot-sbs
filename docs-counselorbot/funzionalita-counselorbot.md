@@ -126,6 +126,31 @@ il codice/link web `/gruppo?g=…`, che richiede una sessione della piattaforma 
 non crea l'identità locale dello studente. Con ai4auth resta l'invito web della
 classe; i due percorsi non vengono mostrati insieme.
 
+**Inviti ai colleghi e ruoli (#2 ruoli).** Dalla panoramica della classe il
+proprietario (o un admin, chi già condivide oggi) invita un collega per email
+con ruolo **co-docente** (permessi completi, come la condivisione di oggi) o
+**tutor** (sola lettura: classe, studenti, risultati, noticing e piani, senza
+modificare impostazioni, inviti, condivisioni, assegnazioni, piani, note o
+contenuti del forum). L'invito resta in attesa finché un account accede con la
+stessa email (confronto senza distinzione tra maiuscole e minuscole); al primo
+accesso nasce la condivisione. Se l'email è già nota come account staff, la
+condivisione nasce subito. L'API risponde sempre e solo «invito creato» o
+«condiviso», senza errori che rivelino il resto. Il docente può elencare gli
+inviti in attesa o accettati, annullare, reinviare, segnare come inviato,
+elencare i co-docenti con ruolo ed email (se disponibile) e cambiare il ruolo di
+una condivisione. CounselorBot non invia email: il frontend apre il client di
+posta. La condivisione tutor vale solo per le richieste di sola lettura
+(GET/HEAD): per POST, PUT, PATCH e DELETE il tutor è trattato come un docente
+non condiviso, in tutti i moduli presenti e futuri. Fuori da una richiesta HTTP
+(job, CLI) il tutor non vale. Il ruolo dell'utente (`owner`, `co_teacher`,
+`tutor`) è esposto con la classe per l'interfaccia.
+
+**Link della classe.** Il tunnel serve solo al profilo `teacher-pc`: lì il link
+web esiste con `COUNSELORBOT_PUBLIC_ORIGIN` e, se manca, l'avviso «tunnel non
+attivo» resta corretto. Sui server (produzione, server di scuola) il link usa
+l'origine pubblica del sito (`COUNSELORBOT_PUBLIC_ORIGIN` se impostata,
+altrimenti l'origine della richiesta) e l'avviso del tunnel non compare.
+
 È disponibile il nucleo tecnico P1 del Privacy Layer: definisce tipi, errori
 senza contenuti personali e regole conservative per finalità, consenso e invio
 ai modelli. Le operazioni sono ancora segnaposto che rifiutano l'esecuzione;
@@ -255,6 +280,9 @@ amministratore (matrice §5.2 e §5.3 del Privacy Layer):
   senza un titolo autorizzativo specifico per la categoria taccuino.
 - All'eliminazione della condivisione con un co-docente o all'uscita dello studente dalla classe,
   tutte le relative autorizzazioni decadono con effetto immediato.
+- La condivisione con ruolo **tutor** è di sola lettura: visibile solo su GET/HEAD e,
+  fuori da una richiesta HTTP, non vale. Ogni scrittura (impostazioni, inviti, condivisioni,
+  assegnazioni, piani, note, incontri, forum) risponde come per una classe non condivisa.
 - Risoluzione della lacuna G6: sul server di produzione (L1), l'amministratore tecnico accede a
   log e risultati questionario con nomi ed email pseudonimizzati. L'accesso in chiaro richiede la
   procedura straordinaria di break-glass (`POST /privacy/break-glass`), con motivazione formale,

@@ -157,6 +157,7 @@ from .routes import thread_guard as thread_guard_routes
 from .routes import visual_tools as visual_tools_routes
 from .routes import voice_reader as voice_reader_routes
 from .version import __version__
+from .request_context import RequestMethodMiddleware
 
 logger = logging.getLogger(__name__)
 
@@ -273,6 +274,8 @@ import_module("backend.migrations.20261028_deep_dive_attempts").migrate(database
 import_module("backend.migrations.20261031_drop_dead_prompts").migrate(database.engine)
 import_module("backend.migrations.20261116_class_data_integrity").migrate(database.engine)
 import_module("backend.migrations.20261129_drop_orientation_recommendations").migrate(database.engine)
+import_module("backend.migrations.20261129_group_share_role").migrate(database.engine)
+import_module("backend.migrations.20261129_group_invitation_kind_role").migrate(database.engine)
 
 
 @asynccontextmanager
@@ -379,6 +382,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan, version=__version__)
+app.add_middleware(RequestMethodMiddleware)
 
 
 def _desktop_contract() -> int:

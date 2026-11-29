@@ -1302,6 +1302,9 @@ class GroupShare(Base):
     Permette a un docente di condividere la visibilita' della classe con
     altri docenti, che potranno vedere la classe, i suoi studenti e
     agganciarla ai propri piani di somministrazione.
+
+    ``role``: ``co_teacher`` (full write, as before) or ``tutor`` (read-only;
+    the share counts only on GET/HEAD, see ``request_context``).
     """
 
     __tablename__ = "group_shares"
@@ -1310,6 +1313,7 @@ class GroupShare(Base):
     group_id = Column(Integer, index=True, nullable=False)
     shared_with_username = Column(String, index=True, nullable=False)
     granted_by_username = Column(String, nullable=False)
+    role = Column(String(16), nullable=False, default="co_teacher", server_default="co_teacher")
     created_at = Column(UTCDateTime, server_default=func.now())
 
 
@@ -1528,9 +1532,12 @@ class GroupMembership(Base):
 class GroupInvitation(Base):
     """Teacher invitation of one email to a class (#836).
 
-    Pending until a signed-in user with that email (ai4auth Remote-Email) opens
-    the class link; then a GroupMembership(joined_via="teacher") is
-    created. Cancel deletes the row. No password is ever stored here.
+    Pending until a signed-in user with that email (identity email) opens the
+    class link; then a GroupMembership(joined_via="teacher") is created.
+
+    ``kind``: ``student`` (#836, default) or ``teacher`` (co-teacher invite:
+    acceptance creates a GroupShare with ``role``). Cancel deletes the row.
+    No password is ever stored here.
     """
 
     __tablename__ = "group_invitations"
@@ -1540,6 +1547,8 @@ class GroupInvitation(Base):
     group_id = Column(Integer, ForeignKey("student_groups.id", ondelete="CASCADE"), index=True, nullable=False)
     email = Column(String, index=True, nullable=False)  # lower-case
     invited_by = Column(String, nullable=False)
+    kind = Column(String(16), nullable=False, default="student", server_default="student")
+    role = Column(String(16), nullable=False, default="co_teacher", server_default="co_teacher")
     created_at = Column(UTCDateTime, server_default=func.now())
     sent_at = Column(UTCDateTime, nullable=True)  # last time the teacher (re)sent the link
     accepted_at = Column(UTCDateTime, nullable=True)

@@ -16,7 +16,7 @@ from datetime import UTC, datetime, timezone
 from types import SimpleNamespace
 from typing import Optional
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
@@ -26,9 +26,13 @@ from ..class_access import FORUM_OPTIONS, active_view_group_ids, forum_option
 from ..class_tools import ALWAYS_ON, tool_catalog
 from ..db_compat import dialect_insert
 from ..group_visibility import (
+    CO_TEACHER,
+    TUTOR,
     _is_admin,
     _username,
     _visible_group_query,
+    group_role,
+    has_group_share,
     owned_or_shared_group_query,
 )
 from ..institution_access import require_institution_teacher
@@ -104,10 +108,7 @@ def _require_institution_membership(db: Session, identity, group: models.Student
     is_owner = group.owner_username == username
     is_shared = False
     if not is_owner and username:
-        is_shared = db.query(models.GroupShare).filter(
-            models.GroupShare.group_id == group.id,
-            models.GroupShare.shared_with_username == str(username).lower(),
-        ).first() is not None
+        is_shared = has_group_share(db, group.id, str(username))
     if group.institution_id is not None and not (is_owner or is_shared):
         from ..institution_access import require_institution_teacher
         try:
@@ -129,9 +130,23 @@ def _valid_level(value) -> str | None:
     return level
 
 
-def _serialize_groups(db: Session, groups: list[models.StudentGroup]) -> list[dict]:
+_MY_ROLE_UNSET = object()
+
+
+def _serialize_groups(db: Session, groups: list[models.StudentGroup], identity=None) -> list[dict]:
     """Serialize many classes with a constant number of queries (counts via GROUP BY)."""
     ids = [group.id for group in groups]
+    roles: dict[int, str] = {}
+    own_username = _username(identity) if identity is not None else None
+    identity_is_admin = identity is not None and _is_admin(identity)
+    if ids and own_username and not identity_is_admin:
+        roles = {
+            group_id: (role or CO_TEACHER)
+            for group_id, role in db.query(models.GroupShare.group_id, models.GroupShare.role).filter(
+                models.GroupShare.group_id.in_(ids),
+                models.GroupShare.shared_with_username == own_username.lower(),
+            ).all()
+        }
     members: dict[int, int] = {}
     shares: dict[int, int] = {}
     institutions: dict[int, str] = {}
@@ -161,13 +176,20 @@ def _serialize_groups(db: Session, groups: list[models.StudentGroup]) -> list[di
             members_count=members.get(group.id, 0),
             shares_count=shares.get(group.id, 0),
             institution_name=institutions.get(group.institution_id),
+            identity=identity,
+            my_role=("owner" if identity_is_admin or
+                     (own_username and group.owner_username == own_username)
+                     else roles.get(group.id)),
         )
         for group in groups
     ]
 
 
 def _serialize_group(db: Session, group: models.StudentGroup, *, members_count: int | None = None,
-                     shares_count: int | None = None, institution_name: str | None = None) -> dict:
+                     shares_count: int | None = None, institution_name: str | None = None,
+                     identity=None, my_role=_MY_ROLE_UNSET) -> dict:
+    if my_role is _MY_ROLE_UNSET:
+        my_role = group_role(db, identity, group) if identity is not None else None
     if shares_count is None:
         shares_count = db.query(models.GroupShare).filter(models.GroupShare.group_id == group.id).count()
     if members_count is None:
@@ -190,6 +212,7 @@ def _serialize_group(db: Session, group: models.StudentGroup, *, members_count: 
         "is_active": group.is_active,
         "members_count": members_count,
         "shares_count": shares_count,
+        "my_role": my_role,
         "created_at": group.created_at.isoformat() if group.created_at else None,
     }
 
@@ -642,11 +665,14 @@ async def list_groups(
     current_user=Depends(auth.get_current_plan_manager),
     db: Session = Depends(get_db),
 ):
+    # First class-list load with the invited email activates teacher shares.
+    if accept_teacher_invitations(db, current_user):
+        db.commit()
     # own=true: solo classi proprie o condivise anche per l'admin, le stesse
     # che il contesto della chat docenza accetta.
     query = owned_or_shared_group_query(db, current_user) if own else _visible_group_query(db, current_user)
     groups = query.order_by(models.StudentGroup.created_at.desc()).all()
-    return _serialize_groups(db, groups)
+    return _serialize_groups(db, groups, current_user)
 
 
 @router.post("/admin/groups")
@@ -679,7 +705,7 @@ async def create_group(
     db.add(group)
     db.commit()
     db.refresh(group)
-    return _serialize_group(db, group)
+    return _serialize_group(db, group, identity=current_user)
 
 
 @router.put("/admin/groups/{group_id}")
@@ -720,7 +746,7 @@ async def update_group(
         group.image_url = _valid_class_image_url(updates["image_url"], group.id)
     db.commit()
     db.refresh(group)
-    return _serialize_group(db, group)
+    return _serialize_group(db, group, identity=current_user)
 
 
 @router.post("/admin/groups/{group_id}/image")
@@ -763,7 +789,7 @@ async def upload_group_image(
     group.image_url = f"/api/groups/{group_id}/image?v={version_ts}"
     db.commit()
     db.refresh(group)
-    return _serialize_group(db, group)
+    return _serialize_group(db, group, identity=current_user)
 
 
 @router.get("/groups/{group_id}/image")
@@ -880,36 +906,19 @@ async def create_group_share(
 ):
     """Condividi una classe con un altro utente (docente o admin).
     Solo il proprietario o un admin puo' condividere."""
-    group = _require_visible_group(db, current_user, group_id)
-    if not _is_admin(current_user) and group.owner_username != _username(current_user):
-        raise HTTPException(status_code=403, detail="Solo il proprietario della classe o un admin puo' condividerla")
+    group = _require_group_manager(db, current_user, group_id)
     shared_with = (payload.shared_with_username or "").strip().lower()
     if not shared_with:
         raise HTTPException(status_code=400, detail="Username destinatario obbligatorio")
     if shared_with == (_username(current_user) or "").lower():
         raise HTTPException(status_code=400, detail="Non puoi condividere la classe con te stesso")
-    # Evita duplicati
-    existing = (
-        db.query(models.GroupShare)
-        .filter(
-            models.GroupShare.group_id == group.id,
-            models.GroupShare.shared_with_username == shared_with,
-        )
-        .first()
-    )
-    if existing:
+    role = _valid_share_role(payload.role)
+    share, created = _create_share_if_absent(db, group, shared_with, role,
+                                             _username(current_user) or "")
+    if not created:
         raise HTTPException(status_code=409, detail="Classe gia' condivisa con questo utente")
-    share = models.GroupShare(
-        group_id=group.id,
-        shared_with_username=shared_with,
-        granted_by_username=_username(current_user) or "",
-    )
-    db.add(share)
     db.commit()
     db.refresh(share)
-    from ..privacy.authz import sync_grants_for_share
-    sync_grants_for_share(db, group.id, shared_with)
-    db.commit()
     return share
 
 
@@ -955,15 +964,19 @@ def _serialize_invitation(invitation: models.GroupInvitation) -> dict:
         "id": invitation.id,
         "email": invitation.email,
         "invited_by": invitation.invited_by,
+        "kind": invitation.kind,
+        "role": invitation.role,
         "created_at": invitation.created_at.isoformat() if invitation.created_at else None,
         "sent_at": invitation.sent_at.isoformat() if invitation.sent_at else None,
     }
 
 
-def _require_pending_invitation(db: Session, group_id: int, invitation_id: int) -> models.GroupInvitation:
+def _require_pending_invitation(db: Session, group_id: int, invitation_id: int,
+                                kind: str = "student") -> models.GroupInvitation:
     invitation = db.query(models.GroupInvitation).filter(
         models.GroupInvitation.id == invitation_id,
         models.GroupInvitation.group_id == group_id,
+        models.GroupInvitation.kind == kind,
         models.GroupInvitation.accepted_at.is_(None),
     ).first()
     if not invitation:
@@ -981,6 +994,7 @@ def accept_invitation(db: Session, identity: dict, group: models.StudentGroup) -
         return False  # #835: owner and demo accounts never become students.
     invitation = db.query(models.GroupInvitation).filter(
         models.GroupInvitation.group_id == group.id,
+        models.GroupInvitation.kind == "student",
         models.GroupInvitation.email == email,
         models.GroupInvitation.accepted_at.is_(None),
     ).first()
@@ -990,6 +1004,79 @@ def accept_invitation(db: Session, identity: dict, group: models.StudentGroup) -
     invitation.accepted_at = datetime.now(UTC)
     invitation.accepted_username = username
     return True
+
+
+def _require_group_manager(db: Session, identity, group_id: int) -> models.StudentGroup:
+    """Owner or admin: who can already share the class today."""
+    group = _require_visible_group(db, identity, group_id)
+    if not _is_admin(identity) and group.owner_username != _username(identity):
+        raise HTTPException(status_code=403, detail="Solo il proprietario della classe o un admin puo' gestire le condivisioni")
+    return group
+
+
+def _valid_share_role(role: str | None) -> str:
+    value = (role or CO_TEACHER).strip().lower()
+    if value not in (CO_TEACHER, TUTOR):
+        raise HTTPException(status_code=400, detail="invalid_role")
+    return value
+
+
+def _create_share_if_absent(db: Session, group: models.StudentGroup, username: str,
+                            role: str, granted_by: str) -> tuple[models.GroupShare, bool]:
+    existing = db.query(models.GroupShare).filter(
+        models.GroupShare.group_id == group.id,
+        models.GroupShare.shared_with_username == username.lower(),
+    ).first()
+    if existing:
+        return existing, False
+    share = models.GroupShare(
+        group_id=group.id,
+        shared_with_username=username.lower(),
+        granted_by_username=granted_by or "",
+        role=role,
+    )
+    db.add(share)
+    db.flush()
+    from ..privacy.authz import sync_grants_for_share
+    sync_grants_for_share(db, group.id, username.lower())
+    return share, True
+
+
+def _username_for_email(db: Session, email: str) -> str | None:
+    row = db.query(models.UserDisplayName.username).filter(
+        func.lower(models.UserDisplayName.email) == email
+    ).order_by(models.UserDisplayName.username).first()
+    return row[0] if row else None
+
+
+def accept_teacher_invitations(db: Session, identity) -> int:
+    """Create the co-teacher share for pending invitations matching the identity email.
+
+    Fail-closed on email: only an exact (case-insensitive) match activates. The
+    caller commits. Works on GET too: the colleague's first class-list load
+    activates the share.
+    """
+    email = (identity.get("email") or "").strip().lower()
+    username = _username(identity)
+    if not email or not username:
+        return 0
+    invitations = db.query(models.GroupInvitation).filter(
+        models.GroupInvitation.kind == "teacher",
+        models.GroupInvitation.accepted_at.is_(None),
+        func.lower(models.GroupInvitation.email) == email,
+    ).all()
+    accepted = 0
+    for invitation in invitations:
+        group = db.get(models.StudentGroup, invitation.group_id)
+        if group is None:
+            continue
+        if group.owner_username != username:
+            _create_share_if_absent(db, group, username, invitation.role or CO_TEACHER,
+                                    invitation.invited_by)
+        invitation.accepted_at = datetime.now(UTC)
+        invitation.accepted_username = username
+        accepted += 1
+    return accepted
 
 
 @router.get("/admin/groups/{group_id}/invitations")
@@ -1003,7 +1090,11 @@ async def list_group_invitations(
     _require_visible_group(db, current_user, group_id)
     rows = (
         db.query(models.GroupInvitation)
-        .filter(models.GroupInvitation.group_id == group_id, models.GroupInvitation.accepted_at.is_(None))
+        .filter(
+            models.GroupInvitation.group_id == group_id,
+            models.GroupInvitation.kind == "student",
+            models.GroupInvitation.accepted_at.is_(None),
+        )
         .order_by(models.GroupInvitation.created_at.asc(), models.GroupInvitation.id.asc())
         .all()
     )
@@ -1027,6 +1118,9 @@ async def create_group_invitation(
         models.GroupInvitation.group_id == group.id,
         models.GroupInvitation.email == email,
     ).first()
+    if invitation and invitation.kind != "student":
+        # Same email already reserved for a co-teacher in this class.
+        raise HTTPException(status_code=409, detail="invitation_already_pending")
     if invitation and invitation.accepted_at is None:
         raise HTTPException(status_code=409, detail="invitation_already_pending")
     if invitation:  # accepted before (e.g. the student left): pending again
@@ -1035,7 +1129,8 @@ async def create_group_invitation(
         invitation.sent_at = None
         invitation.invited_by = _username(current_user) or ""
     else:
-        invitation = models.GroupInvitation(group_id=group.id, email=email, invited_by=_username(current_user) or "")
+        invitation = models.GroupInvitation(group_id=group.id, email=email, kind="student",
+                                            invited_by=_username(current_user) or "")
         db.add(invitation)
     db.commit()
     db.refresh(invitation)
@@ -1052,7 +1147,7 @@ async def mark_group_invitation_sent(
     """Record that the teacher (re)sent the link from their mail client."""
     _require_email_invitations()
     _require_visible_group(db, current_user, group_id)
-    invitation = _require_pending_invitation(db, group_id, invitation_id)
+    invitation = _require_pending_invitation(db, group_id, invitation_id, kind="student")
     invitation.sent_at = datetime.now(UTC)
     db.commit()
     db.refresh(invitation)
@@ -1069,10 +1164,228 @@ async def cancel_group_invitation(
     """Cancel a pending invitation: that email no longer joins automatically."""
     _require_email_invitations()
     _require_visible_group(db, current_user, group_id)
-    invitation = _require_pending_invitation(db, group_id, invitation_id)
+    invitation = _require_pending_invitation(db, group_id, invitation_id, kind="student")
     db.delete(invitation)
     db.commit()
     return {"ok": True, "deleted": invitation_id}
+
+
+
+# --- Inviti co-docenti per email (#2 roles: co_teacher | tutor) --------------
+# The owner (or an admin) invites a colleague by email. Until that email signs
+# in, the invitation stays pending; the first authenticated request with the
+# same identity email creates the GroupShare and marks it accepted. If the
+# email already maps to a known staff account, the share is created at once.
+# No email leaves the server: the frontend opens the mail client.
+
+def _serialize_share(share: models.GroupShare) -> dict:
+    return {
+        "id": share.id,
+        "group_id": share.group_id,
+        "shared_with_username": share.shared_with_username,
+        "granted_by_username": share.granted_by_username,
+        "role": share.role or CO_TEACHER,
+        "created_at": share.created_at.isoformat() if share.created_at else None,
+    }
+
+
+def _serialize_teacher_invitation(invitation: models.GroupInvitation) -> dict:
+    return {
+        **_serialize_invitation(invitation),
+        "accepted_at": invitation.accepted_at.isoformat() if invitation.accepted_at else None,
+        "accepted_username": invitation.accepted_username,
+    }
+
+
+@router.get("/admin/groups/{group_id}/teacher-invitations")
+async def list_teacher_invitations(
+    group_id: int,
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    """Pending and accepted co-teacher invitations of a class."""
+    _require_email_invitations()
+    _require_group_manager(db, current_user, group_id)
+    rows = (
+        db.query(models.GroupInvitation)
+        .filter(models.GroupInvitation.group_id == group_id, models.GroupInvitation.kind == "teacher")
+        .order_by(models.GroupInvitation.created_at.asc(), models.GroupInvitation.id.asc())
+        .all()
+    )
+    return [_serialize_teacher_invitation(row) for row in rows]
+
+
+@router.post("/admin/groups/{group_id}/teacher-invitations", status_code=201)
+async def create_teacher_invitation(
+    group_id: int,
+    payload: schemas.TeacherInvitationCreate,
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    """Invite a colleague; never reveals more than 'invited' or 'shared'."""
+    _require_email_invitations()
+    group = _require_group_manager(db, current_user, group_id)
+    email = (payload.email or "").strip().lower()
+    if not EMAIL_RE.match(email):
+        raise HTTPException(status_code=400, detail="invalid_email")
+    role = _valid_share_role(payload.role)
+    invited_by = _username(current_user) or ""
+
+    invitation = db.query(models.GroupInvitation).filter_by(group_id=group.id, email=email).first()
+    if invitation and invitation.kind != "teacher":
+        # Same email already reserved for a student in this class.
+        raise HTTPException(status_code=409, detail="invitation_already_pending")
+
+    username = _username_for_email(db, email)
+    if username and username != group.owner_username:
+        share, _created = _create_share_if_absent(db, group, username, role, invited_by)
+        if invitation is None:
+            invitation = models.GroupInvitation(group_id=group.id, email=email, kind="teacher",
+                                                role=role, invited_by=invited_by)
+            db.add(invitation)
+        else:
+            invitation.role, invitation.invited_by = role, invited_by
+        invitation.accepted_at = datetime.now(UTC)
+        invitation.accepted_username = username
+        db.commit()
+        db.refresh(share)
+        db.refresh(invitation)
+        return {"status": "shared", "role": share.role or CO_TEACHER,
+                "share": _serialize_share(share),
+                "invitation": _serialize_teacher_invitation(invitation)}
+
+    if invitation:
+        invitation.role, invitation.invited_by = role, invited_by
+        invitation.accepted_at = None
+        invitation.accepted_username = None
+        invitation.sent_at = None
+    else:
+        invitation = models.GroupInvitation(group_id=group.id, email=email, kind="teacher",
+                                            role=role, invited_by=invited_by)
+        db.add(invitation)
+    db.commit()
+    db.refresh(invitation)
+    return {"status": "invited", "role": role, "invitation": _serialize_teacher_invitation(invitation)}
+
+
+async def _mark_teacher_invitation_sent(group_id: int, invitation_id: int, current_user, db: Session):
+    """Record a (re)send from the teacher's mail client. Same for send and resend."""
+    _require_email_invitations()
+    _require_group_manager(db, current_user, group_id)
+    invitation = _require_pending_invitation(db, group_id, invitation_id, kind="teacher")
+    invitation.sent_at = datetime.now(UTC)
+    db.commit()
+    db.refresh(invitation)
+    return _serialize_teacher_invitation(invitation)
+
+
+@router.post("/admin/groups/{group_id}/teacher-invitations/{invitation_id}/sent")
+async def mark_teacher_invitation_sent(
+    group_id: int,
+    invitation_id: int,
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    return await _mark_teacher_invitation_sent(group_id, invitation_id, current_user, db)
+
+
+@router.post("/admin/groups/{group_id}/teacher-invitations/{invitation_id}/resend")
+async def resend_teacher_invitation(
+    group_id: int,
+    invitation_id: int,
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    return await _mark_teacher_invitation_sent(group_id, invitation_id, current_user, db)
+
+
+@router.delete("/admin/groups/{group_id}/teacher-invitations/{invitation_id}")
+async def cancel_teacher_invitation(
+    group_id: int,
+    invitation_id: int,
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    """Cancel a pending co-teacher invitation."""
+    _require_email_invitations()
+    _require_group_manager(db, current_user, group_id)
+    invitation = _require_pending_invitation(db, group_id, invitation_id, kind="teacher")
+    db.delete(invitation)
+    db.commit()
+    return {"ok": True, "deleted": invitation_id}
+
+
+@router.get("/admin/groups/{group_id}/co-teachers")
+async def list_co_teachers(
+    group_id: int,
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    """Current co-teachers with username, role and email when known."""
+    _require_visible_group(db, current_user, group_id)
+    shares = (
+        db.query(models.GroupShare)
+        .filter(models.GroupShare.group_id == group_id)
+        .order_by(models.GroupShare.shared_with_username.asc())
+        .all()
+    )
+    usernames = [share.shared_with_username for share in shares]
+    info = {
+        row.username: row
+        for row in db.query(models.UserDisplayName).filter(models.UserDisplayName.username.in_(usernames))
+    } if usernames else {}
+    return [{
+        "username": share.shared_with_username,
+        "email": info[share.shared_with_username].email if share.shared_with_username in info else None,
+        "display_name": (info[share.shared_with_username].display_name if share.shared_with_username in info else None),
+        "role": share.role or CO_TEACHER,
+        "granted_by_username": share.granted_by_username,
+        "created_at": share.created_at.isoformat() if share.created_at else None,
+    } for share in shares]
+
+
+@router.put("/admin/groups/{group_id}/shares/{share_id}")
+async def update_group_share_role(
+    group_id: int,
+    share_id: int,
+    payload: schemas.GroupShareRoleUpdate,
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    """Change a share role; only the owner or an admin."""
+    _require_group_manager(db, current_user, group_id)
+    role = _valid_share_role(payload.role)
+    share = db.query(models.GroupShare).filter(
+        models.GroupShare.id == share_id,
+        models.GroupShare.group_id == group_id,
+    ).first()
+    if not share:
+        raise HTTPException(status_code=404, detail="Condivisione non trovata")
+    share.role = role
+    db.commit()
+    db.refresh(share)
+    return _serialize_share(share)
+
+
+@router.get("/admin/groups/{group_id}/share-link")
+async def class_share_link(
+    group_id: int,
+    request: Request,
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    """Public class link and whether the teacher-pc tunnel is relevant."""
+    from ..class_share_origin import class_share_origin
+    group = _require_visible_group(db, current_user, group_id)
+    origin, tunnel_required = class_share_origin(request)
+    return {
+        "group_id": group.id,
+        "name": group.name,
+        "code": group.code,
+        "origin": origin,
+        "tunnel_required": tunnel_required,
+        "web_link": f"{origin}/gruppo?g={group.code}" if origin else "",
+    }
 
 
 # --- Dashboard classe: studenti, transcript, note, messaggi ------------------
