@@ -66,10 +66,10 @@ export function ClassPairingSection({ groupId }: { groupId: number }) {
         <Card variant="flat">
             <section aria-labelledby="class-pairing-heading" className="space-y-6">
                 <div className="border-b border-line pb-4">
-                    <h2 id="class-pairing-heading" className="flex items-center gap-2 text-lg font-semibold text-ink">
+                    <h3 id="class-pairing-heading" className="flex items-center gap-2 text-lg font-semibold text-ink">
                         <Link2 className="h-5 w-5 text-link" aria-hidden />
                         {l('classPairingTitle')}
-                    </h2>
+                    </h3>
                     <p className="mt-1 text-xs text-ink-muted">{l('classPairingHint')}</p>
                 </div>
 

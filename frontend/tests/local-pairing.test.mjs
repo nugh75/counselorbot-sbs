@@ -209,6 +209,7 @@ test('the class overview offers pairing only with the local provider', async () 
         '/teacher/groups/88/settings': async route => route.fulfill({ json: settings }),
         '/telegram/bot-info': async route => route.fulfill({ json: { enabled: false } }),
         '/admin/groups/88/shares': async route => route.fulfill({ json: [] }),
+        '/admin/groups/88/share-link': async route => route.fulfill({ json: { group_id: 88, name: 'Classe 3A', code: 'GR-PAIR88', origin: '', tunnel_required: false, web_link: '' } }),
         '/admin/users-summary': async route => route.fulfill({ json: { users: [] } }),
         '/teacher/institutions': async route => route.fulfill({ json: [] }),
         '/teacher/goal-catalog/targeted': async route => route.fulfill({ json: [] }),
@@ -229,7 +230,7 @@ test('the class overview offers pairing only with the local provider', async () 
         path: '/docente/classi/88',
         identity: { ...TEACHER, auth_provider: 'ai4auth' },
         runtime: { authProvider: 'ai4auth', publicOrigin: 'https://school.example.test' },
-        handlers: base,
+        handlers: { ...base, '/admin/groups/88/share-link': async route => route.fulfill({ json: { group_id: 88, name: 'Classe 3A', code: 'GR-PAIR88', origin: 'https://school.example.test', tunnel_required: false, web_link: 'https://school.example.test/gruppo?g=GR-PAIR88' } }) },
     });
     try {
         await production.page.getByRole('heading', { name: 'Invito studenti' }).waitFor();
@@ -249,6 +250,7 @@ test('the pairing link warns when the tunnel is not configured', async () => {
             '/teacher/groups/88/settings': async route => route.fulfill({ json: settings }),
             '/telegram/bot-info': async route => route.fulfill({ json: { enabled: false } }),
             '/admin/groups/88/shares': async route => route.fulfill({ json: [] }),
+            '/admin/groups/88/share-link': async route => route.fulfill({ json: { group_id: 88, name: 'Classe 3A', code: 'GR-PAIR88', origin: '', tunnel_required: false, web_link: '' } }),
             '/admin/users-summary': async route => route.fulfill({ json: { users: [] } }),
             '/teacher/institutions': async route => route.fulfill({ json: [] }),
             '/teacher/goal-catalog/targeted': async route => route.fulfill({ json: [] }),
