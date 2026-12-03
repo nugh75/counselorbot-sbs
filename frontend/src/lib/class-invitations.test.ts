@@ -25,6 +25,32 @@ test('parseEmails splits commas and line breaks, trims and deduplicates', () => 
     assert.deepEqual(parseEmails('   '), []);
 });
 
+// #1091: comma and semicolon are both accepted, with spaces and line breaks.
+test('parseEmails accepts semicolons mixed with commas, spaces and line breaks', () => {
+    assert.deepEqual(
+        parseEmails('a@example.test; b@example.test,  c@example.test\r\nd@example.test;\na@example.test'),
+        ['a@example.test', 'b@example.test', 'c@example.test', 'd@example.test'],
+    );
+});
+
+// #1093: the template fills the class and the teacher as well as the link.
+test('fillTemplate fills class, teacher, email and link placeholders', () => {
+    assert.equal(
+        fillTemplate('{teacher} -> {class} ({email}) {link}', {
+            teacher: 'Maria Rossi', class: '2A', email: 'a@b.it', link: 'https://x.test/gruppo?g=GR-1',
+        }),
+        'Maria Rossi -> 2A (a@b.it) https://x.test/gruppo?g=GR-1',
+    );
+});
+
+test('the student invitation names the class and the teacher in every language', () => {
+    const source = readFileSync(new URL('./i18n-class-settings.ts', import.meta.url), 'utf8');
+    const line = source.split('\n').find(row => row.trimStart().startsWith('invitationMailBody:'));
+    assert.ok(line);
+    assert.equal((line.match(/\{teacher\}/g) ?? []).length, 6);
+    assert.equal((line.match(/\{class\}/g) ?? []).length, 6);
+});
+
 test('fillTemplate replaces known placeholders and keeps unknown ones', () => {
     assert.equal(fillTemplate('{class} - {email} {other}', { class: '2A', email: 'a@b.it' }), '2A - a@b.it {other}');
 });
@@ -36,4 +62,14 @@ test('add opens the mailto invitation and marks every invitation sent, only with
     assert.match(add, /if \(!webLink\) return;/);
     assert.ok(add.indexOf('window.location.assign(mailto(created.map') > add.indexOf('if (!webLink) return;'));
     assert.match(add, /`\$\{base\}\/\$\{invitation\.id\}\/sent`, \{ method: 'POST' \}/);
+});
+
+// #1090/#1092: beside mailto, the invite text and the pending addresses can be copied.
+test('the invitation offers copy-the-message and copy-the-addresses alternatives', () => {
+    const source = readFileSync(new URL('../components/teacher/ClassEmailInvitations.tsx', import.meta.url), 'utf8');
+    assert.match(source, /navigator\.clipboard\.writeText/);
+    assert.match(source, /l\('invitationTemplateTitle'\)/);
+    assert.match(source, /l\('copyInvitation'\)/);
+    assert.match(source, /l\('copyAddresses'\)/);
+    assert.match(source, /const preview = message\(/);
 });

@@ -480,7 +480,7 @@ function ClassDetail({ groupId, admin, adminRoute }: { groupId: number; admin: b
         </div>
         <div id="class-panel-students" role="tabpanel" aria-labelledby="class-tab-students" hidden={tab !== 'students'} tabIndex={0} className="space-y-6">
             {tab === 'students' && <>
-                <ClassStudentsTab groupId={groupId} groupName={group.name} groupCode={group.code} />
+                <ClassStudentsTab groupId={groupId} groupName={group.name} groupCode={group.code} ownerUsername={group.owner_username} />
             </>}
         </div>
         <div id="class-panel-noticing" role="tabpanel" aria-labelledby="class-tab-noticing" hidden={tab !== 'noticing'} tabIndex={0}>
