@@ -2,7 +2,7 @@
 
 ## Stato
 Implementate le proposte 1-7 dell'audit `docs/audits/2026-12-03-creazione-classe.md`.
-Verifiche locali eseguite; commit e PR da creare.
+Verifiche locali eseguite. PR aperta: https://github.com/nugh75/counselorbot-sbs/pull/1112
 
 ## Fatto
 - Errori di creazione mappati per 400/403/409/422/5xx/network, `role="alert"`,
