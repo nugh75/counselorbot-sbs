@@ -34,7 +34,14 @@ import { Dialog, DialogBody, DialogFooter } from '@/components/ui/Dialog';
 import { Field, Input, Select, Textarea } from '@/components/ui/Field';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 
+const OTHER_INSTITUTION = '__other__';
+
 type TextKey = keyof typeof classSettingsTexts;
+
+function institutionChoice(group: StudentGroup): string {
+    if (group.institution_id) return String(group.institution_id);
+    return group.school ? OTHER_INSTITUTION : '';
+}
 
 export interface ClassOverviewTabProps {
     group: StudentGroup;
@@ -64,7 +71,7 @@ export function ClassOverviewTab({
     const [name, setName] = useState(group.name);
     const [school, setSchool] = useState(group.school ?? '');
     const [schoolLevel, setSchoolLevel] = useState(group.school_level ?? '');
-    const [institutionId, setInstitutionId] = useState(group.institution_id ? String(group.institution_id) : '');
+    const [institutionId, setInstitutionId] = useState(institutionChoice(group));
     const [description, setDescription] = useState(group.description ?? '');
     const [methodologies, setMethodologies] = useState(group.methodologies ?? '');
     const [visible, setVisible] = useState(group.context_visible_to_students);
@@ -111,7 +118,7 @@ export function ClassOverviewTab({
         name.trim() !== (group.name ?? '').trim() ||
         school.trim() !== (group.school ?? '').trim() ||
         (schoolLevel || null) !== (group.school_level || null) ||
-        (institutionId ? Number(institutionId) : null) !== (group.institution_id || null) ||
+        (institutionId && institutionId !== OTHER_INSTITUTION ? Number(institutionId) : null) !== (group.institution_id || null) ||
         description.trim() !== (group.description ?? '').trim() ||
         methodologies.trim() !== (group.methodologies ?? '').trim() ||
         visible !== group.context_visible_to_students;
@@ -126,7 +133,7 @@ export function ClassOverviewTab({
             setName(group.name);
             setSchool(group.school ?? '');
             setSchoolLevel(group.school_level ?? '');
-            setInstitutionId(group.institution_id ? String(group.institution_id) : '');
+            setInstitutionId(institutionChoice(group));
             setDescription(group.description ?? '');
             setMethodologies(group.methodologies ?? '');
             setVisible(group.context_visible_to_students);
@@ -138,7 +145,7 @@ export function ClassOverviewTab({
         setName(group.name);
         setSchool(group.school ?? '');
         setSchoolLevel(group.school_level ?? '');
-        setInstitutionId(group.institution_id ? String(group.institution_id) : '');
+        setInstitutionId(institutionChoice(group));
         setDescription(group.description ?? '');
         setMethodologies(group.methodologies ?? '');
         setVisible(group.context_visible_to_students);
@@ -156,15 +163,19 @@ export function ClassOverviewTab({
         setSaveBusy(true);
         setSaveStatus(null);
         setSaveError('');
+        const registeredInstitutionId = institutionId && institutionId !== OTHER_INSTITUTION ? Number(institutionId) : null;
+        const selectedInstitution = institutions.find(row => row.id === registeredInstitutionId);
+        const institutionName = selectedInstitution?.name
+            ?? (registeredInstitutionId && group.institution_id === registeredInstitutionId ? group.institution_name : null);
         try {
             const res = await apiFetch(`/api/admin/groups/${group.id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     name: name.trim(),
-                    school: school.trim() || null,
+                    school: registeredInstitutionId ? (institutionName ?? (school.trim() || null)) : (school.trim() || null),
                     school_level: schoolLevel || null,
-                    institution_id: institutionId ? Number(institutionId) : null,
+                    institution_id: registeredInstitutionId,
                     description: description.trim() || null,
                     methodologies: methodologies.trim() || null,
                     context_visible_to_students: visible,
@@ -318,15 +329,47 @@ export function ClassOverviewTab({
                                 />
                             </Field>
 
-                            <Field label={l('school')}>
-                                <Input
-                                    type="text"
-                                    value={school}
-                                    onChange={e => setSchool(e.target.value)}
-                                    disabled={saveBusy || isTutor}
-                                    placeholder={l('schoolPlaceholder')}
-                                />
-                            </Field>
+                            {institutions.length > 0 && (
+                                <Field label={l('instituteField')}>
+                                    <Select
+                                        value={institutionId}
+                                        onChange={e => {
+                                            const value = e.target.value;
+                                            setInstitutionId(value);
+                                            if (value === '') {
+                                                setSchool('');
+                                            } else if (value !== OTHER_INSTITUTION) {
+                                                const selected = institutions.find(row => String(row.id) === value);
+                                                if (selected) setSchool(selected.name);
+                                            }
+                                        }}
+                                        disabled={saveBusy || isTutor}
+                                    >
+                                        <option value="">{l('institutionNone')}</option>
+                                        {group.institution_id && !institutions.some(row => row.id === group.institution_id) && (
+                                            <option value={String(group.institution_id)}>{group.institution_name ?? l('partnerInstitution')}</option>
+                                        )}
+                                        {institutions.map(inst => (
+                                            <option key={inst.id} value={String(inst.id)}>
+                                                {inst.name}
+                                            </option>
+                                        ))}
+                                        <option value={OTHER_INSTITUTION}>{l('institutionOther')}</option>
+                                    </Select>
+                                </Field>
+                            )}
+
+                            {(institutions.length === 0 || institutionId === OTHER_INSTITUTION) && (
+                                <Field label={l('schoolFreeText')}>
+                                    <Input
+                                        type="text"
+                                        value={school}
+                                        onChange={e => setSchool(e.target.value)}
+                                        disabled={saveBusy || isTutor}
+                                        placeholder={l('schoolPlaceholder')}
+                                    />
+                                </Field>
+                            )}
 
                             <Field label={l('schoolLevel')}>
                                 <Select
@@ -339,24 +382,6 @@ export function ClassOverviewTab({
                                     <option value="secondaria">{l('levelSecondaria')}</option>
                                     <option value="universita">{l('levelUniversita')}</option>
                                     <option value="adulti">{l('levelAdulti')}</option>
-                                </Select>
-                            </Field>
-
-                            <Field label={l('partnerInstitution')}>
-                                <Select
-                                    value={institutionId}
-                                    onChange={e => setInstitutionId(e.target.value)}
-                                    disabled={saveBusy || isTutor}
-                                >
-                                    <option value="">{l('institutionNone')}</option>
-                                    {group.institution_id && !institutions.some(row => row.id === group.institution_id) && (
-                                        <option value={group.institution_id}>{group.institution_name ?? l('partnerInstitution')}</option>
-                                    )}
-                                    {institutions.map(inst => (
-                                        <option key={inst.id} value={String(inst.id)}>
-                                            {inst.name}
-                                        </option>
-                                    ))}
                                 </Select>
                             </Field>
 
