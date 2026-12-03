@@ -52,7 +52,8 @@ function invitationTextLine(key: string): string {
 
 test('the student invitation names the class and the teacher in every language', () => {
     const line = invitationTextLine('invitationMailBody');
-    assert.equal((line.match(/\{teacher_name\}/g) ?? []).length, 6);
+    // The teacher name appears in the opening line and in the signature.
+    assert.equal((line.match(/\{teacher_name\}/g) ?? []).length, 12);
     assert.equal((line.match(/\{class_name\}/g) ?? []).length, 6);
     assert.equal((line.match(/\{email\}/g) ?? []).length, 6);
     assert.equal((line.match(/\{link\}/g) ?? []).length, 6);
@@ -62,11 +63,24 @@ test('the student invitation names the class and the teacher in every language',
 test('the co-teacher invitation names the class and the inviting teacher in every language', () => {
     const subject = invitationTextLine('teacherInvitationMailSubject');
     const body = invitationTextLine('teacherInvitationMailBody');
+    assert.equal((subject.match(/\{teacher_name\}/g) ?? []).length, 6);
     assert.equal((subject.match(/\{class_name\}/g) ?? []).length, 6);
-    assert.equal((body.match(/\{teacher_name\}/g) ?? []).length, 6);
+    // The teacher name appears in the opening line and in the signature.
+    assert.equal((body.match(/\{teacher_name\}/g) ?? []).length, 12);
     assert.equal((body.match(/\{class_name\}/g) ?? []).length, 6);
-    assert.equal((body.match(/\{role\}/g) ?? []).length, 6);
+    assert.equal((body.match(/\{email\}/g) ?? []).length, 6);
     assert.equal((body.match(/\{link\}/g) ?? []).length, 6);
+});
+
+test('the approved warm invitation keeps its line breaks and steps', () => {
+    const subject = invitationTextLine('invitationMailSubject');
+    const body = invitationTextLine('invitationMailBody');
+    const teacherBody = invitationTextLine('teacherInvitationMailBody');
+    assert.match(subject, /"\{teacher_name\} ti invita nella classe «\{class_name\}»"/);
+    assert.match(body, /"Ciao!\\nSono \{teacher_name\} e ti invito a far parte della classe/);
+    assert.match(body, /\\n\\nPer entrare bastano pochi passi:\\n1\. apri questo link: \{link\}\\n2\. accedi/);
+    assert.match(teacherBody, /ti invito a collaborare con me nella classe/);
+    assert.match(teacherBody, /\\nTi aspetto!\\n\{teacher_name\}"/);
 });
 
 test('fillTemplate replaces known placeholders and keeps unknown ones', () => {
