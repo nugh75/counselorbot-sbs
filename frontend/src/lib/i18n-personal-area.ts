@@ -40,6 +40,7 @@ const names = {
     portfolio: ['Portfolio', 'Portfolio', 'Portafolio', 'Portfolio', 'Portfolio', 'Portfolio'],
     assegnazioni: ['Assegnazioni', 'Assignments', 'Actividades asignadas', 'Activités proposées', 'Aufgaben', 'Tilldelade uppgifter'],
     classi: ['Gruppi e classi', 'Groups and classes', 'Grupos y clases', 'Groupes et classes', 'Gruppen und Klassen', 'Grupper och klasser'],
+    forum: ['Forum delle classi', 'Class forums', 'Foros de clase', 'Forums des classes', 'Klassenforen', 'Klassforum'],
     orientamento: ['Orientamento', 'Guidance', 'Orientación', 'Orientation', 'Orientierung', 'Vägledning'],
     telegram: ['Telegram', 'Telegram', 'Telegram', 'Telegram', 'Telegram', 'Telegram'],
 } satisfies Record<PersonalAreaSlug, Localized>;
@@ -61,6 +62,7 @@ const descriptions = {
     portfolio: ['Conserva e ritrova i tuoi lavori.', 'Keep and find your work.', 'Guarda y encuentra tus trabajos.', 'Conserve et retrouve tes travaux.', 'Bewahre deine Arbeiten auf und finde sie wieder.', 'Spara och hitta dina arbeten.'],
     assegnazioni: ['Ritrova le attività dei docenti, prepara le restituzioni e leggi i feedback.', 'Find teacher assignments, prepare responses and read feedback.', 'Encuentra las actividades del profesorado, prepara tus entregas y lee los comentarios.', 'Retrouve les activités des enseignants, prépare tes réponses et lis leurs retours.', 'Finde Aufgaben deiner Lehrkräfte, bereite Abgaben vor und lies Feedback.', 'Hitta lärarnas uppgifter, förbered inlämningar och läs återkoppling.'],
     classi: ['Gestisci le iscrizioni e leggi i messaggi dei docenti.', 'Manage memberships and read messages from teachers.', 'Gestiona tus inscripciones y lee los mensajes del profesorado.', 'Gère tes inscriptions et lis les messages des enseignants.', 'Verwalte deine Mitgliedschaften und lies Nachrichten der Lehrkräfte.', 'Hantera medlemskap och läs lärarnas meddelanden.'],
+    forum: ['Apri in un unico punto i forum di tutte le tue classi.', 'Open every class forum from one place.', 'Abre en un solo lugar los foros de todas tus clases.', 'Ouvre au même endroit les forums de toutes tes classes.', 'Öffne die Foren aller deiner Klassen an einem Ort.', 'Öppna alla dina klassers forum på ett ställe.'],
     orientamento: ['Trova contatti e appuntamenti del tuo istituto.', 'Find contacts and appointments at your institution.', 'Encuentra contactos y citas de tu institución.', 'Trouve des contacts et des rendez-vous dans ton établissement.', 'Finde Kontakte und Termine deiner Einrichtung.', 'Hitta kontakter och mötestider vid din institution.'],
     telegram: ['Collega il tuo account per usare anche questo canale.', 'Link your account to use this channel too.', 'Vincula tu cuenta para usar también este canal.', 'Associe ton compte pour utiliser aussi ce canal.', 'Verknüpfe dein Konto, um auch diesen Kanal zu nutzen.', 'Länka ditt konto för att även använda denna kanal.'],
 } satisfies Record<PersonalAreaSlug, Localized>;

@@ -91,7 +91,7 @@ test('my classes dashboard section labels are fully localized across all 6 langu
 
 test('home groups follow the by-field regrouping without the risorse hub', () => {
     const slugsOf = (id: string) => [...(teacherAreaGroups.find(g => g.id === id)?.slugs ?? [])];
-    assert.deepEqual(slugsOf('classroom'), ['classi', 'piani-operativi', 'assegnazioni', 'incontri', 'compilazioni', 'orientamento', 'istituti']);
+    assert.deepEqual(slugsOf('classroom'), ['classi', 'forum', 'piani-operativi', 'assegnazioni', 'incontri', 'compilazioni', 'orientamento', 'istituti']);
     assert.deepEqual(slugsOf('resources'), ['catalogo-obiettivi', 'strategie', 'materiali']);
     assert.deepEqual(slugsOf('research'), ['somministrazioni']);
     assert.ok(!(teacherAreaSlugs as readonly string[]).includes('risorse'));

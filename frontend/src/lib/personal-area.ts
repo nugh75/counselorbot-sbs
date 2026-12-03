@@ -6,7 +6,7 @@ export const personalAreaGroups = [
     { id: 'journey', slugs: ['obiettivi', 'azioni', 'timeline'] },
     { id: 'study', slugs: ['pqbl', 'flashcard', 'carte', 'confronto', 'tavolo'] },
     { id: 'works', slugs: ['portfolio'] },
-    { id: 'support', slugs: ['assegnazioni', 'classi', 'orientamento', 'telegram'] },
+    { id: 'support', slugs: ['assegnazioni', 'classi', 'forum', 'orientamento', 'telegram'] },
 ] as const;
 
 export const personalAreaIllustrations = {
@@ -26,6 +26,7 @@ export const personalAreaIllustrations = {
     portfolio: 'area-portfolio',
     assegnazioni: 'area-assignments',
     classi: 'area-classes',
+    forum: 'area-chat',
     orientamento: 'area-compass',
     telegram: 'area-chat',
 } as const satisfies Record<string, AreaIllustrationId>;

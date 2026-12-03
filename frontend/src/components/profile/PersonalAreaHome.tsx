@@ -209,7 +209,7 @@ export function PersonalAreaHome() {
                 {groups.map(group => <EntrySection key={group.id} id={`personal-group-${group.id}`} title={personalAreaText(lang, group.id)}>
                     {group.slugs.map(slug => <EntryLink key={slug} idPrefix="personal" id={slug} href={`/profilo/${slug}`} illustration={<ToolIllustration id={personalAreaIllustrations[slug]} className="h-16 w-16 shrink-0 object-contain md:h-18 md:w-18" />}
                         name={personalAreaName(lang, slug)} description={personalAreaDescription(lang, slug)}
-                        badge={slug === 'classi' && !isClassContentHidden(access) && unreadTotal > 0 ? (
+                        badge={(slug === 'classi' || slug === 'forum') && !isClassContentHidden(access) && unreadTotal > 0 ? (
                             <span
                                 className="inline-flex min-h-[20px] min-w-[20px] items-center justify-center rounded-full bg-move px-2 text-xs font-semibold text-ink-on-brand"
                                 aria-label={forumText(lang, 'unreadBadge').replace('{count}', String(unreadTotal))}
