@@ -166,6 +166,15 @@ classe: sola lettura»; il backend rifiuta comunque le scritture. Titoli di
 sezione `h2`, elenchi semantici, focus visibile, comandi da 44 px e nessuno
 scroll orizzontale a 390 px.
 
+**Privacy dei partecipanti (#1087).** Lo studente vede solo le proprie iscrizioni e il
+proprio lavoro: nessuna pagina o API gli restituisce i nomi o l'elenco dei compagni
+(iscritti, inviti in attesa, note del docente, risultati, progressi dei percorsi,
+presenze o prenotazioni degli altri). I gestori della classe (titolare, co-docente,
+tutor in sola lettura) e gli amministratori continuano a vedere l'elenco dei
+partecipanti. L'unica eccezione voluta è il forum della classe, dove restano visibili
+gli autori dei messaggi. Non esiste un'opzione per classe che mostri i partecipanti
+agli studenti.
+
 **Link della classe.** Il frontend legge `GET /admin/groups/{id}/share-link`. Il
 tunnel serve solo al profilo `teacher-pc`: lì il link web esiste con
 `COUNSELORBOT_PUBLIC_ORIGIN` e, se manca, compare l'avviso «tunnel non attivo».
