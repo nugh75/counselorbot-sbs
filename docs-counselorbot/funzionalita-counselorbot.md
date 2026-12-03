@@ -1608,8 +1608,8 @@ reali, il contesto resta senza taccuino. Uno studente non può usare profili stu
 **Gestione della classe in tre blocchi (#838, novembre 2026).** Nella scheda
 «Partecipanti e risultati» della classe i blocchi sono, in ordine: studenti reali
 (con il campo «Aggiungi studente per email», tinta studente), inviti in attesa (tinta
-crema del docente) e profili studenti di prova (tinta celestina, con badge «Studente di
-prova»). i profili studenti di prova sono i profili studenti di prova del docente collegati alla
+crema del docente) e profili studenti di prova (tinta celestina, con badge «Profilo studente di
+prova»). I profili studenti di prova sono i profili del docente collegati alla
 classe: non sono iscritti e non entrano in nessun conteggio. Nessuna classe di prova
 separata; un docente non ha campi nuovi, solo nome e profili salvati. Si tingono solo
 card e badge, in tema chiaro e scuro.
@@ -1677,13 +1677,13 @@ escluse in lettura.
 **Profilo studente di prova negli strumenti senza punteggi (#837, novembre 2026).** Prima di
 una chat guidata senza punteggi (SAVICKAS, percorsi evento, Obiettivo, IDEA) il docente
 vede la stessa schermata di scelta dei questionari con punteggi: in alto il selettore
-**Studente simulato** con i suoi profili studenti di prova e la voce **Nuovo studente di
+**Studente simulato** con i suoi profili studenti di prova e la voce **Nuovo profilo studente di
 prova…**, che chiede solo il nome e lo crea subito (il profilo si completa poi nella
 Palestra); sotto due schede, **Inizia come «nome»** (celestino, badge «Prova») e
 **Inizia con i miei dati** (crema), poi **Continua**. Con il profilo studente di prova la chat
-usa il suo taccuino come profilo, che per questi strumenti parte vuoto, e la
-conversazione si ritrova sotto quel taccuino, non sull’account del docente; con i
-propri dati la chat parte come prima, anche se nel browser era rimasto un taccuino di
+usa il suo profilo, che per questi strumenti parte vuoto, e la
+conversazione si ritrova sotto quel profilo, non sull’account del docente; con i
+propri dati la chat parte come prima, anche se nel browser era rimasto un profilo studente di
 prova. Gli studenti vedono il percorso di sempre, senza la schermata; la ripresa di una
 sessione già avviata non la ripropone.
 
@@ -1702,7 +1702,7 @@ dello snapshot anche se nel browser è stata scelta un’altra prova. Un link a 
 profilo assente, altrui, archiviato o di uno strumento diverso non avvia la chat.
 Gli strumenti senza punteggi (Savickas, Evento di studio, Evento professionale,
 Obiettivo studio, Idea) si avviano con `/?start=<id>&practice_notebook_id=<n>`, senza
-profilo: stessi controlli (docente, taccuino proprio), la chat gira sul taccuino di
+profilo: stessi controlli (docente, taccuino proprio), la chat gira sul profilo studente di
 prova e non salva nulla sull'account del docente. I questionari a punteggi richiedono
 ancora un profilo valido.
 Anche la modifica di un profilo QPCC richiede i dieci fattori canonici con stanine
