@@ -7,14 +7,9 @@ import { useI18n } from '@/lib/i18n-context';
 import { useUserAccess } from '@/lib/use-user-access';
 import { isToolAllowed } from '@/lib/user-access';
 import { EntryLink, EntrySection } from '@/components/ui/EntryList';
+import { INTRO_ENTRIES } from '@/lib/intro-entries';
 import { FeedbackEntry } from './FeedbackEntry';
 
-const activities = [
-    { key: 'compass', image: 'compass', title: 'app.intro.action.compass.label', anchor: null },
-    { key: 'profiles', image: 'profiles', title: 'base.category.assessment', anchor: 'tools-assessment' },
-    { key: 'paths', image: 'paths', title: 'app.intro.compact.paths.title', anchor: 'tools-guided' },
-    { key: 'workspace', image: 'tools', title: 'app.intro.compact.workspace.title', anchor: null },
-] as const;
 const sections = [
     { id: 'questionnaires', title: 'app.intro.compact.questionnaires', paragraphs: ['questionnaires.p1', 'questionnaires.p2', 'questionnaires.p3'] },
     { id: 'personal', title: 'app.intro.entry.personalDetails', paragraphs: ['personal.p1', 'personal.p2', 'personal.p3'] },
@@ -35,12 +30,12 @@ export function IntroScreen({ onStart }: { onStart: () => void }) {
             <div className="space-y-4">
                 {/* Flat entries like the area homes (#962): no boxed cards. */}
                 <EntrySection id="intro-start-title" title={t('app.intro.entry.choose')} testId="intro-activities">
-                    {activities.filter(activity => activity.key !== 'compass' || (!loading && isToolAllowed(access, 'bussola'))).map((activity) => (
+                    {INTRO_ENTRIES.filter(activity => activity.key !== 'compass' || (!loading && isToolAllowed(access, 'bussola'))).map((activity) => (
                         <EntryLink
                             key={activity.key}
                             idPrefix="intro"
                             id={activity.key}
-                            href={activity.anchor ? `/profilo#${activity.anchor}` : '/profilo'}
+                            href={activity.href ?? '/'}
                             onOpen={activity.key === 'compass' ? onStart : undefined}
                             illustration={<Image src={`/images/intro/${activity.image}.png`} alt="" width={72} height={72} sizes="(min-width: 768px) 72px, 64px" className="h-16 w-16 shrink-0 object-contain md:h-18 md:w-18" />}
                             name={t(activity.title)}

@@ -356,9 +356,12 @@ il titolo di pagina a `text-2xl font-bold`; non si inventano altre scale.
   (`EntrySection`/`EntryLink`, come le home delle aree; #962), su due colonne
   desktop e una mobile: Bussola, Analisi questionari, Percorsi guidati, Area
   personale e strumenti. Le immagini decorative esistenti stanno a sinistra del
-  titolo; ogni voce è essa stessa il comando (la Bussola avvia, le altre aprono
-  `/profilo`). Un collegamento secondario sotto l'elenco porta all'Area personale
-  (`/profilo`), dove sta il catalogo: non c'è una pagina strumenti condivisa.
+  titolo; ogni voce è essa stessa il comando: la Bussola avvia, «Analisi
+  questionari» apre il taccuino (`/profilo/taccuino`), «Percorsi guidati» la
+  sezione omonima del catalogo (`/profilo#tools-guided`), «Area personale e
+  strumenti» il catalogo (`/profilo#profile-instrument-catalog`). Un
+  collegamento secondario sotto l'elenco porta all'Area personale (`/profilo`),
+  dove sta il catalogo: non c'è una pagina strumenti condivisa.
   Non c’è un ordine obbligatorio. «Per saperne di più» raccoglie tre `details`
   chiusi: uso dei questionari, Area personale, risorse e accompagnamento.
   Seguono i collegamenti alla Guida e a «Dati e riservatezza»:
