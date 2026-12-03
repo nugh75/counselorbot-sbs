@@ -1643,7 +1643,12 @@ mostra il testo copiabile con i segnaposto già valorizzati — nome della class
 nome del docente che invita, oltre al link e all’indirizzo (#1092, #1093) — in
 tutte le lingue dell’interfaccia. Il nome del docente è quello dell’account che
 invia, con il proprietario della classe come ripiego finché l’identità non è
-caricata. Counselorbot continua a non spedire email.
+caricata. Il testo approvato dall’owner è caldo e informale in tutte e sei le
+lingue: saluto, frase di invito con docente e classe, tre passi numerati, firma
+del docente e oggetto «{teacher_name} ti invita nella classe «{class_name}»».
+La variante per co-docenti è identica tranne la frase centrale, che invita a
+collaborare nella classe. I modelli restano nelle stringhe i18n, un unico punto
+da sostituire. Counselorbot continua a non spedire email.
 
 **Accesso dello studente dopo l’invito (#1094, dicembre 2026).** Il link
 `/gruppo?g=CODICE` è l’unico punto d’ingresso: chi non ha una sessione vede la
