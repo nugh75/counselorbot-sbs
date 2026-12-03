@@ -279,6 +279,7 @@ def test_the_band_comes_from_age_and_from_free_text():
 
 def test_contradicting_signals_resolve_to_the_most_protective():
     assert most_protective(["adulti", "secondaria"]) == "secondaria"
+    assert most_protective(["secondaria", "primaria"]) == "primaria"
     assert most_protective(["adulti", "universita"]) == "universita"
     assert most_protective([None, None]) is None
 
@@ -295,6 +296,21 @@ def test_a_reading_does_not_cross_into_another_band():
         both = certified_reading_memory.retrieve(
             db, themes={"ansia-e-prestazione"}, language="it", limit=5)
         assert len(both) == 2
+    finally:
+        db.query(models.CertifiedReading).delete()
+        db.commit(); db.close()
+
+
+def test_a_primary_class_excludes_readings_for_other_bands():
+    db = _TestSession()
+    try:
+        _reading(db, "solo-secondaria", audience=["secondaria"])
+        _reading(db, "solo-primaria", audience=["primaria"])
+        _reading(db, "senza-fascia", audience=[])
+        out = certified_reading_memory.retrieve(
+            db, themes={"ansia-e-prestazione"}, language="it", limit=5, audience_band="primaria")
+        assert {e["id"] for e in out} == {
+            f"{PREFIX}-solo-primaria", f"{PREFIX}-senza-fascia"}
     finally:
         db.query(models.CertifiedReading).delete()
         db.commit(); db.close()
@@ -326,6 +342,24 @@ def test_the_band_is_read_from_the_learner_profile():
     finally:
         db.query(models.LearnerProfileRevision).filter(
             models.LearnerProfileRevision.username == user).delete()
+        db.commit(); db.close()
+
+
+def test_the_band_is_read_from_a_primary_class():
+    db = _TestSession()
+    user = f"{PREFIX}-primaria"
+    group = models.StudentGroup(
+        code=f"{PREFIX}-PRIM", name="Classe primaria", school_level="primaria", owner_username=user)
+    try:
+        db.add(group)
+        db.commit()
+        db.add(models.GroupMembership(group_id=group.id, username=user))
+        db.commit()
+        assert resolve_audience_band(db, user) == "primaria"
+    finally:
+        db.query(models.GroupMembership).filter(
+            models.GroupMembership.group_id == group.id).delete()
+        db.query(models.StudentGroup).filter(models.StudentGroup.id == group.id).delete()
         db.commit(); db.close()
 
 

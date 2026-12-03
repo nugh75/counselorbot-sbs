@@ -570,6 +570,7 @@ export function AdministrationPlansPanel({ classHref, classLinkLabel }: { classH
                         <Field label={t('admin.readings.audience')}>
                             <Select value={form.school_level} onChange={(event) => setForm({ ...form, school_level: event.target.value })}>
                                 <option value="">—</option>
+                                <option value="primaria">{t('admin.readings.levelPrimaria')}</option>
                                 <option value="secondaria">{t('admin.readings.levelSecondaria')}</option>
                                 <option value="universita">{t('admin.readings.levelUniversita')}</option>
                                 <option value="adulti">{t('admin.readings.levelAdulti')}</option>

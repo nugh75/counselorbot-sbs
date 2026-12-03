@@ -24,6 +24,7 @@ import { ClassSettingLock } from './ClassSettingLock';
 import { ClassSettingsAudit } from './ClassSettingsAudit';
 import { ClassPathsTab } from './ClassPathsTab';
 import { ClassOverviewTab } from './ClassOverviewTab';
+import { ClassCreatedBanner } from './ClassCreatedBanner';
 import { ClassImageModal } from './ClassImageModal';
 import { getClassCoverUrl } from '@/lib/class-cover-presets';
 import { teacherAreaText } from '@/lib/i18n-teacher-area';
@@ -425,6 +426,17 @@ function ClassDetail({ groupId, admin, adminRoute }: { groupId: number; admin: b
     };
     const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
     const [coverOpen, setCoverOpen] = useState(false);
+    // #1084: confirmation right after creation, then the query flag is cleared.
+    const [createdBanner, setCreatedBanner] = useState(() => (
+        typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('created') === '1'
+    ));
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('created') !== '1') return;
+        params.delete('created');
+        const query = params.toString();
+        window.history.replaceState(window.history.state, '', `${window.location.pathname}${query ? `?${query}` : ''}`);
+    }, [groupId]);
     const group = groups.data?.find(row => row.id === groupId);
     if (groups.forbidden || settings.forbidden) return <TeacherForbidden />;
     // `loading` is first load only: later reloads refresh in the background and
@@ -455,6 +467,11 @@ function ClassDetail({ groupId, admin, adminRoute }: { groupId: number; admin: b
         {(groups.failed || settings.failed) && loadError}
         {coverOpen && <ClassImageModal open={coverOpen} group={group} onClose={() => setCoverOpen(false)}
             onUpdated={() => { setCoverOpen(false); void groups.reload(); }} />}
+        {createdBanner && <ClassCreatedBanner groupId={groupId} code={group.code} onInvite={() => {
+            setCreatedBanner(false);
+            selectTab('overview');
+            requestAnimationFrame(() => document.getElementById('class-people-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        }} />}
         <div role="tablist" aria-label={group.name} className="flex flex-wrap gap-2 border-b border-line pb-2">
             {activeTabs.map((key, index) => <button key={key} ref={node => { tabRefs.current[index] = node; }}
                 id={`class-tab-${key}`} type="button" role="tab" aria-selected={tab === key} aria-controls={`class-panel-${key}`}

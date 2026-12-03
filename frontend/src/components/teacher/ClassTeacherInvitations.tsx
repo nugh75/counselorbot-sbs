@@ -170,7 +170,7 @@ export function useTeacherInvitations(groupId: number, groupName: string, webLin
             class_name: groupName,
             teacher_name: teacherName,
             role: roleLabel(invitationRole),
-            link: webLink,
+            link: webLink || l('linkUnavailable'),
         }),
     );
 

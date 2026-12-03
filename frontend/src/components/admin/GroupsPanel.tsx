@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Plus, Share2 } from 'lucide-react';
@@ -41,16 +42,24 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessR
     const [newLevel, setNewLevel] = useState('');
     const [newInstitutionId, setNewInstitutionId] = useState(institutionId ? String(institutionId) : '');
     const [institutions, setInstitutions] = useState<Institution[]>([]);
+    const [institutionsLoading, setInstitutionsLoading] = useState(true);
     const [busy, setBusy] = useState(false);
     const [message, setMessage] = useState('');
     const [sharesCount, setSharesCount] = useState<Record<number, number>>({});
+    const nameRef = useRef<HTMLInputElement>(null);
+    const institutionRef = useRef<HTMLSelectElement>(null);
 
     useEffect(() => {
         getIdentity().then(setCurrentUser).catch(() => setCurrentUser(null));
     }, []);
 
     useEffect(() => {
-        fetchTeacherInstitutions().then(setInstitutions).catch(() => setInstitutions([]));
+        let active = true;
+        fetchTeacherInstitutions()
+            .then((list) => { if (active) setInstitutions(list); })
+            .catch(() => { if (active) setInstitutions([]); })
+            .finally(() => { if (active) setInstitutionsLoading(false); });
+        return () => { active = false; };
     }, []);
 
     // Fallback: se shares_count non è ancora nel payload API, interroga l'endpoint shares
@@ -68,8 +77,17 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessR
         }
     }, [groups, sharesCount]);
 
+    const createError = (status: number) => {
+        if (status === 400) return { text: texts.errorBadRequest, field: 'name' as const };
+        if (status === 403) return { text: texts.errorForbidden, field: 'institution' as const };
+        if (status === 409) return { text: texts.errorConflict, field: null };
+        if (status === 422) return { text: texts.errorUnprocessable, field: null };
+        if (status >= 500) return { text: texts.errorServer, field: null };
+        return { text: texts.error, field: null };
+    };
+
     const create = async () => {
-        if (!groups || busy || loading || !newName.trim()) return;
+        if (busy || !newName.trim()) return;
         setBusy(true);
         setMessage('');
         try {
@@ -83,7 +101,13 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessR
                     institution_id: institutionId ?? (newInstitutionId ? Number(newInstitutionId) : null),
                 }),
             });
-            if (!res.ok) throw new Error('create failed');
+            if (!res.ok) {
+                const error = createError(res.status);
+                setMessage(error.text);
+                if (error.field === 'name') nameRef.current?.focus();
+                if (error.field === 'institution') institutionRef.current?.focus();
+                return;
+            }
             const created = (await res.json()) as StudentGroup;
             setNewName('');
             setNewSchool('');
@@ -91,16 +115,19 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessR
             setNewInstitutionId(institutionId ? String(institutionId) : '');
             setCreating(false);
             if (created && created.id) {
-                router.push(`${basePath}/${created.id}`);
+                router.push(`${basePath}/${created.id}?created=1`);
             } else {
                 load();
             }
         } catch {
-            setMessage(texts.error);
+            setMessage(texts.errorNetwork);
         } finally {
             setBusy(false);
         }
     };
+
+    const duplicateName = Boolean(newName.trim()) &&
+        (groups ?? []).some((group) => group.name.trim().toLocaleLowerCase() === newName.trim().toLocaleLowerCase());
 
     const visibleGroups = groups?.filter((group) => institutionId === undefined || group.institution_id === institutionId);
 
@@ -114,7 +141,7 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessR
                 </div>
                 <Button
                     type="button"
-                    disabled={!groups || loading}
+                    disabled={creating}
                     onClick={() => setCreating(true)}
                 >
                     <Plus className="h-4 w-4" /> {texts.newGroup}
@@ -126,16 +153,23 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessR
             {creating && (
                 <div className="grid min-w-0 gap-4 rounded-control border border-line bg-surface p-4 shadow-card sm:grid-cols-2">
                     <label className="min-w-0 text-xs font-semibold text-ink-muted">
-                        {classLayoutText(lang, 'name')}
+                        {classLayoutText(lang, 'name')} *
                         <input
+                            ref={nameRef}
                             value={newName}
                             onChange={(event) => setNewName(event.target.value)}
                             placeholder={texts.namePlaceholder}
+                            aria-describedby={duplicateName ? 'group-name-duplicate' : undefined}
                             className="mt-1 h-control w-full min-w-0 rounded-control border border-line-strong px-4 py-2 text-sm focus:border-brand focus:outline-none"
                         />
+                        {duplicateName && (
+                            <span id="group-name-duplicate" className="mt-1 block font-normal text-warning">
+                                {texts.duplicateName}
+                            </span>
+                        )}
                     </label>
                     <label className="min-w-0 text-xs font-semibold text-ink-muted">
-                        {texts.school}
+                        {texts.schoolFieldLabel}
                         <input
                             value={newSchool}
                             onChange={(event) => setNewSchool(event.target.value)}
@@ -153,19 +187,21 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessR
                             className="mt-1 h-control w-full min-w-0 rounded-control border border-line-strong px-4 py-2 text-sm focus:border-brand focus:outline-none"
                         >
                             <option value="">{texts.levelNone}</option>
+                            <option value="primaria">{texts.levelPrimaria}</option>
                             <option value="secondaria">{texts.levelSecondaria}</option>
                             <option value="universita">{texts.levelUniversita}</option>
                             <option value="adulti">{texts.levelAdulti}</option>
                         </select>
                     </label>
                     <label className="min-w-0 text-xs font-semibold text-ink-muted">
-                        {texts.institutionLabel}
+                        {texts.institutionFieldLabel}
                         <select
+                            ref={institutionRef}
                             value={newInstitutionId}
                             disabled={institutionId !== undefined}
                             onChange={(event) => setNewInstitutionId(event.target.value)}
                             title={texts.institutionHint}
-                            aria-label={texts.institutionLabel}
+                            aria-label={texts.institutionFieldLabel}
                             className="mt-1 h-control w-full min-w-0 rounded-control border border-line-strong px-4 py-2 text-sm focus:border-brand focus:outline-none"
                         >
                             <option value="">{texts.institutionNone}</option>
@@ -176,10 +212,18 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessR
                             ))}
                         </select>
                     </label>
+                    {institutionId === undefined && !institutionsLoading && institutions.length === 0 && (
+                        <p className="min-w-0 text-xs text-ink-muted sm:col-span-2">
+                            {texts.institutionsEmpty}{' '}
+                            <Link href="/docente/istituti" className="font-semibold text-link underline">
+                                {texts.institutionsEmptyLink}
+                            </Link>
+                        </p>
+                    )}
                     <div className="flex flex-wrap gap-2 sm:col-span-2">
                         <Button
                             type="button"
-                            disabled={busy || loading || !groups || !newName.trim()}
+                            disabled={busy || !newName.trim()}
                             onClick={() => void create()}
                         >
                             {texts.create}
@@ -201,7 +245,7 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessR
                 </div>
             )}
 
-            {message && <p className="text-sm text-danger">{message}</p>}
+            {message && <p role="alert" className="text-sm text-danger">{message}</p>}
             {loading && <p role="status" className="text-sm text-ink-muted">{t('common.loading')}</p>}
             {failed && (
                 <div role="alert" className="flex flex-wrap items-center gap-4 text-sm text-danger">

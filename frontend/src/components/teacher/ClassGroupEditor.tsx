@@ -38,7 +38,8 @@ export function ClassGroupEditor({ group, institutions, editors, disabled = fals
             <label className="min-w-0 text-xs font-semibold text-ink-muted">{texts.levelLabel}
                 <select value={group.school_level ?? ''} aria-label={texts.levelLabel} disabled={!ready || disabled || state.busy} title={texts.levelHint}
                     onChange={event => void editors.setLevel(group.id, event.target.value)} className={inputClass}>
-                    <option value="">{texts.levelNone}</option><option value="secondaria">{texts.levelSecondaria}</option>
+                    <option value="">{texts.levelNone}</option><option value="primaria">{texts.levelPrimaria}</option>
+                    <option value="secondaria">{texts.levelSecondaria}</option>
                     <option value="universita">{texts.levelUniversita}</option><option value="adulti">{texts.levelAdulti}</option>
                 </select>
             </label>

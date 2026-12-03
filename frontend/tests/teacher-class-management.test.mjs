@@ -158,8 +158,9 @@ test('existing creation stays before the list, uses four-field payload, and redi
 
         await f.page.getByRole('button', { name: 'Crea', exact: true }).click();
 
-        // Wait for redirect to the new class hub
-        await f.page.waitForURL(`${origin}/docente/classi/93`);
+        // Wait for redirect to the new class hub, which shows the created banner
+        await f.page.waitForURL(`${origin}/docente/classi/93*`);
+        await f.page.getByText('Classe creata', { exact: true }).waitFor();
         assert.deepEqual(f.state.writes, [{
             path: '/api/admin/groups',
             method: 'POST',

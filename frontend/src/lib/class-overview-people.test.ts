@@ -4,7 +4,7 @@ import test from 'node:test';
 // @ts-expect-error -- Node runs TypeScript files directly.
 import { classOverviewRole } from '../components/teacher/class-group-types.ts';
 // @ts-expect-error -- Node runs TypeScript files directly.
-import { resolveClassShareLink } from './class-share-link.ts';
+import { fallbackClassShareLink, resolveClassShareLink } from './class-share-link.ts';
 
 test('tutor sees no edit action, owner and admin manage the class, co-teacher does not', () => {
     assert.deepEqual(classOverviewRole('tutor', false), { isTutor: true, canManage: false });
@@ -50,6 +50,12 @@ test('the tunnel warning appears only when the backend requires the tunnel', () 
     );
     assert.equal(notRequired.webLink, 'http://127.0.0.1:3107/gruppo?g=GR-3');
     assert.equal(notRequired.missingTunnel, false);
+});
+
+test('a failed share-link request falls back to the browser origin', () => {
+    const link = fallbackClassShareLink('GR-5', 'https://school.example.test/');
+    assert.equal(link.webLink, 'https://school.example.test/gruppo?g=GR-5');
+    assert.equal(link.missingTunnel, false);
 });
 
 test('an invalid payload fails closed without a link', () => {

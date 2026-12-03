@@ -109,6 +109,13 @@ test('directory i18n keys are present and localized across all 6 languages', () 
         'students',
         'toolsTab',
         'paths',
+        'classCreatedTitle',
+        'classCreatedHint',
+        'inviteStudents',
+        'shareLinkLoading',
+        'shareLinkError',
+        'shareLinkRetry',
+        'levelPrimaria',
     ];
 
     for (const lang of languages) {
@@ -126,6 +133,14 @@ test('directory i18n keys are present and localized across all 6 languages', () 
         assert.ok(groupDict.codeCopied, `Missing codeCopied in ${lang}`);
         assert.ok(groupDict.openClass, `Missing openClass in ${lang}`);
         assert.ok(groupDict.ownerLabel, `Missing ownerLabel in ${lang}`);
+        for (const key of [
+            'levelPrimaria', 'schoolFieldLabel', 'institutionFieldLabel',
+            'institutionsEmpty', 'institutionsEmptyLink', 'duplicateName',
+            'errorBadRequest', 'errorForbidden', 'errorConflict',
+            'errorUnprocessable', 'errorServer', 'errorNetwork',
+        ] as const) {
+            assert.ok(groupDict[key] && groupDict[key].length > 0, `Missing ${key} in ${lang}`);
+        }
     }
 });
 

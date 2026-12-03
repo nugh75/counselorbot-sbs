@@ -5,6 +5,7 @@
 export type ReadingsDict = Record<string, string>;
 
 export const readingsIt: ReadingsDict = {
+    'admin.readings.levelPrimaria': 'Primaria',
     'admin.readings.levelSecondaria': 'Secondaria',
     'admin.readings.levelUniversita': 'Universita',
     'admin.readings.levelAdulti': 'Adulti',
@@ -58,6 +59,7 @@ export const readingsIt: ReadingsDict = {
 };
 
 export const readingsEn: ReadingsDict = {
+    'admin.readings.levelPrimaria': 'Primary',
     'admin.readings.levelSecondaria': 'Secondary',
     'admin.readings.levelUniversita': 'University',
     'admin.readings.levelAdulti': 'Adults',
@@ -111,6 +113,7 @@ export const readingsEn: ReadingsDict = {
 };
 
 export const readingsEs: ReadingsDict = {
+    'admin.readings.levelPrimaria': 'Primaria',
     'admin.readings.levelSecondaria': 'Secundaria',
     'admin.readings.levelUniversita': 'Universidad',
     'admin.readings.levelAdulti': 'Adultos',
@@ -164,6 +167,7 @@ export const readingsEs: ReadingsDict = {
 };
 
 export const readingsFr: ReadingsDict = {
+    'admin.readings.levelPrimaria': 'Primaire',
     'admin.readings.levelSecondaria': 'Secondaire',
     'admin.readings.levelUniversita': 'Universite',
     'admin.readings.levelAdulti': 'Adultes',
@@ -217,6 +221,7 @@ export const readingsFr: ReadingsDict = {
 };
 
 export const readingsDe: ReadingsDict = {
+    'admin.readings.levelPrimaria': 'Grundschule',
     'admin.readings.levelSecondaria': 'Sekundarstufe',
     'admin.readings.levelUniversita': 'Hochschule',
     'admin.readings.levelAdulti': 'Erwachsene',
@@ -270,6 +275,7 @@ export const readingsDe: ReadingsDict = {
 };
 
 export const readingsSv: ReadingsDict = {
+    'admin.readings.levelPrimaria': 'Grundskola',
     'admin.readings.levelSecondaria': 'Gymnasium',
     'admin.readings.levelUniversita': 'Universitet',
     'admin.readings.levelAdulti': 'Vuxna',

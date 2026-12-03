@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { apiFetch } from '@/lib/auth';
-import { resolveClassShareLink } from './class-share-link';
+import { fallbackClassShareLink, resolveClassShareLink } from './class-share-link';
 
 export interface ClassShareLinkState {
     loading: boolean;
@@ -10,12 +10,19 @@ export interface ClassShareLinkState {
     tunnelRequired: boolean;
     webLink: string;
     missingTunnel: boolean;
+    error: boolean;
+    reload: () => void;
 }
 
 export function useClassShareLink(groupId: number, code: string): ClassShareLinkState {
-    const [state, setState] = useState<ClassShareLinkState>({
-        loading: true, origin: '', tunnelRequired: false, webLink: '', missingTunnel: false,
+    const [attempt, setAttempt] = useState(0);
+    const [state, setState] = useState<Omit<ClassShareLinkState, 'reload'>>({
+        loading: true, origin: '', tunnelRequired: false, webLink: '', missingTunnel: false, error: false,
     });
+    const reload = useCallback(() => {
+        setState((previous) => ({ ...previous, loading: true, error: false }));
+        setAttempt((value) => value + 1);
+    }, []);
 
     useEffect(() => {
         let active = true;
@@ -25,15 +32,19 @@ export function useClassShareLink(groupId: number, code: string): ClassShareLink
                 return resolveClassShareLink(await res.json(), code, window.location.origin);
             })
             .then(values => {
-                if (active) setState({ loading: false, ...values });
+                if (active) setState({ loading: false, error: false, ...values });
             })
             .catch(() => {
                 if (active) {
-                    setState({ loading: false, origin: '', tunnelRequired: false, webLink: '', missingTunnel: false });
+                    setState({
+                        loading: false,
+                        error: true,
+                        ...fallbackClassShareLink(code, window.location.origin),
+                    });
                 }
             });
         return () => { active = false; };
-    }, [groupId, code]);
+    }, [groupId, code, attempt]);
 
-    return state;
+    return { ...state, reload };
 }
