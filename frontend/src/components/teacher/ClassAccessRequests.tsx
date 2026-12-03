@@ -42,7 +42,7 @@ export function ClassAccessRequestsPanel() {
         }
     }, []);
 
-    useEffect(() => { void load(); }, [load]);
+    useEffect(() => { void Promise.resolve().then(load); }, [load]);
 
     const submit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -128,7 +128,7 @@ export function ClassPendingAccessRequests({ groupId, onChanged }: { groupId: nu
         }
     }, [groupId]);
 
-    useEffect(() => { void load(); }, [load]);
+    useEffect(() => { void Promise.resolve().then(load); }, [load]);
 
     const decide = async (id: number, action: 'approve' | 'reject') => {
         setBusy(true);
