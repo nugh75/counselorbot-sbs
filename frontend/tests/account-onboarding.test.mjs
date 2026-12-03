@@ -368,7 +368,9 @@ for (const width of [390, 1440]) {
             assert.equal(await tools.evaluate(el => el.parentElement.nextElementSibling?.getAttribute('href')), '/questionario');
             await feedback.scrollIntoViewIfNeeded(); // below the fold on phones: lazy image
             await page.waitForFunction(() => [...document.querySelectorAll('[data-testid="intro-screen"] img')].every(img => img.complete && img.naturalWidth > 0));
-            assert.equal(await intro.getByRole('link', { name: 'Area studente e strumenti', exact: true }).getAttribute('href'), '/profilo');
+            assert.equal(await intro.getByRole('link', { name: 'Analisi questionari', exact: true }).getAttribute('href'), '/profilo/taccuino');
+            assert.equal(await intro.getByRole('link', { name: 'Percorsi guidati', exact: true }).getAttribute('href'), '/profilo#tools-guided');
+            assert.equal(await intro.getByRole('link', { name: 'Area studente e strumenti', exact: true }).getAttribute('href'), '/profilo#profile-instrument-catalog');
             assert.equal(await intro.locator('details[open]').count(), 0);
             assert.equal(await intro.locator('details').count(), 3);
             assert.equal(await intro.locator('details[data-section=start]').count(), 0);
@@ -521,15 +523,24 @@ for (const width of [390, 1440]) {
         const { page, context, errors } = await fixture({ width });
         try {
             await page.emulateMedia({ reducedMotion: width >= 640 ? 'no-preference' : 'reduce' });
-            for (const [label, target] of [['Analisi questionari', 'tools-assessment'], ['Percorsi guidati', 'tools-guided']]) {
-                await page.goto(`${origin}/?view=intro`);
-                await page.getByTestId('intro-screen').getByRole('link', { name: label, exact: true }).click();
+            const catalogSection = async (hash) => {
+                await page.waitForFunction(value => window.location.pathname === '/profilo' && window.location.hash === value, hash);
                 await page.getByRole('heading', { name: 'Attività e percorsi', exact: true }).waitFor();
                 await page.waitForFunction(id => {
                     const box = document.getElementById(id)?.getBoundingClientRect();
                     return box && box.top >= 0 && box.top < innerHeight / 2;
-                }, target);
-            }
+                }, hash.slice(1));
+            };
+            await page.goto(`${origin}/?view=intro`);
+            await page.getByTestId('intro-screen').getByRole('link', { name: 'Analisi questionari', exact: true }).click();
+            await page.waitForURL('**/profilo/taccuino');
+            await page.getByRole('heading', { name: 'Taccuino', exact: true }).waitFor();
+            await page.goto(`${origin}/?view=intro`);
+            await page.getByTestId('intro-screen').getByRole('link', { name: 'Percorsi guidati', exact: true }).click();
+            await catalogSection('#tools-guided');
+            await page.goto(`${origin}/?view=intro`);
+            await page.getByTestId('intro-screen').getByRole('link', { name: 'Area studente e strumenti', exact: true }).click();
+            await catalogSection('#profile-instrument-catalog');
             await page.goto(`${origin}/?view=intro`);
             await page.getByTestId('intro-screen').getByRole('link', { name: 'Vedi tutte le attività e i percorsi', exact: true }).click();
             await page.getByRole('heading', { name: 'Attività e percorsi', exact: true }).waitFor();
