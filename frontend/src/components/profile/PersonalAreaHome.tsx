@@ -23,6 +23,7 @@ import { resumeLabel } from '@/lib/resume-label';
 import { ResumeEntry } from '@/components/layout/ResumeEntry';
 import { ResumeLoadError } from '@/components/layout/ResumeLoadError';
 import { InstrumentCatalog } from '@/components/home/InstrumentCatalog';
+import { ClassToolsSection } from '@/components/profile/ClassToolsSection';
 import { lastCompiledByTool, takePausedChat, type PausedChat } from '@/lib/catalog-status';
 
 function PersonalResume({ access }: { access: FullUserAccess | null }) {
@@ -188,6 +189,10 @@ export function PersonalAreaHome() {
                     </h2>
                     <ClassPathHeroList paths={paths} onReload={loadPaths} nextOnly />
                 </section>
+            )}
+
+            {access?.restricted && !isClassContentHidden(access) && (
+                <ClassToolsSection toolKeys={access.tool_keys} idPrefix="class-tools" />
             )}
 
             <section aria-labelledby="profile-instruments-title" className="space-y-4">
