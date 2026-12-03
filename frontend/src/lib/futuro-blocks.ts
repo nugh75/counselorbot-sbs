@@ -1,4 +1,4 @@
-// Card e scenari privati di «Pensare il futuro» (backend/futuro_blocks.py).
+// Card e scenari privati di «Pensare al futuro» (backend/futuro_blocks.py).
 // Il `kind` dice al modello quanto una card è vicina alla persona, ma non
 // raggiunge mai l'interfaccia: qui resta un dato interno e non entra nei testi
 // che lo studente invia in chat.

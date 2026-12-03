@@ -348,7 +348,7 @@ La lingua tedesca riprende la traduzione pubblicata della Short Form tedesca
 (CC BY 4.0, Roemer, Lewis & Rounds 2023); italiano, spagnolo, francese e svedese
 sono **traduzioni CounselorBot da validare**. Lo strumento non ha chat guidata
 in questo lotto; i punteggi sono disponibili con le API standard degli strumenti
-per lo step «Mi riconosco?» di «Pensare il futuro».
+per lo step «Mi riconosco?» di «Pensare al futuro».
 
 Crediti richiesti dalla O*NET Tools Developer License: “This page includes
 information from the O*NET Career Exploration Tools by the U.S. Department of
@@ -359,9 +359,9 @@ information. USDOL/ETA has not approved, endorsed, or tested these
 modifications.” Fonte: O*NET Interest Profiler Short Form (v1),
 https://www.onetcenter.org/IPSF.html.
 
-**«Pensare il futuro» (FUTURO).** È il percorso guidato di orientamento
+**«Pensare al futuro» (FUTURO).** È il percorso guidato di orientamento
 formativo. Sette passi maieutici — patto, cosa mi accende,
-come guardo il futuro, mi riconosco?, il mondo che vorrei, tre futuri possibili,
+come guardo il futuro, mi riconosco?, il mondo che vorrei, tre possibili visioni,
 un primo passo — in sei lingue, senza voti, etichette o diagnosi e con scelte
 reversibili. L'età e la scuola, se la persona le indica nel patto, calibrano il
 linguaggio; i risultati dei questionari restano contesto implicito e non vengono
@@ -377,7 +377,7 @@ selezionabili da tastiera (il tipo reale/affine/opposto/distrattore non compare
 mai), gli scenari si scelgono o si modificano prima dell'invio, la bozza di
 obiettivo si salva solo con «Salva come obiettivo». La lettura compare nella
 pagina Compilazioni dello studente per le sessioni FUTURO e nella scheda
-docente «Pensare il futuro» della pagina classe. Dettagli, blocchi strutturati,
+docente «Pensare al futuro» della pagina classe. Dettagli, blocchi strutturati,
 API e autorizzazioni in
 `docs/operations/pensare-il-futuro.md`.
 
@@ -1465,7 +1465,7 @@ prompt salvati: `docs/operations/qpcc-factor-alignment.md`.
   fisso di risposte; una risposta interrotta non fa avanzare.
 - **Obiettivi per la mia classe** (`OBIETTIVO_DOCENZA`): variante raggiungibile direttamente
   dall’hero card prominente di **Progettazione didattica** in `/docente`, basata sulle classi selezionate
-  e sul Taccuino del docente. Stesso percorso, con le fasi rivolte ai destinatari: *Cosa vuoi che
+  e sul Profilo del docente orientatore. Stesso percorso, con le fasi rivolte ai destinatari: *Cosa vuoi che
   imparino*, *Rendiamo l'obiettivo preciso*, *Come ci arriveranno* (attività allineate all'obiettivo),
   *Come verificherai che ci sono riusciti* (prova e criterio), *L'obiettivo finale*, in cui il soggetto
   sono gli studenti; l’obiettivo progettato si collega al Catalogo obiettivi e ai Piani operativi
@@ -1571,7 +1571,7 @@ testi: nella scheda **Impostazioni della conversazione** prima di avviare e nel
 menu Opzioni **dentro** la chat guidata; offre **Taccuino nel contesto**
 (predefinito, studente, docente, prova, nessuno): quale taccuino entra nel contesto della
 chat per quello strumento. Il default resta quello storico
-— Taccuino del docente per Obiettivi per la mia classe, Taccuino dello studente per
+— Profilo del docente orientatore per Obiettivi per la mia classe, Taccuino dello studente per
 tutti gli altri strumenti — e «predefinito» non invia nulla al server. La scelta
 vale per il solo browser in uso, sopravvive alla chiusura e alla ripresa di una
 sessione congelata, ed è riverificata a ogni turno dal server: senza uno di questi
@@ -2445,7 +2445,7 @@ esistenti conservano il riferimento alla somministrazione e i progressi; nessuna
 nuova importazione di file esterni è introdotta. Procedura e validazione in
 `docs/operations/operational-plan-questionnaire-chats.md`.
 
-`/docente` è una panoramica illustrata organizzata per ambito (#902, novembre 2026), senza riquadri: 1. **La mia classe**: Gruppi e classi, Piani operativi, Assegnazioni, Incontri, Compilazioni, Orientamento (solo docenti) e Istituti (solo con la funzione attiva). 2. **Libreria e risorse didattiche**: Obiettivi per la classe (strumento `OBIETTIVO_DOCENZA`, prima voce), Catalogo obiettivi, Strategie, Letture, film e materiali. 3. **Provare**: gli studenti di prova (`/docente/taccuini-prova`, badge Area docenti) seguiti da una voce per ogni strumento del catalogo studente; `OBIETTIVO_DOCENZA` non è ripetuto qui. 4. **Ricerca**: Piani di somministrazione. 5. **Il mio profilo**: Taccuino del docente (`/docente/taccuino`, senza form nella home) e API e ChatGPT (`PersonalAIConnections`). Le rotte `/docente/risorse` (hub con schede, ora ridondante con Strategie e Materiali; reindirizza a `/docente/strategie`) e `/docente/palestra` (reindirizza a `/docente/taccuini-prova`) restano come reindirizzamenti.
+`/docente` è una panoramica illustrata organizzata per ambito (#902, novembre 2026), senza riquadri: 1. **La mia classe**: Gruppi e classi, Piani operativi, Assegnazioni, Incontri, Compilazioni, Orientamento (solo docenti) e Istituti (solo con la funzione attiva). 2. **Libreria e risorse didattiche**: Obiettivi per la classe (strumento `OBIETTIVO_DOCENZA`, prima voce), Catalogo obiettivi, Strategie, Letture, film e materiali. 3. **Provare**: gli studenti di prova (`/docente/taccuini-prova`, badge Area docenti) seguiti da una voce per ogni strumento del catalogo studente; `OBIETTIVO_DOCENZA` non è ripetuto qui. 4. **Ricerca**: Piani di somministrazione. 5. **Il mio profilo**: Profilo del docente orientatore (`/docente/taccuino`, senza form nella home) e API e ChatGPT (`PersonalAIConnections`). Le rotte `/docente/risorse` (hub con schede, ora ridondante con Strategie e Materiali; reindirizza a `/docente/strategie`) e `/docente/palestra` (reindirizza a `/docente/taccuini-prova`) restano come reindirizzamenti.
 **Archiviazione e sostituzione delle somministrazioni**: nelle schede di Somministrazioni, condivise da docente e amministratore, **Archivia** resta disponibile anche dopo la raccolta dei risultati e nel modulo di modifica. Chiede conferma, sospende la raccolta e conserva i dati consultabili; lo stato Archiviato si distingue dagli altri. **Ripristina** la riporta a Pianificato con gli stessi risultati. **Sostituisci** apre il nuovo piano: dopo la scelta, **Archivia e avvia la nuova** crea una somministrazione con nuovo codice e zero risposte, archiviando automaticamente la precedente. Errori o conflitti non archiviano parzialmente; aggiornare l’elenco dopo un conflitto mantiene la bozza e rilegge la revisione. Nei Piani operativi, sostituire un passo questionario con una somministrazione nuova e mai usata archivia la precedente al salvataggio e crea un passo senza completamenti ereditati. Lo storico mantiene risultati e attestazioni sul passo originale. Il docente è avvisato che anche gli altri percorsi che usano la vecchia raccolta la vedranno archiviata. Un piano con risultati non può cambiare direttamente strumento, lingua, classe o istituto: occorre sostituirlo. Per le somministrazioni italiane, la chiusura della raccolta sul sito esterno è un’operazione separata. Contratto e limiti: `docs/operations/administration-lifecycle.md`.
 
 Ogni voce apre una pagina dedicata con il ritorno all’Area docenti: `/docente/istituti` (ultima voce del gruppo **La mia classe**: creare un istituto, unirsi a uno esistente, impostarne codice e
@@ -2550,7 +2550,7 @@ l'integrazione nei Piani operativi per gli studenti. Subito sotto, il cruscotto 
 di card intuitive con metadati essenziali (nome classe, numero partecipanti, istituto o codice invito
 `GR-XXXXXX`), link diretto rapido all'Hub della specifica classe (`/docente/classi/{id}`), collegamento
 di gestione complessiva a `/docente/classi` e stato vuoto incoraggiante con CTA «Crea la tua prima classe».
-Il Taccuino del docente descrive il ruolo
+Il Profilo del docente orientatore descrive il ruolo
 professionale ed entra nel percorso OBIETTIVO_DOCENZA, distinto dal Taccuino personale. I docenti pubblicano
 strategie e materiali direttamente; pubblicano obiettivi nei propri gruppi, mentre
 il catalogo comune richiede revisione amministrativa. Ogni assegnazione è ancorata
@@ -2679,7 +2679,7 @@ not revoked) in a read-only «Shared conversations» section; each view remains 
 rest of the council. The student sees in the personal area what is shared, for which class and
 until when, without prior consent. Private workspaces and unshared goals stay out.
 
-**«Pensare il futuro» (FUTURO).** The **Thinking about the future** tab on
+**«Pensare al futuro» (FUTURO).** The **Thinking about the future** tab on
 `/docente/classi/{id}` opens the FUTURO conversation's descriptive reading
 «Come pensa il futuro»: sections with quotes verified against the student's own
 words, 3–4 prompts for the conversation, and append-only notes with author, role
@@ -3017,7 +3017,7 @@ simulazione** è visibile su ogni taccuino attivo e si salva subito per i profil
 già creati. Per un nuovo profilo si salva insieme al taccuino. Il conteggio
 dei partecipanti riguarda gli iscritti.
 
-Il Taccuino del docente è un’autodescrizione del ruolo e della pratica abituale,
+Il Profilo del docente orientatore è un’autodescrizione del ruolo e della pratica abituale,
 con sei campi **facoltativi** su una sola colonna, come il taccuino dello studente (la nota in testa alla pagina ricorda le scelte Predefinito, Studente, Docente, Prova e Nessuno), nell’ordine: discipline abituali, esperienza di
 insegnamento sintetica, come insegno di solito, panoramica dei miei incarichi e
 contesti, interessi per la mia crescita, altre informazioni sul mio ruolo.
@@ -3052,7 +3052,7 @@ attuale, quindi le note possono non entrare tutte per intero. Salvataggio esplic
 revisioni, API e autorizzazioni restano invariati. Restano i chiarimenti e i quattro
 rimandi contestuali; il raggruppamento riguarda solo il form e non cambia il prompt.
 
-Sotto gli hint del Taccuino del docente trovi rimandi volontari a Gruppi e classi,
+Sotto gli hint del Profilo del docente orientatore trovi rimandi volontari a Gruppi e classi,
 Obiettivi personali, Linea del tempo e Portfolio. **Gruppi e classi** apre il popup
 «Modifica classe o gruppo» senza uscire dal taccuino. Il selettore parte con
 l’invito a scegliere esplicitamente tra gruppi gestiti o condivisi autorizzati;
@@ -3086,7 +3086,7 @@ un errore conserva bozza e protezione. Ripristinare i valori salvati rimuove la
 protezione; una nuova scheda conserva la bozza nel tab originale. Nessuna cache
 persistente delle bozze del docente o dei dati del popup tra account.
 
-La pagina **Gruppi e classi** (`GroupsPanel`, Issue #277, #278, #282) presenta una directory di classi pulita, compatta e moderna utilizzata sia nell'Area Docente (`/docente/classi`) sia nel pannello Amministrazione (`/admin?tab=groupsClasses`). Il comando di creazione («+ Nuovo gruppo o classe») precede l'elenco e consente una compilazione rapida a quattro campi con reindirizzamento immediato all'Hub della classe creata (`{basePath}/{id}`). Ciascuna scheda classe della directory espone il nome cliccabile con link all'Hub, il codice classe (`GR-XXXXXX`) con copia rapida negli appunti in un click e feedback visivo, il numero di iscritti, l'ente/istituto, il docente proprietario, il badge di stato («Attiva» / «Inattiva») e il badge «Condivisa» (visibile se la classe è condivisa con colleghi o se l'utente corrente non ne è il proprietario). Un pulsante d'azione primario evidente («Apri classe →», con styling istituzionale petrolio `indigo-*` del brand) e le scorciatoie dirette alle tab secondarie più usate (Partecipanti e risultati, Strumenti e counselor, Percorsi) offrono navigazione istantanea senza duplicare form o fisarmoniche pesanti nella directory. In Amministrazione (`AdminClassesPanel` e `GroupsPanel`), i link agli studenti puntano direttamente all'Hub amministrativo dedicato (`/admin/classi/{id}?tab=students`), garantendo coerenza di contesto senza rimbalzi verso l'area docente. Le impostazioni complete della classe, gli inviti studenti e la gestione delle condivisioni risiedono ordinatamente nella tab Panoramica dell'Hub di classe (`ClassOverviewTab`, Issue #276). Tutti i componenti di classe adottano rigorosamente i token della scala `indigo-*` (rimappata su petrolio `#155e63`), riservando `emerald` unicamente agli stati semantici di successo (Issue #282). Le tre sezioni del Taccuino del docente restano sempre aperte. Nell’anagrafica della classe un salvataggio fallito mostra solo il messaggio localizzato, senza il dettaglio tecnico del server; i dettagli di un counselor restano leggibili anche quando le fonti personali (API personali e ChatGPT) non sono disponibili.
+La pagina **Gruppi e classi** (`GroupsPanel`, Issue #277, #278, #282) presenta una directory di classi pulita, compatta e moderna utilizzata sia nell'Area Docente (`/docente/classi`) sia nel pannello Amministrazione (`/admin?tab=groupsClasses`). Il comando di creazione («+ Nuovo gruppo o classe») precede l'elenco e consente una compilazione rapida a quattro campi con reindirizzamento immediato all'Hub della classe creata (`{basePath}/{id}`). Ciascuna scheda classe della directory espone il nome cliccabile con link all'Hub, il codice classe (`GR-XXXXXX`) con copia rapida negli appunti in un click e feedback visivo, il numero di iscritti, l'ente/istituto, il docente proprietario, il badge di stato («Attiva» / «Inattiva») e il badge «Condivisa» (visibile se la classe è condivisa con colleghi o se l'utente corrente non ne è il proprietario). Un pulsante d'azione primario evidente («Apri classe →», con styling istituzionale petrolio `indigo-*` del brand) e le scorciatoie dirette alle tab secondarie più usate (Partecipanti e risultati, Strumenti e counselor, Percorsi) offrono navigazione istantanea senza duplicare form o fisarmoniche pesanti nella directory. In Amministrazione (`AdminClassesPanel` e `GroupsPanel`), i link agli studenti puntano direttamente all'Hub amministrativo dedicato (`/admin/classi/{id}?tab=students`), garantendo coerenza di contesto senza rimbalzi verso l'area docente. Le impostazioni complete della classe, gli inviti studenti e la gestione delle condivisioni risiedono ordinatamente nella tab Panoramica dell'Hub di classe (`ClassOverviewTab`, Issue #276). Tutti i componenti di classe adottano rigorosamente i token della scala `indigo-*` (rimappata su petrolio `#155e63`), riservando `emerald` unicamente agli stati semantici di successo (Issue #282). Le tre sezioni del Profilo del docente orientatore restano sempre aperte. Nell’anagrafica della classe un salvataggio fallito mostra solo il messaggio localizzato, senza il dettaglio tecnico del server; i dettagli di un counselor restano leggibili anche quando le fonti personali (API personali e ChatGPT) non sono disponibili.
 
 La personalizzazione visiva delle classi (Issue #286) introduce copertine rettangolari in proporzione 16:9 (`viewBox="0 0 320 180"`) realizzate nello stesso stile visivo istituzionale ed elegante delle copertine dei counselor (gradienti teal/petrolio/indaco `#042f2e` / `#0f766e`, elementi vettoriali simbolici raffinati, accenti ambra e ciano, totale assenza di testo o volti umani). Le copertine arricchiscono sia le card del cruscotto operativo «Le mie classi» (`MyClassesSection` in `/docente`, con testata 16:9 e pulsante a matita in hover) sia la testata della pagina di classe del docente (`ClassSettingsPage`: fascia 16:9 a tutta larghezza sopra le schede, con sotto nome, scuola e iscritti e il link «Modifica copertina»; #953), l'elenco «Gruppi e classi che gestisco» (miniatura 16:9 al posto dell'icona generica) e l'area studente (fascia sottile con il nome sotto il selettore «Scegli la tua classe»; il payload di accesso `classes` ora include `image_url`, sola lettura). Il modale `ClassImageModal` offre tre modalità complete per la gestione dell'immagine:
 - **Preset grafici**: 10 illustrazioni vettoriali tematiche SVG standalone in stile CounselorBot (`class-science`, `class-space`, `class-humanities`, `class-arts`, `class-tech`, `class-nature`, `class-math`, `class-music`, `class-sports`, `class-geography`). In assenza di immagine personalizzata (`image_url`), ogni classe adotta deterministicamente uno dei 10 preset tramite hash stabile del proprio ID o nome, garantendo sempre una testata coerente e professionale.
@@ -3094,7 +3094,7 @@ La personalizzazione visiva delle classi (Issue #286) introduce copertine rettan
 - **Crea con IA**: guida operativa per generare copertine personalizzate su ChatGPT (DALL-E) o Google Gemini (Imagen), con prompt ottimizzato in inglese pre-compilato sulle linee guida del brand (formato 16:9, assenza di caratteri/testo, palette petrolio/teal e accenti caldi), pulsante di copia rapida negli appunti e collegamenti esterni diretti a ChatGPT e Gemini.
 Il modale include inoltre la funzione «Ripristina predefinita» per azzerare `image_url` e ripristinare il preset automatico.
 
-Un errore nel caricamento delle classi gestite, del Taccuino del docente o delle
+Un errore nel caricamento delle classi gestite, del Profilo del docente orientatore o delle
 classi selezionabili nella chat viene segnalato con **Riprova**: non significa
 che i dati siano vuoti o persi. Il messaggio di vuoto compare solo dopo una
 lettura riuscita. Se una rilettura fallisce, i dati già visibili, le bozze e le

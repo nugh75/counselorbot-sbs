@@ -37,7 +37,7 @@ GUIDED_PATH_LABELS = {
     "EVENTO_PROFESSIONALE": {"it": "Evento significativo professionale", "en": "Significant professional event",
                              "es": "Evento significativo profesional", "fr": "Événement professionnel significatif",
                              "de": "Bedeutsames berufliches Ereignis", "sv": "Betydelsefull professionell händelse"},
-    "FUTURO": {"it": "Pensare il futuro", "en": "Thinking about the future",
+    "FUTURO": {"it": "Pensare al futuro", "en": "Thinking about the future",
                "es": "Pensar el futuro", "fr": "Penser l’avenir",
                "de": "An die Zukunft denken", "sv": "Tänka på framtiden"},
     "OBIETTIVO_STUDIO": {"it": "Il mio obiettivo di apprendimento", "en": "My learning objective",
