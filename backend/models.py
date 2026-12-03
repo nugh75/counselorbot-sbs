@@ -1317,6 +1317,30 @@ class GroupShare(Base):
     created_at = Column(UTCDateTime, server_default=func.now())
 
 
+class GroupAccessRequest(Base):
+    """A teacher asks the class owner (or an admin) to join the class (#1086).
+
+    ``status``: ``pending`` | ``approved`` | ``rejected``. Approval creates a
+    ``GroupShare`` with ``role`` (co_teacher by default), reusing the same
+    co-teacher share contract as email invitations (#1072). One row per
+    requester/class: asking again after a rejection reopens the same row.
+    """
+
+    __tablename__ = "group_access_requests"
+    __table_args__ = (
+        UniqueConstraint("group_id", "requester_username", name="uq_group_access_request_user"),
+    )
+
+    id = Column(Integer, primary_key=True)
+    group_id = Column(Integer, ForeignKey("student_groups.id", ondelete="CASCADE"), index=True, nullable=False)
+    requester_username = Column(String, index=True, nullable=False)
+    status = Column(String(16), nullable=False, default="pending", server_default="pending")
+    role = Column(String(16), nullable=False, default="co_teacher", server_default="co_teacher")
+    requested_at = Column(UTCDateTime, server_default=func.now())
+    decided_at = Column(UTCDateTime, nullable=True)
+    decided_by = Column(String, nullable=True)
+
+
 class ClassCouncilLink(Base):
     """Read-only link for the class council (#422): a signed-in user opens it with its password.
 

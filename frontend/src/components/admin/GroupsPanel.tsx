@@ -17,13 +17,15 @@ import { teacherLoadingText } from '@/lib/i18n-teacher-loading';
 import { classSettingsText } from '@/lib/i18n-class-settings';
 import { Button } from '@/components/ui/Button';
 import { EntryLink, EntrySection } from '@/components/ui/EntryList';
+import { ClassAccessRequestsPanel } from '@/components/teacher/ClassAccessRequests';
 
 export interface GroupsPanelProps {
     institutionId?: number;
     basePath?: string;
+    accessRequests?: boolean;
 }
 
-export function GroupsPanel({ institutionId, basePath: explicitBasePath }: GroupsPanelProps = {}) {
+export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessRequests = false }: GroupsPanelProps = {}) {
     const pathname = usePathname();
     const router = useRouter();
     const basePath = explicitBasePath ?? (pathname?.startsWith('/admin') ? '/admin/classi' : '/docente/classi');
@@ -118,6 +120,8 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath }: Group
                     <Plus className="h-4 w-4" /> {texts.newGroup}
                 </Button>
             </div>
+
+            {accessRequests && <ClassAccessRequestsPanel />}
 
             {creating && (
                 <div className="grid min-w-0 gap-4 rounded-control border border-line bg-surface p-4 shadow-card sm:grid-cols-2">

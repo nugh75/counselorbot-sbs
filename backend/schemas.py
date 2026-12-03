@@ -1743,6 +1743,16 @@ class TeacherInvitationCreate(BaseModel):
     role: str = "co_teacher"
 
 
+class GroupAccessRequestCreate(BaseModel):
+    """Class code used by a teacher to ask the owner for access (#1086)."""
+    code: str
+
+
+class GroupAccessRequestDecision(BaseModel):
+    """Role granted on approval; defaults to co_teacher like email invitations."""
+    role: str = "co_teacher"
+
+
 class ClassForumOptions(BaseModel):
     """Both forum options are sent together (F3, #104)."""
     model_config = {"extra": "forbid"}
