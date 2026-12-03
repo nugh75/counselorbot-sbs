@@ -75,7 +75,7 @@ def suitable_names(counselors, questionnaire_type: str | None, restricted: set[s
 
 
 def extend_futuro_counselors(db) -> bool:
-    """Chi serve le interviste narrative serve anche «Pensare il futuro», una volta sola.
+    """Chi serve le interviste narrative serve anche «Pensare al futuro», una volta sola.
 
     Stessa logica della migrazione dei percorsi Evento: un counselor con lista
     vuota li serve gia'; uno con lista esplicita che nomina SAVICKAS e' stato
@@ -97,7 +97,7 @@ def extend_futuro_counselors(db) -> bool:
     db.add(models.Config(
         key=FUTURO_MARKER,
         value="applied",
-        description="Migrazione una tantum: i counselor che servono SAVICKAS servono anche «Pensare il futuro».",
+        description="Migrazione una tantum: i counselor che servono SAVICKAS servono anche «Pensare al futuro».",
     ))
     db.commit()
     return updated

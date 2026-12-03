@@ -1,4 +1,4 @@
-"""Taccuini studente di prova del docente.
+"""Profili studenti di prova del docente.
 
 Casi:
 - API /teacher/practice-notebooks: gate ruolo, proprieta' (altrui = 404),
@@ -154,7 +154,7 @@ def test_practice_notebook_enters_with_structured_simulation_block():
         components = {}
         system = _envelope(db, request, TEACHER, "QSA", components)
         assert "[SIMULATION]\n" + SIMULATION_NOTICES["it"] in system
-        assert "[PROFILE]\n## Taccuino studente di prova (simulato): «Giulia»" in system
+        assert "[PROFILE]\n## Profilo studente di prova (simulato): «Giulia»" in system
         assert system.index("[SIMULATION]") < system.index("[PROFILE]")
         assert "Ansia da verifica" in system and "3ª liceo" in system
         # Mai i dati del docente al posto dello studente simulato.

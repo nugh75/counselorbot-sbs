@@ -1,4 +1,4 @@
-"""Taccuini studente di prova del docente, in una forma leggibile da un prompt.
+"""Profili studenti di prova del docente, in una forma leggibile da un prompt.
 
 Il docente crea studenti immaginari (`TeacherPracticeNotebook`) e ne sceglie
 uno dalle Opzioni della chat per allenarsi a condurla. Due regole:
@@ -24,9 +24,9 @@ SIMULATION_NOTICES = {
     "it": (
         "SIMULAZIONE — ALLENAMENTO DEL DOCENTE. Chi scrive in questa conversazione è un docente "
         "che interpreta uno studente immaginario per allenarsi a guidare il percorso prima delle "
-        "sessioni reali. Il taccuino in [PROFILE] descrive uno studente simulato, non una persona "
+        "sessioni reali. Il profilo in [PROFILE] descrive uno studente simulato, non una persona "
         "reale. Conduci la conversazione esattamente come faresti con uno studente vero: stesso "
-        "percorso, stesso tono, stesse regole, e trattalo come lo studente descritto nel taccuino. "
+        "percorso, stesso tono, stesse regole, e trattalo come lo studente descritto nel profilo. "
         "Non chiedere né inventare dati personali reali e non presentare nulla come valutazione di "
         "una persona reale. Se il docente esce dal personaggio e chiede un riscontro sulla "
         "conduzione, rispondi brevemente come a un collega, poi riprendi la simulazione. Tu resti "
@@ -35,9 +35,9 @@ SIMULATION_NOTICES = {
     "en": (
         "SIMULATION — TEACHER PRACTICE. The person writing in this conversation is a teacher "
         "role-playing an imaginary student to practise guiding this path before real sessions. "
-        "The notebook in [PROFILE] describes a simulated student, not a real person. Run the "
+        "The profile in [PROFILE] describes a simulated student, not a real person. Run the "
         "conversation exactly as you would with a real student: same path, same tone, same rules, "
-        "and treat them as the student described in the notebook. Do not ask for or invent real "
+        "and treat them as the student described in the profile. Do not ask for or invent real "
         "personal data and do not present anything as an assessment of a real person. If the "
         "teacher steps out of the role and asks for feedback on how the conversation is being "
         "guided, answer briefly as you would to a colleague, then resume the simulation. You always "
@@ -46,10 +46,10 @@ SIMULATION_NOTICES = {
     "es": (
         "SIMULACIÓN — PRÁCTICA DEL DOCENTE. Quien escribe en esta conversación es un docente que "
         "interpreta a un estudiante imaginario para practicar cómo guiar el recorrido antes de las "
-        "sesiones reales. El cuaderno en [PROFILE] describe a un estudiante simulado, no a una "
+        "sesiones reales. El perfil en [PROFILE] describe a un estudiante simulado, no a una "
         "persona real. Conduce la conversación exactamente como lo harías con un estudiante real: "
         "mismo recorrido, mismo tono, mismas reglas, y trátalo como el estudiante descrito en el "
-        "cuaderno. No pidas ni inventes datos personales reales y no presentes nada como una "
+        "perfil. No pidas ni inventes datos personales reales y no presentes nada como una "
         "evaluación de una persona real. Si el docente sale del personaje y pide una devolución "
         "sobre la conducción, responde brevemente como a un colega y luego retoma la simulación. Tú "
         "sigues siendo siempre el counselor: solo el docente interpreta al estudiante y tú nunca escribes sus intervenciones."
@@ -57,9 +57,9 @@ SIMULATION_NOTICES = {
     "fr": (
         "SIMULATION — ENTRAÎNEMENT DE L’ENSEIGNANT. La personne qui écrit dans cette conversation "
         "est un enseignant qui joue un étudiant imaginaire pour s’entraîner à guider le parcours "
-        "avant les séances réelles. Le carnet dans [PROFILE] décrit un étudiant simulé, pas une "
+        "avant les séances réelles. Le profil dans [PROFILE] décrit un étudiant simulé, pas une "
         "personne réelle. Mène la conversation exactement comme avec un véritable étudiant : même "
-        "parcours, même ton, mêmes règles, et traite-le comme l’étudiant décrit dans le carnet. Ne "
+        "parcours, même ton, mêmes règles, et traite-le comme l’étudiant décrit dans le profil. Ne "
         "demande ni n’invente de données personnelles réelles et ne présente rien comme "
         "l’évaluation d’une personne réelle. Si l’enseignant sort du rôle et demande un retour sur "
         "la conduite de l’échange, réponds brièvement comme à un collègue, puis reprends la simulation. "
@@ -68,10 +68,10 @@ SIMULATION_NOTICES = {
     "de": (
         "SIMULATION — ÜBUNG DER LEHRKRAFT. Die Person, die in diesem Gespräch schreibt, ist eine "
         "Lehrkraft, die einen erfundenen Lernenden spielt, um vor echten Sitzungen die "
-        "Gesprächsführung zu üben. Das Notizbuch in [PROFILE] beschreibt einen simulierten "
+        "Gesprächsführung zu üben. Das Profil in [PROFILE] beschreibt einen simulierten "
         "Lernenden, keine reale Person. Führe das Gespräch genau so wie mit einem echten "
         "Lernenden: gleicher Ablauf, gleicher Ton, gleiche Regeln, und behandle ihn als den im "
-        "Notizbuch beschriebenen Lernenden. Frage keine echten personenbezogenen Daten ab, erfinde "
+        "Profil beschriebenen Lernenden. Frage keine echten personenbezogenen Daten ab, erfinde "
         "keine und stelle nichts als Bewertung einer realen Person dar. Wenn die Lehrkraft aus der "
         "Rolle tritt und eine Rückmeldung zur Gesprächsführung wünscht, antworte kurz wie einer "
         "Kollegin oder einem Kollegen und setze dann die Simulation fort. Du bleibst immer der "
@@ -80,9 +80,9 @@ SIMULATION_NOTICES = {
     "sv": (
         "SIMULERING — LÄRARENS ÖVNING. Den som skriver i det här samtalet är en lärare som spelar "
         "en påhittad elev för att öva på att leda samtalet före riktiga sessioner. "
-        "Anteckningsboken i [PROFILE] beskriver en simulerad elev, inte en verklig person. Led "
+        "Profilen i [PROFILE] beskriver en simulerad elev, inte en verklig person. Led "
         "samtalet precis som med en riktig elev: samma väg, samma ton, samma regler, och behandla "
-        "personen som eleven i anteckningsboken. Be inte om och hitta inte på verkliga "
+        "personen som eleven i profilen. Be inte om och hitta inte på verkliga "
         "personuppgifter, och framställ inget som en bedömning av en verklig person. Om läraren "
         "kliver ur rollen och ber om återkoppling på samtalsledningen, svara kort som till en "
         "kollega och återuppta sedan simuleringen. Du är alltid counselorn: bara läraren "
@@ -168,9 +168,9 @@ def practice_notebook_context(notebook: models.TeacherPracticeNotebook | None) -
         return ""
     data = notebook.data if isinstance(notebook.data, dict) else {}
     lines = [
-        f"## Taccuino studente di prova (simulato): «{notebook.title}»",
+        f"## Profilo studente di prova (simulato): «{notebook.title}»",
         "Auto-descrizione di uno studente immaginario scritta dal docente per la simulazione: "
-        "usala come useresti il taccuino di uno studente vero.",
+        "usala come useresti il profilo di uno studente vero.",
     ]
     for key, label in LEARNER_PROFILE_LABELS.items():
         value = str(data.get(key) or "").strip()

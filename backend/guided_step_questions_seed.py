@@ -465,7 +465,7 @@ for _questionnaire_type, _prefix in (("OBIETTIVO_STUDIO", "obbstudio"), ("OBIETT
     }
 
 
-# --- Pensare il futuro: domande suggerite per i sette passi ---
+# --- Pensare al futuro: domande suggerite per i sette passi ---
 _FUTURO_STEP_QUESTIONS = {
     "patto": [
         "Come funziona questo percorso?",

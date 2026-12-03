@@ -385,7 +385,7 @@ for _prefix in ("evstudio", "evprof"):
         STEP_LABEL_I18N[f"{_prefix}-{_suffix}"] = dict(_labels)
 
 
-# --- FUTURO: «Pensare il futuro», sette passi ---
+# --- FUTURO: «Pensare al futuro», sette passi ---
 _FUTURO_STEP_LABELS: Dict[str, Dict[str, str]] = {
     "patto": {
         "en": "0. Agreement", "es": "0. Pacto", "fr": "0. Pacte",
@@ -408,8 +408,8 @@ _FUTURO_STEP_LABELS: Dict[str, Dict[str, str]] = {
         "de": "4. Die Welt, die ich mir wünsche", "sv": "4. Världen jag skulle vilja ha",
     },
     "scenari": {
-        "en": "5. Three possible futures", "es": "5. Tres futuros posibles", "fr": "5. Trois avenirs possibles",
-        "de": "5. Drei mögliche Zukünfte", "sv": "5. Tre möjliga framtider",
+        "en": "5. Three possible visions", "es": "5. Tres visiones posibles", "fr": "5. Trois visions possibles",
+        "de": "5. Drei mögliche Visionen", "sv": "5. Tre möjliga visioner",
     },
     "passo": {
         "en": "6. A first step", "es": "6. Un primer paso", "fr": "6. Un premier pas",

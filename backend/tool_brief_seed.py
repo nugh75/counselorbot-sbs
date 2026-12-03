@@ -198,7 +198,7 @@ TOOL_BRIEFS: dict[str, str] = {
         "futures they can imagine and one small first step. Questionnaire results, when present, remain "
         "implicit background and are never summarised again.\n"
         "WHAT YOU GET — A guided path in seven steps (agreement, what lights me up, how I look at the "
-        "future, do I recognise myself?, the world I would like, three possible futures, a first step) "
+        "future, do I recognise myself?, the world I would like, three possible visions, a first step) "
         "with strength cards and three narrative scenarios the person can choose and change. No score, "
         "no label, no diagnosis. At the end the first step can become a personal goal only if the person "
         "chooses to save it.\n"

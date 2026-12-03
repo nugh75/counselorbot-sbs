@@ -1,4 +1,4 @@
-"""«Pensare il futuro»: lettura descrittiva e note condivise studente-docente.
+"""«Pensare al futuro»: lettura descrittiva e note condivise studente-docente.
 
 La lettura e' visibile allo studente proprietario e ai docenti della classe.
 Le note sono append-only: nessuno modifica o cancella quelle altrui. Le

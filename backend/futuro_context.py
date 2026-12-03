@@ -1,4 +1,4 @@
-"""Contesto implicito dei questionari dello studente per «Pensare il futuro».
+"""Contesto implicito dei questionari dello studente per «Pensare al futuro».
 
 I risultati non vengono riassunti: il counselor riceve i punteggi grezzi come
 sfondo, per riconoscere punti di forza reali nello step «Mi riconosco?». Non
