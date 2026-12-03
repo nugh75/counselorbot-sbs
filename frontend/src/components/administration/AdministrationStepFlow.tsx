@@ -21,6 +21,7 @@ import { fetchInstruments } from "@/lib/instruments-api";
 import { pathActivityText } from '@/lib/i18n-path-activity';
 import { notifyFrozenSessionsChanged } from '@/lib/frozen-session';
 import type { PathAttempt, RegisterActivitySave } from '@/lib/path-activity';
+import { joinLabelParts } from '@/lib/path-activity';
 import { ScoreInputForm } from "@/components/qsa/ScoreInputForm";
 import { InAppAdministrationRunner } from "@/components/administration/InAppAdministrationRunner";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -402,8 +403,7 @@ export function AdministrationStepFlow({
         <>
           <Card variant="flat" className="space-y-4">
             <p className="text-sm text-ink-muted">
-              {questionnaire.name} · {launch.locale.toUpperCase()} ·{" "}
-              {launch.institution.name}
+              {joinLabelParts([questionnaire.name, launch.locale?.toUpperCase(), launch.institution.name])}
             </p>
             <p>{l("inAppHint")}</p>
             <p className="text-sm text-ink-muted">{l("rule")}</p>

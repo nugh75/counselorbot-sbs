@@ -6,6 +6,7 @@ import QRCode from 'qrcode';
 import { useI18n } from '@/lib/i18n-context';
 import { apiFetch, getAuthUrls } from '@/lib/auth';
 import { replacePlan, changePlanArchive, parsePlanInstitutionOptions, planIdFromHash, planInstitutionField, type PlanInstitutionOption } from '@/lib/administration-plans';
+import { joinLabelParts } from '@/lib/path-activity';
 import Link from 'next/link';
 import { credentialText, type CredentialTextKey } from '@/lib/i18n-institution-credentials';
 import { PlanStudentsPanel } from './PlanStudentsPanel';
@@ -516,7 +517,7 @@ export function AdministrationPlansPanel({ classHref, classLinkLabel }: { classH
   .note{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px;font-size:12px;color:#64748b}
   @media print{body{padding:0}.row{break-inside:avoid}}
 </style></head><body><div class="sheet">
-  <span class="badge">${escapeHtml(plan.instrument_code)} · ${escapeHtml(plan.locale.toUpperCase())}</span>
+  <span class="badge">${escapeHtml(plan.instrument_code)}${plan.locale ? ` · ${escapeHtml(plan.locale.toUpperCase())}` : ''}</span>
   <h1>${escapeHtml(plan.title)}</h1>
   <p class="intro">${escapeHtml(t('admin.ap.pdf.intro'))}</p>
   <div class="row">
@@ -785,7 +786,7 @@ export function AdministrationPlansPanel({ classHref, classLinkLabel }: { classH
                                     <div className="flex flex-wrap items-center gap-2">
                                         <h3 className="text-base font-semibold text-ink">{plan.title}</h3>
                                         <StatusBadge tone="info">
-                                            {plan.instrument_code} · {plan.locale.toUpperCase()}
+                                            {joinLabelParts([plan.instrument_code, plan.locale?.toUpperCase()])}
                                         </StatusBadge>
                                         <StatusBadge>
                                             {t(`admin.ap.status.${plan.status}`)}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node's TypeScript runner requires the extension.
-import { activityReturnHref, attemptHistory, withActivityReturn, parsePathActivity } from './path-activity.ts';
+import { activityReturnHref, attemptHistory, joinLabelParts, withActivityReturn, parsePathActivity } from './path-activity.ts';
 
 test('return to the exact step in the original plan surface', () => {
     assert.equal(activityReturnHref('/profilo', 25), '/profilo#class-step-25');
@@ -25,4 +25,11 @@ test('history lists every attempt once the student can choose the counted one', 
     const two = {...one, current: attempt('b', 'completed'), attempts: [attempt('b', 'completed'), attempt('a', 'completed', true)]};
     assert.deepEqual(attemptHistory(two as never), {canChoose: true, attempts: two.attempts});
     assert.deepEqual(attemptHistory(null), {canChoose: false, attempts: []});
+});
+
+test('result label omits a missing locale without leaving an empty separator', () => {
+    assert.equal(joinLabelParts(['QSA', 'IT']), 'QSA · IT');
+    assert.equal(joinLabelParts(['QSA', null]), 'QSA');
+    assert.equal(joinLabelParts(['12/10/2026, 10:00', undefined, '#7']), '12/10/2026, 10:00 · #7');
+    assert.equal(joinLabelParts([]), '');
 });
