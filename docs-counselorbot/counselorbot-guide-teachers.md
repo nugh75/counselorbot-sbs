@@ -85,9 +85,12 @@ The class Overview opens with a short summary and shortcuts to Students, Tools,
 Plans, Forum and Assignments, then **People** and **Class settings**. In People
 the owner copies the class code or link and invites students by email; next to it
 the owner, co-teachers and tutors are listed with their role. One form accepts
-several email addresses, separated by commas or line breaks; the message opens in
-your own mail app with subject and text ready in the interface language, and the
-invitation is then marked as sent. Pending invitations can be sent again or
+several email addresses, separated by commas, semicolons, spaces or line breaks;
+the message opens in your own mail app with subject and text ready in the
+interface language, and the invitation is then marked as sent. Beside it, a
+copyable invitation template names the class and the inviting teacher, and the
+pending addresses plus each message can be copied for teachers whose mail app is
+not configured. Pending invitations can be sent again or
 cancelled. Teachers can be invited as co-teacher (full access) or tutor
 (read-only). Class settings collect the class details, the goals written for this
 class and the status; the danger zone that archives or deletes the class stays
