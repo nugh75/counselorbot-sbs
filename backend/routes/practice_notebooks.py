@@ -1,4 +1,4 @@
-"""Taccuini studente di prova del docente: crea, elenca, modifica, archivia.
+"""Profili studenti di prova del docente: crea, elenca, modifica, archivia.
 
 Studenti immaginari con cui il docente si allena nelle chat guidate (vedi
 `practice_notebooks.py` per l'uso nel contesto). Ruolo: docenti, ricercatori,

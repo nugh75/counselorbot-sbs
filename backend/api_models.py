@@ -54,7 +54,7 @@ class ChatRequest(schemas.BaseModel):
     # davvero il ruolo docente (riverificato a ogni turno, come group_ids) e per
     # default le regole restano le stesse (docenza -> docente, resto -> studente).
     notebook_context: Optional[Literal["student", "teacher", "practice", "none"]] = None
-    # Taccuino studente di prova del docente (solo con notebook_context
+    # Profilo studente di prova del docente (solo con notebook_context
     # "practice"): il server verifica ruolo e proprieta' a ogni turno.
     practice_notebook_id: Optional[int] = None
     # Slug of an open request in «Da riprendere»: the server builds the turn that takes it up.

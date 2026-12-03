@@ -865,7 +865,7 @@ class TeacherProfileRevision(Base):
 
 
 class TeacherPracticeNotebook(Base):
-    """Taccuino studente di prova: uno studente immaginario del docente.
+    """Profilo studente di prova: uno studente immaginario del docente.
 
     Il docente lo sceglie dalle Opzioni di una chat guidata per allenarsi a
     condurla. Il proprietario gestisce il taccuino. Il profilo simulato è

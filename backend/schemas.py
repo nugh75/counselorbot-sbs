@@ -864,7 +864,7 @@ class TeacherProfileSave(BaseModel):
         return str(v).strip()[:TEACHER_PROFILE_MAX_FIELD_CHARS]
 
 
-# Taccuini studente di prova del docente: stessi campi che il taccuino reale
+# Profili studenti di prova del docente: stessi campi che il taccuino reale
 # porta nel prompt (LEARNER_PROFILE_LABELS), stesso limite per campo.
 PRACTICE_NOTEBOOK_FIELDS = (
     "age", "gender", "school_class", "school_year", "context", "goal",
