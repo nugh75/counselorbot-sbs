@@ -3,7 +3,7 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { activityReturnHref, attemptHistory, withActivityReturn, withActivityOptions } from '@/lib/path-activity';
+import { activityReturnHref, attemptHistory, joinLabelParts, withActivityReturn, withActivityOptions } from '@/lib/path-activity';
 import { chatPreferenceLabel, isEssentialInstrument } from '@/lib/chat-preferences';
 import { pathActivityText } from '@/lib/i18n-path-activity';
 import { Check, Lock, AlertCircle, ArrowRight, ChevronRight, CheckCircle2 } from 'lucide-react';
@@ -228,7 +228,7 @@ export function ClassPathHeroCard({ path, pausedChats, drafts, onReload, collaps
                     onChange={event => setSelectedResults(current => ({...current, [step.id]: event.target.value}))}
                     className="mt-1 block min-h-control w-full rounded-control border border-line-strong bg-surface p-2">
                     <option value="" disabled>—</option>
-                    {activity.choices!.map(result => <option key={result.id} value={result.id}>{new Date(result.submitted_at).toLocaleString(lang, {dateStyle: 'medium', timeStyle: 'short'})} · {result.locale.toUpperCase()}</option>)}
+                    {activity.choices!.map(result => <option key={result.id} value={result.id}>{joinLabelParts([new Date(result.submitted_at).toLocaleString(lang, {dateStyle: 'medium', timeStyle: 'short'}), result.locale?.toUpperCase()])}</option>)}
                 </select>
             </label>}
         </>;

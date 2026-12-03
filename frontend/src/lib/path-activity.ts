@@ -20,7 +20,7 @@ export interface PathActivity {
     attempts: PathAttempt[];
     primary: PathActivityAction | null;
     repeat: PathActivityAction | null;
-    choices?: { id: number; submitted_at: string; locale: string }[];
+    choices?: { id: number; submitted_at: string; locale: string | null }[];
 }
 export interface PathActivityDetail extends PathActivity {
     path_title: string;
@@ -30,6 +30,11 @@ export interface PathActivityDetail extends PathActivity {
     next_href?: string | null;
 }
 export type RegisterActivitySave = (save: (() => Promise<void>) | null) => void;
+
+/** Join visible label parts without leaving empty separators when a value (e.g. legacy result locale) is missing. */
+export function joinLabelParts(parts: (string | null | undefined)[]): string {
+    return parts.filter(Boolean).join(' · ');
+}
 
 export function parsePathActivity(value: unknown): PathActivity | null {
     if (!value || typeof value !== 'object') return null;

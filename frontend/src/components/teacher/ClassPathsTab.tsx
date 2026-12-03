@@ -15,6 +15,7 @@ import { dueBeforePlanned, plannedDayLocation, plannedDayText } from '@/lib/clas
 import { resultsChatText } from '@/lib/i18n-results-chats';
 import { deepDiveSources, pathStepKey, resultsSourcePayload } from '@/lib/results-deep-dive';
 import { assignmentSaveError, assignmentStepInput, parsePathAssignments, selectablePathAssignments } from '@/lib/path-assignments';
+import { joinLabelParts } from '@/lib/path-activity';
 import { pathAssignmentText } from '@/lib/i18n-path-assignments';
 import type { AssignmentStepSummary } from '@/lib/class-paths';
 import { AssignmentDialog } from './AssignmentButton';
@@ -911,7 +912,7 @@ function ClassPathEditor({ path, classSettings, institutionId, onBack, onUpdated
                             <div className="flex flex-wrap items-end gap-2">
                                 <Field label={a('existing')} className="w-full sm:w-auto"><Select value={selectedAdministration} onChange={event=>setSelectedAdministration(event.target.value)} className="sm:w-auto">
                                     <option value="">{a('choose')}</option>
-                                    {administrations.filter(offered).map(row=><option key={row.id} value={row.id}>{row.code} · {row.title} · {row.locale.toUpperCase()}</option>)}
+                                    {administrations.filter(offered).map(row=><option key={row.id} value={row.id}>{joinLabelParts([row.code, row.title, row.locale?.toUpperCase()])}</option>)}
                                 </Select></Field>
                                 <Button variant="secondary" disabled={busy || !selectedAdministration} onClick={() => {addAdministrationStep();closeAdd();}}><Plus className="h-4 w-4" aria-hidden />{l('addStep')}</Button>
                             </div>

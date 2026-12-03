@@ -189,7 +189,7 @@ export function ResultsDeepDiveFlow({ pathId, stepId, registerSave, onExit, onCo
             onChange={event => setResultId(event.target.value)} disabled={busy}>
             <option value="">{r('chooseResult')}</option>
             {options.results.map(result => <option key={result.id} value={result.id}>
-              {[new Date(result.submitted_at).toLocaleString(lang), result.locale.toUpperCase(), `#${result.id}`].filter(Boolean).join(' · ')}
+              {[new Date(result.submitted_at).toLocaleString(lang), result.locale?.toUpperCase(), `#${result.id}`].filter(Boolean).join(' · ')}
             </option>)}
           </Select>
         </Field>}

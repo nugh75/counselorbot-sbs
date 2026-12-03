@@ -48,7 +48,7 @@ export interface AdministrationResult {
   source: string;
   capture_method: string;
   source_system: string | null;
-  locale: string;
+  locale: string | null;
 }
 export interface AdministrationRunnerDraft {
   session_id: string;
