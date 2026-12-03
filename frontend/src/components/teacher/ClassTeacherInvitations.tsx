@@ -5,7 +5,7 @@ import { Send, UserMinus, UserPlus, Users, X } from 'lucide-react';
 import { Button, buttonClasses } from '@/components/ui/Button';
 import { Select, Textarea } from '@/components/ui/Field';
 import { StatusBadge } from '@/components/ui/StatusBadge';
-import { apiFetch } from '@/lib/auth';
+import { apiFetch, getIdentity } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { classSettingsText, type classSettingsTexts } from '@/lib/i18n-class-settings';
 import {
@@ -117,7 +117,7 @@ export function useClassTeachers(groupId: number) {
     return { rows, loading, busy, error, setRole, remove, reload: load };
 }
 
-export function useTeacherInvitations(groupId: number, groupName: string, webLink: string, enabled: boolean) {
+export function useTeacherInvitations(groupId: number, groupName: string, webLink: string, enabled: boolean, ownerUsername = '') {
     const { lang } = useI18n();
     const l = (key: TextKey) => classSettingsText(lang, key);
     const roleLabel = useRoleLabel();
@@ -126,7 +126,21 @@ export function useTeacherInvitations(groupId: number, groupName: string, webLin
     const [role, setRole] = useState<ShareRole>('co_teacher');
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
+    // #1093: name the teacher who sends the invitation; the class owner is the
+    // fallback until the identity is loaded.
+    const [teacherName, setTeacherName] = useState(ownerUsername);
     const base = `/api/admin/groups/${groupId}/teacher-invitations`;
+
+    useEffect(() => {
+        let active = true;
+        getIdentity()
+            .then(identity => {
+                const name = (identity?.name || identity?.username || '').trim();
+                if (active && name) setTeacherName(name);
+            })
+            .catch(() => undefined);
+        return () => { active = false; };
+    }, []);
 
     const load = useCallback(async () => {
         try {
@@ -150,9 +164,10 @@ export function useTeacherInvitations(groupId: number, groupName: string, webLin
 
     const mailto = (to: string | readonly string[], invitationRole: ShareRole) => invitationMailto(
         to,
-        fillTemplate(l('teacherInvitationMailSubject'), { class: groupName }),
+        fillTemplate(l('teacherInvitationMailSubject'), { class_name: groupName }),
         fillTemplate(l('teacherInvitationMailBody'), {
-            class: groupName,
+            class_name: groupName,
+            teacher_name: teacherName,
             role: roleLabel(invitationRole),
             link: webLink,
         }),
@@ -284,7 +299,7 @@ export function ClassTeacherColumn({
     const l = (key: TextKey) => classSettingsText(lang, key);
     const roleLabel = useRoleLabel();
     const teachers = useClassTeachers(groupId);
-    const invitations = useTeacherInvitations(groupId, groupName, webLink, canInvite);
+    const invitations = useTeacherInvitations(groupId, groupName, webLink, canInvite, ownerUsername);
     return (
         <div className="space-y-4">
             <h3 id={headingId} className="flex flex-wrap items-center gap-2 text-lg font-semibold text-ink">

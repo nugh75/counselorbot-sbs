@@ -34,25 +34,43 @@ test('parseEmails accepts semicolons mixed with commas, spaces and line breaks',
 });
 
 // #1093: the template fills the class and the teacher as well as the link.
-test('fillTemplate fills class, teacher, email and link placeholders', () => {
+test('fillTemplate fills teacher_name, class_name, email and link placeholders', () => {
     assert.equal(
-        fillTemplate('{teacher} -> {class} ({email}) {link}', {
-            teacher: 'Maria Rossi', class: '2A', email: 'a@b.it', link: 'https://x.test/gruppo?g=GR-1',
+        fillTemplate('{teacher_name} -> {class_name} ({email}) {link}', {
+            teacher_name: 'Maria Rossi', class_name: '2A', email: 'a@b.it', link: 'https://x.test/gruppo?g=GR-1',
         }),
         'Maria Rossi -> 2A (a@b.it) https://x.test/gruppo?g=GR-1',
     );
 });
 
-test('the student invitation names the class and the teacher in every language', () => {
+function invitationTextLine(key: string): string {
     const source = readFileSync(new URL('./i18n-class-settings.ts', import.meta.url), 'utf8');
-    const line = source.split('\n').find(row => row.trimStart().startsWith('invitationMailBody:'));
-    assert.ok(line);
-    assert.equal((line.match(/\{teacher\}/g) ?? []).length, 6);
-    assert.equal((line.match(/\{class\}/g) ?? []).length, 6);
+    const line = source.split('\n').find(row => row.trimStart().startsWith(`${key}:`));
+    assert.ok(line, `missing ${key}`);
+    return line;
+}
+
+test('the student invitation names the class and the teacher in every language', () => {
+    const line = invitationTextLine('invitationMailBody');
+    assert.equal((line.match(/\{teacher_name\}/g) ?? []).length, 6);
+    assert.equal((line.match(/\{class_name\}/g) ?? []).length, 6);
+    assert.equal((line.match(/\{email\}/g) ?? []).length, 6);
+    assert.equal((line.match(/\{link\}/g) ?? []).length, 6);
+});
+
+// #1092/#1093: the co-teacher message uses the same teacher/class placeholders.
+test('the co-teacher invitation names the class and the inviting teacher in every language', () => {
+    const subject = invitationTextLine('teacherInvitationMailSubject');
+    const body = invitationTextLine('teacherInvitationMailBody');
+    assert.equal((subject.match(/\{class_name\}/g) ?? []).length, 6);
+    assert.equal((body.match(/\{teacher_name\}/g) ?? []).length, 6);
+    assert.equal((body.match(/\{class_name\}/g) ?? []).length, 6);
+    assert.equal((body.match(/\{role\}/g) ?? []).length, 6);
+    assert.equal((body.match(/\{link\}/g) ?? []).length, 6);
 });
 
 test('fillTemplate replaces known placeholders and keeps unknown ones', () => {
-    assert.equal(fillTemplate('{class} - {email} {other}', { class: '2A', email: 'a@b.it' }), '2A - a@b.it {other}');
+    assert.equal(fillTemplate('{class_name} - {email} {other}', { class_name: '2A', email: 'a@b.it' }), '2A - a@b.it {other}');
 });
 
 // #846: adding a student opens the mail client and marks the invitations sent.
