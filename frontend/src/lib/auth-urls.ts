@@ -1,3 +1,15 @@
+// Destinazione di ritorno dopo l'accesso ai4auth dalla pagina /login. Prende
+// solo un percorso interno da `next`; senza di esso torna alla radice, dove
+// il ruolo sceglie l'area (#848). Mai una pagina privilegiata come /admin per
+// un utente che non è amministratore (#1097).
+export function loginReturnPath(search = '', fallback = '/'): string {
+    const value = new URLSearchParams(search).get('next');
+    if (!value || !value.startsWith('/') || value.startsWith('//')
+        || /[\\\u0000-\u0020\u007f]/.test(value)
+        || value === '/login' || value.startsWith('/login?') || value.startsWith('/login#')) return fallback;
+    return value;
+}
+
 interface AuthUrlOptions {
     appUrl?: string;
     authBase?: string;

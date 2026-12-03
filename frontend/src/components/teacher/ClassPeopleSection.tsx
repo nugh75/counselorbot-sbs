@@ -27,7 +27,7 @@ export function ClassPeopleSection({
     const { lang } = useI18n();
     const l = (key: TextKey) => classSettingsText(lang, key);
     const local = isLocalAuth();
-    const invitations = useClassInvitations(group.id, group.name, shareLink.webLink);
+    const invitations = useClassInvitations(group.id, group.name, shareLink.webLink, group.owner_username);
     const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
     const copy = async (key: string, text: string) => {

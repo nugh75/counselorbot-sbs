@@ -453,7 +453,12 @@ reindirizzamento permanente, così il ruolo viene risolto a ogni visita. La
 La presentazione offre quattro ingressi illustrati: **Bussola**, **Analisi
 questionari**, **Percorsi guidati**, **Area studente e strumenti**. La Bussola
 consiglia da quale strumento partire e non somministra questionari né produce
-punteggi. Nella home dell'Area studente l'intestazione viene prima del selettore di classe, e le sezioni sono separate da un filetto di 2 px ben visibile e da più spazio. Nell'Area studente la Bussola è una riga piatta come le altre voci del
+punteggi; «Analisi questionari» apre il **taccuino** (`/profilo/taccuino`),
+«Percorsi guidati» la sezione omonima del catalogo (`/profilo#tools-guided`) e
+«Area studente e strumenti» il catalogo (`/profilo#profile-instrument-catalog`);
+il collegamento secondario «Vedi tutte le attività e i percorsi» apre l'Area
+studente (`/profilo`). Non c'è una pagina `/strumenti` condivisa: resta un
+reindirizzamento temporaneo all'area del ruolo. Nella home dell'Area studente l'intestazione viene prima del selettore di classe, e le sezioni sono separate da un filetto di 2 px ben visibile e da più spazio. Nell'Area studente la Bussola è una riga piatta come le altre voci del
 catalogo (senza riquadro), come il collegamento «Cambiamenti» in Il mio profilo.
 Le righe d'ingresso mostrano al passaggio una linea sotto la riga; l'albero degli
 obiettivi è un elenco di righe con rientro, senza riquadri; la scheda «Panoramica»
@@ -739,7 +744,9 @@ una pagina comune degli strumenti separata dall'Area studente: il catalogo
 `/strumenti/<codice>` restano ai loro indirizzi e avviano lo strumento con
 l'esperienza studente; il collegamento «Vai agli strumenti» dopo un invito
 `/gruppo?g=...` apre il catalogo dell'Area studente. Chi non ha effettuato
-l'accesso vede la scheda di accesso e, dopo l'accesso, torna alla pagina richiesta.
+l'accesso vede la scheda di accesso e, dopo l'accesso, torna alla pagina richiesta. La pagina `/login` con ai4auth
+torna alla radice (dove il ruolo sceglie l'area) o al percorso interno `next`,
+mai a una pagina riservata come `/admin`.
 Le pagine raggiungibili da un invito o da un consenso (`/gruppo`, `/consiglio/<codice>`, `/privacy`) hanno lo stesso aspetto piatto delle aree: sezioni separate da un filetto, colori dai token, bottoni da 44 px, finestra dei documenti privacy con la finestra condivisa.
 Sotto la Bussola, **Consigliati per te** propone fino a tre strumenti:
 prima quelli con una chat in pausa, poi quelli indicati dall'ultima Bussola, esclusi
@@ -1630,6 +1637,41 @@ registrazione con password non verifica l’email; per questo l’invito si acce
 solo aprendo il link della classe (serve il codice), non al semplice accesso. Il
 link della classe resta valido anche per chi non è invitato, come prima. Nell’app desktop (fornitore locale) gli
 studenti non hanno email: resta l’abbinamento e la sezione non compare.
+
+**Invito studenti: più indirizzi, copia e modello (#1090–#1093, dicembre 2026).**
+Il campo accetta più indirizzi separati da virgola, **punto e virgola**, spazio o
+a capo; lo stesso indirizzo ripetuto compare una volta sola (confronto senza
+distinzione tra maiuscole e minuscole). L’istruzione sotto il campo e il
+segnaposto lo dicono esplicitamente (#1091). Accanto al link `mailto`, che resta,
+il docente può copiare gli indirizzi in attesa da un campo con pulsante «Copia»
+e copiare il messaggio completo (oggetto e testo) riga per riga, per chi non ha
+un programma di posta configurato (#1090). Un blocco «Modello di email di invito»
+mostra il testo copiabile con i segnaposto già valorizzati — nome della classe e
+nome del docente che invita, oltre al link e all’indirizzo (#1092, #1093) — in
+tutte le lingue dell’interfaccia. Il nome del docente è quello dell’account che
+invia, con il proprietario della classe come ripiego finché l’identità non è
+caricata. Il testo approvato dall’owner è caldo e informale in tutte e sei le
+lingue: saluto, frase di invito con docente e classe, tre passi numerati, firma
+del docente e oggetto «{teacher_name} ti invita nella classe «{class_name}»».
+La variante per co-docenti è identica tranne la frase centrale, che invita a
+collaborare nella classe. I modelli restano nelle stringhe i18n, un unico punto
+da sostituire. Counselorbot continua a non spedire email.
+
+**Accesso dello studente dopo l’invito (#1094, dicembre 2026).** Il link
+`/gruppo?g=CODICE` è l’unico punto d’ingresso: chi non ha una sessione vede la
+scheda di accesso e, dopo l’accesso, torna alla stessa pagina con il codice
+conservato. Lo studente nuovo si registra su ai4auth con l’indirizzo invitato e
+sceglie la password; un account già esistente accede con le proprie credenziali.
+In entrambi i casi la pagina invia il codice a `POST /groups/join`: lo studente
+nuovo con l’email invitata risulta «aggiunto dal docente» (`joined_via=teacher`)
+e l’invito passa ad accettato, mentre un account esistente non invitato entra
+con il codice (`joined_via=web`). Riaprire il link è idempotente: la pagina dice
+che lo studente faceva già parte della classe e non duplica l’iscrizione. Il
+codice resta obbligatorio perché la registrazione con password su ai4auth non
+verifica l’email; per questo l’invito non si accetta al solo accesso. I due casi
+sono coperti dai test HTTP in `backend/tests/test_group_invitations.py`; la
+verifica end-to-end nel browser resta un passo manuale, perché questa sessione
+non avvia browser.
 
 **Dati di prova fuori dai dati reali (#835, novembre 2026).** Gli studenti di prova,
 gli account dimostrativi dell’anteprima admin (`studente.demo`, `docente.demo` e gli

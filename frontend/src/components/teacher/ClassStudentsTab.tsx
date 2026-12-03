@@ -15,12 +15,12 @@ import { ClassShareLinkBlock } from './ClassShareLinkBlock';
 // role badge (#957): real students, pending invitations (teacher), test students.
 // Test students are the teacher's practice notebooks, never members.
 // #1085: the class access link is also shown here, reusing the Overview block.
-export function ClassStudentsTab({ groupId, groupName, groupCode }: { groupId: number; groupName: string; groupCode: string }) {
+export function ClassStudentsTab({ groupId, groupName, groupCode, ownerUsername }: { groupId: number; groupName: string; groupCode: string; ownerUsername?: string }) {
     const { lang } = useI18n();
     const shareLink = useClassShareLink(groupId, groupCode);
     const email = !isLocalAuth(); // no invitations with the local provider (#836)
     const webLink = shareLink.webLink;
-    const invitations = useClassInvitations(groupId, groupName, webLink);
+    const invitations = useClassInvitations(groupId, groupName, webLink, ownerUsername);
     return <>
         <section aria-labelledby="class-access-link-heading" className="space-y-3">
             <h2 id="class-access-link-heading" className="border-b border-line-strong pb-2 text-lg font-semibold text-ink">
