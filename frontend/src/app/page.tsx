@@ -44,6 +44,7 @@ import { practiceNotebookApi } from '@/lib/practice-notebooks-api';
 import { parsePracticeEntry, practiceNotebookChatHref, practiceResultChatHref } from '@/lib/practice-notebooks';
 import { apiFetch, getIdentity, type Identity } from '@/lib/auth';
 import { hasHomeToolEntry, homeLandingHref, instrumentStartHref } from '@/lib/home-entry';
+import { isFirstAccess, resolveAccessDestination } from '@/lib/first-access';
 import { fetchCounselors, getSelectedCounselorId, setSelectedCounselorId, setActiveSessionCounselorId } from '@/lib/counselor';
 import { experiencePrefForInstrument, getExperiencePref, getInputMethodPref, getReasoningPref, getResponseLengthPref, setExperiencePref, setInputMethodPref, setReasoningPref, setResponseLengthPref } from '@/lib/session-prefs';
 import type { ResponseFormat } from '@/lib/chat-preferences';
@@ -374,9 +375,33 @@ function HomeFlow() {
                 setSessionId('');
                 setExperience(null);
                 setReady(true);
-            } else {
+            } else if (params.get('view')) {
                 setSelectedInstrumentId(null);
                 router.replace(homeLandingHref(identity, params, window.location.hash));
+            } else {
+                // Radice nuda: al primo accesso lo studente vede la presentazione,
+                // il docente la sua home, chi arriva da un invito la vista della
+                // classe; i successivi tornano all'area del ruolo (#1095, #848).
+                setSelectedInstrumentId(null);
+                let active = true;
+                void fetchAccountPreferences()
+                    .then((prefs) => {
+                        if (!active) return;
+                        // Dagli accessi successivi in poi il comportamento resta
+                        // quello di #848, parametri e ancora compresi.
+                        if (!isFirstAccess(prefs)) {
+                            router.replace(homeLandingHref(identity, params, window.location.hash));
+                            return;
+                        }
+                        router.replace(resolveAccessDestination(identity, {
+                            firstAccess: true,
+                            search: query,
+                        }).href);
+                    })
+                    .catch(() => {
+                        if (active) router.replace(homeLandingHref(identity, params, window.location.hash));
+                    });
+                return () => { active = false; };
             }
             return;
         }

@@ -1,8 +1,11 @@
 'use client';
 
 import { Suspense, useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { apiFetch, getIdentity, type Identity } from '@/lib/auth';
+import { fetchAccountPreferences } from '@/lib/account-preferences';
+import { saveClassView } from '@/lib/class-view';
+import { isFirstAccess, resolveAccessDestination } from '@/lib/first-access';
 import { SignInCard } from '@/components/home/SignInCard';
 import { useI18n } from '@/lib/i18n-context';
 import { learningText } from '@/lib/i18n-assignment-work';
@@ -58,11 +61,13 @@ const TEXTS = {
 };
 
 interface JoinedGroup {
+    group_id: number;
     name: string;
     already_member?: boolean;
 }
 
 function GroupJoinInner() {
+    const router = useRouter();
     const { lang } = useI18n();
     const texts = TEXTS[lang as keyof typeof TEXTS] ?? TEXTS.en;
     const searchParams = useSearchParams();
@@ -77,6 +82,23 @@ function GroupJoinInner() {
     useEffect(() => {
         if (!code || !identity?.authenticated) return;
         let cancelled = false;
+        const landInClass = async (joined: JoinedGroup) => {
+            try {
+                const prefs = await fetchAccountPreferences();
+                if (cancelled || !isFirstAccess(prefs)) return;
+                const destination = resolveAccessDestination(identity, {
+                    firstAccess: true,
+                    joinedClassId: joined.group_id,
+                });
+                // Solo lo studente cambia pagina: il docente resta sulla conferma
+                // dell'invito e poi sceglie la sua area.
+                if (destination.classView == null) return;
+                await saveClassView(destination.classView);
+                if (!cancelled) router.replace(destination.href);
+            } catch {
+                // La schermata di iscrizione resta disponibile se la vista non si salva.
+            }
+        };
         apiFetch('/api/groups/join', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -85,11 +107,13 @@ function GroupJoinInner() {
             .then(async (res) => {
                 if (!res.ok) throw new Error('join failed');
                 const payload = await res.json() as JoinedGroup;
-                if (!cancelled) setGroup(payload);
+                if (cancelled) return;
+                setGroup(payload);
+                await landInClass(payload);
             })
             .catch(() => { if (!cancelled) setFailed(true); });
         return () => { cancelled = true; };
-    }, [code, identity]);
+    }, [code, identity, router]);
 
     if (identity === undefined) return null;
     if (code && !identity?.authenticated) return <SignInCard returnPath={`/gruppo?g=${encodeURIComponent(code)}`} />;

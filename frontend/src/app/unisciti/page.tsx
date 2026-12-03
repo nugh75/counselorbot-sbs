@@ -8,7 +8,10 @@ import { Callout } from '@/components/ui/Callout';
 import { Card } from '@/components/ui/Card';
 import { Field, Input } from '@/components/ui/Field';
 import { PageHeader } from '@/components/ui/PageHeader';
-import { apiFetch } from '@/lib/auth';
+import { apiFetch, getIdentity } from '@/lib/auth';
+import { fetchAccountPreferences } from '@/lib/account-preferences';
+import { saveClassView } from '@/lib/class-view';
+import { isFirstAccess, resolveAccessDestination } from '@/lib/first-access';
 import { useI18n } from '@/lib/i18n-context';
 import { localPairingText, type LocalPairingTextKey } from '@/lib/i18n-local-pairing';
 import { formatPersonalCode, type PairedStudent, type RecoveredStudent } from '@/lib/local-pairing';
@@ -18,6 +21,7 @@ type SessionResult = {
     pseudonym: string;
     status: 'active' | 'pending';
     personalCode?: string;
+    groupId?: number;
 };
 
 export default function JoinPage() {
@@ -98,7 +102,12 @@ export default function JoinPage() {
                 return;
             }
             const student = await response.json() as PairedStudent;
-            setResult({ pseudonym: student.pseudonym, status: student.status, personalCode: student.personal_code });
+            setResult({
+                pseudonym: student.pseudonym,
+                status: student.status,
+                personalCode: student.personal_code,
+                groupId: student.group_id,
+            });
             setClassKey('');
             setPersonalCode('');
         } catch {
@@ -148,6 +157,29 @@ export default function JoinPage() {
         } catch {
             // Il campo resta selezionabile anche senza permesso degli appunti.
         }
+    };
+
+    // Al primo accesso lo studente appena abbinato arriva alla vista della sua
+    // classe (#1095); gli accessi successivi tornano all'area del ruolo.
+    const continueToArea = async () => {
+        if (!result) return;
+        if (result.groupId != null) {
+            try {
+                const [prefs, identity] = await Promise.all([fetchAccountPreferences(), getIdentity()]);
+                if (identity?.authenticated && isFirstAccess(prefs)) {
+                    const destination = resolveAccessDestination(identity, {
+                        firstAccess: true,
+                        joinedClassId: result.groupId,
+                    });
+                    if (destination.classView != null) await saveClassView(destination.classView);
+                    router.replace(destination.href);
+                    return;
+                }
+            } catch {
+                // Senza la vista di classe resta la destinazione per ruolo.
+            }
+        }
+        router.replace('/');
     };
 
     if (result) {
@@ -200,7 +232,7 @@ export default function JoinPage() {
                     type="button"
                     variant="accent"
                     disabled={Boolean(result.personalCode) && !codeSaved}
-                    onClick={() => active ? router.replace('/') : window.location.reload()}
+                    onClick={() => { if (active) void continueToArea(); else window.location.reload(); }}
                 >
                     {l(active ? 'continue' : 'refresh')}
                 </Button>
