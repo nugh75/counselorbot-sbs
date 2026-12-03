@@ -13,12 +13,12 @@ import { ClassPracticeStudents } from './ClassPracticeStudents';
 // #838: three blocks in this order, each a flat section under a rule with its
 // role badge (#957): real students, pending invitations (teacher), test students.
 // Test students are the teacher's practice notebooks, never members.
-export function ClassStudentsTab({ groupId, groupName, groupCode }: { groupId: number; groupName: string; groupCode: string }) {
+export function ClassStudentsTab({ groupId, groupName, groupCode, ownerUsername }: { groupId: number; groupName: string; groupCode: string; ownerUsername?: string }) {
     const { lang } = useI18n();
     const shareLink = useClassShareLink(groupId, groupCode);
     const email = !isLocalAuth(); // no invitations with the local provider (#836)
     const webLink = shareLink.webLink;
-    const invitations = useClassInvitations(groupId, groupName, webLink);
+    const invitations = useClassInvitations(groupId, groupName, webLink, ownerUsername);
     return <>
         <section aria-labelledby="class-real-students-heading" className="space-y-4">
             <div className="flex flex-wrap items-center gap-2 border-b border-line-strong pb-2">

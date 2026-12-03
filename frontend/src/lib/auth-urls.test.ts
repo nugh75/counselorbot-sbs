@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
-import { createAuthUrls } from './auth-urls.ts';
+import { createAuthUrls, loginReturnPath } from './auth-urls.ts';
 
 const urls = createAuthUrls({
     appUrl: 'https://counselorbot.labform.net/',
@@ -40,6 +40,15 @@ test('accepts only the configured public origin or local development origins', (
     }
     for (const origin of ['http://localhost:3107', 'http://127.0.0.1:3107', 'http://[::1]:3107']) {
         assert.equal(destination(urls.login('/profilo', origin)), `${origin}/profilo`);
+    }
+});
+
+test('the login page returns to the role landing instead of forcing /admin (#1097)', () => {
+    assert.equal(loginReturnPath(''), '/');
+    assert.equal(loginReturnPath('?next=/profilo/taccuino'), '/profilo/taccuino');
+    assert.equal(loginReturnPath('?next=%2Fdocente%3Ftab%3Dclassi'), '/docente?tab=classi');
+    for (const external of ['https://evil.example', '//evil.example', '/\\evil.example', '/\n/evil.example', '/login', '/login?next=/admin']) {
+        assert.equal(loginReturnPath(`?next=${encodeURIComponent(external)}`), '/');
     }
 });
 
