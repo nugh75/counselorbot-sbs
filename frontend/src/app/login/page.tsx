@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import { ai4authLoginUrl, getIdentity, isInstituteAuth, isLocalAuth } from '@/lib/auth';
+import { loginReturnPath } from '@/lib/auth-urls';
 import { useI18n } from '@/lib/i18n-context';
 import { instituteText, type InstituteTextKey } from '@/lib/i18n-institute-auth';
 import { Card } from '@/components/ui/Card';
@@ -45,7 +46,7 @@ export default function LoginPage() {
             return () => { active = false; };
         }
         if (!isLocalAuth()) {
-            window.location.replace(ai4authLoginUrl('/admin'));
+            window.location.replace(ai4authLoginUrl(loginReturnPath(window.location.search)));
             return;
         }
         let active = true;
