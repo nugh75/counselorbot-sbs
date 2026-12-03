@@ -894,7 +894,7 @@ def apply_idea_edge_keys_policy(db) -> bool:
 
 
 def apply_futuro_path_policy(db) -> bool:
-    """Accoda «Pensare il futuro» alla lista del motore, una volta sola.
+    """Accoda «Pensare al futuro» alla lista del motore, una volta sola.
 
     Le installazioni esistenti hanno `skills_engine_instruments` scritto: senza
     questa migrazione il percorso nuovo resterebbe fuori dal motore di skill.
@@ -916,7 +916,7 @@ def apply_futuro_path_policy(db) -> bool:
     db.add(models.Config(
         key=FUTURO_POLICY_MARKER,
         value="applied",
-        description="Migrazione una tantum: «Pensare il futuro» nella lista degli strumenti del motore di skill.",
+        description="Migrazione una tantum: «Pensare al futuro» nella lista degli strumenti del motore di skill.",
     ))
     db.commit()
     return updated

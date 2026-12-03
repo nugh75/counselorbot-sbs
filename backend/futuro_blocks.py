@@ -1,4 +1,4 @@
-"""Blocchi privati del percorso «Pensare il futuro».
+"""Blocchi privati del percorso «Pensare al futuro».
 
 Due passi chiedono al modello un blocco JSON che la persona non vede mai: le
 card dei punti di forza (step 3) e i tre scenari (step 5). Il client li riceve
@@ -58,7 +58,7 @@ _CARDS_DIRECTIVE = (
 
 _SCENARIOS_DIRECTIVE = (
     "[FUTURO FUTURE SCENARIOS] Before the closing marker, append one private block that the "
-    "person never sees. It proposes exactly three possible futures they can choose and edit; "
+    "person never sees. It proposes exactly three possible visions they can choose and edit; "
     "the client shows them.\n"
     "```futuro_scenarios\n"
     '{"scenarios": [{"title": "", "story": "", "steps": [""]}]}\n'

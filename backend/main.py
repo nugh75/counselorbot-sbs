@@ -1530,7 +1530,7 @@ def _run_seed_and_migrations():
         extend_obiettivo_counselors(db)
         extend_futuro_counselors(db)
 
-        # «Pensare il futuro»: lettura descrittiva e note condivise.
+        # «Pensare al futuro»: lettura descrittiva e note condivise.
         from .futuro_notice import ensure_tables as ensure_futuro_notice_tables
         ensure_futuro_notice_tables(db)
 

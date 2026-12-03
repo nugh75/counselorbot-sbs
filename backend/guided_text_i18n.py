@@ -519,7 +519,7 @@ for _lang, _texts in _EVENTO_TEXTS.items():
     GUIDED_TEXT_I18N[_lang].update(_texts)
 
 
-# Pensare il futuro: testi di chiusura del percorso.
+# Pensare al futuro: testi di chiusura del percorso.
 _FUTURO_TEXTS: Dict[str, Dict[str, str]] = {
     "en": {
         "text_futuro_questions_intro": (

@@ -1,4 +1,4 @@
-"""«Pensare il futuro»: percorso a intervista, blocchi privati, obiettivo, notice e note."""
+"""«Pensare al futuro»: percorso a intervista, blocchi privati, obiettivo, notice e note."""
 import json
 from datetime import datetime, timezone
 

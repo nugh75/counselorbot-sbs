@@ -1,4 +1,4 @@
-"""Lettura descrittiva della conversazione «Pensare il futuro» di uno studente.
+"""Lettura descrittiva della conversazione «Pensare al futuro» di uno studente.
 
 Non e' una valutazione: il modello nota cio' che la persona ha detto, con
 citazioni verificate contro le fonti correnti. La lettura e' visibile allo
