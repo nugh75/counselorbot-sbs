@@ -453,7 +453,7 @@ const labels = {
         'Sie haben noch keine Klassen oder Gruppen: Legen Sie unter Gruppen und Klassen eine an, um ein Treffen zu planen.',
         'Du har inga klasser eller grupper än: skapa en under Grupper och klasser för att planera ett möte.',
     ],
-    notebook: ['Taccuino del docente', 'Teacher notebook', 'Cuaderno del docente', 'Carnet de l’enseignant', 'Lehrkräfte-Notizbuch', 'Lärarens anteckningsbok'],
+    notebook: ['Profilo del docente orientatore', 'Career guidance teacher profile', 'Perfil del docente orientador', 'Profil de l’enseignant orienteur', 'Profil der Beratungslehrkraft', 'Profil för läraren som vägledare'],
     // Navigazione secondaria e breadcrumbs (Issue #268)
     breadcrumbsAriaLabel: ['Percorso di navigazione', 'Breadcrumbs', 'Ruta de navegación', 'Fil d’Ariane', 'Navigationspfad', 'Navigeringsstig'],
     quickClassSwitcherAriaLabel: [
@@ -470,7 +470,7 @@ const labels = {
     breadcrumbObiettivi: ['Obiettivi formativi', 'Educational objectives', 'Objetivos formativos', 'Objectifs pédagogiques', 'Lernziele', 'Utbildningsmål'],
     breadcrumbPercorsi: ['Piani operativi', 'Operational plans', 'Planes operativos', 'Plans opérationnels', 'Arbeitspläne', 'Arbetsplaner'],
     breadcrumbProposte: ['Proposte didattiche attive', 'Active didactic proposals', 'Propuestas didácticas activas', 'Propositions didactiques actives', 'Aktive didaktische Vorschläge', 'Aktiva didaktiska förslag'],
-    breadcrumbTaccuino: ['Il mio taccuino', 'My notebook', 'Mi cuaderno', 'Mon carnet', 'Mein Notizbuch', 'Min anteckningsbok'],
+    breadcrumbTaccuino: ['Profilo del docente orientatore', 'Career guidance teacher profile', 'Perfil del docente orientador', 'Profil de l’enseignant orienteur', 'Profil der Beratungslehrkraft', 'Profil för läraren som vägledare'],
     breadcrumbRisorse: ['Risorse didattiche', 'Teaching resources', 'Recursos didácticos', 'Ressources didactiques', 'Lehrmaterialien', 'Läromedel'],
     breadcrumbStrategie: ['Strategie di studio', 'Study strategies', 'Estrategias de estudio', 'Stratégies d’étude', 'Lernstrategien', 'Studiestrategier'],
     breadcrumbMateriali: ['Letture e materiali', 'Readings and materials', 'Lecturas y materiales', 'Lectures et supports', 'Lektüre und Materialien', 'Läsning och material'],
