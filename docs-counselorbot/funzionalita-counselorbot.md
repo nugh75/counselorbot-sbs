@@ -443,7 +443,13 @@ bozza e comportamento non cambiano.
 
 Dopo l'accesso la radice `/` porta all'area del proprio ruolo: docenti, ricercatori
 e amministratori all'**Area docente** (`/docente`), tutti gli altri all'**Area
-studente** (`/profilo`). Lo stesso vale per i vecchi indirizzi `/?view=home`,
+studente** (`/profilo`). Al **primo accesso** (onboarding non ancora concluso,
+`account_preferences.setup_completed` falso) lo studente arriva invece alla
+**Presentazione** `/?view=intro`; chi entra da un link o invito di classe
+(`/gruppo?g=...`, `/unisciti`, invito e-mail) arriva alla vista di **quella
+classe** in `/profilo`, impostata dal selettore di classe. Docenti, ricercatori e
+amministratori restano all'Area docente. Gli accessi successivi non cambiano e un
+`next` esplicito e validato ha sempre la precedenza. Lo stesso vale per i vecchi indirizzi `/?view=home`,
 `/?view=questionnaires` e `/strumenti`: conservano gli altri parametri della query
 e l'eventuale ancora e scelgono l'area in base al ruolo. `/strumenti` non è più un
 reindirizzamento permanente, così il ruolo viene risolto a ogni visita. La
@@ -743,7 +749,9 @@ una pagina comune degli strumenti separata dall'Area studente: il catalogo
 «Attività e percorsi» è solo quello dell'Area studente. Le schede
 `/strumenti/<codice>` restano ai loro indirizzi e avviano lo strumento con
 l'esperienza studente; il collegamento «Vai agli strumenti» dopo un invito
-`/gruppo?g=...` apre il catalogo dell'Area studente. Chi non ha effettuato
+`/gruppo?g=...` apre il catalogo dell'Area studente. Al primo accesso l'invito
+porta direttamente alla vista di quella classe in `/profilo`, senza passare dal
+catalogo. Chi non ha effettuato
 l'accesso vede la scheda di accesso e, dopo l'accesso, torna alla pagina richiesta. La pagina `/login` con ai4auth
 torna alla radice (dove il ruolo sceglie l'area) o al percorso interno `next`,
 mai a una pagina riservata come `/admin`.
