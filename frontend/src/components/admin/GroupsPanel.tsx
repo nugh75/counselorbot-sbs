@@ -20,6 +20,8 @@ import { Button } from '@/components/ui/Button';
 import { EntryLink, EntrySection } from '@/components/ui/EntryList';
 import { ClassAccessRequestsPanel } from '@/components/teacher/ClassAccessRequests';
 
+const OTHER_INSTITUTION = '__other__';
+
 export interface GroupsPanelProps {
     institutionId?: number;
     basePath?: string;
@@ -86,19 +88,30 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessR
         return { text: texts.error, field: null };
     };
 
+    const fixedInstitution = institutionId !== undefined;
+    const selectedInstitution = !fixedInstitution && newInstitutionId && newInstitutionId !== OTHER_INSTITUTION
+        ? institutions.find((row) => String(row.id) === newInstitutionId)
+        : undefined;
+    const freeTextSchool = !fixedInstitution && (institutions.length === 0 || newInstitutionId === OTHER_INSTITUTION);
+
     const create = async () => {
         if (busy || !newName.trim()) return;
         setBusy(true);
         setMessage('');
         try {
+            const createInstitutionId = fixedInstitution ? institutionId : selectedInstitution?.id ?? null;
+            const createSchool = freeTextSchool
+                ? newSchool.trim() || null
+                : selectedInstitution?.name
+                    ?? (fixedInstitution ? institutions.find((row) => row.id === institutionId)?.name ?? null : null);
             const res = await apiFetch('/api/admin/groups', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     name: newName.trim(),
-                    school: newSchool.trim() || null,
+                    school: createSchool,
                     school_level: newLevel || null,
-                    institution_id: institutionId ?? (newInstitutionId ? Number(newInstitutionId) : null),
+                    institution_id: createInstitutionId,
                 }),
             });
             if (!res.ok) {
@@ -168,15 +181,47 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessR
                             </span>
                         )}
                     </label>
-                    <label className="min-w-0 text-xs font-semibold text-ink-muted">
-                        {texts.schoolFieldLabel}
-                        <input
-                            value={newSchool}
-                            onChange={(event) => setNewSchool(event.target.value)}
-                            placeholder={texts.schoolPlaceholder}
-                            className="mt-1 h-control w-full min-w-0 rounded-control border border-line-strong px-4 py-2 text-sm focus:border-brand focus:outline-none"
-                        />
-                    </label>
+                    {(fixedInstitution || institutions.length > 0) && (
+                        <label className="min-w-0 text-xs font-semibold text-ink-muted">
+                            {texts.institutionFieldLabel}
+                            <select
+                                ref={institutionRef}
+                                value={fixedInstitution ? String(institutionId) : newInstitutionId}
+                                disabled={fixedInstitution}
+                                onChange={(event) => setNewInstitutionId(event.target.value)}
+                                title={texts.institutionHint}
+                                aria-label={texts.institutionFieldLabel}
+                                className="mt-1 h-control w-full min-w-0 rounded-control border border-line-strong px-4 py-2 text-sm focus:border-brand focus:outline-none"
+                            >
+                                {fixedInstitution ? (
+                                    institutions.some((row) => row.id === institutionId)
+                                        ? institutions.filter((row) => row.id === institutionId).map((row) => (
+                                            <option key={row.id} value={String(row.id)}>{row.name}</option>
+                                        ))
+                                        : <option value={String(institutionId)}>{texts.institutionFieldLabel}</option>
+                                ) : <>
+                                    <option value="">{texts.institutionNone}</option>
+                                    {institutions.map((institution) => (
+                                        <option key={institution.id} value={String(institution.id)}>
+                                            {institution.name}
+                                        </option>
+                                    ))}
+                                    <option value={OTHER_INSTITUTION}>{texts.institutionOther}</option>
+                                </>}
+                            </select>
+                        </label>
+                    )}
+                    {freeTextSchool && (
+                        <label className="min-w-0 text-xs font-semibold text-ink-muted">
+                            {texts.schoolFieldLabel}
+                            <input
+                                value={newSchool}
+                                onChange={(event) => setNewSchool(event.target.value)}
+                                placeholder={texts.schoolPlaceholder}
+                                className="mt-1 h-control w-full min-w-0 rounded-control border border-line-strong px-4 py-2 text-sm focus:border-brand focus:outline-none"
+                            />
+                        </label>
+                    )}
                     <label className="min-w-0 text-xs font-semibold text-ink-muted">
                         {texts.levelLabel}
                         <select
@@ -191,25 +236,6 @@ export function GroupsPanel({ institutionId, basePath: explicitBasePath, accessR
                             <option value="secondaria">{texts.levelSecondaria}</option>
                             <option value="universita">{texts.levelUniversita}</option>
                             <option value="adulti">{texts.levelAdulti}</option>
-                        </select>
-                    </label>
-                    <label className="min-w-0 text-xs font-semibold text-ink-muted">
-                        {texts.institutionFieldLabel}
-                        <select
-                            ref={institutionRef}
-                            value={newInstitutionId}
-                            disabled={institutionId !== undefined}
-                            onChange={(event) => setNewInstitutionId(event.target.value)}
-                            title={texts.institutionHint}
-                            aria-label={texts.institutionFieldLabel}
-                            className="mt-1 h-control w-full min-w-0 rounded-control border border-line-strong px-4 py-2 text-sm focus:border-brand focus:outline-none"
-                        >
-                            <option value="">{texts.institutionNone}</option>
-                            {institutions.map((institution) => (
-                                <option key={institution.id} value={String(institution.id)}>
-                                    {institution.name}
-                                </option>
-                            ))}
                         </select>
                     </label>
                     {institutionId === undefined && !institutionsLoading && institutions.length === 0 && (

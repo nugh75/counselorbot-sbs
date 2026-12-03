@@ -10,12 +10,17 @@ import { useClassShareLink } from '@/lib/use-class-share-link';
 import { ClassAddStudent, ClassPendingInvitations, useClassInvitations } from './ClassEmailInvitations';
 import { ClassPracticeStudents } from './ClassPracticeStudents';
 import { ClassShareLinkBlock } from './ClassShareLinkBlock';
+import { ClassTeacherColumn } from './ClassTeacherInvitations';
 
-// #838: three blocks in this order, each a flat section under a rule with its
-// role badge (#957): real students, pending invitations (teacher), test students.
+// #838: flat sections under a rule with their role badge (#957): real students,
+// pending invitations (teacher), teachers and tutors, test students.
 // Test students are the teacher's practice notebooks, never members.
 // #1085: the class access link is also shown here, reusing the Overview block.
-export function ClassStudentsTab({ groupId, groupName, groupCode, ownerUsername }: { groupId: number; groupName: string; groupCode: string; ownerUsername?: string }) {
+// #1084: teacher invitations reuse the Overview teacher column.
+export function ClassStudentsTab({ groupId, groupName, groupCode, ownerUsername, canManage, isTutor }: {
+    groupId: number; groupName: string; groupCode: string; ownerUsername?: string;
+    canManage: boolean; isTutor: boolean;
+}) {
     const { lang } = useI18n();
     const shareLink = useClassShareLink(groupId, groupCode);
     const email = !isLocalAuth(); // no invitations with the local provider (#836)
@@ -37,6 +42,18 @@ export function ClassStudentsTab({ groupId, groupName, groupCode, ownerUsername 
             <PlanStudentsPanel base={`/api/admin/groups/${groupId}`} withNotes goalGroupId={groupId} />
         </section>
         {email && <ClassPendingInvitations webLink={webLink} state={invitations} />}
+        <section aria-labelledby="class-teachers-heading" className="space-y-4">
+            <ClassTeacherColumn
+                groupId={groupId}
+                groupName={groupName}
+                ownerUsername={ownerUsername ?? ''}
+                webLink={webLink}
+                canManage={canManage}
+                canInvite={canManage && email}
+                isTutor={isTutor}
+                headingId="class-teachers-heading"
+            />
+        </section>
         <ClassPracticeStudents groupId={groupId} />
     </>;
 }
