@@ -77,6 +77,35 @@ def test_invited_email_opening_class_link_is_enrolled_and_invitation_accepted(ap
     assert client.get(f"/admin/groups/{group.id}/invitations").json() == []
 
 
+def test_new_student_and_existing_account_reach_the_class_from_the_same_link(api):
+    """#1094: from the invite link, a new account and an existing one both enroll.
+
+    The link is the same /gruppo?g=CODE page; after sign-in or sign-up it posts
+    the code. A new account with the invited email is credited to the teacher; an
+    existing account that opens the link joins by code. Reopening the link is
+    idempotent and never duplicates the membership.
+    """
+    client, db, identity, group = api
+    client.post(f"/admin/groups/{group.id}/invitations", json={"email": "new@example.test"})
+
+    # New student: signs up with the invited email, then opens the class link.
+    _as_student(identity, "new-student", "new@example.test")
+    first = client.post("/groups/join", json={"code": group.code})
+    assert first.status_code == 200 and first.json()["already_member"] is False
+    membership = db.query(models.GroupMembership).filter_by(group_id=group.id, username="new-student").one()
+    assert membership.joined_via == "teacher"
+    again = client.post("/groups/join", json={"code": group.code})
+    assert again.status_code == 200 and again.json()["already_member"] is True
+
+    # Existing account: already signed up, opens the same link, joins by code.
+    _as_student(identity, "existing-student", "existing@example.test")
+    existing = client.post("/groups/join", json={"code": group.code})
+    assert existing.status_code == 200 and existing.json()["already_member"] is False
+    membership = db.query(models.GroupMembership).filter_by(group_id=group.id, username="existing-student").one()
+    assert membership.joined_via == "web"
+    assert db.query(models.GroupMembership).filter_by(group_id=group.id).count() == 2
+
+
 def test_invitation_for_another_class_is_not_accepted(api):
     client, db, identity, group = api
     other = models.StudentGroup(name="Other", code="SYN-836-OTH", owner_username="teacher")
