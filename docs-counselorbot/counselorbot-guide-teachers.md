@@ -87,7 +87,10 @@ the owner copies the class code or link and invites students by email; next to i
 the owner, co-teachers and tutors are listed with their role. One form accepts
 several email addresses, separated by commas, semicolons, spaces or line breaks;
 the message opens in your own mail app with subject and text ready in the
-interface language, and the invitation is then marked as sent. Beside it, a
+interface language, and the invitation is then marked as sent. The message is
+warm and personal: it greets the person, names the class and the inviting
+teacher, lists the three steps to join and ends with your name; the co-teacher
+version differs only in inviting collaboration in the class. Beside it, a
 copyable invitation template names the class and the inviting teacher, and the
 pending addresses plus each message can be copied for teachers whose mail app is
 not configured. Pending invitations can be sent again or

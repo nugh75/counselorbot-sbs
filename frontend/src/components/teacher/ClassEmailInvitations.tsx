@@ -77,10 +77,10 @@ export function useClassInvitations(groupId: number, groupName: string, webLink:
         return () => { active = false; };
     }, [base]);
 
-    const subject = fillTemplate(l('invitationMailSubject'), { class: groupName });
+    const subject = fillTemplate(l('invitationMailSubject'), { class_name: groupName });
     const body = (to: string | readonly string[]) => fillTemplate(l('invitationMailBody'), {
-        class: groupName,
-        teacher: teacherName,
+        class_name: groupName,
+        teacher_name: teacherName,
         email: typeof to === 'string' ? to : to.join(', '),
         link: webLink,
     });
