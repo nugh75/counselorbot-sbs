@@ -1,4 +1,4 @@
-# «Pensare il futuro» (FUTURO)
+# «Pensare al futuro» (FUTURO)
 
 Percorso guidato a intervista per studente e docente, che sostituisce il
 vecchio documento interno del consiglio di classe (rimosso con #1053). Tono
@@ -103,7 +103,7 @@ e restituisce 409. Le tabelle `futuro_notices` (una riga per blocco) e
 - **Lettura condivisa.** `FuturoNoticePanel` mostra stato, sezioni, citazioni
   verificate, spunti per il colloquio e note; la generazione segue i chunk
   pendenti come il Noticing. Studente: nella pagina Compilazioni, sotto i
-  risultati di una sessione FUTURO. Docente: scheda «Pensare il futuro» nella
+  risultati di una sessione FUTURO. Docente: scheda «Pensare al futuro» nella
   pagina classe, con l'elenco studenti e lo stesso pannello. Le note mostrano
   autore, ruolo e data e sono append-only.
 - **Testi.** Le stringhe dell'interfaccia vivono in

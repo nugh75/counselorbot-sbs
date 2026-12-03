@@ -218,9 +218,9 @@ export const QUESTIONNAIRES: Record<QuestionnaireType, QuestionnaireConfig> = {
     },
     FUTURO: {
         id: 'FUTURO',
-        name: 'Pensare il futuro',
-        fullName: 'Pensare il futuro',
-        description: 'Percorso guidato per riflettere su come guardi il futuro: ciò che ti accende, il tuo sguardo, i punti di forza, il mondo che vorresti, tre futuri possibili e un primo passo',
+        name: 'Pensare al futuro',
+        fullName: 'Pensare al futuro',
+        description: 'Percorso guidato per riflettere su come guardi il futuro: ciò che ti accende, il tuo sguardo, i punti di forza, il mondo che vorresti, tre possibili visioni e un primo passo',
         factorPrefix: [],
         factors: [],
         invertedFactors: [],

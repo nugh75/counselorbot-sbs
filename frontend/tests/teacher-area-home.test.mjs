@@ -69,9 +69,9 @@ async function prepare(page, { lang = 'it', teacher = true, researcher = false }
     assert.equal(await page.locator('a[href="/?start=OBIETTIVO_DOCENZA"]').count(), 1);
     // Ricerca: solo somministrazioni
     assert.equal(await page.locator('[data-testid="teacher-research-section"] a').count(), 1);
-    // Il mio profilo: Taccuino, sotto Provare
+    // Il mio profilo: Profilo del docente orientatore, sotto Provare
     await page.locator('[data-testid="teacher-profile-notebook-section"]').waitFor();
-    const notebookLink = page.getByRole('link', { name: 'Taccuino del docente', exact: true });
+    const notebookLink = page.getByRole('link', { name: 'Profilo del docente orientatore', exact: true });
     assert.equal(await notebookLink.getAttribute('href'), '/docente/taccuino');
     const tryBox = await tryTools.boundingBox();
     const notebookBox = await notebookLink.boundingBox();
@@ -87,10 +87,10 @@ async function prepare(page, { lang = 'it', teacher = true, researcher = false }
     // S16: the home is an entry point and never mounts the notebook form.
     assert.equal(await page.locator('[data-teacher-notebook]').count(), 0);
     assert.equal(await page.getByLabel('Discipline insegnate').count(), 0);
-    assert.equal(await page.getByRole('link', { name: 'Taccuino del docente', exact: true }).getAttribute('href'), '/docente/taccuino');
+    assert.equal(await page.getByRole('link', { name: 'Profilo del docente orientatore', exact: true }).getAttribute('href'), '/docente/taccuino');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
-    // Attivazione con click del link del Taccuino del docente
+    // Attivazione con click del link del Profilo del docente orientatore
     await page.locator('[data-testid="teacher-profile-notebook-section"] a').first().click();
     await page.waitForURL(`${origin}/docente/taccuino`);
     await page.locator('[data-teacher-notebook]').waitFor();

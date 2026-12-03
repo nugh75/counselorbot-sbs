@@ -60,7 +60,7 @@ These guided conversations are different from adding a dated event to your calen
 
 ## Thinking about the future
 
-**Pensare il futuro / Thinking about the future (FUTURO)** is a seven-step
+**Pensare al futuro / Thinking about the future (FUTURO)** is a seven-step
 conversation: the agreement, what lights you up, how you look at the future,
 whether you recognise yourself, the world you would like, three possible futures
 and one first step. There are no scores, labels or diagnoses, and every choice is

@@ -138,13 +138,13 @@ test('il docente crea, modifica, archivia, ripristina ed elimina i taccuini di p
     const { errors, requests, store } = await prepare(page);
     page.on('dialog', dialog => dialog.accept());
     await page.goto(`${origin}/docente/taccuini-prova`, { waitUntil: 'networkidle' });
-    await page.getByRole('heading', { level: 1, name: 'Taccuini di prova' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Profili studenti di prova' }).waitFor();
     const giulia = page.getByRole('link', { name: 'Giulia, 3ª liceo' });
     assert.equal(await giulia.getAttribute('href'), '/docente/taccuini-prova/1');
     assert.ok(await page.getByText('Ansia da verifica').isVisible());
     await giulia.getByText('Nessun profilo', { exact: true }).waitFor();
 
-    await page.getByRole('button', { name: 'Nuovo studente di prova' }).click();
+    await page.getByRole('button', { name: 'Nuovo profilo studente di prova' }).click();
     await page.getByLabel('Nome dello studente immaginario').fill('  Marco, adulto in formazione ');
     await page.locator('#practice-notebook-strengths').fill('Curioso');
     await page.getByRole('button', { name: 'Salva', exact: true }).click();
@@ -161,12 +161,12 @@ test('il docente crea, modifica, archivia, ripristina ed elimina i taccuini di p
     await page.getByRole('button', { name: 'Salva', exact: true }).click();
     await marco.getByRole('heading', { name: 'Marco B.' }).waitFor();
 
-    await marco.getByRole('button', { name: 'Archivia questo studente di prova' }).click();
+    await marco.getByRole('button', { name: 'Archivia questo profilo studente di prova' }).click();
     await page.waitForURL('**/docente/taccuini-prova');
     await page.getByRole('heading', { name: 'Archiviati (1)' }).waitFor();
     await page.getByRole('link', { name: 'Marco B.' }).click();
     await marco.getByRole('button', { name: 'Ripristina' }).click();
-    await marco.getByRole('button', { name: 'Archivia questo studente di prova' }).click();
+    await marco.getByRole('button', { name: 'Archivia questo profilo studente di prova' }).click();
     await page.waitForURL('**/docente/taccuini-prova');
     await page.getByRole('link', { name: 'Marco B.' }).click();
     await marco.getByRole('button', { name: 'Elimina' }).click();
@@ -562,7 +562,7 @@ test('strumento senza punteggi: il docente crea uno studente di prova e la chat 
     await page.goto(`${origin}/?start=SAVICKAS`, { waitUntil: 'domcontentloaded' });
     const student = page.locator('[data-practice-student]');
     await student.getByRole('combobox').selectOption('new');
-    await student.getByRole('textbox', { name: 'Nome dello studente di prova' }).fill('Marta, quarta');
+    await student.getByRole('textbox', { name: 'Nome del profilo studente di prova' }).fill('Marta, quarta');
     await student.getByRole('button', { name: 'Crea' }).click();
     await page.getByRole('button', { name: /Inizia come «Marta, quarta»/ }).waitFor();
     const created = requests.find(r => r.method === 'POST' && r.path === '/api/teacher/practice-notebooks');

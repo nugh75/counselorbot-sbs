@@ -12,9 +12,9 @@ This guide describes how teachers, researchers, and administrators use the
 CounselorBot platform. It covers the **platform's operation**, not the theory of
 strategic competences (for that, consult the "Strategic Competences" knowledge base).
 
-## Teacher notebook
+## Career guidance teacher profile
 
-Open **Teacher notebook** from `/docente` for its dedicated page
+Open the **career guidance teacher profile** from `/docente` for its dedicated page
 `/docente/taccuino`, also available directly and after refresh. The header arrow
 returns to the Teacher area; the existing draft guard protects this exit.
 The home contains an entry rather than the form. The student notebook stays
@@ -141,9 +141,9 @@ second look and what to try next time, followed by a final summary. The person
 reviews, edits and explicitly saves the resulting Timeline milestone draft. This is distinct
 from adding an event to the personal calendar or sharing a teacher-assignment response.
 
-## «Pensare il futuro» (FUTURO)
+## «Pensare al futuro» (FUTURO)
 
-**FUTURO — Pensare il futuro / Thinking about the future** is the guided path
+**FUTURO — Pensare al futuro / Thinking about the future** is the guided path
 that replaces the old orientation recommendation. It is a maieutic conversation in
 seven steps: agreement, what lights me up, how I look at the future, do I recognise
 myself?, the world I would like, three possible futures and a first step. There are
@@ -156,7 +156,7 @@ narrative scenarios; the person chooses and edits them. At step 6 the chat
 **proposes** saving the first step as a personal goal, but nothing is written
 without the person's explicit action. The descriptive reading «Come pensa il
 futuro» is visible to the student and to the class teachers, with verified quotes;
-both can add append-only notes. In the class page the «Pensare il futuro» tab opens the
+both can add append-only notes. In the class page the «Pensare al futuro» tab opens the
 student list: open a student to read the notice and add notes. The student finds the same notice under Completed
 questionnaires when a FUTURO session is selected. See
 `docs/operations/pensare-il-futuro.md`.

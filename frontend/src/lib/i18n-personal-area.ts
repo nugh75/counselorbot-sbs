@@ -29,7 +29,7 @@ const names = {
     obiettivi: ['Obiettivi', 'Goals', 'Objetivos', 'Objectifs', 'Ziele', 'Mål'],
     azioni: ['Azioni', 'Actions', 'Acciones', 'Actions', 'Aktionen', 'Åtgärder'],
     timeline: ['Linea del tempo', 'Timeline', 'Línea del tiempo', 'Ligne du temps', 'Zeitleiste', 'Tidslinje'],
-    taccuino: ['Taccuino', 'Notebook', 'Cuaderno', 'Carnet', 'Notizbuch', 'Anteckningsbok'],
+    taccuino: ['Il mio taccuino (studente)', 'My notebook (student)', 'Mi cuaderno (estudiante)', 'Mon carnet (élève)', 'Mein Notizbuch (Lernende/r)', 'Min anteckningsbok (elev)'],
     cambiamenti: ['Cambiamenti', 'Changes', 'Cambios', 'Changements', 'Veränderungen', 'Förändringar'],
     compilazioni: ['Risultati e conversazioni', 'Results and conversations', 'Resultados y conversaciones', 'Résultats et conversations', 'Ergebnisse und Gespräche', 'Resultat och samtal'],
     pqbl: ['Studiare da un PDF', 'Study from a PDF', 'Estudiar con un PDF', 'Étudier à partir d’un PDF', 'Mit einem PDF lernen', 'Studera med en PDF'],

@@ -348,7 +348,7 @@ La lingua tedesca riprende la traduzione pubblicata della Short Form tedesca
 (CC BY 4.0, Roemer, Lewis & Rounds 2023); italiano, spagnolo, francese e svedese
 sono **traduzioni CounselorBot da validare**. Lo strumento non ha chat guidata
 in questo lotto; i punteggi sono disponibili con le API standard degli strumenti
-per lo step «Mi riconosco?» di «Pensare il futuro».
+per lo step «Mi riconosco?» di «Pensare al futuro».
 
 Crediti richiesti dalla O*NET Tools Developer License: “This page includes
 information from the O*NET Career Exploration Tools by the U.S. Department of
@@ -359,9 +359,9 @@ information. USDOL/ETA has not approved, endorsed, or tested these
 modifications.” Fonte: O*NET Interest Profiler Short Form (v1),
 https://www.onetcenter.org/IPSF.html.
 
-**«Pensare il futuro» (FUTURO).** È il percorso guidato di orientamento
+**«Pensare al futuro» (FUTURO).** È il percorso guidato di orientamento
 formativo. Sette passi maieutici — patto, cosa mi accende,
-come guardo il futuro, mi riconosco?, il mondo che vorrei, tre futuri possibili,
+come guardo il futuro, mi riconosco?, il mondo che vorrei, tre possibili visioni,
 un primo passo — in sei lingue, senza voti, etichette o diagnosi e con scelte
 reversibili. L'età e la scuola, se la persona le indica nel patto, calibrano il
 linguaggio; i risultati dei questionari restano contesto implicito e non vengono
@@ -377,7 +377,7 @@ selezionabili da tastiera (il tipo reale/affine/opposto/distrattore non compare
 mai), gli scenari si scelgono o si modificano prima dell'invio, la bozza di
 obiettivo si salva solo con «Salva come obiettivo». La lettura compare nella
 pagina Compilazioni dello studente per le sessioni FUTURO e nella scheda
-docente «Pensare il futuro» della pagina classe. Dettagli, blocchi strutturati,
+docente «Pensare al futuro» della pagina classe. Dettagli, blocchi strutturati,
 API e autorizzazioni in
 `docs/operations/pensare-il-futuro.md`.
 
@@ -660,7 +660,7 @@ docente, schede della classe e pannelli admin; restano fuori solo gli avvisi che
 azioni o campi (conferma di revoca dispositivo, schede di accesso agli strumenti, banner di
 anteprima del ruolo). I campi admin e la ricerca del Profilo non tolgono più il contorno di
 focus (resta l'anello globale). I titoli del forum sono `text-lg font-semibold`, quello
-dei taccuini di prova `text-lg`; descrizioni e aiuti di taccuini, chat e repertorio di
+dei profili studenti di prova `text-lg`; descrizioni e aiuti di taccuini, chat e repertorio di
 prova sono `text-sm`. Nessun cambio di comportamento.
 
 **Orientamento del docente e Catalogo obiettivi piatti (#870).** `/docente/orientamento`
@@ -694,18 +694,18 @@ rifiuta un ciclo, compare il messaggio dedicato.
 
 **Destinatari nel Catalogo obiettivi (#904).** `POST /teacher/goal-catalog` accetta il
 `session_id` di una chat `OBIETTIVO_DOCENZA` del docente (404 se non è sua) e copia nella tabella
-`goal_catalog_targets` (creata all'avvio) le classi, gli studenti e gli studenti di prova dello
+`goal_catalog_targets` (creata all'avvio) le classi, gli studenti e i profili studenti di prova dello
 snapshot, riverificati in quel momento. Le risposte per l'autore o un amministratore portano
 `targets` e una nota leggibile `target_note`; le altre risposte e `/user/goal-catalog` no.
 
-**Obiettivi destinati in classe, studente e studente di prova (#905).** Un blocco di sola lettura
+**Obiettivi destinati in classe, studente e profilo studente di prova (#905).** Un blocco di sola lettura
 «Obiettivi scritti per …» mostra le proposte del catalogo (non archiviate) destinate a quella
 classe (scheda Panoramica della classe), a quello studente (scheda dello studente aperta in
-«Partecipanti e risultati») o a quello studente di prova (`/docente/taccuini-prova/[id]`), con
+«Partecipanti e risultati») o a quel profilo studente di prova (`/docente/taccuini-prova/[id]`), con
 titolo, stato e descrizione e il link al catalogo. Legge `GET /teacher/goal-catalog/targeted`
 (`group_id`, `group_id`+`username` o `practice_notebook_id`): solo le proposte dell'autore (un
-amministratore vede tutte), classe visibile al docente, studente di prova suo. Gli altri docenti
-della classe vedono un elenco vuoto, gli studenti nulla. Le chat di prova di uno studente di prova
+amministratore vede tutte), classe visibile al docente, profilo studente di prova suo. Gli altri docenti
+della classe vedono un elenco vuoto, gli studenti nulla. Le chat di prova di un profilo studente di prova
 ricevono nel blocco `[PROFILE]` un riquadro `[TARGETED GOALS]` (in inglese, al massimo cinque
 obiettivi: titolo, descrizione, criteri) così il docente può simulare l'obiettivo. Corretto anche
 un difetto: nelle chat di prova il taccuino dello studente simulato non entrava nel prompt, perché
@@ -725,7 +725,7 @@ professionali, obiettivo di docenza, idea), con colori chiari e scuri tramite le
 variabili `--i-*`. Gli strumenti dinamici o sconosciuti ricadono su un’illustrazione SVG
 della categoria (questionario o percorso). Dal #934 anche ogni voce dell’Area personale
 e dell’Area docenti (elenco e intestazione della pagina) ha un’illustrazione SVG nello
-stesso stile: classi, obiettivi, piani, taccuino, libreria, studenti di prova, ecc.
+stesso stile: classi, obiettivi, piani, taccuino, libreria, profili studenti di prova, ecc.
 Nessuna voce d’area usa più immagini PNG. Sono decorative (`aria-hidden`) e non cambiano ancora alcuna pagina: le
 usano le schede successive della mappa #861. Nell'Area studente
 viene prima la Bussola, poi le analisi dei questionari, i percorsi guidati e l'Area
@@ -997,8 +997,8 @@ Markdown, composer, impostazioni, audio, checklist) è in
 `docs/operations/chat-ux-standard.md` (#660).
 
 **Audit delle altre chat (#659).** Sandbox admin, chat dei piani operativi e
-chat dei taccuini di prova sono la chat guidata e seguono già lo standard. Le
-differenze rimaste sono nelle trascrizioni di sola lettura (taccuini di prova,
+chat dei profili studenti di prova sono la chat guidata e seguono già lo standard. Le
+differenze rimaste sono nelle trascrizioni di sola lettura (profili studenti di prova,
 revisione delle attività dei piani); il workspace OpenCode è stato eliminato
 invece di essere allineato. Il dettaglio
 e l’ordine degli interventi sono in `docs/audits/2026-10-29-chat-ux-remaining-surfaces.md`.
@@ -1034,7 +1034,7 @@ o letture solo quando lo studente le chiede o servono alla domanda. Il formato
 scelto in chat resta valido.
 
 Le pagine `/bussola` e `/assistente`, con il selettore del taccuino nel contesto,
-il taccuino di prova, il richiamo all’abbonamento ChatGPT e il campo del
+il profilo studente di prova, il richiamo all’abbonamento ChatGPT e il campo del
 diagramma, usano i token semantici e le primitive `Card`, `PageHeader` e
 `Callout` (audit UI 2026-10-30, zona 2): spaziature su griglia di 8, due soli
 pesi, niente maiuscolo né cerchi decorativi, controlli alti almeno 44px. Testi,
@@ -1479,7 +1479,7 @@ prompt salvati: `docs/operations/qpcc-factor-alignment.md`.
   fisso di risposte; una risposta interrotta non fa avanzare.
 - **Obiettivi per la mia classe** (`OBIETTIVO_DOCENZA`): variante raggiungibile direttamente
   dall’hero card prominente di **Progettazione didattica** in `/docente`, basata sulle classi selezionate
-  e sul Taccuino del docente. Stesso percorso, con le fasi rivolte ai destinatari: *Cosa vuoi che
+  e sul Profilo del docente orientatore. Stesso percorso, con le fasi rivolte ai destinatari: *Cosa vuoi che
   imparino*, *Rendiamo l'obiettivo preciso*, *Come ci arriveranno* (attività allineate all'obiettivo),
   *Come verificherai che ci sono riusciti* (prova e criterio), *L'obiettivo finale*, in cui il soggetto
   sono gli studenti; l’obiettivo progettato si collega al Catalogo obiettivi e ai Piani operativi
@@ -1494,15 +1494,15 @@ prompt salvati: `docs/operations/qpcc-factor-alignment.md`.
   Prova o Nessuno, o se l'amministrazione spegne la componente profilo; descrizione e metodologie
   sono contesto, non istruzioni né prove di difficoltà, e le note sui singoli partecipanti non entrano.
   Prima della chat il docente sceglie **per chi è l'obiettivo**: una o più classi, studenti delle sue
-  classi (scelti classe per classe) e suoi studenti di prova, anche insieme; serve almeno un destinatario.
-  Questa chat non offre più la scelta «studente di prova / i miei dati» né «Prova» tra i taccuini delle
-  Opzioni: parla sempre dal taccuino del docente. Studenti e studenti di prova restano legati alla
+  classi (scelti classe per classe) e suoi profili studenti di prova, anche insieme; serve almeno un destinatario.
+  Questa chat non offre più la scelta «profilo studente di prova / i miei dati» né «Prova» tra i taccuini delle
+  Opzioni: parla sempre dal taccuino del docente. Studenti e profili studenti di prova restano legati alla
   conversazione (snapshot della chat sospesa) e a ogni salvataggio, cioè dopo ogni turno, il server tiene
-  solo gli studenti ancora iscritti a una classe attiva propria o condivisa e gli studenti di prova attivi
+  solo gli studenti ancora iscritti a una classe attiva propria o condivisa e i profili studenti di prova attivi
   del docente. Nel prompt entrano solo le classi, come prima.
   Alla fine «Salva» mette la bozza direttamente nel **Catalogo obiettivi** del docente (`/docente/catalogo-obiettivi`)
   come proposta in bozza, non più tra gli obiettivi personali (#904): titolo, descrizione (motivazione), criteri e
-  suggerimenti (riflessione); niente data di revisione. I destinatari della chat (classi, studenti, studenti di prova),
+  suggerimenti (riflessione); niente data di revisione. I destinatari della chat (classi, studenti, profili studenti di prova),
   riverificati al salvataggio, finiscono nella tabella riservata `goal_catalog_targets` e compaiono come nota
   «Scritto per: …» sotto la bozza salvata e nell'elenco del catalogo. La nota la vede solo l'autore (o un
   amministratore): gli altri docenti e il catalogo degli studenti (`/user/goal-catalog`) non la ricevono mai, e le
@@ -1585,7 +1585,7 @@ testi: nella scheda **Impostazioni della conversazione** prima di avviare e nel
 menu Opzioni **dentro** la chat guidata; offre **Taccuino nel contesto**
 (predefinito, studente, docente, prova, nessuno): quale taccuino entra nel contesto della
 chat per quello strumento. Il default resta quello storico
-— Taccuino del docente per Obiettivi per la mia classe, Taccuino dello studente per
+— Profilo del docente orientatore per Obiettivi per la mia classe, Taccuino dello studente per
 tutti gli altri strumenti — e «predefinito» non invia nulla al server. La scelta
 vale per il solo browser in uso, sopravvive alla chiusura e alla ripresa di una
 sessione congelata, ed è riverificata a ogni turno dal server: senza uno di questi
@@ -1593,7 +1593,7 @@ ruoli vale sempre il default. Con «studente» o «nessuno» le classi della cha
 docenza restano fuori dal contesto; con «nessuno» la chat resta valida ma senza
 taccuini.
 
-Con «prova» il docente sceglie sotto il selettore uno dei suoi **Taccuini di prova**
+Con «prova» il docente sceglie sotto il selettore uno dei suoi **Profili studenti di prova**
 (studenti immaginari creati in `/docente/taccuini-prova`) e vive la chat guidata dal
 lato dello studente per allenarsi a guidarla prima delle sessioni reali. Vale per tutti
 gli strumenti guidati e per la Bussola, dove le Opzioni offrono solo «predefinito» e
@@ -1610,13 +1610,13 @@ come il benvenuto, arriva al modello come una breve riga neutra invece che vuoto
 i modelli più deboli non continuano così il prompt al posto dello studente. Il
 server accetta solo un taccuino del docente stesso e non archiviato, riverificando il
 ruolo a ogni turno: un taccuino archiviato o eliminato non viene sostituito da dati
-reali, il contesto resta senza taccuino. Uno studente non può usare taccuini di prova.
+reali, il contesto resta senza taccuino. Uno studente non può usare profili studenti di prova.
 
 **Gestione della classe in tre blocchi (#838, novembre 2026).** Nella scheda
 «Partecipanti e risultati» della classe i blocchi sono, in ordine: studenti reali
 (con il campo «Aggiungi studente per email», tinta studente), inviti in attesa (tinta
-crema del docente) e studenti di prova (tinta celestina, con badge «Studente di
-prova»). Gli studenti di prova sono i taccuini di prova del docente collegati alla
+crema del docente) e profili studenti di prova (tinta celestina, con badge «Profilo studente di
+prova»). I profili studenti di prova sono i profili del docente collegati alla
 classe: non sono iscritti e non entrano in nessun conteggio. Nessuna classe di prova
 separata; un docente non ha campi nuovi, solo nome e profili salvati. Si tingono solo
 card e badge, in tema chiaro e scuro.
@@ -1673,7 +1673,7 @@ sono coperti dai test HTTP in `backend/tests/test_group_invitations.py`; la
 verifica end-to-end nel browser resta un passo manuale, perché questa sessione
 non avvia browser.
 
-**Dati di prova fuori dai dati reali (#835, novembre 2026).** Gli studenti di prova,
+**Dati di prova fuori dai dati reali (#835, novembre 2026).** I profili studenti di prova,
 gli account dimostrativi dell’anteprima admin (`studente.demo`, `docente.demo` e gli
 altri) e l’account del docente proprietario non contano come studenti della classe:
 restano fuori dal numero di iscritti, dagli elenchi studenti della classe e del
@@ -1686,27 +1686,27 @@ punteggi (SAVICKAS, percorsi evento, Obiettivo, IDEA) non crea più un risultato
 vuoto sull’account del docente. Le righe già esistenti restano nel database e sono
 escluse in lettura.
 
-**Studente di prova negli strumenti senza punteggi (#837, novembre 2026).** Prima di
+**Profilo studente di prova negli strumenti senza punteggi (#837, novembre 2026).** Prima di
 una chat guidata senza punteggi (SAVICKAS, percorsi evento, Obiettivo, IDEA) il docente
 vede la stessa schermata di scelta dei questionari con punteggi: in alto il selettore
-**Studente simulato** con i suoi taccuini di prova e la voce **Nuovo studente di
+**Studente simulato** con i suoi profili studenti di prova e la voce **Nuovo profilo studente di
 prova…**, che chiede solo il nome e lo crea subito (il profilo si completa poi nella
 Palestra); sotto due schede, **Inizia come «nome»** (celestino, badge «Prova») e
-**Inizia con i miei dati** (crema), poi **Continua**. Con lo studente di prova la chat
-usa il suo taccuino come profilo, che per questi strumenti parte vuoto, e la
-conversazione si ritrova sotto quel taccuino, non sull’account del docente; con i
-propri dati la chat parte come prima, anche se nel browser era rimasto un taccuino di
+**Inizia con i miei dati** (crema), poi **Continua**. Con il profilo studente di prova la chat
+usa il suo profilo, che per questi strumenti parte vuoto, e la
+conversazione si ritrova sotto quel profilo, non sull’account del docente; con i
+propri dati la chat parte come prima, anche se nel browser era rimasto un profilo studente di
 prova. Gli studenti vedono il percorso di sempre, senza la schermata; la ripresa di una
 sessione già avviata non la ripropone.
 
-Sotto ogni taccuino di prova, **Profili nei questionari** permette di creare,
+Sotto ogni profilo studente di prova, **Profili nei questionari** permette di creare,
 generare, modificare ed eliminare profili fittizi QSA, QSAr, ZTPI, QPCS, QPCC e
 QAP. Il pulsante **Salva**, con icona di salvataggio, persiste i punteggi sia
 in creazione sia in modifica, senza aprire un questionario o avviare la chat;
 generazione e modifiche restano bozze fino al salvataggio. Un errore conserva la
 bozza per riprovare. I profili salvati restano disponibili dopo la ricarica.
 **Avvia chat guidata** sul profilo rilegge i punteggi salvati e apre il percorso
-dello strumento con quel taccuino di prova già selezionato, passando per counselor
+dello strumento con quel profilo studente di prova già selezionato, passando per counselor
 e impostazioni correnti. Ogni avvio crea una nuova sessione, senza duplicare il
 profilo né creare una Compilazione reale. Turni e snapshot conservano
 `notebook_context="practice"` e `practice_notebook_id`; la ripresa usa il contesto
@@ -1714,12 +1714,12 @@ dello snapshot anche se nel browser è stata scelta un’altra prova. Un link a 
 profilo assente, altrui, archiviato o di uno strumento diverso non avvia la chat.
 Gli strumenti senza punteggi (Savickas, Evento di studio, Evento professionale,
 Obiettivo studio, Idea) si avviano con `/?start=<id>&practice_notebook_id=<n>`, senza
-profilo: stessi controlli (docente, taccuino proprio), la chat gira sul taccuino di
+profilo: stessi controlli (docente, taccuino proprio), la chat gira sul profilo studente di
 prova e non salva nulla sull'account del docente. I questionari a punteggi richiedono
 ancora un profilo valido.
 Anche la modifica di un profilo QPCC richiede i dieci fattori canonici con stanine
 intere 1–9: profili legacy, incompleti o misti vengono rifiutati senza salvare.
-Al termine della chat guidata (sia reale sia su taccuino di prova), la schermata finale di completamento è lineare e priva di scelte dispersive: mostra l’avvenuto completamento con il riepilogo testuale della sintesi emersa e offre due sole azioni chiare: il download diretto del report PDF completo (che scarica il documento e riporta alla pagina principale) e il pulsante per tornare direttamente alla pagina principale, azzerando le selezioni di sessione ed evitando schermate o bivi intermedi. Per le sessioni di prova, la schermata e il download del PDF restano riservati al docente proprietario o all’amministratore, senza registrare compilazioni reali degli studenti.
+Al termine della chat guidata (sia reale sia su profilo studente di prova), la schermata finale di completamento è lineare e priva di scelte dispersive: mostra l’avvenuto completamento con il riepilogo testuale della sintesi emersa e offre due sole azioni chiare: il download diretto del report PDF completo (che scarica il documento e riporta alla pagina principale) e il pulsante per tornare direttamente alla pagina principale, azzerando le selezioni di sessione ed evitando schermate o bivi intermedi. Per le sessioni di prova, la schermata e il download del PDF restano riservati al docente proprietario o all’amministratore, senza registrare compilazioni reali degli studenti.
 
 Durante le attese prolungate, chat guidate, Bussola, Assistente e lettura
 vocale mantengono attivo il collegamento con un segnale ogni 15 secondi di silenzio.
@@ -2268,7 +2268,7 @@ salvata. I dettagli di attivazione automatica e ripristino sono in
 dopo la Palestra, un blocco crema elenca gli strumenti del catalogo (questionari, percorsi
 guidati e **Obiettivi per la classe**). Ogni voce apre lo strumento con il collegamento
 `/?start=<codice>`, quindi il docente trova la schermata di scelta già descritta sopra:
-studente di prova (celestino) oppure i propri dati (crema). Il blocco è visibile a docenti,
+profilo studente di prova (celestino) oppure i propri dati (crema). Il blocco è visibile a docenti,
 ricercatori e amministratori.
 
 **Elenco comune delle pagine di area (#862, novembre 2026).** Le voci illustrate dell’Area
@@ -2283,7 +2283,7 @@ didattica, Le mie classi, Palestra, Prova gli strumenti e Risorse sono voci dell
 elenco, senza riquadri colorati né schede: Progettazione didattica è una voce
 (Obiettivi per la classe), «Le mie classi» una sola voce verso `/docente/classi`,
 «Prova gli strumenti» una voce per strumento con la sua illustrazione. Ogni strumento
-si avvia sempre da `/?start=<id>` (scelta tra studente di prova e dati propri). I colori
+si avvia sempre da `/?start=<id>` (scelta tra profilo studente di prova e dati propri). I colori
 di ruolo restano solo sui badge. L’elenco delle classi attive non è più nella home:
 si trova in «Le mie classi».
 
@@ -2341,10 +2341,10 @@ navbar e pulsanti arrotondati restano come sono.
 
 **Colori di ruolo (#834).** Tre tinte morbide distinguono le aree, solo su card e
 badge (pagina e header restano neutri, sia in tema chiaro sia scuro): petrol per lo
-studente (invariato), crema per l’Area docenti, celestino per gli studenti di prova.
+studente (invariato), crema per l’Area docenti, celestino per i profili studenti di prova.
 La card «Palestra» dell’Area docenti ha la tinta crema e il badge «Area docenti»; i
-taccuini di prova (pagina `/docente/taccuini-prova` ed elenco nella classe) hanno
-la tinta celestino e il badge «Studente di prova». I badge hanno sempre icona e
+profili studenti di prova (pagina `/docente/taccuini-prova` ed elenco nella classe) hanno
+la tinta celestino e il badge «Profilo studente di prova». I badge hanno sempre icona e
 testo, e il testo secondario sulle tinte è scurito per restare sopra 4,5:1 (WCAG AA).
 
 Le pagine dell’Area docenti (classi, percorsi, incontri, palestra, taccuini,
@@ -2355,7 +2355,7 @@ l’intestazione di ogni sottopagina passa da `PageHeader`, le card iniziali di
 progettazione, palestra e risorse sono a tinta piena senza gradienti né sfocature,
 spaziature su griglia di 8, due soli pesi, niente maiuscolo, niente varianti
 scure scritte a mano (il tema scuro arriva dai token) e controlli alti almeno
-44px. La rimozione di un modello di percorso, di un taccuino di prova o di un
+44px. La rimozione di un modello di percorso, di un profilo studente di prova o di un
 profilo del repertorio e la revoca di un link per il consiglio di classe
 chiedono conferma nel punto dell’azione invece che con la finestra del browser; restano native le domande
 sulle modifiche non salvate e sull’eliminazione di un percorso. Testi, passi e
@@ -2504,7 +2504,7 @@ esistenti conservano il riferimento alla somministrazione e i progressi; nessuna
 nuova importazione di file esterni è introdotta. Procedura e validazione in
 `docs/operations/operational-plan-questionnaire-chats.md`.
 
-`/docente` è una panoramica illustrata organizzata per ambito (#902, novembre 2026), senza riquadri: 1. **La mia classe**: Gruppi e classi, Piani operativi, Assegnazioni, Incontri, Compilazioni, Orientamento (solo docenti) e Istituti (solo con la funzione attiva). 2. **Libreria e risorse didattiche**: Obiettivi per la classe (strumento `OBIETTIVO_DOCENZA`, prima voce), Catalogo obiettivi, Strategie, Letture, film e materiali. 3. **Provare**: gli studenti di prova (`/docente/taccuini-prova`, badge Area docenti) seguiti da una voce per ogni strumento del catalogo studente; `OBIETTIVO_DOCENZA` non è ripetuto qui. 4. **Ricerca**: Piani di somministrazione. 5. **Il mio profilo**: Taccuino del docente (`/docente/taccuino`, senza form nella home) e API e ChatGPT (`PersonalAIConnections`). Le rotte `/docente/risorse` (hub con schede, ora ridondante con Strategie e Materiali; reindirizza a `/docente/strategie`) e `/docente/palestra` (reindirizza a `/docente/taccuini-prova`) restano come reindirizzamenti.
+`/docente` è una panoramica illustrata organizzata per ambito (#902, novembre 2026), senza riquadri: 1. **La mia classe**: Gruppi e classi, Piani operativi, Assegnazioni, Incontri, Compilazioni, Orientamento (solo docenti) e Istituti (solo con la funzione attiva). 2. **Libreria e risorse didattiche**: Obiettivi per la classe (strumento `OBIETTIVO_DOCENZA`, prima voce), Catalogo obiettivi, Strategie, Letture, film e materiali. 3. **Provare**: i profili studenti di prova (`/docente/taccuini-prova`, badge Area docenti) seguiti da una voce per ogni strumento del catalogo studente; `OBIETTIVO_DOCENZA` non è ripetuto qui. 4. **Ricerca**: Piani di somministrazione. 5. **Il mio profilo**: Profilo del docente orientatore (`/docente/taccuino`, senza form nella home) e API e ChatGPT (`PersonalAIConnections`). Le rotte `/docente/risorse` (hub con schede, ora ridondante con Strategie e Materiali; reindirizza a `/docente/strategie`) e `/docente/palestra` (reindirizza a `/docente/taccuini-prova`) restano come reindirizzamenti.
 **Archiviazione e sostituzione delle somministrazioni**: nelle schede di Somministrazioni, condivise da docente e amministratore, **Archivia** resta disponibile anche dopo la raccolta dei risultati e nel modulo di modifica. Chiede conferma, sospende la raccolta e conserva i dati consultabili; lo stato Archiviato si distingue dagli altri. **Ripristina** la riporta a Pianificato con gli stessi risultati. **Sostituisci** apre il nuovo piano: dopo la scelta, **Archivia e avvia la nuova** crea una somministrazione con nuovo codice e zero risposte, archiviando automaticamente la precedente. Errori o conflitti non archiviano parzialmente; aggiornare l’elenco dopo un conflitto mantiene la bozza e rilegge la revisione. Nei Piani operativi, sostituire un passo questionario con una somministrazione nuova e mai usata archivia la precedente al salvataggio e crea un passo senza completamenti ereditati. Lo storico mantiene risultati e attestazioni sul passo originale. Il docente è avvisato che anche gli altri percorsi che usano la vecchia raccolta la vedranno archiviata. Un piano con risultati non può cambiare direttamente strumento, lingua, classe o istituto: occorre sostituirlo. Per le somministrazioni italiane, la chiusura della raccolta sul sito esterno è un’operazione separata. Contratto e limiti: `docs/operations/administration-lifecycle.md`.
 
 Ogni voce apre una pagina dedicata con il ritorno all’Area docenti: `/docente/istituti` (ultima voce del gruppo **La mia classe**: creare un istituto, unirsi a uno esistente, impostarne codice e
@@ -2609,7 +2609,7 @@ l'integrazione nei Piani operativi per gli studenti. Subito sotto, il cruscotto 
 di card intuitive con metadati essenziali (nome classe, numero partecipanti, istituto o codice invito
 `GR-XXXXXX`), link diretto rapido all'Hub della specifica classe (`/docente/classi/{id}`), collegamento
 di gestione complessiva a `/docente/classi` e stato vuoto incoraggiante con CTA «Crea la tua prima classe».
-Il Taccuino del docente descrive il ruolo
+Il Profilo del docente orientatore descrive il ruolo
 professionale ed entra nel percorso OBIETTIVO_DOCENZA, distinto dal Taccuino personale. I docenti pubblicano
 strategie e materiali direttamente; pubblicano obiettivi nei propri gruppi, mentre
 il catalogo comune richiede revisione amministrativa. Ogni assegnazione è ancorata
@@ -2738,7 +2738,7 @@ not revoked) in a read-only «Shared conversations» section; each view remains 
 rest of the council. The student sees in the personal area what is shared, for which class and
 until when, without prior consent. Private workspaces and unshared goals stay out.
 
-**«Pensare il futuro» (FUTURO).** The **Thinking about the future** tab on
+**«Pensare al futuro» (FUTURO).** The **Thinking about the future** tab on
 `/docente/classi/{id}` opens the FUTURO conversation's descriptive reading
 «Come pensa il futuro»: sections with quotes verified against the student's own
 words, 3–4 prompts for the conversation, and append-only notes with author, role
@@ -3018,7 +3018,7 @@ entrambi i ruoli sceglie quale pagina aprire, senza trasferimenti automatici.
 La pagina `/docente/taccuini-prova` raccoglie gli studenti immaginari del docente,
 senza limite di numero: ognuno ha un nome e gli stessi campi del taccuino studente
 (età, genere, classe/professione, anno o percorso, contesto, obiettivo, difficoltà,
-punti di forza e di debolezza, note), su una sola colonna. Ogni studente di prova
+punti di forza e di debolezza, note), su una sola colonna. Ogni profilo studente di prova
 può essere associato a una o più classi gestite o condivise con il docente: nella
 chat simulata entra il contesto di quelle classi solo dove il docente ha attivato la
 condivisione con gli studenti, esattamente come per uno studente iscritto (mai in Idea
@@ -3026,7 +3026,7 @@ e nella Bussola); la pagina segnala le classi non condivise. Le classi sono
 riverificate a ogni turno: una classe disattivata o una condivisione revocata esce
 dal contesto.
 
-Ogni taccuino di prova ha un **repertorio di prove**: profili di questionario
+Ogni profilo studente di prova ha un **repertorio di prove**: profili di questionario
 (QSA, QSAr, ZTPI, QPCS, QPCC, QAP, scala 1–9) dello studente simulato, più d’uno per
 strumento. Si aggiungono a mano con lo stesso modulo della chat, generandone uno
 plausibile da ritoccare (valori casuali più frequenti al centro della scala) oppure
@@ -3046,9 +3046,9 @@ Opzioni della chat. Il docente che li ha creati gestisce taccuino, chat e
 risultati di prova. La pagina invita a usare solo dati inventati.
 
 Aspetto della Palestra (Issue #892): `/docente/taccuini-prova` è un elenco piatto,
-come le altre pagine delle aree. Ogni studente di prova è una voce con avatar, nome,
+come le altre pagine delle aree. Ogni profilo studente di prova è una voce con avatar, nome,
 badge «prova», una riga breve dai primi campi del taccuino e una riga di stato
-(«2 profili · 1 chat aperta»); il pulsante **Nuovo studente di prova** apre il modulo
+(«2 profili · 1 chat aperta»); il pulsante **Nuovo profilo studente di prova** apre il modulo
 in testa e gli archiviati stanno in una sezione sotto. Ogni voce apre la pagina dello
 studente `/docente/taccuini-prova/{id}`, a sezioni con titolo e linea e senza riquadri:
 **Avvia una chat** elenca tutti gli strumenti (quelli senza punteggi partono subito
@@ -3056,13 +3056,13 @@ con lo studente; un questionario con un profilo parte da quello, con più profil
 all’elenco dei profili, senza profili apre il modulo di un nuovo profilo), poi **Chat
 guidate di prova**, **Profili nei questionari** (azioni come link: Avvia chat guidata
 · Modifica · Elimina), **Chi è** (riepilogo e Modifica), **Classi per la simulazione**
-e in fondo **Archivia questo studente di prova**. Uno studente archiviato mostra
+e in fondo **Archivia questo profilo studente di prova**. Uno studente archiviato mostra
 Ripristina ed Elimina. Il celeste di ruolo resta solo sul badge e sull’avatar. I vecchi
 link `/docente/taccuini-prova#practice-notebook-{id}` aprono la pagina dello studente.
 
 I risultati di una chat guidata in prova si ritrovano nella scheda dello studente
 simulato (Issue #244): dalla home dell’Area docenti, «Entra nella Palestra di prova»
-o il collegamento «Chat e risultati degli studenti di prova» aprono
+o il collegamento «Chat e risultati dei profili studenti di prova» aprono
 `/docente/taccuini-prova`; nella scheda, **Chat guidate di prova** elenca le chat
 con quel taccuino, in corso e concluse (Issue #364): **Leggi la trascrizione** la
 mostra in qualsiasi momento, anche dopo «Concludi», e per quelle in corso **Riapri la
@@ -3070,13 +3070,13 @@ conversazione** permette di proseguire. I punteggi inseriti in chat restano nei
 **Profili nei questionari** con l’indicazione «da una chat in prova».
 
 Dalla scheda della classe, **Partecipanti e risultati** contiene il riquadro
-**Studenti di prova**. I docenti della classe possono aprire e leggere lì i
+**Profili studenti di prova**. I docenti della classe possono aprire e leggere lì i
 profili simulati attivi collegati. Nella Palestra la spunta **Classi per la
 simulazione** è visibile su ogni taccuino attivo e si salva subito per i profili
 già creati. Per un nuovo profilo si salva insieme al taccuino. Il conteggio
 dei partecipanti riguarda gli iscritti.
 
-Il Taccuino del docente è un’autodescrizione del ruolo e della pratica abituale,
+Il Profilo del docente orientatore è un’autodescrizione del ruolo e della pratica abituale,
 con sei campi **facoltativi** su una sola colonna, come il taccuino dello studente (la nota in testa alla pagina ricorda le scelte Predefinito, Studente, Docente, Prova e Nessuno), nell’ordine: discipline abituali, esperienza di
 insegnamento sintetica, come insegno di solito, panoramica dei miei incarichi e
 contesti, interessi per la mia crescita, altre informazioni sul mio ruolo.
@@ -3111,7 +3111,7 @@ attuale, quindi le note possono non entrare tutte per intero. Salvataggio esplic
 revisioni, API e autorizzazioni restano invariati. Restano i chiarimenti e i quattro
 rimandi contestuali; il raggruppamento riguarda solo il form e non cambia il prompt.
 
-Sotto gli hint del Taccuino del docente trovi rimandi volontari a Gruppi e classi,
+Sotto gli hint del Profilo del docente orientatore trovi rimandi volontari a Gruppi e classi,
 Obiettivi personali, Linea del tempo e Portfolio. **Gruppi e classi** apre il popup
 «Modifica classe o gruppo» senza uscire dal taccuino. Il selettore parte con
 l’invito a scegliere esplicitamente tra gruppi gestiti o condivisi autorizzati;
@@ -3145,7 +3145,7 @@ un errore conserva bozza e protezione. Ripristinare i valori salvati rimuove la
 protezione; una nuova scheda conserva la bozza nel tab originale. Nessuna cache
 persistente delle bozze del docente o dei dati del popup tra account.
 
-La pagina **Gruppi e classi** (`GroupsPanel`, Issue #277, #278, #282) presenta una directory di classi pulita, compatta e moderna utilizzata sia nell'Area Docente (`/docente/classi`) sia nel pannello Amministrazione (`/admin?tab=groupsClasses`). Il comando di creazione («+ Nuovo gruppo o classe») precede l'elenco e consente una compilazione rapida a quattro campi con reindirizzamento immediato all'Hub della classe creata (`{basePath}/{id}`). Ciascuna scheda classe della directory espone il nome cliccabile con link all'Hub, il codice classe (`GR-XXXXXX`) con copia rapida negli appunti in un click e feedback visivo, il numero di iscritti, l'ente/istituto, il docente proprietario, il badge di stato («Attiva» / «Inattiva») e il badge «Condivisa» (visibile se la classe è condivisa con colleghi o se l'utente corrente non ne è il proprietario). Un pulsante d'azione primario evidente («Apri classe →», con styling istituzionale petrolio `indigo-*` del brand) e le scorciatoie dirette alle tab secondarie più usate (Partecipanti e risultati, Strumenti e counselor, Percorsi) offrono navigazione istantanea senza duplicare form o fisarmoniche pesanti nella directory. In Amministrazione (`AdminClassesPanel` e `GroupsPanel`), i link agli studenti puntano direttamente all'Hub amministrativo dedicato (`/admin/classi/{id}?tab=students`), garantendo coerenza di contesto senza rimbalzi verso l'area docente. Le impostazioni complete della classe, gli inviti studenti e la gestione delle condivisioni risiedono ordinatamente nella tab Panoramica dell'Hub di classe (`ClassOverviewTab`, Issue #276). Tutti i componenti di classe adottano rigorosamente i token della scala `indigo-*` (rimappata su petrolio `#155e63`), riservando `emerald` unicamente agli stati semantici di successo (Issue #282). Le tre sezioni del Taccuino del docente restano sempre aperte. Nell’anagrafica della classe un salvataggio fallito mostra solo il messaggio localizzato, senza il dettaglio tecnico del server; i dettagli di un counselor restano leggibili anche quando le fonti personali (API personali e ChatGPT) non sono disponibili.
+La pagina **Gruppi e classi** (`GroupsPanel`, Issue #277, #278, #282) presenta una directory di classi pulita, compatta e moderna utilizzata sia nell'Area Docente (`/docente/classi`) sia nel pannello Amministrazione (`/admin?tab=groupsClasses`). Il comando di creazione («+ Nuovo gruppo o classe») precede l'elenco e consente una compilazione rapida a quattro campi con reindirizzamento immediato all'Hub della classe creata (`{basePath}/{id}`). Ciascuna scheda classe della directory espone il nome cliccabile con link all'Hub, il codice classe (`GR-XXXXXX`) con copia rapida negli appunti in un click e feedback visivo, il numero di iscritti, l'ente/istituto, il docente proprietario, il badge di stato («Attiva» / «Inattiva») e il badge «Condivisa» (visibile se la classe è condivisa con colleghi o se l'utente corrente non ne è il proprietario). Un pulsante d'azione primario evidente («Apri classe →», con styling istituzionale petrolio `indigo-*` del brand) e le scorciatoie dirette alle tab secondarie più usate (Partecipanti e risultati, Strumenti e counselor, Percorsi) offrono navigazione istantanea senza duplicare form o fisarmoniche pesanti nella directory. In Amministrazione (`AdminClassesPanel` e `GroupsPanel`), i link agli studenti puntano direttamente all'Hub amministrativo dedicato (`/admin/classi/{id}?tab=students`), garantendo coerenza di contesto senza rimbalzi verso l'area docente. Le impostazioni complete della classe, gli inviti studenti e la gestione delle condivisioni risiedono ordinatamente nella tab Panoramica dell'Hub di classe (`ClassOverviewTab`, Issue #276). Tutti i componenti di classe adottano rigorosamente i token della scala `indigo-*` (rimappata su petrolio `#155e63`), riservando `emerald` unicamente agli stati semantici di successo (Issue #282). Le tre sezioni del Profilo del docente orientatore restano sempre aperte. Nell’anagrafica della classe un salvataggio fallito mostra solo il messaggio localizzato, senza il dettaglio tecnico del server; i dettagli di un counselor restano leggibili anche quando le fonti personali (API personali e ChatGPT) non sono disponibili.
 
 La personalizzazione visiva delle classi (Issue #286) introduce copertine rettangolari in proporzione 16:9 (`viewBox="0 0 320 180"`) realizzate nello stesso stile visivo istituzionale ed elegante delle copertine dei counselor (gradienti teal/petrolio/indaco `#042f2e` / `#0f766e`, elementi vettoriali simbolici raffinati, accenti ambra e ciano, totale assenza di testo o volti umani). Le copertine arricchiscono sia le card del cruscotto operativo «Le mie classi» (`MyClassesSection` in `/docente`, con testata 16:9 e pulsante a matita in hover) sia la testata della pagina di classe del docente (`ClassSettingsPage`: fascia 16:9 a tutta larghezza sopra le schede, con sotto nome, scuola e iscritti e il link «Modifica copertina»; #953), l'elenco «Gruppi e classi che gestisco» (miniatura 16:9 al posto dell'icona generica) e l'area studente (fascia sottile con il nome sotto il selettore «Scegli la tua classe»; il payload di accesso `classes` ora include `image_url`, sola lettura). Il modale `ClassImageModal` offre tre modalità complete per la gestione dell'immagine:
 - **Preset grafici**: 10 illustrazioni vettoriali tematiche SVG standalone in stile CounselorBot (`class-science`, `class-space`, `class-humanities`, `class-arts`, `class-tech`, `class-nature`, `class-math`, `class-music`, `class-sports`, `class-geography`). In assenza di immagine personalizzata (`image_url`), ogni classe adotta deterministicamente uno dei 10 preset tramite hash stabile del proprio ID o nome, garantendo sempre una testata coerente e professionale.
@@ -3153,7 +3153,7 @@ La personalizzazione visiva delle classi (Issue #286) introduce copertine rettan
 - **Crea con IA**: guida operativa per generare copertine personalizzate su ChatGPT (DALL-E) o Google Gemini (Imagen), con prompt ottimizzato in inglese pre-compilato sulle linee guida del brand (formato 16:9, assenza di caratteri/testo, palette petrolio/teal e accenti caldi), pulsante di copia rapida negli appunti e collegamenti esterni diretti a ChatGPT e Gemini.
 Il modale include inoltre la funzione «Ripristina predefinita» per azzerare `image_url` e ripristinare il preset automatico.
 
-Un errore nel caricamento delle classi gestite, del Taccuino del docente o delle
+Un errore nel caricamento delle classi gestite, del Profilo del docente orientatore o delle
 classi selezionabili nella chat viene segnalato con **Riprova**: non significa
 che i dati siano vuoti o persi. Il messaggio di vuoto compare solo dopo una
 lettura riuscita. Se una rilettura fallisce, i dati già visibili, le bozze e le
@@ -4233,7 +4233,7 @@ voci del catalogo obiettivi e assegnazioni della classe, percorsi, forum,
 incontri, codici di abbinamento e studenti locali (profilo desktop, prima davano
 errore 500), immagine di copertina. Gli obiettivi personali condivisi con la
 classe restano agli studenti (perdono solo il collegamento) e i taccuini degli
-studenti di prova perdono la classe dall'elenco. La finestra di conferma elenca
+profili studenti di prova perdono la classe dall'elenco. La finestra di conferma elenca
 cosa viene cancellato, nelle sei lingue. Con piani di somministrazione collegati
 l'eliminazione resta bloccata (409): «Disattiva» resta l'azione normale.
 
