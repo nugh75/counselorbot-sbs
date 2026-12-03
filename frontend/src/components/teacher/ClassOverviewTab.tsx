@@ -323,6 +323,7 @@ export function ClassOverviewTab({
                                     disabled={saveBusy || isTutor}
                                 >
                                     <option value="">{l('levelNone')}</option>
+                                    <option value="primaria">{l('levelPrimaria')}</option>
                                     <option value="secondaria">{l('levelSecondaria')}</option>
                                     <option value="universita">{l('levelUniversita')}</option>
                                     <option value="adulti">{l('levelAdulti')}</option>

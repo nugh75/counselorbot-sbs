@@ -6,8 +6,8 @@ sono campi dell'intake. In assenza di quello guarda la classe e il piano di
 somministrazione, dove il livello lo dichiara un adulto.
 
 Quando i segnali si contraddicono vince il piu' protettivo: se anche uno solo
-dice «secondaria», la fascia e' quella. Meglio non proporre un saggio per adulti
-a un minorenne che il contrario.
+dice «primaria», la fascia e' quella, poi «secondaria». Meglio non proporre un
+saggio per adulti a un minorenne che il contrario.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import re
 import unicodedata
 
 # Ordinate dalla piu' protettiva alla meno.
-AUDIENCE_BANDS = ("secondaria", "universita", "adulti")
+AUDIENCE_BANDS = ("primaria", "secondaria", "universita", "adulti")
 _RANK = {band: index for index, band in enumerate(AUDIENCE_BANDS)}
 
 # Testo libero: il taccuino accetta prosa in qualsiasi lingua, quindi solo

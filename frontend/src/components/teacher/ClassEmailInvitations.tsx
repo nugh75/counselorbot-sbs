@@ -82,7 +82,8 @@ export function useClassInvitations(groupId: number, groupName: string, webLink:
         class_name: groupName,
         teacher_name: teacherName,
         email: typeof to === 'string' ? to : to.join(', '),
-        link: webLink,
+        // #1084: an empty share link must never reach the invitation body.
+        link: webLink || l('linkUnavailable'),
     });
     // #1092: one copyable text with the placeholders already filled.
     const message = (to: string | readonly string[]) => `${subject}\n\n${body(to)}`;

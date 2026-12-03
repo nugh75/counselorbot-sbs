@@ -38,6 +38,17 @@ export function ClassShareLinkBlock({
             <label htmlFor={inputId} className="block text-sm font-semibold text-ink-body">
                 {l('webLink')}
             </label>
+            {shareLink.loading && (
+                <p role="status" className="text-xs text-ink-muted">{l('shareLinkLoading')}</p>
+            )}
+            {shareLink.error && (
+                <div role="alert" className="flex flex-wrap items-center gap-2 text-xs text-warning">
+                    <p>{l('shareLinkError')}</p>
+                    <Button type="button" variant="secondary" onClick={shareLink.reload}>
+                        {l('shareLinkRetry')}
+                    </Button>
+                </div>
+            )}
             {shareLink.webLink ? (
                 <div className="flex flex-col gap-2 sm:flex-row">
                     <Input

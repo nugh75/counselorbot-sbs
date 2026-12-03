@@ -396,7 +396,7 @@ class AdministrationPlan(Base):
     # Classe/gruppo a cui e' rivolta la somministrazione (student_groups.id)
     group_id = Column(Integer, index=True, nullable=True)
     locale = Column(String, index=True, nullable=False, default="en")
-    # Fascia dei partecipanti al piano: secondaria | universita | adulti.
+    # Fascia dei partecipanti al piano: primaria | secondaria | universita | adulti.
     school_level = Column(String, nullable=True)
     scheduled_at = Column(UTCDateTime, nullable=True)
     location = Column(String, nullable=True)
@@ -1472,7 +1472,7 @@ class StudentGroup(Base):
     code = Column(String, nullable=False, unique=True, index=True)  # GR-XXXXXX, per inviti
     name = Column(String, nullable=False)
     school = Column(String, nullable=True)  # nome scuola/istituto (testo libero)
-    # Fascia della classe: secondaria | universita | adulti. Serve a filtrare le
+    # Fascia della classe: primaria | secondaria | universita | adulti. Serve a filtrare le
     # letture certificate quando lo studente non ha compilato il taccuino.
     school_level = Column(String, nullable=True)
     # Institute membership and class permissions are independent.

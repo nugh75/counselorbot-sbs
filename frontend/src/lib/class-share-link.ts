@@ -15,6 +15,18 @@ interface ShareLinkPayload {
 // A normal server can omit the origin: there the link uses the browser origin.
 // On teacher-pc the tunnel is mandatory, so an empty origin means "no link"
 // and the warning is shown only when the backend says tunnel_required=true.
+// The share-link endpoint did not answer: keep inviting with the current
+// browser origin instead of leaving the field and the email body empty.
+export function fallbackClassShareLink(code: string, browserOrigin: string): ClassShareLinkValues {
+    const origin = browserOrigin.replace(/\/+$/, '');
+    return {
+        origin: '',
+        tunnelRequired: false,
+        webLink: origin ? `${origin}/gruppo?g=${encodeURIComponent(code)}` : '',
+        missingTunnel: false,
+    };
+}
+
 export function resolveClassShareLink(payload: unknown, code: string, browserOrigin: string): ClassShareLinkValues {
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
         return { origin: '', tunnelRequired: false, webLink: '', missingTunnel: false };
