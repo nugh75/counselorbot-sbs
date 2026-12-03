@@ -7,11 +7,11 @@ import { useI18n } from '@/lib/i18n-context';
 import { classSettingsText, type classSettingsTexts } from '@/lib/i18n-class-settings';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Field';
 import type { ClassShareLinkState } from '@/lib/use-class-share-link';
 import type { StudentGroup } from './class-group-types';
 import { ClassAddStudent, ClassPendingInvitationsInline, useClassInvitations } from './ClassEmailInvitations';
 import { ClassPairingSection } from './ClassPairingSection';
+import { ClassShareLinkBlock } from './ClassShareLinkBlock';
 import { ClassTeacherColumn } from './ClassTeacherInvitations';
 
 type TextKey = keyof typeof classSettingsTexts;
@@ -74,33 +74,7 @@ export function ClassPeopleSection({
                                 </div>
                             </div>
 
-                            <div className="space-y-2">
-                                <label htmlFor="overview-weblink" className="block text-sm font-semibold text-ink-body">
-                                    {l('webLink')}
-                                </label>
-                                {shareLink.webLink ? (
-                                    <div className="flex flex-col gap-2 sm:flex-row">
-                                        <Input
-                                            id="overview-weblink"
-                                            readOnly
-                                            value={shareLink.webLink}
-                                            className="flex-1 bg-surface-sunken font-mono text-xs"
-                                        />
-                                        <Button
-                                            type="button"
-                                            variant="secondary"
-                                            onClick={() => void copy('web', shareLink.webLink)}
-                                            aria-label={l('copyWebLink')}
-                                            className="shrink-0"
-                                        >
-                                            {copiedKey === 'web' ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
-                                            {copiedKey === 'web' ? l('copied') : l('copy')}
-                                        </Button>
-                                    </div>
-                                ) : shareLink.missingTunnel ? (
-                                    <p className="text-xs text-warning">{l('tunnelInactive')}</p>
-                                ) : null}
-                            </div>
+                            <ClassShareLinkBlock shareLink={shareLink} inputId="overview-weblink" />
 
                             {!isTutor && <>
                                 <ClassAddStudent groupId={group.id} state={invitations} />

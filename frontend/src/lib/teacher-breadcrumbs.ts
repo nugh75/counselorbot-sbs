@@ -66,6 +66,11 @@ export function getTeacherBreadcrumbsForSlug(slug: TeacherAreaSlug, lang: Lang):
                 root,
                 { label: teacherAreaText(lang, 'breadcrumbClassi'), current: true },
             ];
+        case 'forum':
+            return [
+                root,
+                { label: teacherAreaText(lang, 'breadcrumbForum'), current: true },
+            ];
         case 'compilazioni':
             return [
                 root,
