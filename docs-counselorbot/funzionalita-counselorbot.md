@@ -2702,6 +2702,15 @@ starts in the full view and can choose a class view without losing their role; p
 plans are shown according to their own enrollments. Operational plans and the class forum follow their own
 class settings, whichever view is active.
 
+**Class tools in the student view (#1088).** When a class view is active (one
+class or **My classes**), the Student area shows a **Tools** section with
+shortcuts to every tool the class leaves enabled: the catalog (questionnaires
+and guided chats) plus personal and support tools, filtered by the same access
+rules. A shortcut starts questionnaires and guided chats in the active class
+view and opens the dedicated page for the other tools. The class overview in
+`/docente/classi/[id]` shows the same section as a preview. Without a class,
+with **All tools** or for staff the section does not appear.
+
 Institutional counselors can be enabled individually with a class default.
 Private counselors are exempt from class filters. If the saved account counselor
 is no longer allowed, the next start uses an allowed class default suitable for

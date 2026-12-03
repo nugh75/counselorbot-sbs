@@ -16,6 +16,9 @@ import {
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { classSettingsText, type classSettingsTexts } from '@/lib/i18n-class-settings';
+import { classToolsText } from '@/lib/i18n-class-tools';
+import { enabledClassToolKeys } from '@/lib/class-tools';
+import { ClassToolsSection } from '@/components/profile/ClassToolsSection';
 import { fetchTeacherInstitutions, type Institution } from '@/lib/referrals-api';
 import { ADMIN_CLASSES_HREF } from '@/lib/admin-navigation';
 import { useDraftGuard } from '@/lib/use-draft-guard';
@@ -269,7 +272,16 @@ export function ClassOverviewTab({
                     illustration={<ClipboardList className="h-8 w-8 shrink-0 text-link" aria-hidden />} name={l('classAssignments')} description={l('classAssignmentsDesc')} />}
             </EntrySection>
 
-            {/* 2. Persone: inviti studenti e docenti/tutor */}
+            {/* 2. Strumenti: anteprima delle scorciatoie che vede la classe */}
+            <ClassToolsSection
+                toolKeys={enabledClassToolKeys(settings)}
+                idPrefix="class-overview-tools"
+                student={false}
+                subtitle={classToolsText(lang, 'preview')}
+                emptyText={classToolsText(lang, 'empty')}
+            />
+
+            {/* 3. Persone: inviti studenti e docenti/tutor */}
             <ClassPeopleSection
                 group={group}
                 shareLink={shareLink}
