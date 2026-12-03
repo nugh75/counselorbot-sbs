@@ -140,7 +140,64 @@ def test_live_reference_grounds_stream_even_without_embeddings(monkeypatch, coll
         assert output[-1]['response'] == 'Apri Area personale.'
         assert GUIDE_FILENAME in output[-1]['sources']
         message, prompt = ai.stream_response.call_args.args[:2]
-        assert '/profilo/flashcard' in message and '/profilo/pqbl' in prompt
+        assert '/profilo/flashcard' in prompt and '/profilo/pqbl' in prompt
+        assert site_chat.GUIDE_POINTER in message and '/profilo/flashcard' not in message
     else:
         ai.stream_response.assert_not_called()
         assert ('error' in output[-1]) == failure
+
+
+def _guide(tmp_path, monkeypatch, text):
+    from backend.platform_guidance import GUIDE_FILENAME
+    monkeypatch.setenv('COUNSELORBOT_DOCS_DIR', str(tmp_path))
+    (tmp_path / GUIDE_FILENAME).write_text(text)
+
+
+def test_reference_sends_matching_sections_within_budget(tmp_path, monkeypatch):
+    from backend.platform_guidance import REFERENCE_END, REFERENCE_START, relevant_platform_guidance
+    filler = '\n\n'.join(f'Paragrafo di riempimento numero {i} sulla configurazione.' for i in range(400))
+    _guide(tmp_path, monkeypatch,
+           '# CounselorBot\nIntro.\n\n## Bussola, Assistente e Guida\nLa Bussola orienta.\n\n'
+           f'## Amministrazione\n{filler}\n\n'
+           '## Area studente\n| Voce | Percorso |\n|---|---|\n| Flashcard | `/profilo/flashcard` |\n')
+    excerpt = relevant_platform_guidance('Dove sono le flashcard?', budget_tokens=800)
+    assert excerpt.startswith(REFERENCE_START) and excerpt.endswith(REFERENCE_END)
+    assert '/profilo/flashcard' in excerpt and '## Area studente' in excerpt
+    assert len(excerpt.encode()) // 3 <= 800
+    # No lexical match: the Compass section is the default, never an empty block.
+    assert 'La Bussola orienta.' in relevant_platform_guidance('hej', budget_tokens=800)
+
+
+def test_fit_context_drops_the_reference_block_whole_before_failing():
+    from backend.model_context import fit_context
+    from backend.platform_guidance import REFERENCE_END, REFERENCE_START
+    reference = f'{REFERENCE_START}\n' + 'fatto ' * 12000 + f'\n{REFERENCE_END}'
+    system = f'Regole essenziali.\n{reference}\nAltre regole essenziali.'
+    profile = {'context_tokens': 16384, 'input_tokens': 10000, 'compact': True}
+    fitted, _message, _history, report = fit_context(system, 'Ciao', [], profile, 6800)
+    assert REFERENCE_START not in fitted and 'fatto' not in fitted
+    assert 'Regole essenziali.' in fitted and 'Altre regole essenziali.' in fitted
+    assert 'platform_reference' in report['removed']
+    # With room the reference stays.
+    fitted, *_ = fit_context(system, 'Ciao', [], {'context_tokens': 100000}, 6800)
+    assert REFERENCE_START in fitted
+
+
+def test_compass_prompt_fits_a_local_model_with_the_real_guide(monkeypatch):
+    """Regression: the whole guide (~125k tokens) made every local Compass call fail."""
+    from backend.model_context import fit_context
+    prompts = []
+
+    class FakeAI:
+        def __init__(self, db, username=None):
+            self.config = {}
+
+        def get_response(self, message, system_prompt, *args, **kwargs):
+            prompts.append(system_prompt)
+            return json.dumps({'reply': 'Parti da QSA.', 'state_action': 'hold', 'recommendations': []})
+
+    monkeypatch.setattr(orientation, 'AIService', FakeAI)
+    with artifact_session() as db:
+        orientation.analyze_turn(db, 'Da dove comincio?', 'it', username='guidance-local-model')
+    profile = {'context_tokens': 16384, 'input_tokens': 10000, 'compact': True}
+    fit_context(prompts[0], 'Da dove comincio?', [], profile, 5800)

@@ -42,7 +42,12 @@ from ..chat_logic import (
 from ..chat_preferences import apply_response_format
 from ..class_access import require_tool
 from ..memory_service import session_memory
-from ..platform_guidance import GUIDE_DIRECTIVE, GUIDE_FILENAME, read_platform_guide
+from ..platform_guidance import GUIDE_FILENAME, relevant_platform_guidance
+
+# The guide excerpts travel in the system prompt, where a small model can drop
+# them whole; the materials keep only this pointer as the cited source.
+GUIDE_POINTER = ("Current CounselorBot function reference: the excerpts relevant to this "
+                 "question are in the PLATFORM REFERENCE block of the instructions, when present.")
 from ..prompt_config import (
     COUNSELORBOT_CHAT_MODE_TO_PROMPT_KEY,
     DEFAULT_COUNSELORBOT_CHAT_CONTEXT,
@@ -298,8 +303,9 @@ def _resolve_site_prompt(ai_service: AIService, audience: str, collection: str =
     if preamble:
         prompt = f"{preamble}\n\n{prompt}"
     if collection == COLLECTION_COUNSELORBOT:
-        reference = read_platform_guide() if platform_reference is None else platform_reference
-        prompt = f"{prompt}\n\n{GUIDE_DIRECTIVE}{reference}"
+        reference = relevant_platform_guidance("") if platform_reference is None else platform_reference
+        if reference:
+            prompt = f"{prompt}\n\n{reference}"
     return prompt
 
 
@@ -414,7 +420,8 @@ async def site_chat_stream(
     index = get_index(collection)
     personal_api.bind_counselor(db, request.counselor_id)
     ai_service = AIService(db, username=current_user.get("username"))
-    platform_reference = read_platform_guide() if collection == COLLECTION_COUNSELORBOT else None
+    platform_reference = (relevant_platform_guidance(request.message or "")
+                          if collection == COLLECTION_COUNSELORBOT else None)
     system_prompt = _apply_language_directive(
         _resolve_site_prompt(ai_service, request.audience, collection, platform_reference), request.language, db=db
     )
@@ -558,7 +565,7 @@ async def site_chat_stream(
             # the embedding service is unavailable. Other collections retain their
             # existing failure behavior. Drop old indexed copies of this same file.
             results = [{"source": GUIDE_FILENAME, "title": "CounselorBot: funzionalità attuali",
-                        "text": platform_reference}] + [
+                        "text": GUIDE_POINTER}] + [
                 result for result in (results or []) if result["source"] != GUIDE_FILENAME
             ]
             retrieval_error = None
@@ -577,7 +584,7 @@ async def site_chat_stream(
             yield f"data: {_json.dumps({'done': True, 'response': no_material, 'session_id': session_id, 'conversation_id': conversation_id, 'sources': []})}\n\n"
             return
 
-        context, sources = build_context(results, max_chars=10000 + len(platform_reference or ""))
+        context, sources = build_context(results, max_chars=10000 + (len(GUIDE_POINTER) if platform_reference is not None else 0))
         memory_block = (
             f"PREVIOUS CONVERSATION (for continuity only, NOT a source):\n{prior_memory}\n\n---\n\n"
             if prior_memory else ""
