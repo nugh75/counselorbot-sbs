@@ -43,7 +43,7 @@ export function ClassForumDirectory({ variant }: { variant: ClassForumVariant })
     }, [variant]);
 
     useEffect(() => {
-        void load();
+        void Promise.resolve().then(load);
     }, [load]);
 
     if (loading) return <p role="status" className="text-sm text-ink-muted">{forumText(lang, 'loading')}</p>;
