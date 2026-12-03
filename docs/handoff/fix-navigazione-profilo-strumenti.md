@@ -1,8 +1,9 @@
 # Handoff — navigazione Profilo/Strumenti (#1096) e verifica accesso (#1097)
 
 ## Stato
-Lavoro completo sul branch `fix/navigazione-profilo-strumenti`: modifiche pronte,
-verifiche frontend verdi, PR da aprire/chiaudere dal Timoniere (mai merge da qui).
+Lavoro completo sul branch `fix/navigazione-profilo-strumenti`: verifiche frontend
+verdi, PR #1101 aperta e non in bozza verso `main`, aggiunta al Project 5. Non
+mergiata: la controlla e la mergia il Timoniere.
 
 ## Fatto
 - #1096, decisione owner (opzione A): le card di `IntroScreen`
