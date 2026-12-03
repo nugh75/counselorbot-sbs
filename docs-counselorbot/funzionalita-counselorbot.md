@@ -2287,6 +2287,15 @@ si avvia sempre da `/?start=<id>` (scelta tra studente di prova e dati propri). 
 di ruolo restano solo sui badge. L’elenco delle classi attive non è più nella home:
 si trova in «Le mie classi».
 
+**Richiesta di accesso a una classe (#1086, dicembre 2026).** In Area docenti →
+Le mie classi il docente incolla il codice o il link della classe e invia una
+richiesta di accesso; non serve cercare la classe in un elenco. Il titolare o un
+amministratore vede le richieste in attesa nella sezione Persone della classe e
+può approvarle o rifiutarle. L’approvazione crea la stessa condivisione
+co-docente con scrittura completa degli inviti via email; il rifiuto non cambia
+nulla. L’esito (in attesa, approvata, rifiutata) resta visibile al docente
+richiedente in Area docenti → Le mie classi, senza invio di email.
+
 **Schede della pagina di classe piatte (#957, novembre 2026).** In `/docente/classi/[id]`
 (e `/admin/classi/[id]`) le schede Panoramica, Orientamento, Osservazioni, Consiglio, Studenti
 e Registro seguono la scheda Piani: sezioni con filetto al posto dei riquadri, stati come

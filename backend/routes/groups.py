@@ -1367,6 +1367,180 @@ async def update_group_share_role(
     return _serialize_share(share)
 
 
+# --- Richieste di accesso alla classe (#1086) --------------------------------
+# Un docente che conosce il codice della classe chiede al titolare (o a un
+# admin) di entrare come co-docente. L'approvazione riusa GroupShare con lo
+# stesso contratto degli inviti co-docenti (#1072); il rifiuto non crea nulla.
+
+def _access_code(value: str | None) -> str:
+    """Accept a plain class code or a class link and return the code."""
+    raw = (value or "").strip()
+    match = re.search(r"[?&]g=([A-Za-z0-9-]+)", raw)
+    if match:
+        return match.group(1).upper()
+    return raw.upper()
+
+
+def _serialize_access_request(request: models.GroupAccessRequest, group: models.StudentGroup | None = None,
+                              requester: models.UserDisplayName | None = None) -> dict:
+    return {
+        "id": request.id,
+        "group_id": request.group_id,
+        "group_name": group.name if group is not None else None,
+        "group_code": group.code if group is not None else None,
+        "requester_username": request.requester_username,
+        "requester_display_name": requester.display_name if requester is not None else None,
+        "requester_email": requester.email if requester is not None else None,
+        "status": request.status,
+        "role": request.role or CO_TEACHER,
+        "requested_at": request.requested_at.isoformat() if request.requested_at else None,
+        "decided_at": request.decided_at.isoformat() if request.decided_at else None,
+        "decided_by": request.decided_by,
+    }
+
+
+def _access_request_group_user(db: Session, request: models.GroupAccessRequest):
+    return (db.get(models.StudentGroup, request.group_id),
+            db.get(models.UserDisplayName, request.requester_username))
+
+
+@router.get("/teacher/group-access-requests")
+async def list_my_access_requests(
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    """Requests sent by the signed-in teacher, with the outcome."""
+    username = _username(current_user) or ""
+    rows = (
+        db.query(models.GroupAccessRequest)
+        .filter(models.GroupAccessRequest.requester_username == username.lower())
+        .order_by(models.GroupAccessRequest.requested_at.desc(), models.GroupAccessRequest.id.desc())
+        .all()
+    )
+    return [_serialize_access_request(row, *_access_request_group_user(db, row)) for row in rows]
+
+
+@router.post("/teacher/group-access-requests", status_code=201)
+async def create_access_request(
+    payload: schemas.GroupAccessRequestCreate,
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    """Ask for access to a class by its code or class link; re-asking after a rejection reopens it."""
+    username = (_username(current_user) or "").lower()
+    code = _access_code(payload.code)
+    if not username:
+        raise HTTPException(status_code=403, detail="Identita' docente non valida")
+    group = db.query(models.StudentGroup).filter(models.StudentGroup.code == code).first()
+    if group is None or not group.is_active:
+        raise HTTPException(status_code=404, detail="Classe non trovata")
+    if group.owner_username == username:
+        raise HTTPException(status_code=409, detail="Sei gia' il titolare di questa classe")
+    if db.query(models.GroupShare.id).filter(
+        models.GroupShare.group_id == group.id,
+        models.GroupShare.shared_with_username == username,
+    ).first():
+        raise HTTPException(status_code=409, detail="Hai gia' accesso a questa classe")
+
+    request = db.query(models.GroupAccessRequest).filter_by(
+        group_id=group.id, requester_username=username,
+    ).first()
+    if request is not None and request.status == "pending":
+        raise HTTPException(status_code=409, detail="Richiesta gia' in attesa")
+    if request is None:
+        request = models.GroupAccessRequest(group_id=group.id, requester_username=username)
+        db.add(request)
+    request.status = "pending"
+    request.role = CO_TEACHER
+    request.requested_at = datetime.now(UTC)
+    request.decided_at = None
+    request.decided_by = None
+    db.commit()
+    db.refresh(request)
+    return _serialize_access_request(request, group)
+
+
+@router.get("/admin/groups/{group_id}/access-requests")
+async def list_group_access_requests(
+    group_id: int,
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    """Pending requests of a class; only the owner or an admin."""
+    group = _require_group_manager(db, current_user, group_id)
+    rows = (
+        db.query(models.GroupAccessRequest)
+        .filter(
+            models.GroupAccessRequest.group_id == group.id,
+            models.GroupAccessRequest.status == "pending",
+        )
+        .order_by(models.GroupAccessRequest.requested_at.asc(), models.GroupAccessRequest.id.asc())
+        .all()
+    )
+    return [_serialize_access_request(row, group, db.get(models.UserDisplayName, row.requester_username))
+            for row in rows]
+
+
+def _require_pending_access_request(db: Session, group: models.StudentGroup,
+                                    request_id: int) -> models.GroupAccessRequest:
+    request = db.query(models.GroupAccessRequest).filter_by(id=request_id, group_id=group.id).first()
+    if request is None:
+        raise HTTPException(status_code=404, detail="Richiesta non trovata")
+    if request.status != "pending":
+        raise HTTPException(status_code=409, detail="Richiesta gia' decisa")
+    return request
+
+
+@router.post("/admin/groups/{group_id}/access-requests/{request_id}/approve")
+async def approve_access_request(
+    group_id: int,
+    request_id: int,
+    payload: schemas.GroupAccessRequestDecision | None = None,
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    """Approve the request, creating the co-teacher share (role co_teacher by default)."""
+    group = _require_group_manager(db, current_user, group_id)
+    request = _require_pending_access_request(db, group, request_id)
+    role = _valid_share_role(payload.role if payload is not None else None)
+    share = None
+    if request.requester_username != group.owner_username:
+        share, _created = _create_share_if_absent(
+            db, group, request.requester_username, role, _username(current_user) or "",
+        )
+    request.status = "approved"
+    request.role = role
+    request.decided_at = datetime.now(UTC)
+    request.decided_by = _username(current_user) or ""
+    db.commit()
+    db.refresh(request)
+    if share is not None:
+        db.refresh(share)
+    return {
+        "status": "approved",
+        "request": _serialize_access_request(request, group),
+        "share": _serialize_share(share) if share is not None else None,
+    }
+
+
+@router.post("/admin/groups/{group_id}/access-requests/{request_id}/reject")
+async def reject_access_request(
+    group_id: int,
+    request_id: int,
+    current_user=Depends(auth.get_current_plan_manager),
+    db: Session = Depends(get_db),
+):
+    """Reject the request; the teacher sees the outcome in their request list."""
+    group = _require_group_manager(db, current_user, group_id)
+    request = _require_pending_access_request(db, group, request_id)
+    request.status = "rejected"
+    request.decided_at = datetime.now(UTC)
+    request.decided_by = _username(current_user) or ""
+    db.commit()
+    db.refresh(request)
+    return {"status": "rejected", "request": _serialize_access_request(request, group)}
+
+
 @router.get("/admin/groups/{group_id}/share-link")
 async def class_share_link(
     group_id: int,

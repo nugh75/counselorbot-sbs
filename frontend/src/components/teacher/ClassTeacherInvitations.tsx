@@ -12,6 +12,7 @@ import {
     fillTemplate, invitationMailto, parseEmails,
     type CoTeacher, type CoTeacherShare, type GroupInvitation, type ShareRole,
 } from '@/lib/class-invitations';
+import { ClassPendingAccessRequests } from './ClassAccessRequests';
 
 type TextKey = keyof typeof classSettingsTexts;
 
@@ -351,6 +352,8 @@ export function ClassTeacherColumn({
                 ))}
             </ul>
             {teachers.error && <p role="alert" className="text-xs text-warning">{teachers.error}</p>}
+
+            {canManage && <ClassPendingAccessRequests groupId={groupId} onChanged={() => void teachers.reload()} />}
 
             {canInvite && (
                 <div className="space-y-3 border-t border-line pt-4">
