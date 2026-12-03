@@ -10,6 +10,8 @@ import json
 import math
 import re
 
+from .platform_guidance import REFERENCE_END, REFERENCE_START
+
 
 class ContextCapacityError(ValueError):
     pass
@@ -128,6 +130,8 @@ def validate_output_capacity(plan) -> None:
 
 
 _SECTION = re.compile(r"(?m)^\[[A-Z][A-Z _-]*\]")
+_PLATFORM_REFERENCE = re.compile(
+    re.escape(REFERENCE_START) + r".*?" + re.escape(REFERENCE_END) + r"\n*", re.DOTALL)
 
 
 def _without_background(system: str, meta: str = "") -> tuple[str, list[str]]:
@@ -296,6 +300,12 @@ def fit_context(system: str, message: str, history: list, profile: dict, output_
     if budget and size() > budget:
         system, removed = _without_background(system, fragments.get("meta", ""))
         report["removed"].extend(removed)
+        if size() > budget:
+            # Platform guide excerpts are supporting facts: the configured
+            # platform context stays, the excerpt block goes whole.
+            system, count = _PLATFORM_REFERENCE.subn("", system)
+            if count:
+                report["removed"].append("platform_reference")
         # Remove complete old exchanges, retaining chronological native roles.
         while history and size() > budget:
             history.pop(0)

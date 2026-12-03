@@ -41,7 +41,7 @@ def fixture(monkeypatch):
         monkeypatch.setattr(orientation, "AIService", ai)
         monkeypatch.setattr(site_chat, "AIService", ai)
         monkeypatch.setattr(site_chat, "get_index", Mock(return_value=Mock(search=Mock(return_value=[]))))
-        monkeypatch.setattr(site_chat, "read_platform_guide", lambda: None)
+        monkeypatch.setattr(site_chat, "relevant_platform_guidance", lambda *a, **k: None)
         with TestClient(app) as client:
             yield client, db, settings, identity, ai
 
