@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowLeft, ChevronRight, ImagePlus, Lock } from 'lucide-react';
-import { apiFetch, getIdentity, getViewAsAccount } from '@/lib/auth';
+import { apiFetch, getIdentity, getViewAsAccount, isLocalAuth } from '@/lib/auth';
 import { defaultForumOptions, effectiveDefaultCounselor, filterClassCounselors, parseClassSettings, toggleCounselorIds, type ClassCounselor, type ClassSettings, type ClassTool, type ClassLockKind } from '@/lib/class-settings';
 import type { ResponseFormat } from '@/lib/chat-preferences';
 import { formatCategoryLabel } from '@/lib/i18n-counselor-identity';
@@ -34,7 +34,7 @@ import { ClassNoticingTab } from './ClassNoticingTab';
 import { ClassStudentsTab } from './ClassStudentsTab';
 import { useTeacherAccessState } from './useTeacherAccessState';
 import { useTeacherResource } from './useTeacherResource';
-import { parseClassGroups } from './class-group-types';
+import { classOverviewRole, parseClassGroups } from './class-group-types';
 import { ADMIN_CLASSES_HREF } from '@/lib/admin-navigation';
 import { TeacherBreadcrumbs } from './TeacherBreadcrumbs';
 import { ClassQuickSwitcher } from './ClassQuickSwitcher';
@@ -447,6 +447,7 @@ function ClassDetail({ groupId, admin, adminRoute }: { groupId: number; admin: b
         <Button variant="secondary" onClick={() => { void groups.reload(); void settings.reload(); }}>{l('reload')}</Button>
     </Callout>;
     if (!group || !settings.data || settings.data.group_id !== groupId) return loadError;
+    const { isTutor, canManage } = classOverviewRole(group.my_role, admin);
     const activeTabs = ['overview', 'students', 'noticing', 'paths', 'forum', 'council', 'futuro', 'audit', 'toolsTab'] as const;
     const breadcrumbItems = getClassBreadcrumbs(group.name, groupId, tab, lang, adminRoute);
     return <div className="space-y-6">
@@ -467,11 +468,18 @@ function ClassDetail({ groupId, admin, adminRoute }: { groupId: number; admin: b
         {(groups.failed || settings.failed) && loadError}
         {coverOpen && <ClassImageModal open={coverOpen} group={group} onClose={() => setCoverOpen(false)}
             onUpdated={() => { setCoverOpen(false); void groups.reload(); }} />}
-        {createdBanner && <ClassCreatedBanner groupId={groupId} code={group.code} onInvite={() => {
-            setCreatedBanner(false);
-            selectTab('overview');
-            requestAnimationFrame(() => document.getElementById('class-people-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-        }} />}
+        {createdBanner && <ClassCreatedBanner groupId={groupId} code={group.code}
+            canInviteTeachers={!isLocalAuth()}
+            onInvite={() => {
+                setCreatedBanner(false);
+                selectTab('overview');
+                requestAnimationFrame(() => document.getElementById('class-people-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+            }}
+            onInviteTeachers={() => {
+                setCreatedBanner(false);
+                selectTab('overview');
+                requestAnimationFrame(() => document.getElementById('class-people-teachers')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+            }} />}
         <div role="tablist" aria-label={group.name} className="flex flex-wrap gap-2 border-b border-line pb-2">
             {activeTabs.map((key, index) => <button key={key} ref={node => { tabRefs.current[index] = node; }}
                 id={`class-tab-${key}`} type="button" role="tab" aria-selected={tab === key} aria-controls={`class-panel-${key}`}
@@ -497,7 +505,7 @@ function ClassDetail({ groupId, admin, adminRoute }: { groupId: number; admin: b
         </div>
         <div id="class-panel-students" role="tabpanel" aria-labelledby="class-tab-students" hidden={tab !== 'students'} tabIndex={0} className="space-y-6">
             {tab === 'students' && <>
-                <ClassStudentsTab groupId={groupId} groupName={group.name} groupCode={group.code} ownerUsername={group.owner_username} />
+                <ClassStudentsTab groupId={groupId} groupName={group.name} groupCode={group.code} ownerUsername={group.owner_username} canManage={canManage} isTutor={isTutor} />
             </>}
         </div>
         <div id="class-panel-noticing" role="tabpanel" aria-labelledby="class-tab-noticing" hidden={tab !== 'noticing'} tabIndex={0}>

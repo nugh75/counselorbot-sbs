@@ -8,11 +8,13 @@ import { Callout } from '@/components/ui/Callout';
 import { ClassShareLinkBlock } from './ClassShareLinkBlock';
 
 // #1084: confirmation after «Crea», with the class code, its invitation link
-// and the action that brings the teacher straight to the student invites.
-export function ClassCreatedBanner({ groupId, code, onInvite }: {
+// and the actions that bring the teacher to the student or teacher invites.
+export function ClassCreatedBanner({ groupId, code, onInvite, onInviteTeachers, canInviteTeachers = true }: {
     groupId: number;
     code: string;
     onInvite: () => void;
+    onInviteTeachers: () => void;
+    canInviteTeachers?: boolean;
 }) {
     const { lang } = useI18n();
     const l = (key: keyof typeof classSettingsTexts) => classSettingsText(lang, key);
@@ -26,7 +28,12 @@ export function ClassCreatedBanner({ groupId, code, onInvite }: {
                     <span className="font-mono text-lg font-semibold tracking-widest text-ink">{code}</span>
                 </p>
                 <ClassShareLinkBlock shareLink={shareLink} inputId="created-weblink" />
-                <Button type="button" onClick={onInvite}>{l('inviteStudents')}</Button>
+                <div className="flex flex-wrap gap-2">
+                    <Button type="button" onClick={onInvite}>{l('inviteStudents')}</Button>
+                    {canInviteTeachers && (
+                        <Button type="button" variant="secondary" onClick={onInviteTeachers}>{l('inviteTeachers')}</Button>
+                    )}
+                </div>
             </div>
         </Callout>
     );
