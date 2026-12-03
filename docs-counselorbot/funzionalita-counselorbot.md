@@ -4360,3 +4360,17 @@ Il modello locale `inkling-2-mini` (Ollama), che dal 29/11/2026 sostituisce
 `backend/reasoning_profiles.py`. Come per muse-glimmer, il budget di output
 riserva spazio alla risposta visibile anche quando il pensiero è spento, così la
 risposta non arriva vuota.
+
+### Guida funzionalità a estratti per Bussola e Assistente
+
+La Bussola e l'Assistente (base `counselorbot`) non inviano più al modello
+l'intera guida delle funzionalità, ormai troppo grande per i modelli locali
+(circa 125.000 token stimati contro un tetto di 10.000): ogni richiesta riceve
+solo le sezioni più pertinenti alla domanda e agli ultimi messaggi dello
+studente, entro circa 2.500 token. Se nessuna sezione corrisponde, si usa
+l'apertura di «Bussola, Assistente e Guida». Gli estratti stanno in un blocco
+`[PLATFORM REFERENCE]` delle istruzioni; quando nemmeno l'estratto entra nel
+contesto del modello, il blocco viene tolto per intero prima dello storico,
+mentre il contesto della piattaforma configurato resta. Nell'Assistente la
+guida resta citata come fonte. La selezione è lessicale: una domanda in una
+lingua diversa da quella della guida trova meno corrispondenze.
