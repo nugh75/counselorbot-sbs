@@ -37,6 +37,12 @@ export function latestPausedByTool(frozen: FrozenSessionSummary[]): Map<string, 
     return byTool;
 }
 
+// Scheda strumento: le chat in pausa di quello strumento, la più recente prima.
+// Le prove del docente (taccuino simulato) restano fuori, come in «Da riprendere».
+export function pausedChatsForTool(frozen: FrozenSessionSummary[], toolId: string): FrozenSessionSummary[] {
+    return frozen.filter(row => row.questionnaire_type === toolId && !row.practice_notebook_id);
+}
+
 // "Consigliati per te": prima le chat in pausa (le più recenti), poi gli
 // strumenti indicati dalla Bussola. Solo strumenti attivi nel catalogo, mai
 // quelli già compilati, al massimo tre.
