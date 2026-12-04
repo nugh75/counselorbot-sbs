@@ -7,6 +7,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
+import { ChatBubble } from '@/components/ui/ChatBubble';
+import { ChatMarkdown } from '@/components/ui/ChatMarkdown';
+import { ChatRow } from '@/components/ui/ChatShell';
 import { useI18n } from '@/lib/i18n-context';
 import { practiceNotebookText } from '@/lib/i18n-practice-notebooks';
 import { QUESTIONNAIRES, type QuestionnaireType } from '@/lib/questionnaires';
@@ -97,14 +100,18 @@ export function PracticeChats({ notebookId, openChats, openChatsFailed }: {
                             </button>}
                         </div>
                         {shown === row.sessionId && (
-                            <div data-practice-transcript className="mt-2 space-y-2">
+                            <div data-practice-transcript role="log" aria-label={instrumentName(row.instrument)} className="mt-2 space-y-2">
                                 {transcript === null && !transcriptFailed && <p role="status" className="text-sm text-ink-muted">{t('common.loading')}</p>}
                                 {transcriptFailed && <p role="alert" className="text-sm text-danger">{l('transcriptError')}</p>}
                                 {transcript?.map((message, index) => (
-                                    <div key={index}>
-                                        <p className="text-xs font-semibold text-ink-muted">{l(message.role === 'student' ? 'roleStudent' : 'roleCounselor')}</p>
-                                        <p className="whitespace-pre-line text-ink">{message.text}</p>
-                                    </div>
+                                    <ChatRow key={index} role={message.role === 'student' ? 'user' : 'assistant'}>
+                                        <ChatBubble role={message.role === 'student' ? 'user' : 'assistant'} className="max-w-full">
+                                            <p className={`mb-1 text-xs font-semibold ${message.role === 'student' ? '' : 'text-ink-muted'}`}>{l(message.role === 'student' ? 'roleStudent' : 'roleCounselor')}</p>
+                                            {message.role === 'student'
+                                                ? <p className="whitespace-pre-wrap">{message.text}</p>
+                                                : <ChatMarkdown content={message.text} locale={lang} errorMessage={t('guided.stepConnError')} />}
+                                        </ChatBubble>
+                                    </ChatRow>
                                 ))}
                             </div>
                         )}

@@ -21,12 +21,11 @@ import {
     X,
 } from 'lucide-react';
 import { format } from 'date-fns';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import { useI18n } from '@/lib/i18n-context';
 import { Button, Spinner, SPIN } from '@/components/ui/Button';
 import { ConfirmInline } from '@/components/ui/ConfirmInline';
 import { ChatBubble } from '@/components/ui/ChatBubble';
+import { ChatMarkdown } from '@/components/ui/ChatMarkdown';
 import { stripControlMarkers } from '@/lib/control-markers';
 
 type LogDetails = Record<string, unknown>;
@@ -233,25 +232,8 @@ function formatDate(value?: string | null): string {
     }
 }
 
-function LogMarkdown({ text }: { text: string }) {
-    return (
-        <div className="prose prose-sm min-w-0 max-w-none break-words text-ink-body prose-p:my-2 prose-pre:my-2 prose-pre:whitespace-pre-wrap prose-headings:my-2 prose-ul:my-2 prose-ol:my-2 prose-li:my-1 prose-table:my-2">
-            <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                    table: ({ children }) => <div className="my-4 overflow-x-auto"><table className="w-full border-collapse text-left text-sm">{children}</table></div>,
-                    th: ({ children, style }) => <th style={style} className="border-b border-line bg-surface-sunken p-2 align-top font-semibold text-ink-body">{children}</th>,
-                    td: ({ children, style }) => <td style={style} className="border-b border-line p-2 align-top">{children}</td>,
-                }}
-            >
-                {text}
-            </ReactMarkdown>
-        </div>
-    );
-}
-
 export function LogViewer() {
-    const { t } = useI18n();
+    const { lang, t } = useI18n();
     const [logs, setLogs] = useState<LogEntry[]>([]);
     const [total, setTotal] = useState(0);
     const [loading, setLoading] = useState(true);
@@ -717,7 +699,7 @@ export function LogViewer() {
     const detailBlock = (label: string, text: string, key?: string) => (
         <div key={key} className="rounded-control border border-line bg-surface-sunken p-4">
             <div className="mb-1 text-xs font-semibold text-ink-muted">{label}</div>
-            <LogMarkdown text={text} />
+            <ChatMarkdown content={text} locale={lang} errorMessage={t('guided.stepConnError')} />
         </div>
     );
 
@@ -1287,7 +1269,7 @@ export function LogViewer() {
             {selectedSession && typeof document !== 'undefined' && createPortal(
                 <div
                     ref={overlayRef}
-                    className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 p-2 sm:p-4"
+                    className="fixed inset-0 z-[100] flex items-center justify-center bg-backdrop p-2 sm:p-4"
                     onClick={(event) => { if (event.target === event.currentTarget) setSelectedSession(null); }}
                 >
                     <div
@@ -1335,7 +1317,7 @@ export function LogViewer() {
                                         {botText && (
                                             <ChatBubble role="assistant" className="w-full">
                                                 <p className="mb-1 text-xs font-semibold text-ink-muted">{t('admin.logs.counselor')}</p>
-                                                <LogMarkdown text={botText} />
+                                                <ChatMarkdown content={botText} locale={lang} errorMessage={t('guided.stepConnError')} />
                                             </ChatBubble>
                                         )}
                                         {error && detailBlock(t('admin.logs.d.error'), error)}
