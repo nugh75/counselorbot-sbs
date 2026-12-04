@@ -1,7 +1,7 @@
 # Handoff — Primi passi / Riprendi il filo
 
 ## Stato
-Implementazione completa sul branch `feature/primi-passi-filo`; commit e PR ancora da creare.
+Implementazione completa, commit e PR aperta: https://github.com/nugh75/counselorbot-sbs/pull/1121
 
 ## Fatto
 - Rotta `/filo` (pagina spostata da `/bussola`); `/bussola` redirect permanente con query preservata (`legacy-routes.ts`).
@@ -19,9 +19,8 @@ Implementazione completa sul branch `feature/primi-passi-filo`; commit e PR anco
 - `make guidance-check` da eseguire prima della PR.
 
 ## Prossimi passi
-1. `make guidance-check`.
-2. Commit atomici + push + PR non in bozza + `gh project item-add 5`.
-3. Segnalare nel corpo PR eventuali valori DB di fabbrica che citano «Bussola» (il DB resta la fonte runtime, non viene modificato).
+1. Attendere la review e il merge dell’utente (PR #1121, non in bozza, progetto aggiornato).
+2. Verificare a mano `counselorbot_chat_context` in Salute dei prompt se cita ancora «Bussola/Compass».
 
 ## Blocchi e rischi
 - Dipendenza da `origin/main` per `guidance-check`.
