@@ -56,7 +56,7 @@ async function waitRelease(page, control) {
 
 const surfaces = {
     bussola: { path: '/bussola', composer: '#bussola-composer', send: 'Invia alla Bussola', stop: null, pending: 'La Bussola sta collegando', suggestion: 'Come funziona la piattaforma?', resume: 'Rivedi l’ultimo orientamento' },
-    assistente: { path: '/assistente', composer: 'form.assistente-composer textarea', send: 'Invia', stop: 'Ferma la risposta', pending: 'Sto pensando...' },
+    assistente: { path: '/assistente', composer: '#assistente-composer', send: 'Invia', stop: 'Ferma la risposta', pending: 'Sto pensando...' },
 };
 
 for (const [name, surface] of Object.entries(surfaces)) {

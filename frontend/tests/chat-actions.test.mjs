@@ -76,7 +76,7 @@ for (const width of [390, 1440]) {
         const { page, context, control } = await fixture(width);
         try {
             await page.goto(`${origin}/assistente`);
-            const composer = page.locator('form.assistente-composer textarea');
+            const composer = page.locator('#assistente-composer');
             await composer.waitFor({ timeout: 120000 });
             await composer.fill('Come organizzo lo studio?');
             await composer.press('Enter');

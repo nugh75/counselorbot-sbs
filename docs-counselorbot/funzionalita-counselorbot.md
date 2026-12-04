@@ -1009,6 +1009,14 @@ quando la risposta lo consente (chat guidata e Assistente), **pollice su/giù**
 con lo stato premuto indicato; nell’Assistente il voto è unico e mostra
 «Grazie!». Le fonti dell’Assistente restano in fondo alla risposta e aprono
 l’anteprima del documento.
+In `/assistente` l’area della conversazione ha un’intestazione interna con il solo
+nome dello strumento («Assistente»), sullo stile di quella della chat guidata, e il
+trascritto è collegato a quel titolo per i lettori di schermo; il toggle della sidebar
+resta in quell’intestazione. La scrittura usa il fondale standard della chat (filetto
+superiore su `surface`) e resta ancorata al fondo su telefono. Durante lo streaming il
+trascritto segue il fondo solo se chi legge è già in fondo: risalendo a rileggere non
+viene riportato giù. Le etichette condivise «sto pensando» e «Domande suggerite»
+arrivano dalle chiavi `chat.*`, non più da Bussola o chat guidata.
 Lo standard completo per chi crea o modifica una chat (componenti condivisi, layout,
 Markdown, composer, impostazioni, audio, checklist) è in
 `docs/operations/chat-ux-standard.md` (#660).

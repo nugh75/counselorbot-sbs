@@ -25,7 +25,6 @@ import { addMessageDiagrams } from '@/lib/diagram-request';
 import { Tooltip } from '@/components/ui/Tooltip';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { PageHeader } from '@/components/ui/PageHeader';
 import { ChatMarkdown } from '@/components/ui/ChatMarkdown';
 import { AudioInput } from '@/components/ui/AudioInput';
 import { AudioSendOption } from '@/components/ui/AudioSendOption';
@@ -34,6 +33,7 @@ import { ChatActionsPopover } from '@/components/ui/ChatActionsPopover';
 import { ChatMenuSection } from '@/components/ui/ChatOptionsMenu';
 import { ListenButton } from '@/components/voice-reader/VoiceReader';
 import { chatLayoutLabel } from '@/lib/i18n-chat-layout';
+import { isNearBottom } from '@/lib/chat-scroll';
 import { diagramContentForSpeech } from '@/lib/diagram-content';
 import { createStreamedMessage } from '@/lib/streamed-message';
 import { SkeletonText } from '@/components/ui/Skeleton';
@@ -162,6 +162,10 @@ export default function AssistentePage() {
     const [preview, setPreview] = useState<PreviewState | null>(null);
     const [selectedTopicId, setSelectedTopicId] = useState<TopicId>(firstTopic('competenzestrategiche', 'studente'));
     const scrollRef = useRef<HTMLDivElement>(null);
+    // Finché il lettore è in fondo lo streaming ce lo tiene; appena risale a
+    // rileggere smette di riportarlo giù (stesso comportamento della chat
+    // guidata e della chat libera, via isNearBottom).
+    const stickToBottom = useRef(true);
     // Domande suggerite dal DB (gestite da admin), per topic; per le lingue senza
     // righe si ricade sulle varianti i18n.
     const [dbQuestions, setDbQuestions] = useState<AssistantQuestionsByTopic>({});
@@ -265,11 +269,11 @@ export default function AssistentePage() {
         return () => { active = false; };
     }, []);
 
-    const scrollToBottom = () => {
-        requestAnimationFrame(() => {
-            scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
-        });
-    };
+    useEffect(() => {
+        const el = scrollRef.current;
+        if (!el || !stickToBottom.current) return;
+        el.scrollTop = el.scrollHeight;
+    }, [messages]);
 
     // Domande suggerite dell'argomento: dal DB (gestite da admin), altrimenti
     // le varianti i18n del prompt. Collezione dinamica senza topic: nessuna.
@@ -287,12 +291,11 @@ export default function AssistentePage() {
         setInput('');
         setMessages((m) => [...m, { role: 'user', content: question }, { role: 'assistant', content: '' }]);
         setLoading(true);
-        scrollToBottom();
 
         requestRef.current?.abort();
         const controller = new AbortController();
         requestRef.current = controller;
-        const reply = createStreamedMessage<Msg>((update) => { setMessages(update); scrollToBottom(); }, controller.signal);
+        const reply = createStreamedMessage<Msg>((update) => { setMessages(update); }, controller.signal);
 
         try {
             const result = await streamChat(
@@ -430,7 +433,7 @@ export default function AssistentePage() {
     // token, quindi la regione porta lo stato di attesa e poi la risposta finita.
     const lastMessage = messages[messages.length - 1];
     const liveAnnouncement = loading
-        ? t('guided.thinking')
+        ? t('chat.thinking')
         : lastMessage?.role === 'assistant' && lastMessage.content.trim()
             ? lastMessage.content
             : '';
@@ -539,12 +542,14 @@ export default function AssistentePage() {
                     (sticky) deve potersi fermare sul bordo del viewport di pagina.
                     Da lg l'altezza è fissa (h-chat) e overflow-hidden resta. */}
                 <div className="flex min-h-chat flex-1 min-w-0 flex-col gap-2 lg:overflow-hidden lg:min-h-0 lg:gap-4">
-                    {/* Testata della chat: toggle sidebar + titolo. Il titolo resta
-                        visibile anche a sidebar chiusa, che è lo stato predefinito. */}
-                    <div className="shrink-0">
-                        <PageHeader
-                            title={t('assistant.title')}
-                            icon={<button
+                    <ChatGPTUsageBadge />
+                    {/* Intestazione interna all'area di conversazione: solo il
+                        nome dello strumento, sullo stile dell'header di
+                        ChatWorkspace. Il toggle della sidebar resta qui, così è
+                        raggiungibile anche quando il pannello è chiuso. */}
+                    <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-card border border-line bg-surface">
+                        <header className="flex shrink-0 items-center gap-3 border-b border-line px-3 py-2">
+                            <button
                                 type="button"
                                 onClick={toggleSidebar}
                                 aria-expanded={sidebarOpen}
@@ -553,11 +558,16 @@ export default function AssistentePage() {
                                 className="flex h-control w-control shrink-0 items-center justify-center rounded-control border border-line bg-surface text-ink-muted transition-colors hover:border-brand-line hover:text-link"
                             >
                                 {sidebarOpen ? <PanelLeftClose className="h-5 w-5" aria-hidden="true" /> : <PanelLeftOpen className="h-5 w-5" aria-hidden="true" />}
-                            </button>}
-                        />
-                    </div>
-                    <ChatGPTUsageBadge />
-                    <ChatTranscript ref={scrollRef} announcement={liveAnnouncement} aria-label={t('assistant.title')} className="min-h-0 flex-1 overflow-y-auto rounded-card border border-line bg-surface p-4 space-y-4">
+                            </button>
+                            <h1 id="assistente-chat-title" className="min-w-0 truncate font-semibold text-ink">{t('assistant.title')}</h1>
+                        </header>
+                        <ChatTranscript
+                            ref={scrollRef}
+                            announcement={liveAnnouncement}
+                            onScroll={(event) => { stickToBottom.current = isNearBottom(event.currentTarget); }}
+                            aria-labelledby="assistente-chat-title"
+                            className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-4 space-y-4"
+                        >
                         {messages.length === 0 && (
                             <div className="flex items-start gap-4 text-ink-muted">
                                 <p className="text-sm leading-relaxed pt-1">{welcomeText}</p>
@@ -565,7 +575,7 @@ export default function AssistentePage() {
                         )}
 
                         {messages.map((msg, i) => msg.role === 'assistant' && !msg.content ? (
-                            <ChatPending key={i} label={t('guided.thinking')} />
+                            <ChatPending key={i} label={t('chat.thinking')} />
                         ) : (
                             <ChatRow key={i} role={msg.role === 'user' ? 'user' : 'assistant'}>
                                 <ChatBubble role={msg.role === 'user' ? 'user' : 'assistant'}>
@@ -626,7 +636,8 @@ export default function AssistentePage() {
                                 )}
                             </ChatRow>
                         ))}
-                    </ChatTranscript>
+                        </ChatTranscript>
+                    </div>
 
                     <ChatContinuation locale={lang} {...continuation} />
                     {/* Composer unico: input e controlli dentro la stessa card, cosi'
@@ -635,9 +646,9 @@ export default function AssistentePage() {
                         card resta ancorata al fondo della vista; da lg termina a
                         ~40px dal fondo finestra e -mb-12 sul wrapper annulla il
                         padding-bottom del main, senza lasciare banda morta. */}
-                    <div className="shrink-0 max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:-mx-4 max-lg:-mb-12 max-lg:bg-background max-lg:px-4 max-lg:pb-4 max-lg:pt-1">
-                        <form onSubmit={(e) => { e.preventDefault(); void send(); }} className="assistente-composer space-y-2 p-4">
-                            {!loading && !voiceMode && <ChatSuggestions label={t('orientation.suggested.label')} items={topicQuestions} composerId="assistente-composer" onInsert={setInput} />}
+                    <div className="shrink-0 max-lg:sticky max-lg:bottom-0 max-lg:z-10 max-lg:-mx-4 max-lg:-mb-12 max-lg:bg-surface max-lg:px-4 max-lg:pb-4 max-lg:pt-1">
+                        <form onSubmit={(e) => { e.preventDefault(); void send(); }} className="space-y-2 border-t border-line bg-surface p-3 sm:p-4">
+                            {!loading && !voiceMode && <ChatSuggestions label={t('chat.suggestions')} items={topicQuestions} composerId="assistente-composer" onInsert={setInput} />}
                             <div className="flex items-end gap-2">
                                 <ChatActionsPopover label={chatLayoutLabel(lang, 'options')}>{close => <div className="divide-y divide-line">
                                     <ChatMenuSection title={chatLayoutLabel(lang, 'menuActions')}>
