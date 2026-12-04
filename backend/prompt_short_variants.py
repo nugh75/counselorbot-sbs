@@ -40,6 +40,7 @@ def _build() -> dict[str, str]:
     variants = {key: _text(key) for key in (
         "counselorbot_chat_context", "site_chat_knowledge_card", "prompt_idea_focus", "prompt_qpcs_analysis",
         "prompt_qpcc_factor", "prompt_obiettivo_interview", "prompt_qsar_second_level", "prompt_second_level",
+        "directive_thinking",
     )}
     for key in ("prompt_counselorbot_chat_studente", "prompt_counselorbot_chat_docente",
                 "prompt_site_chat_studente", "prompt_site_chat_docente"):

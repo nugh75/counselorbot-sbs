@@ -21,6 +21,7 @@ EXPECTED = {
     "prompt_qpcs_welcome", "prompt_qpcc_welcome", "prompt_qap_welcome",
     "prompt_idea_focus", "prompt_qpcs_analysis", "prompt_qpcc_factor", "prompt_obiettivo_interview",
     "prompt_qsar_second_level", "prompt_second_level",
+    "directive_thinking",  # contratto pedagogico, 2026-12-04
 }
 
 

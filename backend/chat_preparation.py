@@ -80,6 +80,7 @@ from .prompt_contract import (
     objective_focus_stage,
     turn_contract,
 )
+from .prompt_contract import step_kind as contract_step_kind
 from .prompt_variants import level_config, variant_levels, variant_text
 from .qsa_essential import directive as essential_directive
 from .qsa_essential import is_essential_summary, validate_path
@@ -568,13 +569,18 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
         )
     )
     example_lens = "A1r" if (questionnaire_type or "").upper() == "QSAR" else "A5"
-    notes_tail = recommendation_blocks.notes_directive(
+    notes_args = dict(
         advice_allowed=bool(not descriptive and component_options["certified_strategy_limit"] and component_flags.get("certified_strategies", True)),
         idea=questionnaire_type == IDEA_INSTRUMENT,
         hypothesis_allowed=hypothesis_allowed,
         example_lens=example_lens,
         guided=not free_chat,
     )
+    notes_tail = recommendation_blocks.notes_directive(**notes_args)
+    # Contratto pedagogico (2026-12-04): ogni blocco di regole ha una forma
+    # compatta per i livelli a prompt corto; le coppie si scambiano nel resto
+    # dell'envelope di quei livelli, senza toccare il canale grande.
+    compact_swaps = [(notes_tail, recommendation_blocks.notes_directive(**notes_args, compact=True))]
     conversation_tail = _recommendation_service.conversation_context(
         db, session_id=session_id, username=identity.get("username", ""),
         message=request.message or "", language=request.language or "it",
@@ -724,7 +730,7 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
         or (request.phase and db.query(models.GuidedStep).filter_by(
             questionnaire_type=questionnaire_type).first())
     )
-    contract = free_chat_contract(configs, request.language or "it") if free_chat else turn_contract(
+    contract_args = dict(
         language=request.language or "it", questionnaire_type=questionnaire_type,
         strategies_step_label=(_strategies_step_label(db, questionnaire_type, request.language or "it")
                                if is_analysis_only_mode(step_mode) else None),
@@ -736,7 +742,14 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
         thread_state=thread_state,
         guided_choice=guided_choice,
         existing_prompt=system_prompt_final,
+        step_kind=contract_step_kind(
+            request.phase, step.system_prompt_mode if step else step_mode,
+            intro=bool(request.phase in WELCOME_PHASE_IDS or (step and _is_intro_step_mode(step.system_prompt_mode)))),
     )
+    contract = free_chat_contract(configs, request.language or "it") if free_chat else turn_contract(**contract_args)
+    if not free_chat:
+        components["turn_contract_compact"] = turn_contract(**contract_args, compact=True)
+        compact_swaps.append((contract, components["turn_contract_compact"]))
     if not descriptive and contract and "[TURN CONTRACT]" not in system_prompt_final and contract.strip() not in system_prompt_final:
         system_prompt_final += "\n\n" + contract
     if questionnaire_type.upper() == 'QPCC':
@@ -766,7 +779,9 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
         branch_directive = exploration_directive(request)
         system_prompt_final += branch_directive
         components["exploration"] = branch_directive
-    system_prompt_final = apply_response_format(system_prompt_final, getattr(request, "response_format", "standard"))
+    response_format = getattr(request, "response_format", "standard")
+    system_prompt_final = apply_response_format(system_prompt_final, response_format)
+    compact_swaps.append((apply_response_format("", response_format), apply_response_format("", response_format, compact=True)))
     if notes_tail and "[SESSION NOTES]" not in system_prompt_final and notes_tail.strip() not in system_prompt_final:
         system_prompt_final += notes_tail
     if descriptive:
@@ -788,6 +803,7 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
     assert not prefix or system_prompt_final.startswith(prefix)
     remainder = system_prompt_final[len(prefix):].lstrip("\n")
     variants = {}
+    compact_levels = {level for level, limits in variant_levels(configs).items() if limits.get("short_prompt")}
     for level, config in level_configs.items():
         persona_key = f"counselor_persona:{request.counselor_id}"
         persona = variant_text(configs, persona_key, level).strip() or c_persona
@@ -814,8 +830,13 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
         level_message = full_message
         if is_step_entry and request.mode.startswith(("qpcs-", "idea-")) and component_flags.get("step_prompt", True):
             level_message = f"{message_scores_context}\n\n{phase_text}".strip() if message_scores_context else phase_text
+        level_remainder = remainder
+        if level in compact_levels:
+            for full, short in compact_swaps:
+                if full.strip() and full.strip() in level_remainder:
+                    level_remainder = level_remainder.replace(full.strip(), short.strip(), 1)
         variants[level] = {
-            "system": "\n\n".join(part for part in (level_prefix, remainder) if part),
+            "system": "\n\n".join(part for part in (level_prefix, level_remainder) if part),
             "message": level_message,
             "components": {
                 "system_prompt": rendered(level_systems[level]) if component_flags.get("system_prompt", True) else "",
