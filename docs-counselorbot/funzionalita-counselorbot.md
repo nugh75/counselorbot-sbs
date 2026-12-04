@@ -572,7 +572,7 @@ secondari passano alla taglia normale e le pagine privacy e consiglio di classe
 usano un solo peso di testo. Comportamento, API, testi e `data-testid` non cambiano.
 
 **Pagine isolate piatte: Bussola, Assistente, gradimento, Guide, strumenti e somministrazione (#959).**
-Le pagine fuori dalle aree seguono l'aspetto piatto delle aree. In `/bussola` le
+Le pagine fuori dalle aree seguono l'aspetto piatto delle aree. In `/filo` le
 sezioni (intestazione, bivio iniziale, ripresa, conclusione, suggerimenti) sono `Card`
 piatte e resta un solo riquadro, il pannello della conversazione. In `/assistente` il
 trascritto è l'unico riquadro: scrittura e anteprima del documento non hanno più ombra
@@ -917,21 +917,25 @@ Nel pannello di gestione e costruzione dei counselor (`CounselorsPanel`, Issue #
 - **Caricamento da computer e persistenza**: la scheda «Carica da computer» consente il drag-and-drop o la selezione di immagini PNG, JPG, WebP o SVG (fino a 5 MB) con anteprima immediata; per i counselor già censiti, il salvataggio carica l'immagine sull'endpoint protetto `POST /api/admin/counselors/{counselor_id}/avatar`, persistendola su disco in `data/uploads/counselors/` e impostando `avatar` e `avatar_url` a `/api/counselors/{id}/avatar`, servito pubblicamente con header di cache tramite `GET /api/counselors/{counselor_id}/avatar`.
 - **URL o preset manuale**: la terza scheda permette di digitare o incollare direttamente un URL esterno o un path SVG statico esistente (es. `/images/counselors/marco.svg`).
 
-## Bussola, Assistente e Guida
+## Primi passi / Riprendi il filo, Assistente e Guida
 
-Class availability applies to Compass (`bussola`) and Assistant (`assistant`).
+**Nome dinamico, una sola rotta.** Lo strumento un tempo chiamato «Bussola» si chiama **Primi passi** finché lo studente non ha usato alcuno strumento, poi **Riprendi il filo**: il cambio avviene una sola volta e non torna indietro. La rotta è `/filo`; `/bussola` reindirizza in modo permanente conservando la query. L’icona è fissa (un percorso, non più la bussola) e la voce resta nella stessa posizione del menu. Le viste docente, amministrazione e guida mostrano entrambi i nomi, così chi spiega riconosce lo stesso strumento. I nomi interni (`orientation`, le chiavi `orientation.*` e `bussola`) restano invariati.
+
+**Schede «Da riprendere» calcolate dal codice.** In cima alla pagina, prima della chat, l’endpoint deterministico di sola lettura `GET /api/orientation/resume` restituisce `started` e un elenco di voci con cosa, stato, eventuale scadenza e collegamento al punto giusto. Al primo accesso, al posto delle schede compare un benvenuto con il punto da cui partire. Le fonti sono i dati dello studente corrente e delle sue classi: sessioni sospese, mappe Idea, Tavoli, compiti del docente con scadenza e stato, passi aperti dei piani operativi (comprese le somministrazioni in-app non concluse), incontri prenotati o da prenotare, attività future della Linea del tempo, revisioni degli obiettivi in scadenza e risposte non lette nel forum degli argomenti dello studente. La chat interrotta salvata solo nel browser compare come scheda lato pagina. Sono sempre esclusi `TeacherNote` (note private del docente) e qualsiasi dato di un’altra classe o di un altro studente. Lo stesso calcolo alimenta il nome dinamico e una versione compatta iniettata nel contesto della chat, che può parlare delle schede ma non modificarle. Il pulsante «Riprendi» dell’header e la lista del menu mobile sono stati rimossi; restano le schede di questa pagina e la sezione «Da riprendere» dell’Area personale.
+
+Class availability applies to «Primi passi / Riprendi il filo» (`bussola`) and Assistant (`assistant`).
 Teachers configure them under **Orientation and help** in the class tools section.
 For students, a feature is available if any active class enables it; staff and users
 without active classes retain their existing access. Disabled entries disappear
-from the header/menu and Compass home cards. Disabling Compass also removes the
+from the header/menu and its home cards. Disabling it also removes the
 new-student orientation requirement, without marking orientation completed.
-The server rejects new Compass sessions, messages and completion writes, and
+The server rejects new sessions, messages and completion writes, and
 Assistant chat requests, with HTTP 403 when the respective class feature is disabled.
-Existing Compass sessions remain readable with their saved conversation and history.
+Existing sessions remain readable with their saved conversation and history.
 Assistant role eligibility still applies; role denial and class unavailability
 keep their respective explanations.
 
-Compass recommendation cards always use the student's resolved enabled tools,
+Recommendation cards always use the student's resolved enabled tools,
 including model JSON, free text, offline ranking, opening messages and existing
 cards carried into a new turn. Disabled cards cannot be started. The starting
 questionnaire is QSA when enabled, or enabled QSAr when the shorter version is
@@ -1050,14 +1054,14 @@ parla di passi o fasi, usa profilo e punteggi come contesto e propone strategie
 o letture solo quando lo studente le chiede o servono alla domanda. Il formato
 scelto in chat resta valido.
 
-Le pagine `/bussola` e `/assistente`, con il selettore del taccuino nel contesto,
+Le pagine `/filo` e `/assistente`, con il selettore del taccuino nel contesto,
 il profilo studente di prova, il richiamo all’abbonamento ChatGPT e il campo del
 diagramma, usano i token semantici e le primitive `Card`, `PageHeader` e
 `Callout` (audit UI 2026-10-30, zona 2): spaziature su griglia di 8, due soli
 pesi, niente maiuscolo né cerchi decorativi, controlli alti almeno 44px. Testi,
 passi e comportamento non cambiano.
 
-- **Bussola** (`/bussola`): conversazione per orientarsi fra gli strumenti.
+- **Primi passi / Riprendi il filo** (`/filo`, già «Bussola»): conversazione per orientarsi fra gli strumenti.
   Ascolta ciò che lo studente vuole affrontare e consiglia da quale strumento
   partire, aiutando a valutare tempi e impegno. Non somministra questionari, non
   produce punteggi e non fa diagnosi, non svolge al proprio interno le altre
