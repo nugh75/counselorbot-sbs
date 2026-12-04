@@ -38,10 +38,11 @@ test('the owned pages have no boxed Card', () => {
     // The RIASEC exploratory result adds one flat card (no boxed Card).
     assert.equal((runner.match(/<Card [^>]*variant="flat"/g) ?? []).length, 5);
     // Primi passi / Riprendi il filo tiene un solo riquadro non piatto: il
-    // pannello della conversazione; schede di ripresa e stati sono piatte.
+    // pannello della conversazione; schede «Da dove partire» e stati sono
+    // piatte, «Da riprendere» è un elenco EntryLink.
     const filo = read('app/filo/page.tsx');
     assert.equal((filo.match(/<Card(?![^>]*variant="flat")[^>]*>/g) ?? []).length, 1);
-    assert.equal((filo.match(/<Card [^>]*variant="flat"/g) ?? []).length, 6);
+    assert.equal((filo.match(/<Card [^>]*variant="flat"/g) ?? []).length, 4);
 });
 
 test('chat pages carry no shadow and one conversation box', () => {
