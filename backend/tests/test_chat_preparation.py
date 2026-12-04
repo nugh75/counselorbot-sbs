@@ -63,12 +63,14 @@ def test_all_steps_and_languages_use_identical_runtime_and_audit_preparation():
                     actual = prepare_chat_turn(db, ai, request, "parity", {},
                                                include_retrieval=False, include_history=False,
                                                create_anonymous_code=False)
+                    # Local channel: the audit fits with the Ristretto variants of this envelope.
+                    data = ai.context_data
                     audited = build_prompt_audit(db, payload, ai_service_cls=FixedAI)
                     plan = resolve_plan("test-local", disable_thinking=ai.disable_thinking,
                                         requested_max_tokens=actual.max_tokens, fallback_max_tokens=700)
                     sys, msg, history, _report = fit_context(
                         actual.system_prompt_final, actual.full_message, actual.history,
-                        context_profile(ai.config, "ollama", "test-local"), plan.max_tokens,
+                        context_profile(ai.config, "ollama", "test-local"), plan.max_tokens, context_data=data,
                     )
                     assert audited["envelope"] == {"system_prompt_final": sys, "full_message": msg, "history": history}, (step.id, lang, length)
                     assert audited["resolved"]["max_tokens"] == actual.max_tokens
