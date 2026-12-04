@@ -62,4 +62,7 @@ test('start tools: starting tool first, tried ones out, at most four', async () 
     // «Riprendi il filo»: only tools not tried yet.
     assert.deepEqual(startTools(catalog, ['QSA', 'ZTPI']), ['QSAr', 'QPCS', 'IDEA', 'SAVICKAS']);
     assert.deepEqual(startTools(['QSA'], ['QSA']), []);
+    // RIASEC belongs to the starting group, and a compiled one drops out.
+    assert.deepEqual(startTools(['IDEA', 'RIASEC'], []), ['RIASEC', 'IDEA']);
+    assert.deepEqual(startTools(['IDEA', 'RIASEC'], ['RIASEC']), ['IDEA']);
 });

@@ -41,12 +41,14 @@ LANGUAGE_NAMES = {
     "it": "Italian", "en": "English", "es": "Spanish",
     "fr": "French", "de": "German", "sv": "Swedish",
 }
-# Tre famiglie: solo i sei questionari hanno
-# item da compilare, e solo a loro si applica la regola sulla somministrazione.
+# Tre famiglie: solo i questionari hanno item da compilare. La regola sulla
+# somministrazione esterna vale per i sei sulle competenze strategiche; RIASEC si
+# compila in app in ogni lingua. La parita' col catalogo frontend e' verificata da
+# tests/test_orientation_catalog_parity.py.
 TOOL_GROUPS = (
     (
         "QUESTIONNAIRES - item-level instruments that return a factor profile",
-        ("QSA", "QSAr", "ZTPI", "QPCS", "QPCC", "QAP"),
+        ("QSA", "QSAr", "ZTPI", "QPCS", "QPCC", "QAP", "RIASEC"),
     ),
     (
         "GUIDED CONVERSATIONS - no items, no score, run entirely inside CounselorBot",
@@ -66,6 +68,7 @@ TOOL_DESCRIPTIONS = {
     "QPCS": "perceived strategic competences",
     "QPCC": "perceived competences and beliefs about oneself",
     "QAP": "career adaptability, future choices and resources for change",
+    "RIASEC": "professional interests across six areas (O*NET Interest Profiler Short Form, 60 work activities); filled in inside CounselorBot in every language, Italian included; no guided chat",
     "SAVICKAS": "narrative career-construction interview",
     "EVENTO_STUDIO": "guided look back at one significant study event: the facts, what worked, what did not, a second look and what to try next time",
     "EVENTO_PROFESSIONALE": "guided look back at one significant work event: the facts, what worked, what did not, a second look and what to try next time",
@@ -83,6 +86,8 @@ _KEYWORDS = {
     "QPCS": ("competenz", "competenc", "skills", "fahigkeit", "formaga"),
     "QPCC": ("convinzion", "belief", "fiducia", "creenc", "uberzeug", "tillit"),
     "QAP": ("carrier", "career", "profession", "lavor", "job", "beruf", "trabaj", "yrke"),
+    # «mi interessa» da solo non deve bastare: servono nome o «interessi» al plurale.
+    "RIASEC": ("riasec", "holland", "o*net", "interessi professional", "miei interessi", "interests", "career interest", "intereses", "interets", "interessen", "intressen"),
     "SAVICKAS": ("storia", "story", "raccont", "biograf", "geschichte", "historia", "beratt"),
     "EVENTO_STUDIO": ("episod", "evento", "event", "lezion", "lesson", "tirocin", "internship", "stage", "praktik", "hande"),
     "EVENTO_PROFESSIONALE": ("episod", "evento", "event", "riunion", "meeting", "colloqu", "tirocin", "internship", "praktik", "hande"),
@@ -119,6 +124,7 @@ _PLATFORM_HELP = {
         '• ZTPI: riflettere sul rapporto con passato, presente e futuro.\n'
         '• QPCS e QPCC: esplorare le competenze strategiche che percepisci e le convinzioni che hai su di te.\n'
         '• QAP: approfondire adattabilità e risorse per le scelte professionali.\n'
+        '• RIASEC: esplorare i tuoi interessi professionali in sei aree (60 attività; si compila qui in ogni lingua, italiano compreso, senza chat guidata).\n'
         'Percorsi guidati (niente voci da compilare, nessun punteggio):\n'
         '• SAVICKAS: svolgere un’intervista narrativa sulla tua storia e sul progetto professionale.\n'
         '• EVENTO_STUDIO — Evento significativo di studio: rileggi un episodio di studio.\n'
@@ -129,7 +135,7 @@ _PLATFORM_HELP = {
         '• IDEA: mettere a fuoco un’idea, una decisione o un progetto con una conversazione e una mappa.\n'
         'Apprendimento attivo:\n'
         '• pQBL: studiare un PDF attraverso domande e feedback.\n'
-        'I questionari non si compilano qui in italiano: in italiano li compili su competenzestrategiche.it e qui lavoriamo sui risultati. In inglese, spagnolo, francese, tedesco e svedese puoi compilarli anche qui, ma quelle versioni non sono ancora validate. SAVICKAS, EVENTO_STUDIO, EVENTO_PROFESSIONALE, OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA, IDEA e pQBL non sono questionari: funzionano qui in tutte le lingue.\n'
+        'Tranne RIASEC, i questionari non si compilano qui in italiano: in italiano li compili su competenzestrategiche.it e qui lavoriamo sui risultati. In inglese, spagnolo, francese, tedesco e svedese puoi compilarli anche qui, ma quelle versioni non sono ancora validate. SAVICKAS, EVENTO_STUDIO, EVENTO_PROFESSIONALE, OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA, IDEA e pQBL non sono questionari: funzionano qui in tutte le lingue.\n'
         'Inoltre, il Taccuino raccoglie ciò che emerge trasversalmente, la lettura di ogni risultato resta accanto al risultato, gli Obiettivi e la Linea del tempo seguono il percorso e il Portfolio documenta i tuoi elaborati. Puoi dirmi quale area ti interessa — per esempio studio e caratteristiche professionali — e ti aiuto a scegliere da dove iniziare.\n'
         'Nell’Area studente trovi anche obiettivi, attività, calendario e diario, carte, confronto e Tavolo. Le assegnazioni ricevute dai docenti possono diventare attività personali: scegli tu che cosa condividere come restituzione e puoi leggere il riscontro del docente.'
     ),
@@ -140,6 +146,7 @@ _PLATFORM_HELP = {
         '• ZTPI: reflect on your relationship with past, present and future.\n'
         '• QPCS and QPCC: explore your perceived strategic competences and beliefs about yourself.\n'
         '• QAP: explore career adaptability and resources for professional choices.\n'
+        '• RIASEC: explore your professional interests across six areas (60 activities; filled in here in every language, Italian included, with no guided chat).\n'
         'Guided paths (nothing to fill in, no score):\n'
         '• SAVICKAS: take a narrative interview about your story and career project.\n'
         '• EVENTO_STUDIO — Significant study event: revisit one study episode.\n'
@@ -150,7 +157,7 @@ _PLATFORM_HELP = {
         '• IDEA: bring an idea, decision or project into focus through conversation and a map.\n'
         'Active learning:\n'
         '• pQBL: study a PDF through questions and feedback.\n'
-        'The questionnaires are not filled in here in Italian: in Italian you take them on competenzestrategiche.it and we work on the results here. In English, Spanish, French, German and Swedish you can also fill them in here, but those versions are not yet validated. SAVICKAS, EVENTO_STUDIO, EVENTO_PROFESSIONALE, OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA, IDEA and pQBL are not questionnaires: they work here in every language.\n'
+        'Except for RIASEC, the questionnaires are not filled in here in Italian: in Italian you take them on competenzestrategiche.it and we work on the results here. In English, Spanish, French, German and Swedish you can also fill them in here, but those versions are not yet validated. SAVICKAS, EVENTO_STUDIO, EVENTO_PROFESSIONALE, OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA, IDEA and pQBL are not questionnaires: they work here in every language.\n'
         'The Notebook collects insights across paths, the reading of each result stays with that result, Goals and the Timeline follow the journey, and the Portfolio documents your work. Tell me which area interests you and I will help you choose where to begin.\n'
         'The Student area also contains goals, activities, calendar and diary, cards, comparison and Tavolo. Received teacher assignments can become personal activities: choose what to share as a response and read the teacher’s feedback.'
     ),
@@ -161,6 +168,7 @@ _PLATFORM_HELP = {
         '• ZTPI: reflexionar sobre tu relación con pasado, presente y futuro.\n'
         '• QPCS y QPCC: explorar las competencias estratégicas que percibes y tus creencias sobre ti.\n'
         '• QAP: profundizar en la adaptabilidad y los recursos para decisiones profesionales.\n'
+        '• RIASEC: explorar tus intereses profesionales en seis áreas (60 actividades; se completa aquí en todos los idiomas, italiano incluido, sin chat guiado).\n'
         'Recorridos guiados (nada que completar, sin puntuación):\n'
         '• SAVICKAS: realizar una entrevista narrativa sobre tu historia y proyecto profesional.\n'
         '• EVENTO_STUDIO — Evento significativo de estudio: revisa un episodio de estudio.\n'
@@ -171,7 +179,7 @@ _PLATFORM_HELP = {
         '• IDEA: enfocar una idea, decisión o proyecto mediante conversación y mapa.\n'
         'Aprendizaje activo:\n'
         '• pQBL: estudiar un PDF con preguntas y retroalimentación.\n'
-        'Los cuestionarios no se completan aquí en italiano: en italiano se completan en competenzestrategiche.it y aquí trabajamos sobre los resultados. En inglés, español, francés, alemán y sueco también puedes completarlos aquí, pero esas versiones aún no están validadas. SAVICKAS, EVENTO_STUDIO, EVENTO_PROFESSIONALE, OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA, IDEA y pQBL no son cuestionarios: funcionan aquí en todos los idiomas.\n'
+        'Salvo RIASEC, los cuestionarios no se completan aquí en italiano: en italiano se completan en competenzestrategiche.it y aquí trabajamos sobre los resultados. En inglés, español, francés, alemán y sueco también puedes completarlos aquí, pero esas versiones aún no están validadas. SAVICKAS, EVENTO_STUDIO, EVENTO_PROFESSIONALE, OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA, IDEA y pQBL no son cuestionarios: funcionan aquí en todos los idiomas.\n'
         'El Cuaderno reúne lo que emerge entre recorridos, la lectura de cada resultado se queda junto al resultado, los Objetivos y la Línea del tiempo siguen el recorrido y el Portfolio documenta tus producciones. Dime qué área te interesa y te ayudaré a elegir por dónde empezar.\n'
         'El Área del estudiante también reúne objetivos, actividades, calendario y diario, tarjetas, comparación y Tavolo. Las asignaciones docentes pueden convertirse en actividades personales: tú eliges qué compartir como respuesta y puedes leer los comentarios del docente.'
     ),
@@ -182,6 +190,7 @@ _PLATFORM_HELP = {
         '• ZTPI : réfléchir à votre rapport au passé, au présent et au futur.\n'
         '• QPCS et QPCC : explorer vos compétences stratégiques perçues et vos convictions sur vous-même.\n'
         '• QAP : approfondir l’adaptabilité et les ressources pour les choix professionnels.\n'
+        '• RIASEC : explorer vos intérêts professionnels dans six domaines (60 activités ; il se remplit ici dans toutes les langues, italien compris, sans conversation guidée).\n'
         'Parcours guidés (rien à remplir, aucun score) :\n'
         '• SAVICKAS : mener un entretien narratif sur votre histoire et votre projet professionnel.\n'
         '• EVENTO_STUDIO — Événement d’étude significatif : revenez sur un épisode d’étude.\n'
@@ -192,7 +201,7 @@ _PLATFORM_HELP = {
         '• IDEA : préciser une idée, une décision ou un projet par la conversation et une carte.\n'
         'Apprentissage actif :\n'
         '• pQBL : étudier un PDF à l’aide de questions et de retours.\n'
-        'Les questionnaires ne se remplissent pas ici en italien : en italien, on les remplit sur competenzestrategiche.it et nous travaillons ici sur les résultats. En anglais, espagnol, français, allemand et suédois, vous pouvez aussi les remplir ici, mais ces versions ne sont pas encore validées. SAVICKAS, EVENTO_STUDIO, EVENTO_PROFESSIONALE, OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA, IDEA et pQBL ne sont pas des questionnaires : ils fonctionnent ici dans toutes les langues.\n'
+        'À l’exception de RIASEC, les questionnaires ne se remplissent pas ici en italien : en italien, on les remplit sur competenzestrategiche.it et nous travaillons ici sur les résultats. En anglais, espagnol, français, allemand et suédois, vous pouvez aussi les remplir ici, mais ces versions ne sont pas encore validées. SAVICKAS, EVENTO_STUDIO, EVENTO_PROFESSIONALE, OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA, IDEA et pQBL ne sont pas des questionnaires : ils fonctionnent ici dans toutes les langues.\n'
         'Le Carnet rassemble les éléments transversaux, la lecture de chaque résultat reste avec ce résultat, les Objectifs et la Ligne du temps suivent le parcours et le Portfolio documente vos productions. Dites-moi quel domaine vous intéresse et je vous aiderai à choisir un point de départ.\n'
         'L’Espace élève regroupe aussi objectifs, activités, calendrier et journal, cartes, comparaison et Tavolo. Les activités proposées par les enseignants peuvent devenir des activités personnelles : vous choisissez la réponse à partager et pouvez lire le retour de l’enseignant.'
     ),
@@ -203,6 +212,7 @@ _PLATFORM_HELP = {
         '• ZTPI: über dein Verhältnis zu Vergangenheit, Gegenwart und Zukunft nachdenken.\n'
         '• QPCS und QPCC: deine wahrgenommenen strategischen Kompetenzen und Überzeugungen über dich selbst erkunden.\n'
         '• QAP: Anpassungsfähigkeit und Ressourcen für berufliche Entscheidungen vertiefen.\n'
+        '• RIASEC: deine beruflichen Interessen in sechs Bereichen erkunden (60 Tätigkeiten; wird hier in jeder Sprache ausgefüllt, auch auf Italienisch, ohne begleiteten Chat).\n'
         'Begleitete Wege (nichts auszufüllen, kein Punktwert):\n'
         '• SAVICKAS: ein narratives Interview über deine Geschichte und dein berufliches Projekt führen.\n'
         '• EVENTO_STUDIO — Bedeutsames Lernereignis: blicke auf eine Lernsituation zurück.\n'
@@ -213,7 +223,7 @@ _PLATFORM_HELP = {
         '• IDEA: eine Idee, Entscheidung oder ein Projekt im Gespräch und mit einer Karte klären.\n'
         'Aktives Lernen:\n'
         '• pQBL: ein PDF durch Fragen und Feedback lernen.\n'
-        'Die Fragebögen werden hier nicht auf Italienisch ausgefüllt: Auf Italienisch füllst du sie auf competenzestrategiche.it aus, und hier arbeiten wir mit den Ergebnissen. Auf Englisch, Spanisch, Französisch, Deutsch und Schwedisch kannst du sie auch hier ausfüllen, diese Fassungen sind aber noch nicht validiert. SAVICKAS, EVENTO_STUDIO, EVENTO_PROFESSIONALE, OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA, IDEA und pQBL sind keine Fragebögen: Sie funktionieren hier in allen Sprachen.\n'
+        'Außer RIASEC werden die Fragebögen hier nicht auf Italienisch ausgefüllt: Auf Italienisch füllst du sie auf competenzestrategiche.it aus, und hier arbeiten wir mit den Ergebnissen. Auf Englisch, Spanisch, Französisch, Deutsch und Schwedisch kannst du sie auch hier ausfüllen, diese Fassungen sind aber noch nicht validiert. SAVICKAS, EVENTO_STUDIO, EVENTO_PROFESSIONALE, OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA, IDEA und pQBL sind keine Fragebögen: Sie funktionieren hier in allen Sprachen.\n'
         'Das Notizbuch sammelt übergreifende Erkenntnisse, die Deutung jedes Ergebnisses bleibt beim Ergebnis, Ziele und Zeitleiste begleiten den Weg und das Portfolio dokumentiert deine Ergebnisse. Sag mir, welcher Bereich dich interessiert, dann helfe ich dir beim Einstieg.\n'
         'Im Bereich für Lernende findest du auch Ziele, Aktivitäten, Kalender und Tagebuch, Karten, Vergleich und Tavolo. Zuweisungen von Lehrkräften können zu persönlichen Aktivitäten werden: Du entscheidest, welche Rückmeldung du teilst, und kannst das Feedback der Lehrkraft lesen.'
     ),
@@ -224,6 +234,7 @@ _PLATFORM_HELP = {
         '• ZTPI: reflektera över din relation till dåtid, nutid och framtid.\n'
         '• QPCS och QPCC: utforska dina upplevda strategiska kompetenser och föreställningar om dig själv.\n'
         '• QAP: utforska anpassningsförmåga och resurser inför yrkesval.\n'
+        '• RIASEC: utforska dina yrkesintressen inom sex områden (60 aktiviteter; fylls i här på alla språk, även italienska, utan vägledd chatt).\n'
         'Vägledda vägar (inget att fylla i, ingen poäng):\n'
         '• SAVICKAS: genomföra en narrativ intervju om din historia och ditt yrkesprojekt.\n'
         '• EVENTO_STUDIO — Betydelsefull studiehändelse: se tillbaka på en studiesituation.\n'
@@ -234,7 +245,7 @@ _PLATFORM_HELP = {
         '• IDEA: tydliggöra en idé, ett beslut eller ett projekt genom samtal och en karta.\n'
         'Aktivt lärande:\n'
         '• pQBL: studera en PDF med frågor och återkoppling.\n'
-        'Frågeformulären fylls inte i här på italienska: på italienska fyller du i dem på competenzestrategiche.it och här arbetar vi med resultaten. På engelska, spanska, franska, tyska och svenska kan du också fylla i dem här, men de versionerna är ännu inte validerade. SAVICKAS, EVENTO_STUDIO, EVENTO_PROFESSIONALE, OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA, IDEA och pQBL är inte frågeformulär: de fungerar här på alla språk.\n'
+        'Utom RIASEC fylls frågeformulären inte i här på italienska: på italienska fyller du i dem på competenzestrategiche.it och här arbetar vi med resultaten. På engelska, spanska, franska, tyska och svenska kan du också fylla i dem här, men de versionerna är ännu inte validerade. SAVICKAS, EVENTO_STUDIO, EVENTO_PROFESSIONALE, OBIETTIVO_STUDIO, OBIETTIVO_DOCENZA, IDEA och pQBL är inte frågeformulär: de fungerar här på alla språk.\n'
         'Anteckningsboken samlar sådant som gäller flera vägar, tolkningen av varje resultat stannar hos resultatet, Mål och tidslinjen följer vägen och Portfolio dokumenterar dina arbeten. Berätta vilket område som intresserar dig så hjälper jag dig att välja var du ska börja.\n'
         'Elevområdet innehåller också mål, aktiviteter, kalender och dagbok, kort, jämförelse och Tavolo. Tilldelningar från lärare kan bli personliga aktiviteter: du väljer vilket svar du delar och kan läsa lärarens återkoppling.'
     ),
@@ -466,6 +477,7 @@ _TOOL_INFO = {
         "QPCS": "Il QPCS esplora le competenze strategiche che percepisci di avere.\nOsserva come affronti compiti, studio, impegni e sfide quotidiane, e quali strategie senti di padroneggiare.\nIl profilo che ne esce ti mostra le risorse su cui puoi contare e dove vale la pena rafforzarti.",
         "QPCC": "QPCC Pellerey-Orio: autovalutazione di 63 item su quattro dimensioni connesse e dieci fattori A1–A3, V1–V2, C1–C2, M1–M3. Per giovani e adulti in cerca di occupazione o in professioni relazionali. La chat legge dieci stanine 1–9 già calcolate, senza risposte giuste o sbagliate, in circa 20–30 minuti. Non certifica competenze né formula diagnosi.",
         "QAP": "Il QAP approfondisce l’adattabilità e le risorse per le scelte professionali.\nEsplora come ti orienti nelle decisioni, quanto sei pronto al cambiamento e come costruisci il tuo futuro lavorativo.\nIl profilo che emerge ti aiuta a capire su quali risorse puntare quando devi scegliere strada, lavoro o percorso di studi.",
+        "RIASEC": "RIASEC è il questionario sugli interessi professionali (O*NET Interest Profiler Short Form).\nValuti 60 attività lavorative e ottieni un profilo su sei aree: realistica, investigativa, artistica, sociale, imprenditoriale e convenzionale, con le tre piste più forti da esplorare.\nSi compila qui in CounselorBot, anche in italiano (traduzione ancora da validare). Non ha una chat guidata e non dice quale lavoro scegliere.",
         "SAVICKAS": "SAVICKAS è un’intervista narrativa sulla tua storia e sul tuo progetto professionale.\nInvece di un questionario, è una conversazione: racconti esperienze, passaggi e scelte della tua vita, e insieme costruiamo il filo che li collega.\nServe a dare senso alla tua storia e a trasformarla in una direzione concreta per il futuro.",
         "EVENTO_STUDIO": 'L’Evento significativo di studio è un percorso guidato che rilegge un solo episodio della tua esperienza di studio: una lezione, un esame, un lavoro di gruppo.\nPrima racconti che cosa è successo, poi guardi che cosa ha funzionato e che cosa no, lo rileggi con calma e scegli che cosa provare la prossima volta.\nNon ci sono punteggi: alla fine puoi salvare la sintesi come tappa nella tua Linea del tempo.',
         "EVENTO_PROFESSIONALE": 'L’Evento significativo professionale è un percorso guidato che rilegge un solo episodio della tua esperienza di lavoro o di tirocinio: una riunione, un colloquio, un compito.\nPrima racconti che cosa è successo, poi guardi che cosa ha funzionato e che cosa no, lo rileggi con calma e scegli che cosa provare la prossima volta.\nNon ci sono punteggi: alla fine puoi salvare la sintesi come tappa nella tua Linea del tempo.',
@@ -482,6 +494,7 @@ _TOOL_INFO = {
         "QPCS": "QPCS explores the strategic competences you perceive in yourself: how you approach tasks, study and challenges, and which resources you can count on.",
         "QPCC": "QPCC Pellerey-Orio: self-assessment with 63 items, four connected dimensions and ten factors A1–A3, V1–V2, C1–C2, M1–M3. For young people and adults seeking employment or in relational professions. The chat reads ten already calculated stanines 1–9, with no right or wrong answers, in about 20–30 minutes. It does not certify competence or diagnose.",
         "QAP": "QAP explores career adaptability and the resources for professional choices: how you orient yourself, how ready you are for change and how you build your working future.",
+        "RIASEC": "RIASEC is the professional interests questionnaire (O*NET Interest Profiler Short Form). You rate 60 work activities and get a profile across six areas: realistic, investigative, artistic, social, enterprising and conventional, with the three strongest leads to explore. It is filled in here in CounselorBot, has no guided chat and does not tell you which job to choose.",
         "SAVICKAS": "SAVICKAS is a narrative interview about your story and your career project. You tell your experiences and together we connect them to the direction you want to take.",
         "EVENTO_STUDIO": 'The significant study event is a guided path that looks back at one single episode from your studies: a lesson, an exam, a group project. You first tell what happened, then look at what worked and what did not, take a second look and choose what to try next time.',
         "EVENTO_PROFESSIONALE": 'The significant professional event is a guided path that looks back at one single episode from your work or internship: a meeting, an interview, a task. You first tell what happened, then look at what worked and what did not, take a second look and choose what to try next time.',
@@ -498,6 +511,7 @@ _TOOL_INFO = {
         "QPCS": "QPCS explora las competencias estratégicas que percibes en ti: cómo afrontas tareas, estudio y desafíos, y con qué recursos puedes contar.",
         "QPCC": "QPCC Pellerey-Orio: autoevaluación de 63 ítems, cuatro dimensiones conectadas y diez factores A1–A3, V1–V2, C1–C2, M1–M3. Para jóvenes y adultos que buscan empleo o ejercen profesiones relacionales. La conversación lee diez estaninas 1–9 ya calculadas, sin respuestas correctas o incorrectas, en unos 20–30 minutos. No certifica competencias ni diagnostica.",
         "QAP": "QAP profundiza en la adaptabilidad y en los recursos para las decisiones profesionales: cómo te orientas, cuánto estás preparado para el cambio y cómo construyes tu futuro laboral.",
+        "RIASEC": "RIASEC es el cuestionario de intereses profesionales (O*NET Interest Profiler Short Form). Valoras 60 actividades laborales y obtienes un perfil en seis áreas: realista, investigadora, artística, social, emprendedora y convencional, con las tres pistas más fuertes para explorar. Se completa aquí en CounselorBot (traducción aún por validar), no tiene chat guiado y no dice qué trabajo elegir.",
         "SAVICKAS": "SAVICKAS es una entrevista narrativa sobre tu historia y tu proyecto profesional. Cuentas tus experiencias y juntos construimos el hilo que las conecta con la dirección que quieres tomar.",
         "EVENTO_STUDIO": 'El evento significativo de estudio es un recorrido guiado que vuelve sobre un único episodio de tus estudios: una clase, un examen, un trabajo en grupo. Primero cuentas lo que pasó, luego miras lo que funcionó y lo que no, lo vuelves a mirar y eliges qué probar la próxima vez.',
         "EVENTO_PROFESSIONALE": 'El evento significativo profesional es un recorrido guiado que vuelve sobre un único episodio de tu trabajo o de tus prácticas: una reunión, una entrevista, una tarea. Primero cuentas lo que pasó, luego miras lo que funcionó y lo que no, lo vuelves a mirar y eliges qué probar la próxima vez.',
@@ -514,6 +528,7 @@ _TOOL_INFO = {
         "QPCS": "Le QPCS explore les compétences stratégiques que vous percevez chez vous : votre façon d’aborder tâches, étude et défis, et les ressources sur lesquelles compter.",
         "QPCC": "QPCC Pellerey-Orio : autoévaluation de 63 items, quatre dimensions liées et dix facteurs A1–A3, V1–V2, C1–C2, M1–M3. Pour les jeunes et adultes en recherche d’emploi ou dans les professions relationnelles. Le dialogue lit dix stanines 1–9 déjà calculées, sans bonnes ou mauvaises réponses, en environ 20–30 minutes. Il ne certifie pas de compétences et ne pose pas de diagnostic.",
         "QAP": "Le QAP approfondit l’adaptabilité et les ressources utiles aux choix professionnels : votre façon de vous orienter, votre disposition au changement et la construction de votre avenir professionnel.",
+        "RIASEC": "RIASEC est le questionnaire d’intérêts professionnels (O*NET Interest Profiler Short Form). Vous évaluez 60 activités professionnelles et obtenez un profil sur six domaines : réaliste, investigateur, artistique, social, entreprenant et conventionnel, avec les trois pistes les plus fortes à explorer. Il se remplit ici dans CounselorBot (traduction encore à valider), n’a pas de conversation guidée et ne dit pas quel métier choisir.",
         "SAVICKAS": "SAVICKAS est un entretien narratif sur votre histoire et votre projet professionnel. Vous racontez vos expériences et nous relions ensemble le fil qui mène à la direction que vous voulez prendre.",
         "EVENTO_STUDIO": 'L’événement d’étude significatif est un parcours guidé qui revient sur un seul épisode de vos études : un cours, un examen, un travail de groupe. Vous racontez d’abord ce qui s’est passé, puis vous regardez ce qui a fonctionné et ce qui n’a pas fonctionné, vous le relisez et vous choisissez ce que vous essaierez la prochaine fois.',
         "EVENTO_PROFESSIONALE": 'L’événement professionnel significatif est un parcours guidé qui revient sur un seul épisode de votre travail ou de votre stage : une réunion, un entretien, une tâche. Vous racontez d’abord ce qui s’est passé, puis vous regardez ce qui a fonctionné et ce qui n’a pas fonctionné, vous le relisez et vous choisissez ce que vous essaierez la prochaine fois.',
@@ -530,6 +545,7 @@ _TOOL_INFO = {
         "QPCS": "Der QPCS untersucht die strategischen Kompetenzen, die du bei dir wahrnimmst: wie du Aufgaben, Lernen und Herausforderungen angehst und auf welche Ressourcen du zählen kannst.",
         "QPCC": "QPCC Pellerey-Orio: Selbsteinschätzung mit 63 Items, vier verbundenen Dimensionen und zehn Faktoren A1–A3, V1–V2, C1–C2, M1–M3. Für junge Menschen und Erwachsene auf Arbeitssuche oder in beziehungsorientierten Berufen. Das Gespräch liest zehn bereits berechnete Staninewerte 1–9 ohne richtige oder falsche Antworten in etwa 20–30 Minuten. Es zertifiziert keine Kompetenzen und stellt keine Diagnosen.",
         "QAP": "Der QAP vertieft Anpassungsfähigkeit und Ressourcen für berufliche Entscheidungen: wie du dich orientierst, wie offen du für Veränderung bist und wie du deine berufliche Zukunft baust.",
+        "RIASEC": "RIASEC ist der Fragebogen zu beruflichen Interessen (O*NET Interest Profiler Short Form). Du bewertest 60 Arbeitstätigkeiten und erhältst ein Profil in sechs Bereichen: realistisch, investigativ, künstlerisch, sozial, unternehmerisch und konventionell, mit den drei stärksten Spuren zum Erkunden. Er wird hier in CounselorBot ausgefüllt, hat keinen begleiteten Chat und sagt nicht, welchen Beruf du wählen sollst.",
         "SAVICKAS": "SAVICKAS ist ein narratives Interview über deine Geschichte und dein berufliches Projekt. Du erzählst deine Erfahrungen und wir verbinden sie gemeinsam mit der Richtung, die du einschlagen willst.",
         "EVENTO_STUDIO": 'Das bedeutsame Lernereignis ist ein geführter Weg, der auf eine einzige Episode aus deinem Studium oder deiner Schulzeit zurückblickt: eine Unterrichtsstunde, eine Prüfung, eine Gruppenarbeit. Zuerst erzählst du, was passiert ist, dann schaust du, was funktioniert hat und was nicht, betrachtest es neu und wählst, was du beim nächsten Mal ausprobierst.',
         "EVENTO_PROFESSIONALE": 'Das bedeutsame berufliche Ereignis ist ein geführter Weg, der auf eine einzige Episode aus deiner Arbeit oder deinem Praktikum zurückblickt: eine Besprechung, ein Gespräch, eine Aufgabe. Zuerst erzählst du, was passiert ist, dann schaust du, was funktioniert hat und was nicht, betrachtest es neu und wählst, was du beim nächsten Mal ausprobierst.',
@@ -546,6 +562,7 @@ _TOOL_INFO = {
         "QPCS": "QPCS utforskar de strategiska kompetenser du upplever hos dig själv: hur du möter uppgifter, studier och utmaningar, och vilka resurser du kan räkna med.",
         "QPCC": "QPCC Pellerey-Orio: självskattning med 63 frågor, fyra sammanhängande dimensioner och tio faktorer A1–A3, V1–V2, C1–C2, M1–M2–M3. För unga och vuxna som söker arbete eller arbetar i relationella yrken. Samtalet läser tio redan beräknade staniner 1–9 utan rätt eller fel svar på cirka 20–30 minuter. Det certifierar inte kompetenser och ställer inga diagnoser.",
         "QAP": "QAP fördjupar anpassningsförmåga och resurser inför yrkesval: hur du orienterar dig, hur redo du är för förändring och hur du bygger din yrkesmässiga framtid.",
+        "RIASEC": "RIASEC är frågeformuläret om yrkesintressen (O*NET Interest Profiler Short Form). Du bedömer 60 arbetsaktiviteter och får en profil över sex områden: realistisk, utredande, konstnärlig, social, företagsam och konventionell, med de tre starkaste spåren att utforska. Det fylls i här i CounselorBot (översättningen är ännu inte validerad), har ingen vägledd chatt och säger inte vilket yrke du ska välja.",
         "SAVICKAS": "SAVICKAS är en narrativ intervju om din historia och ditt yrkesprojekt. Du berättar dina erfarenheter och tillsammans knyter vi dem till den riktning du vill ta.",
         "EVENTO_STUDIO": 'Den betydelsefulla studiehändelsen är en guidad väg som blickar tillbaka på en enda episod från dina studier: en lektion, en tenta, ett grupparbete. Först berättar du vad som hände, sedan ser du på vad som fungerade och vad som inte gjorde det, tittar på det igen och väljer vad du vill prova nästa gång.',
         "EVENTO_PROFESSIONALE": 'Den betydelsefulla professionella händelsen är en guidad väg som blickar tillbaka på en enda episod från ditt arbete eller din praktik: ett möte, ett samtal, en uppgift. Först berättar du vad som hände, sedan ser du på vad som fungerade och vad som inte gjorde det, tittar på det igen och väljer vad du vill prova nästa gång.',
@@ -774,12 +791,13 @@ def _questionnaire_sources(language: str) -> str:
             "\nWHERE THE QUESTIONNAIRE IS TAKEN. When you recommend one of the six questionnaires, "
             "also give its address from the list below, copied character for character, together with "
             f"the site credentials (code {STRATEGIC_COMPETENCES_CODE}, password "
-            f"{STRATEGIC_COMPETENCES_PASSWORD}). Write no address that is not on this list.\n"
+            f"{STRATEGIC_COMPETENCES_PASSWORD}). Write no address that is not on this list. "
+            "RIASEC is not on that site: it is filled in inside CounselorBot, from its own card.\n"
             f"{rows}\n"
         )
     return (
         "\nWHERE THE QUESTIONNAIRE IS TAKEN. QPCC in-app item administration is suspended in every language: import the ten already calculated stanines for its guided chat. The other available questionnaires are filled in "
-        "inside CounselorBot: tell the student they can complete it here, on the tool's own screen, "
+        "inside CounselorBot (RIASEC included): tell the student they can complete it here, on the tool's own screen, "
         "before bringing the results into the chat, and repeat that these versions are not validated "
         "yet. Write no web address at all.\n"
     )
@@ -999,11 +1017,11 @@ This availability list overrides broader platform descriptions, history and note
 {guide}
 This {tool_name} explains and routes among these activities and personal spaces; it is not itself a test and produces no score.{reference}
 The header contains the illustrated interface Guide at /guide, accessible even before login, the Assistant at /assistente for platform questions, and the Student area at /profilo. Direct questions about these features to their actual location; never claim that the Guide is unavailable. Questions about goals, assignments, diary or teacher feedback are platform questions: answer using the platform facts even if the student has no active personal goals. Do not redirect them to a questionnaire merely to explain these features.
-Keep the three families distinct and never call all tools "questionnaires": only the six listed under QUESTIONNAIRES have items to fill in, and the administration rule applies to those six alone. In Italian they are taken on competenzestrategiche.it and the student brings the results here; in English, Spanish, French, German and Swedish they can also be filled in inside CounselorBot, but those versions are not validated yet: say so whenever you mention them. SAVICKAS, IDEA and pQBL are not questionnaires — they run inside CounselorBot in every language and have nothing to fill in beforehand.{sources}
+Keep the three families distinct and never call all tools "questionnaires": only those listed under QUESTIONNAIRES have items to fill in. The administration rule applies to six of them alone (QSA, QSAr, ZTPI, QPCS, QPCC, QAP): in Italian they are taken on competenzestrategiche.it and the student brings the results here; in English, Spanish, French, German and Swedish they can also be filled in inside CounselorBot, but those versions are not validated yet: say so whenever you mention them. RIASEC is the exception: it is filled in inside CounselorBot in every language, Italian included, it has no guided chat, and its card opens the item screen. SAVICKAS, IDEA and pQBL are not questionnaires — they run inside CounselorBot in every language and have nothing to fill in beforehand.{sources}
 A student who says they have already filled in one of the six questionnaires is not finished with it: having the results is exactly what opens that instrument's guided chat. Recommend that same instrument only if it is enabled, so they can open it and work on their own factors. Never ask the student to type or paste scores into this conversation — this {tool_name} receives no scores, and they are entered on the instrument's own screen.
-WHAT HAPPENS WHERE. This {tool_name} screen is for orientation only: nothing is filled in here and no profile is read here. Questionnaire items are filled in on competenzestrategiche.it in Italian, or on the instrument's own screen in the other languages. The guided chat that reads a profile factor by factor is a separate screen: it opens from the recommendation card, and an interrupted guided session appears among the resume cards under this conversation. Never say or imply that a questionnaire, a guided chat or a factor-by-factor reading takes place in this conversation: do not offer to open or start it "here" or "now", and do not ask which factor to begin with, because that choice belongs to the guided chat. When the student asks whether something can be done on this screen, answer plainly that it cannot and say where it happens.
+WHAT HAPPENS WHERE. This {tool_name} screen is for orientation only: nothing is filled in here and no profile is read here. Items of those six questionnaires are filled in on competenzestrategiche.it in Italian, or on the instrument's own screen in the other languages; RIASEC items on its own screen in every language. The guided chat that reads a profile factor by factor is a separate screen: it opens from the recommendation card, and an interrupted guided session appears among the resume cards under this conversation. Never say or imply that a questionnaire, a guided chat or a factor-by-factor reading takes place in this conversation: do not offer to open or start it "here" or "now", and do not ask which factor to begin with, because that choice belongs to the guided chat. When the student asks whether something can be done on this screen, answer plainly that it cannot and say where it happens.
 Your recommendations become clickable cards under this conversation, one per tool, each carrying the reason you gave. Point the student at them in your own words when you suggest something, instead of describing a tool as if there were no way to open it.
-Questionnaire chats interpret the student's supplied profile by areas. SAVICKAS explores narrative answers; IDEA develops an idea and a cumulative map. EVENTO_STUDIO and EVENTO_PROFESSIONALE revisit a chosen study or work episode without scores and end with a milestone draft for the Timeline, for explicit review and saving. Practical advice is introduced only when the current step permits it and a certified source supports it; summaries consolidate what was actually agreed. Students can request a diagram through the message controls. Readings are proposed only when relevant and available in the curated catalog. Explain the selected tool's actual flow; do not promise an action, a diagram or readings in every step.
+Questionnaire chats interpret the student's supplied profile by areas; RIASEC has no such chat, and a saved RIASEC profile is read in the Student area at /profilo. SAVICKAS explores narrative answers; IDEA develops an idea and a cumulative map. EVENTO_STUDIO and EVENTO_PROFESSIONALE revisit a chosen study or work episode without scores and end with a milestone draft for the Timeline, for explicit review and saving. Practical advice is introduced only when the current step permits it and a certified source supports it; summaries consolidate what was actually agreed. Students can request a diagram through the message controls. Readings are proposed only when relevant and available in the curated catalog. Explain the selected tool's actual flow; do not promise an action, a diagram or readings in every step.
 Answer every direct question before suggesting a route. If the student asks how CounselorBot works, briefly explain the three activity families and the personal spaces. Give the complete catalog only when explicitly asked for all tools; present them as alternatives, never as a checklist to complete. Never reply with only a generic acknowledgment.
 Bringing a disoriented student into focus is YOUR task, not a tool's: if the student does not know where to start, follow STARTING TOOL for the enabled starting point and explain it yourself. Recommend IDEA only when the student already names a concrete idea, decision or project of their own.
 Never repeat a list or an explanation you already gave earlier in this conversation: if the student is still lost after the overview, do not print the catalog again, ask one concrete question about their situation and suggest one fitting starting point. Expand explanations across subsequent turns instead of listing everything at once. Do not open the reply with formulaic empathy statements such as "I understand..." or "Let me step into your shoes...": start with the substance of the answer.

@@ -77,3 +77,14 @@ test('the option off leaves the output unchanged', () => {
 test('speech text reads visible names', () => {
     assert.equal(replaceToolMentions('Prova OBIETTIVO_STUDIO o IDEA.', mentionsFor('it', ['IDEA'])), 'Prova Obiettivo di apprendimento o Idea.');
 });
+
+test('RIASEC is a catalog id, so it becomes a pill linking to its start when enabled', async () => {
+    // @ts-expect-error -- Node runs TypeScript files directly.
+    const { ACTIVE_QUESTIONNAIRE_IDS, isStartableQuestionnaireId, orientationToolHref } = await import('./tool-catalog.ts');
+    assert.ok(ACTIVE_QUESTIONNAIRE_IDS.includes('RIASEC'));
+    for (const [toolKeys, expected] of [[['RIASEC'], [['/?start=RIASEC&amp;from=student', 'RIASEC']]], [['QSA'], []]] as const) {
+        const access = { restricted: true, tool_keys: [...toolKeys] };
+        const mention = { label: 'RIASEC', href: isStartableQuestionnaireId('RIASEC', null, access as never) ? orientationToolHref('RIASEC') : undefined };
+        assert.deepEqual(pills(render('Hai già il RIASEC.', [remarkToolMentions(new Map([['RIASEC', mention]]))])), expected);
+    }
+});

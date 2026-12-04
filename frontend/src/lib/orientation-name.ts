@@ -69,7 +69,7 @@ export function isResumeDeadline(item: { kind: string; due: string | null }): bo
 
 // Same preference as the chat's starting tool (backend `_starting_tool`): QSA,
 // else the first enabled questionnaire of the first group.
-const STARTING_ORDER = ['QSA', 'QSAr', 'ZTPI', 'QPCS', 'QPCC', 'QAP'];
+const STARTING_ORDER = ['QSA', 'QSAr', 'ZTPI', 'QPCS', 'QPCC', 'QAP', 'RIASEC'];
 export const MAX_START_TOOLS = 4;
 
 // «Da dove partire»: the starting tool first, then the rest of the enabled

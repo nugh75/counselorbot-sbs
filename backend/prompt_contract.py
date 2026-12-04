@@ -342,7 +342,7 @@ def platform_context(db, full: bool = True) -> str:
     lines.append(
         "Italian item questionnaires are completed on competenzestrategiche.it; "
         "English, Spanish, French, German and Swedish versions can also be completed in CounselorBot "
-        "and are not yet validated. Narrative conversations and pQBL run inside the app without a questionnaire. "
+        "and are not yet validated. RIASEC is completed in CounselorBot in every language and has no guided chat. Narrative conversations and pQBL run inside the app without a questionnaire. "
         "The Notebook contains self-declared notes, readings the student wrote about each result, goals and the Portfolio works. "
         "Practical advice depends on the current step and actual certified candidates. "
         "The user can request a diagram through the message controls; this does not mean every reply includes one."
