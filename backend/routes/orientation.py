@@ -1,24 +1,37 @@
 """API studente per Primi passi / Riprendi il filo."""
 from __future__ import annotations
 
+import json as _json
+import logging
 import uuid
 from datetime import UTC, datetime, timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, validator
 from sqlalchemy.orm import Session
 
 from .. import auth, models, personal_api
+from ..chat_logic import ThinkStreamSplitter
 from ..chat_preferences import ResponseFormat
 from ..class_access import is_staff, require_tool, resolve_access
 from ..database import get_personal_ai_db as get_db
-from ..orientation import analyze_turn, normalize_language
+from ..orientation import (
+    ReplyStreamExtractor,
+    analyze_turn,
+    normalize_language,
+    parse_analysis,
+    prepare_turn,
+)
 from ..practice_notebooks import requested_practice_notebook
 from ..resume import build_resume
+from ..sse import heartbeat
+from ..strategy_memory import shared_response_memory
 from ..student_context import latest_learner_profile
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 MAX_MESSAGES = 40
 MAX_MESSAGE_CHARS = 4000
@@ -58,6 +71,9 @@ class MessageRequest(BaseModel):
     language: str = "it"
     notebook_context: Literal["practice"] | None = None
     practice_notebook_id: int | None = None
+    # Accepted for continuation parity with the streaming chats. The stream
+    # re-asks the turn and replaces the visible text, never duplicates it.
+    partial_response: str = Field(default="", max_length=MAX_MESSAGE_CHARS * 2)
 
     @validator("message", pre=True)
     def _trim_message(cls, value):
@@ -222,6 +238,33 @@ def _merged_recommendations(
     return merged
 
 
+def _apply_state_action(
+    row: models.OrientationSession,
+    previous: list[dict],
+    analysis,
+) -> None:
+    row.recommendations = previous
+    if analysis.state_action == "clear":
+        row.recommendations = []
+    elif analysis.state_action == "replace":
+        row.recommendations = analysis.recommendations
+    elif analysis.state_action == "merge":
+        row.recommendations = _merged_recommendations(previous, analysis.recommendations)
+
+
+def _turn_messages(history: list[dict], message: str, reply: str, response_id: str | None) -> list[dict]:
+    assistant = {"role": "assistant", "content": reply}
+    if response_id:
+        assistant["response_id"] = response_id
+    return (history + [{"role": "user", "content": message}, assistant])[-MAX_MESSAGES:]
+
+
+def _create_response_candidate(db: Session, reply: str, language: str) -> str | None:
+    return shared_response_memory.create_candidate(
+        db, reply, "ORIENTATION", phase=language, language=language,
+    )
+
+
 @router.post("/orientation/sessions")
 def start_orientation(
     payload: StartRequest,
@@ -300,22 +343,98 @@ def orientation_message(
     analysis = analyze_turn(db, payload.message, payload.language, history, row.counselor_id, row.username,
                             current_recommendations=previous, response_format=payload.response_format,
                             practice_notebook=practice, allowed_tool_ids=allowed)
-    messages = (history + [
-        {"role": "user", "content": payload.message},
-        {"role": "assistant", "content": analysis.reply},
-    ])[-MAX_MESSAGES:]
-    row.language = normalize_language(payload.language)
-    row.messages = messages
-    row.recommendations = previous
-    if analysis.state_action == "clear":
-        row.recommendations = []
-    elif analysis.state_action == "replace":
-        row.recommendations = analysis.recommendations
-    elif analysis.state_action == "merge":
-        row.recommendations = _merged_recommendations(previous, analysis.recommendations)
+    language = normalize_language(payload.language)
+    response_id = _create_response_candidate(db, analysis.reply, language)
+    row.language = language
+    row.messages = _turn_messages(history, payload.message, analysis.reply, response_id)
+    _apply_state_action(row, previous, analysis)
     db.commit()
     db.refresh(row)
     return _serialize(row)
+
+
+@router.post("/orientation/sessions/{session_id}/message/stream")
+def orientation_message_stream(
+    session_id: str,
+    payload: MessageRequest,
+    current_user: dict = Depends(auth.get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Streaming variant of the orientation message.
+
+    SSE events: {"display": full visible reply}, then {"done": true, "response",
+    "session_id", "response_id", "status"}; the client then reloads the session
+    for the recommendations, computed by the same code as the plain route.
+    """
+    row = _owned_session(db, _owner(current_user), session_id)
+    require_tool(db, current_user, "bussola")
+    if row.status != "in_progress":
+        raise HTTPException(status_code=409, detail="Orientation session already completed")
+    history = list(row.messages or [])
+    allowed = _recommendable_tools(db, current_user)
+    previous = [item for item in (row.recommendations or []) if item.get("id") in allowed]
+    practice = requested_practice_notebook(db, current_user, payload.notebook_context, payload.practice_notebook_id)
+    prepared = prepare_turn(db, payload.message, payload.language, history, row.counselor_id, row.username,
+                            current_recommendations=previous, response_format=payload.response_format,
+                            practice_notebook=practice, allowed_tool_ids=allowed)
+    language = normalize_language(payload.language)
+    owner = _owner(current_user)
+    # Release the read transaction but keep the request session for the write
+    # after the stream, so the test override and the request lifecycle agree.
+    db.commit()
+
+    def event_gen():
+        extractor = ReplyStreamExtractor()
+        # Inline <think> blocks reach neither the screen nor the parser.
+        splitter = ThinkStreamSplitter()
+
+        def content(parts):
+            for part in parts:
+                if part["type"] == "content":
+                    visible = extractor.feed(part["text"])
+                    if visible is not None:
+                        yield f"data: {_json.dumps({'display': visible})}\n\n"
+
+        try:
+            for item in prepared.service.stream_response(
+                    prepared.message, prepared.system_prompt, "orientation",
+                    max_tokens=1500, provider=prepared.provider, model=prepared.model,
+                    history=prepared.history, json_mode=False):
+                if isinstance(item, dict) and item.get("type") in {"usage", "reasoning"}:
+                    continue
+                text = item.get("text") if isinstance(item, dict) else item
+                yield from content(splitter.feed(text or ""))
+            yield from content(splitter.flush())
+            analysis = parse_analysis(extractor.raw, prepared)
+        except Exception as exc:  # noqa: BLE001 - every provider failure keeps the fallback
+            logger.warning("Bussola stream non disponibile, uso fallback deterministico: %s", exc)
+            analysis = prepared.fallback
+
+        current = _owned_session(db, owner, session_id)
+        response_id = _create_response_candidate(db, analysis.reply, language)
+        current.language = language
+        current.messages = _turn_messages(history, payload.message, analysis.reply, response_id)
+        _apply_state_action(current, previous, analysis)
+        db.commit()
+        db.refresh(current)
+        done = {
+            "done": True,
+            "response": analysis.reply,
+            "session_id": current.session_id,
+            "response_id": response_id,
+            "status": current.status,
+        }
+        yield f"data: {_json.dumps(done)}\n\n"
+
+    return StreamingResponse(
+        heartbeat(event_gen()),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache, no-transform",
+            "X-Accel-Buffering": "no",
+            "Connection": "keep-alive",
+        },
+    )
 
 
 @router.post("/orientation/sessions/{session_id}/complete")

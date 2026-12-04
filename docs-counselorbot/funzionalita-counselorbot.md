@@ -583,6 +583,15 @@ passi e domande come `Card` piatte con titoli `text-lg`, i campi sono `Field` co
 «Argomenti correlati» non sono più riquadri con ombra, la ricerca è il campo condiviso e
 «Apri» è il pulsante-link.
 
+**Conversazione in streaming in Primi passi / Riprendi il filo.** Le risposte
+arrivano progressivamente e lo stesso pulsante d'invio diventa «Ferma la
+risposta»; il trascritto segue il fondo solo se il lettore è già lì, così chi
+risale a rileggere non viene riportato giù. Il composer usa il fondale standard
+delle altre chat e l'intestazione interna mostra solo il nome dello strumento.
+Sotto ogni risposta del modello ci sono 👍/👎, registrati con lo stesso
+meccanismo delle altre chat; l'endpoint non in streaming resta disponibile per
+gli altri usi.
+
 Nella scheda di uno strumento (`/strumenti/[id]`) i due avvisi colorati diventano
 `Callout` con la loro azione, codice e password del sito esterno sono valori in
 `font-mono` senza riquadri e la nota finale è una sezione con filetto. In

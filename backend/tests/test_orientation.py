@@ -64,6 +64,11 @@ class _FakeAIService:
         self.disable_thinking = False
         self.reasoning_budget_override = None
 
+    def stream_response(self, *args, **kwargs):
+        text = self.get_response(*args, **kwargs)
+        for index in range(0, len(text), 17):
+            yield {"type": "content", "text": text[index:index + 17]}
+
     def get_response(self, *args, **kwargs):
         type(self).last_call = (args, kwargs)
         if type(self).override is not None:
@@ -1039,3 +1044,57 @@ def test_opening_model_failure_still_uses_notebook(monkeypatch):
         finally:
             db.query(models.LearnerProfileRevision).filter_by(username=username).delete()
             db.commit()
+
+
+def test_stream_shows_reply_delta_and_persists_a_votable_response():
+    import json
+    username = 'orientation.stream'
+    _identity['username'] = username
+    _reset(username)
+    try:
+        started = client.post('/orientation/sessions', json={'language': 'it', 'new_session': True}).json()
+        with client.stream('POST', f"/orientation/sessions/{started['session_id']}/message/stream",
+                           json={'message': 'Voglio organizzare lo studio'}) as response:
+            assert response.status_code == 200
+            body = ''.join(response.iter_text())
+        events = [json.loads(line[5:].strip()) for line in body.splitlines() if line.startswith('data:')]
+        displays = [event['display'] for event in events if 'display' in event]
+        assert displays and all('json' not in text and '"reply"' not in text for text in displays)
+        assert displays[-1] == 'Hai descritto un obiettivo di studio concreto.'
+        done = next(event for event in events if event.get('done'))
+        assert done['response'] == displays[-1]
+        assert done['response_id']
+        saved = client.get(f"/orientation/sessions/{started['session_id']}").json()
+        assert saved['messages'][-1]['role'] == 'assistant'
+        assert saved['messages'][-1]['response_id'] == done['response_id']
+        assert [row['id'] for row in saved['recommendations']][:1] == ['QSA']
+        with _Session() as db:
+            candidate = db.query(models.SharedChatResponse).filter_by(id=done['response_id']).first()
+            assert candidate is not None and candidate.questionnaire_type == 'ORIENTATION'
+            db.query(models.SharedChatResponse).filter_by(id=done['response_id']).delete()
+            db.commit()
+    finally:
+        _reset(username)
+        _identity['username'] = 'orientation.student'
+
+
+def test_stream_hides_inline_thinking_and_shows_plain_text_replies():
+    import json
+    username = 'orientation.stream.plain'
+    _identity['username'] = username
+    _reset(username)
+    _FakeAIService.override = '<think>ragiono sul QSA</think>Ti propongo il QSA per cominciare.'
+    try:
+        started = client.post('/orientation/sessions', json={'language': 'it', 'new_session': True}).json()
+        with client.stream('POST', f"/orientation/sessions/{started['session_id']}/message/stream",
+                           json={'message': 'Da dove parto?'}) as response:
+            body = ''.join(response.iter_text())
+        events = [json.loads(line[5:].strip()) for line in body.splitlines() if line.startswith('data:')]
+        displays = [event['display'] for event in events if 'display' in event]
+        assert displays and all('ragiono' not in text and 'think' not in text for text in displays)
+        done = next(event for event in events if event.get('done'))
+        assert done['response'] == displays[-1] == 'Ti propongo il QSA per cominciare.'
+    finally:
+        _FakeAIService.override = None
+        _reset(username)
+        _identity['username'] = 'orientation.student'

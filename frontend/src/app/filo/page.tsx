@@ -1,9 +1,9 @@
 'use client';
 
-import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowDown, ArrowRight, Check, GitBranch, Mic, NotebookPen, Route, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, GitBranch, Mic, NotebookPen, Route, Sparkles, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { AudioInput } from '@/components/ui/AudioInput';
 import { AudioSendOption } from '@/components/ui/AudioSendOption';
 import { AudioLanguageOption } from '@/components/ui/AudioLanguageOption';
@@ -26,13 +26,17 @@ import { Tooltip } from '@/components/ui/Tooltip';
 import { diagramContentForSpeech } from '@/lib/diagram-content';
 import { ChatMarkdown } from '@/components/ui/ChatMarkdown';
 import { QuestionnaireLink } from '@/components/ui/QuestionnaireLink';
+import { ChatContinuation, useChatContinuation } from '@/components/ui/ChatContinuation';
+import { isNearBottom } from '@/lib/chat-scroll';
+import { createStreamedMessage } from '@/lib/streamed-message';
 import { useI18n } from '@/lib/i18n-context';
 import {
     completeOrientation,
     fetchOrientationSession,
     fetchOrientationStatus,
-    sendOrientationMessage,
+    orientationMessageStreamPath,
     startOrientation,
+    type OrientationMessage,
     type OrientationSession,
 } from '@/lib/orientation-api';
 import { QUESTIONNAIRES, type QuestionnaireType } from '@/lib/questionnaires';
@@ -126,6 +130,7 @@ function ResumeCards({ items, localResume, loading, error, started }: {
 }
 
 export default function FiloPage() {
+    const { streamChat, ...continuation } = useChatContinuation();
     const { t, lang } = useI18n();
     const router = useRouter();
     const { access, loading: accessLoading } = useUserAccess();
@@ -133,6 +138,10 @@ export default function FiloPage() {
     const resume = useResumeOverview(!accessLoading);
     const localResume = useResumeEntries().localResume;
     const [session, setSession] = useState<OrientationSession | null>(null);
+    // Turno in corso: il trascritto mostra subito il messaggio dell'utente e la
+    // risposta che arriva; a fine stream si torna alla sessione del server.
+    const [liveMessages, setLiveMessages] = useState<OrientationMessage[] | null>(null);
+    const [feedback, setFeedback] = useState<Record<string, boolean>>({});
     // Senza una sessione guidata il server non salva i diagrammi: restano qui finché la pagina è aperta.
     const [savedDiagrams, setSavedDiagrams] = useState<Record<string, SavedMessageDiagram[]>>({});
     const [responseFormat, setResponseFormat] = useResponseFormat(`compass:${session?.session_id ?? 'new'}`);
@@ -148,7 +157,14 @@ export default function FiloPage() {
     const [error, setError] = useState('');
     const nextHref = useClientValue(safeNextHref, null);
     const [atFork, setAtFork] = useState(false);
-    const endRef = useRef<HTMLDivElement>(null);
+    const scrollRef = useRef<HTMLDivElement>(null);
+    // Come nelle altre chat: lo streaming segue il fondo solo se il lettore è
+    // già lì; appena risale a rileggere nessun token lo riporta giù.
+    const stickToBottom = useRef(true);
+    const requestRef = useRef<AbortController | null>(null);
+    const updateLiveMessages = useCallback((update: (previous: OrientationMessage[]) => OrientationMessage[]) => {
+        setLiveMessages(previous => update(previous ?? []));
+    }, []);
     const leavingRef = useRef(false);
     // Docente che si allena: nella Bussola esiste solo la prova (la scelta è
     // condivisa con le chat guidate); il server riverifica ruolo e proprietà.
@@ -172,12 +188,16 @@ export default function FiloPage() {
     const notebookPayload = notebookContextPayload(isTeacherUser, notebookChoice, practiceNotebookId);
     const started = Boolean(resume.data?.started) || Boolean(localResume);
     const titleKey = orientationTitleKey(started, isTeacherUser);
+    const displayMessages = useMemo(() => liveMessages ?? session?.messages ?? [], [liveMessages, session?.messages]);
+
+    useEffect(() => () => requestRef.current?.abort(), []);
 
     const openSession = useCallback(async (sessionId: string) => {
         setLoading(true);
         setError('');
         try {
             const row = await fetchOrientationSession(sessionId);
+            setLiveMessages(null);
             if (canWrite && row.status === 'in_progress' && !row.counselor_id) {
                 const prefs = await fetchAccountPreferences();
                 if (!prefs.counselor_ready || !prefs.counselor_id) {
@@ -200,6 +220,7 @@ export default function FiloPage() {
         setError('');
         try {
             const row = await startOrientation(lang, newSession, counselorId, notebook);
+            setLiveMessages(null);
             setSession(row);
         } catch {
             setError(t('orientation.error'));
@@ -252,25 +273,79 @@ export default function FiloPage() {
     }, [canWrite, openSession, t]);
 
     useEffect(() => {
-        endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, [session?.messages.length, sending]);
+        const el = scrollRef.current;
+        if (!el || !stickToBottom.current) return;
+        el.scrollTop = el.scrollHeight;
+    }, [displayMessages]);
 
-    const submitMessage = async (event: Pick<FormEvent, 'preventDefault'>, audioMessage?: string) => {
+    const submitMessage = async (event: Pick<FormEvent, 'preventDefault'>, audioMessage?: string, onPartial?: (reply: string) => void): Promise<string | undefined> => {
         event.preventDefault();
         const message = (audioMessage ?? input).trim();
         if (!canWrite || !session || !message || sending || (audioBusy && audioMessage === undefined) || session.status === 'completed') return;
         setInput('');
         setSending(true);
         setError('');
+        const controller = new AbortController();
+        requestRef.current = controller;
+        updateLiveMessages(() => [...displayMessages, { role: 'user', content: message }, { role: 'assistant', content: '' }]);
+        const reply = createStreamedMessage<OrientationMessage>(updateLiveMessages, controller.signal);
         try {
-            const row = await sendOrientationMessage(session.session_id, message, lang, responseFormat, notebookPayload);
-            setSession(row);
-            return row.messages.at(-1)?.role === 'assistant' ? row.messages.at(-1)?.content : undefined;
+            const result = await streamChat(
+                { message, language: lang, response_format: responseFormat, ...notebookPayload },
+                (full) => { reply.stream({ role: 'assistant', content: full }); onPartial?.(full); },
+                controller.signal,
+                undefined,
+                orientationMessageStreamPath(session.session_id),
+            );
+            reply.finish();
+            try {
+                // Il server è l'autorità sulla sessione: riporta response_id e schede.
+                setSession(await fetchOrientationSession(session.session_id));
+            } catch {
+                // Il testo già arrivato resta visibile anche se il riepilogo non si ricarica.
+            }
+            setLiveMessages(null);
+            return result.response;
         } catch {
-            setInput(message);
-            setError(t('orientation.error'));
+            if (!controller.signal.aborted) {
+                setInput(message);
+                setError(t('orientation.error'));
+                setLiveMessages(null);
+            } else {
+                // Fermata prima del primo token: niente bolla vuota. Il testo
+                // già arrivato resta a schermo (il server non salva un turno fermato).
+                reply.finish();
+                updateLiveMessages(previous => previous.at(-1)?.content ? previous : previous.slice(0, -1));
+            }
         } finally {
+            reply.finish();
+            if (requestRef.current === controller) requestRef.current = null;
             setSending(false);
+        }
+    };
+
+    const stopGeneration = () => {
+        requestRef.current?.abort();
+    };
+
+    const submitFeedback = async (responseId: string, helpful: boolean) => {
+        if (feedback[responseId] !== undefined) return;
+        setFeedback(previous => ({ ...previous, [responseId]: helpful }));
+        try {
+            await fetch('/api/strategy-feedback', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    response_id: responseId,
+                    strategy_ids: [],
+                    questionnaire_type: 'ORIENTATION',
+                    phase: session?.language || lang,
+                    language: lang,
+                    helpful,
+                }),
+            });
+        } catch (e) {
+            console.error('Feedback non inviato', e);
         }
     };
 
@@ -313,10 +388,10 @@ export default function FiloPage() {
         : null;
 
     // Due soli stati per lo screen reader: l'attesa e la risposta arrivata.
-    const lastMessage = session?.messages[session.messages.length - 1];
+    const lastMessage = displayMessages[displayMessages.length - 1];
     const liveAnnouncement = sending
         ? t('orientation.processing')
-        : lastMessage?.role === 'assistant' ? lastMessage.content : '';
+        : lastMessage?.role === 'assistant' && lastMessage.content.trim() ? lastMessage.content : '';
 
     // Chi sa gia' che cosa vuole aprire non deve passare da qui. Il salto vale
     // per la visita: il cancello tace, e il primo strumento davvero avviato
@@ -372,18 +447,25 @@ export default function FiloPage() {
             ) : (
                 <>
                     <Card as="section" className="overflow-hidden p-0">
+                        <header className="flex shrink-0 items-center gap-3 border-b border-line px-3 py-2">
+                            <h2 id="filo-chat-title" className="min-w-0 truncate font-semibold text-ink">{t(titleKey)}</h2>
+                        </header>
                         <ChatTranscript
+                            ref={scrollRef}
                             announcement={liveAnnouncement}
-                            aria-label={t('orientation.title')}
+                            onScroll={(event) => { stickToBottom.current = isNearBottom(event.currentTarget); }}
+                            aria-labelledby="filo-chat-title"
                             className="max-h-chat space-y-4 overflow-y-auto px-4 py-6 sm:px-6"
                         >
-                            {session.messages.map((message, index) => (
+                            {displayMessages.map((message, index) => message.role === 'assistant' && !message.content && sending && index === displayMessages.length - 1 ? (
+                                <ChatPending key={`pending-${index}`} label={t('orientation.processing')} />
+                            ) : (
                                 <ChatRow key={`${message.role}-${index}`} role={message.role === 'user' ? 'user' : 'assistant'}>
                                     <ChatBubble role={message.role === 'user' ? 'user' : 'assistant'}>
                                         <div data-voice-source={message.role === 'assistant' ? `bussola-${session.session_id}-${index}` : undefined}
                                             data-voice-language={session.language || lang} data-voice-counselor={session.counselor_id ?? undefined} className="min-w-0 max-w-full">{message.role === "assistant" ? <ChatMarkdown content={message.content} locale={session.language || lang} errorMessage={t('guided.stepConnError')} /> : <span className="whitespace-pre-line">{message.content}</span>}</div>
                                     </ChatBubble>
-                                    {message.role === 'assistant' && (
+                                    {message.role === 'assistant' && !(sending && index === displayMessages.length - 1) && (
                                         <ChatMessageActions label={chatLayoutLabel(session.language || lang, 'messageActions')}>
                                             <MessageDiagramButton
                                                 text={diagramContentForSpeech(message.content) || message.content}
@@ -402,14 +484,21 @@ export default function FiloPage() {
                                                         <GitBranch className="h-4 w-4" aria-hidden="true" />
                                                     </Button></Tooltip>
                                                     <ListenButton id={`bussola-${session.session_id}-${index}`} text={message.content} language={session.language as typeof lang || lang} counselorId={session.counselor_id} className={chatActionButtonClass} />
+                                                    {message.response_id && <>
+                                                        <Tooltip content={t('assistant.feedbackUp')}><Button type="button" variant="ghost" className={`${chatActionButtonClass} aria-pressed:bg-brand-soft aria-pressed:text-link`} aria-label={t('assistant.feedbackUp')} aria-pressed={feedback[message.response_id] === true} disabled={feedback[message.response_id] !== undefined} onClick={() => void submitFeedback(message.response_id as string, true)}>
+                                                            <ThumbsUp className="h-4 w-4" aria-hidden="true" />
+                                                        </Button></Tooltip>
+                                                        <Tooltip content={t('assistant.feedbackDown')}><Button type="button" variant="ghost" className={`${chatActionButtonClass} aria-pressed:bg-brand-soft aria-pressed:text-link`} aria-label={t('assistant.feedbackDown')} aria-pressed={feedback[message.response_id] === false} disabled={feedback[message.response_id] !== undefined} onClick={() => void submitFeedback(message.response_id as string, false)}>
+                                                            <ThumbsDown className="h-4 w-4" aria-hidden="true" />
+                                                        </Button></Tooltip>
+                                                        {feedback[message.response_id] !== undefined && <span role="status" className="ml-2 text-xs text-ink-muted">{t('assistant.feedbackThanks')}</span>}
+                                                    </>}
                                                 </>}
                                             />
                                         </ChatMessageActions>
                                     )}
                                 </ChatRow>
                             ))}
-                            {sending && <ChatPending label={t('orientation.processing')} />}
-                            <div ref={endRef} />
                         </ChatTranscript>
                         {session.recommendations.length > 0 && (
                             <div className="border-t border-line px-4 py-2 sm:px-6">
@@ -427,7 +516,7 @@ export default function FiloPage() {
                         )}
                         {errorNote && <div className="border-t border-line px-4 py-4 sm:px-6">{errorNote}</div>}
                         {canWrite && session.status === 'in_progress' && (
-                            <form onSubmit={submitMessage} className="border-t border-line bg-surface-sunken p-4">
+                            <form onSubmit={submitMessage} className="border-t border-line bg-surface p-4">
                                 {!sending && <ChatSuggestions label={t('orientation.suggested.label')} items={[0, 1, 2, 3, 4].map(index => t(`orientation.suggested.${index}`))} composerId="bussola-composer" onInsert={setInput} />}
                                 <div className="flex items-end gap-2">
                                     <ChatActionsPopover label={chatLayoutLabel(lang, 'options')}>{close => <div className="divide-y divide-line">
@@ -450,15 +539,17 @@ export default function FiloPage() {
                                     </div>}</ChatActionsPopover>
                                     <ChatComposerInput id="bussola-composer" hidden={voiceMode} value={input} onChange={(event) => setInput(event.target.value)} maxLength={4000} placeholder={t('orientation.input.placeholder')} aria-label={t('orientation.input.placeholder')} />
                                     <AudioInput value={input} onChange={setInput} onBusyChange={setAudioBusy}
-                                        onSend={text => submitMessage({ preventDefault() {} }, text)}
+                                        onSend={(text, onPartial) => submitMessage({ preventDefault() {} }, text, onPartial)}
                                         voiceMode={voiceMode} onExitVoice={() => setVoiceMode(false)} counselorId={session.counselor_id}
                                         voiceOptionsContainer={voiceOptionsContainer}
                                         composerId="bussola-composer" sessionKey={session.session_id} disabled={sending} maxLength={4000} />
-                                    {!voiceMode && <ChatSendButton loading={sending} disabled={!input.trim() || audioBusy} sendLabel={t('orientation.input.send')} />}
+                                    {!voiceMode && <ChatSendButton loading={sending} onStop={stopGeneration} disabled={!input.trim() || audioBusy} sendLabel={t('chat.send')} stopLabel={t('chat.stop')} />}
                                 </div>
                             </form>
                         )}
                     </Card>
+
+                    <ChatContinuation locale={lang} {...continuation} />
 
                     {session.recommendations.length > 0 && (
                         <div id="bussola-recommendations">
