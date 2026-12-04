@@ -179,7 +179,7 @@ test('complete QSA retains its configured steps', async () => {
 test('Compass sends the preference chosen in the options popover on mobile', async () => {
     const { context, page, state } = await fixture(390);
     try {
-        await page.goto(`${origin}/bussola`);
+        await page.goto(`${origin}/filo`);
         await page.getByRole('button', { name: 'Inizia un nuovo orientamento', exact: true }).click();
         await page.locator('#bussola-composer').waitFor();
         assert.equal(await page.getByRole('button', { name: 'Il tuo taccuino', exact: true }).count(), 0);

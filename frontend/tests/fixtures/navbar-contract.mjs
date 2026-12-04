@@ -145,7 +145,7 @@ export const LOCALIZED = {
 
 export const ENTRY_HREFS = {
     presentation: '/?view=intro',
-    bussola: '/bussola',
+    bussola: '/filo',
     assistant: '/assistente',
     guide: '/guide',
     student: '/profilo',

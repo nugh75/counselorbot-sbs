@@ -37,10 +37,11 @@ test('the owned pages have no boxed Card', () => {
     assert.equal((runner.match(/<Card(?![^>]*variant="flat")[^>]*>/g) ?? []).length, 2);
     // The RIASEC exploratory result adds one flat card (no boxed Card).
     assert.equal((runner.match(/<Card [^>]*variant="flat"/g) ?? []).length, 5);
-    // La Bussola tiene un solo riquadro: il pannello della conversazione.
-    const bussola = read('app/bussola/page.tsx');
-    assert.equal((bussola.match(/<Card(?![^>]*variant="flat")[^>]*>/g) ?? []).length, 1);
-    assert.equal((bussola.match(/<Card [^>]*variant="flat"/g) ?? []).length, 4);
+    // Primi passi / Riprendi il filo tiene un solo riquadro non piatto: il
+    // pannello della conversazione; schede di ripresa e stati sono piatte.
+    const filo = read('app/filo/page.tsx');
+    assert.equal((filo.match(/<Card(?![^>]*variant="flat")[^>]*>/g) ?? []).length, 1);
+    assert.equal((filo.match(/<Card [^>]*variant="flat"/g) ?? []).length, 6);
 });
 
 test('chat pages carry no shadow and one conversation box', () => {

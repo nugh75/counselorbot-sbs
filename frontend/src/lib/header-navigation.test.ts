@@ -179,7 +179,7 @@ const CURRENT_CASES: [ProfileKey, string, string, string | null][] = [
     ['D', '/docente/risorse/strategie', '', 'teacher-panel'],
     ['D', '/admin', '', null],
     ['M', '/admin', '?tab=costs', 'admin'],
-    ['S', '/bussola', '', 'orientation'],
+    ['S', '/filo', '', 'orientation'],
     ['S', '/assistente', '', 'assistant'],
     ['S1', '/assistente', '', null],
     ['S', '/questionario', '', null],

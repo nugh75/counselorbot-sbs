@@ -31,10 +31,10 @@ const presentations: Array<[string, URL, string, string[], string[]]> = [
         ['conversazione', 'conversation', 'conversación', 'conversation', 'Gespräch', 'samtal'],
         ['questionari', 'questionnaires', 'cuestionarios', 'questionnaires', 'Fragebögen', 'enkäter']],
     ['guide', new URL('./i18n.ts', import.meta.url), 'guide.section2.body',
-        ['Bussola', 'Compass', 'Brújula', 'Boussole', 'Kompass', 'Kompassen'],
+        ['Primi passi / Riprendi il filo', 'First steps / Pick up the thread', 'Primeros pasos / Retoma el hilo', 'Premiers pas / Reprends le fil', 'Erste Schritte / Den Faden wieder aufnehmen', 'Första stegen / Ta upp tråden'],
         ['questionari', 'questionnaires', 'cuestionarios', 'questionnaires', 'Fragebögen', 'enkäter']],
     ['teacher area', new URL('./i18n-class-settings.ts', import.meta.url), 'supportGuide',
-        ['Bussola', 'Compass', 'Brújula', 'Boussole', 'Kompass', 'Kompassen'],
+        ['Primi passi / Riprendi il filo', 'First steps / Pick up the thread', 'Primeros pasos / Retoma el hilo', 'Premiers pas / Reprends le fil', 'Erste Schritte / Den Faden wieder aufnehmen', 'Första stegen / Ta upp tråden'],
         ['questionari', 'questionnaires', 'cuestionarios', 'questionnaires', 'Fragebögen', 'enkäter']],
 ];
 

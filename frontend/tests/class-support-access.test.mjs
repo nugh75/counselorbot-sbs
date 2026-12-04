@@ -38,7 +38,7 @@ for (const width of [390, 1440]) {
             await f.page.goto(`${origin}/profilo`, { waitUntil: 'domcontentloaded' });
             if (width < 1024) await f.page.locator('header').getByRole('button', { name: 'Menu', exact: true }).click();
             await f.page.locator('header a[href="/guide"]:visible').waitFor();
-            assert.equal(await f.page.locator('header a[href="/bussola"]').count(), 0);
+            assert.equal(await f.page.locator('header a[href="/filo"]').count(), 0);
             assert.equal(await f.page.locator('header a[href="/assistente"]').count(), 0);
             assert.ok(await f.page.locator('header a[href="/guide"]').count() > 0);
             assert.equal(await f.page.getByTestId('compass-entry').count(), 0);
@@ -55,7 +55,7 @@ for (const keys of [['QSA', 'bussola'], ['QSA', 'assistant'], ['QSA', 'bussola',
             await f.page.locator('header a[href="/guide"]').first().waitFor();
             // Access is ready when the catalog has rendered its enabled tool.
             await f.page.getByRole('heading', { name: 'Activities and paths', exact: true }).waitFor();
-            assert.equal(await f.page.locator('header a[href="/bussola"]').count() > 0, keys.includes('bussola'));
+            assert.equal(await f.page.locator('header a[href="/filo"]').count() > 0, keys.includes('bussola'));
             assert.equal(await f.page.locator('header a[href="/assistente"]').count() > 0, keys.includes('assistant'));
         } finally { await f.context.close(); }
     });
@@ -67,7 +67,7 @@ test('A student with Compass disabled reaches the catalog without an orientation
         await f.page.goto(`${origin}/profilo`, { waitUntil: 'domcontentloaded' });
         await f.page.getByRole('heading', { name: 'Activities and paths', exact: true }).waitFor();
         assert.equal(new URL(f.page.url()).pathname, '/profilo');
-        assert.equal(await f.page.locator('a[href^="/bussola"]').count(), 0);
+        assert.equal(await f.page.locator('a[href^="/filo"]').count(), 0);
         await f.page.goto(`${origin}/?view=intro`, { waitUntil: 'domcontentloaded' });
         await f.page.getByTestId('intro-screen').waitFor();
         assert.equal(await f.page.getByRole('button', { name: 'Open the Compass', exact: true }).count(), 0);
@@ -102,7 +102,7 @@ test('An existing Compass session is readable after disabling, without resuming 
                 recommendations: [{ id: 'QSA', reason: 'An old disabled choice' }, { id: 'QSAr', reason: 'An enabled choice' }],
             } });
         });
-        await f.page.goto(`${origin}/bussola`, { waitUntil: 'domcontentloaded' });
+        await f.page.goto(`${origin}/filo`, { waitUntil: 'domcontentloaded' });
         await f.page.getByRole('button', { name: 'Review the latest orientation' }).click();
         await f.page.getByRole('log').getByText('Your saved Compass conversation.').waitFor();
         assert.equal(await f.page.locator('#bussola-composer').count(), 0);

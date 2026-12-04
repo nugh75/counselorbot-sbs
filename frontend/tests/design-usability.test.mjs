@@ -350,13 +350,13 @@ for (const width of [390, 1440]) {
             try {
                 await page.goto(origin, { waitUntil: 'networkidle' });
                 // The Student area catalog offers the Compass entry; other areas do not.
-                assert.equal(await page.locator('main a[href="/bussola"]').count(), admin ? 0 : 1);
-                const headerLink = page.locator('.console-header a[href="/bussola"]:visible');
+                assert.equal(await page.locator('main a[href="/filo"]').count(), admin ? 0 : 1);
+                const headerLink = page.locator('.console-header a[href="/filo"]:visible');
                 if (width >= 1024) {
                     // Desktop navbar: Bussola is a visible support link, no menu panel.
                     assert.equal(await headerLink.count(), 1);
                     await headerLink.click();
-                    await page.waitForURL('**/bussola');
+                    await page.waitForURL('**/filo');
                     return;
                 }
                 assert.equal(await headerLink.count(), 0);
@@ -365,7 +365,7 @@ for (const width of [390, 1440]) {
                 const box = await link.boundingBox();
                 assert.ok(box && box.x >= 0 && box.x + box.width <= width && box.height >= 44);
                 await link.click();
-                await page.waitForURL('**/bussola');
+                await page.waitForURL('**/filo');
                 assert.equal(await page.locator('#mobile-menu').count(), 0);
             } finally { await context.close(); }
         });

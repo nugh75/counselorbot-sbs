@@ -116,7 +116,7 @@ test('Bussola uses chosen Piper voice and preserves the unsent draft', async () 
     const f = await fixture({ width: 390 });
     try {
         const { page, requests } = f;
-        await page.goto(`${origin}/bussola`);
+        await page.goto(`${origin}/filo`);
         await page.getByRole('button', { name: 'Inizia un nuovo orientamento', exact: true }).click();
         await page.locator('#bussola-composer').fill('La mia bozza da conservare');
         await page.getByRole('log').getByRole('button', { name: 'Ascolta', exact: true }).click();
@@ -173,7 +173,7 @@ for (const width of [390, 1024, 1440]) {
         const f = await fixture({ width, dark: width === 390 });
         try {
             const { page, requests } = f;
-            await page.goto(`${origin}/bussola`);
+            await page.goto(`${origin}/filo`);
             await page.getByRole('button', { name: 'Inizia un nuovo orientamento', exact: true }).click();
             const composer = page.locator('#bussola-composer');
             await composer.fill('La mia domanda');
@@ -187,7 +187,7 @@ for (const width of [390, 1024, 1440]) {
             assert.ok((await panel.boundingBox()).height < 120, 'reading starts with compact floating controls');
             assert.equal((await page.locator('main').boundingBox()).width, pageWidth, 'reader does not narrow the page');
             await composer.fill('Scrivo mentre ascolto');
-            await page.getByRole('button', { name: 'Invia alla Bussola', exact: true }).click();
+            await page.getByRole('button', { name: 'Invia', exact: true }).click();
             await page.getByRole('log').getByText('Scrivo mentre ascolto', { exact: true }).waitFor();
             assert.ok(requests.some(r => r.path.endsWith('/message') && r.body.message === 'Scrivo mentre ascolto'));
             assert.equal(await page.evaluate(() => window.__audios.at(-1).paused), false);
@@ -398,7 +398,7 @@ test('language changes stop audio and load a separate pronunciation dictionary',
         await f.page.getByRole('status').filter({ hasText: 'Reading' }).waitFor();
         const request = f.requests.filter(r => r.path === '/api/tts/stream').at(-1).body;
         assert.equal(request.language, 'en'); assert.equal(request.pronunciations.length, 49);
-        await f.page.evaluate(() => history.pushState({}, '', '/bussola'));
+        await f.page.evaluate(() => history.pushState({}, '', '/filo'));
         await f.page.getByRole('complementary').waitFor({ state: 'detached' });
         assert.equal(await f.page.evaluate(() => window.__audios.at(-1).src), '');
         assert.deepEqual(f.errors, []);
