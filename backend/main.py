@@ -1507,6 +1507,16 @@ def _run_seed_and_migrations():
         # competenze strategiche). Idempotente e non distruttivo.
         _migrate_counselor_personas_and_intros(db)
 
+        # One-off: contratto pedagogico (2026-12-04). Solo le righe ancora uguali
+        # al vecchio testo di fabbrica; le personalizzate restano (#775) e vanno
+        # nella pagina di revisione docs/prompts/contratto-pedagogico.md.
+        from .pedagogical_contract_migration import migrate as migrate_pedagogical_contract
+        kept = migrate_pedagogical_contract(db)
+        db.commit()
+        if kept:
+            logger.info("Contratto pedagogico: prompt personalizzati lasciati invariati: %s",
+                        ", ".join(f"{item['scope']}:{item['key']}" for item in kept))
+
         # Seed counselor per l'assistente (se non esistono già).
         _seed_assistant_counselors(db)
 
