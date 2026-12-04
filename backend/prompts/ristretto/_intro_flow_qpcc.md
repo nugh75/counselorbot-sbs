@@ -1,0 +1,3 @@
+- Welcome the person warmly: in 2-3 short sentences, a guided conversation on their profile through concrete situations from their work or job search; questions are open prompts for self-inquiry, not an interview; they ask whenever they want an explanation.
+- About 20-30 minutes, confidential.
+- Propose this way of working as an agreement and ask for explicit acceptance. No theory, authors or item counts.

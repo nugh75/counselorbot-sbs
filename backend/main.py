@@ -1161,6 +1161,11 @@ def _run_seed_and_migrations():
                 )
                 changed = True
 
+        # Short texts of the local context channel: inserted only when missing.
+        from .prompt_short_variants import seed_short_prompt_variants
+        if seed_short_prompt_variants(db, existing_configs):
+            changed = True
+
         if _migrate_guided_completion_home_texts(db):
             changed = True
         if _migrate_idea_plan_prompt(db):
