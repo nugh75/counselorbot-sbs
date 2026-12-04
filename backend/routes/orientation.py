@@ -1,4 +1,4 @@
-"""API studente per la Bussola CounselorBot."""
+"""API studente per Primi passi / Riprendi il filo."""
 from __future__ import annotations
 
 import uuid

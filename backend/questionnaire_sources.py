@@ -1,7 +1,7 @@
 """Canonical addresses and shared credentials for the Italian questionnaires.
 
 The six scored questionnaires are filled in on competenzestrategiche.it in
-Italian. The same table feeds the Compass prompt and the operational-plan
+Italian. The same table feeds the First steps / Pick up the thread prompt and the operational-plan
 launch response, so a link can never point at a different questionnaire than
 the one chosen in the administration.
 """

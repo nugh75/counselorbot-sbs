@@ -93,7 +93,7 @@ def collect_sources(db, group, username, *, days=None, instrument=None):
         context = ''
         for index, message in enumerate(row.messages or []):
             if message.get('role') in ('user', 'student'):
-                add(f'compass:{row.session_id}:{index}', 'chat', 'Bussola',
+                add(f'compass:{row.session_id}:{index}', 'chat', 'Primi passi / Riprendi il filo',
                     message.get('content') or message.get('text'), row.updated_at, tool='BUSSOLA', context=context)
             elif message.get('role') in ('assistant', 'counselor'):
                 context = message.get('content') or message.get('text') or ''

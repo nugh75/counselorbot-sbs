@@ -1,4 +1,4 @@
-"""Bussola CounselorBot: analisi vincolata e raccomandazioni verificabili.
+"""Primi passi / Riprendi il filo CounselorBot: analisi vincolata e raccomandazioni verificabili.
 
 Il modello interpreta il testo libero, ma non decide quali strumenti esistono:
 gli identificativi vengono sempre filtrati sul catalogo chiuso qui sotto. Se il
@@ -123,6 +123,7 @@ _PLATFORM_HELP = {
         '• SAVICKAS: svolgere un’intervista narrativa sulla tua storia e sul progetto professionale.\n'
         '• EVENTO_STUDIO — Evento significativo di studio: rileggi un episodio di studio.\n'
         '• EVENTO_PROFESSIONALE — Evento significativo professionale: rileggi un episodio di lavoro o tirocinio.\n'
+        '• FUTURO — Pensare al futuro: rifletti su come guardi il futuro, senza voti né etichette.\n'
         '• OBIETTIVO_STUDIO — Il mio obiettivo di apprendimento: imposta un obiettivo di apprendimento con Bloom, SMART e un piano.\n'
         '• OBIETTIVO_DOCENZA — Obiettivi per la mia classe: imposta un obiettivo didattico allineato ad attività e valutazione.\n'
         '• IDEA: mettere a fuoco un’idea, una decisione o un progetto con una conversazione e una mappa.\n'
@@ -143,6 +144,7 @@ _PLATFORM_HELP = {
         '• SAVICKAS: take a narrative interview about your story and career project.\n'
         '• EVENTO_STUDIO — Significant study event: revisit one study episode.\n'
         '• EVENTO_PROFESSIONALE — Significant professional event: revisit one work or placement episode.\n'
+        '• FUTURO — Thinking about the future: reflect on how you look at the future, with no grades or labels.\n'
         '• OBIETTIVO_STUDIO — My learning objective: set a learning objective with Bloom, SMART and a plan.\n'
         '• OBIETTIVO_DOCENZA — Objectives for my class: set a didactic objective aligned with activities and assessment.\n'
         '• IDEA: bring an idea, decision or project into focus through conversation and a map.\n'
@@ -163,6 +165,7 @@ _PLATFORM_HELP = {
         '• SAVICKAS: realizar una entrevista narrativa sobre tu historia y proyecto profesional.\n'
         '• EVENTO_STUDIO — Evento significativo de estudio: revisa un episodio de estudio.\n'
         '• EVENTO_PROFESSIONALE — Evento significativo profesional: revisa un episodio de trabajo o prácticas.\n'
+        '• FUTURO — Pensar el futuro: reflexiona sobre cómo miras el futuro, sin notas ni etiquetas.\n'
         '• OBIETTIVO_STUDIO — Mi objetivo de aprendizaje: fija un objetivo de aprendizaje con Bloom, SMART y un plan.\n'
         '• OBIETTIVO_DOCENZA — Objetivos para mi clase: fija un objetivo didáctico alineado con actividades y evaluación.\n'
         '• IDEA: enfocar una idea, decisión o proyecto mediante conversación y mapa.\n'
@@ -183,6 +186,7 @@ _PLATFORM_HELP = {
         '• SAVICKAS : mener un entretien narratif sur votre histoire et votre projet professionnel.\n'
         '• EVENTO_STUDIO — Événement d’étude significatif : revenez sur un épisode d’étude.\n'
         '• EVENTO_PROFESSIONALE — Événement professionnel significatif : revenez sur un épisode de travail ou de stage.\n'
+        '• FUTURO — Penser l’avenir : réfléchissez à votre façon de regarder l’avenir, sans notes ni étiquettes.\n'
         '• OBIETTIVO_STUDIO — Mon objectif d’apprentissage : fixez un objectif d’apprentissage avec Bloom, SMART et un plan.\n'
         '• OBIETTIVO_DOCENZA — Objectifs pour ma classe : fixez un objectif didactique aligné sur les activités et l’évaluation.\n'
         '• IDEA : préciser une idée, une décision ou un projet par la conversation et une carte.\n'
@@ -203,6 +207,7 @@ _PLATFORM_HELP = {
         '• SAVICKAS: ein narratives Interview über deine Geschichte und dein berufliches Projekt führen.\n'
         '• EVENTO_STUDIO — Bedeutsames Lernereignis: blicke auf eine Lernsituation zurück.\n'
         '• EVENTO_PROFESSIONALE — Bedeutsames berufliches Ereignis: blicke auf eine Arbeits- oder Praktikumssituation zurück.\n'
+        '• FUTURO — An die Zukunft denken: denke darüber nach, wie du auf die Zukunft schaust, ohne Noten oder Etiketten.\n'
         '• OBIETTIVO_STUDIO — Mein Lernziel: lege ein Lernziel mit Bloom, SMART und einem Plan fest.\n'
         '• OBIETTIVO_DOCENZA — Ziele für meine Klasse: lege ein Unterrichtsziel fest, das zu Aktivitäten und Bewertung passt.\n'
         '• IDEA: eine Idee, Entscheidung oder ein Projekt im Gespräch und mit einer Karte klären.\n'
@@ -223,6 +228,7 @@ _PLATFORM_HELP = {
         '• SAVICKAS: genomföra en narrativ intervju om din historia och ditt yrkesprojekt.\n'
         '• EVENTO_STUDIO — Betydelsefull studiehändelse: se tillbaka på en studiesituation.\n'
         '• EVENTO_PROFESSIONALE — Betydelsefull professionell händelse: se tillbaka på en arbets- eller praktiksituation.\n'
+        '• FUTURO — Tänka på framtiden: reflektera över hur du ser på framtiden, utan betyg eller etiketter.\n'
         '• OBIETTIVO_STUDIO — Mitt inlärningsmål: sätt ett inlärningsmål med Bloom, SMART och en plan.\n'
         '• OBIETTIVO_DOCENZA — Mål för min klass: sätt ett undervisningsmål som stämmer med aktiviteter och bedömning.\n'
         '• IDEA: tydliggöra en idé, ett beslut eller ett projekt genom samtal och en karta.\n'
@@ -469,8 +475,9 @@ def _tool_question(message: str, language: str) -> str | None:
 _INTERFACE_HELP = (
     "\nHOW COUNSELORBOT IS USED. Explain the live function reference in the student's language "
     "at the depth the question deserves. Use its current names, routes and saving rules.\n"
-    "GETTING STARTED - The introduction offers Compass, Questionnaire analysis, Guided paths and "
-    "Student area and tools. The full catalog starts with Compass and ends with Resume activities. "
+    "GETTING STARTED - The introduction offers First steps / Pick up the thread, Questionnaire analysis, "
+    "Guided paths and Student area and tools. The full catalog starts with First steps / Pick up the thread "
+    "and ends with Resume activities. "
     "Counselor and Notebook setup is requested when missing. The person decides when to revise "
     "the Notebook; background drafts and explicit history revisions are distinct.\n"
     "INSIDE A GUIDED CHAT - Questionnaire conversations explore score factors; narrative tools "

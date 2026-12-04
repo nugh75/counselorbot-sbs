@@ -157,7 +157,7 @@ def test_reference_sends_matching_sections_within_budget(tmp_path, monkeypatch):
     from backend.platform_guidance import REFERENCE_END, REFERENCE_START, relevant_platform_guidance
     filler = '\n\n'.join(f'Paragrafo di riempimento numero {i} sulla configurazione.' for i in range(400))
     _guide(tmp_path, monkeypatch,
-           '# CounselorBot\nIntro.\n\n## Bussola, Assistente e Guida\nLa Bussola orienta.\n\n'
+           '# CounselorBot\nIntro.\n\n## Primi passi / Riprendi il filo, Assistente e Guida\nPrimi passi / Riprendi il filo orienta.\n\n'
            f'## Amministrazione\n{filler}\n\n'
            '## Area studente\n| Voce | Percorso |\n|---|---|\n| Flashcard | `/profilo/flashcard` |\n')
     excerpt = relevant_platform_guidance('Dove sono le flashcard?', budget_tokens=800)
@@ -165,7 +165,7 @@ def test_reference_sends_matching_sections_within_budget(tmp_path, monkeypatch):
     assert '/profilo/flashcard' in excerpt and '## Area studente' in excerpt
     assert len(excerpt.encode()) // 3 <= 800
     # No lexical match: the Compass section is the default, never an empty block.
-    assert 'La Bussola orienta.' in relevant_platform_guidance('hej', budget_tokens=800)
+    assert 'Primi passi / Riprendi il filo orienta.' in relevant_platform_guidance('hej', budget_tokens=800)
 
 
 def test_fit_context_drops_the_reference_block_whole_before_failing():
