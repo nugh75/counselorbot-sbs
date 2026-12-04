@@ -14,6 +14,16 @@ livelli personalizzati lascia il modello senza limiti. Il pannello elenca, per i
 modelli dei counselor attivi e dei profili, canale e livello effettivi
 (`GET /admin/model-context-levels` → `channels`, `resolved`).
 
+Sul canale locale (con finestra nota) il **ragionamento cede il posto** a
+risposta e contesto essenziale: la riserva di ragionamento ha un tetto
+`local_reasoning_max_tokens` (Config, default 2048, 0–32768; 0 lo spegne) e,
+se l'input essenziale non lascia spazio, si riduce a
+finestra − 256 − risposta − input. Sotto 512 token il ragionamento è spento per
+quella chiamata. Mai `ContextCapacityError` per colpa della sola riserva; il log
+(`context_budget.local_reasoning`, `reasoning_plan.warnings`) riporta
+`local_reasoning_reduced` o `local_reasoning_disabled` con riserva pianificata,
+effettiva e motivo. Il canale grande resta invariato.
+
 ```text
 Generale → Contesto per modello
   Livelli: Totale | Ristretto | Minimo | Aggiungi livello

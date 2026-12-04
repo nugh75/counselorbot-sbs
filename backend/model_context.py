@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import math
 import re
+from dataclasses import replace
 
 from .platform_guidance import REFERENCE_END, REFERENCE_START
 
@@ -33,6 +34,10 @@ DEFAULT_CONTEXT_LEVELS = {
 # Local runtimes run on a small window; every other provider is a large API.
 LOCAL_PROVIDERS = frozenset({"ollama", "llamacpp"})
 DEFAULT_CONTEXT_CHANNELS = {"locale": "ristretto", "grande": "totale"}
+# Local reasoning yields to the answer and the essential context: capped by
+# `local_reasoning_max_tokens`, switched off when less than this remains.
+DEFAULT_LOCAL_REASONING_MAX_TOKENS = 2048
+LOCAL_REASONING_MIN_TOKENS = 512
 
 
 def context_channels(config: dict) -> dict:
@@ -75,6 +80,9 @@ def validate_routing_config(key: str, value: str) -> None:
         if (not isinstance(channels, dict) or set(channels) != set(DEFAULT_CONTEXT_CHANNELS)
                 or any(not isinstance(level, str) or not level.strip() for level in channels.values())):
             raise ValueError("Indica il livello di entrambi i canali: locale e grande.")
+    elif key == "local_reasoning_max_tokens":
+        if not 0 <= int(value) <= 32768:
+            raise ValueError("Il tetto del ragionamento locale deve essere tra 0 e 32768 token.")
     elif key == "ai_timeout_seconds":
         if not 10 <= int(value) <= 600:
             raise ValueError("Il timeout deve essere compreso tra 10 e 600 secondi.")
@@ -352,3 +360,50 @@ def fit_context(system: str, message: str, history: list, profile: dict, output_
             "Configura un modello con piu contesto o un ripiego adatto."
         )
     return system, message, history, report
+
+
+def fit_planned_context(system: str, message: str, history: list, profile: dict, plan, config: dict,
+                        *, context_data: dict | None = None):
+    """Validate the output plan, then fit; return (plan, system, message, history, report).
+
+    On the local channel the reasoning reserve is what yields: capped, reduced
+    to the space left after the answer and the fitted input, or switched off.
+    The answer headroom and the essential context are never cut for it.
+    """
+    validate_output_capacity(plan)
+    window = profile.get("context_tokens")
+    if profile.get("channel") != "locale" or not plan.enabled or not window:
+        return (plan, *fit_context(system, message, history, profile, plan.max_tokens, context_data=context_data))
+    planned = plan.reasoning_budget or 0
+    answer = (plan.max_tokens or 0) - planned
+    configured = config.get("local_reasoning_max_tokens")
+    cap = min(planned, DEFAULT_LOCAL_REASONING_MAX_TOKENS if configured in (None, "") else int(configured))
+    # Old history and background yield to reasoning first; only essentials
+    # that cannot fit make the reserve shrink, then switch off.
+    for attempt in sorted({cap, min(cap, LOCAL_REASONING_MIN_TOKENS), 0}, reverse=True):
+        try:
+            fitted = fit_context(system, message, history, profile, answer + attempt, context_data=context_data)
+            break
+        except ContextCapacityError:
+            if attempt == 0:
+                raise
+    report = fitted[3]
+    space = window - report["safety_tokens"] - answer - report["input_tokens"]
+    reserve = min(cap, space)
+    if reserve == planned:
+        return (plan, *fitted)
+    status = "reduced" if reserve >= LOCAL_REASONING_MIN_TOKENS else "disabled"
+    reserve = reserve if status == "reduced" else 0
+    plan = replace(plan, enabled=status == "reduced", reasoning_budget=reserve, max_tokens=answer + reserve,
+                   required_output_tokens=answer + reserve,
+                   reasoning_control=plan.reasoning_control if reserve else "disabled",
+                   warnings=(*plan.warnings, f"local_reasoning_{status}"))
+    report.update(output_tokens=plan.max_tokens, total_tokens=report["input_tokens"] + plan.max_tokens + report["safety_tokens"])
+    report["local_reasoning"] = {
+        "status": status, "warning": f"local_reasoning_{status}", "planned_reserve_tokens": planned,
+        "reserve_tokens": reserve, "cap_tokens": cap, "space_tokens": max(0, space),
+        "reason": ("Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+                   if status == "reduced" else
+                   f"Spazio residuo sotto {LOCAL_REASONING_MIN_TOKENS} token: ragionamento spento per questa chiamata."),
+    }
+    return (plan, *fitted)

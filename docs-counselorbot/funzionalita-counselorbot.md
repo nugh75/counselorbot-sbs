@@ -3588,6 +3588,11 @@ mantiene la precedenza per i componenti esclusi; il messaggio corrente e i
 contratti obbligatori sono conservati. Con un profilo compatto la teoria
 facoltativa viene omessa per intero, intestazioni interne comprese; mandato
 dello step, evidenze personali, fonti certificate e contratti JSON restano.
+Sui modelli locali il ragionamento cede il posto: la sua riserva ha un tetto
+(`local_reasoning_max_tokens`, default 2048) e si riduce allo spazio rimasto
+dopo risposta e contesto essenziale; sotto 512 token si spegne per quel turno,
+invece di far fallire la chiamata e passare al ripiego. Il log del turno lo
+segnala (`local_reasoning_reduced` o `local_reasoning_disabled`).
 Configurazione, stime e limiti della verifica automatica:
 `docs/operations/model-context-levels.md`.
 

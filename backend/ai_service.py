@@ -23,8 +23,7 @@ from .local_llm import (
 from .model_context import (
     ContextCapacityError,
     context_profile,
-    fit_context,
-    validate_output_capacity,
+    fit_planned_context,
 )
 from .openrouter_capabilities import capability_for as openrouter_capability
 from .privacy.errors import PrivacyError
@@ -933,12 +932,13 @@ class AIService:
         plan = self._resolve_reasoning(model, requested_max_tokens=max_tokens,
                                        fallback_max_tokens=entry['stream_max' if streaming else 'call_max'],
                                        provider=provider)
-        validate_output_capacity(plan)
         profile = context_profile(self.config, provider, model)
-        system, message, history, self.last_context_report = fit_context(
-            system, message, self._normalize_history(history), profile, plan.max_tokens,
+        # A local model may shrink or switch off reasoning to fit its window.
+        plan, system, message, history, self.last_context_report = fit_planned_context(
+            system, message, self._normalize_history(history), profile, plan, self.config,
             context_data=self.context_data,
         )
+        self._reasoning_plan = plan
         self.last_envelope = {"system_prompt_final": system, "full_message": message, "history": history}
         # A local-to-cloud fallback crosses the privacy boundary too.
         message, system, history, prepared = self._anonymize_external(
