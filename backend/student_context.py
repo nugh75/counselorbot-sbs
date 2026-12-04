@@ -121,7 +121,8 @@ def student_context(db: Session, username: str) -> str:
             "Instruments already completed",
             _completed_instruments(db, username),
             "Recommending one of these opens its guided chat on results that already exist, "
-            "so the student does not fill it in again. You never see the scores and never interpret them.",
+            "so the student does not fill it in again. RIASEC has no guided chat: its saved profile is read in the "
+            "Student area. You never see the scores and never interpret them.",
         ),
         ("Interrupted sessions that can be resumed", _frozen_instruments(db, username), ""),
         ("Portfolio", _portfolio_lines(db, username), ""),

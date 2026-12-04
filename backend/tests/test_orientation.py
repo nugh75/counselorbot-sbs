@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import sessionmaker
 
 from backend import auth, database, models, orientation
+from backend.resume import build_resume
 from backend.student_context import student_context
 from backend.tool_brief_seed import TOOL_BRIEFS, seed_tool_briefs
 from backend.orientation import _clean_analysis, _tools_named_in, analyze_turn, fallback_analysis
@@ -332,6 +333,31 @@ def test_the_context_reaches_the_prompt():
     try:
         analyze_turn(db, "Non so da dove partire", "it")
         assert "THE STUDENT SO FAR" not in _FakeAIService.last_call[0][1]
+    finally:
+        db.close()
+
+
+def test_a_completed_riasec_is_offered_and_counts_as_started():
+    """Reported in production: the chat said a completed RIASEC was not in the catalog."""
+    username = "orientation.riasec"
+    db = _Session()
+    try:
+        db.add(models.QuestionnaireResult(
+            session_id="riasec-done", username=username, questionnaire_type="RIASEC",
+            scores={code: 20 for code in "RIASEC"}))
+        db.commit()
+        analyze_turn(db, "Riprendiamo dal RIASEC", "it", username=username, allowed_tool_ids={"QSA", "RIASEC"})
+        prompt = _FakeAIService.last_call[0][1]
+        catalog = prompt.split("closed catalog of tools enabled for this user:")[1].split("This availability list")[0]
+        assert "- RIASEC:" in catalog
+        assert "- RIASEC —" in prompt  # completed instruments
+        assert "RIASEC has no guided chat" in prompt
+        assert "Pick up the thread" in prompt
+        assert build_resume(db, username)["started"]
+
+        analyze_turn(db, "Riprendiamo dal RIASEC", "it", username=username, allowed_tool_ids={"QSA"})
+        prompt = _FakeAIService.last_call[0][1]
+        assert "- RIASEC:" not in prompt
     finally:
         db.close()
 

@@ -224,6 +224,23 @@ TOOL_BRIEFS: dict[str, str] = {
         "about the area of interest instead. It does not decide for the student and does not "
         "evaluate the idea."
     ),
+    "RIASEC": (
+        "WHAT IT LOOKS AT — Professional interests in the six Holland areas: realistic, "
+        "investigative, artistic, social, enterprising and conventional. The student rates 60 work "
+        "activities from the O*NET Interest Profiler Short Form, ten per area, on a five-point scale "
+        "from strongly dislike to strongly like. It asks what the student would like doing, not "
+        "what they are already able to do.\n"
+        "WHAT YOU GET — A total from 0 to 40 for each area, shown on the Holland hexagon, with the "
+        "three strongest areas as leads to explore, without type labels. It is filled in inside "
+        "CounselorBot in every language, Italian included, and the saved result stays in the "
+        "Student area. There is no guided chat on this profile.\n"
+        "WHEN IT IS THE RIGHT MOMENT — When the student is thinking about studies or jobs and "
+        "cannot yet say what attracts them, or wants to widen the options before narrowing them; "
+        "also as material for the guided path Thinking about the future.\n"
+        "WHAT IT DOES NOT DO — It does not measure ability, does not name the right job or course "
+        "and does not define who the student is. The Italian, Spanish, French and Swedish items "
+        "are CounselorBot translations still to be validated."
+    ),
     "pqbl": (
         "WHAT IT LOOKS AT — A study text the student brings: a PDF of a chapter, an article, a set "
         "of notes. The material is theirs, not a catalogue.\n"
