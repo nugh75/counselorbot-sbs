@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { PreviousPageButton } from '@/components/ui/PreviousPageButton';
 import { ForwardButton } from '@/components/ui/ForwardButton';
-import { ButtonLink } from '@/components/ui/Button';
+import { ButtonLink, buttonClasses } from '@/components/ui/Button';
 import { Callout } from '@/components/ui/Callout';
 import { Card } from '@/components/ui/Card';
 import ToolIllustration from '@/components/ui/ToolIllustration';
@@ -20,6 +20,8 @@ import { useUserAccess } from '@/lib/use-user-access';
 import { isToolAllowed } from '@/lib/user-access';
 import { useI18n } from '@/lib/i18n-context';
 import { instrumentStartHref } from '@/lib/home-entry';
+import { resumeHref, useResumeEntries } from '@/lib/use-resume-entries';
+import { pausedChatsForTool } from '@/lib/catalog-status';
 import { STRATEGIC_COMPETENCES_URLS, STRATEGIC_COMPETENCES_CODE, STRATEGIC_COMPETENCES_PASSWORD } from '@/lib/questionnaire-sources';
 import { RIASEC_CREDIT_EN, riasecText } from '@/lib/i18n-riasec';
 
@@ -35,6 +37,9 @@ export default function InstrumentDetailsPage() {
     const [questionnaire, setQuestionnaire] = useState<QuestionnaireConfig | null>(staticConfig);
     const [loading, setLoading] = useState<boolean>(!staticConfig);
     const { access, loading: accessLoading } = useUserAccess();
+    // Stessa fonte di «Da riprendere»: senza login la lettura fallisce e
+    // l'elenco resta vuoto, quindi la scheda è quella di sempre.
+    const { frozen } = useResumeEntries();
     const assessmentUrl = lang === 'it' && id in STRATEGIC_COMPETENCES_URLS ? STRATEGIC_COMPETENCES_URLS[id] : undefined;
     // La somministrazione in-app compare solo se lo strumento e' certificato
     // nella lingua dell'interfaccia. Niente ripiego sull'inglese: il registro
@@ -103,6 +108,10 @@ export default function InstrumentDetailsPage() {
         );
     }
 
+    const pausedChats = pausedChatsForTool(frozen, questionnaire.id);
+    const latestPaused = pausedChats[0];
+    const startLabel = t(questionnaire.agentOnly ? 'base.instrument.startPath' : 'base.instrument.analyze');
+
     return (
         <div className="page-narrow space-y-6">
             <PreviousPageButton fallbackHref={QUESTIONNAIRE_SELECTION_HREF} />
@@ -119,7 +128,29 @@ export default function InstrumentDetailsPage() {
 
             {/* Start and "Compila sul sito" live here, not in the Student area list (#864). */}
             <div className="flex flex-wrap items-center gap-4">
-                <ForwardButton href={instrumentStartHref(questionnaire.id, true)} label={t(questionnaire.agentOnly ? 'base.instrument.startPath' : 'base.instrument.analyze')} />
+                {/* Riprendere ricarica la pagina: la home legge lo snapshot al mount. */}
+                {latestPaused && (
+                    <div className="flex flex-col gap-1">
+                        <a href={resumeHref(latestPaused)} className={buttonClasses('primary', 'md')}>
+                            {t('detail.resume.action')}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                        <span className="text-xs text-ink-muted">
+                            {latestPaused.updated_at
+                                ? t('selector.badge.pausedOn', { date: new Date(latestPaused.updated_at).toLocaleDateString(lang) })
+                                : t('selector.badge.paused')}
+                            {pausedChats.length > 1 && (
+                                <> · <a href="/profilo#personal-resume-title" className="font-semibold text-link hover:underline">
+                                    {t('detail.resume.others', { count: pausedChats.length - 1 })}
+                                </a></>
+                            )}
+                        </span>
+                    </div>
+                )}
+                {latestPaused ? (
+                    <ButtonLink href={instrumentStartHref(questionnaire.id, true)} variant="secondary">{startLabel}</ButtonLink>
+                ) : (
+                    <ForwardButton href={instrumentStartHref(questionnaire.id, true)} label={startLabel} />
+                )}
                 {assessmentUrl && !questionnaire.agentOnly && (
                     <ButtonLink href={assessmentUrl} target="_blank" rel="noopener noreferrer" variant="secondary">
                         {t('selector.openStrategic')}<ExternalLink className="h-4 w-4" />
