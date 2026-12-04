@@ -1,4 +1,4 @@
-fastapi
+fastapi==0.165.0  # 0.165.1 breaks TestClient (telemetry get_logger TypeError), 2026-12-04
 uvicorn
 sqlalchemy>=2.0,<2.1
 pydantic
