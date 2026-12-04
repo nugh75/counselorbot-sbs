@@ -6,7 +6,7 @@ from typing import Literal
 ResponseFormat = Literal["standard", "bullets", "table"]
 
 
-def apply_response_format(prompt: str, response_format: str | None) -> str:
+def apply_response_format(prompt: str, response_format: str | None, compact: bool = False) -> str:
     instructions = {
         "standard": "Use short conversational paragraphs with restrained emphasis on key words.",
         "bullets": "Use concise Markdown bullet points, bold key ideas, and make priorities and practical actions easy to find.",
@@ -16,6 +16,9 @@ def apply_response_format(prompt: str, response_format: str | None) -> str:
     # [VISIBLE RESPONSE FORMAT] in una frase e non deve impedirne l'aggiunta (#750).
     if response_format not in instructions or "[VISIBLE RESPONSE FORMAT]\n" in prompt:
         return prompt
+    if compact:
+        return (prompt + "\n\n[VISIBLE RESPONSE FORMAT]\n" + instructions[response_format]
+                + " Presentation only: keep content, language, length, JSON schemas, private blocks and markers.")
     return prompt + "\n\n[VISIBLE RESPONSE FORMAT]\n" + instructions[response_format] + (
         " This controls presentation only: preserve meaning, sources, required content, language and the response-length budget. "
         "Finish lists and table rows within that budget. Apply only to the student-facing answer, "

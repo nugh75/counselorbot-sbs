@@ -141,8 +141,8 @@ def test_area_stage_focuses_on_choices_actions_and_consequences_not_anecdotes():
 
 def test_profile_stage_supports_understanding_without_personal_inquiry():
     for contract in (_facilitation_contract("profile"), _self_questioning_contract("profile")):
-        assert "Ask a clarification question ONLY when useful" in contract
-        assert "no mandatory closing question" in contract
+        assert "the turn contract's check" in contract
+        assert "never a quiz" in contract
         assert "Do not ask whether they recognise themselves" in contract
         assert "Use ONE contextualised question" not in contract
 
@@ -173,7 +173,7 @@ def test_prepare_chat_turn_respects_facilitation_contract_flag(runtime):
     assert FACILITATION_SENTINEL in prep_default.components["turn_contract"]
     assert SELF_QUESTIONING_SENTINEL not in prep_default.components["turn_contract"]
     assert "[QUESTIONNAIRE DESCRIPTION]" in prep_default.components["turn_contract"]
-    assert "no mandatory closing question" in prep_default.components["turn_contract"]
+    assert "never a quiz" in prep_default.components["turn_contract"]
 
     # 2. Flag explicitly disabled via config_overrides
     prep_off = prepare_chat_turn(

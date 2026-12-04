@@ -28,6 +28,8 @@ DEFAULT_SYSTEM_PROMPT_GENERIC = _text("default_system_prompt_generic")
 
 # Runtime contract shared by every guided path, independent of editable DB rows.
 GUIDED_CHOICE_DIRECTIVE = _text("guided_choice_directive")
+# Forma compatta per il canale locale (contratto pedagogico, 2026-12-04).
+GUIDED_CHOICE_DIRECTIVE_COMPACT = _text("guided_choice_directive_compact")
 
 DEFAULT_SYSTEM_PROMPT_FACTOR = _text("default_system_prompt_factor")
 
