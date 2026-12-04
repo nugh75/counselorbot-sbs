@@ -1,0 +1,199 @@
+<title>Riprendi il filo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a student's study companion, calm and clear
+   IDEA the platform's own "Strumento misurato" look: petrol brand, ochre move, flat tool illustrations
+   PICTURE the conversation itself, with tool cards living inside the replies
+   COLOUR white surface on cool off-white, petrol #155e63, ochre #b15f17, illustration palette
+   TYPE Bricolage Grotesque (project display) + Inter (project body)
+   LAYOUT title, chat full width on top, then Da riprendere and Da dove partire as two bands */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f9fb,#0f172a);--surface:light-dark(#fff,#1e293b);--sunken:light-dark(#f8fafc,#0f172a);
+--ink:light-dark(#0f172a,#f8fafc);--body:light-dark(#334155,#cbd5e1);--muted:light-dark(#64748b,#94a3b8);
+--line:light-dark(#e2e8f0,#334155);--line2:light-dark(#cbd5e1,#475569);
+--brand:light-dark(#155e63,#2a9d96);--brand-h:light-dark(#124e52,#33b3ab);--brand-soft:light-dark(#e9f2f2,#103f42);--brand-line:light-dark(#a0cccd,#1f7376);
+--on-brand:#fff;--move:light-dark(#b15f17,#f2994a);--move-soft:light-dark(#fbf0e4,#3a2a1a);
+--i-out:light-dark(#24343a,#1b262b);--i-paper:light-dark(#fff,#f4f7f8);--i-teal:#2a9d96;--i-teal2:#1f5f63;--i-orange:#f2994a;--i-yellow:#f2c94c;--i-cream:light-dark(#f6efe0,#e9e1cf);--i-sky:#bfe3f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,44px)}
+h2{font-size:24px}
+.ill{width:64px;height:64px;flex:none}
+.ill-s{width:44px;height:44px;flex:none}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.title{display:flex;align-items:center;gap:14px}
+.title p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.mark{width:52px;height:52px;border-radius:14px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:10px 14px;font:500 14px Inter,sans-serif;color:var(--body);cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--on-brand)}
+.proto{font-size:13px;color:var(--muted);margin:0 0 6px}
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgb(15 23 42 / .05)}
+.chat header{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.chat header h2{font-size:17px}
+.chat header span{font-size:13px;color:var(--muted)}
+.log{padding:18px;display:flex;flex-direction:column;gap:16px;max-height:560px;overflow-y:auto}
+.row{display:flex}.row.u{justify-content:flex-end}
+.bub{max-width:min(720px,92%);border-radius:14px;padding:12px 16px;font-size:16px}
+.a .bub{background:var(--surface);border:1px solid var(--line);color:var(--body);border-top-left-radius:4px}
+.u .bub{background:var(--brand);color:var(--on-brand);border-top-right-radius:4px}
+.bub p{margin:0 0 10px}.bub p:last-child{margin:0}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0 4px}
+.pick{display:flex;gap:12px;align-items:center;border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.pick:hover{border-color:var(--brand)}
+.pick b{display:block;font-size:15px}
+.pick small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.pick .go{margin-left:auto;font:600 13px Inter,sans-serif;color:var(--brand);white-space:nowrap}
+.pick.resume{background:var(--move-soft);border-color:color-mix(in srgb,var(--move) 40%,transparent)}
+.pick.resume .go{color:var(--move)}
+.acts{display:flex;gap:2px;margin-top:6px}
+.acts button{width:44px;height:36px;border:0;background:none;color:var(--muted);border-radius:8px;cursor:pointer}
+.acts button:hover{background:var(--sunken);color:var(--brand)}
+.dots{display:inline-flex;gap:4px;align-items:center}.dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:b 1.2s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none}}
+.comp{border-top:1px solid var(--line);padding:12px 16px;background:var(--surface)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px;font:14px Inter,sans-serif;color:var(--body);cursor:pointer;min-height:36px}
+.chips button:hover{background:var(--brand-soft)}
+.field{display:flex;gap:8px;align-items:flex-end}
+.field textarea{flex:1;resize:none;border:1px solid var(--line2);border-radius:10px;padding:11px 14px;font:16px Inter,sans-serif;background:var(--surface);color:var(--ink);min-height:46px}
+.ib{width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:none}
+.send{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+section.band{margin-top:36px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sh p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.entry{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink);min-height:92px}
+.entry:hover{border-color:var(--brand-line)}
+.entry b{display:block;font-size:16px}
+.entry small{display:block;color:var(--muted);font-size:14px}
+.entry .st{margin-left:auto;text-align:right;font-size:13px;white-space:nowrap;color:var(--body)}
+.st em{display:block;font-style:normal;font-weight:600}
+.due{color:var(--move)}
+.start{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tool.first{border-color:var(--brand-line);box-shadow:inset 0 3px 0 var(--brand)}
+.tool .ill{width:72px;height:72px}
+.tool h3{font-size:18px}
+.tool p{margin:0;color:var(--muted);font-size:14px;line-height:1.45;flex:1}
+.tool .why{color:var(--body);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:10px;background:var(--brand);color:var(--on-brand);font:600 14px Inter,sans-serif;text-decoration:none;padding:0 14px}
+.btn.ghost{background:none;color:var(--brand);border:1px solid var(--brand-line)}
+.tag{font-size:12px;font-weight:600;color:var(--move)}
+@media(max-width:900px){.start{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid,.start{grid-template-columns:minmax(0,1fr)}.entry .st{display:none}.log{padding:12px;max-height:none}.bub{max-width:100%}}
+</style>
+
+<div class="wrap">
+  <p class="proto">Prototipo con dati di esempio · prova l'interruttore per vedere primo accesso e ritorno</p>
+  <div class="top">
+    <div class="title">
+      <div class="mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17c3 0 4-4 7-4s4 4 7 4 3-3 4-3"/><circle cx="20" cy="14" r="1.5" fill="currentColor"/><path d="M3 9c3 0 4-3 7-3"/></svg></div>
+      <div><h1 id="t">Riprendi il filo</h1><p id="sub">Ciao Giulia, ecco da dove ripartire oggi.</p></div>
+    </div>
+    <div class="seg" role="group" aria-label="Stato dello studente (solo prototipo)">
+      <button type="button" id="s-new" aria-pressed="false">Primo accesso</button>
+      <button type="button" id="s-back" aria-pressed="true">Ritorno</button>
+    </div>
+  </div>
+
+  <div class="chat">
+    <header><h2 id="ct">Riprendi il filo</h2><span>· risponde CounselorBot</span></header>
+    <div class="log" role="log" aria-labelledby="ct" id="log"></div>
+    <form class="comp" id="f">
+      <div class="chips" id="chips"></div>
+      <div class="field">
+        <button type="button" class="ib" aria-label="Opzioni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <textarea id="in" rows="1" placeholder="Scrivi cosa vuoi fare oggi…" aria-label="Messaggio"></textarea>
+        <button type="button" class="ib" aria-label="Parla"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button class="ib send" aria-label="Invia"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l16-8-6 16-2-7z"/></svg></button>
+      </div>
+    </form>
+  </div>
+
+  <section class="band" id="resume">
+    <div class="sh"><div><h2>Da riprendere</h2><p>Quello che hai lasciato a metà e le cose in arrivo.</p></div></div>
+    <div class="grid" id="rg"></div>
+  </section>
+
+  <section class="band">
+    <div class="sh"><div><h2>Da dove partire</h2><p id="startsub">Strumenti suggeriti per te, nell'ordine in cui conviene provarli.</p></div></div>
+    <div class="start" id="sg"></div>
+  </section>
+</div>
+
+<script>
+{
+const SVG = {"QSA":"<rect x=\"18\" y=\"16\" width=\"48\" height=\"64\" rx=\"2\" fill=\"var(--i-paper)\"/><rect x=\"33\" y=\"11\" width=\"18\" height=\"10\" rx=\"2\" fill=\"var(--i-teal2)\"/><path d=\"M28 34l4 4 7-8M28 50l4 4 7-8M28 66l4 4 7-8\" stroke=\"var(--i-teal)\"/><path d=\"M44 35h14M44 51h14M44 67h10\"/><circle cx=\"72\" cy=\"62\" r=\"14\" fill=\"var(--i-yellow)\"/><path d=\"M66 62c2-6 10-6 12 0M68 68h8\"/>","ZTPI":"<circle cx=\"44\" cy=\"50\" r=\"28\" fill=\"var(--i-paper)\"/><path d=\"M44 30v20l14 8\" stroke=\"var(--i-teal2)\" stroke-width=\"3.5\"/><path d=\"M20 26a32 32 0 0 1 12-8\" stroke=\"var(--i-orange)\" stroke-width=\"4\"/><path d=\"M76 52a32 32 0 0 1-6 18\" stroke=\"var(--i-teal)\" stroke-width=\"4\"/><path d=\"M66 20h20l-6 10h-8z\" fill=\"var(--i-yellow)\"/><path d=\"M72 30l-6 10h20l-6-10\" fill=\"var(--i-cream)\"/>","QAP":"<path d=\"M16 66c10-2 14-14 24-14s14 10 24 8 12-14 16-18\" stroke=\"var(--i-teal)\" stroke-width=\"4\"/><rect x=\"14\" y=\"24\" width=\"22\" height=\"22\" rx=\"2\" fill=\"var(--i-yellow)\"/><rect x=\"40\" y=\"16\" width=\"22\" height=\"22\" rx=\"2\" fill=\"var(--i-sky)\"/><rect x=\"64\" y=\"58\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--i-orange)\"/><rect x=\"38\" y=\"62\" width=\"20\" height=\"20\" rx=\"2\" fill=\"var(--i-paper)\"/>","QPCS":"<rect x=\"14\" y=\"18\" width=\"46\" height=\"62\" rx=\"2\" fill=\"var(--i-paper)\"/><rect x=\"28\" y=\"13\" width=\"18\" height=\"10\" rx=\"2\" fill=\"var(--i-teal2)\"/><path d=\"M24 38h26M24 48h20M24 58h24M24 68h14\"/><path d=\"M70 22l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z\" fill=\"var(--i-yellow)\"/>","SAVICKAS":"<rect x=\"12\" y=\"20\" width=\"44\" height=\"30\" rx=\"2\" fill=\"var(--i-paper)\"/><path d=\"M22 50l-4 10 12-10\"  fill=\"var(--i-paper)\"/><path d=\"M22 31h24M22 39h16\"/><rect x=\"42\" y=\"42\" width=\"42\" height=\"30\" rx=\"2\" fill=\"var(--i-teal)\"/><path d=\"M72 72l6 10-14-10\" fill=\"var(--i-teal)\"/><path d=\"M52 53h22M52 61h14\" stroke=\"var(--i-paper)\"/><circle cx=\"74\" cy=\"22\" r=\"8\" fill=\"var(--i-yellow)\"/>","IDEA":"<path d=\"M44 14a22 22 0 0 1 13 40v8H31v-8a22 22 0 0 1 13-40z\" fill=\"var(--i-yellow)\"/><path d=\"M33 68h22M35 76h18\"/><circle cx=\"76\" cy=\"30\" r=\"6\" fill=\"var(--i-teal)\"/><circle cx=\"80\" cy=\"62\" r=\"6\" fill=\"var(--i-sky)\"/><path d=\"M58 38l12-6M58 50l16 8\" stroke=\"var(--i-teal2)\"/>","FUTURO":"<circle cx=\"46\" cy=\"52\" r=\"30\" fill=\"var(--i-sky)\"/><path d=\"M22 66l34-32 12 4-6 12-14 2-8 14z\" fill=\"var(--i-paper)\"/><circle cx=\"58\" cy=\"46\" r=\"6\" fill=\"var(--i-teal)\"/><path d=\"M74 18l8-8 6 6-8 8\" fill=\"var(--i-orange)\"/><circle cx=\"30\" cy=\"26\" r=\"4\" fill=\"var(--i-yellow)\"/><circle cx=\"78\" cy=\"62\" r=\"4\" fill=\"var(--i-yellow)\"/><path d=\"M16 80h64\" stroke=\"var(--i-teal2)\"/>","EVENTO_STUDIO":"<path d=\"M14 30c10-4 20-4 34 2v46c-14-6-24-6-34-2z\" fill=\"var(--i-paper)\"/><path d=\"M82 30c-10-4-20-4-34 2v46c14-6 24-6 34-2z\" fill=\"var(--i-cream)\"/><path d=\"M22 42h18M22 52h14M56 42h18M56 52h12\"/><circle cx=\"70\" cy=\"22\" r=\"10\" fill=\"var(--i-orange)\"/><path d=\"M66 22l3 3 6-6\" stroke=\"var(--i-paper)\"/>","area-goal":"<path d=\"M8 80l32-38 16 20 10-10 22 28z\" fill=\"var(--i-teal)\"/><path d=\"M40 42V14\"/><path d=\"M40 14h22l-6 7 6 7H40z\" fill=\"var(--i-orange)\"/><circle cx=\"76\" cy=\"22\" r=\"7\" fill=\"var(--i-yellow)\"/>","area-table":"<ellipse cx=\"48\" cy=\"52\" rx=\"30\" ry=\"18\" fill=\"var(--i-cream)\"/><circle cx=\"48\" cy=\"22\" r=\"8\" fill=\"var(--i-teal)\"/><circle cx=\"12\" cy=\"52\" r=\"8\" fill=\"var(--i-orange)\"/><circle cx=\"84\" cy=\"52\" r=\"8\" fill=\"var(--i-yellow)\"/><circle cx=\"48\" cy=\"82\" r=\"8\" fill=\"var(--i-sky)\"/><rect x=\"34\" y=\"46\" width=\"12\" height=\"10\" rx=\"2\" fill=\"var(--i-paper)\"/><rect x=\"50\" y=\"48\" width=\"12\" height=\"8\" rx=\"2\" fill=\"var(--i-paper)\"/>","area-timeline":"<path d=\"M8 54h80\"/><path d=\"M22 38v10M74 38v10M48 60v6\"/><circle cx=\"22\" cy=\"54\" r=\"6\" fill=\"var(--i-teal)\"/><circle cx=\"48\" cy=\"54\" r=\"6\" fill=\"var(--i-yellow)\"/><circle cx=\"74\" cy=\"54\" r=\"6\" fill=\"var(--i-orange)\"/><rect x=\"11\" y=\"22\" width=\"22\" height=\"16\" rx=\"2\" fill=\"var(--i-paper)\"/><rect x=\"37\" y=\"66\" width=\"22\" height=\"16\" rx=\"2\" fill=\"var(--i-sky)\"/><rect x=\"63\" y=\"22\" width=\"22\" height=\"16\" rx=\"2\" fill=\"var(--i-cream)\"/>","area-notebook":"<rect x=\"20\" y=\"12\" width=\"48\" height=\"70\" rx=\"2\" fill=\"var(--i-paper)\"/><rect x=\"20\" y=\"12\" width=\"10\" height=\"70\" rx=\"2\" fill=\"var(--i-teal)\"/><path d=\"M38 30h20M38 40h20M38 50h14\"/><path d=\"M78 26l6 6-22 34-8 2 2-8z\" fill=\"var(--i-yellow)\"/>","area-responses":"<rect x=\"26\" y=\"12\" width=\"44\" height=\"56\" rx=\"2\" fill=\"var(--i-cream)\"/><rect x=\"18\" y=\"22\" width=\"44\" height=\"60\" rx=\"2\" fill=\"var(--i-paper)\"/><path d=\"M26 36l3 3 5-6M26 50l3 3 5-6M26 64l3 3 5-6\" stroke=\"var(--i-teal)\"/><path d=\"M40 37h14M40 51h14M40 65h10\"/><circle cx=\"72\" cy=\"70\" r=\"10\" fill=\"var(--i-orange)\"/><path d=\"M67 70l3 3 6-6\" stroke=\"var(--i-paper)\"/>","area-actions":"<rect x=\"12\" y=\"18\" width=\"72\" height=\"56\" rx=\"2\" fill=\"var(--i-cream)\"/><rect x=\"20\" y=\"26\" width=\"16\" height=\"16\" rx=\"2\" fill=\"var(--i-yellow)\"/><rect x=\"40\" y=\"26\" width=\"16\" height=\"16\" rx=\"2\" fill=\"var(--i-sky)\"/><rect x=\"60\" y=\"26\" width=\"16\" height=\"16\" rx=\"2\" fill=\"var(--i-paper)\"/><rect x=\"20\" y=\"48\" width=\"16\" height=\"16\" rx=\"2\" fill=\"var(--i-paper)\"/><rect x=\"40\" y=\"48\" width=\"16\" height=\"16\" rx=\"2\" fill=\"var(--i-orange)\"/><path d=\"M62 56l4 4 8-9\" stroke=\"var(--i-teal)\"/><path d=\"M30 74l-6 8M66 74l6 8\"/>"};
+const ill = (id, c='ill') => `<svg class="${c}" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="var(--i-out)" stroke-width="2.5">${SVG[id]||''}</svg>`;
+const resume = [
+  {i:'QSA', n:'QSA · Strategie di apprendimento', d:'Questionario a metà, domanda 42 di 100', s:'Interrotto', w:'2 dic'},
+  {i:'area-actions', n:'Compito: il mio metodo di studio', d:'Assegnato da prof.ssa Rossi · Classe 3B', s:'Scade', w:'ven 12 dic', due:true},
+  {i:'IDEA', n:'Idea · Lavorare con gli animali', d:'Mappa aperta, 4 rami', s:'Modificata', w:'28 nov'},
+  {i:'area-goal', n:'Obiettivo: organizzare la settimana', d:'Revisione da fare', s:'Revisione', w:'lun 8 dic', due:true},
+  {i:'area-timeline', n:'Incontro di orientamento', d:'Aula 12 · con il tutor', s:'Prenotato', w:'mar 9 dic · 10:00'},
+  {i:'area-notebook', n:'Forum di classe', d:'2 risposte nuove nel tuo argomento', s:'Da leggere', w:'oggi'}
+];
+const starts = [
+  {i:'QSA', n:'QSA', d:'Come studi: strategie cognitive e affettive.', why:'Il più completo per iniziare: 20 minuti.'},
+  {i:'ZTPI', n:'ZTPI', d:'Il tuo rapporto con passato, presente e futuro.', why:'Utile se ti senti sempre in ritardo.'},
+  {i:'SAVICKAS', n:'Savickas', d:'Racconti di te che diventano una direzione.', why:'Per chi ha dubbi sulla scelta.'},
+  {i:'IDEA', n:'Idea', d:'Sviluppa un\'idea e costruisci una mappa.', why:'Quando hai già un interesse da esplorare.'}
+];
+const back = [
+  {r:'a', h:`<p>Bentornata Giulia. Hai due cose in sospeso e una scadenza venerdì. Da dove vuoi ripartire?</p>
+   <div class="picks">
+    <a class="pick resume" href="#">${ill('QSA','ill-s')}<span><b>Riprendi il QSA</b><small>Domanda 42 di 100 · mancano circa 10 minuti</small></span><span class="go">Riprendi</span></a>
+    <a class="pick resume" href="#">${ill('area-actions','ill-s')}<span><b>Compito: il mio metodo di studio</b><small>Scade venerdì 12 dicembre</small></span><span class="go">Apri</span></a>
+   </div>`},
+  {r:'u', h:'<p>Prima il compito, ma non so da dove cominciare.</p>'},
+  {r:'a', h:`<p>Il compito chiede di descrivere come studi. Il QSA ti dà proprio le parole per farlo: finiscilo prima, poi usa il profilo che ottieni come traccia.</p>
+   <div class="picks">
+    <a class="pick" href="#">${ill('QSA','ill-s')}<span><b>QSA · Strategie di apprendimento</b><small>Ti dà il profilo da citare nel compito</small></span><span class="go">Riprendi</span></a>
+    <a class="pick" href="#">${ill('area-notebook','ill-s')}<span><b>Taccuino</b><small>Annota cosa ti colpisce mentre rispondi</small></span><span class="go">Apri</span></a>
+   </div>`, a:true}
+];
+const fresh = [
+  {r:'a', h:`<p>Ciao Giulia, benvenuta! Qui ti oriento tra gli strumenti di CounselorBot. Raccontami in una frase cosa ti piacerebbe capire di te, oppure parti da uno di questi:</p>
+   <div class="picks">
+    <a class="pick" href="#">${ill('QSA','ill-s')}<span><b>QSA</b><small>Scopri come studi · 20 minuti</small></span><span class="go">Inizia</span></a>
+    <a class="pick" href="#">${ill('SAVICKAS','ill-s')}<span><b>Savickas</b><small>Se hai dubbi sulla scelta</small></span><span class="go">Inizia</span></a>
+   </div>`, a:true}
+];
+const icons = `<div class="acts" role="group" aria-label="Azioni sulla risposta">
+ <button aria-label="Diagramma"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v2a4 4 0 0 0 4 4h0M18 8v2a4 4 0 0 1-4 4"/></svg></button>
+ <button aria-label="Ascolta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></button>
+ <button aria-label="Utile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 1H7"/></svg></button>
+ <button aria-label="Non utile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:scale(1,-1)"><path d="M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 1H7"/></svg></button></div>`;
+const $ = id => document.getElementById(id);
+const msg = m => `<div class="row ${m.r}"><div><div class="bub">${m.h}</div>${m.a?icons:''}</div></div>`;
+function render(isNew){
+  $('s-new').setAttribute('aria-pressed', isNew); $('s-back').setAttribute('aria-pressed', !isNew);
+  const name = isNew ? 'Primi passi' : 'Riprendi il filo';
+  $('t').textContent = name; $('ct').textContent = name; document.title = name;
+  $('sub').textContent = isNew ? 'Benvenuta Giulia: ti aiuto a capire da dove partire.' : 'Ciao Giulia, ecco da dove ripartire oggi.';
+  $('log').innerHTML = (isNew ? fresh : back).map(msg).join('');
+  $('chips').innerHTML = (isNew ? ['Come funziona CounselorBot?','Non so da dove iniziare','Ho un dubbio sulla scelta…'] : ['Cosa scade questa settimana?','Riprendi il QSA','Cosa mi consigli dopo?']).map(c=>`<button type="button">${c}</button>`).join('');
+  $('resume').hidden = isNew;
+  $('rg').innerHTML = resume.map(x=>`<a class="entry" href="#">${ill(x.i)}<span><b>${x.n}</b><small>${x.d}</small></span><span class="st"><em class="${x.due?'due':''}">${x.w}</em>${x.s}</span></a>`).join('');
+  $('startsub').textContent = isNew ? 'Quattro strumenti per cominciare: il primo è quello che ti consigliamo.' : 'Strumenti che non hai ancora provato, suggeriti in base al tuo percorso.';
+  const list = isNew ? starts : starts.slice(1);
+  $('sg').style.gridTemplateColumns = '';
+  $('sg').innerHTML = list.map((x,k)=>`<article class="tool ${k===0?'first':''}">${ill(x.i)}${k===0?'<span class="tag">Consigliato</span>':''}<h3>${x.n}</h3><p>${x.d}</p><span class="why">${x.why}</span><a class="btn ${k===0?'':'ghost'}" href="#">Inizia</a></article>`).join('');
+}
+$('s-new').onclick = () => render(true);
+$('s-back').onclick = () => render(false);
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#"]'); if (a) e.preventDefault(); const c = e.target.closest('.chips button'); if (c) { $('in').value = c.textContent; $('in').focus(); } });
+$('f').addEventListener('submit', e => { e.preventDefault(); const v = $('in').value.trim(); if (!v) return;
+  $('log').insertAdjacentHTML('beforeend', msg({r:'u', h:`<p></p>`})); $('log').lastElementChild.querySelector('p').textContent = v;
+  $('log').insertAdjacentHTML('beforeend', `<div class="row a"><div class="bub"><span class="dots"><i></i><i></i><i></i></span> <small style="color:var(--muted)">sto pensando</small></div></div>`);
+  $('in').value=''; $('log').scrollTop = $('log').scrollHeight; });
+render(false);
+}
+</script>
