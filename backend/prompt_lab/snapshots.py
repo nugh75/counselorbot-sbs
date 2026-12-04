@@ -18,7 +18,7 @@ from ..prompt_config import ALL_CONFIG_TEXT_DEFINITIONS
 LANGUAGES = ('it', 'en', 'es', 'fr', 'de', 'sv')
 PRESET_FIELDS = ('id', 'name', 'provider', 'model', 'temperature', 'max_tokens', 'disable_thinking', 'reasoning_budget')
 CONFIG_EXTRA = {'feature_idea_focus', 'orientation_tool_briefs', 'active_provider', 'model_name', 'ai_fallback_targets',
-                'model_context_levels', 'model_context_profiles', 'ollama_num_ctx'}
+                'model_context_levels', 'model_context_profiles', 'model_context_channels', 'ollama_num_ctx'}
 CONFIG_PREFIXES = ('prompt_component_', 'prompt_meta_', 'prompt_placeholder_', 'guided_step:', 'counselor_persona:')
 
 
@@ -109,7 +109,7 @@ def render(snapshot, case, prompt):
         return {'system_prompt_final': prepared.system_prompt_final,
                 'full_message': prepared.full_message, 'history': history, 'profile_context': req.scores_context,
                 'context_data': ai.context_data,
-                'context_config': {key: ai.config[key] for key in ('model_context_levels', 'model_context_profiles', 'ollama_num_ctx') if key in ai.config}}
+                'context_config': {key: ai.config[key] for key in ('model_context_levels', 'model_context_profiles', 'model_context_channels', 'ollama_num_ctx') if key in ai.config}}
 
 
 def coverage_blockers(snapshot, payload):

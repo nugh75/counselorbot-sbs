@@ -1177,11 +1177,25 @@ async def export_logs(
 @router.get("/admin/model-context-levels")
 def get_model_context_levels(current_user: dict = Depends(auth.get_current_active_admin),
                              db: Session = Depends(get_db)):
-    from ..model_context import context_levels
+    from ..model_context import context_channels, context_levels, context_profile
     values = {row.key: row.value for row in db.query(models.Config).filter(
-        models.Config.key.in_(["model_context_profiles", "model_context_levels"])
+        models.Config.key.in_(["model_context_profiles", "model_context_levels", "model_context_channels"])
     ).all()}
-    return {"levels": context_levels(values), "profiles": json.loads(values.get("model_context_profiles") or "{}")}
+    profiles = json.loads(values.get("model_context_profiles") or "{}")
+    # Transparency: the channel and level each counselor's model runs with.
+    targets = {(provider, model) for provider, model in db.query(models.ModelPreset.provider, models.ModelPreset.model)
+               .join(models.Counselor, models.Counselor.preset_id == models.ModelPreset.id)
+               .filter(models.Counselor.is_active.is_(True)).all()}
+    targets |= {tuple(name.split("/", 1)) for name in profiles}
+    resolved = {}
+    for provider, model in sorted(targets):
+        try:
+            profile = context_profile(values, provider, model)
+        except ValueError:
+            continue
+        resolved[f"{provider}/{model}"] = {"channel": profile["channel"], "level": profile.get("level", "totale")}
+    return {"levels": context_levels(values), "profiles": profiles,
+            "channels": context_channels(values), "resolved": resolved}
 
 
 @router.get("/admin/config", response_model=List[schemas.ConfigResponse])
@@ -1206,25 +1220,27 @@ async def create_or_update_config(config: schemas.ConfigCreate, current_user: mo
         )
     if config.key in ADMIN_ONLY_CONFIG_KEYS and not current_user.get('is_admin'):
         raise HTTPException(403, 'Accesso riservato agli amministratori')
-    from ..model_context import context_levels, validate_routing_config
+    from ..model_context import context_channels, context_levels, validate_routing_config
     try:
         from ..embedding_service import validate_config as validate_embedding_config
         from ..vision_service import validate_config as validate_vision_config
         validate_embedding_config(config.key, config.value)
         validate_vision_config(config.key, config.value)
         validate_routing_config(config.key, config.value)
-        if config.key in {"model_context_profiles", "model_context_levels"}:
-            # Both Config rows form one contract, including first insertions.
+        if config.key in {"model_context_profiles", "model_context_levels", "model_context_channels"}:
+            # The three Config rows form one contract, including first insertions.
             # Serialize saves so concurrent requests cannot create dangling levels.
             xact_lock(db, 73051005)
             values = {row.key: row.value for row in db.query(models.Config).filter(
-                models.Config.key.in_(["model_context_profiles", "model_context_levels"])
+                models.Config.key.in_(["model_context_profiles", "model_context_levels", "model_context_channels"])
             ).all()}
             values[config.key] = config.value
             levels = context_levels(values)
             profiles = json.loads(values.get("model_context_profiles") or "{}")
             if any(profile.get("level") and profile["level"] not in levels for profile in profiles.values()):
                 raise ValueError("Un modello usa un livello inesistente: aggiorna prima la sua assegnazione.")
+            if any(level not in levels for level in context_channels(values).values()):
+                raise ValueError("Un canale usa un livello inesistente: aggiorna prima i canali.")
     except (ValueError, TypeError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     # Coordinate even an unchanged-text ownership claim with factory alignment.
