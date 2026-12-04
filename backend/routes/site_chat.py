@@ -62,6 +62,7 @@ from ..prompt_config import (
     SITE_CHAT_MODE_TO_PROMPT_KEY,
 )
 from ..prompt_contract import persona_context
+from ..prompt_variants import level_envelopes
 from ..rag_index import (
     COLLECTION_COMPETENZE,
     COLLECTION_COUNSELORBOT,
@@ -121,6 +122,14 @@ _AUDIENCE_DEFAULT_PROMPT = {
 _AUDIENCE_DEFAULT_PROMPT_COUNSELORBOT = {
     "docente": DEFAULT_SYSTEM_PROMPT_COUNSELORBOT_DOCENTE,
     "studente": DEFAULT_SYSTEM_PROMPT_COUNSELORBOT_STUDENTE,
+}
+
+# Texts with a short variant for the local channel, with the default each falls back to.
+_LEAN_TEXTS = {
+    "counselorbot_chat_context": DEFAULT_COUNSELORBOT_CHAT_CONTEXT,
+    "site_chat_knowledge_card": DEFAULT_SITE_CHAT_KNOWLEDGE_CARD,
+    **{COUNSELORBOT_CHAT_MODE_TO_PROMPT_KEY[a]: p for a, p in _AUDIENCE_DEFAULT_PROMPT_COUNSELORBOT.items()},
+    **{SITE_CHAT_MODE_TO_PROMPT_KEY[a]: p for a, p in _AUDIENCE_DEFAULT_PROMPT.items()},
 }
 
 
@@ -427,8 +436,9 @@ async def site_chat_stream(
     )
     # Counselor AI: anteponi la persona al system prompt, se selezionato.
     c_persona, c_name = _resolve_counselor(db, request.counselor_id)
+    persona_block = persona_context(c_persona, c_name) if c_persona else ""
     if c_persona:
-        system_prompt = f"{persona_context(c_persona, c_name)}\n\n{system_prompt}"
+        system_prompt = f"{persona_block}\n\n{system_prompt}"
     if _reasoning_disabled_for(ai_service):
         system_prompt = _apply_reasoning_directive(
             system_prompt, disabled=True,
@@ -584,25 +594,42 @@ async def site_chat_stream(
             yield f"data: {_json.dumps({'done': True, 'response': no_material, 'session_id': session_id, 'conversation_id': conversation_id, 'sources': []})}\n\n"
             return
 
-        context, sources = build_context(results, max_chars=10000 + (len(GUIDE_POINTER) if platform_reference is not None else 0))
-        memory_block = (
-            f"PREVIOUS CONVERSATION (for continuity only, NOT a source):\n{prior_memory}\n\n---\n\n"
-            if prior_memory else ""
-        )
-        student_context_block = (
-            "PRIVATE STUDENT CONTEXT (from the authenticated student's profile; use it only to help "
-            "the student reflect, do NOT present it as a document source):\n"
-            f"{student_context}\n\n---\n\n"
-            if student_context else ""
-        )
-        full_message = (
-            f"{memory_block}"
-            f"{student_context_block}"
-            f"MATERIALS (extracted from website documents):\n\n{context}\n\n"
-            f"---\n\nQUESTION:\n{question}"
-        )
+        guide_chars = len(GUIDE_POINTER) if platform_reference is not None else 0
 
-        full_message = continuation_message(full_message, request.partial_response)
+        def assemble(context, memory, student):
+            memory_block = (
+                f"PREVIOUS CONVERSATION (for continuity only, NOT a source):\n{memory}\n\n---\n\n"
+                if memory else ""
+            )
+            student_context_block = (
+                "PRIVATE STUDENT CONTEXT (from the authenticated student's profile; use it only to help "
+                "the student reflect, do NOT present it as a document source):\n"
+                f"{student}\n\n---\n\n"
+                if student else ""
+            )
+            return continuation_message(
+                f"{memory_block}"
+                f"{student_context_block}"
+                f"MATERIALS (extracted from website documents):\n\n{context}\n\n"
+                f"---\n\nQUESTION:\n{question}",
+                request.partial_response,
+            )
+
+        def lean_message(limits):
+            # Local channel: the level's top sources, a shorter private context and memory.
+            top = results[:limits["knowledge_top_n"]] if limits.get("knowledge_top_n") else results
+            knowledge = limits.get("knowledge_tokens")
+            lean, _ = build_context(top, max_chars=(knowledge * 3 if knowledge is not None else 10000) + guide_chars)
+            profile, turns = limits.get("profile_tokens"), limits.get("history_turns")
+            return assemble(lean, prior_memory if turns is None else prior_memory[:turns * 300],
+                            student_context if profile is None else student_context[:profile * 3])
+
+        context, sources = build_context(results, max_chars=10000 + guide_chars)
+        full_message = assemble(context, prior_memory, student_context)
+        ai_service.context_data = level_envelopes(
+            ai_service.config, system_prompt, full_message,
+            {key: (ai_service.config.get(key, default) or "").strip() for key, default in _LEAN_TEXTS.items()},
+            message_for=lean_message, fragments={"persona": persona_block} if persona_block else None)
         visible_length = None if request.partial_response else request.response_length
         chunks: list[str] = [request.partial_response]
         usage_info = None

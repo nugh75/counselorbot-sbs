@@ -30,6 +30,18 @@ DEFAULT_CONTEXT_LEVELS = {
 }
 
 
+# Local runtimes run on a small window; every other provider is a large API.
+LOCAL_PROVIDERS = frozenset({"ollama", "llamacpp"})
+DEFAULT_CONTEXT_CHANNELS = {"locale": "ristretto", "grande": "totale"}
+
+
+def context_channels(config: dict) -> dict:
+    raw = config.get("model_context_channels")
+    if isinstance(raw, str):
+        return json.loads(raw) if raw.strip() else DEFAULT_CONTEXT_CHANNELS
+    return raw or DEFAULT_CONTEXT_CHANNELS
+
+
 def context_levels(config: dict) -> dict:
     raw = config.get("model_context_levels")
     if isinstance(raw, str):
@@ -58,6 +70,11 @@ def validate_context_levels(value: str) -> None:
 def validate_routing_config(key: str, value: str) -> None:
     if key == "model_context_levels":
         validate_context_levels(value)
+    elif key == "model_context_channels":
+        channels = json.loads(value)
+        if (not isinstance(channels, dict) or set(channels) != set(DEFAULT_CONTEXT_CHANNELS)
+                or any(not isinstance(level, str) or not level.strip() for level in channels.values())):
+            raise ValueError("Indica il livello di entrambi i canali: locale e grande.")
     elif key == "ai_timeout_seconds":
         if not 10 <= int(value) <= 600:
             raise ValueError("Il timeout deve essere compreso tra 10 e 600 secondi.")
@@ -105,16 +122,26 @@ def context_profile(config: dict, provider: str, model: str) -> dict:
         capability = capability_for(model)
         if capability is not None and capability.context_length:
             window = min(int(window), capability.context_length) if window else capability.context_length
+    channel = "locale" if provider in LOCAL_PROVIDERS else "grande"
     result = {
         "context_tokens": int(window) if window else None,
         "input_tokens": int(profile["input_tokens"]) if profile.get("input_tokens") else None,
-        "compact": bool(profile.get("compact", False)),
+        # The lean default belongs to the channel; an explicit level keeps its own.
+        "compact": bool(profile.get("compact", channel == "locale" and not profile.get("level"))),
+        "channel": channel,
     }
+    # An explicit per-model level wins; otherwise the channel decides. The
+    # large channel's default (totale) attaches nothing: today's envelope.
+    levels = context_levels(config)
     if profile.get("level"):
-        levels = context_levels(config)
         if profile["level"] not in levels:
             raise ContextCapacityError("Il livello assegnato al modello non esiste più: aggiorna l'assegnazione.")
         result.update(level=profile["level"], limits=dict(levels[profile["level"]]))
+        return result
+    # A channel level missing from custom levels keeps today's unassigned envelope.
+    level = context_channels(config).get(channel)
+    if level != "totale" and level in levels:
+        result.update(level=level, limits=dict(levels[level]))
     return result
 
 

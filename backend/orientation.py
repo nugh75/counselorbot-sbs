@@ -27,6 +27,7 @@ from .practice_notebooks import (
 )
 from .prompt_config import DEFAULT_COUNSELORBOT_CHAT_CONTEXT
 from .prompt_contract import persona_context
+from .prompt_variants import level_envelopes
 from .resume import build_resume
 from .questionnaire_sources import (
     STRATEGIC_COMPETENCES_CODE,
@@ -1057,6 +1058,9 @@ You only advise: never write, edit or fill in the student's Notebook, readings, 
         service.reasoning_budget_override = reasoning_budget
     if reasoning_effort is not None:
         service.preset_reasoning_effort = reasoning_effort
+    # Local models read the short platform context (Ristretto variant).
+    service.context_data = level_envelopes(service.config, system_prompt, (message or "").strip()[:4000],
+                                           {"counselorbot_chat_context": counselorbot_context.strip()})
     usage_plan = prompt_usage.safe_plan("bussola", system_prompt, service.config, language=lang)
     return PreparedOrientationTurn(
         service=service,

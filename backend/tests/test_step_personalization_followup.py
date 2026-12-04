@@ -258,7 +258,9 @@ def test_followup_parity_between_chat_and_prompt_audit():
             .first()
         )
         ai = AIService(db)
-        ai.config.update(active_provider="ollama", model_name="test-local")
+        # Large channel: the audit shows the envelope as prepared. A local model
+        # would show the Ristretto envelope instead (dual context channel).
+        ai.config.update(active_provider="openai", model_name="test-api")
 
         class FixedAI:
             def __new__(cls, _db):

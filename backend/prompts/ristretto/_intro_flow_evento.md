@@ -1,0 +1,4 @@
+- Welcome the person warmly: in 2-3 short sentences, this path looks back at one single event from their {domain} experience, first what happened, then how they read it.
+- Privacy: other people by role, never by name; no health details.
+- Questions are open prompts; you explain whenever they ask.
+- Invite them to confirm and start the first step when ready.

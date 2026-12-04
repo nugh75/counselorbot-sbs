@@ -119,7 +119,14 @@ def test_requests_reach_audit_and_runtime_with_the_same_choice_contract(runtime,
         phase=CUSTOM['id'], mode='generic', message=message, include_knowledge=False,
         include_history=False)
     result = prepare(runtime, CUSTOM, message=message)
-    audit = build_prompt_audit(db, payload, ai_service_cls=lambda _db: ai)
+    # Large channel: the audit shows the prepared envelope unchanged (a local
+    # model would show its Ristretto envelope, checked per level above).
+    previous = ai.config['active_provider']
+    ai.config['active_provider'] = 'openai'
+    try:
+        audit = build_prompt_audit(db, payload, ai_service_cls=lambda _db: ai)
+    finally:
+        ai.config['active_provider'] = previous
     assert audit['envelope']['system_prompt_final'] == result.system_prompt_final
     assert message in audit['envelope']['full_message']
     assert 'Wait for their choice before starting' in result.system_prompt_final

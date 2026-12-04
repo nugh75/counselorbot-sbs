@@ -2,9 +2,17 @@
 
 In **Amministrazione → Configurazione & Prompt → Generale**, «Contesto per
 modello» consente di modificare i livelli e assegnarli manualmente a un nome
-esatto `provider/modello`. Non esiste una classificazione automatica per taglia
-del modello. Senza assegnazione resta il comportamento precedente, compresi
-gli eventuali limiti e il flag `compact` già configurati.
+esatto `provider/modello`. Non esiste una classificazione per taglia del
+modello, ma dal 2026-12-04 c'è un **doppio canale**: senza `level` nel profilo,
+i provider locali (`ollama`, `llamacpp`) usano il canale **locale** e tutti gli
+altri il canale **grande**. `model_context_channels` (JSON, default
+`{"locale": "ristretto", "grande": "totale"}`) assegna un livello a ciascun canale;
+il canale locale ha `compact` attivo salvo `compact: false` esplicito. Il canale
+grande con Totale non aggancia limiti: prompt e contesto restano identici a prima.
+Un `level` esplicito nel profilo vince sempre; un livello di canale assente dai
+livelli personalizzati lascia il modello senza limiti. Il pannello elenca, per i
+modelli dei counselor attivi e dei profili, canale e livello effettivi
+(`GET /admin/model-context-levels` → `channels`, `resolved`).
 
 ```text
 Generale → Contesto per modello
@@ -78,7 +86,18 @@ Conferme per prompt condivisi e storico/ripristino restano quelli esistenti.
 
 Il livello assegnato esattamente a provider/modello sceglie i suoi testi quando
 **Usa i testi del livello, se presenti** è attivo (`short_prompt`, nome storico
-del flag nel JSON). Nessuna assegnazione: testi Totale. Un ripiego usa di nuovo
+del flag nel JSON). Nessuna assegnazione: il livello del canale (locale →
+Ristretto). Le varianti corte di fabbrica dei prompt di chat più lunghi
+(`backend/prompts/ristretto/`, `backend/prompt_short_variants.py`) entrano come
+righe `<chiave>__level_ristretto` solo se mancanti: un valore salvato, anche vuoto,
+o una vecchia riga `__short` non vengono toccati. Revisione affiancata:
+`docs/prompts/varianti-canale-locale.md` (rigenerare con
+`python3 scripts/render_local_variant_review.py`). Assistente e Riprendi il filo,
+che compongono il prompt da sé, passano le varianti con
+`prompt_variants.level_envelopes`; l'Assistente riduce anche materiali, contesto
+privato e memoria ai tetti del livello. Misura: `backend/tests/test_local_channel_budget.py`
+(QSA, ZTPI, Idea, chat libera, Riprendi il filo, Assistente sotto 10000 token con il
+profilo locale di produzione). Nessun passaggio automatico all'API. Un ripiego usa di nuovo
 l'envelope originale con il livello del proprio modello. Retrieval, evidenza,
 ledger e dati vengono raccolti una sola volta; ogni variante riceve gli stessi
 contratti obbligatori, punteggi, direttive dinamiche e formato.

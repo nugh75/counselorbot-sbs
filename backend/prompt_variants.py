@@ -62,3 +62,26 @@ def attach_variants(entry: dict, configs: dict) -> dict:
             "read_only": False, "estimated_tokens": estimate_tokens(value),
         }
     return entry
+
+
+def level_envelopes(config: dict, system: str, message: str, owned: dict, *,
+                    message_for=None, fragments: dict | None = None) -> dict:
+    """`context_data` for surfaces that build their own prompt (Assistant, Compass).
+
+    Each non-total level swaps every owned text (config key -> text as it appears
+    in `system`) for that level's variant; `message_for(limits)` may shorten the
+    message. `fit_context` picks a variant only for a model on that level, so the
+    total level keeps `system` and `message` untouched.
+    """
+    variants = {}
+    for level, limits in variant_levels(config).items():
+        if level == "totale":
+            continue
+        text = system
+        for key, original in owned.items():
+            short = variant_text(config, key, level).strip()
+            if short and original and original in text:
+                text = text.replace(original, short, 1)
+        variants[level] = {"system": text, "message": message_for(limits) if message_for else message,
+                           "fragments": dict(fragments or {})}
+    return {"system": system, "message": message, "fragments": dict(fragments or {}), "variants": variants}

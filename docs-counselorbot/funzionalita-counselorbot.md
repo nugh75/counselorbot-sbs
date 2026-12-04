@@ -3573,7 +3573,12 @@ In **Generale → Contesto per modello**, l'amministratore può rinominare e
 aggiungere livelli, modificare i tetti dei componenti e assegnare un livello
 a un nome esatto di provider/modello. Totale, Ristretto e Minimo sono i livelli
 iniziali. Salvataggio dei livelli e delle assegnazioni è esplicito; un errore
-conserva la bozza. Nessun modello riceve un livello automaticamente. Lo step
+conserva la bozza. Senza assegnazione vale il **canale**: i modelli locali
+(Ollama, llama.cpp) usano Ristretto, con testi corti dei prompt più lunghi e
+contesto essenziale, mentre i modelli via API ricevono il contesto completo di
+sempre. La sezione **Canale per modello** mostra canale e livello effettivi di
+ogni modello dei counselor attivi; un'assegnazione manuale vince sempre. I testi
+corti si vedono e si modificano come variante Ristretto di ciascun prompt. Lo step
 mantiene la precedenza per i componenti esclusi; il messaggio corrente e i
 contratti obbligatori sono conservati. Con un profilo compatto la teoria
 facoltativa viene omessa per intero, intestazioni interne comprese; mandato
