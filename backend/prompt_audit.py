@@ -336,8 +336,7 @@ def build_prompt_audit(
     from .model_context import (
         ContextCapacityError,
         context_profile,
-        fit_context,
-        validate_output_capacity,
+        fit_planned_context,
     )
     from .reasoning_profiles import resolve_plan
     plan = resolve_plan(model, disable_thinking=ai_service.disable_thinking,
@@ -346,20 +345,25 @@ def build_prompt_audit(
                         requested_effort=getattr(ai_service, "requested_reasoning_effort", None),
                         provider=provider)
     context_report = {}
-    warnings.extend({"code": code, "message": (
-        "The reasoning reserve only sizes total output; effort does not enforce a numeric reasoning cap."
-        if code == "adaptive_reasoning_reserve_not_guaranteed" else
-        "The required output exceeds the endpoint limit; generation is blocked without reducing essential content."
-    )} for code in plan.warnings)
     try:
-        validate_output_capacity(plan)
-        system_prompt_final, full_message, history, context_report = fit_context(
+        plan, system_prompt_final, full_message, history, context_report = fit_planned_context(
             system_prompt_final, full_message, history,
-            context_profile(ai_service.config, provider, model), plan.max_tokens,
+            context_profile(ai_service.config, provider, model), plan, ai_service.config,
             context_data=getattr(ai_service, "context_data", None),
         )
     except ContextCapacityError as exc:
         warnings.append({"code": "context_capacity_exceeded", "message": str(exc)})
+    plan_messages = {
+        "adaptive_reasoning_reserve_not_guaranteed":
+            "The reasoning reserve only sizes total output; effort does not enforce a numeric reasoning cap.",
+        "output_capacity_exceeded":
+            "The required output exceeds the endpoint limit; generation is blocked without reducing essential content.",
+        "local_reasoning_reduced":
+            "The local model's reasoning reserve was reduced to fit the answer and the essential context.",
+        "local_reasoning_disabled":
+            "Too little room was left in the local model's window: reasoning is off for this call.",
+    }
+    warnings.extend({"code": code, "message": plan_messages[code]} for code in plan.warnings)
     selected_variant = (getattr(ai_service, "context_data", None) or {}).get("variants", {}).get(context_report.get("prompt_variant"))
     if selected_variant:
         components = {**components, **selected_variant["components"]}

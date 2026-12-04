@@ -1042,6 +1042,7 @@ def _run_seed_and_migrations():
             ("monthly_budget_usd", "0", "Budget mensile in USD; raggiunto il limite registrato si usano solo modelli locali o OpenRouter gratuiti (0 = nessun limite)."),
             ("ai_fallback_targets", "[]", "Ripieghi in ordine: lista JSON di provider e model, massimo tre. Il modello scelto resta il primo tentativo; i servizi a pagamento si fermano quando la spesa registrata raggiunge il budget mensile. A budget superato si passa al primo ripiego locale o gratuito disponibile; senza ripieghi usabili l'invio si ferma con un errore, non si torna a Ollama."),
             ("model_context_profiles", "{}", "Profili JSON per provider/modello: context_tokens, input_tokens e compact. Usare limiti verificati sul server e sul compito."),
+            ("local_reasoning_max_tokens", "2048", "Tetto della riserva di ragionamento sui modelli locali (Ollama, llama.cpp), 0-32768 token. Se la finestra non basta la riserva si riduce; sotto 512 token il ragionamento si spegne per quella chiamata."),
             ("ai_timeout_seconds", "120", "Timeout di lettura per tentativo AI, da 10 a 600 secondi."),
             ("omniroute_url", "http://omniroute:20128/v1", "Endpoint OpenAI compatibile OmniRoute; OMNIROUTE_API_URL nell'ambiente prevale."),
             ("budget_fallback_model", "muse-glimmer:30b", "Modello Ollama predefinito quando si sceglie il provider Ollama senza indicare un modello. Non e' piu' il ripiego per budget."),
