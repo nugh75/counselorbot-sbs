@@ -66,8 +66,6 @@ def directive(phase=None):
         return canonical + 'Use work/job-seeking examples relevant to the person. Retain only agreed timeframes.'
     return canonical + (
         'Stay with this area while the student is developing it: exactly ONE open question per turn on a single aspect, never a list of questions. '
-        'Questions are thoughtful, open prompts to help the person self-reflect and self-interrogate, never an interrogation or quiz. '
-        'Explain concepts, scales or profile mechanisms only if and when the person explicitly asks for an explanation. '
         'Aim at what they do, how they choose and what it produces; explore other aspects in subsequent turns only if needed. '
         'Close the area when a concrete way of acting has emerged and they have answered one reading of it, when they ask to move on, or after about five exchanges at most. '
         'Use work/job-seeking examples relevant to the person. '

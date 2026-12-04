@@ -392,7 +392,7 @@ def _whitelist(values, allowed: Mapping[str, str]) -> list[str]:
 
 
 def notes_directive(*, advice_allowed: bool, idea: bool = False, hypothesis_allowed: bool = False, example_lens: str = "A5",
-                    guided: bool = True) -> str:
+                    guided: bool = True, compact: bool = False) -> str:
     """Log concrete proposals, reflective questions and interpretive hypotheses without certifying them."""
     position = ("before the final idea patch" if idea else
                 "after the visible reply and before any [[AVANZA_STEP]] marker line, which stays last" if guided else
@@ -411,6 +411,17 @@ def notes_directive(*, advice_allowed: bool, idea: bool = False, hypothesis_allo
         if hypothesis_allowed else
         '[{"kind": "question", "text": "exact visible question?"}]'
     )
+    if compact:
+        position = "before the idea patch" if idea else "before any [[AVANZA_STEP]] line" if guided else "at the end"
+        return (
+            "\n\n[SESSION NOTES] In the private ```recommendations block (create it if absent) add notes: "
+            f"kind ({kinds}) and text, ONE sentence copied verbatim from your reply; at most one per kind"
+            + (", lens optional" if hypothesis_allowed else "") + ("" if advice_allowed else "; no advice notes")
+            + ". No examples, rejected proposals or "
+            "certified strategies; never re-log a note or close a question. Notes never authorize advice "
+            f'the step forbids. Shape: {{"reading": [], "strategy": [], "notes": {example_notes}}}. Fence label '
+            f"recommendations; one block, {position}."
+        )
     return (
         "\n\n[SESSION NOTES] In the same private ```recommendations JSON block "
         f"(create it if absent), add a notes array. Each entry has kind ({kinds}) "

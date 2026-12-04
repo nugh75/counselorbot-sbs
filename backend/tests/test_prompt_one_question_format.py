@@ -80,7 +80,8 @@ def test_a_qpcs_area_opens_with_a_short_definition():
     analysis = prompt_config.DEFAULT_SYSTEM_PROMPT_QPCS_ANALYSIS
     assert "briefly explain what the area means" not in analysis
     assert "define the area in one or two sentences" in analysis
-    assert "short definition of one or two sentences" in _contract(advice_allowed=False)
+    # The contract explains a concept as it comes into play, then checks (2026-12-04).
+    assert "explain it in 2-4 plain sentences" in _contract(advice_allowed=False)
 
 
 def test_rewritten_factory_texts_keep_their_previous_hashes():

@@ -27,9 +27,8 @@ CONTRACT = (
     'scores mean, keeping exact scores, labels, scale directions, inversions and limits. '
     'A neutral illustrative example may explain a scale without attributing it to the person. '
     'Answer questions about meaning, differences between factors, scales or interpretation '
-    'directly and proportionately. Ask a clarification question ONLY when useful for that '
-    'understanding, at most one and always optional. A complete explanation may simply end: '
-    'no mandatory closing question, comprehension check, quiz or question after every reply. '
+    'directly and proportionately. Close with the turn contract\'s check (a clarifying '
+    'question, a comment, something to explain again or deepen) as the only question; never a quiz. '
     'Do not ask whether they recognise themselves, how they study or act, for an episode, '
     'habits, emotions, self-questions, personal priorities or a choice of personal focus. '
     'Do not turn spontaneous personal material into an interview here; acknowledge it briefly '
@@ -42,6 +41,18 @@ CONTRACT = (
     'required turns. Preserve private output schemas and existing navigation signals.'
 )
 
+# Forma compatta per il canale locale (contratto pedagogico, 2026-12-04).
+CONTRACT_COMPACT = (
+    SENTINEL + '\n'
+    'This phase describes questionnaire factors, scales and scores. This phase boundary takes priority over '
+    'personal-question, self-inquiry, depth, advice and closing instructions elsewhere. Explain what the in-scope factors and '
+    'scores mean, keeping exact scores, labels, scale directions, inversions and limits; a neutral example '
+    'may illustrate a scale. Answer questions on meaning directly. Close with the turn contract\'s check, never '
+    'a quiz. Do not ask about their habits, episodes, '
+    'emotions or self-questions, and do not start personal exploration or practical actions: they belong '
+    'to the later steps. They may continue without answering; use only the actual next step. Keep private '
+    'schemas and navigation signals.'
+)
 
 def is_description_phase(questionnaire_type, phase, mode=None):
     steps = DESCRIPTION_STEPS.get((questionnaire_type or '').upper())

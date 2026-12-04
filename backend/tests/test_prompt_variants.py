@@ -190,5 +190,9 @@ def test_inherited_texts_keep_identical_contracts_with_preview_mode_override(db,
     limits = {**DEFAULT_CONTEXT_LEVELS['totale'], 'short_prompt': True}
     selected, message, _, _ = fit_context(turn.system_prompt_final, turn.full_message, [],
         {'level': 'ristretto', 'limits': limits}, turn.max_tokens, context_data=ai.context_data)
-    assert selected == turn.system_prompt_final
+    # Short-prompt levels swap the full contract for its compact form (2026-12-04); nothing else changes.
+    expected = turn.system_prompt_final.replace(turn.components['turn_contract'].strip(),
+                                                turn.components['turn_contract_compact'].strip(), 1)
+    assert turn.components['turn_contract_compact'].strip() in selected
+    assert len(selected) <= len(expected)
     assert message == turn.full_message

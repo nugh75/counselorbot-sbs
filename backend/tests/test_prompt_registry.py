@@ -145,6 +145,23 @@ def test_dynamic_keys_resolve_to_families():
     assert not is_prompt_config_key("text_qsar_conclusion__en")
 
 
+def test_turn_contract_explains_and_checks():
+    rules = {(r.field, r.value) for r in REGISTRY["code:turn_contract"].rules}
+    assert ("explanations", "explain_and_check") in rules
+    assert RULE_VALUES["explanations"] == {"on_request", "explain_and_check"}
+
+
+def test_a_text_still_explaining_only_on_request_conflicts_with_the_contract():
+    from backend.prompt_health import MEDIUM, _conflict_severity, _detected_rules
+    old = ("Explain concepts, scales or profile mechanisms only if and when the person explicitly asks for "
+           "an explanation. You provide explanations or clarifications whenever they ask for them.")
+    detected = [r for r in _detected_rules(old) if r.field == "explanations"]
+    assert detected and all(r.value == "on_request" and r.evidence in old for r in detected)
+    contract = next(r for r in REGISTRY["code:turn_contract"].rules if r.field == "explanations")
+    assert _conflict_severity(detected[0], contract) == MEDIUM
+    assert not [r for r in _detected_rules("Explain each concept as it comes up, then check.") if r.field == "explanations"]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

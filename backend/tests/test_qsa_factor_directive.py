@@ -280,8 +280,8 @@ def test_synthesis_steps_do_not_introduce_new_advice():
         **_default_step_prompts(DEFAULT_QSAR_GUIDED_STEPS),
     }
     for step_id in ("sl-synthesis", "qsar-synthesis"):
-        assert SYNTHESIS_ADVICE_SENTINEL in prompts[step_id]
-        assert "Do not introduce a new study strategy" in prompts[step_id]
+        # The veto is the turn contract's "Introduce no new practical action" (2026-12-04).
+        assert SYNTHESIS_ADVICE_SENTINEL not in prompts[step_id]
         assert _step_allows_practical_advice("second-level", step_id) is False
 
 

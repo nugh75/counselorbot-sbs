@@ -71,7 +71,8 @@ def test_qsa_factory_covers_the_ten_guide_steps_and_keeps_the_synthesis_veto():
     assert {step["id"] for step in guide_steps} == set(steps)
     by_id = {step["id"]: step for step in guide_steps}
     assert all(step["prompt"] for step in by_id.values())
-    assert by_id["sl-synthesis"]["prompt"].endswith(config.SYNTHESIS_ADVICE_DIRECTIVE)
+    # The synthesis veto lives in the turn contract (pedagogical contract, 2026-12-04).
+    assert config.SYNTHESIS_ADVICE_SENTINEL not in by_id["sl-synthesis"]["prompt"]
     for step_id in ("cognitive", "affective"):
         prompt = by_id[step_id]["prompt"].lower()
         assert prompt

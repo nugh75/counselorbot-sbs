@@ -45,12 +45,15 @@ ORDER_PRIVATE = 80     # private blocks and markers
 # strategies: none (no new practical action) | certified | certified_or_approved
 #             (sources allowed when an action is offered) | proactive (must propose).
 # step_marker: required | forbidden ([[AVANZA_STEP]]).
+# explanations: on_request (explain only when asked, the policy before 2026-12-04)
+#               | explain_and_check (explain concepts as they come up, then check).
 RULE_VALUES = {
     "questions": None,  # tuple validated separately
     "format": {"prose", "list", "chosen"},
     "language": None,   # "selected" or a two-letter code
     "strategies": {"none", "certified", "certified_or_approved", "proactive"},
     "step_marker": {"required", "forbidden"},
+    "explanations": {"on_request", "explain_and_check"},
 }
 
 
@@ -129,8 +132,6 @@ _LAST_LINE_MARKER = "on the last line put only [[AVANZA_STEP]]"
 # from the factory text (prompt_config / backend/prompts).
 _CONFIG_RULES: dict[str, tuple] = {
     "prompt_factor": (_r("strategies", "none", "Do not propose advice, exercises, action plans, or strategies in this step"),),
-    "prompt_second_level": (_r("strategies", "none", "without practical actions: the Strategies and advice step at the end of the path proposes them"),),
-    "prompt_qsar_second_level": (_r("strategies", "none", "without practical actions: the Strategies and advice step at the end of the path proposes them"),),
     "prompt_strategies": (
         _r("strategies", "proactive", "Propose strategies on your own initiative for the factors or areas"),
         _r("strategies", "certified_or_approved", "when no certified strategy fits a factor, you may use an approved support strategy supplied in [KNOWLEDGE]"),
@@ -174,8 +175,6 @@ _STEP_RULES: dict[str, tuple] = {
         "sl-elaboration", "sl-selfcontrol", "sl-motivation", "sl-emotions", "sl-attribution", "sl-social",
         "qsar-processing", "qsar-selfcontrol", "qsar-motivation", "qsar-emotions", "qsar-attributions",
     )},
-    "sl-synthesis": (_r("strategies", "none", "Do not introduce a new study strategy or a new action"),),
-    "qsar-synthesis": (_r("strategies", "none", "Do not introduce a new study strategy or a new action"),),
     "qsar-cognitive": (_r("strategies", "none", "as an open reading of study strategies, without practical advice"),),
     "qsar-affective": (_r("strategies", "none", "as an open reading of study attitudes, without practical advice"),),
     **{sid: (_r("strategies", "proactive", "propose practical strategies, one concrete action for each factor worth working on"),)
@@ -357,6 +356,7 @@ _CODE_ENTRIES = (
             _r("strategies", "none", "Introduce no new practical action in this turn."),
             _r("strategies", "certified_or_approved", "Offer new practical actions only from the certified candidates supplied for this turn or, when "),
             _r("step_marker", "forbidden", "Use no [[AVANZA_STEP]] marker or fixed sequence."),
+            _r("explanations", "explain_and_check", "Then close with a check as the turn's only "),
         ),
     ),
     PromptEntry(

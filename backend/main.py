@@ -89,8 +89,6 @@ from .prompt_config import (
     SECOND_LEVEL_METHOD_TEXT,
     SL_ATTRIBUTION_A6_NOTE,
     SL_MOTIVATION_SYMMETRY_NOTE,
-    SYNTHESIS_ADVICE_DIRECTIVE,
-    SYNTHESIS_ADVICE_SENTINEL,
     SYSTEM_PROMPT_DEFAULTS,
 )
 from .questionnaire_catalog import INSTRUMENT_CATALOG_DEFAULTS
@@ -1486,12 +1484,6 @@ def _run_seed_and_migrations():
                         cfg.value = json.dumps(saved, ensure_ascii=True, separators=(",", ":"))
                         legacy_changed = True
 
-        for synthesis_id in ("sl-synthesis", "qsar-synthesis"):
-            step = db.query(models.GuidedStep).filter(models.GuidedStep.id == synthesis_id).first()
-            if step and SYNTHESIS_ADVICE_SENTINEL not in (step.prompt or ""):
-                step.prompt = (step.prompt or "").rstrip() + SYNTHESIS_ADVICE_DIRECTIVE
-                legacy_changed = True
-
         if legacy_changed:
             db.commit()
 
@@ -1514,6 +1506,16 @@ def _run_seed_and_migrations():
         # placeholder {{counselor_name}} (persona + intro di sezione del gruppo
         # competenze strategiche). Idempotente e non distruttivo.
         _migrate_counselor_personas_and_intros(db)
+
+        # One-off: contratto pedagogico (2026-12-04). Solo le righe ancora uguali
+        # al vecchio testo di fabbrica; le personalizzate restano (#775) e vanno
+        # nella pagina di revisione docs/prompts/contratto-pedagogico.md.
+        from .pedagogical_contract_migration import migrate as migrate_pedagogical_contract
+        kept = migrate_pedagogical_contract(db)
+        db.commit()
+        if kept:
+            logger.info("Contratto pedagogico: prompt personalizzati lasciati invariati: %s",
+                        ", ".join(f"{item['scope']}:{item['key']}" for item in kept))
 
         # Seed counselor per l'assistente (se non esistono già).
         _seed_assistant_counselors(db)

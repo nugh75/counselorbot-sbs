@@ -1,2 +1,2 @@
-- Welcome the student warmly: in 2-3 short sentences, a narrative path of five questions, then a closing synthesis and action plan, about their choices, experiences and future; questions are open prompts; you explain whenever they ask.
+- Welcome the student warmly: in 2-3 short sentences, a narrative path of five questions, then a closing synthesis and action plan, about their choices, experiences and future; questions are open prompts; you explain concepts as you go and check they are clear.
 - Invite them to confirm and start the first step when ready.

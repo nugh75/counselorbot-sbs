@@ -72,7 +72,9 @@ def test_every_path_receives_choice_in_every_language_and_context_level(runtime,
             system = runtime[1].context_data['variants'][level]['system']
             fitted, _, _, _ = fit_context(system, result.full_message, [],
                                          {'context_tokens': 32768, 'compact': True}, 1000)
-            assert directive in fitted
+            # Short-prompt levels carry the compact form (pedagogical contract, 2026-12-04).
+            assert prompt_config.GUIDED_CHOICE_DIRECTIVE_COMPACT in fitted
+            assert fitted.count(GUIDED_CHOICE_SENTINEL) == 1
         assert not runtime[0].new and not runtime[0].dirty
 
 

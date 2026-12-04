@@ -223,11 +223,12 @@ def test_strategies_mode_has_its_own_system_prompt():
 
 def test_factor_and_synthesis_prompts_no_longer_offer_actions():
     defaults = {d["key"]: d["default"] for d in prompt_config.ALL_CONFIG_TEXT_DEFINITIONS}
+    # prompt_second_level leaves the deferral to the turn contract (2026-12-04).
     for text in (defaults["prompt_second_level"], defaults["prompt_qpcs_summary"],
-                 defaults["prompt_qpcc_summary"], defaults["prompt_qap_summary"],
-                 prompt_config.SYNTHESIS_ADVICE_DIRECTIVE):
+                 defaults["prompt_qpcc_summary"], defaults["prompt_qap_summary"]):
         assert "at most ONE new practical" not in text
         assert "at most ONE practical action" not in text
+    for text in (defaults["prompt_qpcs_summary"], defaults["prompt_qpcc_summary"], defaults["prompt_qap_summary"]):
         assert "Strategies and advice" in text
 
 

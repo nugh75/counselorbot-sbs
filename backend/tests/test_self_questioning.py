@@ -99,6 +99,9 @@ def test_contract_reaches_existing_steps_and_all_context_levels(runtime, step, l
         assert "never make a self-question a prerequisite" in contract
         assert "current step's question limits" in contract
     # The immutable tail must also survive administrator-owned compact variants.
+    # Short-prompt levels carry the compact form of the same contract (2026-12-04).
+    contract = prepared.components["turn_contract_compact"]
+    assert ("[SELF-QUESTIONING]" in contract) == (step["id"] not in WELCOME_PHASE_IDS and step["id"] != "savickas-patto")
     for level in ("ristretto", "minimo"):
         system = runtime[1].context_data["variants"][level]["system"]
         assert contract in system
@@ -133,7 +136,7 @@ def test_adaptive_support_also_reaches_in_step_follow_ups(runtime, step, message
         assert "[QUESTIONNAIRE DESCRIPTION]" in contract
         assert "Do not turn spontaneous personal material into an interview here" in contract
         assert "without answering any personal or comprehension question" in contract
-        assert "Ask a clarification question ONLY when useful" in contract
+        assert "the turn contract's check" in contract
         return
     assert rule in contract
     assert "Do not request self-questioning on every turn" in contract
@@ -143,8 +146,8 @@ def test_adaptive_support_also_reaches_in_step_follow_ups(runtime, step, message
 
 def test_profile_allows_optional_understanding_without_changing_the_agreement(runtime):
     profile = prepare(runtime, "qpcs-profilo").components["turn_contract"]
-    assert "Ask a clarification question ONLY when useful" in profile
-    assert "no mandatory closing question" in profile
+    assert "the turn contract's check" in profile
+    assert "never a quiz" in profile
     agreement = prepare(runtime, "qpcs-intro")
     assert "Do NOT ask them to type a confirmation" in agreement.system_prompt_final
     assert "[SELF-QUESTIONING]" not in agreement.system_prompt_final
@@ -234,7 +237,7 @@ def test_shared_wording_preserves_instrument_specific_tasks(runtime, step):
         # contract; it must not regain a mandatory personal question.
         assert DESCRIPTION_SENTINEL in contract
         assert "phase boundary takes priority" in contract
-        assert "no mandatory closing question" in contract
+        assert "never a quiz" in contract
         assert "Personal exploration and practical actions" in contract
         assert "preserve the current step's core questions" not in contract
         assert "use one contextualised question that lets the person choose" not in contract
@@ -324,7 +327,8 @@ def test_prompt_audit_and_runtime_share_the_same_contract(runtime, step, entry):
         message="" if entry else "Proseguiamo.", include_history=False,
         include_knowledge=False, scores_context=SCORES_BY_TYPE[step["questionnaire_type"]],
     ), ai_service_cls=lambda _db: ai)
-    assert prepared.components["turn_contract"] in audited["envelope"]["system_prompt_final"]
+    # The audit shows the fitted envelope of the active (local) model: the compact contract.
+    assert prepared.components["turn_contract_compact"] in audited["envelope"]["system_prompt_final"]
 
 
 @pytest.mark.parametrize("qtype", ["IDEA", "EVENTO_STUDIO", "EVENTO_PROFESSIONALE", "OBIETTIVO_STUDIO", "OBIETTIVO_DOCENZA"])

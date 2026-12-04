@@ -3,8 +3,12 @@
 The local profile is the production one (2026-12-04): qwen3.8 on Ollama,
 16384-token window, 10000 input tokens, no assigned level. Each surface must
 fit below the input budget, and the large channel must stay untouched.
+The compact pedagogical contract keeps the local contracts within 1,000 tokens.
 """
 import json
+import os
+import re
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -13,6 +17,7 @@ from backend import chat_logic, models
 from backend.api_models import ChatRequest
 from backend.chat_preparation import prepare_chat_turn
 from backend.model_context import context_profile, fit_context
+from backend.prompt_config import GUIDED_CHOICE_DIRECTIVE, GUIDED_CHOICE_DIRECTIVE_COMPACT
 from backend.prompt_short_variants import seed_short_prompt_variants
 from backend.tests.artifact_database import artifact_session
 
@@ -89,12 +94,53 @@ def test_free_chat_fits_the_local_budget(db):
     assert report["input_tokens"] < INPUT_BUDGET, report["blocks"]
 
 
-@pytest.mark.parametrize("instrument,phase,follow_up", CHAT_CASES[:3])
-def test_large_channel_receives_todays_envelope(db, instrument, phase, follow_up):
+# Contratto pedagogico (2026-12-04): i contratti cambiano di proposito, quindi il
+# canale grande non si confronta piu' con l'envelope di ieri. Lo snapshot va con
+# la pagina di revisione: UPDATE_CONTRACT_SNAPSHOTS=1 lo riscrive.
+SNAPSHOT_DIR = Path(__file__).resolve().parents[2] / "docs" / "prompts" / "contratto-pedagogico"
+SNAPSHOT_CASES = {"intro": ("QSA", "intro", False), "esplorazione": ("QSA", "sl-elaboration", True),
+                  "sintesi": ("QSA", "sl-synthesis", False)}
+CONTRACT_BLOCKS = ("[TURN CONTRACT]", "[FACILITATION]", "[SELF-QUESTIONING]", "[GUIDED CHOICE]",
+                   "[SESSION NOTES]", "[THINKING]", "[VISIBLE RESPONSE FORMAT]", "[SYNTHESIS ADVICE]")
+
+
+@pytest.mark.parametrize("name", sorted(SNAPSHOT_CASES))
+def test_large_channel_envelope_matches_the_reviewed_snapshot(db, name):
+    instrument, phase, follow_up = SNAPSHOT_CASES[name]
     turn, data = _prepare(db, instrument, phase, follow_up=follow_up)
     system, message, history, _ = fit_context(turn.system_prompt_final, turn.full_message, turn.history + HISTORY,
                                               LARGE, turn.max_tokens or 1500, context_data=data)
     assert (system, message, history) == (turn.system_prompt_final, turn.full_message, turn.history + HISTORY)
+    assert GUIDED_CHOICE_DIRECTIVE in system
+    snapshot = SNAPSHOT_DIR / f"dopo-{name}.txt"
+    text = system + "\n\n=== MESSAGE ===\n" + message + "\n"
+    if os.environ.get("UPDATE_CONTRACT_SNAPSHOTS"):
+        snapshot.write_text(text, encoding="utf-8")
+    assert snapshot.read_text(encoding="utf-8") == text, "UPDATE_CONTRACT_SNAPSHOTS=1 after reviewing the change"
+
+
+def _contract_tokens(system):
+    """Contract blocks in the spec's unit (UTF-8 bytes / 4)."""
+    parts = re.split(r"(?m)(?=^\[[A-Z][A-Z0-9 _-]*\])", system)
+    return sum(len(part.encode("utf-8")) for part in parts if part.startswith(CONTRACT_BLOCKS)) / 4
+
+
+@pytest.mark.parametrize("instrument,phase,follow_up", CHAT_CASES)
+def test_local_contracts_stay_within_a_thousand_tokens(db, instrument, phase, follow_up):
+    turn, data = _prepare(db, instrument, phase, follow_up=follow_up)
+    system, _, _, report = fit_context(turn.system_prompt_final, turn.full_message, turn.history + HISTORY,
+                                       LOCAL, turn.max_tokens or 1500, context_data=data)
+    assert report["prompt_variant"] == "ristretto"
+    assert GUIDED_CHOICE_DIRECTIVE_COMPACT in system and GUIDED_CHOICE_DIRECTIVE not in system
+    assert _contract_tokens(system) <= 1000
+
+
+@pytest.mark.parametrize("instrument,phase", [("QSA", "sl-synthesis"), ("ZTPI", "ztpi-t1")])
+def test_local_channel_keeps_four_history_turns(db, instrument, phase):
+    turn, data = _prepare(db, instrument, phase)
+    _, _, history, _ = fit_context(turn.system_prompt_final, turn.full_message, turn.history + HISTORY,
+                                   LOCAL, turn.max_tokens or 1500, context_data=data)
+    assert sum(1 for item in history if item["role"] == "user") >= 4
 
 
 def _student(db, username="budget.student"):

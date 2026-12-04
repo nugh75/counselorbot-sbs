@@ -55,6 +55,11 @@ _WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven
 _NUM = r"(\d+|one|two|three|four|five|six|seven|eight|nine|ten)"
 _QUESTION_BUDGET_RE = re.compile(
     rf"\b(exactly|at most|ask)\s+{_NUM}\s+(?:[a-z-]+\s+){{0,3}}questions?\b", re.IGNORECASE)
+# Old explanation policy (explain only when asked), still possible in customised texts.
+_ON_REQUEST_RE = re.compile(
+    r"(?:explanations?|explain|clarif\w*)[^.\n]{0,120}?(?:only (?:if|when)\b[^.\n]{0,40}?\bask\w*"
+    r"|two situations only|whenever (?:they|the (?:person|student)) asks?)|unrequested explanations",
+    re.IGNORECASE)
 _STEP_COUNT_RE = re.compile(rf"\bin {_NUM} steps\b", re.IGNORECASE)
 _AREA_RE = re.compile(r"\bArea (\d+)/(\d+)\b")
 _PLACEHOLDER_RE = re.compile(r"\{\{\s*([a-zA-Z_][\w]*)\s*\}\}|(?<!\{)\{([a-z_][a-z0-9_]*)\}(?!\})")
@@ -248,12 +253,13 @@ def _text_findings(db: Session, texts: dict[str, str]) -> list[dict]:
 # --- Rule conflicts in assembled turns ------------------------------------------------
 
 def _detected_rules(text: str) -> tuple[Rule, ...]:
-    """Question budgets stated with an explicit number (customised texts only)."""
+    """Question budgets with an explicit number and the old on-request explanation policy (customised texts only)."""
     rules = []
     for match in _QUESTION_BUDGET_RE.finditer(text):
         n = _number(match.group(2))
         lo = 0 if match.group(1).lower() == "at most" else n
         rules.append(Rule("questions", (lo, n), match.group(0)))
+    rules.extend(Rule("explanations", "on_request", match.group(0)) for match in _ON_REQUEST_RE.finditer(text))
     return tuple(rules)
 
 
@@ -312,6 +318,8 @@ def _conflict_severity(a: Rule, b: Rule) -> str | None:
         return _STRATEGY_CONFLICTS.get(frozenset({a.value, b.value}))
     if a.field == "step_marker":
         return HIGH
+    if a.field == "explanations":
+        return MEDIUM
     return None
 
 

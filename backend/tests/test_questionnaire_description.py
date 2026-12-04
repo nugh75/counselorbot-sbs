@@ -91,8 +91,8 @@ def test_entry_and_repeated_clarifications_keep_description_in_all_contexts(runt
         result = prepare(runtime, request(phase, entry=entry, language=language, message=message), flag)
         contract = result.components['turn_contract']
         assert SENTINEL in contract
-        assert 'no mandatory closing question' in contract
-        assert 'Ask a clarification question ONLY when useful' in contract
+        assert "never a quiz" in contract
+        assert "the turn contract's check" in contract
         assert 'Do not ask whether they recognise themselves' in contract
         assert 'without answering any personal or comprehension question' in contract
         assert 'Explore the student\'s concrete actions' not in contract
@@ -105,7 +105,8 @@ def test_entry_and_repeated_clarifications_keep_description_in_all_contexts(runt
                       runtime[1].context_data['variants'][level]['system'])
             fitted, _, _, _ = fit_context(system, result.full_message, [],
                 {'context_tokens': 32768, 'compact': True}, 1000)
-            assert contract in fitted
+            # Short-prompt levels carry the compact contract (2026-12-04).
+            assert (contract if level == 'totale' else result.components['turn_contract_compact']) in fitted
         assert not runtime[0].new and not runtime[0].dirty
 
 
@@ -156,10 +157,11 @@ def test_audit_lab_and_continued_reply_share_runtime_boundary(runtime, phase):
         questionnaire_type=req.questionnaire_type, phase=phase, mode='generic',
         message=req.message, scores_context=req.scores_context, include_knowledge=False,
         include_history=False), ai_service_cls=lambda _db: ai)
-    assert result.components['turn_contract'] in audit['envelope']['system_prompt_final']
+    # The audit shows the fitted envelope of the active model; a local one gets the compact contract.
+    assert any(c in audit['envelope']['system_prompt_final'] for c in (result.components['turn_contract'], result.components['turn_contract_compact']))
     lab = render_case(db, db.get(models.GuidedStep, phase))
     assert SENTINEL in lab['system']
-    assert result.components['turn_contract'] in lab['system']
+    assert any(c in lab['system'] for c in (result.components['turn_contract'], result.components['turn_contract_compact']))
 
 
 @pytest.mark.parametrize('language', LANGUAGES)
@@ -305,7 +307,7 @@ def test_sync_and_stream_deliver_same_phase_contract_to_provider(runtime, phase,
     assert len(captured) == 2
     assert captured[0] == captured[1]
     assert SENTINEL in captured[0][1]
-    assert 'no mandatory closing question' in captured[0][1]
+    assert "never a quiz" in captured[0][1]
 
 
 @pytest.mark.parametrize('phase', ['cognitive', 'qsar-cognitive', 'ztpi-t1', 'qpcs-profilo', 'qpcc-profilo', 'qap-profilo'])

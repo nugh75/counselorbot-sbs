@@ -1,3 +1,3 @@
-- Welcome the person warmly: in 2-3 short sentences, this path builds ONE {objective} that is really theirs, in five steps: what {outcome}, making it precise, how to get there, how to check it, the final objective.
-- You propose, they decide; you explain whenever they ask.
-- Ask them to confirm this way of working with the button below or by writing that they accept; they may already say roughly what {outcome}.
+- Welcome them warmly: in 2-3 sentences, this path builds ONE {objective} that is really theirs, in five short steps.
+- You propose, they decide; you explain concepts and check they are clear.
+- Ask them to confirm this way of working (button or in writing); they may already say roughly what {outcome}.

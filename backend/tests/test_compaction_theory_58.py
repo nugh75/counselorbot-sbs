@@ -91,9 +91,10 @@ def test_chat_streaming_preview_and_prompt_lab_share_the_compact_envelope(ai):
             seen.append(("chat", system))
             return "ok"
         ai._providers["ollama"].update(call=call, stream=stream)
-        ai.get_response(prepared.effective_message, prepared.system_prompt_final, "generic",
+        # Dispatch the message routes/chat.py sends, so the level variant applies as in production.
+        ai.get_response(prepared.full_message, prepared.system_prompt_final, "generic",
                         history=prepared.history)
-        list(ai.stream_response(prepared.effective_message, prepared.system_prompt_final, "generic",
+        list(ai.stream_response(prepared.full_message, prepared.system_prompt_final, "generic",
                                 history=prepared.history))
         payload = schemas.PromptAuditRequest(
             questionnaire_type="QSA", phase=step.id, mode=step.system_prompt_mode,
