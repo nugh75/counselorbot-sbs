@@ -1995,7 +1995,7 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
                                 <span className="max-w-full break-words text-xs text-ink-muted">{msg.content}</span>
                             ) : (
                                 <>
-                                    <ChatBubble role={msg.role === 'user' ? 'user' : 'assistant'} className="px-3 py-2 sm:px-3 sm:py-2 lg:px-5 lg:py-3.5">
+                                    <ChatBubble role={msg.role === 'user' ? 'user' : 'assistant'}>
                                         {msg.role === 'assistant' ? (
                                             <div className="min-w-0 max-w-full space-y-2">
                                                 {msg.reasoning && effortForPhase(msg.phaseId || currentPhase) !== 'off' && (
@@ -2020,7 +2020,7 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
                                                     </div>
                                                 )}
                                                 {msg.content.trim() ? (
-                                                    <div className="min-w-0 max-w-full overflow-hidden bg-surface lg:rounded-card lg:border lg:border-line"
+                                                    <div className="min-w-0 max-w-full"
                                                         data-voice-source={`guided-${sessionId}-${idx}`} data-voice-language={activeLocale} data-voice-counselor={counselorId ?? undefined}>
                                                         <ChatMarkdown
                                                             content={msg.content}
