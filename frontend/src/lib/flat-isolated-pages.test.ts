@@ -46,14 +46,33 @@ test('the owned pages have no boxed Card', () => {
 test('chat pages carry no shadow and one conversation box', () => {
     const assistente = read('app/assistente/page.tsx');
     assert.doesNotMatch(assistente, /shadow-card/);
-    // Solo il trascritto è un riquadro; scrittura e anteprima restano piatte.
-    assert.match(assistente, /<ChatTranscript[^>]*rounded-card border border-line bg-surface p-4/);
-    assert.match(assistente, /className="assistente-composer space-y-2 p-4"/);
+    // Intestazione interna e trascritto condividono lo stesso riquadro; il
+    // composer resta piatto con il solo filetto superiore.
+    assert.match(assistente, /<header className="flex shrink-0 items-center gap-3 border-b border-line px-3 py-2">/);
+    assert.match(assistente, /id="assistente-chat-title"/);
+    assert.match(assistente, /aria-labelledby="assistente-chat-title"/);
+    assert.match(assistente, /className="space-y-2 border-t border-line bg-surface p-3 sm:p-4"/);
+    // La classe orfana `assistente-composer` è sparita (restano solo gli id).
+    assert.doesNotMatch(assistente, /className="assistente-composer/);
     assert.match(assistente, /<ButtonLink href=\{loginHref\('\/assistente'\)\}/);
     const guide = read('app/guide/page.tsx');
     assert.doesNotMatch(guide, /shadow-card/);
     assert.match(guide, /<EntrySection/);
     assert.match(guide, /<ButtonLink/);
+});
+
+test('assistant chat follows the reader only when already at the bottom', () => {
+    const assistente = read('app/assistente/page.tsx');
+    assert.match(assistente, /isNearBottom\(event\.currentTarget\)/);
+    assert.doesNotMatch(assistente, /scrollToBottom/);
+});
+
+test('assistant chat uses the shared chat labels, not labels from other surfaces', () => {
+    const assistente = read('app/assistente/page.tsx');
+    assert.doesNotMatch(assistente, /orientation\.suggested\.label/);
+    assert.doesNotMatch(assistente, /guided\.thinking/);
+    assert.match(assistente, /chat\.thinking/);
+    assert.match(assistente, /chat\.suggestions/);
 });
 
 test('fields are the shared Field/Input/Select/Textarea, never hand-written borders', () => {
