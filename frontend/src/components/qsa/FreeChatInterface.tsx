@@ -6,13 +6,14 @@
 // stessa barra laterale, senza il percorso. Il mode `free` dà al server il
 // prompt e il contratto di turno propri della chat libera (#754).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BarChart3, BookOpen, GitBranch, Mic, PanelLeft, Snowflake } from 'lucide-react';
+import { BarChart3, BookOpen, Compass, GitBranch, Mic, PanelLeft, Snowflake, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { ChatGPTUsageBadge } from '@/components/profile/ChatGPTUsageBadge';
 import { ListenButton } from '@/components/voice-reader/VoiceReader';
 import { AudioInput } from '@/components/ui/AudioInput';
 import { AudioLanguageOption } from '@/components/ui/AudioLanguageOption';
 import { AudioSendOption } from '@/components/ui/AudioSendOption';
 import { Button } from '@/components/ui/Button';
+import { Callout } from '@/components/ui/Callout';
 import { ChatActionsPopover } from '@/components/ui/ChatActionsPopover';
 import { ChatBubble, ChatPending, ChatPendingIndicator } from '@/components/ui/ChatBubble';
 import { ChatContinuation, useChatContinuation } from '@/components/ui/ChatContinuation';
@@ -141,6 +142,28 @@ export function FreeChatInterface({
     }, [sessionId]);
 
     const stopGeneration = () => requestRef.current?.abort();
+
+    // Stesso feedback della chat guidata: la risposta libera porta il suo
+    // response_id dallo stream, quindi 👍/👎 si registrano con lo stesso endpoint.
+    const submitStrategyFeedback = async (messageIndex: number, helpful: boolean) => {
+        const message = messages[messageIndex];
+        if ((!message?.strategyIds?.length && !message?.responseId) || message.feedback !== undefined) return;
+        const response = await fetch('/api/strategy-feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                strategy_ids: message.strategyIds || [],
+                response_id: message.responseId,
+                questionnaire_type: questionnaireType,
+                language: activeLocale,
+                helpful,
+            }),
+        });
+        if (!response.ok) return;
+        setMessages(prev => prev.map((item, idx) => (
+            idx === messageIndex ? { ...item, feedback: helpful } : item
+        )));
+    };
 
     const handleSend = async (e: { preventDefault: () => void }, overrideText?: string, audioReady = false, onPartial?: (reply: string) => void) => {
         e.preventDefault();
@@ -346,16 +369,26 @@ export function FreeChatInterface({
                         ref={messagesRef}
                         announcement={liveAnnouncement}
                         onScroll={(event) => { stickToBottom.current = isNearBottom(event.currentTarget); }}
-                        aria-label={t('guided.mode.sandbox')}
+                        aria-labelledby="guided-chat-title"
                         className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-2 sm:p-4 space-y-4 lg:space-y-6"
                     >
-                        {messages.length === 0 && <p className="text-sm text-ink-muted">{t('experience.choose.sub')}</p>}
+                        {messages.length === 0 && (
+                            <section aria-labelledby="free-intro-title" className="mx-auto w-full max-w-2xl text-left">
+                                <Callout variant="info" icon={Compass}>
+                                    <div className="space-y-1 text-xs leading-relaxed text-ink-body">
+                                        <h4 id="free-intro-title" className="text-sm font-semibold text-ink">{t('free.intro.title')}</h4>
+                                        <p>{t('free.intro.body')}</p>
+                                        <GuideHelpLink task="chat" />
+                                    </div>
+                                </Callout>
+                            </section>
+                        )}
                         {messages.map((msg, idx) => (
                             <ChatRow key={idx} role={msg.role === 'user' ? 'user' : 'assistant'} className="animate-fade-in-up">
-                                <ChatBubble role={msg.role === 'user' ? 'user' : 'assistant'} className="px-3 py-2 sm:px-3 sm:py-2 lg:px-5 lg:py-3.5">
+                                <ChatBubble role={msg.role === 'user' ? 'user' : 'assistant'}>
                                     {msg.role === 'assistant' ? (
                                         msg.content.trim() ? (
-                                            <div className="min-w-0 max-w-full overflow-hidden bg-surface lg:rounded-card lg:border lg:border-line"
+                                            <div className="min-w-0 max-w-full"
                                                 data-voice-source={`free-${sessionId}-${idx}`} data-voice-language={activeLocale} data-voice-counselor={counselorId ?? undefined}>
                                                 <ChatMarkdown content={msg.content} locale={activeLocale} errorMessage={t('guided.stepConnError')} />
                                             </div>
@@ -381,6 +414,14 @@ export function FreeChatInterface({
                                                     <GitBranch className="h-4 w-4" aria-hidden="true" />
                                                 </Button></Tooltip>
                                                 {diagramContentForSpeech(msg.content) && <ListenButton id={`free-${sessionId}-${idx}`} text={diagramContentForSpeech(msg.content)} language={activeLocale} counselorId={counselorId} className={stepButtonClass} />}
+                                                {(!!msg.strategyIds?.length || !!msg.responseId) && <>
+                                                    <Tooltip content={t('guided.feedback.helpful')}><Button type="button" variant="ghost" className={`${stepButtonClass} aria-pressed:bg-brand-soft aria-pressed:text-link`} aria-label={t('guided.feedback.helpful')} aria-pressed={msg.feedback === true} onClick={() => void submitStrategyFeedback(idx, true)}>
+                                                        <ThumbsUp className="h-4 w-4" aria-hidden="true" />
+                                                    </Button></Tooltip>
+                                                    <Tooltip content={t('guided.feedback.notHelpful')}><Button type="button" variant="ghost" className={`${stepButtonClass} aria-pressed:bg-brand-soft aria-pressed:text-link`} aria-label={t('guided.feedback.notHelpful')} aria-pressed={msg.feedback === false} onClick={() => void submitStrategyFeedback(idx, false)}>
+                                                        <ThumbsDown className="h-4 w-4" aria-hidden="true" />
+                                                    </Button></Tooltip>
+                                                </>}
                                             </>}
                                         />
                                     </ChatMessageActions>

@@ -1013,6 +1013,14 @@ quando la risposta lo consente (chat guidata e Assistente), **pollice su/giù**
 con lo stato premuto indicato; nell’Assistente il voto è unico e mostra
 «Grazie!». Le fonti dell’Assistente restano in fondo alla risposta e aprono
 l’anteprima del documento.
+In `/assistente` l’area della conversazione ha un’intestazione interna con il solo
+nome dello strumento («Assistente»), sullo stile di quella della chat guidata, e il
+trascritto è collegato a quel titolo per i lettori di schermo; il toggle della sidebar
+resta in quell’intestazione. La scrittura usa il fondale standard della chat (filetto
+superiore su `surface`) e resta ancorata al fondo su telefono. Durante lo streaming il
+trascritto segue il fondo solo se chi legge è già in fondo: risalendo a rileggere non
+viene riportato giù. Le etichette condivise «sto pensando» e «Domande suggerite»
+arrivano dalle chiavi `chat.*`, non più da Bussola o chat guidata.
 Lo standard completo per chi crea o modifica una chat (componenti condivisi, layout,
 Markdown, composer, impostazioni, audio, checklist) è in
 `docs/operations/chat-ux-standard.md` (#660).
@@ -1037,6 +1045,13 @@ di ripiego, la visualizzazione affiancata del PDF e i file di lavoro
 estrarre i punteggi e non ne viene conservata una copia. Le sessioni salvate con
 OpenCode si riaprono come chat libera. Tra le domande suggerite dell’Assistente quella
 sull’esperienza OpenCode è sostituita da una sul formato delle risposte della chat.
+
+**Bolle e azioni delle chat (dicembre 2026).** Le chat guidata, libera, Bussola e
+Assistente usano la stessa bolla: un unico padding responsive e un solo bordo,
+senza il secondo riquadro attorno al testo Markdown. La chat libera ha un
+benvenuto al primo ingresso, il trascritto annunciato con il titolo della
+conversazione e, sotto ogni risposta valutabile, 👍/👎 accanto a diagramma e
+ascolto; il feedback si salva con lo stesso meccanismo della chat guidata.
 
 **Chat libera: barra laterale e prompt propri (#754).** La barra laterale della
 chat libera è quella della chat guidata senza il percorso a passi: le barre
@@ -1702,7 +1717,9 @@ piano, dal noticing di classe, dal consiglio di classe e dagli obiettivi condivi
 classe né un account dimostrativo (risposta 403, la pagina mostra il messaggio di
 codice non valido). Statistiche ed export dei log admin escludono i turni delle chat
 di prova e degli account dimostrativi; il visualizzatore dei log e i costi li
-mostrano ancora, perché sono chiamate reali. Avviare in prova uno strumento senza
+mostrano ancora, perché sono chiamate reali. La conversazione di una sessione si
+legge come in chat (studente a destra) e le risposte del counselor sono rese con
+lo stesso markdown delle chat. Avviare in prova uno strumento senza
 punteggi (SAVICKAS, percorsi evento, Obiettivo, IDEA) non crea più un risultato
 vuoto sull’account del docente. Le righe già esistenti restano nel database e sono
 escluse in lettura.
@@ -1980,7 +1997,7 @@ I dati account restano nel menu della testata, senza un riquadro nell’ingresso
 | Linea del tempo | `/profilo/timeline` | Vedere tutto nel tempo: tappe passate, azioni datate, revisioni degli obiettivi e appuntamenti dell’istituto, con vista calendario e filtri per tipo. Qui si aggiungono solo tappe passate, con data o periodo, simbolo, diario, collegamenti al Portfolio e la rilettura dell’esperienza (cosa ha funzionato, cosa proverò), che può diventare un obiettivo o un’azione; per le tappe future o senza data compare anche «Cosa programmo»; una legenda spiega i simboli; azioni e obiettivi si aprono sulle loro pagine. Gli incontri della classe o del gruppo che il docente mostra nella linea del tempo (opzione «Mostra nella linea del tempo degli studenti», attiva di default) compaiono sull’asse e nel calendario come «Incontro della classe o del gruppo», con data, ora e luogo oppure «Online», segnati se annullati, e hanno un proprio filtro; quelli individuali compaiono solo alla fascia prenotata dallo studente; non vengono copiati nei dati personali. Sopra la linea, chi è in una classe o in un gruppo trova «Incontri delle tue classi o gruppi»: data, luogo o link, con chi è l’incontro, incontri annullati, la prenotazione delle fasce degli incontri individuali e il pulsante «Ho partecipato» dall’inizio dell’incontro o della propria fascia, quando il docente lascia allo studente la conferma della presenza; a pagina aperta il pulsante compare da solo all’ora d’inizio, perché la pagina ricontrolla l’ora ogni mezzo minuto (lo stesso vale per il conteggio delle presenze nell’elenco incontri del docente). |
 | Studiare da un PDF (pQBL) | `/profilo/pqbl` | Richiede l’accesso; documenti, domande e riepiloghi sono visibili solo al proprietario (e a un admin autorizzato dal livello privacy). Caricare un PDF con testo selezionabile (massimo 25 MB, un caricamento alla volta per utente; un PDF scansionato richiede OCR/visione su host locale fidato, senza invio di immagini a provider esterni; senza OCR utilizzabile compare un errore nella lingua scelta), generare domande e ricevere feedback; modalità apprendimento e verifica finale. `/pqbl` reindirizza qui. Il codice del servizio pQBL è incluso nel controllo automatico di lint della piattaforma. |
 | Flashcard | `/profilo/flashcard` | Preparare mazzi di domande e risposte, modificarli (il nome del mazzo si cambia direttamente nella pagina: Invio salva, Esc annulla) e ripassare in una sessione di studio, mostrando la risposta e registrando il proprio esito. |
-| Tavolo | `/profilo/tavolo` | Lavorare con materiali, idee e counselor; riaprire Tavoli salvati quando la funzione è abilitata. In cima c’è «I tuoi tavoli salvati» (aprire, rinominare nella riga, eliminare); sotto, in «Crea un nuovo tavolo», la creazione manuale, la composizione con AI e la scelta di counselor e modello, che contano solo per la creazione con AI. |
+| Tavolo | `/profilo/tavolo` | Lavorare con materiali, idee e counselor; riaprire Tavoli salvati quando la funzione è abilitata. In cima c’è «I tuoi tavoli salvati» (aprire, rinominare nella riga, eliminare); sotto, in «Crea un nuovo tavolo», la creazione manuale, la composizione con AI (il campo cresce con il testo e Invio va a capo: l’invio resta sul pulsante dedicato) e la scelta di counselor e modello, che contano solo per la creazione con AI. |
 | Carte da ordinare | `/profilo/carte` | Raccogliere e ordinare pensieri in più mazzi, usando colonne, modelli e trascinamento; mazzi e colonne si rinominano direttamente nella pagina. Non sono le Flashcard per il ripasso. |
 | Confrontare alternative | `/profilo/confronto` | Confrontare alternative con criteri personali, in quattro passi visibili: Alternative → Criteri → Confronto → Scelta. Criteri, schede e scelta compaiono dopo aver inserito almeno un’alternativa. |
 | Azioni | `/profilo/azioni` | Organizzare le azioni del proprio piano personale; ogni azione può avere una data facoltativa (giorno o periodo) e il collegamento «Vedi sulla linea del tempo». Le carte si leggono come testo (titolo, fase, tipo, data) e si modificano una alla volta con «Modifica» (titolo, spostamento, dettagli, date), chiudendo con «Chiudi»; il salvataggio resta quello della pagina. Anche il testo scritto in un modulo di creazione e non ancora aggiunto (azione, carta, criterio, alternativa) conta come modifica non salvata e fa chiedere conferma prima di uscire. |
@@ -1999,7 +2016,9 @@ I dati account restano nel menu della testata, senza un riquadro nell’ingresso
 Nei piani operativi ogni passo espone lo stato del proprio tentativo dal server.
 **Inizia** apre l’attività, **Continua** recupera la stessa conversazione o bozza,
 **Vedi i risultati** (questionario) o **Rileggi la conversazione** (chat e analisi)
-mostrano in sola lettura ciò che è stato svolto; **Ricomincia da capo** chiede
+mostrano in sola lettura ciò che è stato svolto; la conversazione riletta usa le
+bolle della chat (chi ha compilato a destra, le risposte rese come nelle chat,
+senza campi di scrittura né azioni); **Ricomincia da capo** chiede
 prima conferma in una finestra («Iniziare un nuovo tentativo?»: il tentativo
 precedente resta salvato e lo studente sceglierà quale conta) e solo con
 **Inizia il nuovo tentativo** crea una nuova attività; **Annulla** torna al
@@ -3095,8 +3114,9 @@ simulato (Issue #244): dalla home dell’Area docenti, «Entra nella Palestra di
 o il collegamento «Chat e risultati dei profili studenti di prova» aprono
 `/docente/taccuini-prova`; nella scheda, **Chat guidate di prova** elenca le chat
 con quel taccuino, in corso e concluse (Issue #364): **Leggi la trascrizione** la
-mostra in qualsiasi momento, anche dopo «Concludi», e per quelle in corso **Riapri la
-conversazione** permette di proseguire. I punteggi inseriti in chat restano nei
+mostra in qualsiasi momento, anche dopo «Concludi», come bolle di chat in sola
+lettura (studente simulato a destra, risposte rese come nelle chat), e per quelle
+in corso **Riapri la conversazione** permette di proseguire. I punteggi inseriti in chat restano nei
 **Profili nei questionari** con l’indicazione «da una chat in prova».
 
 Dalla scheda della classe, **Partecipanti e risultati** contiene il riquadro
@@ -4223,6 +4243,19 @@ un solo colore con il loro nome, senza l'arcobaleno viola/ciano/verde. Nelle cha
 i pulsanti di scelta e le risposte rapide arrivano a 44 px e i colori passano dai
 token del tema, così il tema scuro non dipende più dal remap. Nessuna modifica a
 dati, flussi o Guida interfaccia.
+
+### Micro-chat dei Cambiamenti sulle primitive condivise
+
+La chat di riflessione di `/profilo/cambiamenti` usa le stesse parti delle altre
+chat: l'intestazione interna porta il nome dello strumento, le risposte e i
+messaggi dell'utente sono bolle del tema con Markdown unico (tabelle, codice e
+diagrammi come altrove), l'attesa mostra i tre puntini con l'etichetta e l'invio
+funziona con Invio (Maiusc+Invio va a capo). Il trascritto è annunciato come
+registro della conversazione, scorre solo se si è già in fondo e resta dentro la
+scheda piatta con altezza contenuta; gli errori compaiono come avviso, non come
+testo della risposta. Sotto le risposte ci sono 👍/👎, registrati con lo stesso
+meccanismo di feedback delle altre chat. Nessuna modifica ai dati della
+riflessione.
 
 ### Controlli automatici del frontend (#982, #773)
 

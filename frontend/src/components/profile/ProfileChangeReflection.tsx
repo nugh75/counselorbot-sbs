@@ -1,9 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import { Bot, RefreshCw, Save, Send } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Bot, RefreshCw, Save, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { ResponseFormatSelector } from '@/components/ui/ResponseFormatSelector';
 import { useResponseFormat } from '@/lib/use-response-format';
 import { ChatContinuation, useChatContinuation } from '@/components/ui/ChatContinuation';
@@ -11,8 +9,14 @@ import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { toast } from '@/components/ui/Toast';
 import { Card } from '@/components/ui/Card';
-import { Button, Spinner } from '@/components/ui/Button';
-import { TypingDots } from '@/components/ui/TypingDots';
+import { Button } from '@/components/ui/Button';
+import { Callout } from '@/components/ui/Callout';
+import { ChatBubble, ChatPendingIndicator } from '@/components/ui/ChatBubble';
+import { ChatComposerInput, ChatMessageActions, ChatRow, ChatSendButton, ChatTranscript, chatActionButtonClass } from '@/components/ui/ChatShell';
+import { ChatMarkdown } from '@/components/ui/ChatMarkdown';
+import { Tooltip } from '@/components/ui/Tooltip';
+import { chatLayoutLabel } from '@/lib/i18n-chat-layout';
+import { isNearBottom } from '@/lib/chat-scroll';
 
 interface LearnerProfileData {
     context?: string;
@@ -47,6 +51,8 @@ interface Reflection {
 interface ChatMessage {
     role: 'user' | 'assistant';
     content: string;
+    responseId?: string;
+    feedback?: boolean;
 }
 
 const PROFILE_FIELDS: { key: keyof LearnerProfileData; labelKey: string }[] = [
@@ -95,6 +101,17 @@ export function ProfileChangeReflection({ lang }: { lang: string }) {
     const [chatSessionId, setChatSessionId] = useState<string | undefined>(undefined);
     const [chatConversationId, setChatConversationId] = useState<string | undefined>(undefined);
     const [chatLoading, setChatLoading] = useState(false);
+    const [chatError, setChatError] = useState<string | null>(null);
+    const messagesRef = useRef<HTMLDivElement>(null);
+    // Finche' il lettore e' in fondo lo streaming ce lo tiene; appena risale a
+    // rileggere, smette di riportarlo giu'.
+    const stickToBottom = useRef(true);
+
+    useEffect(() => {
+        const el = messagesRef.current;
+        if (!el || !stickToBottom.current) return;
+        el.scrollTop = el.scrollHeight;
+    }, [messages, chatLoading]);
 
     const fetchProfileChanges = useCallback(async () => {
         const [historyRes, reflectionsRes] = await Promise.all([
@@ -202,6 +219,8 @@ export function ProfileChangeReflection({ lang }: { lang: string }) {
         const question = (customQuestion || chatInput).trim();
         if (!question || chatLoading) return;
         setChatInput('');
+        setChatError(null);
+        stickToBottom.current = true;
         setMessages((items) => [...items, { role: 'user', content: question }, { role: 'assistant', content: '' }]);
         setChatLoading(true);
         try {
@@ -229,7 +248,7 @@ export function ProfileChangeReflection({ lang }: { lang: string }) {
             );
             setMessages((items) => {
                 const next = [...items];
-                next[next.length - 1] = { role: 'assistant', content: result.response };
+                next[next.length - 1] = { role: 'assistant', content: result.response, responseId: result.response_id };
                 return next;
             });
             if (result.session_id) setChatSessionId(result.session_id);
@@ -238,11 +257,37 @@ export function ProfileChangeReflection({ lang }: { lang: string }) {
             const message = e instanceof Error ? e.message : t('toast.error');
             setMessages((items) => {
                 const next = [...items];
-                next[next.length - 1] = { role: 'assistant', content: `${t('profileChanges.errorPrefix')}: ${message}` };
+                const last = next[next.length - 1];
+                if (last?.role === 'assistant' && !last.content.trim()) next.pop();
                 return next;
             });
+            setChatError(message);
         } finally {
             setChatLoading(false);
+        }
+    };
+
+    // Il feedback riusa /api/strategy-feedback, lo stesso delle altre chat:
+    // il response_id emesso dalla risposta basta a registrare il voto.
+    const submitFeedback = async (index: number, helpful: boolean) => {
+        const message = messages[index];
+        if (!message?.responseId || message.feedback !== undefined) return;
+        setMessages((items) => items.map((item, i) => (i === index ? { ...item, feedback: helpful } : item)));
+        try {
+            await fetch('/api/strategy-feedback', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    strategy_ids: [],
+                    response_id: message.responseId,
+                    questionnaire_type: 'SITE',
+                    phase: 'profile-reflection',
+                    language: lang,
+                    helpful,
+                }),
+            });
+        } catch (e) {
+            console.error('Feedback non inviato', e);
         }
     };
 
@@ -254,6 +299,15 @@ export function ProfileChangeReflection({ lang }: { lang: string }) {
     };
 
     const selectClass = 'mt-1 w-full rounded-control border border-line-strong bg-surface px-4 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-focus';
+
+    // La regione aria-live del trascritto porta due soli stati: l'attesa e poi
+    // la risposta finita, mai un token per volta durante lo streaming.
+    const lastMessage = messages[messages.length - 1];
+    const liveAnnouncement = chatLoading
+        ? t('guided.thinking')
+        : lastMessage?.role === 'assistant' && lastMessage.content.trim()
+            ? lastMessage.content
+            : '';
 
     const reflectionBlock = (
         <div className="space-y-4 border-t border-line pt-4">
@@ -371,41 +425,60 @@ export function ProfileChangeReflection({ lang }: { lang: string }) {
 
             {assistantOpen && (
                 <div className="space-y-4 border-t border-line pt-4">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+                    <h3 id="profile-reflection-chat-title" className="text-sm font-semibold text-ink">
                         {t('profileChanges.assistantTitle')}
-                    </div>
-                    <div className="max-h-80 overflow-y-auto space-y-4 rounded-card bg-surface-sunken p-4">
+                    </h3>
+                    <ChatTranscript
+                        ref={messagesRef}
+                        announcement={liveAnnouncement}
+                        aria-labelledby="profile-reflection-chat-title"
+                        onScroll={(event) => { stickToBottom.current = isNearBottom(event.currentTarget); }}
+                        className="max-h-80 space-y-4 overflow-y-auto rounded-card bg-surface-sunken p-4"
+                    >
                         {messages.map((message, index) => (
-                            <div key={index} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                                <div className={`max-w-[85%] rounded-card px-4 py-2 text-sm ${message.role === 'user' ? 'bg-brand text-ink-on-brand' : 'bg-surface border border-line text-ink'}`}>
-                                    {!message.content && message.role === 'assistant' ? (
-                                        <TypingDots />
+                            <ChatRow key={index} role={message.role}>
+                                <ChatBubble role={message.role}>
+                                    {message.role === 'assistant' ? (
+                                        message.content.trim() ? (
+                                            <ChatMarkdown content={message.content} locale={lang} errorMessage={t('guided.stepConnError')} />
+                                        ) : (
+                                            <ChatPendingIndicator label={t('guided.thinking')} />
+                                        )
                                     ) : (
-                                        <div className="prose prose-sm max-w-none prose-p:my-1">
-                                            <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown>
-                                        </div>
+                                        <span className="whitespace-pre-line">{message.content}</span>
                                     )}
-                                </div>
-                            </div>
+                                </ChatBubble>
+                                {message.role === 'assistant' && message.content.trim() && message.responseId && (
+                                    <ChatMessageActions label={chatLayoutLabel(lang, 'messageActions')}>
+                                        <Tooltip content={t('assistant.feedbackUp')}>
+                                            <Button type="button" variant="ghost" className={`${chatActionButtonClass} aria-pressed:bg-brand-soft aria-pressed:text-link`} aria-label={t('assistant.feedbackUp')} aria-pressed={message.feedback === true} disabled={message.feedback !== undefined} onClick={() => void submitFeedback(index, true)}>
+                                                <ThumbsUp className="h-4 w-4" aria-hidden="true" />
+                                            </Button>
+                                        </Tooltip>
+                                        <Tooltip content={t('assistant.feedbackDown')}>
+                                            <Button type="button" variant="ghost" className={`${chatActionButtonClass} aria-pressed:bg-brand-soft aria-pressed:text-link`} aria-label={t('assistant.feedbackDown')} aria-pressed={message.feedback === false} disabled={message.feedback !== undefined} onClick={() => void submitFeedback(index, false)}>
+                                                <ThumbsDown className="h-4 w-4" aria-hidden="true" />
+                                            </Button>
+                                        </Tooltip>
+                                        {message.feedback !== undefined && <span role="status" className="ml-2 text-xs text-ink-muted">{t('assistant.feedbackThanks')}</span>}
+                                    </ChatMessageActions>
+                                )}
+                            </ChatRow>
                         ))}
-                    </div>
+                    </ChatTranscript>
+                    {chatError && <Callout variant="danger" title={t('profileChanges.errorPrefix')}>{chatError}</Callout>}
                     <ChatContinuation locale={lang} {...continuation} />
                     <ResponseFormatSelector value={responseFormat} onChange={setResponseFormat} disabled={chatLoading} />
-                    <div className="flex gap-2">
-                        <textarea
+                    <form onSubmit={(event) => { event.preventDefault(); void sendToAssistant(); }} className="flex items-end gap-2">
+                        <ChatComposerInput
+                            id="profile-reflection-composer"
                             value={chatInput}
                             onChange={(event) => setChatInput(event.target.value)}
-                            rows={2}
-                            className="flex-1 resize-none rounded-control border border-line-strong px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-focus"
                             placeholder={t('profileChanges.chatPlaceholder')}
+                            aria-label={t('profileChanges.chatPlaceholder')}
                         />
-                        <Button
-                            type="button"
-                            onClick={() => void sendToAssistant()}
-                            disabled={chatLoading || !chatInput.trim()}>
-                            {chatLoading ? <Spinner className="h-4 w-4" /> : <Send className="h-4 w-4" />}
-                        </Button>
-                    </div>
+                        <ChatSendButton loading={chatLoading} disabled={!chatInput.trim()} sendLabel={t('chat.send')} />
+                    </form>
                 </div>
             )}
         </Card>

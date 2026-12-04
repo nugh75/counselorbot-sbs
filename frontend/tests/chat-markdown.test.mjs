@@ -73,7 +73,7 @@ const surfaces = {
     },
     assistente: async page => {
         await page.goto(`${origin}/assistente`);
-        const composer = page.locator('form.assistente-composer textarea');
+        const composer = page.locator('#assistente-composer');
         await composer.waitFor({ timeout: 120000 });
         await composer.fill('Vorrei un piano.');
         await composer.press('Enter');

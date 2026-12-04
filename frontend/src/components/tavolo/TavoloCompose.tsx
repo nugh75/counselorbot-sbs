@@ -17,6 +17,7 @@ import {
 } from '@/lib/tavolo';
 import { tavoloLabel } from '@/lib/i18n-tavolo';
 import { Button, Spinner } from '@/components/ui/Button';
+import { ChatComposerInput } from '@/components/ui/ChatShell';
 
 const GENRE_LABEL: Record<TavoloPresetId, Parameters<typeof tavoloLabel>[0]> = {
     workflow: 'genreWorkflow',
@@ -67,13 +68,15 @@ export function TavoloCompose({ busy, aiAvailable = true, onCompose, onOpenExamp
                 ))}
             </div>
 
-            <textarea
+            {/* Form di generazione, non chat: Invio resta a capo (niente submit
+                via Invio); il gesto d'invio e' il pulsante dedicato. */}
+            <ChatComposerInput
                 value={prompt}
                 onChange={(event) => setPrompt(event.target.value.slice(0, 1200))}
                 placeholder={label('composePlaceholder')}
-                rows={3}
                 aria-label={label('compose')}
-                className="w-full rounded-control border border-line px-2 py-2 text-sm text-ink"
+                minRows={3}
+                onKeyDown={() => undefined}
             />
 
             {chosen && chosen.prompts.length > 0 && (
