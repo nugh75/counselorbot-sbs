@@ -43,7 +43,8 @@ import {
     type OrientationSessionRecommendation,
 } from '@/lib/orientation-api';
 import { QUESTIONNAIRES, type QuestionnaireType } from '@/lib/questionnaires';
-import { skipOrientationThisVisit, orientationToolHref, resolveActiveStudentTools, safeOrientationNext } from '@/lib/tool-catalog';
+import { ACTIVE_QUESTIONNAIRE_IDS, isStartableQuestionnaireId, skipOrientationThisVisit, orientationToolHref, resolveActiveStudentTools, safeOrientationNext } from '@/lib/tool-catalog';
+import { replaceToolMentions, type ToolMention } from '@/lib/tool-mentions';
 import { latestPausedByTool } from '@/lib/catalog-status';
 import type { FrozenSessionSummary } from '@/lib/frozen-session';
 import { useInstrumentCatalog } from '@/lib/use-instrument-catalog';
@@ -215,6 +216,20 @@ export default function FiloPage() {
     const resume = useResumeOverview(!accessLoading);
     const { localResume, frozen } = useResumeEntries();
     const pausedByTool = useMemo(() => latestPausedByTool(frozen.filter(row => !row.practice_notebook_id)), [frozen]);
+    const { rows: catalog } = useInstrumentCatalog();
+    // Strumenti citati nel testo: nome visibile, e link (come le schede nella
+    // bolla) solo se lo strumento è abilitato per chi scrive.
+    const toolMentions = useMemo(() => {
+        const mentions = new Map<string, ToolMention>();
+        for (const id of [...ACTIVE_QUESTIONNAIRE_IDS, 'pqbl']) {
+            const enabled = id === 'pqbl' ? isToolAllowed(access, id) : isStartableQuestionnaireId(id, catalog, access);
+            const row = pausedByTool.get(id);
+            const mention = { label: toolName(id, t), href: !enabled ? undefined : row ? resumeHref(row) : orientationToolHref(id) };
+            mentions.set(id, mention);
+            mentions.set(mention.label, mention);
+        }
+        return mentions;
+    }, [access, catalog, pausedByTool, t]);
     const [session, setSession] = useState<OrientationSession | null>(null);
     // Turno in corso: il trascritto mostra subito il messaggio dell'utente e la
     // risposta che arriva; a fine stream si torna alla sessione del server.
@@ -446,11 +461,13 @@ export default function FiloPage() {
 
     // Aprire uno strumento chiude la Bussola: il gate rimanda qui chi non l'ha
     // conclusa, quindi la sessione va completata prima di uscire.
-    const leaveFor = async (href: string) => {
+    const sessionId = session?.session_id;
+    const sessionInProgress = session?.status === 'in_progress';
+    const leaveFor = useCallback(async (href: string) => {
         if (leavingRef.current) return;
         leavingRef.current = true;
         try {
-            if (session?.status === 'in_progress') await completeOrientation(session.session_id);
+            if (sessionInProgress && sessionId) await completeOrientation(sessionId);
             skipOrientationThisVisit();
             // Le pagine `/?…` leggono lo stato al mount: serve un caricamento vero.
             if (href.startsWith('/?')) window.location.assign(href);
@@ -459,7 +476,7 @@ export default function FiloPage() {
             setError(t('orientation.error'));
             leavingRef.current = false;
         }
-    };
+    }, [router, sessionId, sessionInProgress, t]);
 
     // L'avviso di errore stava in fondo alla pagina, sotto le raccomandazioni e
     // il taccuino: chi vedeva fallire un invio doveva scorrere per sapere perché.
@@ -476,7 +493,7 @@ export default function FiloPage() {
     const lastMessage = displayMessages[displayMessages.length - 1];
     const liveAnnouncement = sending
         ? t('orientation.processing')
-        : lastMessage?.role === 'assistant' && lastMessage.content.trim() ? lastMessage.content : '';
+        : lastMessage?.role === 'assistant' && lastMessage.content.trim() ? replaceToolMentions(lastMessage.content, toolMentions) : '';
 
     // Chi sa gia' che cosa vuole aprire non deve passare da qui. Il salto vale
     // per la visita: il cancello tace, e il primo strumento davvero avviato
@@ -545,13 +562,13 @@ export default function FiloPage() {
                                 <ChatRow key={`${message.role}-${index}`} role={message.role === 'user' ? 'user' : 'assistant'}>
                                     <ChatBubble role={message.role === 'user' ? 'user' : 'assistant'}>
                                         <div data-voice-source={message.role === 'assistant' ? `bussola-${session.session_id}-${index}` : undefined}
-                                            data-voice-language={session.language || lang} data-voice-counselor={session.counselor_id ?? undefined} className="min-w-0 max-w-full">{message.role === "assistant" ? <ChatMarkdown content={message.content} locale={session.language || lang} errorMessage={t('guided.stepConnError')} /> : <span className="whitespace-pre-line">{message.content}</span>}</div>
+                                            data-voice-language={session.language || lang} data-voice-counselor={session.counselor_id ?? undefined} className="min-w-0 max-w-full">{message.role === "assistant" ? <ChatMarkdown content={message.content} locale={session.language || lang} errorMessage={t('guided.stepConnError')} toolMentions={toolMentions} onToolOpen={leaveFor} /> : <span className="whitespace-pre-line">{message.content}</span>}</div>
                                         {index === lastAssistantIndex && !sending && picks.length > 0 && <ToolPicks items={picks} paused={pausedByTool} onPick={href => void leaveFor(href)} />}
                                     </ChatBubble>
                                     {message.role === 'assistant' && !(sending && index === displayMessages.length - 1) && (
                                         <ChatMessageActions label={chatLayoutLabel(session.language || lang, 'messageActions')}>
                                             <MessageDiagramButton
-                                                text={diagramContentForSpeech(message.content) || message.content}
+                                                text={replaceToolMentions(diagramContentForSpeech(message.content) || message.content, toolMentions)}
                                                 locale={session.language || lang}
                                                 label={t('guided.diagram')}
                                                 failedLabel={t('guided.diagramFailed')}
@@ -566,7 +583,7 @@ export default function FiloPage() {
                                                     <Tooltip content={t('guided.diagram')}><Button type="button" variant="ghost" className={chatActionButtonClass} aria-label={t('guided.diagram')} disabled={sending} aria-expanded={diagramOpen} onClick={toggleDiagram}>
                                                         <GitBranch className="h-4 w-4" aria-hidden="true" />
                                                     </Button></Tooltip>
-                                                    <ListenButton id={`bussola-${session.session_id}-${index}`} text={message.content} language={session.language as typeof lang || lang} counselorId={session.counselor_id} className={chatActionButtonClass} />
+                                                    <ListenButton id={`bussola-${session.session_id}-${index}`} text={replaceToolMentions(message.content, toolMentions)} language={session.language as typeof lang || lang} counselorId={session.counselor_id} className={chatActionButtonClass} />
                                                     {message.response_id && <>
                                                         <Tooltip content={t('assistant.feedbackUp')}><Button type="button" variant="ghost" className={`${chatActionButtonClass} aria-pressed:bg-brand-soft aria-pressed:text-link`} aria-label={t('assistant.feedbackUp')} aria-pressed={feedback[message.response_id] === true} disabled={feedback[message.response_id] !== undefined} onClick={() => void submitFeedback(message.response_id as string, true)}>
                                                             <ThumbsUp className="h-4 w-4" aria-hidden="true" />
