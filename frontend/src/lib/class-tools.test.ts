@@ -34,7 +34,7 @@ test('class tools start instruments in the class view and keep personal pages', 
     assert.equal(classToolHref('QSA', true), '/?start=QSA&from=student');
     assert.equal(classToolHref('QSA', false), '/?start=QSA');
     assert.equal(classToolHref('goals', true), '/profilo/obiettivi');
-    assert.equal(classToolHref('bussola', false), '/bussola');
+    assert.equal(classToolHref('bussola', false), '/filo');
     assert.equal(classToolHref('assistant', true), '/assistente');
 });
 

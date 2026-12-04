@@ -4,24 +4,25 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Bot, Compass, GraduationCap, House, Settings, User, type LucideIcon } from 'lucide-react';
+import { BookOpen, Bot, GraduationCap, House, Route, Settings, User, type LucideIcon } from 'lucide-react';
 import { HeaderAccount, SignInLink } from './HeaderAccount';
 import { HeaderAreas } from './HeaderAreas';
 import { HeaderAISource } from './HeaderAISource';
 import { HeaderCounselor } from './HeaderCounselor';
 import { HeaderInstrument } from './HeaderInstrument';
 import { HeaderMenu } from './HeaderMenu';
-import { HeaderResume } from './HeaderResume';
 import { Tooltip, TooltipProvider } from '@/components/ui/Tooltip';
 import { cn } from '@/lib/utils';
 import { getAuthUrls, getIdentity, logoutHref, type Identity } from '@/lib/auth';
 import { currentHeaderLink, headerNavigation, type HeaderLinkKey } from '@/lib/header-navigation';
 import { useUserAccess } from '@/lib/use-user-access';
 import { useI18n } from '@/lib/i18n-context';
-import { useResumeEntries } from '@/lib/use-resume-entries';
+import { useResumeOverview } from '@/lib/resume-overview';
+import { orientationLabelKey } from '@/lib/orientation-name';
+import { isTeacher } from '@/lib/roles';
 
 const LINK_ICONS: Record<HeaderLinkKey, LucideIcon> = {
-    orientation: Compass,
+    orientation: Route,
     assistant: Bot,
     guide: BookOpen,
     presentation: House,
@@ -37,9 +38,10 @@ export function Header() {
     const { access, loading: accessLoading } = useUserAccess();
     const [identity, setIdentity] = useState<Identity | null | undefined>(undefined);
     const pathname = usePathname();
-    // Le voci "Riprendi" vivono qui e servono due rendering: il pulsante della
-    // barra da `lg` e il menu mobile. Un solo fetch, lo stesso elenco.
-    const resumeEntries = useResumeEntries(Boolean(identity?.authenticated));
+    // Il nome dello strumento cambia una sola volta: «Primi passi» finché non
+    // esiste una traccia d'uso, poi «Riprendi il filo». Lo stato arriva dalle
+    // stesse schede calcolate dal server.
+    const resume = useResumeOverview(Boolean(identity?.authenticated));
 
     useEffect(() => {
         getIdentity().then(setIdentity);
@@ -48,6 +50,10 @@ export function Header() {
     // Una sola descrizione delle voci per barra e menu (P3 dell'audit navbar).
     const nav = headerNavigation({ identity, access, accessLoading });
     const current = currentHeaderLink(nav.links, pathname);
+    const staff = Boolean(identity && (identity.is_admin || identity.is_researcher || isTeacher(identity)));
+    const orientationLabel = orientationLabelKey(Boolean(resume.data?.started), staff);
+    // Barra e menu leggono la stessa etichetta dinamica dello strumento.
+    const links = nav.links.map(link => link.key === 'orientation' ? { ...link, labelKey: orientationLabel } : link);
     const authUrls = getAuthUrls();
     const servicesHref = nav.services === 'manager' ? authUrls.managerUrl : nav.services === 'portal' ? authUrls.portalUrl : undefined;
     const logoutUrl = nav.authenticated ? logoutHref() : undefined;
@@ -55,8 +61,8 @@ export function Header() {
     // Barra desktop: prima l'ingresso alle aree, poi le icone di supporto.
     const workInline = (
         <nav aria-label={t('header.navigation')} className="hidden shrink-0 items-center gap-1 lg:flex">
-            <HeaderAreas areas={nav.links.filter(link => link.group === 'area')} current={current} icons={LINK_ICONS} />
-            {nav.links.filter(link => link.group === 'support').map((link) => {
+            <HeaderAreas areas={links.filter(link => link.group === 'area')} current={current} icons={LINK_ICONS} />
+            {links.filter(link => link.group === 'support').map((link) => {
                 const Icon = LINK_ICONS[link.key];
                 return (
                     <Tooltip key={link.key} content={t(link.labelKey)}>
@@ -102,7 +108,6 @@ export function Header() {
                             <HeaderInstrument />
                             {nav.authenticated && <HeaderCounselor />}
                             {nav.authenticated && <HeaderAISource />}
-                            <HeaderResume entries={resumeEntries} />
                         </div>
 
                         {!nav.loading && (
@@ -120,10 +125,9 @@ export function Header() {
 
                                 <div className="lg:hidden">
                                     <HeaderMenu
-                                        links={nav.links}
+                                        links={links}
                                         current={current}
                                         pathname={pathname}
-                                        resumeEntries={resumeEntries}
                                         authenticated={nav.authenticated}
                                         account={nav.account}
                                         servicesHref={servicesHref}

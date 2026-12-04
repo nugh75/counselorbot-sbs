@@ -161,7 +161,7 @@ export function orientationToolHref(id: string): string {
 }
 
 export function safeOrientationNext(value: string | null): string | null {
-    return value && value.startsWith('/') && !value.startsWith('//') && !value.startsWith('/bussola')
+    return value && value.startsWith('/') && !value.startsWith('//') && !value.startsWith('/filo')
         ? value
         : null;
 }
@@ -183,7 +183,7 @@ export function orientationSkippedThisVisit(): boolean {
 }
 
 export function orientationGateBypass(pathname: string, search = ''): boolean {
-    const exemptPaths = ['/inizia', '/counselor', '/profilo', '/pqbl', '/bussola', '/login', '/logout', '/accesso-locale', '/unisciti', '/gruppo', '/register', '/guide', '/telegram-link', '/questionario'];
+    const exemptPaths = ['/inizia', '/counselor', '/profilo', '/pqbl', '/filo', '/login', '/logout', '/accesso-locale', '/unisciti', '/gruppo', '/register', '/guide', '/telegram-link', '/questionario'];
     if (exemptPaths.some((path) => pathname.startsWith(path))) return true;
     if (pathname !== '/') return false;
     const params = new URLSearchParams(search);

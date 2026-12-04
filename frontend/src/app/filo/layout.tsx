@@ -4,10 +4,10 @@ import type { Metadata } from 'next';
 // dell'app portava lo stesso titolo generico, e più schede aperte erano
 // indistinguibili.
 export const metadata: Metadata = {
-    title: 'Bussola - CounselorBot',
-    description: 'La chat di orientamento che propone gli strumenti da cui partire.',
+    title: 'Primi passi / Riprendi il filo - CounselorBot',
+    description: 'Lo spazio di orientamento che riprende questionari, attività e compiti da dove li hai lasciati.',
 };
 
-export default function BussolaLayout({ children }: { children: React.ReactNode }) {
+export default function FiloLayout({ children }: { children: React.ReactNode }) {
     return children;
 }

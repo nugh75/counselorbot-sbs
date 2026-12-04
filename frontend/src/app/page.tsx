@@ -225,10 +225,10 @@ function HomeFlow() {
             try {
                 const prefs = await fetchAccountPreferences();
                 if (!prefs.counselor_ready || !prefs.notebook_ready) {
-                    router.push('/inizia?next=%2Fbussola');
+                    router.push('/inizia?next=%2Ffilo');
                     return;
                 }
-                router.push('/bussola');
+                router.push('/filo');
             } catch {
                 toast.error(t('setup.error'));
                 return;

@@ -68,7 +68,7 @@ async function fixture(width) {
 const surfaces = {
     guided: async page => { await page.goto(`${origin}/?frozen=markdown`); },
     bussola: async page => {
-        await page.goto(`${origin}/bussola`);
+        await page.goto(`${origin}/filo`);
         await page.getByRole('button', { name: 'Rivedi l’ultimo orientamento', exact: true }).click({ timeout: 120000 });
     },
     assistente: async page => {

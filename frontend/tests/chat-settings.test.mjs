@@ -40,8 +40,8 @@ async function fixture(width) {
 }
 
 const surfaces = {
-    bussola: { path: '/bussola', composer: '#bussola-composer', resume: 'Rivedi l’ultimo orientamento', sections: ['Azioni', 'Risposte'], rows: ['Formato: Discorsivo'], guide: true },
-    assistente: { path: '/assistente', composer: '#assistente-composer', sections: ['Azioni', 'Risposte'], rows: ['Formato: Discorsivo', 'Lunghezza: Media'], guide: false },
+    bussola: { path: '/filo', composer: '#bussola-composer', resume: 'Rivedi l’ultimo orientamento', sections: ['Azioni', 'Risposte'], rows: ['Formato: Discorsivo'], guide: true },
+    assistente: { path: '/assistente', composer: 'form.assistente-composer textarea', sections: ['Azioni', 'Risposte'], rows: ['Formato: Discorsivo', 'Lunghezza: Media'], guide: false },
 };
 
 for (const [name, surface] of Object.entries(surfaces)) {

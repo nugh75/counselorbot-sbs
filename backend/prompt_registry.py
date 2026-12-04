@@ -25,7 +25,7 @@ TELEGRAM = "telegram"      # the same pipeline driven from Telegram
 FREE_CHAT = "free_chat"    # free conversation on the profile
 ASSISTANT = "assistant"    # CounselorBot Assistant (site chat collections)
 AUXILIARY = "auxiliary"    # one-shot generators (cross synthesis, pQBL)
-BUSSOLA = "bussola"        # Compass orientation guide (prompt built in code)
+BUSSOLA = "bussola"        # First steps / Pick up the thread orientation guide (prompt built in code)
 SURFACES = (GUIDED, TELEGRAM, FREE_CHAT, ASSISTANT, AUXILIARY, BUSSOLA)
 
 # --- Assembly order (slots of the request built by chat_preparation) --------
@@ -364,7 +364,7 @@ _CODE_ENTRIES = (
     PromptEntry(
         id="code:bussola_guide", kind="code", key="bussola_guide", consumer="backend.orientation:analyze_turn",
         surfaces=(BUSSOLA,), order=ORDER_SYSTEM, marker="You are CounselorBot's neutral orientation guide",
-        label="Compass orientation guide", level=LEVEL_FIRST,
+        label="First steps / Pick up the thread orientation guide", level=LEVEL_FIRST,
     ),
 )
 

@@ -908,7 +908,7 @@ def test_prompt_keeps_the_guided_chat_off_the_compass_screen(monkeypatch):
         db.close()
     assert 'WHAT HAPPENS WHERE' in prompt
     assert 'no profile is read here' in prompt
-    assert "reopened from 'Resume' in the header" in prompt
+    assert "appears among the resume cards under this conversation" in prompt
     assert 'do not ask which factor to begin with' in prompt
     assert 'instrument details such as item counts' in prompt
 
@@ -941,7 +941,7 @@ def test_new_session_starts_from_latest_owned_notebook_and_resume_preserves_it()
         prompt = _FakeAIService.last_call[0][1]
         assert 'Organizzare lo studio' in prompt and 'Mi distraggo' in prompt
         assert 'Old goal' not in prompt and 'PRIVATE OTHER NOTEBOOK' not in prompt
-        assert 'This is the opening of a new Compass session' in prompt
+        assert 'This is the opening of a new Pick up the thread session' in prompt
         _FakeAIService.last_call = None
         resumed = client.post('/orientation/sessions', json={'language': 'it'}).json()
         assert resumed['session_id'] == data['session_id']

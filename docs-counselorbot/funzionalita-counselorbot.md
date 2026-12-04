@@ -1,7 +1,7 @@
 # CounselorBot: funzionalità e interfaccia attuali
 
 Aggiornato: 28 novembre 2026. Questo è il riferimento operativo dell’Assistente
-CounselorBot e della Bussola. Descrive funzioni effettivamente disponibili; la
+CounselorBot e della Primi passi / Riprendi il filo. Descrive funzioni effettivamente disponibili; la
 visibilità può dipendere dal ruolo, dalla lingua e dalla configurazione. Non è
 un elenco di azioni che l’assistente può eseguire al posto della persona.
 
@@ -423,7 +423,7 @@ elencano più le dieci scale come «correnti». La sintesi Savickas di riserva u
 solo azioni e scadenze concordate, senza piano fisso a 7, 30 e 90 giorni. Nel
 percorso Obiettivo docenza la bozza dell'obiettivo descrive le attività per la
 classe, la prova e il criterio; in Obiettivo studio restano primi passi e piano
-se-allora. La scheda QPCC della Bussola è solo descrittiva (cosa guarda, cosa si
+se-allora. La scheda QPCC della Primi passi / Riprendi il filo è solo descrittiva (cosa guarda, cosa si
 ottiene, quando serve, cosa non fa) e la riga dei fattori elenca le dieci scale
 senza il contratto dell'intervista. Al primo avvio le schede salvate rimaste alla
 struttura vecchia (QPCC a «cinque aree», Obiettivo studio e docenza a «sette
@@ -465,15 +465,15 @@ reindirizzamento permanente, così il ruolo viene risolto a ogni visita. La
 **Presentazione** resta raggiungibile da «Presentazione» nel menu Area o da
 `/?view=intro`; i suoi collegamenti portano all'Area studente.
 
-La presentazione offre quattro ingressi illustrati: **Bussola**, **Analisi
-questionari**, **Percorsi guidati**, **Area studente e strumenti**. La Bussola
+La presentazione offre quattro ingressi illustrati: **Primi passi / Riprendi il filo**, **Analisi
+questionari**, **Percorsi guidati**, **Area studente e strumenti**. La Primi passi / Riprendi il filo
 consiglia da quale strumento partire e non somministra questionari né produce
 punteggi; «Analisi questionari» apre il **taccuino** (`/profilo/taccuino`),
 «Percorsi guidati» la sezione omonima del catalogo (`/profilo#tools-guided`) e
 «Area studente e strumenti» il catalogo (`/profilo#profile-instrument-catalog`);
 il collegamento secondario «Vedi tutte le attività e i percorsi» apre l'Area
 studente (`/profilo`). Non c'è una pagina `/strumenti` condivisa: resta un
-reindirizzamento temporaneo all'area del ruolo. Nella home dell'Area studente l'intestazione viene prima del selettore di classe, e le sezioni sono separate da un filetto di 2 px ben visibile e da più spazio. Nell'Area studente la Bussola è una riga piatta come le altre voci del
+reindirizzamento temporaneo all'area del ruolo. Nella home dell'Area studente l'intestazione viene prima del selettore di classe, e le sezioni sono separate da un filetto di 2 px ben visibile e da più spazio. Nell'Area studente la Primi passi / Riprendi il filo è una riga piatta come le altre voci del
 catalogo (senza riquadro), come il collegamento «Cambiamenti» in Il mio profilo.
 Le righe d'ingresso mostrano al passaggio una linea sotto la riga; l'albero degli
 obiettivi è un elenco di righe con rientro, senza riquadri; la scheda «Panoramica»
@@ -571,8 +571,8 @@ forma dell'admin restano invariati. Nella pagina dei piani operativi i bottoni
 secondari passano alla taglia normale e le pagine privacy e consiglio di classe
 usano un solo peso di testo. Comportamento, API, testi e `data-testid` non cambiano.
 
-**Pagine isolate piatte: Bussola, Assistente, gradimento, Guide, strumenti e somministrazione (#959).**
-Le pagine fuori dalle aree seguono l'aspetto piatto delle aree. In `/bussola` le
+**Pagine isolate piatte: Primi passi / Riprendi il filo, Assistente, gradimento, Guide, strumenti e somministrazione (#959).**
+Le pagine fuori dalle aree seguono l'aspetto piatto delle aree. In `/filo` le
 sezioni (intestazione, bivio iniziale, ripresa, conclusione, suggerimenti) sono `Card`
 piatte e resta un solo riquadro, il pannello della conversazione. In `/assistente` il
 trascritto è l'unico riquadro: scrittura e anteprima del documento non hanno più ombra
@@ -743,7 +743,7 @@ e dell’Area docenti (elenco e intestazione della pagina) ha un’illustrazione
 stesso stile: classi, obiettivi, piani, taccuino, libreria, profili studenti di prova, ecc.
 Nessuna voce d’area usa più immagini PNG. Sono decorative (`aria-hidden`) e non cambiano ancora alcuna pagina: le
 usano le schede successive della mappa #861. Nell'Area studente
-viene prima la Bussola, poi le analisi dei questionari, i percorsi guidati e l'Area
+viene prima la Primi passi / Riprendi il filo, poi le analisi dei questionari, i percorsi guidati e l'Area
 personale e strumenti. QSA, QSAr, ZTPI, QPCS, QPCC e QAP restano nelle analisi
 anche con categorie storiche errate; i percorsi standard restano tra i percorsi
 guidati e gli strumenti personalizzati seguono la categoria configurata.
@@ -765,8 +765,8 @@ l'accesso vede la scheda di accesso e, dopo l'accesso, torna alla pagina richies
 torna alla radice (dove il ruolo sceglie l'area) o al percorso interno `next`,
 mai a una pagina riservata come `/admin`.
 Le pagine raggiungibili da un invito o da un consenso (`/gruppo`, `/consiglio/<codice>`, `/privacy`) hanno lo stesso aspetto piatto delle aree: sezioni separate da un filetto, colori dai token, bottoni da 44 px, finestra dei documenti privacy con la finestra condivisa.
-Sotto la Bussola, **Consigliati per te** propone fino a tre strumenti:
-prima quelli con una chat in pausa, poi quelli indicati dall'ultima Bussola, esclusi
+Sotto la Primi passi / Riprendi il filo, **Consigliati per te** propone fino a tre strumenti:
+prima quelli con una chat in pausa, poi quelli indicati dall'ultima Primi passi / Riprendi il filo, esclusi
 gli strumenti già compilati; senza questi segnali la sezione non compare.
 **Elenco piatto degli strumenti (#864).** Consigli, «Analisi questionari» e
 «Percorsi guidati» usano lo stesso elenco delle pagine personali: illustrazione
@@ -807,7 +807,7 @@ accesso include **Presentazione** e **Area studente**, e aggiunge **Area docente
 e **Area amministrazione** secondo il ruolo. Presentazione apre la pagina iniziale
 anche quando si è già nell'Area studente.
 Il selettore mostra il nome dell’area in cui ci si trova (per esempio «Area
-docente» dentro `/docente`). Seguono le icone di **Bussola**,
+docente» dentro `/docente`). Seguono le icone di **Primi passi / Riprendi il filo**,
 **Assistente** e **Guida**: il nome appare come suggerimento al
 passaggio del puntatore o al focus ed è disponibile agli screen reader.
 A destra, separato, il gruppo della conversazione (strumento scelto, counselor,
@@ -826,7 +826,7 @@ Sotto 1024 px (telefono e tablet in verticale) la barra mostra il marchio e il
 pulsante **Menu** con l’icona a tre righe. Il pannello si apre sotto la barra, a
 tutta larghezza sul telefono, e raccoglie le stesse funzioni del desktop in
 gruppi con un titolo: **Area** (Presentazione, Area studente, Area docente e Area amministrazione secondo il ruolo),
-**Supporto** (Bussola, Assistente, Guida), **Conversazione** (strumento scelto,
+**Supporto** (Primi passi / Riprendi il filo, Assistente, Guida), **Conversazione** (strumento scelto,
 counselor e **Riprendi un’attività**, che apre il proprio elenco con il numero
 delle attività, Riprova in caso di errore e la cancellazione di ogni riga) e
 infine **Account** con nome, servizi, preferenze, lingue con il loro nome ed
@@ -917,21 +917,25 @@ Nel pannello di gestione e costruzione dei counselor (`CounselorsPanel`, Issue #
 - **Caricamento da computer e persistenza**: la scheda «Carica da computer» consente il drag-and-drop o la selezione di immagini PNG, JPG, WebP o SVG (fino a 5 MB) con anteprima immediata; per i counselor già censiti, il salvataggio carica l'immagine sull'endpoint protetto `POST /api/admin/counselors/{counselor_id}/avatar`, persistendola su disco in `data/uploads/counselors/` e impostando `avatar` e `avatar_url` a `/api/counselors/{id}/avatar`, servito pubblicamente con header di cache tramite `GET /api/counselors/{counselor_id}/avatar`.
 - **URL o preset manuale**: la terza scheda permette di digitare o incollare direttamente un URL esterno o un path SVG statico esistente (es. `/images/counselors/marco.svg`).
 
-## Bussola, Assistente e Guida
+## Primi passi / Riprendi il filo, Assistente e Guida
 
-Class availability applies to Compass (`bussola`) and Assistant (`assistant`).
+**Nome dinamico, una sola rotta.** Lo strumento un tempo chiamato «Bussola» si chiama **Primi passi** finché lo studente non ha usato alcuno strumento, poi **Riprendi il filo**: il cambio avviene una sola volta e non torna indietro. La rotta è `/filo`; `/bussola` reindirizza in modo permanente conservando la query. L’icona è fissa (un percorso, non più la bussola) e la voce resta nella stessa posizione del menu. Le viste docente, amministrazione e guida mostrano entrambi i nomi, così chi spiega riconosce lo stesso strumento. I nomi interni (`orientation`, le chiavi `orientation.*` e `bussola`) restano invariati.
+
+**Schede «Da riprendere» calcolate dal codice.** In cima alla pagina, prima della chat, l’endpoint deterministico di sola lettura `GET /api/orientation/resume` restituisce `started` e un elenco di voci con cosa, stato, eventuale scadenza e collegamento al punto giusto. Al primo accesso, al posto delle schede compare un benvenuto con il punto da cui partire. Le fonti sono i dati dello studente corrente e delle sue classi: sessioni sospese, mappe Idea, Tavoli, compiti del docente con scadenza e stato, passi aperti dei piani operativi (comprese le somministrazioni in-app non concluse), incontri prenotati o da prenotare, attività future della Linea del tempo, revisioni degli obiettivi in scadenza e risposte non lette nel forum degli argomenti dello studente. La chat interrotta salvata solo nel browser compare come scheda lato pagina. Sono sempre esclusi `TeacherNote` (note private del docente) e qualsiasi dato di un’altra classe o di un altro studente. Lo stesso calcolo alimenta il nome dinamico e una versione compatta iniettata nel contesto della chat, che può parlare delle schede ma non modificarle. Il pulsante «Riprendi» dell’header e la lista del menu mobile sono stati rimossi; restano le schede di questa pagina e la sezione «Da riprendere» dell’Area personale.
+
+Class availability applies to «Primi passi / Riprendi il filo» (`bussola`) and Assistant (`assistant`).
 Teachers configure them under **Orientation and help** in the class tools section.
 For students, a feature is available if any active class enables it; staff and users
 without active classes retain their existing access. Disabled entries disappear
-from the header/menu and Compass home cards. Disabling Compass also removes the
+from the header/menu and its home cards. Disabling it also removes the
 new-student orientation requirement, without marking orientation completed.
-The server rejects new Compass sessions, messages and completion writes, and
+The server rejects new sessions, messages and completion writes, and
 Assistant chat requests, with HTTP 403 when the respective class feature is disabled.
-Existing Compass sessions remain readable with their saved conversation and history.
+Existing sessions remain readable with their saved conversation and history.
 Assistant role eligibility still applies; role denial and class unavailability
 keep their respective explanations.
 
-Compass recommendation cards always use the student's resolved enabled tools,
+Recommendation cards always use the student's resolved enabled tools,
 including model JSON, free text, offline ranking, opening messages and existing
 cards carried into a new turn. Disabled cards cannot be started. The starting
 questionnaire is QSA when enabled, or enabled QSAr when the shorter version is
@@ -940,7 +944,7 @@ catalog order is used. When no questionnaire is enabled, no starting-tool card i
 shown. The Guide remains available independently of these class toggles.
 
 
-**Forma comune della conversazione (#653).** Bussola, Assistente e chat guidata
+**Forma comune della conversazione (#653).** Primi passi / Riprendi il filo, Assistente e chat guidata
 usano lo stesso guscio: la conversazione è un registro navigabile con lettore di
 schermo e un annuncio separato dice solo «sto elaborando» e poi la risposta
 finita; le bolle hanno la stessa larghezza massima (piena su telefono, 90% su
@@ -956,14 +960,14 @@ Le impostazioni della risposta stanno sempre nello stesso posto (#657): nel menu
 ordine e con le stesse etichette — **Formato** (discorsivo, per punti),
 **Lunghezza** (breve, media, lunga) e **Analisi** (livello di ragionamento) —
 prima delle opzioni audio. Ogni chat mostra solo quelle che può applicare: la
-chat guidata tutte e tre, l’Assistente formato e lunghezza, la Bussola il
+chat guidata tutte e tre, l’Assistente formato e lunghezza, la Primi passi / Riprendi il filo il
 formato. Nella riga di scrittura restano solo opzioni, campo, microfono e Invia.
 Il menu «⋮» è diviso in sezioni con titolo (#682): **Azioni** (conversazione
 vocale, «Apri un’esplorazione» nella chat guidata, opzioni della dettatura),
 **Mostra** (solo chat guidata: su telefono Percorso, Punteggi e «Per te» con il
 numero di consigli; da desktop la sola voce «Pannello», perché il pannello ha
 già le sue schede), **Risposte** (Formato, Lunghezza, Analisi e, per il docente,
-Taccuino nel contesto) e in fondo il link alla guida (chat guidata e Bussola).
+Taccuino nel contesto) e in fondo il link alla guida (chat guidata e Primi passi / Riprendi il filo).
 Una sezione senza voci non compare. Ogni impostazione mostra il valore
 corrente; il tocco apre un sottolivello con le scelte in elenco: «‹» o Esc
 tornano al menu principale con il fuoco sulla voce appena usata, un secondo
@@ -993,17 +997,17 @@ microfono e Invia, tutti quadrati da 44 px con gli stessi angoli;
 nella chat delle idee la graffetta degli allegati ha la stessa misura. Formato
 e lunghezza della risposta dell’Assistente stanno nelle opzioni, come nella
 chat guidata. I suggerimenti rapidi sono un elenco richiudibile sopra il campo
-(«Domande suggerite» in Bussola e Assistente, le domande della fase nella chat
+(«Domande suggerite» in Primi passi / Riprendi il filo e Assistente, le domande della fase nella chat
 guidata): un suggerimento si aggiunge a ciò che si sta scrivendo, senza
 cancellarlo. Nell’Assistente l’elenco mostra le domande dell’argomento scelto
 e prende il posto del vecchio pulsante «?», che ne proponeva una alla volta.
-La Bussola non ha «Ferma la risposta» perché riceve la risposta intera, non
+La Primi passi / Riprendi il filo non ha «Ferma la risposta» perché riceve la risposta intera, non
 in streaming.
 Attesa e azioni sono uguali nelle tre chat (#658): «sto pensando» sono gli stessi
 tre puntini con testo, sia in coda alla conversazione sia dentro la risposta che
 deve ancora arrivare. Sotto ogni risposta finita, fuori dalla bolla, c’è la riga
 «Azioni del messaggio» con pulsanti da 44 px che vanno a capo su telefono:
-**Diagramma** (in Bussola e Assistente il disegno resta finché la pagina è
+**Diagramma** (in Primi passi / Riprendi il filo e Assistente il disegno resta finché la pagina è
 aperta; solo nella chat guidata viene salvato con la sessione), **Ascolta** e,
 quando la risposta lo consente (chat guidata e Assistente), **pollice su/giù**
 con lo stato premuto indicato; nell’Assistente il voto è unico e mostra
@@ -1016,7 +1020,7 @@ resta in quell’intestazione. La scrittura usa il fondale standard della chat (
 superiore su `surface`) e resta ancorata al fondo su telefono. Durante lo streaming il
 trascritto segue il fondo solo se chi legge è già in fondo: risalendo a rileggere non
 viene riportato giù. Le etichette condivise «sto pensando» e «Domande suggerite»
-arrivano dalle chiavi `chat.*`, non più da Bussola o chat guidata.
+arrivano dalle chiavi `chat.*`, non più da Primi passi / Riprendi il filo o chat guidata.
 Lo standard completo per chi crea o modifica una chat (componenti condivisi, layout,
 Markdown, composer, impostazioni, audio, checklist) è in
 `docs/operations/chat-ux-standard.md` (#660).
@@ -1042,7 +1046,7 @@ estrarre i punteggi e non ne viene conservata una copia. Le sessioni salvate con
 OpenCode si riaprono come chat libera. Tra le domande suggerite dell’Assistente quella
 sull’esperienza OpenCode è sostituita da una sul formato delle risposte della chat.
 
-**Bolle e azioni delle chat (dicembre 2026).** Le chat guidata, libera, Bussola e
+**Bolle e azioni delle chat (dicembre 2026).** Le chat guidata, libera, Primi passi / Riprendi il filo e
 Assistente usano la stessa bolla: un unico padding responsive e un solo bordo,
 senza il secondo riquadro attorno al testo Markdown. La chat libera ha un
 benvenuto al primo ingresso, il trascritto annunciato con il titolo della
@@ -1065,14 +1069,14 @@ parla di passi o fasi, usa profilo e punteggi come contesto e propone strategie
 o letture solo quando lo studente le chiede o servono alla domanda. Il formato
 scelto in chat resta valido.
 
-Le pagine `/bussola` e `/assistente`, con il selettore del taccuino nel contesto,
+Le pagine `/filo` e `/assistente`, con il selettore del taccuino nel contesto,
 il profilo studente di prova, il richiamo all’abbonamento ChatGPT e il campo del
 diagramma, usano i token semantici e le primitive `Card`, `PageHeader` e
 `Callout` (audit UI 2026-10-30, zona 2): spaziature su griglia di 8, due soli
 pesi, niente maiuscolo né cerchi decorativi, controlli alti almeno 44px. Testi,
 passi e comportamento non cambiano.
 
-- **Bussola** (`/bussola`): conversazione per orientarsi fra gli strumenti.
+- **Primi passi / Riprendi il filo** (`/filo`, già «Bussola»): conversazione per orientarsi fra gli strumenti.
   Ascolta ciò che lo studente vuole affrontare e consiglia da quale strumento
   partire, aiutando a valutare tempi e impegno. Non somministra questionari, non
   produce punteggi e non fa diagnosi, non svolge al proprio interno le altre
@@ -1388,7 +1392,7 @@ Nei percorsi a intervista qualitativa (QPCC, QAP, Savickas, Evento Significativo
 
 **Avvisi sui prompt (controllo statico, novembre 2026).** In Amministrazione, accanto ad «Allinea prompt di fabbrica», il pulsante «Avvisi sui prompt» mostra un contatore e, aperto, l'elenco degli avvisi: gravità, prompt, dove succede (strumento, passo e momento del turno), le due frasi in conflitto affiancate e una correzione suggerita. Il controllo ricostruisce la richiesta di ogni passo dei percorsi guidati (ingresso, risposta dello studente, richiesta di un consiglio), del percorso essenziale e della chat libera con la stessa anteprima della richiesta, senza chiamare il modello. Segnala regole in conflitto nello stesso turno (domande per risposta, formato, lingua, strategie, segnale di fine passo), prompt che non arrivano (chiavi non registrate, prompt vuoti, passi senza istruzioni, testi diversi da quelli di fabbrica senza essere personalizzati) e riferimenti sbagliati (segnaposto non sostituiti, codici di fattore o passi sconosciuti, numeri di passi diversi dal percorso). Gira all'avvio e su richiesta, e i risultati restano salvati finché i testi non cambiano. Dopo il salvataggio di un prompt compaiono gli avvisi nuovi per quel prompt. Il controllo **non blocca mai** il salvataggio e gli avvisi non compaiono a studenti e docenti. Ogni prompt è dichiarato nel registro del codice (`backend/prompt_registry.py`) con la funzione che lo legge e le regole che impone.
 
-**Proprietà dei prompt nel database e storico delle versioni (#775, novembre 2026).** Il database è l’unica fonte usata dall’applicazione a runtime (incluse chat guidate, chat libera, direttive, Assistente e Bussola); i testi di fabbrica fanno soltanto da seed per le nuove installazioni o righe mancanti. Ogni versione salvata (modifica amministrativa, aggiornamento di fabbrica, ripristino) resta nello storico append-only con autore, data e origine ed è ripristinabile direttamente dentro *Amministrazione › Salute dei prompt* (nella scheda del prompt e nel confronto). Ogni prompt mostra il proprio stato rispetto alla fabbrica — **Uguale alla fabbrica**, **Personalizzato qui**, **Aggiornamento di fabbrica da rivedere** — nella scheda, nel confronto, nei passi della mappa e nella sezione espandibile «Stato dei prompt» che raccoglie tutti i prompt salvati con filtri e ricerca. L’azione multipla **«Allinea prompt di fabbrica»** vive dentro «Salute dei prompt» (non esiste più un secondo controllo separato nella scheda Configurazione): mostra le differenze e lo stato di tutti i prompt che differiscono dalla fabbrica, permette di selezionarne alcuni o tutti e applicarli; i prompt personalizzati sono in un elenco separato, non selezionati in automatico, e richiedono scelta esplicita. La sovrascrittura forzata e silenziosa è rimossa; ogni modifica applicata entra nello storico ed è ripristinabile.
+**Proprietà dei prompt nel database e storico delle versioni (#775, novembre 2026).** Il database è l’unica fonte usata dall’applicazione a runtime (incluse chat guidate, chat libera, direttive, Assistente e Primi passi / Riprendi il filo); i testi di fabbrica fanno soltanto da seed per le nuove installazioni o righe mancanti. Ogni versione salvata (modifica amministrativa, aggiornamento di fabbrica, ripristino) resta nello storico append-only con autore, data e origine ed è ripristinabile direttamente dentro *Amministrazione › Salute dei prompt* (nella scheda del prompt e nel confronto). Ogni prompt mostra il proprio stato rispetto alla fabbrica — **Uguale alla fabbrica**, **Personalizzato qui**, **Aggiornamento di fabbrica da rivedere** — nella scheda, nel confronto, nei passi della mappa e nella sezione espandibile «Stato dei prompt» che raccoglie tutti i prompt salvati con filtri e ricerca. L’azione multipla **«Allinea prompt di fabbrica»** vive dentro «Salute dei prompt» (non esiste più un secondo controllo separato nella scheda Configurazione): mostra le differenze e lo stato di tutti i prompt che differiscono dalla fabbrica, permette di selezionarne alcuni o tutti e applicarli; i prompt personalizzati sono in un elenco separato, non selezionati in automatico, e richiedono scelta esplicita. La sovrascrittura forzata e silenziosa è rimossa; ogni modifica applicata entra nello storico ed è ripristinabile.
 
 **Salute dei prompt (pagina e confronto, novembre 2026).** In Amministrazione la scheda «Salute dei prompt» parte dai **problemi da esaminare**, con un conteggio unico dei controlli statici e del modello e filtri per tutti i problemi, quelli che coinvolgono il codice o quelli limitati ai prompt salvati. Ogni problema si apre singolarmente: mostra le frasi coinvolte affiancate, i nomi leggibili di percorso e passo, l’origine di ciascuna frase e la correzione suggerita. Un prompt ancora uguale alla fabbrica resta modificabile nell’istanza e viene distinto dalle istruzioni generate dal codice. Le due strade sono **«Esamina e correggi il prompt»**, che apre il confronto sulle frasi da rivedere (si confrontano due o tre prompt, aggiunti da un menù a tendina raggruppato in passi guidati, impostazioni e codice, senza scrivere identificativi), e **«Prepara un intervento nel codice»**, con un riepilogo da leggere e copiare per un agente di sviluppo: identificativo del problema, citazioni esatte, turno e riferimenti del registro alle funzioni e ai testi di fabbrica. La copia non invia né pubblica nulla; se gli appunti non sono disponibili, il testo resta selezionabile. Le frasi generate dal codice portano il badge «Codice dell’applicazione» e, sotto la citazione, il file e la riga dei sorgenti installati, la costante o funzione che contiene il testo e le funzioni che lo usano; per i testi Markdown di fabbrica anche il punto in cui vengono caricati. I riferimenti compaiono anche sui risultati già salvati e nel riepilogo copiabile, senza nuove chiamate al modello. Se la stessa frase compare in più punti sono elencati tutti; se non si trova in nessun sorgente l’origine resta dichiarata sconosciuta e non viene inventato un file. Il collegamento apre il file sul ramo principale del repository, che può differire dalla versione installata. Quando una frase segnalata dal modello compare in più prompt salvati (un blocco condiviso), sotto la citazione l’elenco «Compare anche in» indica tutti gli altri, così si corregge il prompt giusto. Ogni problema ha un **numero univoco** («Problema n. 12»), riportato anche nel riepilogo copiabile, e la sezione «Storico dei problemi» elenca tutti quelli trovati, anche quelli non più rilevati, con data della prima e dell’ultima rilevazione, origine (controllo statico o modello) e stato. Il numero non viene mai riusato: un problema che ricompare riprende il suo. Un problema risulta non più rilevato quando un controllo completo della sua origine non lo riporta più. I controlli, la mappa e i turni seguono il percorso reale: i passi ritirati degli Obiettivi ancora con il testo di fabbrica, nascosti nella chat, non vengono contati né controllati. Anche una contraddizione con entrambe le frasi generate dal codice viene mostrata, senza offrire un editor per istruzioni non modificabili qui; le evidenze del modello relative al codice sono rilette solo se la richiesta corrisponde ancora a quella controllata, senza chiamare il modello.
 
@@ -1398,7 +1402,7 @@ La **mappa percorsi e passi**, il **controllo con un modello** e l’**uso reale
 
 **Controllo con un modello e «Proponi correzione» (novembre 2026).** Nella pagina «Salute dei prompt» il riquadro «Controllo con un modello» fa scegliere al proprietario fornitore e modello da un menu a tendina con i modelli disponibili tramite le API configurate (la stessa ricerca degli altri selettori di modello). Non c'è un modello predefinito: finché non se ne sceglie uno il controllo è spento e non parte nessuna chiamata. Il modello legge le richieste complete dei turni in cui entra un prompt e segnala le contraddizioni di significato con le frasi esatte, che compaiono fra gli avvisi e in rosso nel confronto come gli altri. Parte da solo quando si salva o si ripristina un prompt (solo per i turni di quel prompt, in background) e quando lo si chiede con «Controlla con il modello»; mai all'avvio. «Stima» mostra quante richieste distinte ci sono, quante sono già controllate, quante chiamate servono (al massimo 20 per esecuzione: si riesegue per continuare), i token e, se il modello è a listino, il costo. I risultati restano in memoria per testo della richiesta e modello: un turno che non cambia non viene richiesto due volte, e un avviso sparisce quando una delle due frasi viene cambiata. «Proponi correzione», su un avviso o nel confronto, chiede al modello di riscrivere solo le frasi in conflitto: la proposta compare come differenze nel pannello del prompt; «Accetta nella bozza» la mette nel testo da salvare, «Scarta» la ignora. Solo avvisi: nulla blocca un salvataggio e nulla viene salvato senza il proprietario. Oltre ai fornitori API si può scegliere **ChatGPT (abbonamento personale)**: usa il modello già attivo nel proprio collegamento ChatGPT, vale solo per l’account di chi lo sceglie (non cambia la scelta API dell’installazione né quella degli altri amministratori) e consuma la quota del piano, quindi la stima non mostra un costo. Se il collegamento non è attivo il controllo non parte e non ripiega su un’API; i controlli in background dopo un salvataggio usano la scelta di chi ha salvato.
 
-**Uso reale dei prompt (novembre 2026).** Ogni turno di chat (percorso guidato, chat libera, Telegram, Assistente, Bussola) registra quali prompt del registro sono stati assemblati: solo la chiave e un'impronta del testo, mai il testo del prompt, la conversazione o chi ha scritto. La risposta finale, prima di essere salvata, passa per controlli leggeri senza chiamare il modello: JSON o ragionamento rimasti visibili, più domande di quante ne preveda il passo, strategie dove le regole non le prevedono, lingua diversa da quella scelta, marcatore di fine passo mancante in una risposta di chiusura. Si conserva solo l'esito. I dati restano 90 giorni (modificabile dall'installazione). Nella pagina «Salute dei prompt» la sezione «Uso reale dei prompt» mostra, per 7, 30 o 90 giorni, i difetti per prompt e per passo con l'andamento rispetto al periodo precedente, i prompt attesi che nessun turno ha usato e l'ultimo uso di ogni prompt. Sono solo avvisi, visibili solo in Amministrazione.
+**Uso reale dei prompt (novembre 2026).** Ogni turno di chat (percorso guidato, chat libera, Telegram, Assistente, Primi passi / Riprendi il filo) registra quali prompt del registro sono stati assemblati: solo la chiave e un'impronta del testo, mai il testo del prompt, la conversazione o chi ha scritto. La risposta finale, prima di essere salvata, passa per controlli leggeri senza chiamare il modello: JSON o ragionamento rimasti visibili, più domande di quante ne preveda il passo, strategie dove le regole non le prevedono, lingua diversa da quella scelta, marcatore di fine passo mancante in una risposta di chiusura. Si conserva solo l'esito. I dati restano 90 giorni (modificabile dall'installazione). Nella pagina «Salute dei prompt» la sezione «Uso reale dei prompt» mostra, per 7, 30 o 90 giorni, i difetti per prompt e per passo con l'andamento rispetto al periodo precedente, i prompt attesi che nessun turno ha usato e l'ultimo uso di ogni prompt. Sono solo avvisi, visibili solo in Amministrazione.
 Il budget numerico rigido di turni («at most two follow-ups», «two or three questions in total») è
 stato sostituito da un criterio qualitativo di comprensione orientato all'agire con tetto di sicurezza
 a circa cinque scambi: il chatbot resta nell'area finché lo studente la sviluppa, esplorando cosa fa,
@@ -1628,9 +1632,9 @@ taccuini.
 Con «prova» il docente sceglie sotto il selettore uno dei suoi **Profili studenti di prova**
 (studenti immaginari creati in `/docente/taccuini-prova`) e vive la chat guidata dal
 lato dello studente per allenarsi a guidarla prima delle sessioni reali. Vale per tutti
-gli strumenti guidati e per la Bussola, dove le Opzioni offrono solo «predefinito» e
+gli strumenti guidati e per la Primi passi / Riprendi il filo, dove le Opzioni offrono solo «predefinito» e
 «prova». Il contesto riceve il taccuino simulato al posto dei dati del docente
-(taccuino, portfolio, obiettivi, lettura, classi; nella Bussola anche compilazioni e
+(taccuino, portfolio, obiettivi, lettura, classi; nella Primi passi / Riprendi il filo anche compilazioni e
 sessioni) e un’istruzione separata, nella lingua dell’interfaccia, che dice al
 modello che lo studente è simulato e che si tratta dell’allenamento del docente;
 l’istruzione precisa anche che il modello resta sempre il counselor e non scrive mai
@@ -1755,7 +1759,7 @@ Anche la modifica di un profilo QPCC richiede i dieci fattori canonici con stani
 intere 1–9: profili legacy, incompleti o misti vengono rifiutati senza salvare.
 Al termine della chat guidata (sia reale sia su profilo studente di prova), la schermata finale di completamento è lineare e priva di scelte dispersive: mostra l’avvenuto completamento con il riepilogo testuale della sintesi emersa e offre due sole azioni chiare: il download diretto del report PDF completo (che scarica il documento e riporta alla pagina principale) e il pulsante per tornare direttamente alla pagina principale, azzerando le selezioni di sessione ed evitando schermate o bivi intermedi. Per le sessioni di prova, la schermata e il download del PDF restano riservati al docente proprietario o all’amministratore, senza registrare compilazioni reali degli studenti.
 
-Durante le attese prolungate, chat guidate, Bussola, Assistente e lettura
+Durante le attese prolungate, chat guidate, Primi passi / Riprendi il filo, Assistente e lettura
 vocale mantengono attivo il collegamento con un segnale ogni 15 secondi di silenzio.
 Il segnale non aggiunge testo o audio e non indica che la risposta sia completa.
 Questo evita il taglio per inattività osservato sul tunnel di prova mentre
@@ -1770,7 +1774,7 @@ un'apertura riconoscibile, la nuova risposta sostituisce quella parziale:
 il testo non viene accodato due volte, anche se il modello cambia poi alcune
 frasi. Nel frattempo resta visibile il testo ricevuto. Una semplice eco senza
 avanzamento rimane recuperabile e non viene salvata come risposta completata.
-Il comportamento è condiviso da chat guidate, Bussola e Assistente. Lo storico già salvato non
+Il comportamento è condiviso da chat guidate, Primi passi / Riprendi il filo e Assistente. Lo storico già salvato non
 viene riscritto. Casi verificati e limiti della guardia sono descritti in
 `docs/operations/chat-continuation-duplicates.md` (#425).
 Durante la generazione, i blocchi di ragionamento riconoscibili (tag `<think>`, `<thinking>`, `<sto_pensando>`, `<analysis>` o `<reasoning>` e i delimitatori `[THINK]…[/THINK]` e `◁think▷…◁/think▷`, inclusi tag aperti o chiusure orfane) vengono separati dalla risposta. Quando il ragionamento è disattivato, la risposta viene trattenuta fino alla fine per filtrarla prima di mostrarla: può quindi apparire tutta insieme. Il testo privo di segnali riconoscibili non è distinguibile con certezza dalla risposta del modello. Se una risposta risulta vuota, composta da soli spazi o svuotata dalla rimozione del reasoning (oppure in caso di errore vuoto del provider), il sistema evita errori 500/502 o messaggi vuoti e invia un fallback gentile e riflessivo, contestualizzato al passo corrente della chat guidata e nella lingua dell’utente (italiano, inglese, spagnolo, francese, tedesco, svedese), differenziato tra introduzione del tema all'ingresso dello step (o benvenuto nel Patto di Collaborazione) e prosecuzione della riflessione nei turni successivi. I contratti di dialogo escludono cliché terapeutici e meta-disclaimer ripetitivi (come "è un'ipotesi e non una verità", "senza giudizio", "non è un difetto"), affidando la natura non diagnostica al patto iniziale e la formulazione delle ipotesi alla modalità epistemica e alla curiosità fenomenologica naturale.
@@ -1779,7 +1783,7 @@ Nell'introduzione e nel primo step di ogni percorso il counselor riceve il catal
 Le risposte possono essere ascoltate; i controlli dei messaggi offrono diagrammi
 e feedback quando disponibili. Il diagramma di un messaggio appartiene a quel messaggio: ogni nuova risposta ha il suo, mai quello del turno precedente. Dopo il disegno il campo diventa una correzione: si scrive cosa cambiare e l'ultimo diagramma viene rivisto; lasciandolo vuoto si rifà da capo (#661). Ogni nuovo diagramma, corretto o rifatto, si aggiunge sotto i precedenti dello stesso messaggio: nessun disegno già fatto sparisce, né durante la conversazione né dopo una ricarica o nel PDF. Nei diagrammi gli archi che indicano un ostacolo sono rossi e tutti gli altri verdi (stessa palette in web, PDF e Telegram, temi chiaro e scuro); tratteggio, punta a T e legenda li distinguono anche senza il colore. Il disegno richiede il programma Graphviz: su un'installazione che non lo ha (per esempio un'app desktop senza Graphviz) il riquadro lo dice chiaramente, senza «Riprova», e riporta comunque le relazioni in testo; `GET /api/capabilities` indica se i diagrammi sono disponibili. Il lettore nel menu di navigazione legge il testo visibile,
 con impostazioni di voce e motore (Edge TTS online con filtro PII deterministico obbligatorio oppure Piper su host locale fidato, con dodici voci ONNX incorporate, attivo anche nella configurazione portatile); la correzione della pronuncia è visibile solo
-all’amministratore. Chat guidata, Bussola e Assistente accettano
+all’amministratore. Chat guidata, Primi passi / Riprendi il filo e Assistente accettano
 registrazione del microfono o file audio: la trascrizione è da controllare, salvo
 invio immediato scelto esplicitamente. In conversazione vocale si avvia e si ferma
 la registrazione; il microfono non riparte da solo. Nella chat guidata, quando il turno
@@ -1921,7 +1925,7 @@ se non confermata, controllare anche le connessioni nelle impostazioni ChatGPT.
 La registrazione resta disponibile per ricollegare lo stesso account. Dopo
 averlo scollegato, **Collega un altro account ChatGPT** azzera la registrazione.
 
-La modalità copre chat native, Bussola, sintesi e strumenti testuali che usano
+La modalità copre chat native, Primi passi / Riprendi il filo, sintesi e strumenti testuali che usano
 il servizio AI autenticato. RAG ed
 OCR continuano a usare i servizi dell’installazione. OpenAI elabora i messaggi:
 `store: false` non garantisce assenza di conservazione presso il fornitore;
@@ -1965,7 +1969,7 @@ nasconde il filtro senza cancellare i contenuti o i collegamenti; ripristinarla
 rende nuovamente disponibili le associazioni. Queste funzioni sono state distribuite in produzione il 23 settembre 2026.
 
 L’Area studente (`/profilo`) è l’unico posto del catalogo: mostra **Attività e
-percorsi** dopo gli eventuali piani di classe. Qui trovi Bussola, consigli,
+percorsi** dopo gli eventuali piani di classe. Qui trovi Primi passi / Riprendi il filo, consigli,
 gli strumenti in due sezioni («Analisi questionari», «Percorsi guidati») come
 elenco piatto, e gli strumenti in preparazione. Il catalogo segue la vista di
 classe; ogni voce apre la pagina dello strumento, dove stanno l’avvio con
@@ -2269,7 +2273,7 @@ usano dati fittizi. La scelta vale anche per API personali e ChatGPT; si applica
 alle nuove richieste su tutti i processi senza riavvio. Nessun cambio automatico
 quando si apre la pagina. Il ricercatore non può modificare questa protezione.
 
-La scelta vale per chat, Bussola, Assistente, studio da PDF, analisi combinata,
+La scelta vale per chat, Primi passi / Riprendi il filo, Assistente, studio da PDF, analisi combinata,
 sintesi PDF dei risultati, Tavolo e diagrammi, secondo le associazioni salvate. Il filtro dei dati per provider esterni resta applicato. I servizi
 locali, la voce, i benchmark e il terminale tecnico mantengono la configurazione
 di sistema. Sono ammessi i provider esterni supportati, senza URL arbitrari.
@@ -2569,7 +2573,7 @@ studio, Evento professionale, Obiettivo di studio, Idea; quelli integrati senza 
 catalogo sono sempre disponibili, anche per gli studenti delle classi, e il passo si
 completa da solo alla fine della chat; chat e incontri sono passi separati e autonomi, senza abbinamento o prerequisiti; salvare come modello un piano operativo con incontri non è ancora possibile), svolgere un’attività (assegnazione), usare uno strumento (solo
 strumenti personali: Tavolo, obiettivi, azioni, linea del tempo, Portfolio, flashcard,
-carte, confronto, Bussola, assistente), partecipare a un incontro (incontri della classe o
+carte, confronto, Primi passi / Riprendi il filo, assistente), partecipare a un incontro (incontri della classe o
 del gruppo: argomento, data e ora, durata, in presenza con luogo oppure online con link;
 il docente li crea, li sposta e li annulla da qui, vede quante presenze sono state segnate
 (dall’inizio dell’incontro); un incontro può anche essere **individuale, a fasce
@@ -2676,7 +2680,7 @@ The **Overview** tab (`ClassOverviewTab`, Issue #276) serves as the central oper
 5. **Class Status & Actions**: active/archived toggle (`PUT /api/admin/groups/{id}` with `is_active`) and secure class deletion (`DELETE /api/admin/groups/{id}`) with modal confirmation dialog and prevention of deletion if linked to administration plans.
 **Tools & counselors** lets owners, co-teachers and administrators
 choose student questionnaires, guided chats (including dynamic instruments),
-personal tools, Compass, Assistant and the class forum. Tra le chat guidate ci sono
+personal tools, First steps / Pick up the thread, Assistant and the class forum. Tra le chat guidate ci sono
 anche i percorsi guidati integrati (Intervista Savickas, Idea, Evento significativo
 di studio e professionale, Il mio obiettivo di apprendimento) anche senza una riga
 strumento: attivi di default, se il docente li spegne spariscono dall’elenco dello
@@ -2753,7 +2757,7 @@ student sections, including the class forum guide (#107). Teacher section 2
 covers the class page, Tools & counselors, access, defaults, locks and history;
 its administrator-only subsection covers all classes and lock/unlock controls.
 Student sections 4 and 5 explain missing counselors and tools, and section 1
-retains Compass/Assistant guidance. Genuine UI screenshots use synthetic,
+retains First steps / Pick up the thread/Assistant guidance. Genuine UI screenshots use synthetic,
 read-only API fixtures in Italian, English, Spanish, French, German and Swedish
 (`frontend/public/guide/{it,en,es,fr,de,sv}/`). Regenerate the eight affected
 screens per language with `GUIDE_SCREENS=class-settings` and
@@ -2816,7 +2820,7 @@ the 6 platform languages.
 
 **Operational plans publishing and student view (P2, #97).** Teachers can publish plans via a sticky `[Publish]` button on `/docente/classi/{id}` (calling `POST /teacher/paths/{path_id}/publish`), which sets status to `published` and marks `published_at` on first publication. Teachers can also archive and restore plans. Students enrolled in active classes view published plans at `/profilo/piani-operativi` (accessible from the first group «Conoscermi e riflettere» in the student area, `/profilo`). The layout strictly follows identity guidelines: ochre is used only for the current step's play icon and `Button variant="accent"` for `[Inizia]` (the current step container and badge are petrol), with petrol for primary structure and slate for neutrals. Each published plan card displays class name, title, description, and overall progress count and progress bar (`done of total done`). Each available step can be opened independently, including in historical strict plans. Steps whose tool is disabled for the student's class are displayed as unavailable and excluded from both total and done counts. For tools without automatic detection, students can mark and unmark steps as completed (`POST / DELETE /user/paths/{path_id}/steps/{step_id}/done`). Attempts to self-mark unavailable or auto-detect tools are rejected with HTTP 422. Progress resolution guarantees teacher precedence over student self-marks. Non-members receive HTTP 403 without existence oracles. All interfaces and notices are fully translated into the 6 platform languages.
 
-**Automatic step completion (P3, #98).** Step completion is computed on read (`GET /user/paths`), never stored, from evidence the student created at or after the plan's `published_at`: a questionnaire result of that type for scored instruments (`tool_category=assessment`); a completed Bussola session (`completed_at`); a saved Tavolo (`saved_at`); a new personal goal; a completed pQBL learning session (`pqbl_session_completed` log); an Idea map revision with a branch to work on (the `idea_map` focus rule); and, for guided chats (Savickas, Evento, Obiettivo di studio, dynamic guided instruments), a new server-side `guided_chat_completed` log written when a `/chat` or `/chat/stream` turn on the instrument's last guided step completes, or when the chat reaches its conclusion (`/memory/event` with phase `conclusion`, also after jumping there from the phase index) once the student has had at least one turn in that session. The marker is written once per session, instrument and student: further turns or a resumed session add nothing, and admin preview turns write none. Evidence created before `published_at` is ignored. The state of each step follows teacher mark > student mark > automatic evidence > not done; automatic completions show «rilevato automaticamente» (6 languages). Each available step counts independently of earlier steps. Unavailable steps stay excluded from completion ratios.
+**Automatic step completion (P3, #98).** Step completion is computed on read (`GET /user/paths`), never stored, from evidence the student created at or after the plan's `published_at`: a questionnaire result of that type for scored instruments (`tool_category=assessment`); a completed Primi passi / Riprendi il filo session (`completed_at`); a saved Tavolo (`saved_at`); a new personal goal; a completed pQBL learning session (`pqbl_session_completed` log); an Idea map revision with a branch to work on (the `idea_map` focus rule); and, for guided chats (Savickas, Evento, Obiettivo di studio, dynamic guided instruments), a new server-side `guided_chat_completed` log written when a `/chat` or `/chat/stream` turn on the instrument's last guided step completes, or when the chat reaches its conclusion (`/memory/event` with phase `conclusion`, also after jumping there from the phase index) once the student has had at least one turn in that session. The marker is written once per session, instrument and student: further turns or a resumed session add nothing, and admin preview turns write none. Evidence created before `published_at` is ignored. The state of each step follows teacher mark > student mark > automatic evidence > not done; automatic completions show «rilevato automaticamente» (6 languages). Each available step counts independently of earlier steps. Unavailable steps stay excluded from completion ratios.
 
 **Teacher progress view and overrides (P4, #99).** Once an operational plan is published, the plan editor in the **Operational plans** tab shows a **Progressi** section: a students × steps matrix (`GET /teacher/paths/{path_id}/progress`, owner, co-teachers and admins; drafts get 422). Only current members of the class are listed: students who left keep their marks but disappear from the matrix. Each cell shows a check icon (done) or `·` (not done) followed by the source — `a` automatic, `s` student, `t` teacher — or `—` (tool no longer available, excluded from the counts). Each row ends with the student's done count and a footer row gives the done count per step. Filters: all, late (an available step past its due date and not done) and not started (nothing done yet). Cells are buttons, so the matrix works with the keyboard; on phones it becomes a per-student list with an expandable row. Selecting a cell opens a panel where the teacher can **mark done**, **mark not done** (optional reason, up to 500 characters) or **clear the teacher mark** (`PUT /teacher/paths/{path_id}/steps/{step_id}/progress/{username}` with `state` `done`, `not_done` or `clear`). The mark is stored with author and time and wins over the student's mark and the automatic evidence, in the teacher matrix and in the student's own view (which shows «fonte: docente»); clearing it falls back to the student mark, then to automatic evidence. Teacher marks apply independently of the step’s display position. Steps whose tool is unavailable accept only `clear` (422 otherwise); unknown students or steps outside the plan get 404. All labels exist in the 6 platform languages.
 
@@ -3022,7 +3026,7 @@ counselors. A suspended session whose counselor is no longer available resumes
 with the class default, or with the account counselor if that one is
 available, and a notice says so; otherwise the student chooses a counselor and
 then returns to the session. Teachers, researchers and administrators are never
-filtered. Compass and Assistant follow the selected counselor; their own class
+filtered. First steps / Pick up the thread and Assistant follow the selected counselor; their own class
 toggles arrive with #92.
 
 **Class forum guide (F6, #107).** The public guide (`/guide`) now offers the
@@ -3067,7 +3071,7 @@ punti di forza e di debolezza, note), su una sola colonna. Ogni profilo studente
 può essere associato a una o più classi gestite o condivise con il docente: nella
 chat simulata entra il contesto di quelle classi solo dove il docente ha attivato la
 condivisione con gli studenti, esattamente come per uno studente iscritto (mai in Idea
-e nella Bussola); la pagina segnala le classi non condivise. Le classi sono
+e nella Primi passi / Riprendi il filo); la pagina segnala le classi non condivise. Le classi sono
 riverificate a ogni turno: una classe disattivata o una condivisione revocata esce
 dal contesto.
 
@@ -3081,7 +3085,7 @@ metodo di inserimento il docente sceglie lo studente simulato (stessa scelta del
 Opzioni) e trova i profili del suo repertorio accanto ai propri risultati salvati. I
 profili del repertorio non entrano mai nelle Compilazioni, nei confronti tra i profili
 del docente né nei dati di ricerca; in prova il confronto tra compilazioni usa il
-repertorio dello studente simulato e la Bussola conosce gli strumenti che ha già
+repertorio dello studente simulato e la Primi passi / Riprendi il filo conosce gli strumenti che ha già
 «compilato» (tipo e data, senza punteggi). I profili si creano e modificano con
 salvataggio esplicito: i comandi Salva e Annulla sono presenti in testa e in coda
 all'editor nelle sei lingue ufficiali, con conferma prima di scartare modifiche non
@@ -3884,7 +3888,7 @@ code and the class password, which the external step shows masked behind
 
 A `questionnaire_administration` step is distinct from a legacy `tool` step.
 One canonical table in `backend/questionnaire_sources.py` — mirrored by
-`frontend/src/lib/questionnaire-sources.ts` — feeds both the Compass prompt and
+`frontend/src/lib/questionnaire-sources.ts` — feeds both the First steps / Pick up the thread prompt and
 the launch response. The launch response opens the exact questionnaire chosen in
 the administration (for example `/QSAr/`, never the site home) and shows the external site's own
 labels, **Codice istituto/ente** and **Password di accesso**, both from the
@@ -4230,7 +4234,7 @@ modifica ai dati né alla Guida interfaccia.
 
 ### Chat e percorso guidato sul look piatto (#962)
 
-La presentazione iniziale elenca Bussola, Analisi questionari, Percorsi guidati e
+La presentazione iniziale elenca Primi passi / Riprendi il filo, Analisi questionari, Percorsi guidati e
 Area personale come voci piatte con immagine, titolo e descrizione, come le home
 delle aree: l'intera voce è il comando, senza riquadri né il link «Apri…» separato.
 Nell'inserimento dei punteggi ogni fattore è una riga con filetto e i gruppi hanno
@@ -4394,14 +4398,14 @@ Il modello locale `inkling-2-mini` (Ollama), che dal 29/11/2026 sostituisce
 riserva spazio alla risposta visibile anche quando il pensiero è spento, così la
 risposta non arriva vuota.
 
-### Guida funzionalità a estratti per Bussola e Assistente
+### Guida funzionalità a estratti per Primi passi / Riprendi il filo e Assistente
 
-La Bussola e l'Assistente (base `counselorbot`) non inviano più al modello
+La Primi passi / Riprendi il filo e l'Assistente (base `counselorbot`) non inviano più al modello
 l'intera guida delle funzionalità, ormai troppo grande per i modelli locali
 (circa 125.000 token stimati contro un tetto di 10.000): ogni richiesta riceve
 solo le sezioni più pertinenti alla domanda e agli ultimi messaggi dello
 studente, entro circa 2.500 token. Se nessuna sezione corrisponde, si usa
-l'apertura di «Bussola, Assistente e Guida». Gli estratti stanno in un blocco
+l'apertura di «Primi passi / Riprendi il filo, Assistente e Guida». Gli estratti stanno in un blocco
 `[PLATFORM REFERENCE]` delle istruzioni; quando nemmeno l'estratto entra nel
 contesto del modello, il blocco viene tolto per intero prima dello storico,
 mentre il contesto della piattaforma configurato resta. Nell'Assistente la

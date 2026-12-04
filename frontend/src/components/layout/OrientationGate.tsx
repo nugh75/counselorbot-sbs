@@ -59,7 +59,7 @@ export function OrientationGate({ children }: { children: React.ReactNode }) {
                 }
                 const destination = `${window.location.pathname}${window.location.search}`;
                 active = false;
-                router.replace(`/bussola?next=${encodeURIComponent(destination)}`);
+                router.replace(`/filo?next=${encodeURIComponent(destination)}`);
             } catch {
                 // Un errore di rete non deve trasformarsi in un blocco senza
                 // uscita: si passa, e si riprova al cambio rotta successivo.

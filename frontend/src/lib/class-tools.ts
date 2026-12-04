@@ -31,7 +31,7 @@ const PERSONAL_TOOL_HREFS: Record<ClassPersonalToolKey, string> = {
     flashcards: '/profilo/flashcard',
     cards: '/profilo/carte',
     comparison: '/profilo/confronto',
-    bussola: '/bussola',
+    bussola: '/filo',
     assistant: '/assistente',
 };
 

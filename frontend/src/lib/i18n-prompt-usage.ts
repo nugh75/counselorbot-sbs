@@ -42,7 +42,7 @@ export const PROMPT_USAGE_DICTS: Record<Lang, Record<string, string>> = {
         'admin.promptUsage.surface.telegram': 'Telegram',
         'admin.promptUsage.surface.free_chat': 'Chat libera',
         'admin.promptUsage.surface.assistant': 'Assistente',
-        'admin.promptUsage.surface.bussola': 'Bussola',
+        'admin.promptUsage.surface.bussola': 'Primi passi / Riprendi il filo',
     },
     en: {
         'admin.promptUsage.title': 'Real use of prompts',
@@ -83,7 +83,7 @@ export const PROMPT_USAGE_DICTS: Record<Lang, Record<string, string>> = {
         'admin.promptUsage.surface.telegram': 'Telegram',
         'admin.promptUsage.surface.free_chat': 'Free chat',
         'admin.promptUsage.surface.assistant': 'Assistant',
-        'admin.promptUsage.surface.bussola': 'Compass',
+        'admin.promptUsage.surface.bussola': 'First steps / Pick up the thread',
     },
     es: {
         'admin.promptUsage.title': 'Uso real de los prompts',
@@ -124,7 +124,7 @@ export const PROMPT_USAGE_DICTS: Record<Lang, Record<string, string>> = {
         'admin.promptUsage.surface.telegram': 'Telegram',
         'admin.promptUsage.surface.free_chat': 'Chat libre',
         'admin.promptUsage.surface.assistant': 'Asistente',
-        'admin.promptUsage.surface.bussola': 'Brújula',
+        'admin.promptUsage.surface.bussola': 'Primeros pasos / Retoma el hilo',
     },
     fr: {
         'admin.promptUsage.title': 'Usage réel des prompts',
@@ -165,7 +165,7 @@ export const PROMPT_USAGE_DICTS: Record<Lang, Record<string, string>> = {
         'admin.promptUsage.surface.telegram': 'Telegram',
         'admin.promptUsage.surface.free_chat': 'Chat libre',
         'admin.promptUsage.surface.assistant': 'Assistant',
-        'admin.promptUsage.surface.bussola': 'Boussole',
+        'admin.promptUsage.surface.bussola': 'Premiers pas / Reprends le fil',
     },
     de: {
         'admin.promptUsage.title': 'Tatsächliche Nutzung der Prompts',
@@ -206,7 +206,7 @@ export const PROMPT_USAGE_DICTS: Record<Lang, Record<string, string>> = {
         'admin.promptUsage.surface.telegram': 'Telegram',
         'admin.promptUsage.surface.free_chat': 'Freier Chat',
         'admin.promptUsage.surface.assistant': 'Assistent',
-        'admin.promptUsage.surface.bussola': 'Kompass',
+        'admin.promptUsage.surface.bussola': 'Erste Schritte / Den Faden wieder aufnehmen',
     },
     sv: {
         'admin.promptUsage.title': 'Verklig användning av prompter',
@@ -247,6 +247,6 @@ export const PROMPT_USAGE_DICTS: Record<Lang, Record<string, string>> = {
         'admin.promptUsage.surface.telegram': 'Telegram',
         'admin.promptUsage.surface.free_chat': 'Fri chatt',
         'admin.promptUsage.surface.assistant': 'Assistent',
-        'admin.promptUsage.surface.bussola': 'Kompass',
+        'admin.promptUsage.surface.bussola': 'Första stegen / Ta upp tråden',
     },
 };

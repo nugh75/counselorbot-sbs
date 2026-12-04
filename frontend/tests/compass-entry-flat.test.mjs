@@ -6,7 +6,7 @@ const read = (p) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8'
 
 test('Bussola entry is a flat EntryLink row keeping its test id', () => {
     const compass = read('components/home/CompassEntry.tsx');
-    assert.match(compass, /<EntryLink[^>]*href="\/bussola"[^>]*testId="compass-entry"/);
+    assert.match(compass, /<EntryLink[^>]*href="\/filo"[^>]*testId="compass-entry"/);
     assert.doesNotMatch(compass, /rounded-card|border|bg-surface|p-6/);
 });
 

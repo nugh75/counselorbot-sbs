@@ -1,12 +1,12 @@
 """Che cosa lo studente ha già fatto, in una forma leggibile da un prompt.
 
-Serve alla Bussola, che deve scegliere uno strumento: senza questo blocco
+Serve a Primi passi / Riprendi il filo, che deve scegliere uno strumento: senza questo blocco
 raccomandava al buio, e sapeva di un questionario già compilato solo se lo
 studente glielo scriveva. Il Libretto resta fuori di proposito — sono
 riflessioni per fattore, dettaglio che il routing non usa ed è il blocco più
 grosso della chat guidata.
 
-**I punteggi non entrano mai.** La Bussola non produce punteggi e non li
+**I punteggi non entrano mai.** Primi passi / Riprendi il filo non produce punteggi e non li
 interpreta: quello è il mestiere della chat guidata. Qui passano il fatto e la
 data, non i numeri.
 

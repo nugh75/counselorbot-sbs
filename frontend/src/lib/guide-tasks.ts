@@ -20,7 +20,7 @@ const admin: GuideAudience[] = ['admin'];
 export const GUIDE_TASKS: GuideTask[] = [
     {id: 'start', audience: student, group: 'start', href: '/?view=intro', image: 'access', related: ['counselor', 'orientation']},
     {id: 'counselor', audience: student, group: 'start', href: '/counselor', image: 'counselors', important: true, related: ['sharing', 'chat']},
-    {id: 'orientation', audience: ['student', 'teacher'], group: 'start', href: '/bussola', image: 'introduction', related: ['questionnaires']},
+    {id: 'orientation', audience: ['student', 'teacher'], group: 'start', href: '/filo', image: 'introduction', related: ['questionnaires']},
     {id: 'resume', audience: student, group: 'plans', href: '/profilo/piani-operativi', image: 'plan-attempt', related: ['repeat', 'meetings', 'forum']},
     {id: 'repeat', audience: student, group: 'plans', href: '/profilo/piani-operativi', image: 'plan-attempt', related: ['resume', 'questionnaires']},
     {id: 'meetings', audience: student, group: 'plans', href: '/profilo/piani-operativi', image: 'calendar', related: ['timeline']},

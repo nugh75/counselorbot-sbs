@@ -220,7 +220,7 @@ test('uno studente non vede la pagina dei taccuini di prova', async () => {
 test('nella Bussola il docente sceglie «Prova» e il turno porta il taccuino scelto', async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 950 } });
     const { errors, requests } = await prepare(page, { compass: true });
-    await page.goto(`${origin}/bussola`, { waitUntil: 'networkidle' });
+    await page.goto(`${origin}/filo`, { waitUntil: 'networkidle' });
     await page.locator('#bussola-composer').waitFor();
     await page.getByRole('button', { name: 'Opzioni' }).click();
     await page.getByRole('button', { name: /^Taccuino nel contesto: / }).click();
@@ -251,7 +251,7 @@ test('nella Bussola uno studente non vede la scelta e non la invia', async () =>
         compass: true,
         initStorage: { 'cb-notebook-context': 'practice', 'cb-practice-notebook-id': '1' },
     });
-    await page.goto(`${origin}/bussola`, { waitUntil: 'networkidle' });
+    await page.goto(`${origin}/filo`, { waitUntil: 'networkidle' });
     await page.locator('#bussola-composer').waitFor();
     await page.getByRole('button', { name: 'Opzioni' }).click();
     assert.equal(await page.getByRole('radiogroup', { name: 'Taccuino nel contesto' }).count(), 0);

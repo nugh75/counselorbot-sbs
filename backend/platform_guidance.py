@@ -1,4 +1,4 @@
-"""Live, versioned platform facts shared by the Assistant and Compass.
+"""Live, versioned platform facts shared by the Assistant and First steps / Pick up the thread.
 
 Read for every request: the Docker documentation mount can change without a
 worker restart or an embedding rebuild. Never silently serve stale defaults.
@@ -115,7 +115,7 @@ def _chunks(guide: str) -> list[tuple[str, str]]:
 
 
 def relevant_platform_guidance(query: str, budget_tokens: int = DEFAULT_REFERENCE_TOKENS,
-                               default_section: str = "Bussola, Assistente e Guida") -> str:
+                               default_section: str = "Primi passi / Riprendi il filo, Assistente e Guida") -> str:
     """Guide excerpts that best match `query`, within budget, in guide order.
 
     Lexical overlap weighted by rarity; headings count double. With no match the

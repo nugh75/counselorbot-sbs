@@ -102,7 +102,7 @@ export function GoalsPanel() {
             {!goals.length && !error && <p className="py-4 text-sm text-ink-muted">{l('empty')}</p>}
             <div className={view === 'map' ? 'lg:hidden' : ''}><GoalTree goals={goals} forest={forest} groups={groups} onOpen={openGoal} onAddChild={id => open({ kind: 'create', parentId: id })} /></div>
             {view === 'map' && goals.length > 0 && <GoalMap goals={shown} all={goals} onOpen={openGoal} />}
-            {!accessLoading && isToolAllowed(access, 'bussola') && <Link className="block py-4 text-sm text-link underline" href="/bussola">{l('unsure')}</Link>}
+            {!accessLoading && isToolAllowed(access, 'bussola') && <Link className="block py-4 text-sm text-link underline" href="/filo">{l('unsure')}</Link>}
         </>}
         {catalogOpen && <GoalCatalogDialog catalog={catalog} onClose={() => setCatalogOpen(false)} onPick={entry => { setCatalogOpen(false); open({ kind: 'create', source: entry }); }} />}
         {target && <GoalDialog target={target} goals={goals} groups={groups} saved={saved}

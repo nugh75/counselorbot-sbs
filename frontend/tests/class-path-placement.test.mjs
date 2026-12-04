@@ -24,7 +24,7 @@ const sampleSteps = [
         due_date: null,
         state: 'done',
         source: 'automatic',
-        start_href: '/bussola',
+        start_href: '/filo',
         can_self_mark: false,
     },
     {

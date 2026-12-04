@@ -86,7 +86,7 @@ TOOL_START_HREFS = {
     "flashcards": "/profilo/flashcard",
     "cards": "/profilo/carte",
     "comparison": "/profilo/confronto",
-    "bussola": "/bussola",
+    "bussola": "/filo",
     "assistant": "/assistente",
 }
 

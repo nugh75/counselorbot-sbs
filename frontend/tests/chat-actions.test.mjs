@@ -63,7 +63,7 @@ for (const width of [390, 1440]) {
     test(`bussola shows the shared message actions at ${width}px`, async () => {
         const { page, context, control } = await fixture(width);
         try {
-            await page.goto(`${origin}/bussola`);
+            await page.goto(`${origin}/filo`);
             await page.getByRole('button', { name: 'Rivedi l’ultimo orientamento', exact: true }).click({ timeout: 120000 });
             const log = page.locator('[role="log"]');
             await log.getByText(ANSWER).waitFor({ timeout: 120000 });

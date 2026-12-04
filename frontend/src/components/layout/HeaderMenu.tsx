@@ -2,17 +2,14 @@
 
 import { useId, useState, useSyncExternalStore, type ReactNode } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Menu, RotateCcw, type LucideIcon } from 'lucide-react';
+import { Menu, type LucideIcon } from 'lucide-react';
 import { getSelectedInstrumentId, subscribeToInstrument } from '@/lib/instrument';
 import { useI18n } from '@/lib/i18n-context';
 import { useDisclosure } from '@/lib/use-disclosure';
 import type { HeaderLink, HeaderLinkKey } from '@/lib/header-navigation';
-import type { ResumeEntries } from '@/lib/use-resume-entries';
-import { cn } from '@/lib/utils';
 import { AccountItems, SignInLink } from './HeaderAccount';
 import { HeaderCounselor } from './HeaderCounselor';
 import { HeaderInstrument } from './HeaderInstrument';
-import { ResumeList } from './HeaderResume';
 
 const ROW = 'flex min-h-control w-full items-center gap-2 px-4 py-2 text-left text-sm text-ink-body hover:bg-surface-raised';
 
@@ -20,14 +17,13 @@ const ROW = 'flex min-h-control w-full items-center gap-2 px-4 py-2 text-left te
 // si apre sotto la barra, a tutta larghezza sul telefono. Disclosure come gli
 // altri pannelli dell'header (non un drawer modale): Tab lo attraversa, Escape
 // lo chiude e riporta il focus al pulsante. Gruppi titolati nell'ordine
-// navigazione (aree) → supporto → conversazione → account e preferenze; le
-// riprese stanno in un sotto-pannello chiuso, così lingua ed Esci non sono mai
-// dopo N sessioni. Le voci dell'account sono quelle del menu desktop.
-export function HeaderMenu({ links, current, pathname, resumeEntries, authenticated, account, servicesHref, servicesLabel, logoutHref, icons }: {
+// navigazione (aree) → supporto → conversazione → account e preferenze. Le
+// riprese non stanno più qui: vivono nelle schede di «Primi passi / Riprendi il
+// filo» e nell'Area personale. Le voci dell'account sono quelle del menu desktop.
+export function HeaderMenu({ links, current, pathname, authenticated, account, servicesHref, servicesLabel, logoutHref, icons }: {
     links: HeaderLink[];
     current: HeaderLinkKey | null;
     pathname: string;
-    resumeEntries: ResumeEntries;
     authenticated: boolean;
     account: { label: string; detail: string | null; title: string } | null;
     servicesHref?: string;
@@ -38,7 +34,6 @@ export function HeaderMenu({ links, current, pathname, resumeEntries, authentica
     const { t } = useI18n();
     // L'id resta `mobile-menu`: lo cercano il dialog counselor e i test.
     const { open, containerRef, triggerRef, triggerProps, onBlur, close, closeToTrigger } = useDisclosure('mobile-menu');
-    const [resumeOpen, setResumeOpen] = useState(false);
     // Chiude anche quando la pagina cambia senza passare dal menu (indietro).
     const [openedOn, setOpenedOn] = useState(pathname);
     if (openedOn !== pathname) {
@@ -46,7 +41,6 @@ export function HeaderMenu({ links, current, pathname, resumeEntries, authentica
         if (open) close();
     }
     const instrument = useSyncExternalStore(subscribeToInstrument, getSelectedInstrumentId, () => null);
-    const resumeVisible = resumeEntries.count > 0 || resumeEntries.error;
     const areas = links.filter((link) => link.group === 'area');
     const support = links.filter((link) => link.group === 'support');
 
@@ -88,36 +82,10 @@ export function HeaderMenu({ links, current, pathname, resumeEntries, authentica
                         {areas.length > 0 && <MenuGroup title={t('header.area')}>{areas.map(renderLink)}</MenuGroup>}
                         <MenuGroup title={t('header.support')}>{support.map(renderLink)}</MenuGroup>
                     </nav>
-                    {(instrument || authenticated || resumeVisible) && (
+                    {(instrument || authenticated) && (
                         <MenuGroup title={t('header.conversation')}>
                             {instrument && <div className="px-4 py-1"><HeaderInstrument /></div>}
                             {authenticated && <HeaderCounselor inline onNavigate={close} />}
-                            {resumeVisible && (
-                                <>
-                                    <button
-                                        type="button"
-                                        className={ROW}
-                                        aria-expanded={resumeOpen}
-                                        aria-controls="mobile-resume"
-                                        aria-label={t('frozen.resumeTitle')}
-                                        onClick={() => setResumeOpen((value) => !value)}
-                                    >
-                                        <RotateCcw className="h-4 w-4 shrink-0" />
-                                        <span className="min-w-0 flex-1 truncate">{t('frozen.resumeTitle')}</span>
-                                        {resumeEntries.count > 0 && (
-                                            <span className="rounded-full bg-surface-raised px-2 text-xs font-semibold text-ink-muted" aria-hidden="true">
-                                                {resumeEntries.count}
-                                            </span>
-                                        )}
-                                        <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', resumeOpen && 'rotate-180')} />
-                                    </button>
-                                    {resumeOpen && (
-                                        <div id="mobile-resume" className="ml-4 border-l border-line">
-                                            <ResumeList entries={resumeEntries} onNavigate={close} />
-                                        </div>
-                                    )}
-                                </>
-                            )}
                         </MenuGroup>
                     )}
                     <MenuGroup title={account ? t('header.account') : t('header.preferences')}>

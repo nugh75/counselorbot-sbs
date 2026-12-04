@@ -81,7 +81,7 @@ async function firstUseAndReopen({ locale = 'it', width = 1440, ...options } = {
     const copy = firstUseCopy[locale];
     const { page, context, prefs, writes, errors } = await fixture({ locale, width, ...options, noHistory: true, prefs: initialPrefs() });
     try {
-        await page.goto(`${origin}/bussola`);
+        await page.goto(`${origin}/filo`);
         const counselorHint = hint(page, 'counselor');
         await counselorHint.waitFor();
         assert.equal(await counselorHint.count(), 1);
@@ -113,7 +113,7 @@ async function firstUseAndReopen({ locale = 'it', width = 1440, ...options } = {
         await saveButtons.last().scrollIntoViewIfNeeded();
         assert.equal(await saveButtons.last().isVisible(), true);
         await saveButtons.last().click();
-        await page.waitForURL(`${origin}/bussola`);
+        await page.waitForURL(`${origin}/filo`);
         assert.deepEqual(prefs, ready());
         assert.equal(writes.filter(w => w.path === '/api/user/learner-profile').length, 1);
         assert.equal(writes.find(w => w.path === '/api/user/learner-profile').body.context, 'Studio sintetico primo uso');
@@ -163,7 +163,7 @@ for (const [role, options] of [['teacher', { groups: ['docenti'] }], ['researche
 test('first counselor hint also appears when an existing notebook skips its step', async () => {
     const { page, context } = await fixture({ prefs: { ...initialPrefs(), notebook_ready: true } });
     try {
-        await page.goto(`${origin}/bussola`);
+        await page.goto(`${origin}/filo`);
         await page.waitForURL(/\/counselor\?/);
         await hint(page, 'counselor').waitFor();
         assert.equal(await hint(page, 'notebook').count(), 0);
@@ -174,7 +174,7 @@ for (const width of [390, 1440]) {
     test(`initial setup once and dedicated counselor navigation at ${width}px`, async () => {
         const { page, context, prefs, writes, errors } = await fixture({ width, noHistory: true, prefs: { counselor_id: null, counselor_ready: false, notebook_ready: false, setup_completed: false } });
         try {
-            await page.goto(`${origin}/bussola`);
+            await page.goto(`${origin}/filo`);
             await page.getByRole('heading', { name: 'Prepara il tuo spazio', exact: true }).waitFor();
             await page.getByRole('button', { name: /Counselor 1/ }).click();
             assert.equal(writes.length, 0, 'selection is a draft until confirmation');
@@ -212,7 +212,7 @@ for (const width of [390, 1440]) {
 test('new Compass and recommended tools reuse defaults without notebook interruptions', async () => {
     const { page, context, writes } = await fixture();
     try {
-        await page.goto(`${origin}/bussola`);
+        await page.goto(`${origin}/filo`);
         await page.getByRole('button', { name: 'Inizia un nuovo orientamento', exact: true }).click();
         await page.locator('#bussola-composer').waitFor();
         assert.equal(writes.find(w => w.path === '/api/orientation/sessions').body.counselor_id, 1);
@@ -315,7 +315,7 @@ for (const width of [390, 1024, 1440]) {
 test('counselor selection preserves the Compass draft and closes with Escape', async () => {
     const { page, context } = await fixture();
     try {
-        await page.goto(`${origin}/bussola`);
+        await page.goto(`${origin}/filo`);
         await page.getByRole('button', { name: 'Inizia un nuovo orientamento', exact: true }).click();
         const composer = page.locator('#bussola-composer');
         await composer.fill('Vorrei parlare delle mie scelte');
@@ -324,7 +324,7 @@ test('counselor selection preserves the Compass draft and closes with Escape', a
         await page.keyboard.press('Escape');
         await composer.waitFor();
         assert.equal(await composer.inputValue(), 'Vorrei parlare delle mie scelte');
-        assert.equal(new URL(page.url()).pathname, '/bussola');
+        assert.equal(new URL(page.url()).pathname, '/filo');
         await page.getByRole('link', { name: 'Scegli il counselor', exact: true }).click();
         await page.getByRole('dialog').getByRole('button', { name: 'Continua', exact: true }).click();
         await composer.waitFor();

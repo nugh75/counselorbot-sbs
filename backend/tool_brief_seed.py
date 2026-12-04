@@ -220,7 +220,7 @@ TOOL_BRIEFS: dict[str, str] = {
         "a thesis subject, a choice between two paths, a project, a concept they want to think "
         "through. That is the precondition.\n"
         "WHAT IT DOES NOT DO — It is not for a student who does not yet know what they are looking "
-        "for: with nothing to focus on it has nothing to work with, and the Compass should ask "
+        "for: with nothing to focus on it has nothing to work with, and First steps / Pick up the thread should ask "
         "about the area of interest instead. It does not decide for the student and does not "
         "evaluate the idea."
     ),
