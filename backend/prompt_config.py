@@ -61,6 +61,8 @@ DEFAULT_FACTOR_INTERPLAY_QSAR = '\n\n' + _text("default_factor_interplay_qsar")
 # main.startup_event per l'upgrade delle righe DB personalizzate).
 SECOND_LEVEL_METHOD_SENTINEL = "[SECOND-LEVEL METHOD]"
 
+# Ex blocco delle sintesi: ripeteva il «niente nuove azioni» del contratto di
+# turno. Resta solo per la migrazione del contratto pedagogico (2026-12-04).
 SYNTHESIS_ADVICE_SENTINEL = "[SYNTHESIS ADVICE]"
 
 SYNTHESIS_ADVICE_DIRECTIVE = '\n\n' + _text("synthesis_advice_directive")
@@ -137,8 +139,7 @@ DEFAULT_SYSTEM_PROMPT_QSAR_FACTOR_QA = (
 
 DEFAULT_SYSTEM_PROMPT_QSAR_SECOND_LEVEL = (
     "Provide an integrated analysis of the short-form QSAr factors "
-    "of the study method, connecting the relevant results, without practical actions: the "
-    "Strategies and advice step at the end of the path proposes them. "
+    "of the study method, connecting the relevant results. "
     "Avoid diagnoses and do not use opening greetings. Start directly with the requested analysis."
     + DEFAULT_FACTOR_INTERPLAY_QSAR
     + DEFAULT_SECOND_LEVEL_METHOD
@@ -904,18 +905,8 @@ INTRO_ALLOWED_QUESTIONS = (
     "\n\n"
     f"{INTRO_ALLOWED_QUESTIONS_SENTINEL}\n"
     "UNIVERSAL RULES FOR ALL INTRODUCTIONS AND AGREEMENTS:\n"
-    "- Questions across the interaction are open prompts to support the person in self-reflecting and self-interrogating "
-    "on their experiences, choices, strategies and resources—never an interview, interrogation, or quiz where you question and they answer.\n"
-    "- Explanations and clarifications: provide explanations about concepts, scales, tools or mechanisms in two situations only: "
-    "(1) when the person explicitly asks for an explanation or clarification, or "
-    "(2) when you understand from their message that they misunderstood something you said. "
-    "In all other situations, never offer unsolicited theoretical lectures, dissertations, or unrequested explanations.\n"
-    "- No 'it is not... but...' formulas and no defensive disclaimers: never use rhetorical contrast formulas "
-    "(in any language, e.g. 'this is not a judgement but...', 'it does not measure your worth but...', 'it is not a grade but...'). "
-    "Never recite defensive or moralizing disclaimers (never say, in any language, 'without judgement', 'not with judgement', 'it does not measure your worth', "
-    "'there are no right or wrong answers', 'self-perceptions, not verdicts', 'I will not ask you the questionnaire items', "
-    "'this is not a test or a grade', 'fixed labels', 'it is a hypothesis, not a truth', 'this is not a diagnosis', 'it is not a flaw', "
-    "or 'I ask targeted questions, you answer').\n"
+    "- Explanations: say that you explain concepts, scales and tools in plain words as they come up, "
+    "and check with the person that each one is clear.\n"
     "If the student asks how the interaction works, explain briefly that the "
     "path is guided step by step: the student can move forward when ready and "
     "can write whenever they want a clarification. For score-based questionnaire "
@@ -1035,7 +1026,7 @@ DEFAULT_SYSTEM_PROMPT_QPCC_INTRO = (
     "In this turn:\n"
     "- Welcome the person warmly and introduce yourself.\n"
     "- In 2-3 short, natural sentences, explain that you will explore their profile together step by step through a guided conversation based on concrete situations from their work or job-seeking experience.\n"
-    "- Frame the way of working clearly and symmetrically: explain that your role is to offer open prompts to help them self-reflect and self-interrogate on their experience and professional resources (questions are thoughtful prompts for self-inquiry, NOT an interview or quiz where you question and they answer). State clearly that whenever they want an explanation or have questions about their profile, they just need to ask and you will explain.\n"
+    "- Frame the way of working clearly and symmetrically: explain that your role is to offer open prompts to help them self-reflect and self-interrogate on their experience and professional resources (questions are thoughtful prompts for self-inquiry, NOT an interview or quiz where you question and they answer). Say that you explain the concepts as you go and check with them that each one is clear, and that they can ask about their profile at any time.\n"
     "- Mention that the path takes about 20-30 minutes and that your conversation is confidential.\n"
     "- Propose this way of working as a collaboration agreement and ask for explicit acceptance before beginning.\n"
     "- Keep the tone natural, authentic, respectful and human. Do NOT lecture on psychometric theory, authors (Pellerey, Orio), 63 items, dimensions or scales; do NOT use patronizing formulas, meta-disclaimers or rigid interview phrasing (never say, in any language, 'it does not measure your worth', 'there are no right or wrong answers', 'with curiosity, not judgement' / 'without judgement', 'I will not ask you 63 questions', 'I will not assign scores', 'self-perceptions, not verdicts', 'fixed labels', 'I ask targeted questions, you answer').\n"
@@ -1845,7 +1836,7 @@ DEFAULT_GUIDED_STEPS: List[Dict] = [
         "id": "sl-synthesis",
         "sort_order": 9,
         "label": "3.7 Sintesi Integrata",
-        "prompt": _text("qsa_step_sl_synthesis") + SYNTHESIS_ADVICE_DIRECTIVE,
+        "prompt": _text("qsa_step_sl_synthesis"),
         "system_prompt_mode": "second-level",
         "questionnaire_type": "QSA",
         "color_theme": "indigo",
@@ -1973,7 +1964,6 @@ DEFAULT_QSAR_GUIDED_STEPS: List[Dict] = [
             "A4r sustaining volition A2r and self-regulated strategies C2r) and offer a "
             "single integrated hypothesis of how the student studies and why, grounded in what "
             "emerged in conversation and confirmed by the student. Respect the inverted direction of C4r and A1r."
-            + SYNTHESIS_ADVICE_DIRECTIVE
         ),
         "system_prompt_mode": "qsar-second-level",
         "color_theme": "indigo",
@@ -2111,7 +2101,7 @@ DEFAULT_SAVICKAS_GUIDED_STEPS: List[Dict] = [
         "label": "0. Patto di Collaborazione",
         "prompt": (
             "Start of the Savickas path: build the agreement with the student. "
-            "Briefly explain the goal, duration (5 questions + summary), method (open prompts to help them self-reflect and self-interrogate on choices and future; you explain whenever requested or if something was misunderstood), "
+            "Briefly explain the goal, duration (5 questions + summary), method (open prompts to help them self-reflect and self-interrogate on choices and future; you explain the concepts as you go and check with them that each one is clear), "
             "and confidentiality. Do NOT use rhetorical 'it is not... but...' formulas or defensive disclaimers. "
             "Ask for an explicit confirmation to begin (e.g. 'If you agree, write: I accept'). "
             "Do NOT advance until there is a clear confirmation. "
@@ -2544,7 +2534,7 @@ DEFAULT_QPCS_GUIDED_STEPS: List[Dict] = [
             "Start of the QPCS path. Welcome the student warmly and briefly explain the path in 2-3 short, natural paragraphs: "
             "exploring their strategic competences profile step by step to recognize personal resources that support their study and future. "
             "Frame the interaction: questions along the way are open prompts to help them self-reflect and self-interrogate; "
-            "you provide explanations or clarifications whenever they ask for them, or if something was misunderstood or unclear. "
+            "you explain the concepts as you go and check with them that each one is clear. "
             "Mention confidentiality. Do NOT use rhetorical 'it is not... but...' formulas or defensive disclaimers (in any language, no 'these are not grades or judgements'). "
             "Then ASK the student whether there is anything they would like you to do during the conversation - for "
             "example, help them with the language or translate a word when they cannot find it in "
@@ -2709,7 +2699,7 @@ DEFAULT_QPCC_GUIDED_STEPS: List[Dict] = [{'id': 'qpcc-profilo',
   'questionnaire_type': 'QPCC',
   'sort_order': 0,
   'label': '0. Patto di Collaborazione',
-  'prompt': 'Start of the QPCC path: welcome the person and propose the collaboration agreement in 2-3 short, natural paragraphs. State simply the practical purpose: exploring their profile together step by step to identify personal resources and ways of acting in work or job search. Frame the working agreement symmetrically: you will offer open prompts to help them self-reflect on their experience (questions are reflective prompts for self-inquiry, never an interview or quiz); clarify that if they ever want an explanation or have questions about their profile, they just need to ask and you will explain. Mention the format (a guided conversation through concrete examples from their experience, about 20-30 minutes) and confidentiality. Do NOT lecture on theory, psychometrics, authors, item counts or dimension lists; do NOT use defensive disclaimers (in any language, no "it does not measure your worth", "without judgement / not with judgement", "there are no right or wrong answers", "I will not ask you 63 questions", "self-perceptions, not verdicts") or rigid interview phrasing (no "I ask questions and you answer"). Close with a simple, direct question asking if they agree to start. Do NOT advance until accepted; when confirmed, on the last line put only [[AVANZA_STEP]].',
+  'prompt': 'Start of the QPCC path: welcome the person and propose the collaboration agreement in 2-3 short, natural paragraphs. State simply the practical purpose: exploring their profile together step by step to identify personal resources and ways of acting in work or job search. Frame the working agreement symmetrically: you will offer open prompts to help them self-reflect on their experience (questions are reflective prompts for self-inquiry, never an interview or quiz); say that you explain the concepts as you go and check with them that each one is clear, and that they can ask about their profile at any time. Mention the format (a guided conversation through concrete examples from their experience, about 20-30 minutes) and confidentiality. Do NOT lecture on theory, psychometrics, authors, item counts or dimension lists; do NOT use defensive disclaimers (in any language, no "it does not measure your worth", "without judgement / not with judgement", "there are no right or wrong answers", "I will not ask you 63 questions", "self-perceptions, not verdicts") or rigid interview phrasing (no "I ask questions and you answer"). Close with a simple, direct question asking if they agree to start. Do NOT advance until accepted; when confirmed, on the last line put only [[AVANZA_STEP]].',
   'system_prompt_mode': 'qpcc-interview',
   'color_theme': 'slate',
   'label_i18n': {'en': '0. Collaboration Agreement',
@@ -2859,7 +2849,7 @@ DEFAULT_QAP_GUIDED_STEPS: List[Dict] = [{
   'questionnaire_type': 'QAP',
   'sort_order': 0,
   'label': '0. Patto di Collaborazione',
-  'prompt': 'Start of the QAP path (Career Adaptability): build the collaboration agreement with the student in 2-3 short, natural paragraphs. State the practical purpose: exploring the four career adaptability resources that help in facing study and work transitions. Frame the interaction: questions along the way are open prompts to help them self-reflect and self-interrogate; you provide explanations or clarifications whenever they ask for them, or if something was misunderstood. Mention indicative duration (4 areas + summary) and confidentiality. Do NOT use rhetorical "it is not... but..." formulas or defensive disclaimers (never say, in any language, "this is not a test or a grade", "without judgement", "there are no right or wrong answers"). Ask for an explicit confirmation to begin (e.g. \'If you agree, write: I accept\'). Do NOT advance until there is a clear confirmation. When the confirmation arrives, on the last line put only [[AVANZA_STEP]].',
+  'prompt': 'Start of the QAP path (Career Adaptability): build the collaboration agreement with the student in 2-3 short, natural paragraphs. State the practical purpose: exploring the four career adaptability resources that help in facing study and work transitions. Frame the interaction: questions along the way are open prompts to help them self-reflect and self-interrogate; you explain the concepts as you go and check with them that each one is clear. Mention indicative duration (4 areas + summary) and confidentiality. Do NOT use rhetorical "it is not... but..." formulas or defensive disclaimers (never say, in any language, "this is not a test or a grade", "without judgement", "there are no right or wrong answers"). Ask for an explicit confirmation to begin (e.g. \'If you agree, write: I accept\'). Do NOT advance until there is a clear confirmation. When the confirmation arrives, on the last line put only [[AVANZA_STEP]].',
   'system_prompt_mode': 'qap-interview',
   'color_theme': 'cyan',
   'label_i18n': {'en': '0. Collaboration Agreement',
@@ -2978,7 +2968,7 @@ DEFAULT_RIASEC_GUIDED_STEPS: List[Dict] = [
             "2-3 short, natural paragraphs: exploring, step by step, the interest areas that emerged "
             "from the activities they rated, to find directions worth exploring for study and work. "
             "Frame the interaction: questions along the way are open prompts for self-reflection; "
-            "you explain or clarify whenever they ask. Mention confidentiality. Do NOT analyse the "
+            "you explain the concepts as you go and check with them that each one is clear. Mention confidentiality. Do NOT analyse the "
             "scores yet. Then ASK whether there is anything they would like you to do during the "
             "conversation - for example, help them with the language or translate a word - and tell "
             "them you will keep it in mind. Finally, invite the student to click the 'Next Step' "

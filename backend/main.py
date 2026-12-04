@@ -89,8 +89,6 @@ from .prompt_config import (
     SECOND_LEVEL_METHOD_TEXT,
     SL_ATTRIBUTION_A6_NOTE,
     SL_MOTIVATION_SYMMETRY_NOTE,
-    SYNTHESIS_ADVICE_DIRECTIVE,
-    SYNTHESIS_ADVICE_SENTINEL,
     SYSTEM_PROMPT_DEFAULTS,
 )
 from .questionnaire_catalog import INSTRUMENT_CATALOG_DEFAULTS
@@ -1485,12 +1483,6 @@ def _run_seed_and_migrations():
                         saved["certified_strategy_limit"] = target_limit
                         cfg.value = json.dumps(saved, ensure_ascii=True, separators=(",", ":"))
                         legacy_changed = True
-
-        for synthesis_id in ("sl-synthesis", "qsar-synthesis"):
-            step = db.query(models.GuidedStep).filter(models.GuidedStep.id == synthesis_id).first()
-            if step and SYNTHESIS_ADVICE_SENTINEL not in (step.prompt or ""):
-                step.prompt = (step.prompt or "").rstrip() + SYNTHESIS_ADVICE_DIRECTIVE
-                legacy_changed = True
 
         if legacy_changed:
             db.commit()

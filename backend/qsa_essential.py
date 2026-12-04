@@ -184,8 +184,7 @@ def directive(phase: str, entry: bool = False) -> str:
             f"This is the essential {path_name} conversation, not the complete guided path: three short stages "
             "and a summary. A stage lasts as many replies as it needs and no more: the application moves on only "
             "when you close the current stage with [[AVANZA_STEP]] on the last line, or when the person chooses to. "
-            "Follow [GUIDED CHOICE]: never close while awaiting a depth choice or exploring the chosen topic. "
-            "Never explain the marker. Do not add an introduction, agreement turn, questionnaire or reflection "
+            "Do not add an introduction, agreement turn, questionnaire or reflection "
             "battery. Never answer on behalf of the person. Current-turn instructions override generic requests to "
             "cover every aspect or ask further questions. " + task
         )

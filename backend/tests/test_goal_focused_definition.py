@@ -268,7 +268,8 @@ def test_qsa_essential_keeps_three_stages_without_consuming_clarifications():
     for phase in QSA_PHASES:
         assert advances_on_signal(phase)
         assert "moves to the next step after each completed reply" not in directive(phase)
-        assert "never close while awaiting a depth choice" in directive(phase)
+        # Closing while a depth choice is open is [GUIDED CHOICE]'s rule, stated once (2026-12-04).
+        assert "Follow [GUIDED CHOICE]" not in directive(phase)
     assert "Do not emit [[AVANZA_STEP]] in this opening" in directive(QSA_PHASES[0], entry=True)
     assert "Answer requested clarifications about factors and scores without opening personal exploration" in directive(QSA_PHASES[0])
     assert "Exactly three" not in _ESSENTIAL_PATH_DESCRIPTIONS["QSA"]
