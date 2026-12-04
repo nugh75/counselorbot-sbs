@@ -791,7 +791,12 @@ Ogni voce apre la pagina dello strumento `/strumenti/<codice>`, che ora ha
 l’illustrazione, il pulsante di avvio («Analizza i risultati» o «Avvia il
 percorso», con l’esperienza studente come prima) e, in italiano, **Compila sul
 sito** con le credenziali e la compilazione in app quando è disponibile. Un consiglio
-con una chat in pausa riprende direttamente la chat. In fondo restano gli strumenti
+con una chat in pausa riprende direttamente la chat. Anche la pagina dello strumento,
+se lo studente ha una chat guidata in pausa di quello strumento, mette come azione
+principale **Riprendi la chat** (la più recente, al punto dove si era fermato, con
+«In pausa dal…») e lascia l’avvio come azione secondaria per un nuovo percorso; con
+più chat in pausa un link «Altre chat in pausa» porta a Area personale › Da
+riprendere. Senza login o senza chat in pausa la pagina resta com’era. In fondo restano gli strumenti
 **In preparazione** e, nelle lingue senza questionari, l’avviso con il passaggio
 all’inglese; l’avviso della chat in pausa resta un avviso.
 
