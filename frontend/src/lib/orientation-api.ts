@@ -1,10 +1,11 @@
-import type { ResponseFormat } from './chat-preferences';
 import { apiFetch } from './auth';
 import type { Lang } from './i18n';
 
 export interface OrientationMessage {
     role: 'user' | 'assistant';
     content: string;
+    // Assistant replies saved since 👍/👎 exist carry it; older ones do not.
+    response_id?: string;
 }
 
 export interface OrientationSessionRecommendation {
@@ -58,12 +59,8 @@ export async function fetchOrientationSession(sessionId: string): Promise<Orient
     return readJson(await apiFetch(`/api/orientation/sessions/${encodeURIComponent(sessionId)}`));
 }
 
-export async function sendOrientationMessage(sessionId: string, message: string, language: Lang, responseFormat: ResponseFormat = 'standard', notebook: NotebookPayload = {}): Promise<OrientationSession> {
-    return readJson(await apiFetch(`/api/orientation/sessions/${encodeURIComponent(sessionId)}/message`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, language, response_format: responseFormat, ...notebook }),
-    }));
+export function orientationMessageStreamPath(sessionId: string): string {
+    return `/api/orientation/sessions/${encodeURIComponent(sessionId)}/message/stream`;
 }
 
 export async function completeOrientation(sessionId: string): Promise<OrientationSession> {
