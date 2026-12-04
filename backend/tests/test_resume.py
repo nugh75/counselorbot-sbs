@@ -34,6 +34,7 @@ def test_every_listed_source_becomes_a_card_and_marks_started():
     with artifact_session() as db:
         group = _base_rows(db)
         future = datetime.now(timezone.utc) + timedelta(days=5)
+        db.add(models.Instrument(code="QSA", is_active=True, target_audience="student", tool_category="assessment"))
         db.add_all([
             models.FrozenSession(username=WHO, session_id="frozen-1", questionnaire_type="QSA", data={}),
             models.IdeaMapRevision(username=WHO, session_id="idea-1", spec={"title": "Laboratorio"}),
@@ -112,3 +113,34 @@ def test_teacher_notes_and_other_people_are_never_included():
         result = build_resume(db, WHO)
         assert result == {"started": False, "items": []}
         assert all("NOTA PRIVATA" not in str(item) for item in result["items"])
+
+
+def test_class_path_steps_hide_automatic_evidence_and_unavailable_steps():
+    with artifact_session() as db:
+        group = _base_rows(db)
+        db.add_all([
+            models.Instrument(code="ZTPI", is_active=True, target_audience="student", tool_category="assessment"),
+            models.Instrument(code="QSA", is_active=True, target_audience="student", tool_category="assessment"),
+            models.ClassSettings(group_id=group.id, disabled_tool_keys=["QSA"], updated_by="teacher"),
+        ])
+        published = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        path = models.ClassPath(group_id=group.id, title="Percorso", status="published",
+                                published_at=published, created_by="teacher")
+        db.add(path)
+        db.flush()
+        db.add_all([
+            models.ClassPathStep(path_id=path.id, position=1, step_type="tool", tool_key="ZTPI", title="Gia fatto"),
+            models.ClassPathStep(path_id=path.id, position=2, step_type="tool", tool_key="QSA", title="Non disponibile"),
+            models.ClassPathStep(path_id=path.id, position=3, step_type="guided_chat", tool_key="FUTURO", title="Da aprire"),
+        ])
+        db.add(models.QuestionnaireResult(
+            session_id="ztpi-done", questionnaire_type="ZTPI", username=WHO,
+            submitted_at=datetime(2026, 2, 1, tzinfo=timezone.utc),
+        ))
+        db.commit()
+
+        items = [item for item in build_resume(db, WHO)["items"] if item["kind"] == "class_path"]
+        titles = {item["title"] for item in items}
+        assert "Gia fatto" not in titles
+        assert "Non disponibile" not in titles
+        assert "Da aprire" in titles

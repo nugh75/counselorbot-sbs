@@ -9,12 +9,17 @@ from __future__ import annotations
 
 from datetime import date, datetime, timezone
 
-from sqlalchemy import func, or_
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from . import models
+from .path_step_types import completion_evidence, step_descriptor
 
 MAX_ITEMS = 24
+# The overview runs on every authenticated page load and every chat turn: each
+# source is capped early instead of fetching the whole history.
+SOURCE_LIMIT = MAX_ITEMS
+PATH_STEP_LIMIT = MAX_ITEMS * 3
 
 
 def _iso(value) -> str | None:
@@ -60,7 +65,9 @@ def _item(kind: str, key, title: str, *, status: str = "open", due=None, href: s
 
 def _frozen(db: Session, username: str) -> list[dict]:
     items = []
-    for row in db.query(models.FrozenSession).filter_by(username=username).order_by(models.FrozenSession.updated_at.desc()):
+    query = (db.query(models.FrozenSession).filter_by(username=username)
+             .order_by(models.FrozenSession.updated_at.desc()).limit(SOURCE_LIMIT))
+    for row in query:
         data = row.data or {}
         path_id, step_id = data.get("path_id"), data.get("path_step_id")
         if path_id and step_id:
@@ -75,23 +82,35 @@ def _frozen(db: Session, username: str) -> list[dict]:
 
 
 def _idea(db: Session, username: str) -> list[dict]:
-    latest: dict[str, models.IdeaMapRevision] = {}
-    for row in db.query(models.IdeaMapRevision).filter_by(username=username).order_by(models.IdeaMapRevision.id):
-        latest[row.session_id] = row
+    latest_ids = (
+        db.query(func.max(models.IdeaMapRevision.id))
+        .filter(models.IdeaMapRevision.username == username)
+        .group_by(models.IdeaMapRevision.session_id)
+        .subquery()
+    )
+    rows = (
+        db.query(models.IdeaMapRevision)
+        .filter(models.IdeaMapRevision.id.in_(select(latest_ids.c[0])))
+        .order_by(models.IdeaMapRevision.id.desc())
+        .limit(SOURCE_LIMIT)
+        .all()
+    )
     items = []
-    for session_id, row in latest.items():
+    for row in rows:
         spec = row.spec if isinstance(row.spec, dict) else {}
         title = str(spec.get("title") or spec.get("idea") or "IDEA")
         items.append(_item(
-            "idea", session_id, title, status="in_progress", due=row.created_at,
-            href=f"/?session_id={session_id}&instrument=IDEA",
+            "idea", row.session_id, title, status="in_progress", due=row.created_at,
+            href=f"/?session_id={row.session_id}&instrument=IDEA",
         ))
     return items
 
 
 def _tavoli(db: Session, username: str) -> list[dict]:
     items = []
-    for row in db.query(models.Tavolo).filter_by(username=username).order_by(models.Tavolo.updated_at.desc()):
+    query = (db.query(models.Tavolo).filter_by(username=username)
+             .order_by(models.Tavolo.updated_at.desc()).limit(SOURCE_LIMIT))
+    for row in query:
         items.append(_item(
             "tavolo", row.id, row.title or "Tavolo",
             status="saved" if row.saved_at else "in_progress", due=row.updated_at,
@@ -111,17 +130,25 @@ def _assignments(db: Session, username: str, group_ids: list[int]) -> list[dict]
         or_(models.TeacherAssignment.recipient_username.is_(None), individual),
         models.TeacherAssignment.revoked_at.is_(None),
         models.TeacherAssignment.group_id.in_(group_ids),
-    ).order_by(models.TeacherAssignment.id.desc()).all()
-    work = {w.assignment_id: w for w in db.query(models.AssignmentWork).filter_by(username=username)}
+    ).order_by(models.TeacherAssignment.id.desc()).limit(SOURCE_LIMIT).all()
+    if not rows:
+        return []
+    ids = [row.id for row in rows]
+    settings = {row.assignment_id: row for row in db.query(models.AssignmentLearningSettings).filter(
+        models.AssignmentLearningSettings.assignment_id.in_(ids))}
+    work = {w.assignment_id: w for w in db.query(models.AssignmentWork).filter(
+        models.AssignmentWork.username == username,
+        models.AssignmentWork.assignment_id.in_(ids),
+    )}
     items = []
     for row in rows:
-        settings = db.get(models.AssignmentLearningSettings, row.id)
+        setting = settings.get(row.id)
         done = bool(work.get(row.id) and work[row.id].submission)
         snapshot = row.snapshot if isinstance(row.snapshot, dict) else {}
         title = str(snapshot.get("title") or row.source_kind or "Assegnazione")
         items.append(_item(
             "assignment", row.id, title,
-            status="submitted" if done else "todo", due=settings.due_date if settings else None,
+            status="submitted" if done else "todo", due=setting.due_date if setting else None,
             href="/profilo/assegnazioni",
         ))
     return items
@@ -133,7 +160,7 @@ def _class_path_steps(db: Session, username: str, group_ids: list[int]) -> list[
     paths = db.query(models.ClassPath).filter(
         models.ClassPath.group_id.in_(group_ids),
         models.ClassPath.status == "published",
-    ).all()
+    ).order_by(models.ClassPath.id).limit(SOURCE_LIMIT).all()
     if not paths:
         return []
     now = datetime.now(timezone.utc)
@@ -142,20 +169,34 @@ def _class_path_steps(db: Session, username: str, group_ids: list[int]) -> list[
         models.ClassPathStep.path_id.in_(list(path_by_id)),
         models.ClassPathStep.removed_at.is_(None),
         or_(models.ClassPathStep.active_from.is_(None), models.ClassPathStep.active_from <= now),
-    ).order_by(models.ClassPathStep.path_id, models.ClassPathStep.position).all()
+    ).order_by(models.ClassPathStep.path_id, models.ClassPathStep.position).limit(PATH_STEP_LIMIT).all()
     if not steps:
         return []
-    marks: dict[int, str] = {}
-    for row in db.query(models.ClassPathProgress).filter(
+    marks: dict[int, dict[str, str]] = {}
+    rows = db.query(models.ClassPathProgress).filter(
         models.ClassPathProgress.step_id.in_([step.id for step in steps]),
         models.ClassPathProgress.username == username,
-    ).order_by(models.ClassPathProgress.id):
-        marks[row.step_id] = row.state
+    ).order_by(models.ClassPathProgress.id)
+    for row in rows:
+        marks.setdefault(row.step_id, {})[row.source] = row.state
     items = []
     for step in steps:
-        if marks.get(step.id) == "done":
-            continue
         path = path_by_id[step.path_id]
+        # Same resolution as the authoritative plan page: teacher mark > student
+        # mark > automatic evidence > not done; unavailable steps are skipped.
+        try:
+            descriptor = step_descriptor(db, path, step)
+        except Exception:
+            continue
+        if not descriptor.get("available"):
+            continue
+        by_source = marks.get(step.id, {})
+        state = by_source.get("teacher") or (
+            by_source.get("student") if step.step_type in ("tool", "forum") else None)
+        if state is None and descriptor.get("auto_detect") and completion_evidence(db, path, step, username):
+            state = "done"
+        if state == "done":
+            continue
         kind = "administration" if step.step_type == "questionnaire_administration" else "class_path"
         items.append(_item(
             kind, step.id, step.title or path.title,
@@ -170,23 +211,35 @@ def _meetings(db: Session, username: str, group_ids: list[int]) -> list[dict]:
     if not group_ids:
         return []
     now = datetime.now(timezone.utc)
-    meeting_ids = set()
-    for row in db.query(models.ClassMeeting).filter(models.ClassMeeting.group_id.in_(group_ids)):
-        meeting_ids.add(row.id)
+    meeting_ids = {
+        row[0] for row in db.query(models.ClassMeeting.id).filter(
+            models.ClassMeeting.group_id.in_(group_ids)).limit(SOURCE_LIMIT)
+    }
     meeting_ids.update(
-        row.meeting_id for row in db.query(models.ClassMeetingGroup).filter(
-            models.ClassMeetingGroup.group_id.in_(group_ids)
-        )
+        row.meeting_id for row in db.query(models.ClassMeetingGroup.meeting_id).filter(
+            models.ClassMeetingGroup.group_id.in_(group_ids)).limit(SOURCE_LIMIT)
     )
     if not meeting_ids:
         return []
     meetings = db.query(models.ClassMeeting).filter(
         models.ClassMeeting.id.in_(meeting_ids),
         models.ClassMeeting.status == "scheduled",
-    ).all()
+    ).order_by(models.ClassMeeting.id.desc()).limit(SOURCE_LIMIT).all()
     bookings = {row.meeting_id: row for row in db.query(models.ClassMeetingBooking).filter_by(
         username=username, status="active"
-    )}
+    ).limit(SOURCE_LIMIT)}
+    slot_ids = [row.slot_id for row in bookings.values()]
+    slots = {row.id: row for row in db.query(models.ClassMeetingSlot).filter(
+        models.ClassMeetingSlot.id.in_(slot_ids))} if slot_ids else {}
+    unbooked = [meeting.id for meeting in meetings if meeting.kind == "individual" and meeting.id not in bookings]
+    first_open: dict[int, models.ClassMeetingSlot] = {}
+    if unbooked:
+        for slot in db.query(models.ClassMeetingSlot).filter(
+            models.ClassMeetingSlot.meeting_id.in_(unbooked),
+            models.ClassMeetingSlot.status == "open",
+            models.ClassMeetingSlot.starts_at >= now,
+        ).order_by(models.ClassMeetingSlot.starts_at).limit(SOURCE_LIMIT):
+            first_open.setdefault(slot.meeting_id, slot)
     items = []
     for meeting in meetings:
         if meeting.kind == "group":
@@ -196,17 +249,13 @@ def _meetings(db: Session, username: str, group_ids: list[int]) -> list[dict]:
         else:
             booking = bookings.get(meeting.id)
             if booking:
-                slot = db.get(models.ClassMeetingSlot, booking.slot_id)
+                slot = slots.get(booking.slot_id)
                 due = slot.starts_at if slot else meeting.starts_at
                 if due and due < now:
                     continue
                 status = "booked"
             else:
-                open_slot = db.query(models.ClassMeetingSlot).filter(
-                    models.ClassMeetingSlot.meeting_id == meeting.id,
-                    models.ClassMeetingSlot.status == "open",
-                    models.ClassMeetingSlot.starts_at >= now,
-                ).first()
+                open_slot = first_open.get(meeting.id)
                 if open_slot is None:
                     continue
                 status, due = "to_book", open_slot.starts_at
@@ -228,6 +277,8 @@ def _timeline(db: Session, username: str) -> list[dict]:
     today = _today()
     items = []
     for event in events:
+        if len(items) >= SOURCE_LIMIT:
+            break
         if not isinstance(event, dict) or event.get("tense") != "future":
             continue
         start = event.get("start_date") or event.get("end_date")
@@ -251,7 +302,7 @@ def _goal_reviews(db: Session, username: str) -> list[dict]:
         models.PersonalGoal.username == username,
         models.PersonalGoal.status == "active",
         models.PersonalGoal.review_date.isnot(None),
-    ).all()
+    ).order_by(models.PersonalGoal.id.desc()).limit(SOURCE_LIMIT).all()
     items = []
     for row in rows:
         review = str(row.review_date or "")
@@ -277,62 +328,68 @@ def _forum_unread(db: Session, username: str, group_ids: list[int]) -> list[dict
         models.ForumTopic.hidden_at.is_(None),
         or_(models.ForumTopic.author_username == username,
             models.ForumTopic.id.in_(db.query(authored.c.topic_id))),
-    ).all()
+    ).order_by(models.ForumTopic.last_post_at.desc()).limit(SOURCE_LIMIT).all()
+    if not topics:
+        return []
+    topic_ids = [topic.id for topic in topics]
+    reads = {row.topic_id: row for row in db.query(models.ForumRead).filter(
+        models.ForumRead.username == username,
+        models.ForumRead.topic_id.in_(topic_ids),
+    )}
+    latest = {topic_id: created_at for topic_id, created_at in db.query(
+        models.ForumPost.topic_id, func.max(models.ForumPost.created_at),
+    ).filter(
+        models.ForumPost.topic_id.in_(topic_ids),
+        models.ForumPost.author_username != username,
+        models.ForumPost.status == "published",
+        models.ForumPost.hidden_at.is_(None),
+        models.ForumPost.deleted_at.is_(None),
+    ).group_by(models.ForumPost.topic_id)}
     items = []
     for topic in topics:
-        last_read = db.get(models.ForumRead, {"topic_id": topic.id, "username": username})
-        latest = db.query(func.max(models.ForumPost.created_at)).filter(
-            models.ForumPost.topic_id == topic.id,
-            models.ForumPost.author_username != username,
-            models.ForumPost.status == "published",
-            models.ForumPost.hidden_at.is_(None),
-            models.ForumPost.deleted_at.is_(None),
-        ).scalar()
-        if latest is None:
+        last_read = reads.get(topic.id)
+        latest_at = latest.get(topic.id)
+        if latest_at is None:
             continue
-        if last_read is None or (last_read.last_read_at and latest > last_read.last_read_at):
+        if last_read is None or (last_read.last_read_at and latest_at > last_read.last_read_at):
             items.append(_item(
-                "forum", topic.id, topic.title, status="unread", due=latest,
+                "forum", topic.id, topic.title, status="unread", due=latest_at,
                 href="/profilo/forum",
             ))
     return items
 
 
 def _has_completed_activity(db: Session, username: str, group_ids: list[int]) -> bool:
+    # Early return: only the first hit runs, so an active student runs one query,
+    # not the whole list. No card was found before this is called.
     checks = (
-        db.query(models.QuestionnaireResult.id).filter(models.QuestionnaireResult.username == username).first(),
-        db.query(models.ResultReading.id).filter(models.ResultReading.username == username).first(),
+        db.query(models.QuestionnaireResult.id).filter(models.QuestionnaireResult.username == username),
+        db.query(models.ResultReading.id).filter(models.ResultReading.username == username),
         db.query(models.LearnerProfileRevision.id).filter(
             models.LearnerProfileRevision.username == username,
             models.LearnerProfileRevision.source != "orientation",
-        ).first(),
-        db.query(models.PortfolioItem.id).filter(models.PortfolioItem.username == username).first(),
-        db.query(models.PersonalGoal.id).filter(models.PersonalGoal.username == username).first(),
-        db.query(models.PersonalStrategy.id).filter(models.PersonalStrategy.username == username).first(),
-        db.query(models.PqblSession.id).filter(models.PqblSession.username == username).first(),
-        db.query(models.IdeaMapRevision.id).filter(models.IdeaMapRevision.username == username).first(),
-        db.query(models.Tavolo.id).filter(models.Tavolo.username == username).first(),
-        db.query(models.FrozenSession.id).filter(models.FrozenSession.username == username).first(),
-        db.query(models.AssignmentWork.id).filter(models.AssignmentWork.username == username).first(),
-        db.query(models.ClassMeetingBooking.id).filter(models.ClassMeetingBooking.username == username).first(),
-        db.query(models.ClassMeetingAttendance.id).filter(models.ClassMeetingAttendance.username == username).first(),
-        db.query(models.MemorySessionOwner.session_id).filter(models.MemorySessionOwner.username == username).first(),
+        ),
+        db.query(models.PortfolioItem.id).filter(models.PortfolioItem.username == username),
+        db.query(models.PersonalGoal.id).filter(models.PersonalGoal.username == username),
+        db.query(models.PersonalStrategy.id).filter(models.PersonalStrategy.username == username),
+        db.query(models.PqblSession.id).filter(models.PqblSession.username == username),
+        db.query(models.IdeaMapRevision.id).filter(models.IdeaMapRevision.username == username),
+        db.query(models.Tavolo.id).filter(models.Tavolo.username == username),
+        db.query(models.FrozenSession.id).filter(models.FrozenSession.username == username),
+        db.query(models.AssignmentWork.id).filter(models.AssignmentWork.username == username),
+        db.query(models.ClassMeetingBooking.id).filter(models.ClassMeetingBooking.username == username),
+        db.query(models.ClassMeetingAttendance.id).filter(models.ClassMeetingAttendance.username == username),
+        db.query(models.MemorySessionOwner.session_id).filter(models.MemorySessionOwner.username == username),
         db.query(models.Log.id).filter(
             models.Log.username == username,
             models.Log.action.in_(["chat_message", "opencode_chat", "site_chat",
                                    "visual_workspace", "personal_timeline_workspace"]),
-        ).first(),
-        db.query(models.ForumPost.id).filter(models.ForumPost.author_username == username).first(),
-        db.query(models.ForumTopic.id).filter(models.ForumTopic.author_username == username).first(),
+        ),
+        db.query(models.ForumPost.id).filter(models.ForumPost.author_username == username),
+        db.query(models.ForumTopic.id).filter(models.ForumTopic.author_username == username),
+        db.query(models.ClassPathProgress.id).filter(models.ClassPathProgress.username == username),
     )
-    if any(checks):
-        return True
-    if group_ids:
-        if db.query(models.ClassPathProgress.id).filter(
-            models.ClassPathProgress.username == username,
-        ).first():
-            return True
-    return False
+    return any(query.first() is not None for query in checks)
 
 
 def build_resume(db: Session, username: str) -> dict:
