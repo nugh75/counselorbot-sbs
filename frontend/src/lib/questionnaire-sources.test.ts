@@ -35,3 +35,9 @@ test('an unknown instrument has no source', () => {
     assert.equal(questionnaireSource('NOPE', 'it'), null);
     assert.equal(questionnaireSource('NOPE', 'en'), null);
 });
+
+test('RIASEC is filled in, in app, in every language, Italian included', () => {
+    for (const lang of ['it', 'en', 'es', 'fr', 'de', 'sv']) {
+        assert.deepEqual(questionnaireSource('RIASEC', lang), { kind: 'in-app', href: '/somministrazione/RIASEC' });
+    }
+});

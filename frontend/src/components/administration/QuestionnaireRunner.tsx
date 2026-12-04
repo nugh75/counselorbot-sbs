@@ -397,8 +397,13 @@ export function QuestionnaireRunner({ instrument }: QuestionnaireRunnerProps) {
             setRiasecProfile(profile.riasec ?? null);
 
             const mappedScores: Record<string, number> = {};
-            for (const r of profile.results) {
-                if (r.stanine !== null) mappedScores[r.code] = r.stanine;
+            if (profile.riasec) {
+                // RIASEC: totali grezzi 0-40, gli stessi che il server salva.
+                for (const d of profile.riasec.dimensions) mappedScores[d.code] = d.raw_total;
+            } else {
+                for (const r of profile.results) {
+                    if (r.stanine !== null) mappedScores[r.code] = r.stanine;
+                }
             }
             addCompletedProfile(instrument, newSessionId, mappedScores);
         } catch (e) {
@@ -454,6 +459,12 @@ export function QuestionnaireRunner({ instrument }: QuestionnaireRunnerProps) {
                         </div>
                         <div className="flex flex-wrap gap-3">
                             <BackButton href={QUESTIONNAIRE_SELECTION_HREF} label={t('admin.run.back')} />
+                            <ButtonLink
+                                href={`/?session_id=${createdSessionId}&instrument=${instrument}`}
+                                variant="accent"
+                            >
+                                {t('admin.run.startChat')}
+                            </ButtonLink>
                             <Button
                                 type="button"
                                 onClick={() => {
