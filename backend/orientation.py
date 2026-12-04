@@ -292,6 +292,113 @@ class OrientationAnalysis:
     state_action: str = "merge"
 
 
+@dataclass
+class PreparedOrientationTurn:
+    """Everything a turn needs before the provider call.
+
+    Built while the request database is open; the streaming route can then run
+    the provider call and persist the result on the same session without
+    recomputing the closed catalog, the notebook context or the prompt.
+    """
+
+    service: AIService
+    message: str
+    system_prompt: str
+    history: list[dict[str, str]]
+    fallback: OrientationAnalysis
+    allowed_tool_ids: Collection[str]
+    lang: str
+    provider: str | None
+    model: str | None
+    usage_plan: object
+
+
+_JSON_ESCAPES = {
+    "n": "\n", "t": "\t", "r": "\r", "b": "\b", "f": "\f",
+    '"': '"', "\\": "\\", "/": "/",
+}
+
+
+def _decode_json_string(raw: str, start: int) -> str:
+    """Decode the JSON string literal at `start` (the opening quote).
+
+    An incomplete literal returns what has been decoded so far, so the same
+    code serves both a growing stream and the final complete text.
+    """
+    out: list[str] = []
+    index = start + 1
+    while index < len(raw):
+        char = raw[index]
+        if char == '"':
+            break
+        if char != "\\":
+            out.append(char)
+            index += 1
+            continue
+        if index + 1 >= len(raw):
+            break
+        escape = raw[index + 1]
+        if escape == "u":
+            if index + 6 > len(raw):
+                break
+            try:
+                out.append(chr(int(raw[index + 2:index + 6], 16)))
+            except ValueError:
+                pass
+            index += 6
+            continue
+        out.append(_JSON_ESCAPES.get(escape, escape))
+        index += 2
+    return "".join(out)
+
+
+def _visible_reply(raw: str) -> str:
+    """Visible part of a provider answer that is (or may become) the JSON shape.
+
+    The prompt asks for a JSON object, so the user must not see its scaffolding:
+    while the reply string is still open only its content is shown. Plain-text
+    answers (the fallback branch of the same prompt) are shown in full.
+    """
+    text = raw.lstrip()
+    if not text:
+        return ""
+    fenced = text.startswith("```")
+    if fenced:
+        newline = text.find("\n")
+        text = text[newline + 1:].lstrip() if newline >= 0 else ""
+        if not text:
+            return ""
+    reply_key = text.find('"reply"')
+    starts_object = text.startswith("{")
+    if reply_key >= 0 and (starts_object or not fenced):
+        colon = text.find(":", reply_key + len('"reply"'))
+        if colon >= 0:
+            quote = text.find('"', colon + 1)
+            if quote >= 0:
+                return _decode_json_string(text, quote)
+    if starts_object or fenced:
+        return ""
+    return text
+
+
+class ReplyStreamExtractor:
+    """Turns provider chunks into the visible reply, once per change."""
+
+    def __init__(self) -> None:
+        self.raw = ""
+        self.visible = ""
+
+    def feed(self, chunk: str) -> str | None:
+        if not chunk:
+            return None
+        self.raw += chunk
+        visible = _visible_reply(self.raw)
+        if visible == self.visible:
+            return None
+        self.visible = visible
+        return visible
+
+
 def normalize_language(value: str) -> str:
     code = (value or "it").lower()[:2]
     return code if code in LANGUAGE_NAMES else "it"
@@ -775,7 +882,7 @@ def _resume_prompt(items: list[dict]) -> str:
     )
 
 
-def analyze_turn(
+def prepare_turn(
     db: Session,
     message: str,
     language: str,
@@ -787,8 +894,8 @@ def analyze_turn(
     response_format: str = "standard",
     practice_notebook: models.TeacherPracticeNotebook | None = None,
     allowed_tool_ids: Collection[str] = TOOL_IDS,
-) -> OrientationAnalysis:
-    """Interpreta un turno; il catalogo chiuso resta l'autorità finale.
+) -> PreparedOrientationTurn:
+    """Build the closed-catalog prompt before the provider call.
 
     `practice_notebook` (gia' verificato dal chiamante: docente proprietario)
     sostituisce tutto cio' che la Bussola sa del docente con lo studente
@@ -911,45 +1018,84 @@ You only advise: never write, edit or fill in the student's Notebook, readings, 
         for row in (history or [])[-8:]
         if row.get("role") in {"user", "assistant"}
     ]
+    personal_api.bind_counselor(db, counselor_id)
+    service = AIService(db, username=username)
+    if disable_thinking is not None:
+        service.disable_thinking = disable_thinking
+        service.config["disable_thinking"] = "true" if disable_thinking else "false"
+    if reasoning_budget is not None:
+        service.reasoning_budget_override = reasoning_budget
+    if reasoning_effort is not None:
+        service.preset_reasoning_effort = reasoning_effort
+    usage_plan = prompt_usage.safe_plan("bussola", system_prompt, service.config, language=lang)
+    return PreparedOrientationTurn(
+        service=service,
+        message=(message or "").strip()[:4000],
+        system_prompt=system_prompt,
+        history=safe_history,
+        fallback=fallback,
+        allowed_tool_ids=allowed_tool_ids,
+        lang=lang,
+        provider=provider,
+        model=model,
+        usage_plan=usage_plan,
+    )
+
+
+def parse_analysis(raw: str, prepared: PreparedOrientationTurn) -> OrientationAnalysis:
+    """The single structured-analysis path for both streamed and plain turns."""
+    fallback = prepared.fallback
     try:
-        personal_api.bind_counselor(db, counselor_id)
-        service = AIService(db, username=username)
-        if disable_thinking is not None:
-            service.disable_thinking = disable_thinking
-            service.config["disable_thinking"] = "true" if disable_thinking else "false"
-        if reasoning_budget is not None:
-            service.reasoning_budget_override = reasoning_budget
-        if reasoning_effort is not None:
-            service.preset_reasoning_effort = reasoning_effort
-        raw = service.get_response(
-            (message or "").strip()[:4000],
-            system_prompt,
+        analysis = _clean_analysis(_extract_json_object(raw), fallback, prepared.allowed_tool_ids)
+        prompt_usage.observe(prepared.usage_plan, analysis.reply)
+        return analysis
+    except (ValueError, json.JSONDecodeError):
+        # Testo libero (JSON non forzato): la risposta vale per intero. Gli
+        # strumenti si leggono prima nella risposta stessa, dove il modello
+        # nomina cio' che sta proponendo, e solo dopo nel classificatore
+        # locale, che guarda le parole dello studente e su un refuso come
+        # "Qss" non trova nulla, lasciando il pannello fermo al turno prima.
+        reply = str(raw or "").strip()[:1800]
+        named = [tool_id for tool_id in _tools_named_in(reply) if tool_id in prepared.allowed_tool_ids][:3]
+        recommendations = [
+            {"id": tool_id, "reason": f"{_REASON_PREFIX[prepared.lang]} ({tool_id})."}
+            for tool_id in named
+        ] or fallback.recommendations
+        analysis = OrientationAnalysis(reply or fallback.reply, recommendations)
+        prompt_usage.observe(prepared.usage_plan, analysis.reply)
+        return analysis
+
+
+def analyze_turn(
+    db: Session,
+    message: str,
+    language: str,
+    history: list[dict[str, str]] | None = None,
+    counselor_id: int | None = None,
+    username: str = "",
+    current_recommendations: list[dict[str, str]] | None = None,
+    opening: bool = False,
+    response_format: str = "standard",
+    practice_notebook: models.TeacherPracticeNotebook | None = None,
+    allowed_tool_ids: Collection[str] = TOOL_IDS,
+) -> OrientationAnalysis:
+    """Interpreta un turno; il catalogo chiuso resta l'autorità finale."""
+    prepared = prepare_turn(
+        db, message, language, history, counselor_id, username,
+        current_recommendations, opening, response_format, practice_notebook, allowed_tool_ids,
+    )
+    try:
+        raw = prepared.service.get_response(
+            prepared.message,
+            prepared.system_prompt,
             "orientation",
             max_tokens=1500,
-            provider=provider,
-            model=model,
-            history=safe_history,
+            provider=prepared.provider,
+            model=prepared.model,
+            history=prepared.history,
             json_mode=False,
         )
-        usage_plan = prompt_usage.safe_plan("bussola", system_prompt, service.config, language=lang)
-        try:
-            analysis = _clean_analysis(_extract_json_object(raw), fallback, allowed_tool_ids)
-            prompt_usage.observe(usage_plan, analysis.reply)
-            return analysis
-        except (ValueError, json.JSONDecodeError):
-            # Testo libero (JSON non forzato): la risposta vale per intero. Gli
-            # strumenti si leggono prima nella risposta stessa, dove il modello
-            # nomina cio' che sta proponendo, e solo dopo nel classificatore
-            # locale, che guarda le parole dello studente e su un refuso come
-            # "Qss" non trova nulla, lasciando il pannello fermo al turno prima.
-            reply = str(raw or "").strip()[:1800]
-            named = [tool_id for tool_id in _tools_named_in(reply) if tool_id in allowed_tool_ids][:3]
-            recommendations = [
-                {"id": tool_id, "reason": f"{_REASON_PREFIX[lang]} ({tool_id})."}
-                for tool_id in named
-            ] or fallback.recommendations
-            prompt_usage.observe(usage_plan, reply)
-            return OrientationAnalysis(reply or fallback.reply, recommendations)
     except (AIError, ValueError, TypeError, json.JSONDecodeError) as exc:
         logger.warning("Bussola AI non disponibile, uso fallback deterministico: %s", exc)
-        return fallback
+        return prepared.fallback
+    return parse_analysis(raw, prepared)
