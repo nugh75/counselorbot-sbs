@@ -64,7 +64,7 @@ const tool = (key: string): Visible => ({ access, accessLoading }) => !accessLoa
 // Order is the reading order of both the bar and the menu.
 export const HEADER_LINKS: readonly (HeaderLink & { visible: Visible })[] = [
     {
-        key: 'orientation', href: '/bussola', labelKey: 'nav.orientation', group: 'support',
+        key: 'orientation', href: '/filo', labelKey: 'nav.orientation', group: 'support',
         visible: (input) => authenticated(input) && tool('bussola')(input),
     },
     {

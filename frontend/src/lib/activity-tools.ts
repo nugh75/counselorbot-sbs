@@ -6,7 +6,7 @@ export const ACTIVITY_TOOLS = ['tavolo', 'goals', 'actions', 'timeline', 'portfo
 const HREFS: Record<string, string> = {
     tavolo: '/profilo/tavolo', goals: '/profilo/obiettivi', actions: '/profilo/azioni', timeline: '/profilo/timeline',
     portfolio: '/profilo/portfolio', pqbl: '/profilo/pqbl', flashcards: '/profilo/flashcard', cards: '/profilo/carte',
-    comparison: '/profilo/confronto', bussola: '/bussola', assistant: '/assistente',
+    comparison: '/profilo/confronto', bussola: '/filo', assistant: '/assistente',
 };
 
 export interface ActivityTool { key: string; available: boolean }

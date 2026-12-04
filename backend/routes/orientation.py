@@ -15,6 +15,7 @@ from ..class_access import is_staff, require_tool, resolve_access
 from ..database import get_personal_ai_db as get_db
 from ..orientation import analyze_turn, normalize_language
 from ..practice_notebooks import requested_practice_notebook
+from ..resume import build_resume
 from ..student_context import latest_learner_profile
 
 router = APIRouter()
@@ -23,12 +24,21 @@ MAX_MESSAGES = 40
 MAX_MESSAGE_CHARS = 4000
 
 WELCOME = {
-    "it": "Sono la Bussola di CounselorBot: ti consiglio uno strumento da cui partire, in base a ciò che vuoi affrontare. Non serve farli tutti: lavoriamo una domanda alla volta, in più turni e, se serve, in più incontri. Per un primo dialogo puoi riservare circa 20–40 minuti: è un tempo da organizzare secondo le tue esigenze, non una durata fissa; possiamo anche affrontare un solo tema e continuare più avanti. In alto trovi la Guida e l’Assistente; nell’Area studente restano taccuino, libretti e sessioni. Cosa vuoi affrontare oggi?",
-    "en": "I am the CounselorBot Compass: I suggest one tool to start with, based on what you want to address. You do not need to do them all: we work one question at a time, over several turns and, if needed, several visits. You can set aside about 20–40 minutes for a first conversation: this is a flexible planning window, not a fixed duration; we can also address just one topic and continue later. The Guide and Assistant are at the top; your Student area keeps your notebook, booklets and sessions. What would you like to address today?",
-    "es": "Soy la Brújula de CounselorBot: te recomiendo una herramienta para empezar según lo que quieras abordar. No hace falta hacerlas todas: trabajamos una pregunta a la vez, en varios turnos y, si hace falta, varios encuentros. Puedes reservar unos 20–40 minutos para un primer diálogo: es una orientación para organizarte, no una duración fija; también podemos abordar un solo tema y continuar más adelante. Arriba están la Guía y el Asistente; el Área del estudiante guarda tu cuaderno, cuadernillos y sesiones. ¿Qué quieres abordar hoy?",
-    "fr": "Je suis la Boussole de CounselorBot : je vous conseille un outil pour commencer selon votre besoin. Il n’est pas nécessaire de tous les faire : avançons une question à la fois, sur plusieurs tours et, si nécessaire, plusieurs rencontres. Vous pouvez réserver environ 20–40 minutes pour un premier dialogue : c’est un repère pour vous organiser, pas une durée fixe ; nous pouvons aussi aborder un seul sujet et continuer plus tard. Le Guide et l’Assistant sont en haut ; l’Espace élève conserve votre carnet, vos livrets et vos sessions. Que souhaitez-vous aborder aujourd’hui ?",
-    "de": "Ich bin der CounselorBot-Kompass: Ich empfehle dir ein Werkzeug für den Einstieg, passend zu deinem Anliegen. Du musst nicht alle nutzen: Wir arbeiten mit einer Frage nach der anderen, in mehreren Dialogschritten und bei Bedarf mehreren Treffen. Für ein erstes Gespräch kannst du etwa 20–40 Minuten einplanen: Das ist ein flexibler Zeitrahmen, keine feste Dauer; wir können auch nur ein Thema angehen und später fortfahren. Oben findest du Anleitung und Assistent; im Bereich für Lernende bleiben Notizbuch, Arbeitshefte und Sitzungen. Was möchtest du heute angehen?",
-    "sv": "Jag är CounselorBots kompass: jag föreslår ett verktyg att börja med utifrån det du vill arbeta med. Du behöver inte göra alla: vi tar en fråga i taget, över flera turer och vid behov flera tillfällen. Du kan avsätta ungefär 20–40 minuter för ett första samtal: det är en flexibel planeringsram, ingen fast tidsåtgång; vi kan också ta bara ett ämne och fortsätta senare. Guiden och Assistenten finns högst upp; Elevområde sparar din anteckningsbok, dina arbetshäften och dina sessioner. Vad vill du arbeta med idag?"
+    "it": "Sono {name}: ti consiglio uno strumento da cui partire, in base a ciò che vuoi affrontare. Non serve farli tutti: lavoriamo una domanda alla volta, in più turni e, se serve, in più incontri. Per un primo dialogo puoi riservare circa 20–40 minuti: è un tempo da organizzare secondo le tue esigenze, non una durata fissa; possiamo anche affrontare un solo tema e continuare più avanti. In alto trovi la Guida e l’Assistente; nell’Area studente restano taccuino, libretti e sessioni. Cosa vuoi affrontare oggi?",
+    "en": "I am {name}: I suggest one tool to start with, based on what you want to address. You do not need to do them all: we work one question at a time, over several turns and, if needed, several visits. You can set aside about 20–40 minutes for a first conversation: this is a flexible planning window, not a fixed duration; we can also address just one topic and continue later. The Guide and Assistant are at the top; your Student area keeps your notebook, booklets and sessions. What would you like to address today?",
+    "es": "Soy {name}: te recomiendo una herramienta para empezar según lo que quieras abordar. No hace falta hacerlas todas: trabajamos una pregunta a la vez, en varios turnos y, si hace falta, varios encuentros. Puedes reservar unos 20–40 minutos para un primer diálogo: es una orientación para organizarte, no una duración fija; también podemos abordar un solo tema y continuar más adelante. Arriba están la Guía y el Asistente; el Área del estudiante guarda tu cuaderno, cuadernillos y sesiones. ¿Qué quieres abordar hoy?",
+    "fr": "Je suis {name} : je vous conseille un outil pour commencer selon votre besoin. Il n’est pas nécessaire de tous les faire : avançons une question à la fois, sur plusieurs tours et, si nécessaire, plusieurs rencontres. Vous pouvez réserver environ 20–40 minutes pour un premier dialogue : c’est un repère pour vous organiser, pas une durée fixe ; nous pouvons aussi aborder un seul sujet et continuer plus tard. Le Guide et l’Assistant sont en haut ; l’Espace élève conserve votre carnet, vos livrets et vos sessions. Que souhaitez-vous aborder aujourd’hui ?",
+    "de": "Ich bin {name}: Ich empfehle dir ein Werkzeug für den Einstieg, passend zu deinem Anliegen. Du musst nicht alle nutzen: Wir arbeiten mit einer Frage nach der anderen, in mehreren Dialogschritten und bei Bedarf mehreren Treffen. Für ein erstes Gespräch kannst du etwa 20–40 Minuten einplanen: Das ist ein flexibler Zeitrahmen, keine feste Dauer; wir können auch nur ein Thema angehen und später fortfahren. Oben findest du Anleitung und Assistent; im Bereich für Lernende bleiben Notizbuch, Arbeitshefte und Sitzungen. Was möchtest du heute angehen?",
+    "sv": "Jag är {name}: jag föreslår ett verktyg att börja med utifrån det du vill arbeta med. Du behöver inte göra alla: vi tar en fråga i taget, över flera turer och vid behov flera tillfällen. Du kan avsätta ungefär 20–40 minuter för ett första samtal: det är en flexibel planeringsram, ingen fast tidsåtgång; vi kan också ta bara ett ämne och fortsätta senare. Guiden och Assistenten finns högst upp; Elevområde sparar din anteckningsbok, dina arbetshäften och dina sessioner. Vad vill du arbeta med idag?"
+}
+
+TOOL_NAMES = {
+    "it": {"first": "Primi passi", "resume": "Riprendi il filo"},
+    "en": {"first": "First steps", "resume": "Pick up the thread"},
+    "es": {"first": "Primeros pasos", "resume": "Retoma el hilo"},
+    "fr": {"first": "Premiers pas", "resume": "Reprends le fil"},
+    "de": {"first": "Erste Schritte", "resume": "Den Faden wieder aufnehmen"},
+    "sv": {"first": "Första stegen", "resume": "Ta upp tråden"},
 }
 
 
@@ -115,19 +125,26 @@ def _active_counselor(db: Session, counselor_id: int | None) -> models.Counselor
     return counselor
 
 
-def _welcome(language: str, counselor: models.Counselor | None) -> str:
-    base = WELCOME[language]
+def _tool_name(db: Session, owner: str, language: str) -> str:
+    lang = normalize_language(language)
+    started = build_resume(db, owner)["started"]
+    return TOOL_NAMES[lang]["resume" if started else "first"]
+
+
+def _welcome(language: str, counselor: models.Counselor | None, name: str | None = None) -> str:
+    lang = normalize_language(language)
+    base = WELCOME[lang].format(name=name or TOOL_NAMES[lang]["first"])
     if counselor is None:
         return base
     introductions = {
-        "it": f"Hai scelto {counselor.name} come counselor. Sarà la sua voce ad accompagnarti nella Bussola. ",
-        "en": f"You chose {counselor.name} as your counselor. Their voice will accompany you in the Compass. ",
-        "es": f"Has elegido a {counselor.name} como counselor. Su voz te acompañará en la Brújula. ",
-        "fr": f"Vous avez choisi {counselor.name} comme counselor. Sa voix vous accompagnera dans la Boussole. ",
-        "de": f"Du hast {counselor.name} als Counselor gewählt. Diese Stimme begleitet dich im Kompass. ",
-        "sv": f"Du har valt {counselor.name} som counselor. Den rösten följer dig i Kompassen. ",
+        "it": f"Hai scelto {counselor.name} come counselor. Sarà la sua voce ad accompagnarti in {name}. ",
+        "en": f"You chose {counselor.name} as your counselor. Their voice will accompany you in {name}. ",
+        "es": f"Has elegido a {counselor.name} como counselor. Su voz te acompañará en {name}. ",
+        "fr": f"Vous avez choisi {counselor.name} comme counselor. Sa voix vous accompagnera dans {name}. ",
+        "de": f"Du hast {counselor.name} als Counselor gewählt. Diese Stimme begleitet dich in {name}. ",
+        "sv": f"Du har valt {counselor.name} som counselor. Den rösten följer dig i {name}. ",
     }
-    return introductions[language] + base
+    return introductions[lang] + base
 
 
 def _is_eligible_student(identity: dict) -> bool:
@@ -144,6 +161,15 @@ def _has_legacy_activity(db: Session, owner: str) -> bool:
         or db.query(models.ResultReading.id).filter(models.ResultReading.username == owner).first()
         or db.query(models.PersonalGoal.id).filter(models.PersonalGoal.username == owner).first()
     )
+
+
+@router.get("/orientation/resume")
+def orientation_resume(
+    current_user: dict = Depends(auth.get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Read-only cards and the dynamic name switch, computed from the student's own data."""
+    return build_resume(db, _owner(current_user))
 
 
 @router.get("/orientation/status")
@@ -210,9 +236,10 @@ def start_orientation(
         if existing is not None:
             if existing.counselor_id is None and counselor is not None:
                 existing.counselor_id = counselor.id
-                intro = _welcome(existing.language, counselor)
+                name = _tool_name(db, owner, existing.language)
+                intro = _welcome(existing.language, counselor, name)
                 messages = list(existing.messages or [])
-                if messages and messages[0].get("content") == WELCOME[normalize_language(existing.language)]:
+                if messages and messages[0].get("content") == _welcome(existing.language, None, name):
                     messages[0] = {"role": "assistant", "content": intro}
                 else:
                     messages.append({"role": "assistant", "content": intro})
@@ -226,7 +253,7 @@ def start_orientation(
     opening = None
     if notebook is not None and isinstance(notebook.data, dict) and any(str(value or "").strip() for value in notebook.data.values()):
         opening = analyze_turn(
-            db, "Begin the Compass conversation using the student context provided.", lang,
+            db, f"Begin the {_tool_name(db, owner, lang)} conversation using the student context provided.", lang,
             counselor_id=counselor.id if counselor else None, username=owner, opening=True,
             practice_notebook=practice,
             allowed_tool_ids=_recommendable_tools(db, current_user),
@@ -237,7 +264,7 @@ def start_orientation(
         language=lang,
         counselor_id=counselor.id if counselor else None,
         status="in_progress",
-        messages=[{"role": "assistant", "content": opening.reply if opening else _welcome(lang, counselor)}],
+        messages=[{"role": "assistant", "content": opening.reply if opening else _welcome(lang, counselor, _tool_name(db, owner, lang))}],
         recommendations=opening.recommendations[:1] if opening else [],
     )
     db.add(row)

@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowDown, ArrowRight, Check, Compass, GitBranch, Mic, NotebookPen, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, GitBranch, Mic, NotebookPen, Route, Sparkles } from 'lucide-react';
 import { AudioInput } from '@/components/ui/AudioInput';
 import { AudioSendOption } from '@/components/ui/AudioSendOption';
 import { AudioLanguageOption } from '@/components/ui/AudioLanguageOption';
@@ -26,7 +26,6 @@ import { Tooltip } from '@/components/ui/Tooltip';
 import { diagramContentForSpeech } from '@/lib/diagram-content';
 import { ChatMarkdown } from '@/components/ui/ChatMarkdown';
 import { QuestionnaireLink } from '@/components/ui/QuestionnaireLink';
-import Image from 'next/image';
 import { useI18n } from '@/lib/i18n-context';
 import {
     completeOrientation,
@@ -47,6 +46,10 @@ import { useUserAccess } from '@/lib/use-user-access';
 import { isToolAllowed } from '@/lib/user-access';
 import { notebookContextPayload, readStoredNotebookContext, readStoredPracticeNotebookId, storeNotebookContext, storePracticeNotebookId, type NotebookContextChoice } from '@/lib/notebook-context';
 import { useClientValue } from '@/lib/use-client-value';
+import { useResumeOverview, type ResumeOverviewItem } from '@/lib/resume-overview';
+import { orientationTitleKey, resumeCardRows, resumeDueLabel } from '@/lib/orientation-name';
+import { useResumeEntries } from '@/lib/use-resume-entries';
+import { resumeLabel } from '@/lib/resume-label';
 import { SkeletonEntryList } from '@/components/ui/Skeleton';
 
 function safeNextHref(): string | null {
@@ -66,11 +69,69 @@ function toolDescription(id: string, t: (key: string) => string): string {
     return t(`q.${id}.description`);
 }
 
-export default function BussolaPage() {
+function ResumeCards({ items, localResume, loading, error, started }: {
+    items: ResumeOverviewItem[];
+    localResume: ReturnType<typeof useResumeEntries>['localResume'];
+    loading: boolean;
+    error: boolean;
+    started: boolean;
+}) {
+    const { t, lang, tf } = useI18n();
+    if (loading) return <SkeletonEntryList rows={2} className="py-2" />;
+    if (error) return <Callout variant="danger" icon={null}>{t('orientation.resume.error')}</Callout>;
+    if (!started) {
+        return (
+            <Card as="section" variant="flat" className="border-brand-line">
+                <h2 className="text-xl font-semibold text-ink">{t('orientation.resume.empty.title')}</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">{t('orientation.resume.empty.body')}</p>
+            </Card>
+        );
+    }
+    const rows = resumeCardRows(items, localResume, localResume ? resumeLabel(localResume.instrument, null, tf) : null);
+    if (rows.length === 0) return null;
+    return (
+        <section aria-labelledby="resume-cards-title">
+            <h2 id="resume-cards-title" className="text-xl font-semibold text-ink">{t('orientation.resume.title')}</h2>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {rows.map((item) => {
+                    const due = resumeDueLabel(item.due, lang);
+                    return (
+                        <Card as="article" variant="flat" key={item.id} className="flex flex-col gap-2">
+                            <p className="text-xs font-semibold text-move">
+                                {t(`orientation.resume.kind.${item.kind}`)}
+                                {item.detail ? ` · ${item.detail}` : ''}
+                            </p>
+                            <h3 className="text-base font-semibold text-ink">{item.title}</h3>
+                            <p className="text-sm text-ink-muted">
+                                {t(`orientation.resume.status.${item.status}`)}
+                                {due ? ` · ${t('orientation.resume.due', { date: due })}` : ''}
+                            </p>
+                            <Link
+                                href={item.href}
+                                className="mt-auto inline-flex min-h-control items-center gap-2 text-sm font-semibold text-link hover:underline"
+                                onClick={(event) => {
+                                    if (!item.href.startsWith('/?')) return;
+                                    event.preventDefault();
+                                    window.location.assign(item.href);
+                                }}
+                            >
+                                {t('orientation.resume.open')}<ArrowRight className="h-4 w-4" />
+                            </Link>
+                        </Card>
+                    );
+                })}
+            </div>
+        </section>
+    );
+}
+
+export default function FiloPage() {
     const { t, lang } = useI18n();
     const router = useRouter();
     const { access, loading: accessLoading } = useUserAccess();
     const canWrite = !accessLoading && isToolAllowed(access, 'bussola');
+    const resume = useResumeOverview(!accessLoading);
+    const localResume = useResumeEntries().localResume;
     const [session, setSession] = useState<OrientationSession | null>(null);
     // Senza una sessione guidata il server non salva i diagrammi: restano qui finché la pagina è aperta.
     const [savedDiagrams, setSavedDiagrams] = useState<Record<string, SavedMessageDiagram[]>>({});
@@ -109,6 +170,8 @@ export default function BussolaPage() {
         storePracticeNotebookId(id);
     }, []);
     const notebookPayload = notebookContextPayload(isTeacherUser, notebookChoice, practiceNotebookId);
+    const started = Boolean(resume.data?.started) || Boolean(localResume);
+    const titleKey = orientationTitleKey(started, isTeacherUser);
 
     const openSession = useCallback(async (sessionId: string) => {
         setLoading(true);
@@ -275,11 +338,13 @@ export default function BussolaPage() {
             <header className="max-w-3xl space-y-2">
                 <p className="text-xs font-semibold text-move">{t('orientation.eyebrow')}</p>
                 <PageHeader
-                    title={t('orientation.title')}
+                    title={t(titleKey)}
                     subtitle={t('orientation.subtitle')}
-                    icon={<Image src="/images/platform/bussola.png" alt="" width={48} height={48} priority className="h-12 w-12 shrink-0 object-contain" />}
+                    icon={<Route className="h-12 w-12 shrink-0 text-link" aria-hidden="true" />}
                 />
             </header>
+
+            <ResumeCards items={resume.data?.items ?? []} localResume={localResume} loading={resume.loading} error={resume.error} started={started} />
 
             {loading ? (
                 <SkeletonEntryList rows={3} className="py-6" />
@@ -297,7 +362,7 @@ export default function BussolaPage() {
                 </Card>
             ) : !session ? (
                 <Card as="section" variant="flat" className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-4"><Compass className="h-6 w-6 text-link" /><p className="text-sm leading-relaxed text-ink-muted">{t('orientation.subtitle')}</p></div>
+                    <div className="flex items-center gap-4"><Route className="h-6 w-6 text-link" /><p className="text-sm leading-relaxed text-ink-muted">{t('orientation.subtitle')}</p></div>
                     <div className="flex flex-wrap gap-2">
                         {latestSessionId && <Button type="button" variant="secondary" onClick={() => void openSession(latestSessionId)}>{t('orientation.landing.latest')}</Button>}
                         {canWrite && <Button type="button" variant="accent" onClick={() => void startConversation()}>{t('orientation.landing.new')}</Button>}
@@ -446,7 +511,7 @@ function RecommendationSection({ session, onPick }: { session: OrientationSessio
             <div className="mt-4 grid gap-4 lg:grid-cols-3">
                 {recommendations.map((item, index) => (
                     <Card as="article" variant="flat" key={item.id} className={`flex flex-col ${index === 0 ? 'border-brand-line' : ''}`}>
-                        <div className="flex items-center justify-between gap-4"><span className="text-xs font-semibold text-move">{String(index + 1).padStart(2, '0')}</span>{index === 0 && <Compass className="h-5 w-5 text-link" />}</div>
+                        <div className="flex items-center justify-between gap-4"><span className="text-xs font-semibold text-move">{String(index + 1).padStart(2, '0')}</span>{index === 0 && <Route className="h-5 w-5 text-link" />}</div>
                         <h3 className="mt-2 text-lg font-semibold text-ink">{toolName(item.id, t)}</h3>
                         <p className="mt-1 text-sm leading-relaxed text-ink-muted">{toolDescription(item.id, t)}</p>
                         <p className="mt-4 grow text-sm leading-relaxed text-ink-body">{item.reason}</p>
