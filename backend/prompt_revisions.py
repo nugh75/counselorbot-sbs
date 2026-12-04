@@ -242,6 +242,7 @@ def _factory_defaults() -> dict:
         prompt_config.DEFAULT_QPCS_GUIDED_STEPS,
         prompt_config.DEFAULT_QPCC_GUIDED_STEPS,
         prompt_config.DEFAULT_QAP_GUIDED_STEPS,
+        prompt_config.DEFAULT_RIASEC_GUIDED_STEPS,
     )
     for steps in step_lists:
         for step in steps:

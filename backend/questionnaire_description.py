@@ -10,6 +10,7 @@ DESCRIPTION_STEPS = {
     'QPCS': frozenset({'qpcs-profilo'}),
     'QPCC': frozenset({'qpcc-profilo', 'qpcc-factors'}),
     'QAP': frozenset({'qap-profilo'}),
+    'RIASEC': frozenset({'riasec-profilo'}),
 }
 DESCRIPTION_MODES = frozenset({
     'factor', 'qsar-factor', 'ztpi-factor', 'ztpi-btp',

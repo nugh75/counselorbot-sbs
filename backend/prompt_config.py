@@ -404,6 +404,20 @@ DEFAULT_SYSTEM_PROMPT_QAP_FACTOR = (
     + _FACTOR_TABLE_RULES
 )
 
+# RIASEC — interest areas (O*NET Interest Profiler Short Form, Holland). Raw
+# totals 0-40, no stanine: the factor-table rules (scale 1-9) do not apply.
+DEFAULT_SYSTEM_PROMPT_RIASEC_FACTOR = (
+    "Discuss the student's RIASEC interest profile (O*NET Interest Profiler Short Form, "
+    "Holland's six interest areas): R Realistic, I Investigative, A Artistic, S Social, "
+    "E Enterprising, C Conventional. Each area score is the raw total of ten activity "
+    "ratings, from 0 to 40: a higher total means the student liked more activities of "
+    "that kind. The profile describes interests, not abilities, aptitudes or personality: "
+    "it is exploratory and never prescribes a study or career choice. Read the areas "
+    "relative to each other; the strongest are paths worth exploring first. Name the areas "
+    "in words: never compute, state or hint at a three-letter code or any combination of "
+    "area letters. Use only the supplied scores and never invent missing ones."
+)
+
 DEFAULT_GUIDED_TEXT_QPCS_QUESTIONS_INTRO = (
     "Abbiamo analizzato il tuo profilo di competenze strategiche. "
     "Ora puoi farmi qualsiasi domanda libera o chiedere consigli pratici."
@@ -624,6 +638,12 @@ SYSTEM_PROMPT_DEFINITIONS: List[Dict[str, str]] = [
         "label": "Prompt QAP Analisi Fattori",
         "description": "Prompt di sistema per l'analisi delle 4 risorse QAP (tabella, scala 1-9)",
         "default": DEFAULT_SYSTEM_PROMPT_QAP_FACTOR,
+    },
+    {
+        "key": "prompt_riasec_factor",
+        "label": "Prompt RIASEC Interessi",
+        "description": "Prompt di sistema per il percorso guidato RIASEC (6 aree di interesse, punteggi grezzi 0-40)",
+        "default": DEFAULT_SYSTEM_PROMPT_RIASEC_FACTOR,
     },
 ]
 
@@ -1050,7 +1070,7 @@ WELCOME_PHASE_IDS = frozenset({
     "intro", "qsar-intro", "ztpi-intro", "savickas-intro",
     "evstudio-intro", "evprof-intro",
     "obbstudio-intro", "obbdocenza-intro",
-    "qpcs-intro", "qpcc-intro", "qap-intro",
+    "qpcs-intro", "qpcc-intro", "qap-intro", "riasec-intro",
     *GUIDED_PHASE_ALIASES,
 })
 
@@ -1327,6 +1347,7 @@ MODE_TO_SYSTEM_PROMPT_KEY: Dict[str, str] = {
     "obiettivo-summary": "prompt_obiettivo_summary",
     "qpcc-factor": "prompt_qpcc_factor",
     "qap-factor": "prompt_qap_factor",
+    "riasec-factor": "prompt_riasec_factor",
     # Keep compatibility with detailed guided paths already configured in existing databases.
     "qpcs-analysis": "prompt_qpcs_analysis",
     "qpcs-summary": "prompt_qpcs_summary",
@@ -2937,6 +2958,132 @@ DEFAULT_QAP_GUIDED_STEPS: List[Dict] = [{
                  'de': '6. Synthese und Aktionsplan',
                  'sv': '6. Syntes och handlingsplan'}}]
 
+
+# RIASEC: percorso esplorativo sugli interessi, senza passo «Strategie e
+# consigli» (nessuna strategia certificata per RIASEC). Il codice a tre lettere
+# resta al docente: nessun passo lo nomina.
+_RIASEC_AREAS = (
+    "R (Realistic), I (Investigative), A (Artistic), S (Social), "
+    "E (Enterprising), C (Conventional)"
+)
+DEFAULT_RIASEC_GUIDED_STEPS: List[Dict] = [
+    {
+        "id": "riasec-intro",
+        "sort_order": 0,
+        "label": "0. Patto di Collaborazione",
+        "prompt": (
+            "Start of the RIASEC path. Welcome the student warmly and briefly explain the path in "
+            "2-3 short, natural paragraphs: exploring, step by step, the interest areas that emerged "
+            "from the activities they rated, to find directions worth exploring for study and work. "
+            "Frame the interaction: questions along the way are open prompts for self-reflection; "
+            "you explain or clarify whenever they ask. Mention confidentiality. Do NOT analyse the "
+            "scores yet. Then ASK whether there is anything they would like you to do during the "
+            "conversation - for example, help them with the language or translate a word - and tell "
+            "them you will keep it in mind. Finally, invite the student to click the 'Next Step' "
+            "button in the path panel whenever they are ready. Do NOT ask them to type a "
+            "confirmation and do NOT emit any step marker."
+        ),
+        "system_prompt_mode": "riasec-factor",
+        "color_theme": "cyan",
+        "questionnaire_type": "RIASEC",
+        "label_i18n": {
+            "en": "0. Collaboration Agreement",
+            "es": "0. Pacto de Colaboración",
+            "fr": "0. Pacte de Collaboration",
+            "de": "0. Zusammenarbeitsvereinbarung",
+            "sv": "0. Samarbetsöverenskommelse",
+        },
+    },
+    {
+        "id": "riasec-profilo",
+        "sort_order": 1,
+        "label": "1. Lettura del Profilo",
+        "prompt": (
+            f"Read my whole RIASEC interest profile: {_RIASEC_AREAS}. For each area give my "
+            "total out of 40 and, in one or two sentences, the kind of activities it gathers. "
+            "Then name, in words, the two or three areas with the highest totals as the paths "
+            "worth exploring first, and the lowest ones. These are my interests, not abilities "
+            "or a verdict on what I should do. Do not give practical advice here: the steps "
+            "that follow explore the areas in conversation."
+        ),
+        "system_prompt_mode": "riasec-factor",
+        "color_theme": "slate",
+        "questionnaire_type": "RIASEC",
+        "label_i18n": {
+            "en": "1. Reading Your Profile",
+            "es": "1. Lectura del Perfil",
+            "fr": "1. Lecture du Profil",
+            "de": "1. Profilübersicht",
+            "sv": "1. Profilöversikt",
+        },
+    },
+    {
+        "id": "riasec-forti",
+        "sort_order": 2,
+        "label": "2. Gli interessi più forti",
+        "prompt": (
+            "You are now exploring my strongest interest areas, the ones with the highest totals. "
+            "If a previous topic was still open, close it in ONE short sentence. Recall in a few "
+            "words what these areas gather, then open the reflection with exactly ONE open "
+            "question on a single aspect: which activities of this kind I already do or enjoy, "
+            "in or out of school. Explore other aspects in later turns only if needed."
+        ),
+        "system_prompt_mode": "riasec-factor",
+        "color_theme": "blue",
+        "questionnaire_type": "RIASEC",
+        "label_i18n": {
+            "en": "2. Your Strongest Interests",
+            "es": "2. Tus intereses más fuertes",
+            "fr": "2. Tes intérêts les plus forts",
+            "de": "2. Deine stärksten Interessen",
+            "sv": "2. Dina starkaste intressen",
+        },
+    },
+    {
+        "id": "riasec-deboli",
+        "sort_order": 3,
+        "label": "3. Gli interessi meno attraenti",
+        "prompt": (
+            "You are now looking at my least attractive interest areas, the ones with the lowest "
+            "totals. If a previous topic was still open, close it in ONE short sentence. A low "
+            "total is not a weakness: it may reflect little experience of those activities. Open "
+            "the reflection with exactly ONE open question on a single aspect: whether I have "
+            "actually tried activities of this kind, or know them only from the outside."
+        ),
+        "system_prompt_mode": "riasec-factor",
+        "color_theme": "violet",
+        "questionnaire_type": "RIASEC",
+        "label_i18n": {
+            "en": "3. Your Least Attractive Interests",
+            "es": "3. Tus intereses menos atractivos",
+            "fr": "3. Tes intérêts les moins attirants",
+            "de": "3. Deine am wenigsten reizvollen Interessen",
+            "sv": "3. Dina minst lockande intressen",
+        },
+    },
+    {
+        "id": "riasec-esplorare",
+        "sort_order": 4,
+        "label": "4. Percorsi da esplorare",
+        "prompt": (
+            "Closing the RIASEC path. Bring together what emerged: my strongest areas and what I "
+            "said about them. Suggest two or three fields of study or work worth exploring that "
+            "match those areas, as possibilities to look into and never as a recommendation. "
+            "Then ask for ONE concrete way I could explore one of them this month (a visit, a "
+            "conversation, a short course, a try-out activity)."
+        ),
+        "system_prompt_mode": "riasec-factor",
+        "color_theme": "emerald",
+        "questionnaire_type": "RIASEC",
+        "label_i18n": {
+            "en": "4. Paths to Explore",
+            "es": "4. Caminos por explorar",
+            "fr": "4. Pistes à explorer",
+            "de": "4. Wege zum Erkunden",
+            "sv": "4. Vägar att utforska",
+        },
+    },
+]
 
 # --- Passo «Strategie e consigli» dei percorsi a fattori (#749) ---
 # Ultimo passo del percorso, subito dopo la sintesi e prima della fase fissa
