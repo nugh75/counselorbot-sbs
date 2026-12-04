@@ -45,12 +45,15 @@ ORDER_PRIVATE = 80     # private blocks and markers
 # strategies: none (no new practical action) | certified | certified_or_approved
 #             (sources allowed when an action is offered) | proactive (must propose).
 # step_marker: required | forbidden ([[AVANZA_STEP]]).
+# explanations: on_request (explain only when asked, the policy before 2026-12-04)
+#               | explain_and_check (explain concepts as they come up, then check).
 RULE_VALUES = {
     "questions": None,  # tuple validated separately
     "format": {"prose", "list", "chosen"},
     "language": None,   # "selected" or a two-letter code
     "strategies": {"none", "certified", "certified_or_approved", "proactive"},
     "step_marker": {"required", "forbidden"},
+    "explanations": {"on_request", "explain_and_check"},
 }
 
 
@@ -357,6 +360,7 @@ _CODE_ENTRIES = (
             _r("strategies", "none", "Introduce no new practical action in this turn."),
             _r("strategies", "certified_or_approved", "Offer new practical actions only from the certified candidates supplied for this turn or, when "),
             _r("step_marker", "forbidden", "Use no [[AVANZA_STEP]] marker or fixed sequence."),
+            _r("explanations", "explain_and_check", "Then close with a check as the turn's only "),
         ),
     ),
     PromptEntry(
