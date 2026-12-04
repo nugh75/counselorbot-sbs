@@ -181,7 +181,7 @@ export default function FiloPage() {
             if (canWrite && row.status === 'in_progress' && !row.counselor_id) {
                 const prefs = await fetchAccountPreferences();
                 if (!prefs.counselor_ready || !prefs.counselor_id) {
-                    router.push('/counselor?next=%2Fbussola');
+                    router.push('/counselor?next=%2Ffilo');
                     return;
                 }
                 setSession(await startOrientation(lang, false, prefs.counselor_id));
@@ -214,7 +214,7 @@ export default function FiloPage() {
         try {
             const prefs = await fetchAccountPreferences();
             if (!prefs.counselor_ready || !prefs.notebook_ready || !prefs.counselor_id) {
-                router.push('/inizia?next=%2Fbussola');
+                router.push('/inizia?next=%2Ffilo');
                 return;
             }
             setAtFork(false);
