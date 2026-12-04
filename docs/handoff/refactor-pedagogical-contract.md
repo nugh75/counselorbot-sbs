@@ -1,7 +1,7 @@
 # Handoff — refactor/pedagogical-contract (s14)
 
 ## Stato
-Implementazione completa, PR aperta verso main. **Merge solo dopo l'ok dell'utente sulla pagina di revisione** `docs/prompts/contratto-pedagogico.md`.
+Implementazione completa, PR https://github.com/nugh75/counselorbot-sbs/pull/1131 aperta verso main. **Merge solo dopo l'ok dell'utente sulla pagina di revisione** `docs/prompts/contratto-pedagogico.md`.
 
 ## Fatto
 - `backend/prompt_contract.py`: contratto unico, regole come coppie (piena, compatta), `step_kind` (intro / exploration / advice dal registro), spiega+controlla in esplorazione, consigli solo nel passo dedicato.
