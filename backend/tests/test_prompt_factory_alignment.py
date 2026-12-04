@@ -37,7 +37,7 @@ def old_factory_step(db, definition):
 
 def test_catalog_covers_all_paths_and_shared_chat_prompts_but_not_ui_or_settings():
     configs, steps = factory_catalog()
-    assert len(STEP_LIST_NAMES) == 13
+    assert len(STEP_LIST_NAMES) == 14
     for key in ("prompt_generic", "prompt_cross_synthesis", "prompt_site_chat_docente",
                 "prompt_site_chat_studente", "prompt_counselorbot_chat_docente",
                 "counselorbot_chat_context", "pqbl_question_generation_prompt", "directive_language"):
@@ -69,7 +69,7 @@ def test_preview_and_confirmation_update_every_path_and_keep_personalised_and_lo
             preview = client.get("/api/admin/prompt-factory-alignment/preview")
             assert preview.status_code == 200
             plan = preview.json()
-            assert len(plan["changes"]) == 15
+            assert len(plan["changes"]) == 16
             assert all(item["status"] == "factory_update" for item in plan["changes"])
             assert len(plan["preserved"]) == 1
             preserved = plan["preserved"][0]
@@ -82,7 +82,7 @@ def test_preview_and_confirmation_update_every_path_and_keep_personalised_and_lo
             response = client.post("/api/admin/prompt-factory-alignment/apply", json={"review_hash": plan["review_hash"]})
             assert response.status_code == 200
             result = response.json()
-            assert result["updated"] == 15
+            assert result["updated"] == 16
             assert result["config_values"] == {key: configs[key] for key in ("prompt_site_chat_docente", "pqbl_question_generation_prompt")}
             assert set(result["step_prompts"]) == {row.id for row in rows}
             assert rows[0].label_i18n == {"sv": "Personlig etikett"}

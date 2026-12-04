@@ -239,6 +239,9 @@ _STEP_RULES: dict[str, tuple] = {
         _r("strategies", "none", "Add no new practical suggestion: the Strategies and advice step that follows proposes them"),
         _r("step_marker", "required", "On the last line put only [[AVANZA_STEP]]"),
     ),
+    "riasec-profilo": (_r("strategies", "none", "Do not give practical advice here"),),
+    **{sid: (_q(1, 1, "exactly ONE open question on a single aspect"),)
+       for sid in ("riasec-forti", "riasec-deboli")},
 }
 
 # Config keys the factory defines, grouped by consumer.
@@ -250,7 +253,7 @@ _SYSTEM_KEYS = (
     "prompt_futuro_interview", "prompt_futuro_summary", "prompt_obiettivo_interview",
     "prompt_obiettivo_summary", "prompt_qpcs_factor", "prompt_qpcs_analysis", "prompt_qpcs_summary",
     "prompt_qpcc_factor", "prompt_qap_factor", "prompt_qpcc_summary", "prompt_qap_interview",
-    "prompt_qpcc_interview", "prompt_qap_summary",
+    "prompt_qpcc_interview", "prompt_qap_summary", "prompt_riasec_factor",
     # Fixed phases (GUIDED_PHASE_SYSTEM_PROMPT_DEFINITIONS): questions and step openings.
     "prompt_guided_questions", "prompt_intro", "prompt_qsar_intro", "prompt_ztpi_intro", "prompt_savickas_intro",
     "prompt_evstudio_intro", "prompt_evprof_intro", "prompt_obbstudio_intro", "prompt_obbdocenza_intro",

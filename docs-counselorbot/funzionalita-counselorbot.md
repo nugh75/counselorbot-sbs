@@ -355,9 +355,15 @@ tre piste più forti come spunti da esplorare, senza codice e senza etichette
 di tipo; il codice a tre lettere compare solo nella vista docente dei risultati.
 La lingua tedesca riprende la traduzione pubblicata della Short Form tedesca
 (CC BY 4.0, Roemer, Lewis & Rounds 2023); italiano, spagnolo, francese e svedese
-sono **traduzioni CounselorBot da validare**. Lo strumento non ha chat guidata
-in questo lotto; i punteggi sono disponibili con le API standard degli strumenti
-per lo step «Mi riconosco?» di «Pensare al futuro».
+sono **traduzioni CounselorBot da validare**. Dalla pagina dei risultati
+«Avvia la chat» apre la chat guidata RIASEC in cinque passi: patto, lettura del
+profilo (totali su 40, in parole e senza codice a tre lettere), interessi più
+forti, interessi meno attraenti, percorsi da esplorare. I passi sono creati alla
+prima apertura, solo se mancano. Chi ha già una compilazione RIASEC salvata,
+riaprendo lo strumento, sceglie «Riprendi dai dati precedenti» oppure «Compila
+il questionario»; senza compilazioni si va dritti al questionario. I punteggi
+sono disponibili anche con le API standard degli strumenti per lo step «Mi
+riconosco?» di «Pensare al futuro».
 
 Crediti richiesti dalla O*NET Tools Developer License: “This page includes
 information from the O*NET Career Exploration Tools by the U.S. Department of

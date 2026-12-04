@@ -40,6 +40,8 @@ export type QuestionnaireSource =
  * (SAVICKAS, IDEA, eventi) o id fuori catalogo.
  */
 export function questionnaireSource(id: string, lang: string): QuestionnaireSource {
+    // RIASEC (O*NET) non ha un sito esterno: si compila in app in tutte le lingue.
+    if (id === 'RIASEC') return { kind: 'in-app', href: `/somministrazione/${id}` };
     const external = STRATEGIC_COMPETENCES_URLS[id];
     if (!external) return null;
 

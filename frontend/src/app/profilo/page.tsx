@@ -215,7 +215,7 @@ export default function ProfilePage() {
             new Date(a.submitted_at).getTime() - new Date(b.submitted_at).getTime()
         );
         for (const s of sorted) {
-            if (['QSA', 'QSAr', 'ZTPI', 'SAVICKAS', 'QPCS', 'QPCC', 'QAP'].includes(s.questionnaire_type)) {
+            if (['QSA', 'QSAr', 'ZTPI', 'SAVICKAS', 'QPCS', 'QPCC', 'QAP', 'RIASEC'].includes(s.questionnaire_type)) {
                 addCompletedProfile(s.questionnaire_type, s.session_id, s.scores || {});
             }
         }

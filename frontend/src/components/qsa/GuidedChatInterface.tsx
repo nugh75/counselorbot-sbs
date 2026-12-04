@@ -331,6 +331,17 @@ export function buildScoresFormatter(
         };
     }
 
+    // RIASEC: totali grezzi 0-40 per area, nessuno stanine.
+    if (questionnaireType === 'RIASEC') {
+        return (scores: Record<string, number>): string => {
+            const parts = cfg.factors
+                .filter((factor) => factor.code in scores)
+                .map((factor) => `- ${factor.code} (${factorName(factor.code, factor.name)}): ${scores[factor.code]}/40`)
+                .join('\n');
+            return `PROFILO RIASEC DELLO STUDENTE:\n${parts}`;
+        };
+    }
+
     // Questionari basati su punteggi (QSA, QSAr, QPCS, QPCC, QAP): elenca i fattori
     // raggruppati per prefisso, ciascuno con il nome localizzato.
     return (scores: Record<string, number>): string => {

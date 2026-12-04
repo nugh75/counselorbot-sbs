@@ -159,7 +159,8 @@ export function InputMethodSelector({ onSelect, onBack, questionnaire, studentFl
         }] : []),
         { key: 'own', title: t('method.chat.own.title'), desc: t('method.chat.own.desc') },
     ] : [
-        { key: 'manual', title: t('method.manual.title'), desc: manualDescription },
+        // RIASEC si compila solo nel runner: i totali 0-40 non si scrivono a mano.
+        ...(questionnaire?.id !== 'RIASEC' ? [{ key: 'manual' as Method, title: t('method.manual.title'), desc: manualDescription }] : []),
         ...(hasProfileUpload ? [{
             key: 'upload' as Method,
             title: t('method.upload.title'),

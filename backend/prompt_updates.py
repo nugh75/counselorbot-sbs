@@ -54,7 +54,8 @@ def make_plan(snapshot):
                      "DEFAULT_QAP_GUIDED_STEPS", "DEFAULT_IDEA_GUIDED_STEPS",
                      "DEFAULT_EVENTO_STUDIO_GUIDED_STEPS", "DEFAULT_EVENTO_PROFESSIONALE_GUIDED_STEPS",
                      "DEFAULT_FUTURO_GUIDED_STEPS",
-                     "DEFAULT_OBIETTIVO_STUDIO_GUIDED_STEPS", "DEFAULT_OBIETTIVO_DOCENZA_GUIDED_STEPS")
+                     "DEFAULT_OBIETTIVO_STUDIO_GUIDED_STEPS", "DEFAULT_OBIETTIVO_DOCENZA_GUIDED_STEPS",
+                     "DEFAULT_RIASEC_GUIDED_STEPS")
         for step in getattr(config, name)
     }
     changes = []

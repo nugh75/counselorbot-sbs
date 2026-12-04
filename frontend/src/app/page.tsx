@@ -344,7 +344,7 @@ function HomeFlow() {
             // compilazioni salvate la scelta "riprendi un profilo" vive solo lì.
             const method = getInputMethodPref();
             const hasSaved = savedResults?.some((r) => r.questionnaire_type === questionnaire.id) ?? true;
-            const usable = method === 'upload' ? supportsProfileUpload(questionnaire.id) : method === 'manual';
+            const usable = method === 'upload' ? supportsProfileUpload(questionnaire.id) : method === 'manual' && questionnaire.id !== 'RIASEC';
             // In prova la scelta dello studente simulato e del suo repertorio
             // vive nella schermata del metodo: niente scorciatoia.
             if (method && usable && !hasSaved && (studentEntry.current || readStoredNotebookContext() !== 'practice')) {
@@ -590,15 +590,6 @@ function HomeFlow() {
         const requestedId = params.get('start') || params.get('q');
         if (!requestedId) { returnToStudentArea(); return; }
 
-        // RIASEC is administered item by item and returns an exploratory
-        // profile, so it uses the existing compilation runner instead of the
-        // factor-score form and the guided chat.
-        if (requestedId === 'RIASEC' && params.get('from') !== 'plan') {
-            consumeEntry();
-            router.replace('/somministrazione/RIASEC');
-            return;
-        }
-
         const startedFromPlan = params.get('from') === 'plan';
         const pathId = Number(params.get('path_id'));
         const stepId = Number(params.get('path_step_id'));
@@ -611,6 +602,19 @@ function HomeFlow() {
                 consumeEntry();
                 returnToStudentArea();
                 return;
+            }
+
+            // RIASEC si compila solo nel runner (niente punteggi a mano): ci si va
+            // dritti finché non c'è una compilazione salvata da riprendere.
+            if (requestedId === 'RIASEC' && !startedFromPlan) {
+                const saved: unknown = await apiFetch('/api/user/questionnaire-results')
+                    .then((res) => (res.ok ? res.json() : []))
+                    .catch(() => []);
+                if (!Array.isArray(saved) || !saved.some((row) => row?.questionnaire_type === 'RIASEC')) {
+                    consumeEntry();
+                    router.replace('/somministrazione/RIASEC');
+                    return;
+                }
             }
 
             let questionnaire = QUESTIONNAIRES[requestedId as QuestionnaireType];
