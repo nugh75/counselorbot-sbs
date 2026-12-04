@@ -1,4 +1,4 @@
-fastapi
+fastapi==0.165.0  # pinned with opentelemetry below, 2026-12-04
 uvicorn
 sqlalchemy>=2.0,<2.1
 pydantic
@@ -27,3 +27,5 @@ pypdf
 pymupdf==1.28.2
 pymupdf4llm==1.28.2
 pytest
+opentelemetry-api==1.45.2  # 1.46.0 breaks FastAPI native telemetry (get_logger TypeError), 2026-12-04
+opentelemetry-semantic-conventions==0.66b2
