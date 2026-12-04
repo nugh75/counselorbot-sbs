@@ -173,7 +173,8 @@ test('chat primitives have no hand-written field, pill or focus override', () =>
         for (const line of source.split('\n').filter(item => /<(?:input|select|textarea)\b/.test(item))) {
             assert.doesNotMatch(line, /bg-(?:white|slate)-|border-(?:slate|indigo)-/, `${name}.tsx: ${line.trim()}`);
         }
-        for (const line of source.split('\n').filter(item => item.includes('rounded-full'))) {
+        // Eccezione voluta: la pillola degli strumenti citati nel testo (ChatMarkdown).
+        for (const line of source.split('\n').filter(item => item.includes('rounded-full') && !item.startsWith('const toolMentionPill = '))) {
             assert.doesNotMatch(line, /\bpx-/, `${name}.tsx: pill written by hand`);
         }
     }

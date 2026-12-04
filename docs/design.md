@@ -187,6 +187,9 @@ hex, niente `h-11` e niente classi di palette grezze) alle primitive `Button`,
 allineano zona per zona. `lib/flat-chat-stack.test.ts` fa lo stesso per lo stack
 delle chat e il percorso guidato (#962): token, niente pillole, `Card` boxed o
 campi a mano.
+Unica pillola ammessa nelle primitive chat: lo strumento citato nel testo di una
+risposta (`ChatMarkdown`, opzione `toolMentions`, attiva solo in `/filo`),
+`rounded-full bg-brand-soft text-link`, chiesta dall'utente il 2026-12-04.
 
 ### 2.8 Colori di ruolo (#834)
 

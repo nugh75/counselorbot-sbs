@@ -1,12 +1,13 @@
 'use client';
 
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { TriangleAlert } from 'lucide-react';
 import { DiagramBlock } from '@/components/ui/DiagramBlock';
 import { splitDiagramContent } from '@/lib/diagram-content';
+import { remarkToolMentions, type ToolMentions } from '@/lib/tool-mentions';
 
 // Testo delle risposte nelle chat (chat guidata, Bussola, assistente), preso
 // dalla chat guidata: stesso HTML per lo stesso contenuto. Gli stili stanno
@@ -56,11 +57,48 @@ const markdownComponents: Components = {
     hr: (props) => <hr className="my-3 border-line" {...omitMarkdownNode(props)} />,
 };
 
+const plainPlugins = [remarkGfm];
+
+// Strumenti citati nel testo (opzione `toolMentions`, spenta di default): il
+// plugin marca la citazione, qui diventa la pillola. Il link ha un href vero
+// (nuova scheda, copia dell'indirizzo); `onOpen` sostituisce la navigazione.
+// Unica pillola delle primitive chat, chiesta dall'utente (2026-12-04): fondo
+// tenue del brand, testo link; l'interlinea non cambia (solo py-0.5).
+const toolMentionPill = 'rounded-full bg-brand-soft px-2 py-0.5 font-semibold text-link box-decoration-clone hover:underline';
+
+function toolMentionComponents(onOpen?: (href: string) => void): Components {
+    return {
+        ...markdownComponents,
+        span: (props) => {
+            const { 'data-tool-mention': href, children, ...rest } = omitMarkdownNode(props) as typeof props & { 'data-tool-mention'?: string };
+            if (!href) return <span {...rest}>{children}</span>;
+            return (
+                <a
+                    href={href}
+                    onClick={onOpen && ((event) => { event.preventDefault(); onOpen(href); })}
+                    className={toolMentionPill}
+                >
+                    {children}
+                </a>
+            );
+        },
+    };
+}
+
 // Diagrammi, errori del provider e testo arrivano nello stesso messaggio:
 // splitDiagramContent li separa e pulisce i metadati privati.
 // Memoizzato (le proprietà sono stringhe): durante lo streaming i messaggi
 // precedenti non vengono rianalizzati a ogni frammento.
-export const ChatMarkdown = memo(function ChatMarkdown({ content, locale, errorMessage }: { content: string; locale: string; errorMessage: string }) {
+// `toolMentions` e `onToolOpen` vanno memorizzati da chi li passa.
+export const ChatMarkdown = memo(function ChatMarkdown({ content, locale, errorMessage, toolMentions, onToolOpen }: {
+    content: string;
+    locale: string;
+    errorMessage: string;
+    toolMentions?: ToolMentions;
+    onToolOpen?: (href: string) => void;
+}) {
+    const remarkPlugins = useMemo(() => toolMentions ? [remarkGfm, remarkToolMentions(toolMentions)] : plainPlugins, [toolMentions]);
+    const components = useMemo(() => toolMentions ? toolMentionComponents(onToolOpen) : markdownComponents, [toolMentions, onToolOpen]);
     return splitDiagramContent(content).map((segment, index) => (
         segment.kind === 'diagram' ? (
             <DiagramBlock key={`diagram-${index}`} spec={segment.spec} locale={locale} />
@@ -76,8 +114,8 @@ export const ChatMarkdown = memo(function ChatMarkdown({ content, locale, errorM
         ) : (
             <div key={`markdown-${index}`} className="min-w-0 max-w-full [overflow-wrap:anywhere]">
                 <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    components={markdownComponents}
+                    remarkPlugins={remarkPlugins}
+                    components={components}
                 >
                     {segment.content}
                 </ReactMarkdown>
