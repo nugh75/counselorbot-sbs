@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 type Level = { label: string; meta: boolean; short_prompt: boolean } & Record<string, string | boolean | number | null>;
 type Profile = { level?: string; context_tokens?: number; input_tokens?: number; compact?: boolean };
 type Assignment = { target: string; profile: Profile };
+type Resolved = Record<string, { channel: 'locale' | 'grande'; level: string }>;
 const LIMITS = ['directives_tokens', 'persona_tokens', 'profile_tokens', 'knowledge_tokens', 'knowledge_top_n', 'history_turns'] as const;
 
 export function ModelContextSettings() {
@@ -15,6 +16,7 @@ export function ModelContextSettings() {
     const [levels, setLevels] = useState<Record<string, Level>>({});
     const [savedLevels, setSavedLevels] = useState<Record<string, Level>>({});
     const [assignments, setAssignments] = useState<Assignment[]>([]);
+    const [resolved, setResolved] = useState<Resolved>({});
     const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
     const [saving, setSaving] = useState('');
     const [status, setStatus] = useState('');
@@ -26,6 +28,7 @@ export function ModelContextSettings() {
         return {
             levels: data.levels as Record<string, Level>,
             assignments: Object.entries(data.profiles as Record<string, Profile>).map(([target, profile]) => ({ target, profile })),
+            resolved: (data.resolved ?? {}) as Resolved,
         };
     }, []);
     const load = useCallback(async () => {
@@ -33,7 +36,7 @@ export function ModelContextSettings() {
         try {
             const data = await fetchSettings();
             setLevels(data.levels); setSavedLevels(data.levels);
-            setAssignments(data.assignments);
+            setAssignments(data.assignments); setResolved(data.resolved);
             setState('ready');
         } catch { setState('error'); }
     }, [fetchSettings]);
@@ -43,7 +46,7 @@ export function ModelContextSettings() {
             .then((data) => {
                 if (!active) return;
                 setLevels(data.levels); setSavedLevels(data.levels);
-                setAssignments(data.assignments);
+                setAssignments(data.assignments); setResolved(data.resolved);
                 setState('ready');
             })
             .catch(() => { if (active) setState('error'); });
@@ -115,6 +118,13 @@ export function ModelContextSettings() {
             </div>)}
             <div className="flex flex-wrap gap-2"><Button variant="secondary" onClick={() => { setAssignments([...assignments, { target: '', profile: {} }]); setStatus(''); }}>{t('admin.context.addAssignment')}</Button><Button onClick={() => void save('model_context_profiles')}>{t('admin.context.saveAssignments')}</Button></div>
         </fieldset>
+        <section aria-label={t('admin.context.channels')} className="space-y-2">
+            <h4 className="text-sm font-semibold">{t('admin.context.channels')}</h4>
+            <p className="text-xs text-ink-muted">{t('admin.context.channelsHelp')}</p>
+            <ul className="space-y-1 text-xs">
+                {Object.entries(resolved).map(([target, row]) => <li key={target}><code>{target}</code> · {t(`admin.context.channel_${row.channel}`)} · {savedLevels[row.level]?.label ?? row.level}</li>)}
+            </ul>
+        </section>
         <p role="status" className="text-xs text-ink-muted">{saving ? t('admin.promptMap.saving') : status}</p>
         {error && <p role="alert" className="text-xs text-danger">{error}</p>}
     </section>;
