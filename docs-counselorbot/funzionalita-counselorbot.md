@@ -1034,6 +1034,13 @@ estrarre i punteggi e non ne viene conservata una copia. Le sessioni salvate con
 OpenCode si riaprono come chat libera. Tra le domande suggerite dell’Assistente quella
 sull’esperienza OpenCode è sostituita da una sul formato delle risposte della chat.
 
+**Bolle e azioni delle chat (dicembre 2026).** Le chat guidata, libera, Bussola e
+Assistente usano la stessa bolla: un unico padding responsive e un solo bordo,
+senza il secondo riquadro attorno al testo Markdown. La chat libera ha un
+benvenuto al primo ingresso, il trascritto annunciato con il titolo della
+conversazione e, sotto ogni risposta valutabile, 👍/👎 accanto a diagramma e
+ascolto; il feedback si salva con lo stesso meccanismo della chat guidata.
+
 **Chat libera: barra laterale e prompt propri (#754).** La barra laterale della
 chat libera è quella della chat guidata senza il percorso a passi: le barre
 colorate dei punteggi, raggruppate per area con i nomi dei fattori, e il
