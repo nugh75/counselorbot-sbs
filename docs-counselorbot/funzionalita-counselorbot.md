@@ -4220,6 +4220,19 @@ i pulsanti di scelta e le risposte rapide arrivano a 44 px e i colori passano da
 token del tema, così il tema scuro non dipende più dal remap. Nessuna modifica a
 dati, flussi o Guida interfaccia.
 
+### Micro-chat dei Cambiamenti sulle primitive condivise
+
+La chat di riflessione di `/profilo/cambiamenti` usa le stesse parti delle altre
+chat: l'intestazione interna porta il nome dello strumento, le risposte e i
+messaggi dell'utente sono bolle del tema con Markdown unico (tabelle, codice e
+diagrammi come altrove), l'attesa mostra i tre puntini con l'etichetta e l'invio
+funziona con Invio (Maiusc+Invio va a capo). Il trascritto è annunciato come
+registro della conversazione, scorre solo se si è già in fondo e resta dentro la
+scheda piatta con altezza contenuta; gli errori compaiono come avviso, non come
+testo della risposta. Sotto le risposte ci sono 👍/👎, registrati con lo stesso
+meccanismo di feedback delle altre chat. Nessuna modifica ai dati della
+riflessione.
+
 ### Controlli automatici del frontend (#982, #773)
 
 A ogni modifica del frontend la verifica su GitHub controlla ora anche i tipi
