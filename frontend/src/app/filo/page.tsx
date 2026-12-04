@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowDown, ArrowRight, Check, GitBranch, Mic, NotebookPen, Route, Sparkles, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { ArrowRight, Check, GitBranch, Mic, NotebookPen, Route, Sparkles, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { AudioInput } from '@/components/ui/AudioInput';
 import { AudioSendOption } from '@/components/ui/AudioSendOption';
 import { AudioLanguageOption } from '@/components/ui/AudioLanguageOption';
@@ -26,6 +26,8 @@ import { Tooltip } from '@/components/ui/Tooltip';
 import { diagramContentForSpeech } from '@/lib/diagram-content';
 import { ChatMarkdown } from '@/components/ui/ChatMarkdown';
 import { QuestionnaireLink } from '@/components/ui/QuestionnaireLink';
+import { EntryLink, EntrySection } from '@/components/ui/EntryList';
+import ToolIllustration from '@/components/ui/ToolIllustration';
 import { ChatContinuation, useChatContinuation } from '@/components/ui/ChatContinuation';
 import { isNearBottom } from '@/lib/chat-scroll';
 import { createStreamedMessage } from '@/lib/streamed-message';
@@ -38,21 +40,25 @@ import {
     startOrientation,
     type OrientationMessage,
     type OrientationSession,
+    type OrientationSessionRecommendation,
 } from '@/lib/orientation-api';
 import { QUESTIONNAIRES, type QuestionnaireType } from '@/lib/questionnaires';
-import { skipOrientationThisVisit, orientationToolHref, safeOrientationNext } from '@/lib/tool-catalog';
+import { skipOrientationThisVisit, orientationToolHref, resolveActiveStudentTools, safeOrientationNext } from '@/lib/tool-catalog';
+import { latestPausedByTool } from '@/lib/catalog-status';
+import type { FrozenSessionSummary } from '@/lib/frozen-session';
+import { useInstrumentCatalog } from '@/lib/use-instrument-catalog';
 import { fetchAccountPreferences } from '@/lib/account-preferences';
 import { NotebookContextSelector } from '@/components/qsa/NotebookContextSelector';
 import { PracticeNotebookPicker } from '@/components/qsa/PracticeNotebookPicker';
-import { getIdentity } from '@/lib/auth';
+import { apiFetch, getIdentity } from '@/lib/auth';
 import { canUseTeacherAssistant } from '@/lib/roles';
 import { useUserAccess } from '@/lib/use-user-access';
 import { isToolAllowed } from '@/lib/user-access';
 import { notebookContextPayload, readStoredNotebookContext, readStoredPracticeNotebookId, storeNotebookContext, storePracticeNotebookId, type NotebookContextChoice } from '@/lib/notebook-context';
 import { useClientValue } from '@/lib/use-client-value';
 import { useResumeOverview, type ResumeOverviewItem } from '@/lib/resume-overview';
-import { orientationTitleKey, resumeCardRows, resumeDueLabel } from '@/lib/orientation-name';
-import { useResumeEntries } from '@/lib/use-resume-entries';
+import { isResumeDeadline, orientationTitleKey, resumeCardRows, resumeDueLabel, resumeIllustration, startTools } from '@/lib/orientation-name';
+import { resumeHref, useResumeEntries } from '@/lib/use-resume-entries';
 import { resumeLabel } from '@/lib/resume-label';
 import { SkeletonEntryList } from '@/components/ui/Skeleton';
 
@@ -68,64 +74,135 @@ function toolName(id: string, t: (key: string) => string): string {
     return localized === `q.${id}.name` ? name : localized;
 }
 
-function toolDescription(id: string, t: (key: string) => string): string {
-    if (id === 'pqbl') return t('pqbl.card.desc');
-    return t(`q.${id}.description`);
-}
-
-function ResumeCards({ items, localResume, loading, error, started }: {
+// «Da riprendere»: same entries as the Personal area (EntrySection + EntryLink).
+function ResumeSection({ items, localResume, loading, error }: {
     items: ResumeOverviewItem[];
     localResume: ReturnType<typeof useResumeEntries>['localResume'];
     loading: boolean;
     error: boolean;
-    started: boolean;
 }) {
     const { t, lang, tf } = useI18n();
     if (loading) return <SkeletonEntryList rows={2} className="py-2" />;
     if (error) return <Callout variant="danger" icon={null}>{t('orientation.resume.error')}</Callout>;
-    if (!started) {
-        return (
-            <Card as="section" variant="flat" className="border-brand-line">
-                <h2 className="text-xl font-semibold text-ink">{t('orientation.resume.empty.title')}</h2>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">{t('orientation.resume.empty.body')}</p>
-            </Card>
-        );
-    }
     const rows = resumeCardRows(items, localResume, localResume ? resumeLabel(localResume.instrument, null, tf) : null);
     if (rows.length === 0) return null;
     return (
-        <section aria-labelledby="resume-cards-title">
-            <h2 id="resume-cards-title" className="text-xl font-semibold text-ink">{t('orientation.resume.title')}</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {rows.map((item) => {
-                    const due = resumeDueLabel(item.due, lang);
+        <EntrySection id="resume-cards-title" title={t('orientation.resume.title')} subtitle={t('orientation.resume.subtitle')}>
+            {rows.map((item) => {
+                const due = resumeDueLabel(item.due, lang);
+                const status = t(`orientation.resume.status.${item.status}`);
+                return (
+                    <EntryLink
+                        key={item.id}
+                        idPrefix="filo-resume"
+                        id={item.id}
+                        href={item.href}
+                        // Le pagine `/?…` leggono lo stato al mount: serve un caricamento vero.
+                        reload={item.href.startsWith('/?')}
+                        illustration={<ToolIllustration id={resumeIllustration(item)} className="h-16 w-16 shrink-0 object-contain md:h-18 md:w-18" />}
+                        name={item.kind === 'chat' ? resumeLabel(item.title, null, tf) : item.title}
+                        description={`${t(`orientation.resume.kind.${item.kind}`)}${item.detail ? ` · ${item.detail}` : ''}`}
+                        status={isResumeDeadline(item)
+                            ? <span className="font-semibold text-move">{status} · {t('orientation.resume.due', { date: due ?? '' })}</span>
+                            : due ? `${status} · ${due}` : status}
+                    />
+                );
+            })}
+        </EntrySection>
+    );
+}
+
+// «Da dove partire»: enabled tools from the catalog, no model call.
+function StartTools({ started, tried, recommendations, onPick }: {
+    started: boolean;
+    tried: string[];
+    recommendations: OrientationSessionRecommendation[];
+    onPick: (href: string) => void;
+}) {
+    const { t, tf, lang } = useI18n();
+    const { access } = useUserAccess();
+    const { rows: catalog, loading } = useInstrumentCatalog();
+    const [compiled, setCompiled] = useState<string[] | null>(null);
+    useEffect(() => {
+        let active = true;
+        void apiFetch('/api/user/questionnaire-results')
+            .then(async (res) => (res.ok ? res.json() : []))
+            .catch(() => [])
+            .then((rows: unknown) => {
+                if (active) setCompiled(Array.isArray(rows) ? rows.map((row: { questionnaire_type?: string }) => String(row.questionnaire_type ?? '')) : []);
+            });
+        return () => { active = false; };
+    }, []);
+    const tools = useMemo(() => resolveActiveStudentTools(catalog, lang, access), [catalog, lang, access]);
+    if (loading || compiled === null) return null;
+    const ids = startTools(tools.map((tool) => tool.id), [...compiled, ...tried]);
+    if (ids.length === 0) return null;
+    const byId = new Map(tools.map((tool) => [tool.id as string, tool]));
+    return (
+        <section aria-labelledby="filo-start-title">
+            <div className="border-b-2 border-line-section pb-2">
+                <h2 id="filo-start-title" className="text-xl font-semibold text-ink">{t('orientation.start.title')}</h2>
+                <p className="mt-1 text-xs text-ink-muted">{t(started ? 'orientation.start.subtitle.resume' : 'orientation.start.subtitle.first')}</p>
+            </div>
+            <div className="mt-4 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
+                {ids.map((id, index) => {
+                    const tool = byId.get(id);
+                    const reason = recommendations.find((item) => item.id === id)?.reason
+                        || t(index === 0 ? 'orientation.start.why.first' : started ? 'orientation.start.why.new' : 'orientation.start.why.next');
                     return (
-                        <Card as="article" variant="flat" key={item.id} className="flex flex-col gap-2">
-                            <p className="text-xs font-semibold text-move">
-                                {t(`orientation.resume.kind.${item.kind}`)}
-                                {item.detail ? ` · ${item.detail}` : ''}
-                            </p>
-                            <h3 className="text-base font-semibold text-ink">{item.title}</h3>
-                            <p className="text-sm text-ink-muted">
-                                {t(`orientation.resume.status.${item.status}`)}
-                                {due ? ` · ${t('orientation.resume.due', { date: due })}` : ''}
-                            </p>
-                            <Link
-                                href={item.href}
-                                className="mt-auto inline-flex min-h-control items-center gap-2 text-sm font-semibold text-link hover:underline"
-                                onClick={(event) => {
-                                    if (!item.href.startsWith('/?')) return;
-                                    event.preventDefault();
-                                    window.location.assign(item.href);
-                                }}
-                            >
-                                {t('orientation.resume.open')}<ArrowRight className="h-4 w-4" />
-                            </Link>
+                        <Card as="article" variant="flat" key={id} className={`flex flex-col ${index === 0 ? 'border-brand-line' : ''}`}>
+                            <div className="flex items-start justify-between gap-2">
+                                <ToolIllustration id={id} className="h-20 w-20 shrink-0" />
+                                {index === 0 && <span className="rounded-control bg-brand-soft px-2 py-1 text-xs font-semibold text-link">{t('orientation.start.recommended')}</span>}
+                            </div>
+                            <h3 className="mt-3 text-lg font-semibold text-ink">{tf(`q.${id}.name`, tool?.name ?? id)}</h3>
+                            <p className="mt-1 text-sm leading-relaxed text-ink-muted">{tf(`q.${id}.description`, tool?.description ?? '')}</p>
+                            <p className="mt-3 grow text-sm leading-relaxed text-ink-body">{reason}</p>
+                            {/* `/?start=<id>` salta la card di scelta: il link al questionario resta qui. */}
+                            <QuestionnaireLink instrument={id} className="mt-4" />
+                            <Button type="button" variant={index === 0 ? 'primary' : 'secondary'} onClick={() => onPick(orientationToolHref(id))} className="mt-4 justify-between">
+                                {t('orientation.pick.start')}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </Button>
                         </Card>
                     );
                 })}
             </div>
         </section>
+    );
+}
+
+// Tools proposed by the reply, inside its bubble: compact links on the brand
+// tint, no second box. A paused chat of the same tool resumes instead.
+function ToolPicks({ items, paused, onPick }: {
+    items: OrientationSessionRecommendation[];
+    paused: Map<string, FrozenSessionSummary>;
+    onPick: (href: string) => void;
+}) {
+    const { t } = useI18n();
+    return (
+        <ul className="mt-3 space-y-2" aria-label={t('orientation.picks.label')}>
+            {items.map((item) => {
+                const row = paused.get(item.id);
+                return (
+                    <li key={item.id}>
+                        <button
+                            type="button"
+                            onClick={() => onPick(row ? resumeHref(row) : orientationToolHref(item.id))}
+                            className="group flex min-h-control w-full items-center gap-3 rounded-control bg-brand-soft px-3 py-2 text-left"
+                        >
+                            <ToolIllustration id={item.id} className="h-10 w-10 shrink-0" />
+                            <span className="min-w-0 flex-1">
+                                <span className="block font-semibold text-ink group-hover:text-link">{toolName(item.id, t)}</span>
+                                {item.reason && <span className="block truncate text-xs text-ink-muted" title={item.reason}>{item.reason}</span>}
+                            </span>
+                            <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-link">
+                                {t(row ? 'orientation.pick.resume' : 'orientation.pick.start')}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </span>
+                        </button>
+                    </li>
+                );
+            })}
+        </ul>
     );
 }
 
@@ -136,7 +213,8 @@ export default function FiloPage() {
     const { access, loading: accessLoading } = useUserAccess();
     const canWrite = !accessLoading && isToolAllowed(access, 'bussola');
     const resume = useResumeOverview(!accessLoading);
-    const localResume = useResumeEntries().localResume;
+    const { localResume, frozen } = useResumeEntries();
+    const pausedByTool = useMemo(() => latestPausedByTool(frozen.filter(row => !row.practice_notebook_id)), [frozen]);
     const [session, setSession] = useState<OrientationSession | null>(null);
     // Turno in corso: il trascritto mostra subito il messaggio dell'utente e la
     // risposta che arriva; a fine stream si torna alla sessione del server.
@@ -368,12 +446,15 @@ export default function FiloPage() {
 
     // Aprire uno strumento chiude la Bussola: il gate rimanda qui chi non l'ha
     // conclusa, quindi la sessione va completata prima di uscire.
-    const leaveForTool = async (tool: string) => {
-        if (leavingRef.current || !session) return;
+    const leaveFor = async (href: string) => {
+        if (leavingRef.current) return;
         leavingRef.current = true;
         try {
-            if (session.status === 'in_progress') await completeOrientation(session.session_id);
-            router.push(orientationToolHref(tool));
+            if (session?.status === 'in_progress') await completeOrientation(session.session_id);
+            skipOrientationThisVisit();
+            // Le pagine `/?…` leggono lo stato al mount: serve un caricamento vero.
+            if (href.startsWith('/?')) window.location.assign(href);
+            else router.push(href);
         } catch {
             setError(t('orientation.error'));
             leavingRef.current = false;
@@ -386,6 +467,10 @@ export default function FiloPage() {
     const errorNote = error
         ? <Callout variant="danger" icon={null}>{error}</Callout>
         : null;
+
+    // Le proposte della sessione stanno nella bolla dell'ultima risposta.
+    const picks = (session?.recommendations ?? []).filter(item => isToolAllowed(access, item.id));
+    const lastAssistantIndex = displayMessages.findLastIndex(message => message.role === 'assistant');
 
     // Due soli stati per lo screen reader: l'attesa e la risposta arrivata.
     const lastMessage = displayMessages[displayMessages.length - 1];
@@ -410,16 +495,13 @@ export default function FiloPage() {
 
     return (
         <div className="page-wide space-y-8">
-            <header className="max-w-3xl space-y-2">
-                <p className="text-xs font-semibold text-move">{t('orientation.eyebrow')}</p>
+            <header className="max-w-3xl">
                 <PageHeader
                     title={t(titleKey)}
-                    subtitle={t('orientation.subtitle')}
+                    subtitle={t(started ? 'orientation.greeting.resume' : 'orientation.greeting.first')}
                     icon={<Route className="h-12 w-12 shrink-0 text-link" aria-hidden="true" />}
                 />
             </header>
-
-            <ResumeCards items={resume.data?.items ?? []} localResume={localResume} loading={resume.loading} error={resume.error} started={started} />
 
             {loading ? (
                 <SkeletonEntryList rows={3} className="py-6" />
@@ -464,6 +546,7 @@ export default function FiloPage() {
                                     <ChatBubble role={message.role === 'user' ? 'user' : 'assistant'}>
                                         <div data-voice-source={message.role === 'assistant' ? `bussola-${session.session_id}-${index}` : undefined}
                                             data-voice-language={session.language || lang} data-voice-counselor={session.counselor_id ?? undefined} className="min-w-0 max-w-full">{message.role === "assistant" ? <ChatMarkdown content={message.content} locale={session.language || lang} errorMessage={t('guided.stepConnError')} /> : <span className="whitespace-pre-line">{message.content}</span>}</div>
+                                        {index === lastAssistantIndex && !sending && picks.length > 0 && <ToolPicks items={picks} paused={pausedByTool} onPick={href => void leaveFor(href)} />}
                                     </ChatBubble>
                                     {message.role === 'assistant' && !(sending && index === displayMessages.length - 1) && (
                                         <ChatMessageActions label={chatLayoutLabel(session.language || lang, 'messageActions')}>
@@ -500,20 +583,6 @@ export default function FiloPage() {
                                 </ChatRow>
                             ))}
                         </ChatTranscript>
-                        {session.recommendations.length > 0 && (
-                            <div className="border-t border-line px-4 py-2 sm:px-6">
-                                <button
-                                    type="button"
-                                    // Qui scrollare la pagina e' l'intento: il pannello sta sotto
-                                    // la piega e senza questo non c'era nulla che lo indicasse.
-                                    onClick={() => document.getElementById('bussola-recommendations')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                                    className="inline-flex min-h-control items-center gap-2 text-sm font-semibold text-link hover:underline"
-                                >
-                                    {t('orientation.recommendations.jump', { count: session.recommendations.length })}
-                                    <ArrowDown className="h-4 w-4" />
-                                </button>
-                            </div>
-                        )}
                         {errorNote && <div className="border-t border-line px-4 py-4 sm:px-6">{errorNote}</div>}
                         {canWrite && session.status === 'in_progress' && (
                             <form onSubmit={submitMessage} className="border-t border-line bg-surface p-4">
@@ -551,12 +620,6 @@ export default function FiloPage() {
 
                     <ChatContinuation locale={lang} {...continuation} />
 
-                    {session.recommendations.length > 0 && (
-                        <div id="bussola-recommendations">
-                            <RecommendationSection session={session} onPick={tool => void leaveForTool(tool)} />
-                        </div>
-                    )}
-
                     {session.status === 'in_progress' && session.recommendations.length > 0 && canWrite && (
                         <div className="flex justify-start">
                             <Button type="button" size="lg" onClick={() => void finish()} disabled={completing}>
@@ -586,33 +649,16 @@ export default function FiloPage() {
 
             {!session && errorNote}
             {!accessLoading && !canWrite && <p className="text-sm text-ink-muted" role="status">{t('session.disabledForClass')}</p>}
-        </div>
-    );
-}
 
-function RecommendationSection({ session, onPick }: { session: OrientationSession; onPick: (id: string) => void }) {
-    const { t } = useI18n();
-    const { access, loading } = useUserAccess();
-    const recommendations = session.recommendations.filter(item => isToolAllowed(access, item.id));
-    if (loading || recommendations.length === 0) return null;
-    return (
-        <section>
-            <h2 className="text-xl font-semibold text-ink">{t('orientation.recommendations.title')}</h2>
-            <p className="mt-1 text-sm leading-relaxed text-ink-muted">{t('orientation.recommendations.subtitle')}</p>
-            <div className="mt-4 grid gap-4 lg:grid-cols-3">
-                {recommendations.map((item, index) => (
-                    <Card as="article" variant="flat" key={item.id} className={`flex flex-col ${index === 0 ? 'border-brand-line' : ''}`}>
-                        <div className="flex items-center justify-between gap-4"><span className="text-xs font-semibold text-move">{String(index + 1).padStart(2, '0')}</span>{index === 0 && <Route className="h-5 w-5 text-link" />}</div>
-                        <h3 className="mt-2 text-lg font-semibold text-ink">{toolName(item.id, t)}</h3>
-                        <p className="mt-1 text-sm leading-relaxed text-ink-muted">{toolDescription(item.id, t)}</p>
-                        <p className="mt-4 grow text-sm leading-relaxed text-ink-body">{item.reason}</p>
-                        {/* La Bussola manda a `/?start=<id>`, che salta la card di scelta:
-                            senza questo, il link al questionario non lo vede mai nessuno. */}
-                        <QuestionnaireLink instrument={item.id} className="mt-4" />
-                        <Button type="button" onClick={() => onPick(item.id)} className="mt-6 justify-between">{t('orientation.recommendation.start')}<ArrowRight className="h-4 w-4" /></Button>
-                    </Card>
-                ))}
-            </div>
-        </section>
+            {(started || resume.error) && <ResumeSection items={resume.data?.items ?? []} localResume={localResume} loading={resume.loading} error={resume.error} />}
+            {!resume.loading && (
+                <StartTools
+                    started={started}
+                    tried={[...pausedByTool.keys(), ...(localResume ? [localResume.instrument] : [])]}
+                    recommendations={picks}
+                    onPick={href => void leaveFor(href)}
+                />
+            )}
+        </div>
     );
 }

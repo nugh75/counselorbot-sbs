@@ -107,7 +107,7 @@ test('the end of the conversation has one way home to every tool, and its close 
     // strumenti": due tasti per la stessa strada. Ne resta uno, e "Continua da
     // dove eri diretto" compare solo se il cancello ha mandato qui con `?next=`.
     const source = readFileSync(new URL('../app/filo/page.tsx', import.meta.url), 'utf8');
-    const completed = source.slice(source.indexOf("session.status === 'completed' && ("), source.indexOf('function RecommendationSection'));
+    const completed = source.slice(source.indexOf("session.status === 'completed' && ("), source.indexOf('{!session && errorNote}'));
     assert.match(completed, /onClick=\{goToTools\}>\{t\('orientation\.completed\.allTools'\)\}/);
     assert.doesNotMatch(completed, /nav\.home/);
     assert.match(completed, /\{nextHref && <Link href=\{nextHref\}[^]*?orientation\.continue/);

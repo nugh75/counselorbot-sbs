@@ -42,3 +42,41 @@ export function resumeDueLabel(due: string | null, lang: string): string | null 
     const value = due.length === 10 ? `${due}T12:00:00` : due;
     return new Date(value).toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' });
 }
+
+// «Da riprendere» rows use the Personal area illustrations; a paused chat shows
+// its own tool (the server puts the questionnaire code in the title).
+const RESUME_ILLUSTRATIONS: Record<string, string> = {
+    idea: 'IDEA',
+    tavolo: 'area-table',
+    assignment: 'area-assignments',
+    class_path: 'area-plan',
+    administration: 'area-responses',
+    meeting: 'area-meetings',
+    timeline: 'area-timeline',
+    goal_review: 'area-goal',
+    forum: 'area-chat',
+};
+
+export function resumeIllustration(item: { kind: string; title: string }): string {
+    return item.kind === 'chat' ? item.title : RESUME_ILLUSTRATIONS[item.kind] ?? 'area-plan';
+}
+
+// Only these dates are deadlines (highlighted); for the others the date is the
+// last change or the appointment.
+export function isResumeDeadline(item: { kind: string; due: string | null }): boolean {
+    return Boolean(item.due) && ['assignment', 'class_path', 'administration', 'goal_review'].includes(item.kind);
+}
+
+// Same preference as the chat's starting tool (backend `_starting_tool`): QSA,
+// else the first enabled questionnaire of the first group.
+const STARTING_ORDER = ['QSA', 'QSAr', 'ZTPI', 'QPCS', 'QPCC', 'QAP'];
+export const MAX_START_TOOLS = 4;
+
+// «Da dove partire»: the starting tool first, then the rest of the enabled
+// catalog in order; tools already tried drop out. No model call.
+export function startTools(activeIds: string[], tried: Iterable<string>): string[] {
+    const done = new Set(tried);
+    const first = STARTING_ORDER.find(id => activeIds.includes(id));
+    const ordered = first ? [first, ...activeIds.filter(id => id !== first)] : activeIds;
+    return ordered.filter(id => !done.has(id)).slice(0, MAX_START_TOOLS);
+}

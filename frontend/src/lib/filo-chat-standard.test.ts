@@ -41,3 +41,22 @@ test('assistant replies carry a response_id and vote through strategy-feedback',
     assert.match(page, /questionnaire_type: 'ORIENTATION'/);
     assert.match(page, /ThumbsUp|ThumbsDown/);
 });
+
+test('layout: chat on top, tools proposed inside the reply, then resume and start sections', () => {
+    const chat = page.indexOf('<ChatTranscript');
+    const resume = page.indexOf('<ResumeSection items=');
+    const start = page.indexOf('<StartTools');
+    assert.ok(chat > 0 && chat < resume && resume < start);
+    // The proposals live in the bubble of the last reply, as compact links on the
+    // brand tint, and the old cards under the chat are gone.
+    assert.match(page, /index === lastAssistantIndex && !sending && picks\.length > 0 && <ToolPicks/);
+    assert.match(page, /rounded-control bg-brand-soft/);
+    assert.doesNotMatch(page, /RecommendationSection|bussola-recommendations|orientation\.recommendations\./);
+    // «Da riprendere» speaks the Personal area language.
+    assert.match(page, /<EntrySection id="resume-cards-title"/);
+    assert.match(page, /<EntryLink/);
+    // «Da dove partire» uses no model: catalog and enabled tools only.
+    const startTools = page.slice(page.indexOf('function StartTools'), page.indexOf('function ToolPicks'));
+    assert.match(startTools, /resolveActiveStudentTools/);
+    assert.doesNotMatch(startTools, /orientation\/sessions|streamChat/);
+});
