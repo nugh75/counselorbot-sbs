@@ -110,3 +110,16 @@ def test_full_forms_stay_on_the_large_channel():
     assert GUIDED_CHOICE_DIRECTIVE_COMPACT in _contract(compact=True)
     full = apply_response_format("", "standard")
     assert "[VISIBLE RESPONSE FORMAT]\n" in full and "[VISIBLE RESPONSE FORMAT]\n" in apply_response_format("", "standard", compact=True)
+
+
+@pytest.mark.parametrize("compact", [False, True])
+def test_explaining_turn_asks_only_the_check_and_the_path_choice_waits(compact):
+    # 2026-12-04: the check is the explaining turn's only question; [GUIDED CHOICE] waits a turn.
+    contract = _contract(compact=compact)
+    choice = (GUIDED_CHOICE_DIRECTIVE, GUIDED_CHOICE_DIRECTIVE_COMPACT)[compact]
+    assert ("choice of direction", "path choice")[compact] in EXPLAIN_AND_CHECK[compact]
+    assert "turn contract's check" in choice
+    envelope = contract + "\n" + choice
+    # The deferral is stated once, in the turn contract; GUIDED CHOICE only points to it.
+    assert envelope.count("next turn") == 1
+    assert "next turn" in EXPLAIN_AND_CHECK[compact]

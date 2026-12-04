@@ -48,11 +48,11 @@ EXPLAIN_AND_CHECK = (
     "When a concept comes into play (a factor, an area, a scale, what a score means), explain it in "
     "2-4 plain sentences tied to the student's own evidence. Then close with a check as the turn's only "
     "question: do they have a clarifying question, a comment on what you said, or something they want "
-    "explained again or explored further? Ask the reflective question in the next turn, not in the same "
-    "one. If they ask, explain again in other words or go deeper.",
+    "explained again or explored further? Any other question, such as a reflective question or a "
+    "choice of direction, waits for the next turn. If they ask, explain again in other words or go deeper.",
     "When a concept comes into play (factor, area, scale, score meaning), explain it in 2-4 plain "
     "sentences tied to the student's evidence, then end with ONE check: any question, comment, or "
-    "something to explain again or deepen? Reflective question next turn; explain again or deepen on request.",
+    "something to explain again or deepen (do so if asked)? Reflective question or path choice next turn.",
 )
 EXPLAIN_BRIEFLY = (
     "Explain a concept in plain words when it comes into play or when the person asks.",
