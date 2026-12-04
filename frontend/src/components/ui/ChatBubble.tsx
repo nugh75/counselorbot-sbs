@@ -10,7 +10,7 @@ import { TypingDots } from '@/components/ui/TypingDots';
 // Vince il trattamento della chat guidata, che e' quella piu' usata e piu'
 // disegnata; l'attesa sono tre puntini (design.md §4, #935).
 
-const BASE = 'chat-message min-w-0 max-w-full break-words rounded-card px-4 py-3 text-base leading-relaxed sm:px-5 sm:py-3.5';
+const BASE = 'chat-message min-w-0 max-w-full break-words rounded-card px-3 py-2 text-base leading-relaxed sm:px-3 sm:py-2 lg:px-5 lg:py-3.5';
 
 const ROLE: Record<'user' | 'assistant', string> = {
     user: 'bg-brand text-ink-on-brand rounded-tr-sm',

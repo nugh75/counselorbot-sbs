@@ -338,6 +338,17 @@ il titolo di pagina a `text-2xl font-bold`; non si inventano altre scale.
   conversazione. La chiusura riporta il focus al menu e conserva le bozze. I suggerimenti di prompt
   sono rimossi; lunghezza e congelamento sono sotto i tre punti accanto al campo
   di scrittura. Le risposte funzionali all’intervista Savickas restano disponibili.
+- **Chat — standard condiviso (#935)**: lo standard è la chat guidata e le
+  superfici di conversazione usano le stesse primitive (`ChatWorkspace`, `ChatRow`,
+  `ChatBubble`, `ChatMarkdown`, `ChatPending`). Le bolle hanno un unico padding
+  responsive nella base di `ChatBubble`, senza override ai call-site: guidata,
+  libera, Bussola e Assistente hanno la stessa misura. Attorno al Markdown non c'è
+  un secondo riquadro: un solo bordo, quello della bolla. Sotto ogni risposta del
+  modello stanno Diagramma, Ascolta e, quando esiste un `response_id`, 👍/👎 in
+  tutte le chat; il feedback si salva con `/strategy-feedback`. L'intestazione
+  interna dell'area conversazione porta solo il nome dello strumento (Assistente e
+  «Riprendi il filo», non «CounselorBot AI»). I trascritti in sola lettura usano
+  comunque `ChatRow`/`ChatBubble`/`ChatMarkdown`, senza azioni né composer.
 - **Catalogo degli strumenti**: nell'Area personale (`/profilo`), dopo i piani
   operativi della classe, «Attività e percorsi» (`InstrumentCatalog`) è un elenco a
   voci in due sezioni, «Analisi questionari» e «Percorsi guidati», più «Consigliati
