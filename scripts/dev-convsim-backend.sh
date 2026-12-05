@@ -5,6 +5,8 @@
 #   On first run it copies ONLY configuration tables from production
 #   (prompts, guided steps, counselors, presets, skills, catalogues): no users,
 #   no results, no logs, no notebooks. Personal counselors are dropped.
+# - Local models only: no API keys and no OmniRoute are passed, so a fallback to an
+#   API provider fails and shows up in the transcript instead of hiding a local failure.
 # - Runs this checkout's backend (mounted into the backend image, Python 3.12)
 #   with uvicorn --reload, published on 127.0.0.1:8002 only,
 #   trusted forward-auth secret "dev-local-only" (identity injected by the
@@ -41,9 +43,9 @@ exec docker run --rm --name counselorbot-convsim-backend -p "127.0.0.1:$PORT:$PO
   -v "$ROOT:/app" -w /app \
   -e DATABASE_URL="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@host.docker.internal:5435/$DB" \
   -e OLLAMA_BASE_URL -e LLAMACPP_BASE_URL -e PRIVACY_LOCAL_HOSTS \
-  -e OMNIROUTE_API_URL="http://host.docker.internal:20128/v1" -e AI4AUTH_VERIFY_URL="" -e TELEGRAM_BOT_ENABLED=false \
+  -e AI4AUTH_VERIFY_URL="" -e TELEGRAM_BOT_ENABLED=false \
   -e FORWARD_AUTH_SHARED_SECRET="dev-local-only" \
-  -e OLLAMA_NUM_CTX -e OLLAMA_KEEP_ALIVE -e API_KEY_DEEPSEEK -e OPENROUTER_API_KEY -e GEMINI_API_KEY -e POSTGRES_USER -e POSTGRES_PASSWORD \
+  -e OLLAMA_NUM_CTX -e OLLAMA_KEEP_ALIVE -e POSTGRES_USER -e POSTGRES_PASSWORD \
   -e SESSION_MEMORY_DIR=/app/.convsim/session_memory -e RAG_INDEX_DIR=/app/.convsim/rag_index \
   -e RAG_DOCS_DIR=/app/docs -e COUNSELORBOT_DOCS_DIR=/app/docs-counselorbot \
   "${IMAGE:-counselorbot-10-step-backend}" \
