@@ -72,6 +72,8 @@ cat docs/audit/conversazioni-simulate.md
 
 ```bash
 bash scripts/convsim-scheduled.sh                                          # un blocco della coda, come cron
+# più blocchi di fila, staccati dal terminale; `touch .convsim/stop` chiude il giro dopo il blocco in corso:
+rm -f .convsim/stop; setsid nohup bash -c 'for i in $(seq 40); do [ -e .convsim/stop ] && break; bash scripts/convsim-scheduled.sh; sleep 30; done' >/dev/null 2>&1 </dev/null &
 # oppure un singolo scenario:
 ENV_FILE=~/counselorbot-sbs/.env bash scripts/dev-convsim-backend.sh &      # backend dev
 python3 scripts/simulate_conversations.py --only QSA --personas confuso --turns 1
@@ -83,6 +85,9 @@ docker stop counselorbot-convsim-backend
 ## Limiti
 
 - L'indice RAG del backend dev è vuoto: le risposte non usano il recupero documentale della produzione.
-- ZTPI simula solo T1 e il profilo bilanciato (non T2-T5); FILO e chat libera fanno 3 turni per `--turns`.
+- Copertura: QSA, QSAr, ZTPI, QAP, QPCS, QPCC, SAVICKAS, RIASEC con il percorso guidato completo (passi in
+  `FLOWS`, presi da `guided_steps` del DB di test il 2026-12-05) e punteggi sintetici plausibili; FILO
+  (Riprendi il filo) e chat libera fanno 3 turni per `--turns`. Un blocco della coda è una conversazione.
+- Lo studente simulato scrive un messaggio per passo (`--turns 1`): il percorso non fa approfondimenti lunghi.
 - I controlli sono liste e regole: segnalano dove guardare, la lettura delle trascrizioni resta necessaria.
 - Il modello del counselor nei blocchi di modello cambia solo nel DB di test; i ripieghi (`fallback`) contano le chiamate servite da un altro modello.
