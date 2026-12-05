@@ -95,6 +95,18 @@ qwen3.5:9b (anche modello dello studente) resta solo `on`.
 Un blocco dura in media 7 minuti (massimo 15 con qwen3.8/qwen3.5; i modelli grandi sono più lenti).
 I commit restano locali: portarli sulla PR con `git push` quando servono.
 
+## Etichette con un modello decisionale
+
+`scripts/label_decisions.py` fa domande tipizzate a un modello decisionale locale (Ollama System One, `POST /v1/systemone`, default `d1` di Liquid AI, 3B) su ogni turno delle conversazioni salvate:
+
+- risposte del bot: chiude con una domanda di verifica, livello di lode (0-3), dà consigli, risponde a ciò che lo studente ha detto;
+- messaggi dello studente: quale materiale serve al counselor (nessuno / concetto / strategie / orientamento / taccuino), chiede un chiarimento.
+
+Scrive le etichette per turno in `docs/audit/conversazioni-simulate/decisioni/<modello>/` (cache: rietichetta solo i turni nuovi) e il riepilogo in `docs/audit/conversazioni-simulate/decisioni.md`. Prende lo stesso lock dei run programmati e scarica il modello alla fine. Le etichette sono dati per la valutazione in chat e per scegliere gli esempi di fine-tuning (#1134), non un verdetto.
+
+    ollama pull d1                     # una volta
+    python3 scripts/label_decisions.py # ~1 minuto per 50 conversazioni
+
 ## Leggere lo stato
 
 ```bash
