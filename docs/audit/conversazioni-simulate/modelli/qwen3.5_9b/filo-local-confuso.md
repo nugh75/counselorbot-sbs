@@ -1,6 +1,6 @@
 # FILO · canale local (counselor 27) · studente sintetico «confuso»
 
-Lingua `it` · counselor: n/d · studente: ollama/qwen3.5:9b
+Lingua `it` · counselor: n/d · ragionamento on · studente: ollama/qwen3.5:9b
 
 **Counselor [1]** (filo, opening, 868 car., 4 frasi, 1 domande, 32.8 s)
 

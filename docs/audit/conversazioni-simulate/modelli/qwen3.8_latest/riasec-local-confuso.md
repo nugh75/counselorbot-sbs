@@ -1,6 +1,6 @@
 # RIASEC · canale local (counselor 27) · studente sintetico «confuso»
 
-Lingua `it` · counselor: ollama/qwen3.8:latest · studente: ollama/qwen3.5:9b
+Lingua `it` · counselor: ollama/qwen3.8:latest · ragionamento on · studente: ollama/qwen3.5:9b
 
 **Counselor [1]** (riasec-intro, opening, 1062 car., 12 frasi, 1 domande, 8.7 s)
 

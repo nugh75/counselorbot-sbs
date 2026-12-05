@@ -1,6 +1,6 @@
 # QSAr · canale local (counselor 27) · studente sintetico «confuso»
 
-Lingua `it` · counselor: ollama/gemma4:e4b · studente: ollama/qwen3.5:9b
+Lingua `it` · counselor: ollama/gemma4:e4b · ragionamento on · studente: ollama/qwen3.5:9b
 
 **Counselor [1]** (qsar-intro, opening, 794 car., 7 frasi, 0 domande, 4.6 s)
 

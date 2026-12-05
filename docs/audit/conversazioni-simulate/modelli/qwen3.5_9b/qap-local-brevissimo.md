@@ -1,6 +1,6 @@
 # QAP · canale local (counselor 27) · studente sintetico «brevissimo»
 
-Lingua `it` · counselor: ollama/qwen3.5:9b, ollama/qwen3.8:latest · studente: ollama/qwen3.5:9b
+Lingua `it` · counselor: ollama/qwen3.5:9b, ollama/qwen3.8:latest · ragionamento on · studente: ollama/qwen3.5:9b
 
 **Counselor [1]** (qap-intro, opening, 803 car., 8 frasi, 0 domande, 3.6 s)
 

@@ -1,6 +1,6 @@
 # LIBERA · canale local (counselor 27) · studente sintetico «brevissimo»
 
-Lingua `it` · counselor: ollama/qwen3.5:9b, ollama/qwen3.8:latest · studente: ollama/qwen3.5:9b
+Lingua `it` · counselor: ollama/qwen3.5:9b, ollama/qwen3.8:latest · ragionamento on · studente: ollama/qwen3.5:9b
 
 **Studente** (free): boh
 

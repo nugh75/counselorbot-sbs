@@ -1,6 +1,6 @@
 # QSA · canale local (counselor 27) · studente sintetico «brevissimo»
 
-Lingua `it` · counselor: ollama/qwen3.8:latest, openrouter/liquid/lfm-3-1.7b:free, openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free · studente: ollama/qwen3.5:9b
+Lingua `it` · counselor: ollama/qwen3.8:latest, openrouter/liquid/lfm-3-1.7b:free, openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free · ragionamento on · studente: ollama/qwen3.5:9b
 
 **Counselor [1]** (intro, opening, 638 car., 6 frasi, 0 domande, 2.7 s)
 

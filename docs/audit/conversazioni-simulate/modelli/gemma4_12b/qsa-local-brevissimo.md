@@ -1,6 +1,6 @@
 # QSA · canale local (counselor 27) · studente sintetico «brevissimo»
 
-Lingua `it` · counselor: ollama/gemma4:12b, ollama/qwen3.8:latest, openrouter/openrouter/free · studente: ollama/qwen3.5:9b
+Lingua `it` · counselor: ollama/gemma4:12b, ollama/qwen3.8:latest, openrouter/openrouter/free · ragionamento on · studente: ollama/qwen3.5:9b
 
 **Counselor [1]** (intro, opening, 820 car., 8 frasi, 0 domande, 12.7 s)
 

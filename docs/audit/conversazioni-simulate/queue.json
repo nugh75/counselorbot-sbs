@@ -1,5 +1,5 @@
 {
-  "_readme": "Coda di scripts/convsim-scheduled.sh: un blocco (una conversazione) per esecuzione, in ordine. Solo modelli locali: counselor Luz sul canale locale con il modello del blocco, studente qwen3.5:9b. Percorsi guidati completi, un messaggio dello studente per passo. Ordine dei pendenti (2026-12-05): piccoli Gemma gemma4:12b e gemma4:e4b alternati, poi i grandi inkling-2-mini, qwen3.6, gemma4:31b, qwen4 alternati per strumento. status pending|running|done|failed; al massimo 3 tentativi. Per rilanciare un blocco: status=pending, attempts=0 e cancella il suo .json.",
+  "_readme": "Coda di scripts/convsim-scheduled.sh: un blocco (una conversazione) per esecuzione, in ordine. Solo modelli locali: counselor Luz sul canale locale con il modello del blocco, studente qwen3.5:9b. Percorsi guidati completi, un messaggio dello studente per passo. `reasoning` on|off: off accende disable_thinking sul preset 17 del DB di test (uscita in modelli/<modello>-off). I blocchi fatti prima del 2026-12-05 sera valgono come `on`: ragionamento acceso del preset, riserva locale con tetto local_reasoning_max_tokens=2048 (qwen3.x ridotti da 5000 a 2048, avviso local_reasoning_reduced; gemma4 sotto il tetto con 2000/1500), spento dal backend nei passi intro. Ordine dei pendenti (2026-12-05): gemma4:12b, gemma4:e4b e qwen3.8:latest con la variante mancante alternati per strumento, poi i grandi inkling-2-mini, qwen3.6, gemma4:31b, qwen4 in entrambe le varianti. status pending|running|done|failed|skipped; al massimo 3 tentativi. Per rilanciare un blocco: status=pending, attempts=0 e cancella il suo .json.",
   "blocks": [
     {
       "id": "qsa-qwen3.8_latest-brevissimo",
@@ -18,7 +18,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T07:22:50+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsa-qwen3.8_latest-confuso",
@@ -37,7 +38,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T07:34:28+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsa-qwen3.5_9b-brevissimo",
@@ -56,7 +58,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T07:46:37+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsa-qwen3.5_9b-confuso",
@@ -75,7 +78,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T08:02:43+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsar-qwen3.8_latest-brevissimo",
@@ -94,7 +98,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T08:11:27+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsar-qwen3.8_latest-confuso",
@@ -113,7 +118,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T08:21:24+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsar-qwen3.5_9b-brevissimo",
@@ -132,7 +138,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T08:32:00+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsar-qwen3.5_9b-confuso",
@@ -151,7 +158,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T08:44:39+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "ztpi-qwen3.8_latest-brevissimo",
@@ -170,7 +178,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T08:51:37+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "ztpi-qwen3.8_latest-confuso",
@@ -189,7 +198,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T08:58:35+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "ztpi-qwen3.5_9b-brevissimo",
@@ -208,7 +218,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T09:05:47+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "ztpi-qwen3.5_9b-confuso",
@@ -227,7 +238,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T09:16:06+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qap-qwen3.8_latest-brevissimo",
@@ -246,7 +258,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T09:23:38+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qap-qwen3.8_latest-confuso",
@@ -265,7 +278,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T09:31:51+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qap-qwen3.5_9b-brevissimo",
@@ -284,7 +298,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T09:39:48+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qap-qwen3.5_9b-confuso",
@@ -303,7 +318,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T09:48:46+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.8_latest-brevissimo",
@@ -322,7 +338,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T09:56:48+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.8_latest-confuso",
@@ -341,7 +358,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T10:04:58+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.5_9b-brevissimo",
@@ -360,7 +378,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T10:15:08+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.5_9b-confuso",
@@ -379,7 +398,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T10:24:58+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcc-qwen3.8_latest-brevissimo",
@@ -398,7 +418,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T10:32:49+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcc-qwen3.8_latest-confuso",
@@ -417,7 +438,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T10:41:52+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcc-qwen3.5_9b-brevissimo",
@@ -436,7 +458,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T10:50:39+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcc-qwen3.5_9b-confuso",
@@ -455,7 +478,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T10:59:57+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "savickas-qwen3.8_latest-brevissimo",
@@ -474,7 +498,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T11:06:15+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "savickas-qwen3.8_latest-confuso",
@@ -493,7 +518,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T11:12:30+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "savickas-qwen3.5_9b-brevissimo",
@@ -512,7 +538,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T11:20:11+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "savickas-qwen3.5_9b-confuso",
@@ -531,7 +558,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T11:28:59+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "riasec-qwen3.8_latest-brevissimo",
@@ -550,7 +578,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T11:33:36+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "riasec-qwen3.8_latest-confuso",
@@ -569,7 +598,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T11:38:14+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "riasec-qwen3.5_9b-brevissimo",
@@ -588,7 +618,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T11:43:55+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "riasec-qwen3.5_9b-confuso",
@@ -607,7 +638,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T11:51:18+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "filo-qwen3.8_latest-brevissimo",
@@ -626,7 +658,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T11:52:57+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "filo-qwen3.8_latest-confuso",
@@ -645,7 +678,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T11:54:48+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "filo-qwen3.5_9b-brevissimo",
@@ -664,7 +698,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T11:56:23+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "filo-qwen3.5_9b-confuso",
@@ -683,7 +718,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T11:58:49+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "libera-qwen3.8_latest-brevissimo",
@@ -702,7 +738,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T12:00:54+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "libera-qwen3.8_latest-confuso",
@@ -721,7 +758,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T12:03:00+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "libera-qwen3.5_9b-brevissimo",
@@ -740,7 +778,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T12:05:09+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "libera-qwen3.5_9b-confuso",
@@ -759,7 +798,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T12:07:53+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsa-gemma4_12b-brevissimo",
@@ -778,7 +818,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T15:38:35+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsa-gemma4_12b-confuso",
@@ -797,7 +838,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T15:57:23+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsa-gemma4_e4b-brevissimo",
@@ -816,7 +858,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T16:04:20+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsa-gemma4_e4b-confuso",
@@ -835,7 +878,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T16:26:16+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsar-gemma4_12b-brevissimo",
@@ -854,7 +898,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T16:55:56+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsar-gemma4_12b-confuso",
@@ -873,7 +918,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T17:14:51+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsar-gemma4_e4b-brevissimo",
@@ -892,7 +938,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T17:23:51+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsar-gemma4_e4b-confuso",
@@ -911,7 +958,8 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T17:45:32+01:00",
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "ztpi-gemma4_12b-brevissimo",
@@ -930,6 +978,247 @@
       "status": "done",
       "attempts": 1,
       "updated": "2026-12-05T18:10:05+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-gemma4_e4b-off-brevissimo",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-gemma4_e4b-off-confuso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-qwen3.8_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-qwen3.8_latest-off-confuso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsar-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsar-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsar-gemma4_e4b-off-brevissimo",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsar-gemma4_e4b-off-confuso",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsar-qwen3.8_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsar-qwen3.8_latest-off-confuso",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -949,6 +1238,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "ztpi-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "ztpi-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -968,7 +1298,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "ztpi-gemma4_e4b-confuso",
@@ -987,6 +1318,87 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "ztpi-gemma4_e4b-off-brevissimo",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "ztpi-gemma4_e4b-off-confuso",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "ztpi-qwen3.8_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "ztpi-qwen3.8_latest-off-confuso",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1006,7 +1418,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qap-gemma4_12b-confuso",
@@ -1025,6 +1438,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qap-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qap-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1044,7 +1498,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qap-gemma4_e4b-confuso",
@@ -1063,6 +1518,87 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qap-gemma4_e4b-off-brevissimo",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qap-gemma4_e4b-off-confuso",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qap-qwen3.8_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qap-qwen3.8_latest-off-confuso",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1082,7 +1618,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-gemma4_12b-confuso",
@@ -1101,6 +1638,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcs-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcs-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1120,7 +1698,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-gemma4_e4b-confuso",
@@ -1139,6 +1718,87 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcs-gemma4_e4b-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcs-gemma4_e4b-off-confuso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcs-qwen3.8_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcs-qwen3.8_latest-off-confuso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1158,7 +1818,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcc-gemma4_12b-confuso",
@@ -1177,6 +1838,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcc-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcc-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1196,7 +1898,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcc-gemma4_e4b-confuso",
@@ -1215,6 +1918,87 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcc-gemma4_e4b-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcc-gemma4_e4b-off-confuso",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcc-qwen3.8_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcc-qwen3.8_latest-off-confuso",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1234,7 +2018,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "savickas-gemma4_12b-confuso",
@@ -1253,6 +2038,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "savickas-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "savickas-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1272,7 +2098,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "savickas-gemma4_e4b-confuso",
@@ -1291,6 +2118,87 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "savickas-gemma4_e4b-off-brevissimo",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "savickas-gemma4_e4b-off-confuso",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "savickas-qwen3.8_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "savickas-qwen3.8_latest-off-confuso",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1310,7 +2218,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "riasec-gemma4_12b-confuso",
@@ -1329,6 +2238,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "riasec-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "riasec-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1348,7 +2298,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "riasec-gemma4_e4b-confuso",
@@ -1367,6 +2318,87 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "riasec-gemma4_e4b-off-brevissimo",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "riasec-gemma4_e4b-off-confuso",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "riasec-qwen3.8_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "riasec-qwen3.8_latest-off-confuso",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1386,7 +2418,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "filo-gemma4_12b-confuso",
@@ -1405,6 +2438,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "filo-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "filo-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1424,7 +2498,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "filo-gemma4_e4b-confuso",
@@ -1443,6 +2518,87 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "filo-gemma4_e4b-off-brevissimo",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "filo-gemma4_e4b-off-confuso",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "filo-qwen3.8_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "filo-qwen3.8_latest-off-confuso",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1462,7 +2618,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "libera-gemma4_12b-confuso",
@@ -1481,6 +2638,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "libera-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "libera-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1500,7 +2698,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "libera-gemma4_e4b-confuso",
@@ -1519,6 +2718,87 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "libera-gemma4_e4b-off-brevissimo",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "libera-gemma4_e4b-off-confuso",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "libera-qwen3.8_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "libera-qwen3.8_latest-off-confuso",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-off",
+      "model": "qwen3.8:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1538,7 +2818,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsa-inkling-2-mini_latest-confuso",
@@ -1557,6 +2838,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-inkling-2-mini_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-inkling-2-mini_latest-off-confuso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1576,7 +2898,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsa-qwen3.6_latest-confuso",
@@ -1595,6 +2918,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-qwen3.6_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-qwen3.6_latest-off-confuso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1614,7 +2978,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsa-gemma4_31b-confuso",
@@ -1633,6 +2998,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_31b-off-brevissimo",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-gemma4_31b-off-confuso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1652,7 +3058,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsa-qwen4_latest-confuso",
@@ -1671,6 +3078,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-qwen4_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-qwen4_latest-off-confuso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1690,7 +3138,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsar-inkling-2-mini_latest-confuso",
@@ -1709,6 +3158,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsar-inkling-2-mini_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsar-inkling-2-mini_latest-off-confuso",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1728,7 +3218,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsar-qwen3.6_latest-confuso",
@@ -1747,6 +3238,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsar-qwen3.6_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsar-qwen3.6_latest-off-confuso",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1766,7 +3298,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsar-gemma4_31b-confuso",
@@ -1785,6 +3318,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsar-gemma4_31b-off-brevissimo",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsar-gemma4_31b-off-confuso",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1804,7 +3378,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qsar-qwen4_latest-confuso",
@@ -1823,6 +3398,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsar-qwen4_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsar-qwen4_latest-off-confuso",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1842,7 +3458,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "ztpi-inkling-2-mini_latest-confuso",
@@ -1861,6 +3478,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "ztpi-inkling-2-mini_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "ztpi-inkling-2-mini_latest-off-confuso",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1880,7 +3538,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "ztpi-qwen3.6_latest-confuso",
@@ -1899,6 +3558,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "ztpi-qwen3.6_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "ztpi-qwen3.6_latest-off-confuso",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1918,7 +3618,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "ztpi-gemma4_31b-confuso",
@@ -1937,6 +3638,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "ztpi-gemma4_31b-off-brevissimo",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "ztpi-gemma4_31b-off-confuso",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1956,7 +3698,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "ztpi-qwen4_latest-confuso",
@@ -1975,6 +3718,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "ztpi-qwen4_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "ztpi-qwen4_latest-off-confuso",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -1994,7 +3778,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qap-inkling-2-mini_latest-confuso",
@@ -2013,6 +3798,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qap-inkling-2-mini_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qap-inkling-2-mini_latest-off-confuso",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2032,7 +3858,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qap-qwen3.6_latest-confuso",
@@ -2051,6 +3878,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qap-qwen3.6_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qap-qwen3.6_latest-off-confuso",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2070,7 +3938,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qap-gemma4_31b-confuso",
@@ -2089,6 +3958,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qap-gemma4_31b-off-brevissimo",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qap-gemma4_31b-off-confuso",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2108,7 +4018,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qap-qwen4_latest-confuso",
@@ -2127,6 +4038,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qap-qwen4_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qap-qwen4_latest-off-confuso",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2146,7 +4098,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-inkling-2-mini_latest-confuso",
@@ -2165,6 +4118,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcs-inkling-2-mini_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcs-inkling-2-mini_latest-off-confuso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2184,7 +4178,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.6_latest-confuso",
@@ -2203,6 +4198,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcs-qwen3.6_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcs-qwen3.6_latest-off-confuso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2222,7 +4258,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-gemma4_31b-confuso",
@@ -2241,6 +4278,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcs-gemma4_31b-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcs-gemma4_31b-off-confuso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2260,7 +4338,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen4_latest-confuso",
@@ -2279,6 +4358,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcs-qwen4_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcs-qwen4_latest-off-confuso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2298,7 +4418,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcc-inkling-2-mini_latest-confuso",
@@ -2317,6 +4438,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcc-inkling-2-mini_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcc-inkling-2-mini_latest-off-confuso",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2336,7 +4498,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcc-qwen3.6_latest-confuso",
@@ -2355,6 +4518,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcc-qwen3.6_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcc-qwen3.6_latest-off-confuso",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2374,7 +4578,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcc-gemma4_31b-confuso",
@@ -2393,6 +4598,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcc-gemma4_31b-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcc-gemma4_31b-off-confuso",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2412,7 +4658,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcc-qwen4_latest-confuso",
@@ -2431,6 +4678,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcc-qwen4_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcc-qwen4_latest-off-confuso",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2450,7 +4738,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "savickas-inkling-2-mini_latest-confuso",
@@ -2469,6 +4758,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "savickas-inkling-2-mini_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "savickas-inkling-2-mini_latest-off-confuso",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2488,7 +4818,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "savickas-qwen3.6_latest-confuso",
@@ -2507,6 +4838,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "savickas-qwen3.6_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "savickas-qwen3.6_latest-off-confuso",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2526,7 +4898,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "savickas-gemma4_31b-confuso",
@@ -2545,6 +4918,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "savickas-gemma4_31b-off-brevissimo",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "savickas-gemma4_31b-off-confuso",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2564,7 +4978,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "savickas-qwen4_latest-confuso",
@@ -2583,6 +4998,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "savickas-qwen4_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "savickas-qwen4_latest-off-confuso",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2602,7 +5058,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "riasec-inkling-2-mini_latest-confuso",
@@ -2621,6 +5078,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "riasec-inkling-2-mini_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "riasec-inkling-2-mini_latest-off-confuso",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2640,7 +5138,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "riasec-qwen3.6_latest-confuso",
@@ -2659,6 +5158,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "riasec-qwen3.6_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "riasec-qwen3.6_latest-off-confuso",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2678,7 +5218,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "riasec-gemma4_31b-confuso",
@@ -2697,6 +5238,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "riasec-gemma4_31b-off-brevissimo",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "riasec-gemma4_31b-off-confuso",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2716,7 +5298,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "riasec-qwen4_latest-confuso",
@@ -2735,6 +5318,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "riasec-qwen4_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "riasec-qwen4_latest-off-confuso",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2754,7 +5378,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "filo-inkling-2-mini_latest-confuso",
@@ -2773,6 +5398,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "filo-inkling-2-mini_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "filo-inkling-2-mini_latest-off-confuso",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2792,7 +5458,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "filo-qwen3.6_latest-confuso",
@@ -2811,6 +5478,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "filo-qwen3.6_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "filo-qwen3.6_latest-off-confuso",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2830,7 +5538,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "filo-gemma4_31b-confuso",
@@ -2849,6 +5558,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "filo-gemma4_31b-off-brevissimo",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "filo-gemma4_31b-off-confuso",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2868,7 +5618,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "filo-qwen4_latest-confuso",
@@ -2887,6 +5638,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "filo-qwen4_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "filo-qwen4_latest-off-confuso",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2906,7 +5698,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "libera-inkling-2-mini_latest-confuso",
@@ -2925,6 +5718,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "libera-inkling-2-mini_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "libera-inkling-2-mini_latest-off-confuso",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/inkling-2-mini_latest-off",
+      "model": "inkling-2-mini:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2944,7 +5778,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "libera-qwen3.6_latest-confuso",
@@ -2963,6 +5798,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "libera-qwen3.6_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "libera-qwen3.6_latest-off-confuso",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.6_latest-off",
+      "model": "qwen3.6:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -2982,7 +5858,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "libera-gemma4_31b-confuso",
@@ -3001,6 +5878,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "libera-gemma4_31b-off-brevissimo",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "libera-gemma4_31b-off-confuso",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_31b-off",
+      "model": "gemma4:31b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     },
     {
@@ -3020,7 +5938,8 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
-      "note": ""
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "libera-qwen4_latest-confuso",
@@ -3039,6 +5958,47 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "libera-qwen4_latest-off-brevissimo",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "libera-qwen4_latest-off-confuso",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen4_latest-off",
+      "model": "qwen4:latest",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
       "note": ""
     }
   ]

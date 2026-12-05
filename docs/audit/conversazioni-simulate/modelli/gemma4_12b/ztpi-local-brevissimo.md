@@ -1,6 +1,6 @@
 # ZTPI · canale local (counselor 27) · studente sintetico «brevissimo»
 
-Lingua `it` · counselor: ollama/gemma4:12b, ollama/qwen3.8:latest · studente: ollama/qwen3.5:9b
+Lingua `it` · counselor: ollama/gemma4:12b, ollama/qwen3.8:latest · ragionamento on · studente: ollama/qwen3.5:9b
 
 **Counselor [1]** (ztpi-intro, opening, 835 car., 7 frasi, 1 domande, 5.7 s)
 

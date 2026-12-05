@@ -1,6 +1,6 @@
 # RIASEC · canale local (counselor 27) · studente sintetico «brevissimo»
 
-Lingua `it` · counselor: ollama/qwen3.8:latest, openrouter/openrouter/free · studente: ollama/qwen3.5:9b
+Lingua `it` · counselor: ollama/qwen3.8:latest, openrouter/openrouter/free · ragionamento on · studente: ollama/qwen3.5:9b
 
 **Counselor [1]** (riasec-intro, opening, 915 car., 9 frasi, 1 domande, 13.9 s)
 

@@ -1,6 +1,6 @@
 # SAVICKAS · canale local (counselor 27) · studente sintetico «confuso»
 
-Lingua `it` · counselor: ollama/qwen3.5:9b, ollama/qwen3.8:latest · studente: ollama/qwen3.5:9b
+Lingua `it` · counselor: ollama/qwen3.5:9b, ollama/qwen3.8:latest · ragionamento on · studente: ollama/qwen3.5:9b
 
 **Counselor [1]** (savickas-intro, opening, 648 car., 6 frasi, 1 domande, 1.4 s)
 

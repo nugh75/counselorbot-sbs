@@ -1,6 +1,6 @@
 # LIBERA · canale local (counselor 27) · studente sintetico «confuso»
 
-Lingua `it` · counselor: ollama/qwen3.5:9b, ollama/qwen3.8:latest · studente: ollama/qwen3.5:9b
+Lingua `it` · counselor: ollama/qwen3.5:9b, ollama/qwen3.8:latest · ragionamento on · studente: ollama/qwen3.5:9b
 
 **Studente** (free): Ciao! Allora, ho appena finito di compilare questo questionario strano che mi hanno dato. Mi chiedono cose tipo "livello di autostima" e "stato d'animo". Non capisco bene cosa vogliono dire. Cosa significa "stato d'animo"? È come la temperatura corporea? Per favore, spiegami meglio prima di darmi i risultati.
 

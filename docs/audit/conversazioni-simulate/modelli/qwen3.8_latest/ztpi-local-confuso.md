@@ -1,6 +1,6 @@
 # ZTPI · canale local (counselor 27) · studente sintetico «confuso»
 
-Lingua `it` · counselor: ollama/qwen3.8:latest, openrouter/openrouter/free · studente: ollama/qwen3.5:9b
+Lingua `it` · counselor: ollama/qwen3.8:latest, openrouter/openrouter/free · ragionamento on · studente: ollama/qwen3.5:9b
 
 **Counselor [1]** (ztpi-intro, opening, 611 car., 6 frasi, 0 domande, 3.0 s)
 
