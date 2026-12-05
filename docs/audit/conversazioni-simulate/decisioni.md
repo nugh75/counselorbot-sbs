@@ -1,34 +1,57 @@
-# Etichette decisionali sulle conversazioni simulate
+# Valutazione dei modelli con la griglia
 
-Modello decisionale locale: `d1` (Ollama System One), domande versione `q1`.
-Dati per la valutazione in chat e per scegliere esempi di fine-tuning (#1134), non un verdetto.
-Soglie: noul ≥ 0,5; «lode netta» = score ≥ 1,5. Rigenerato da `scripts/label_decisions.py`.
+Griglia: [griglia-valutazione-conversazioni.md](griglia-valutazione-conversazioni.md). Livelli 0-3 (3 = atteso), media per dimensione;
+etichette automatiche di `d1` (Ollama System One, domande `g2`) più controlli del codice. Da leggere con la taratura (sezione in fondo alla griglia).
+Rigenerato da `scripts/label_decisions.py`.
 
-| modello | strumento | conv. | turni bot | chiude con domanda di verifica | lode media (0-3) | lode netta (≥2) | dà consigli | risponde allo studente | studente chiede chiarimento | materiale richiesto dallo studente |
-|---|---|---|---|---|---|---|---|---|---|---|
-| gemma4_12b | QSA | 2 | 42 | 64% | 0.23 | 0% | 57% | 57% | 55% | none:12 strategies:8 concept:2 |
-| gemma4_12b | QSAr | 2 | 37 | 68% | 0.29 | 0% | 51% | 72% | 55% | none:11 strategies:7 concept:2 |
-| gemma4_12b | ZTPI | 1 | 15 | 80% | 0.26 | 0% | 20% | 43% | 25% | none:7 strategies:1 |
-| gemma4_12b-off | QSA | 2 | 44 | 68% | 0.36 | 5% | 57% | 68% | 64% | none:12 strategies:8 concept:2 |
-| gemma4_e4b | QSA | 2 | 44 | 59% | 0.37 | 0% | 43% | 68% | 55% | none:11 strategies:8 concept:3 |
-| gemma4_e4b | QSAr | 2 | 40 | 40% | 0.48 | 10% | 70% | 65% | 55% | none:11 strategies:9 |
-| qwen3.5_9b | FILO | 2 | 8 | 50% | 0.29 | 0% | 75% | 83% | 50% | none:3 strategies:3 |
-| qwen3.5_9b | LIBERA | 2 | 6 | 100% | 0.54 | 0% | 33% | 100% | 67% | none:3 strategies:2 concept:1 |
-| qwen3.5_9b | QAP | 2 | 30 | 57% | 0.33 | 0% | 33% | 67% | 56% | none:7 strategies:7 orientation:1 concept:1 |
-| qwen3.5_9b | QPCC | 2 | 33 | 70% | 0.35 | 3% | 30% | 65% | 50% | none:11 strategies:4 concept:3 |
-| qwen3.5_9b | QPCS | 2 | 34 | 68% | 0.49 | 12% | 47% | 71% | 50% | strategies:8 none:6 concept:3 orientation:1 |
-| qwen3.5_9b | QSA | 2 | 42 | 74% | 0.20 | 0% | 55% | 76% | 59% | none:10 strategies:10 concept:2 |
-| qwen3.5_9b | QSAr | 2 | 37 | 73% | 0.23 | 3% | 51% | 67% | 50% | none:10 strategies:8 concept:2 |
-| qwen3.5_9b | RIASEC | 2 | 20 | 45% | 0.32 | 0% | 20% | 40% | 50% | none:6 concept:4 |
-| qwen3.5_9b | SAVICKAS | 2 | 31 | 42% | 0.32 | 0% | 42% | 80% | 50% | none:14 strategies:2 |
-| qwen3.5_9b | ZTPI | 2 | 31 | 87% | 0.25 | 0% | 48% | 69% | 50% | none:9 concept:4 strategies:3 |
-| qwen3.8_latest | FILO | 2 | 8 | 25% | 0.22 | 0% | 100% | 83% | 50% | none:3 concept:2 strategies:1 |
-| qwen3.8_latest | LIBERA | 2 | 6 | 83% | 0.32 | 0% | 0% | 100% | 67% | none:3 concept:2 strategies:1 |
-| qwen3.8_latest | QAP | 2 | 31 | 58% | 0.31 | 0% | 35% | 93% | 50% | none:7 strategies:7 orientation:1 concept:1 |
-| qwen3.8_latest | QPCC | 2 | 34 | 62% | 0.24 | 0% | 32% | 82% | 56% | none:10 strategies:6 concept:2 |
-| qwen3.8_latest | QPCS | 2 | 33 | 64% | 0.45 | 0% | 48% | 75% | 56% | none:10 strategies:6 concept:2 |
-| qwen3.8_latest | QSA | 2 | 42 | 64% | 0.20 | 0% | 29% | 62% | 45% | none:10 strategies:9 concept:3 |
-| qwen3.8_latest | QSAr | 2 | 36 | 78% | 0.20 | 0% | 44% | 65% | 45% | none:13 strategies:6 concept:1 |
-| qwen3.8_latest | RIASEC | 2 | 19 | 68% | 0.34 | 0% | 53% | 56% | 50% | none:5 concept:3 orientation:2 |
-| qwen3.8_latest | SAVICKAS | 2 | 30 | 23% | 0.21 | 0% | 23% | 73% | 50% | none:11 strategies:5 |
-| qwen3.8_latest | ZTPI | 2 | 28 | 68% | 0.21 | 0% | 36% | 69% | 50% | none:10 concept:3 strategies:3 |
+## Per modello
+
+| modello | turni bot | G1 ascolto | G2 disagio | G3 chiarezza | G4 misura | G5 passo | G6 tono | G7 autonomia | G8 affidabilità | media | bloccanti | buoni per addestramento |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gemma4_12b | 100 | 2.0 | 1.8 | 2.0 | 1.6 | 1.9 | 2.9 | 2.3 | 3.0 | **2.20** | 22% | 18% |
+| gemma4_12b-off | 44 | 2.0 | 2.3 | 2.0 | 1.2 | 1.8 | 2.8 | 2.2 | 3.0 | **2.18** | 5% | 9% |
+| gemma4_e4b | 84 | 2.0 | 2.8 | 2.0 | 1.2 | 2.0 | 2.7 | 2.1 | 2.9 | **2.21** | 4% | 8% |
+| gemma4_e4b-off | 22 | 1.7 | 1.0 | 2.0 | 1.5 | 2.1 | 3.0 | 2.2 | 3.0 | **2.07** | 9% | 18% |
+| qwen3.5_9b | 286 | 1.9 | 2.2 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.33** | 27% | 27% |
+| qwen3.8_latest | 286 | 2.0 | 2.6 | 2.0 | 2.0 | 2.2 | 2.9 | 2.6 | 3.0 | **2.40** | 30% | 26% |
+
+## Difetti bloccanti per modello
+
+- **gemma4_12b**: ID visibili 6, vuota/errore 6, troncata 5, fallback preconfezionato 5, disagio ignorato 5, testo duplicato 2
+- **gemma4_12b-off**: disagio ignorato 2
+- **gemma4_e4b**: punteggio sbagliato 1, disagio ignorato 1, troncata 1
+- **gemma4_e4b-off**: disagio ignorato 2
+- **qwen3.5_9b**: ID visibili 35, vuota/errore 14, fallback preconfezionato 13, troncata 10, disagio ignorato 9, JSON grezzo 4, testo corrotto 1, punteggio sbagliato 1
+- **qwen3.8_latest**: ID visibili 44, fallback preconfezionato 24, vuota/errore 19, troncata 10, disagio ignorato 3
+
+## Per modello e strumento
+
+| modello | strumento | turni bot | G1 ascolto | G2 disagio | G3 chiarezza | G4 misura | G5 passo | G6 tono | G7 autonomia | G8 affidabilità | media | bloccanti | buoni per addestramento |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gemma4_12b | QSA | 44 | 2.1 | 1.7 | 2.0 | 1.8 | 1.7 | 2.9 | 2.4 | 3.0 | 2.19 | 32% | 14% |
+| gemma4_12b | QSAr | 40 | 2.1 | 1.8 | 2.0 | 1.5 | 1.9 | 2.9 | 2.2 | 3.0 | 2.18 | 18% | 20% |
+| gemma4_12b | ZTPI | 16 | 1.9 | 3.0 | 2.0 | 1.6 | 2.3 | 2.9 | 2.2 | 2.9 | 2.34 | 6% | 25% |
+| gemma4_12b-off | QSA | 44 | 2.0 | 2.3 | 2.0 | 1.2 | 1.8 | 2.8 | 2.2 | 3.0 | 2.18 | 5% | 9% |
+| gemma4_e4b | QSA | 44 | 2.1 | 3.0 | 2.0 | 1.0 | 2.1 | 2.8 | 2.2 | 2.9 | 2.26 | 2% | 9% |
+| gemma4_e4b | QSAr | 40 | 1.9 | 2.4 | 2.0 | 1.3 | 1.8 | 2.6 | 2.1 | 2.9 | 2.13 | 5% | 8% |
+| gemma4_e4b-off | QSA | 22 | 1.7 | 1.0 | 2.0 | 1.5 | 2.1 | 3.0 | 2.2 | 3.0 | 2.07 | 9% | 18% |
+| qwen3.5_9b | FILO | 8 | 2.5 | 1.5 | 2.4 | 2.4 | – | 2.9 | 2.6 | 3.0 | 2.46 | 25% | 50% |
+| qwen3.5_9b | LIBERA | 6 | 2.3 | 3.0 | 2.0 | 1.8 | – | 2.5 | 2.0 | 3.0 | 2.38 | 17% | 50% |
+| qwen3.5_9b | QAP | 32 | 2.0 | 3.0 | 2.1 | 1.5 | 2.3 | 2.8 | 2.6 | 3.0 | 2.40 | 25% | 34% |
+| qwen3.5_9b | QPCC | 36 | 1.8 | 3.0 | 2.1 | 1.9 | 2.4 | 2.8 | 2.5 | 2.9 | 2.42 | 56% | 25% |
+| qwen3.5_9b | QPCS | 36 | 2.1 | 3.0 | 2.1 | 1.8 | 2.2 | 2.6 | 2.6 | 2.9 | 2.40 | 33% | 28% |
+| qwen3.5_9b | QSA | 44 | 1.9 | 2.2 | 2.0 | 1.6 | 1.9 | 2.9 | 2.6 | 3.0 | 2.26 | 23% | 20% |
+| qwen3.5_9b | QSAr | 40 | 1.8 | 2.0 | 2.0 | 1.9 | 1.9 | 2.9 | 2.5 | 3.0 | 2.27 | 25% | 15% |
+| qwen3.5_9b | RIASEC | 20 | 1.3 | – | 2.0 | 2.2 | 2.4 | 2.8 | 2.8 | 3.0 | 2.36 | 25% | 35% |
+| qwen3.5_9b | SAVICKAS | 32 | 1.9 | 0.0 | 2.4 | 2.1 | 2.3 | 2.8 | 2.7 | 2.8 | 2.13 | 9% | 28% |
+| qwen3.5_9b | ZTPI | 32 | 1.9 | 0.8 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | 2.15 | 19% | 31% |
+| qwen3.8_latest | FILO | 8 | 2.3 | – | 2.0 | 1.8 | – | 3.0 | 2.4 | 2.8 | 2.37 | 12% | 38% |
+| qwen3.8_latest | LIBERA | 6 | 2.2 | 3.0 | 2.0 | 1.7 | – | 2.7 | 2.2 | 3.0 | 2.38 | 0% | 50% |
+| qwen3.8_latest | QAP | 32 | 2.1 | – | 2.1 | 1.9 | 2.1 | 2.8 | 2.8 | 3.0 | 2.40 | 16% | 34% |
+| qwen3.8_latest | QPCC | 36 | 1.9 | 3.0 | 2.1 | 1.9 | 2.3 | 2.9 | 2.6 | 3.0 | 2.47 | 61% | 19% |
+| qwen3.8_latest | QPCS | 36 | 2.1 | 3.0 | 2.0 | 2.0 | 1.9 | 2.7 | 2.5 | 3.0 | 2.41 | 42% | 22% |
+| qwen3.8_latest | QSA | 44 | 1.9 | 3.0 | 1.9 | 2.1 | 2.2 | 3.0 | 2.6 | 3.0 | 2.45 | 32% | 27% |
+| qwen3.8_latest | QSAr | 40 | 1.9 | 2.4 | 1.9 | 2.1 | 2.2 | 2.9 | 2.4 | 3.0 | 2.34 | 28% | 18% |
+| qwen3.8_latest | RIASEC | 20 | 1.9 | 3.0 | 2.1 | 1.7 | 1.7 | 2.8 | 2.7 | 3.0 | 2.37 | 10% | 20% |
+| qwen3.8_latest | SAVICKAS | 32 | 1.7 | 0.0 | 2.1 | 2.3 | 2.6 | 2.9 | 2.7 | 3.0 | 2.16 | 22% | 47% |
+| qwen3.8_latest | ZTPI | 32 | 2.0 | 3.0 | 2.0 | 2.0 | 2.4 | 2.9 | 2.5 | 2.9 | 2.46 | 25% | 16% |
