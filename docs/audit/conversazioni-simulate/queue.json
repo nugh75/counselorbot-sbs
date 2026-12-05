@@ -851,9 +851,9 @@
       ],
       "out": "modelli/gemma4_12b",
       "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-05T16:55:56+01:00",
       "note": ""
     },
     {
