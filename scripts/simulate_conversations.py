@@ -37,6 +37,11 @@ STUDENT_MODEL = os.environ.get("CONVSIM_STUDENT_MODEL", "qwen3.5:9b")
 COUNSELOR = 27  # Luz, LOCAL channel (preset 17 in the test DB)
 LOCAL_MODEL = os.environ.get("CONVSIM_LOCAL_MODEL", "qwen4:latest")  # model of preset 17 in the test DB
 REASONING = os.environ.get("CONVSIM_REASONING", "on")  # on|off = preset 17 disable_thinking false|true (test DB)
+# "lettura": backend of the local-message-reading worktree with the decision model IN GENERATION
+# (message reading + strategy ranking); the models are set by convsim-scheduled.sh
+VARIANT = os.environ.get("CONVSIM_VARIANT", "")
+DM_GENERATION = ({"lettura": os.environ.get("CONVSIM_DM_READING"), "strategie": os.environ.get("CONVSIM_DM_STRATEGY")}
+                 if VARIANT == "lettura" else None)
 SEED = None  # --seed: same student sampling across a model sweep
 OUT_ROOT = Path(__file__).resolve().parent.parent / "docs" / "audit" / "conversazioni-simulate"
 REPORT = OUT_ROOT.parent / "conversazioni-simulate.md"
@@ -375,8 +380,12 @@ def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) ->
     conv = {"instrument": instrument, "channel": channel, "counselor_id": counselor, "persona": persona, "language": lang,
             "session": session, "transcript": transcript, "logs": [
                 {"provider": r.get("provider"), "model": r.get("model_name"), "phase": r.get("phase"), "cost_usd": r.get("cost_usd"),
-                 "attempts": (r.get("details") or {}).get("model_attempts")} for r in logs]}
+                 "attempts": (r.get("details") or {}).get("model_attempts"),
+                 **{k: (r.get("details") or {}).get(k) for k in ("message_reading", "strategy_selection", "certified_strategy_ids")}}
+                for r in logs]}
     conv["expected"], conv["student_model"], conv["reasoning"] = ("ollama", LOCAL_MODEL), STUDENT_MODEL, REASONING
+    if VARIANT:
+        conv["variant"], conv["dm_generation"] = VARIANT, DM_GENERATION
     apply_checks(conv)
     write_transcript(conv, outdir)
     return conv
@@ -423,7 +432,8 @@ def aggregate(convs: list[dict]) -> dict:
     table = {}
     for conv in convs:
         expected = tuple(conv.get("expected") or ("ollama", LOCAL_MODEL))
-        key = f"{expected[1]}|{conv.get('reasoning', 'on')}|{conv['instrument']}"  # runs before the on/off split were "on"
+        variant = conv.get("reasoning", "on") + (f" + {conv['variant']}" if conv.get("variant") else "")  # before the split: "on"
+        key = f"{expected[1]}|{variant}|{conv['instrument']}"
         row = table.setdefault(key, dict.fromkeys(METRICS, 0) | {"_chars": [], "_nb": [], "_s": [], "links": [], "_ro": [0, 0]})
         if conv.get("_path"):
             row["links"].append(f"[{conv['persona']}]({conv['_path']})")
@@ -484,6 +494,7 @@ def summary_md(table: dict, convs: list[dict], reference: list[str]) -> str:
         "Counselor Luz sul canale locale, studente sintetico su un modello locale. Ogni cella conta i turni con il segnale. "
         "Ragionamento `on`/`off` = `disable_thinking` spento/acceso sul preset del counselor (DB di test); "
         "con `on` il backend lo spegne comunque nei passi di presentazione e ne limita la riserva sui modelli locali. "
+        "`+ lettura` = variante con il decision model **in generazione** (lettura del messaggio e scelta delle strategie). "
         "Rigenerato da `python3 scripts/simulate_conversations.py --summarize`; coda e stato in "
         "`conversazioni-simulate/queue.json` (vedi `docs/operations/conversation-simulation.md`).", "",
         f"{len(convs)} conversazioni, {sum(v['turns'] for v in table.values())} turni del counselor.", "",
@@ -608,6 +619,7 @@ def self_test() -> int:
     off = conv | {"reasoning": "off", "logs": [{"provider": "ollama", "model": "gemma4:12b", "attempts": [
         {"completion": {"status": "reasoning_only"}}, {"completion": {"status": "complete"}}, {"completion": None}]}]}
     assert aggregate([conv, off])["gemma4:12b|off|QSA"]["reasoning_only"] == "1/2", aggregate([off])
+    assert set(aggregate([off, off | {"variant": "lettura"}])) == {"gemma4:12b|off|QSA", "gemma4:12b|off + lettura|QSA"}
     ok = {"expected": ["ollama", "m"], "logs": [{"provider": "ollama", "model": "m"}] * 4,
           "transcript": [{"role": "assistant", "content": "x" * 800, "seconds": 20, "checks": {"chars": 800, "garbled": [], "canned_fallback": False}}] * 9
           + [{"role": "assistant", "content": "", "seconds": 20, "error": "HTTP 502", "checks": {"chars": 0, "garbled": [], "canned_fallback": False}}]}

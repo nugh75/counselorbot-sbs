@@ -9,6 +9,9 @@
 #   4. starts the dev backend if needed (scripts/dev-convsim-backend.sh, test DB only);
 #   5. for a model block, swaps the model of Luz's preset (17) in the TEST DB and, for a block with
 #      "reasoning": "off", turns its disable_thinking on; both restored on exit;
+#      a block with "variant": "lettura" runs the backend of the local-message-reading worktree and turns
+#      on, in the TEST DB only, the decision model IN GENERATION (message reading + strategy ranking,
+#      $DM_MODEL); restored on exit;
 #   6. runs the block with a 45-minute timeout (the simulator resumes what is already saved);
 #   7. early discard, per model + reasoning variant: from its GATE_MIN_BLOCKS-th finished block on,
 #      if its aggregated checks break a threshold below, its remaining blocks become "skipped";
@@ -30,6 +33,8 @@ GRAPHIFY_DIR=/home/nugh75/graphify-cron
 OLLAMA_URL="${CONVSIM_OLLAMA:-http://host.docker.internal:11434}"
 STUDENT_MODEL="${CONVSIM_STUDENT_MODEL:-qwen3.5:9b}"
 BRANCH=chore/conversation-simulation
+LETTURA_SRC=/home/nugh75/orca/workspaces/counselorbot-sbs/local-message-reading  # PR #1137
+DM_MODEL=tev1:4b-q4_K_M  # decision model in generation for the "lettura" variant (reading and strategies)
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 AUDIT="$ROOT/docs/audit/conversazioni-simulate"
 Q="$AUDIT/queue.json"
@@ -49,7 +54,7 @@ loaded=$(curl -fs -m 10 "$OLLAMA_URL/api/ps" | jq -r '.models[].name') || { log 
 # ponytail: "ours" = a model of the queue, the student, an embedding model or the privacy model
 # (qwen3:0.6b, production chats are covered by the logs check); a model loaded by someone else
 # lingers for its keep_alive, so this skips a little longer than the other use lasts.
-ours=$( { jq -r '.blocks[].model // empty' "$Q"; echo "$STUDENT_MODEL"; echo qwen3:0.6b; } | sort -u)
+ours=$( { jq -r '.blocks[].model // empty' "$Q"; echo "$STUDENT_MODEL"; echo qwen3:0.6b; echo "$DM_MODEL"; echo d1; } | sort -u)
 others=$(grep -v -i embed <<<"$loaded" | grep -v -x -F -f <(echo "$ours") | tr '\n' ' ')
 [ -z "${others// }" ] || { log "skip: Ollama is serving other work ($others)"; exit 0; }
 
@@ -58,7 +63,7 @@ busy=$(psql_q counselorbot "SELECT count(*) FROM logs WHERE action = 'chat_messa
 [ "$busy" = 0 ] || { log "skip: production used Ollama $busy times in the last 10 minutes"; exit 0; }
 
 # The lock is ours, so a block left "running" was cut short (reboot, kill): it is pending again.
-id=$(jq -r '[.blocks[] | select((.status == "pending" or .status == "running") and .attempts < 3)][0].id // empty' "$Q")
+id=${CONVSIM_BLOCK:-$(jq -r '[.blocks[] | select((.status == "pending" or .status == "running") and .attempts < 3)][0].id // empty' "$Q")}  # CONVSIM_BLOCK: run that one
 [ -n "$id" ] || { log "queue empty"; exit 0; }
 block=$(jq -c --arg id "$id" '.blocks[] | select(.id == $id)' "$Q")
 set_status() {
@@ -68,17 +73,27 @@ set_status() {
     "$Q" >"$tmp" && mv "$tmp" "$Q"
 }
 
-started=0 model=$(jq -r '.model // empty' <<<"$block") reasoning=$(jq -r '.reasoning // "on"' <<<"$block")
+started=0 model=$(jq -r '.model // empty' <<<"$block") reasoning=$(jq -r '.reasoning // "on"' <<<"$block") variant=$(jq -r '.variant // ""' <<<"$block")
+[ -n "$block" ] || { log "block $id not in the queue"; exit 1; }
+src="$ROOT"; [ "$variant" = lettura ] && src="$LETTURA_SRC"
+dm_set() {  # decision model in generation, test DB only (rows seeded by the lettura backend at startup)
+  psql_q "$TESTDB" "INSERT INTO configs (key, value) VALUES ('decision_message_reading', '$1'), ('decision_strategy_ranking', '$1'),
+    ('decision_reading_model', '$DM_MODEL'), ('decision_model', '$2') ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value" >/dev/null
+}
 cleanup() {
   [ -n "$model" ] && psql_q "$TESTDB" "UPDATE model_presets SET model = '$ORIGINAL_MODEL', disable_thinking = false WHERE id = $PRESET" >/dev/null
+  [ "$variant" = lettura ] && dm_set false d1
   [ "$started" = 1 ] && docker stop "$CONTAINER" >/dev/null && log "dev backend stopped"
 }
 trap cleanup EXIT
 
-if ! docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
+if docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
+  running_src=$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/app"}}{{.Source}}{{end}}{{end}}' "$CONTAINER")
+  [ "$running_src" = "$src" ] || { log "skip: dev backend already running from $running_src, block needs $src"; exit 0; }
+else
   if ss -ltn | grep -q ":8002 "; then log "skip: port 8002 is used by another dev environment"; exit 0; fi
   # 9>&-: the backend must not inherit the lock, or it would outlive this run holding it
-  setsid nohup bash "$ROOT/scripts/dev-convsim-backend.sh" >"$ROOT/.convsim/backend.log" 2>&1 </dev/null 9>&- &
+  CONVSIM_BACKEND_SRC="$src" setsid nohup bash "$ROOT/scripts/dev-convsim-backend.sh" >"$ROOT/.convsim/backend.log" 2>&1 </dev/null 9>&- &
   started=1
   for _ in $(seq 60); do curl -fs http://127.0.0.1:8002/health >/dev/null && break; sleep 3; done
   curl -fs http://127.0.0.1:8002/health >/dev/null || { log "dev backend did not start, see .convsim/backend.log"; exit 1; }
@@ -89,10 +104,14 @@ if [ -n "$model" ]; then
   psql_q "$TESTDB" "UPDATE model_presets SET model = '$model', disable_thinking = $([ "$reasoning" = off ] && echo true || echo false) WHERE id = $PRESET" >/dev/null
   export CONVSIM_LOCAL_MODEL="$model" CONVSIM_REASONING="$reasoning"
 fi
+if [ "$variant" = lettura ]; then
+  dm_set true "$DM_MODEL"
+  export CONVSIM_VARIANT=lettura CONVSIM_DM_READING="$DM_MODEL" CONVSIM_DM_STRATEGY="$DM_MODEL"
+fi
 mapfile -t args < <(jq -r '.args[]' <<<"$block")
 out="$AUDIT/$(jq -r .out <<<"$block")"
 set_status running ""
-log "block $id (reasoning $reasoning): ${args[*]} -> $out"
+log "block $id (reasoning $reasoning${variant:+, variant $variant}): ${args[*]} -> $out"
 timeout 45m python3 -u "$ROOT/scripts/simulate_conversations.py" "${args[@]}" --out "$out" >/dev/null
 rc=$?
 attempts=$(jq -r --arg id "$id" '.blocks[] | select(.id == $id) | .attempts' "$Q")
@@ -104,17 +123,17 @@ esac
 log "block $id exit $rc"
 
 if [ -n "$model" ]; then
-  variant='select(.model == $m and (.reasoning // "on") == $r)'  # $out holds only this model + variant
-  finished=$(jq --arg m "$model" --arg r "$reasoning" "[.blocks[] | $variant | select(.status == \"done\")] | length" "$Q")
+  same='select(.model == $m and (.reasoning // "on") == $r and (.variant // "") == $v)'  # $out holds only this model + variant
+  finished=$(jq --arg m "$model" --arg r "$reasoning" --arg v "$variant" "[.blocks[] | $same | select(.status == \"done\")] | length" "$Q")
   if [ "$finished" -ge "$GATE_MIN_BLOCKS" ]; then
     why=$(python3 "$ROOT/scripts/simulate_conversations.py" --gate "$out" \
       --thresholds "$MAX_BAD_TURNS" "$MAX_FALLBACK" "$MAX_GARBLED" "$MAX_AVG_CHARS" "$MAX_AVG_SECONDS")
     if [ -n "$why" ]; then
       tmp=$(mktemp)
-      jq --arg m "$model" --arg r "$reasoning" --arg note "scarto precoce dopo $finished blocchi: $why" --arg t "$(date -Is)" \
-        "(.blocks[] | $variant | select(.status == \"pending\")) |= (.status = \"skipped\" | .note = \$note | .updated = \$t)" \
+      jq --arg m "$model" --arg r "$reasoning" --arg v "$variant" --arg note "scarto precoce dopo $finished blocchi: $why" --arg t "$(date -Is)" \
+        "(.blocks[] | $same | select(.status == \"pending\")) |= (.status = \"skipped\" | .note = \$note | .updated = \$t)" \
         "$Q" >"$tmp" && mv "$tmp" "$Q"
-      log "model $model reasoning $reasoning discarded: $why"
+      log "model $model reasoning $reasoning${variant:+ variant $variant} discarded: $why"
     fi
   fi
 fi

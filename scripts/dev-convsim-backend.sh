@@ -7,8 +7,9 @@
 #   no results, no logs, no notebooks. Personal counselors are dropped.
 # - Local models only: no API keys and no OmniRoute are passed, so a fallback to an
 #   API provider fails and shows up in the transcript instead of hiding a local failure.
-# - Runs this checkout's backend (mounted into the backend image, Python 3.12)
-#   with uvicorn --reload, published on 127.0.0.1:8002 only,
+# - Runs this checkout's backend (mounted into the backend image, Python 3.12), or the one of
+#   CONVSIM_BACKEND_SRC (another worktree, e.g. for the "lettura" variant), with uvicorn --reload,
+#   published on 127.0.0.1:8002 only,
 #   trusted forward-auth secret "dev-local-only" (identity injected by the
 #   simulator through Remote-* headers).
 # Stop: docker stop counselorbot-convsim-backend. Drop the DB:
@@ -16,6 +17,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ENV_FILE="${ENV_FILE:-$ROOT/.env}"
+SRC="${CONVSIM_BACKEND_SRC:-$ROOT}"  # backend code; data dirs stay in this checkout's .convsim/
 # shellcheck disable=SC1090
 set -a; source "$ENV_FILE"; set +a
 
@@ -40,7 +42,7 @@ mkdir -p "$ROOT/.convsim/session_memory" "$ROOT/.convsim/rag_index"
 # ponytail: the backend image already has Python 3.12 and every dependency;
 # this checkout is mounted over /app, so production containers stay untouched.
 exec docker run --rm --name counselorbot-convsim-backend -p "127.0.0.1:$PORT:$PORT" \
-  -v "$ROOT:/app" -w /app \
+  -v "$SRC:/app" -v "$ROOT/.convsim:/app/.convsim" -w /app \
   -e DATABASE_URL="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@host.docker.internal:5435/$DB" \
   -e OLLAMA_BASE_URL -e LLAMACPP_BASE_URL -e PRIVACY_LOCAL_HOSTS \
   -e AI4AUTH_VERIFY_URL="" -e TELEGRAM_BOT_ENABLED=false \
