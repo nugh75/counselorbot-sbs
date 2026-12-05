@@ -16,8 +16,8 @@ orientamento ripetuta, taccuino a ogni turno). Il rapporto `docs/audit/conversaz
 | `scripts/simulate_conversations.py` | simulatore: personaggi, flussi, controlli, trascrizioni; `--summarize` rigenera il rapporto |
 | `scripts/convsim-scheduled.sh` | esegue **un** blocco della coda per volta (pensato per cron) |
 | `docs/audit/conversazioni-simulate/queue.json` | coda e stato dei blocchi |
-| `docs/audit/conversazioni-simulate.md` | rapporto: tabella modello × strumento con i controlli e i link |
-| `docs/audit/conversazioni-simulate/modelli/<modello>/`, `matrice/` | trascrizioni `.md` e dati `.json`, una per conversazione |
+| `docs/audit/conversazioni-simulate.md` | rapporto: tabella modello · ragionamento · strumento con i controlli e i link |
+| `docs/audit/conversazioni-simulate/modelli/<modello>/` (ragionamento `on`), `modelli/<modello>-off/`, `matrice/` | trascrizioni `.md` e dati `.json`, una per conversazione |
 | `docs/audit/conversazioni-simulate/riferimento-api/` | prime prove con studente e giudice via API: riferimento, non aggregate |
 
 Lo studente usa Ollama `qwen3.5:9b` (`CONVSIM_STUDENT_MODEL`) su `http://host.docker.internal:11434`
@@ -34,11 +34,13 @@ Ogni esecuzione di `convsim-scheduled.sh`:
    che non è nostro (né della coda, né lo studente, né di embedding, né `qwen3:0.6b` della privacy);
 3. prende il primo blocco `pending` (o `running` rimasto da un'interruzione) con meno di 3 tentativi;
 4. avvia il backend dev se non c'è già (salta se la porta 8002 è di un altro ambiente dev);
-5. per un blocco di modello cambia il modello del preset 17 (Luz) **solo nel DB di test** e lo ripristina a `qwen4:latest` all'uscita;
+5. per un blocco di modello cambia il modello del preset 17 (Luz) **solo nel DB di test**; se il blocco ha
+   `"reasoning": "off"` accende anche `disable_thinking` sul preset; all'uscita lo ripristina a `qwen4:latest` con `disable_thinking = false`;
 6. esegue il blocco con un tetto di 45 minuti; le conversazioni già salvate restano e la volta dopo riprende dalle mancanti;
-7. **scarto precoce**: dal 4° blocco finito di un modello in poi calcola le metriche aggregate delle sue
-   conversazioni; se una soglia è superata, i suoi blocchi ancora `pending` diventano `skipped` con il
-   motivo (in `queue.json` e nella sezione «Modelli scartati» del rapporto) e la coda passa al modello successivo;
+7. **scarto precoce**, per coppia modello + variante di ragionamento: dal 4° blocco finito della coppia in poi
+   calcola le metriche aggregate delle sue conversazioni; se una soglia è superata, i suoi blocchi ancora `pending`
+   diventano `skipped` con il motivo (in `queue.json` e nella sezione «Modelli scartati» del rapporto) e la coda
+   passa oltre; l'altra variante dello stesso modello resta in coda;
 8. rigenera `docs/audit/conversazioni-simulate.md`, committa i file nuovi o cambiati della sola cartella
    `docs/audit/conversazioni-simulate/` (percorso esplicito, solo sul branch `chore/conversation-simulation`,
    **nessun push**), poi ferma il backend dev se l'aveva avviato lui.
@@ -67,6 +69,29 @@ con `crontab -e`; punta allo script di questo worktree:
 30 4 * * 1-5 /home/nugh75/orca/workspaces/counselorbot-sbs/conversation-sim/scripts/convsim-scheduled.sh # convsim
 ```
 
+## Con e senza ragionamento
+
+Decisione dell'utente del 2026-12-05: confrontare i modelli locali con il ragionamento acceso e spento (qualità,
+lunghezza, risposte di solo ragionamento, tempi). Ogni blocco della coda ha `reasoning: on | off`:
+
+- `on`: preset 17 con `disable_thinking = false`. Il backend decide il resto come in produzione: riserva di
+  ragionamento della famiglia del modello (`backend/reasoning_profiles.py`) con il tetto locale
+  `local_reasoning_max_tokens = 2048` del DB di test (#1133: qwen3.x passano da 5000 a 2048, avviso
+  `local_reasoning_reduced`; gemma4 resta sotto il tetto con 2000/1500) e ragionamento spento nei passi di presentazione.
+  I blocchi fatti prima del 2026-12-05 sera sono tutti `on` (le loro conversazioni non hanno il campo `reasoning`).
+- `off`: preset 17 con `disable_thinking = true` (lo stesso interruttore del pannello admin), uscita in `modelli/<modello>-off/`.
+  Il backend aggiunge la sua direttiva «no reasoning» e, per qwen3/inkling, il minimo di output `no_think_floor`.
+
+Il simulatore scrive `reasoning` in ogni conversazione (`CONVSIM_REASONING`, impostata dallo script). La colonna
+`reasoning_only` del rapporto conta i tentativi del modello finiti con solo ragionamento e niente testo visibile
+(esito `reasoning_only` o `reasoning_exhausted` nei log di generazione) sul totale dei tentativi con esito registrato;
+il canale Riprendi il filo non registra l'esito (`0/0`). `canned_fallback` conta i turni in cui tutti i modelli
+sono rimasti senza testo e il backend ha mostrato il suo testo di ripiego.
+
+Ordine della coda: prima gemma4:12b, gemma4:e4b e qwen3.8:latest con la variante mancante (e i blocchi `on` ancora
+da fare delle Gemma), alternati per strumento; poi inkling-2-mini, qwen3.6, gemma4:31b e qwen4 in entrambe le varianti.
+qwen3.5:9b (anche modello dello studente) resta solo `on`.
+
 Un blocco dura in media 7 minuti (massimo 15 con qwen3.8/qwen3.5; i modelli grandi sono più lenti).
 I commit restano locali: portarli sulla PR con `git push` quando servono.
 
@@ -74,7 +99,7 @@ I commit restano locali: portarli sulla PR con `git push` quando servono.
 
 ```bash
 cd ~/orca/workspaces/counselorbot-sbs/conversation-sim
-jq -r '.blocks[] | "\(.status)\t\(.attempts)\t\(.id)\t\(.note)"' docs/audit/conversazioni-simulate/queue.json
+jq -r '.blocks[] | "\(.status)\t\(.attempts)\t\(.reasoning)\t\(.id)\t\(.note)"' docs/audit/conversazioni-simulate/queue.json
 tail -20 .convsim/scheduled.log          # una riga per evento: skip, blocco, esito
 cat docs/audit/conversazioni-simulate.md
 ```
@@ -86,6 +111,8 @@ cat docs/audit/conversazioni-simulate.md
   Il blocco resta `running` e la prossima esecuzione lo riprende; il preset 17 torna a `qwen4:latest`
   grazie al trap, altrimenti a mano:
   `docker exec counselorbot_postgres psql -U "$POSTGRES_USER" -d counselorbot_convsim_test -c "UPDATE model_presets SET model='qwen4:latest' WHERE id=17"`.
+- Il trap ripristina anche `disable_thinking`; a mano:
+  `... -c "UPDATE model_presets SET model='qwen4:latest', disable_thinking=false WHERE id=17"`.
 - Rilanciare un blocco: `status` a `pending`, `attempts` a 0 e cancellare i suoi `.json`.
 - Eliminare il DB di test: `docker exec counselorbot_postgres dropdb -U "$POSTGRES_USER" counselorbot_convsim_test`
   (lo ricrea il primo avvio).
@@ -113,3 +140,5 @@ docker stop counselorbot-convsim-backend
 - Lo studente simulato scrive un messaggio per passo (`--turns 1`): il percorso non fa approfondimenti lunghi.
 - I controlli sono liste e regole: segnalano dove guardare, la lettura delle trascrizioni resta necessaria.
 - Il modello del counselor nei blocchi di modello cambia solo nel DB di test; i ripieghi (`fallback`) contano le chiamate servite da un altro modello.
+- Con `reasoning: on` il ragionamento effettivo varia per chiamata (spento nelle presentazioni, riserva ridotta o spenta
+  se la finestra locale non basta): il piano di ogni tentativo è nei `.json` (`logs[].attempts[].reasoning_plan`).

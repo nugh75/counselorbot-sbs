@@ -12,6 +12,14 @@ prove programmate la sera un blocco per volta, crontab solo proposto.
 - Rapporto dati: `docs/audit/conversazioni-simulate.md` (rigenerato a ogni blocco).
 - Prime prove con API (studente e giudice OpenRouter): `docs/audit/conversazioni-simulate/riferimento-api/`.
 
+## Con e senza ragionamento (s18, 2026-12-05)
+- Decisione dell'utente: rifare le prove con il ragionamento dei modelli locali acceso e spento.
+- Coda: campo `reasoning` on|off per blocco; `off` = `disable_thinking` sul preset 17 del DB di test, uscita in
+  `modelli/<modello>-off/`. I 49 blocchi fatti prima valgono come `on` (tetto locale 2048, spento nelle presentazioni).
+- Rapporto: righe modello · ragionamento · strumento, nuova colonna `reasoning_only` (tentativi con solo ragionamento /
+  tentativi con esito); scarto precoce per coppia modello + variante.
+- In coda: prima gemma4:12b/e4b e qwen3.8 con la variante mancante, poi i quattro grandi in entrambe le varianti (251 blocchi).
+
 ## Spunti per la valutazione in chat (dalle prove di riferimento, da verificare sui dati locali)
 - Lunghezza: `RESPONSE_LENGTH_PROFILES["medium"]` in `backend/chat_logic.py:284` impone 110-260 parole
   (minimo compreso) e il client manda `medium` di default; il contratto chiede 2-4 frasi (`EXPLAIN_AND_CHECK`,
@@ -36,6 +44,6 @@ prove programmate la sera un blocco per volta, crontab solo proposto.
     python3 -m unittest discover -s scripts/tests -p test_simulate_conversations.py
 
 ## Aperto
-- Installare il crontab proposto dopo l'ok dell'utente.
+- Confrontare on/off quando le varianti dei tre modelli piccoli sono complete (lunghezza, `reasoning_only`, `canned_fallback`, tempi).
 - Valutazione e proposte di modifica dei prompt in chat, poi rilanciare la coda e confrontare.
 - L'indice RAG dev è vuoto: le risposte non usano il recupero documentale della produzione.
