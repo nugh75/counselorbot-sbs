@@ -15,9 +15,9 @@
       ],
       "out": "modelli/qwen3.8_latest",
       "model": "qwen3.8:latest",
-      "status": "running",
+      "status": "done",
       "attempts": 1,
-      "updated": "2026-12-05T07:12:21+01:00",
+      "updated": "2026-12-05T07:22:50+01:00",
       "note": ""
     },
     {
@@ -34,9 +34,9 @@
       ],
       "out": "modelli/qwen3.8_latest",
       "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-05T07:34:28+01:00",
       "note": ""
     },
     {
@@ -53,9 +53,9 @@
       ],
       "out": "modelli/qwen3.5_9b",
       "model": "qwen3.5:9b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-05T07:46:37+01:00",
       "note": ""
     },
     {
@@ -72,9 +72,9 @@
       ],
       "out": "modelli/qwen3.5_9b",
       "model": "qwen3.5:9b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-05T08:02:43+01:00",
       "note": ""
     },
     {
