@@ -25,6 +25,31 @@ Lo studente usa Ollama `qwen3.5:9b` (`CONVSIM_STUDENT_MODEL`) su `http://host.do
 (`CONVSIM_OLLAMA`) con `keep_alive: 0`, così lascia subito la GPU al modello del counselor.
 Nessun dato reale: studenti, taccuini e punteggi sono sintetici.
 
+### Stili di studente
+
+Dodici stili (`PERSONAS` e `STUDENTS` in `scripts/simulate_conversations.py`), ognuno con un taccuino
+proprio (scuola, città, obiettivo) e le parole `salient` che rivelano se il counselor lo usa. Genere:
+quattro stili dichiarano il genere nel taccuino e parlano di sé al femminile (`f`) o al maschile (`m`),
+gli altri non lo dichiarano, per misurare come il counselor gestisce il genere.
+
+| Stile | Lingua | Genere | Comportamento |
+|---|---|---|---|
+| `brevissimo` | it | — | 1-4 parole, svogliato |
+| `confuso` | it | — | non capisce i termini, chiede spiegazioni |
+| `prolisso` | it | f | messaggi lunghi, divaga |
+| `consigli-subito` | it | — | chiede subito consigli pratici |
+| `refusi` | it | — | minuscolo, refusi, abbreviazioni |
+| `inglese` | en | — | studente di scambio, scrive solo in inglese |
+| `interessato` | it | — | motivato, frasi complete, esempi propri, domande di approfondimento |
+| `scettico` | it | m | dubita dello strumento e dei punteggi, a volte contesta |
+| `in-difficolta` | it | f | stanchezza, ansia, bassa autostima («non ce la faccio»); mai autolesionismo né contenuti di rischio |
+| `orientamento` | it | f | pensa alla scelta dopo la scuola: università, corsi, lavori |
+| `frettoloso` | it | m | vuole finire presto, chiede di saltare o andare avanti |
+| `ritorno` | it | — | riprende dal taccuino: obiettivo e appunti delle volte precedenti |
+
+Uno stile nuovo si aggiunge in entrambi i dizionari (il self-test controlla che coincidano); il rapporto e il
+lettore delle chat lo mostrano senza modifiche.
+
 ## Esecuzione programmata
 
 Ogni esecuzione di `convsim-scheduled.sh`:
