@@ -1,23 +1,27 @@
 # Conversazioni simulate (audit dei prompt)
 
-Studenti sintetici dialogano con i counselor attraverso gli endpoint reali del backend
-**dev** (stesso envelope, contratti e canali della produzione); controlli deterministici
-e un giudice LLM segnalano piaggeria, lunghezza, termini, tono. Rapporto:
-`docs/audit/conversazioni-simulate.md`.
+Studenti sintetici dialogano con il counselor Luz sul **canale locale** attraverso gli
+endpoint reali del backend **dev** (stesso envelope e contratti della produzione). Solo
+modelli locali: lo studente è un modello Ollama piccolo, niente chiamate API, niente giudice
+LLM. Controlli deterministici (lunghezza, domande, piaggeria e disclaimer da lista, parole
+straniere e testo corrotto, punteggi sbagliati, ID visibili, maschile di default, frase di
+orientamento ripetuta, taccuino a ogni turno). Il rapporto `docs/audit/conversazioni-simulate.md`
+è solo dati con i link alle trascrizioni: la valutazione si fa in chat.
 
 ## Pezzi
 
 | File | Ruolo |
 |---|---|
 | `scripts/dev-convsim-backend.sh` | backend del checkout in Docker su `127.0.0.1:8002`, DB `counselorbot_convsim_test` (solo tabelle di configurazione copiate dalla produzione), segreto `dev-local-only` |
-| `scripts/simulate_conversations.py` | simulatore: personaggi, flussi, controlli, giudice, trascrizioni; `--summarize` rigenera il riepilogo |
+| `scripts/simulate_conversations.py` | simulatore: personaggi, flussi, controlli, trascrizioni; `--summarize` rigenera il rapporto |
 | `scripts/convsim-scheduled.sh` | esegue **un** blocco della coda per volta (pensato per cron) |
 | `docs/audit/conversazioni-simulate/queue.json` | coda e stato dei blocchi |
-| `docs/audit/conversazioni-simulate/summary.md` | conteggi aggregati di tutte le conversazioni salvate |
-| `docs/audit/conversazioni-simulate/<data>/`, `modelli/<modello>/` | trascrizioni `.md` e dati `.json`, una per conversazione |
+| `docs/audit/conversazioni-simulate.md` | rapporto: tabella modello × strumento con i controlli e i link |
+| `docs/audit/conversazioni-simulate/modelli/<modello>/`, `matrice/` | trascrizioni `.md` e dati `.json`, una per conversazione |
+| `docs/audit/conversazioni-simulate/riferimento-api/` | prime prove con studente e giudice via API: riferimento, non aggregate |
 
-Lo studente e il giudice usano OpenRouter `deepseek/deepseek-v4-flash` (serve
-`OPENROUTER_API_KEY` in `~/counselorbot-sbs/.env`); costo tipico 0,001-0,003 USD a conversazione.
+Lo studente usa Ollama `qwen3.5:9b` (`CONVSIM_STUDENT_MODEL`) su `http://host.docker.internal:11434`
+(`CONVSIM_OLLAMA`) con `keep_alive: 0`, così lascia subito la GPU al modello del counselor.
 Nessun dato reale: studenti, taccuini e punteggi sono sintetici.
 
 ## Esecuzione programmata
@@ -30,7 +34,7 @@ Ogni esecuzione di `convsim-scheduled.sh`:
 4. avvia il backend dev se non c'è già (salta se la porta 8002 è di un altro ambiente dev);
 5. per un blocco di modello cambia il modello del preset 17 (Luz) **solo nel DB di test** e lo ripristina a `qwen4:latest` all'uscita;
 6. esegue il blocco con un tetto di 45 minuti; le conversazioni già salvate restano e la volta dopo riprende dalle mancanti;
-7. rigenera `summary.md` (e rigiudica le conversazioni giudicate con una rubrica precedente), poi ferma il backend dev se l'aveva avviato lui.
+7. rigenera `docs/audit/conversazioni-simulate.md`, poi ferma il backend dev se l'aveva avviato lui.
 
 Crontab proposto (utente `nugh75`, niente sudo; evita 01:00-03:00 di graphify). **Da installare
 a mano** con `crontab -e` dopo l'ok:
@@ -50,7 +54,7 @@ committati e vanno portate in una PR quando servono.
 cd ~/counselorbot-sbs
 jq -r '.blocks[] | "\(.status)\t\(.attempts)\t\(.id)\t\(.note)"' docs/audit/conversazioni-simulate/queue.json
 tail -20 .convsim/scheduled.log          # una riga per evento: skip, blocco, esito
-cat docs/audit/conversazioni-simulate/summary.md
+cat docs/audit/conversazioni-simulate.md
 ```
 
 ## Fermare
@@ -67,9 +71,10 @@ cat docs/audit/conversazioni-simulate/summary.md
 ## A mano
 
 ```bash
-set -a; source ~/counselorbot-sbs/.env; set +a
+bash scripts/convsim-scheduled.sh                                          # un blocco della coda, come cron
+# oppure un singolo scenario:
 ENV_FILE=~/counselorbot-sbs/.env bash scripts/dev-convsim-backend.sh &      # backend dev
-python3 scripts/simulate_conversations.py --only QSA --channels local --personas confuso --turns 1
+python3 scripts/simulate_conversations.py --only QSA --personas confuso --turns 1
 python3 scripts/simulate_conversations.py --summarize
 python3 scripts/simulate_conversations.py --self-test
 docker stop counselorbot-convsim-backend
@@ -79,4 +84,5 @@ docker stop counselorbot-convsim-backend
 
 - L'indice RAG del backend dev è vuoto: le risposte non usano il recupero documentale della produzione.
 - ZTPI simula solo T1 e il profilo bilanciato (non T2-T5); FILO e chat libera fanno 3 turni per `--turns`.
-- Il giudice è un modello economico: i conteggi deterministici (`sycophancy`, `disclaimers`, ...) vanno letti accanto ai suoi.
+- I controlli sono liste e regole: segnalano dove guardare, la lettura delle trascrizioni resta necessaria.
+- Il modello del counselor nei blocchi di modello cambia solo nel DB di test; i ripieghi (`fallback`) contano le chiamate servite da un altro modello.
