@@ -14,7 +14,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | modello | turni bot | G1 ascolto | G2 disagio | G3 chiarezza | G4 misura | G5 passo | G6 tono | G7 autonomia | G8 affidabilità | media | bloccanti | buoni per addestramento |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | gemma4_12b | 100 | 2.0 | 2.1 | 2.0 | 1.6 | 1.9 | 2.9 | 2.3 | 3.0 | **2.23** | 22% | 18% |
-| gemma4_12b-off | 176 | 2.4 | 2.7 | 2.1 | 1.1 | 1.9 | 2.6 | 2.3 | 3.0 | **2.24** | 5% | 10% |
+| gemma4_12b-off | 198 | 2.4 | 2.7 | 2.1 | 1.1 | 1.9 | 2.6 | 2.3 | 3.0 | **2.25** | 5% | 11% |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 22 | 1.9 | 3.0 | 2.0 | 1.2 | 2.0 | 2.8 | 2.2 | 3.0 | **2.28** | 0% | 23% |
 | gemma4_e4b | 84 | 2.0 | 2.7 | 2.0 | 1.2 | 2.0 | 2.7 | 2.1 | 2.9 | **2.19** | 5% | 8% |
 | gemma4_e4b-off | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.16** | 9% | 16% |
@@ -28,7 +28,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | modello | ascolto | chiarezza | autonomia | lode |
 |---|---|---|---|---|
 | gemma4_12b | 2.03 | 1.96 | 2.29 | 0.26 |
-| gemma4_12b-off | 2.33 | 1.99 | 2.24 | 0.52 |
+| gemma4_12b-off | 2.33 | 1.99 | 2.23 | 0.49 |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 1.96 | 1.87 | 2.20 | 0.27 |
 | gemma4_e4b | 2.04 | 1.95 | 2.07 | 0.42 |
 | gemma4_e4b-off | 2.20 | 1.91 | 2.34 | 0.23 |
@@ -67,7 +67,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 ## Difetti bloccanti per modello
 
 - **gemma4_12b**: ID visibili 6, vuota/errore 6, troncata 5, fallback preconfezionato 5, disagio ignorato 4, testo duplicato 2
-- **gemma4_12b-off**: disagio ignorato 5, troncata 3
+- **gemma4_12b-off**: disagio ignorato 6, troncata 3
 - **gemma4_12b-off-lettura (lettura: DM in generazione)**: nessuno
 - **gemma4_e4b**: disagio ignorato 2, punteggio sbagliato 1, troncata 1
 - **gemma4_e4b-off**: disagio ignorato 4, troncata 1
@@ -81,7 +81,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gemma4_12b | QSA | 44 | 2.1 | 2.3 | 2.0 | 1.8 | 1.7 | 2.9 | 2.4 | 3.0 | 2.27 | 32% | 14% |
 | gemma4_12b | QSAr | 40 | 2.1 | 1.5 | 2.0 | 1.5 | 1.9 | 2.9 | 2.2 | 3.0 | 2.14 | 18% | 20% |
 | gemma4_12b | ZTPI | 16 | 1.9 | – | 2.0 | 1.6 | 2.3 | 2.9 | 2.2 | 2.9 | 2.25 | 6% | 25% |
-| gemma4_12b-off | QSA | 176 | 2.4 | 2.7 | 2.1 | 1.1 | 1.9 | 2.6 | 2.3 | 3.0 | 2.24 | 5% | 10% |
+| gemma4_12b-off | QSA | 198 | 2.4 | 2.7 | 2.1 | 1.1 | 1.9 | 2.6 | 2.3 | 3.0 | 2.25 | 5% | 11% |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | QSA | 22 | 1.9 | 3.0 | 2.0 | 1.2 | 2.0 | 2.8 | 2.2 | 3.0 | 2.28 | 0% | 23% |
 | gemma4_e4b | QSA | 44 | 2.1 | 2.7 | 2.0 | 1.0 | 2.1 | 2.8 | 2.2 | 2.9 | 2.23 | 5% | 9% |
 | gemma4_e4b | QSAr | 40 | 1.9 | 2.6 | 2.0 | 1.3 | 1.8 | 2.6 | 2.1 | 2.9 | 2.16 | 5% | 8% |
