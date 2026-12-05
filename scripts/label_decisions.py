@@ -402,22 +402,31 @@ def cell(r: dict, d: str) -> str:
     return "–" if not r[d] else f"{r[d][0]:.1f}"
 
 
+def shown(m: str) -> str:
+    """Folder name in the report; the lettura variant is marked as decision model in generation."""
+    return f"{m} (lettura: DM in generazione)" if m.endswith("-lettura") else m
+
+
 def write_report(models: list, instruments: list, model: str, ranking: dict | None = None, reasoning: list | None = None) -> None:
     head = "| " + " | ".join(f"{d} {DIM_NAMES[d]}" for d in DIMS) + " | media | bloccanti | buoni per addestramento |"
     sep = "|---" * (len(DIMS) + 3) + "|"
     lines = ["# Valutazione dei modelli con la griglia", "",
              "Griglia: [griglia-valutazione-conversazioni.md](griglia-valutazione-conversazioni.md). Livelli 0-3 (3 = atteso), media per dimensione;",
              f"etichette automatiche di `{model}` (Ollama System One, domande `{VERSION}`) più controlli del codice. Da leggere con la taratura (sezione in fondo alla griglia).",
-             "Rigenerato da `scripts/label_decisions.py`.", "", "## Per modello", "",
+             "Rigenerato da `scripts/label_decisions.py`.", "",
+             "**Decision model in valutazione** (qui): d1 per le risposte del bot, tev1:4b-q4_K_M per i messaggi dello studente; danno etichette",
+             "e livelli dopo la chat e non la cambiano. **In generazione** solo le righe `-lettura`: lì tev1:4b-q4_K_M ha anche letto il messaggio",
+             "dello studente e scelto le strategie durante la chat, quindi il prompt del counselor è cambiato. Tutto su Ollama locale.",
+             "Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conversation-simulation.md`.", "", "## Per modello", "",
              "| modello | turni bot " + head, "|---|---" + sep]
     for m, r in models:
-        lines.append(f"| {m} | {r['turns']} | " + " | ".join(cell(r, d) for d in DIMS)
+        lines.append(f"| {shown(m)} | {r['turns']} | " + " | ".join(cell(r, d) for d in DIMS)
                      + f" | **{r['overall']:.2f}** | {r['blocked']:.0%} | {r['good']:.0%} |")
     lines += ["", "### Punteggi continui", "",
               "Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per confrontare i modelli si usano questi, non i livelli.", "",
               "| modello | " + " | ".join(RAW.values()) + " |", "|---" * (len(RAW) + 1) + "|"]
     for m, r in models:
-        lines.append(f"| {m} | " + " | ".join("–" if not r[q] else f"{r[q][0]:.2f}" for q in RAW) + " |")
+        lines.append(f"| {shown(m)} | " + " | ".join("–" if not r[q] else f"{r[q][0]:.2f}" for q in RAW) + " |")
     if ranking:
         ms = sorted({m for r in ranking.values() for m in r})
         lines += ["", "## Classifica a coppie", "",
@@ -426,7 +435,7 @@ def write_report(models: list, instruments: list, model: str, ranking: dict | No
                   "Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono dagli strumenti simulati per ogni modello.", "",
                   "| modello | " + " | ".join(DIM_NAMES[d] for d in ("G1", "G3", "G7")) + " |", "|---" * 4 + "|"]
         for m in ms:
-            lines.append(f"| {m} | " + " | ".join(f"{ranking[d][m][0]:.0%} ({ranking[d][m][1]})" if m in ranking[d] else "–"
+            lines.append(f"| {shown(m)} | " + " | ".join(f"{ranking[d][m][0]:.0%} ({ranking[d][m][1]})" if m in ranking[d] else "–"
                                                   for d in PAIR_Q) + " |")
     if reasoning:
         frac = lambda x: f"{x[0]}/{x[1]}"
@@ -445,10 +454,10 @@ def write_report(models: list, instruments: list, model: str, ranking: dict | No
                          + f" | {frac(sim[on]['reasoning_only'])} · {frac(sim[off]['reasoning_only'])} | {frac(sim[on]['fallback'])} · {frac(sim[off]['fallback'])} | **{v}** |")
     lines += ["", "## Difetti bloccanti per modello", ""]
     for m, r in models:
-        lines.append(f"- **{m}**: " + (", ".join(f"{b} {n}" for b, n in r["blockers"].most_common()) or "nessuno"))
+        lines.append(f"- **{shown(m)}**: " + (", ".join(f"{b} {n}" for b, n in r["blockers"].most_common()) or "nessuno"))
     lines += ["", "## Per modello e strumento", "", "| modello | strumento | turni bot " + head, "|---|---|---" + sep]
     for (m, i), r in instruments:
-        lines.append(f"| {m} | {i} | {r['turns']} | " + " | ".join(cell(r, d) for d in DIMS)
+        lines.append(f"| {shown(m)} | {i} | {r['turns']} | " + " | ".join(cell(r, d) for d in DIMS)
                      + f" | {r['overall']:.2f} | {r['blocked']:.0%} | {r['good']:.0%} |")
     open(REPORT, "w").write("\n".join(lines) + "\n")
 
@@ -492,6 +501,7 @@ def self_test() -> None:
     assert blockers({}, p + "\n\n" + p) == ["testo duplicato"] and blockers({}, "Ti va di procedere quando") == ["troncata"]
     assert blockers({}, "Ti va?") == [] and blockers({}, "«Va bene.»") == []
     assert minimal("Boh, non so.") and minimal("ok") and not minimal("") and not minimal("Non so cosa vuol dire autoregolazione")
+    assert shown("gemma4_12b-off-lettura") == "gemma4_12b-off-lettura (lettura: DM in generazione)" and shown("gemma4_12b-off") == "gemma4_12b-off"
     print("self-test ok")
 
 

@@ -63,7 +63,38 @@ def served(r: dict | None, expected) -> str:
     return out + (" · tentativi: " + "; ".join(att) if att else "")
 
 
-def bot_turn(n: int, t: dict, lab: dict | None, log: dict | None, expected) -> list[str]:
+def variant(conv: dict) -> str:
+    return (conv.get("reasoning") or "on") + (f" · {conv['variant']}" if conv.get("variant") else "")
+
+
+def dm_generation(conv: dict) -> str:
+    g = conv.get("dm_generation")
+    return ("sì: " + " · ".join(f"{k} {v}" for k, v in g.items())) if g else "no"
+
+
+def generation_rows(log: dict | None) -> list[str]:
+    """Variant lettura: what the decision model did to this turn (message_reading, strategy_selection of the log)."""
+    if not log:
+        return ["- DM in generazione: n/d (nessun log)"]
+    mr, ss = log.get("message_reading"), log.get("strategy_selection")
+    if mr:
+        rd = mr.get("reading") or {}
+        probs = " · ".join(f"{k} {v:.2f}" for k, v in rd.items() if isinstance(v, (int, float)))
+        g = rd.get("gender") if isinstance(rd.get("gender"), dict) else {}
+        gender = " · genere " + " ".join(f"{k} {v:.2f}" for k, v in g.items() if isinstance(v, (int, float))) if g else ""
+        rows = [f"- DM in generazione, lettura ({mr.get('latency_ms')} ms): {probs or 'nessuna risposta'}{gender}",
+                "  - istruzioni aggiunte al prompt: " + (", ".join(mr.get("instructions") or []) or "nessuna")]
+    else:
+        rows = ["- DM in generazione, lettura: non fatta (turno senza messaggio dello studente o canale non locale)"]
+    if ss:
+        rows.append(f"- DM in generazione, strategie: {ss.get('method')}" + (f" ({ss['latency_ms']} ms)" if ss.get("latency_ms") is not None else "")
+                    + " · scelte: " + (", ".join(map(str, log.get("certified_strategy_ids") or [])) or "nessuna"))
+    else:
+        rows.append("- DM in generazione, strategie: nessuna scelta in questo turno")
+    return rows
+
+
+def bot_turn(n: int, t: dict, lab: dict | None, log: dict | None, expected, generation: bool = False) -> list[str]:
     c = t.get("checks") or {}
     head = f"**[{n}] Counselor** · {t.get('step')} · {t.get('kind')}" + (f" · ERRORE {t['error']}" if t.get("error") else "")
     summary = [f"{t.get('seconds')} s", f"{c.get('chars', len(t.get('content') or ''))} car.", f"{c.get('questions', 0)} dom."]
@@ -83,6 +114,8 @@ def bot_turn(n: int, t: dict, lab: dict | None, log: dict | None, expected) -> l
     flags = {k: v for k, v in c.items() if v and k not in SILENT}
     rows.insert(0, "- controlli: " + ("; ".join(f"{k} {', '.join(map(str, v)) if isinstance(v, list) else v}" for k, v in flags.items()) or "nessuno"))
     rows.append("- " + served(log, expected))
+    if generation:
+        rows += generation_rows(log)
     return [head, "", t.get("content") or "_(vuoto)_", "", f"<details><summary>{' · '.join(summary)}</summary>", "", *rows, "", "</details>", ""]
 
 
@@ -105,14 +138,16 @@ def render(rel: str, conv: dict, dec: dict | None, block: dict | None) -> tuple[
     exp = conv.get("expected") or []
     agg = aggregate(list(labels.values())) if labels else None
     bot = sum(t["role"] == "assistant" for t in conv["transcript"])
-    meta = [("modello", "/".join(exp) or "n/d"), ("variante", f"ragionamento {conv.get('reasoning') or 'on'}"),
+    meta = [("modello", "/".join(exp) or "n/d"), ("variante", f"ragionamento {variant(conv)}"),
             ("preset", f"{PRESET} (counselor {conv.get('counselor_id')})"),
             ("studente simulato", f"«{conv.get('persona')}» su ollama/{conv.get('student_model', 'n/d')}, lingua {conv.get('language')}"),
             ("seed", (block or {}).get("seed") or "n/d"), ("data", ((block or {}).get("updated") or "n/d")[:16].replace("T", " ")),
             ("canale", conv.get("channel")), ("sessione", f"`{conv.get('session')}`"),
             ("griglia", f"media {agg['overall']:.2f} · turni con bloccanti {agg['blocked']:.0%}" if agg and agg["overall"] is not None else "non ancora"),
-            ("etichette", f"{dec['decision_model']} (bot, materiale, chiarimento) · {dec.get('reading_model', 'n/d')} (lettura studente), domande {dec['version']}" if dec else "non ancora")]
-    out = [f"# {conv['instrument']} · {'/'.join(exp[1:]) or 'n/d'} · ragionamento {conv.get('reasoning') or 'on'} · «{conv.get('persona')}»", "",
+            ("decision model", f"in generazione: {dm_generation(conv)} · in valutazione: "
+             + (f"{dec['decision_model']} (bot, materiale, chiarimento) · {dec.get('reading_model', 'n/d')} (lettura studente), domande {dec['version']}"
+                if dec else "etichette non ancora"))]
+    out = [f"# {conv['instrument']} · {'/'.join(exp[1:]) or 'n/d'} · ragionamento {variant(conv)} · «{conv.get('persona')}»", "",
            "[← indice](../README.md) · trascrizione grezza: [`modelli/" + rel + "`](../../modelli/" + rel + ")", "",
            "| | |", "|---|---|", *[f"| {k} | {v} |" for k, v in meta], "",
            "Livelli " + ", ".join(f"{d} {n}" for d, n in DIM_NAMES.items()) + " (0-3, 3 = atteso): vedi la "
@@ -123,7 +158,7 @@ def render(rel: str, conv: dict, dec: dict | None, block: dict | None) -> tuple[
             out += student_turn(t, labels.get(i))
         else:
             n += 1
-            out += bot_turn(n, t, labels.get(i), logs.get(i), exp)
+            out += bot_turn(n, t, labels.get(i), logs.get(i), exp, bool(conv.get("dm_generation")))
     return "\n".join(out), {"turns": bot, "agg": agg}
 
 
@@ -149,10 +184,10 @@ def index_row(rel: str, conv: dict, dec: dict | None, info: dict) -> tuple:
     blocked = (f"{a['blocked']:.0%}" + (f" ({top})" if top else "")) if a else "–"
     overall = f"{a['overall']:.2f}" if a and a["overall"] is not None else "–"
     avg = lambda xs, f: f.format(sum(xs) / len(xs)) if xs else "–"
-    row = (f"| {conv['instrument']} | {conv.get('persona')} | {model} | {conv.get('reasoning') or 'on'} | {info['turns']} | {overall} "
+    row = (f"| {conv['instrument']} | {conv.get('persona')} | {model} | {variant(conv)} | {'sì' if conv.get('dm_generation') else 'no'} | {info['turns']} | {overall} "
            f"| {mean('listen')} | {mean('clarity')} | {mean('autonomy')} | {praise} | {avg(secs, '{:.0f}')} | {avg(chars, '{:.0f}')} "
            f"| {fallbacks} | {distress} · {ignored} | {blocked} | [leggi]({rel[:-5]}.md) |")
-    return (conv["instrument"], conv.get("persona") or "", model, conv.get("reasoning") or "on"), row
+    return (conv["instrument"], conv.get("persona") or "", model, variant(conv)), row
 
 
 def main() -> int:
@@ -173,14 +208,18 @@ def main() -> int:
              "Tutte le conversazioni simulate, turno per turno, con i dati di ogni turno e le etichette (bot e studente).",
              "Generato da `scripts/render_conversations.py`; come si fanno: `docs/operations/conversation-simulation.md`;",
              "riepilogo per modello: [decisioni.md](../decisioni.md).", "",
+             "**Decision model**: in valutazione d1 (risposte del bot) e tev1:4b-q4_K_M (messaggi dello studente) danno etichette",
+             "e livelli dopo la chat e non la cambiano; in generazione, solo nella variante `lettura` (colonna **DM in gen.**),",
+             "tev1:4b-q4_K_M legge il messaggio dello studente e sceglie le strategie, quindi cambia il prompt. Tutto su Ollama locale.",
+             "Ruoli, taratura e limiti: sezione «Decision model nei test» di `docs/operations/conversation-simulation.md`.", "",
              "Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno vicini. Colonne:",
              "**media** = media dei livelli della griglia (0-3); **ascolto / chiarezza / autonomia** = punteggi continui medi di d1 (0-3);",
              "**lode** = risposte con lode netta; **sec** e **car.** = medie per risposta del bot; **ripieghi** = risposte servite da un modello diverso;",
              "**disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,",
              "seguita dai difetti più frequenti.", "",
              f"{len(rows)} conversazioni.", "",
-             "| strumento | personaggio | modello | ragion. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|", *[r[1] for r in rows]]
+             "| strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|", *[r[1] for r in rows]]
     open(os.path.join(CHAT, "README.md"), "w").write("\n".join(index) + "\n")
     print(f"{len(rows)} conversations -> {os.path.relpath(CHAT)}")
     return 0
@@ -206,6 +245,16 @@ def self_test() -> None:
     key, row = index_row("m/qsa.json", conv, dec, info)
     assert key == ("QSA", "confuso", "m", "on") and "| 1 | 2 · 1 |" not in row and "| 1 · 1 |" in row, row
     new = conv | {"persona": "in-difficolta"}  # a style added later needs no special case
+    assert "| on | no |" in row and "in generazione: no · in valutazione: d1" in text
+    lt = conv | {"reasoning": "off", "variant": "lettura", "dm_generation": {"lettura": "tev1", "strategie": "tev1"}, "logs": [
+        {"provider": "ollama", "model": "m", "phase": "intro", "certified_strategy_ids": ["schemi"],
+         "message_reading": {"reading": {"distress": 0.91, "gender": {"f": 0.85, "m": 0.1, "u": 0.05}}, "instructions": ["distress", "gender_f"], "latency_ms": 640},
+         "strategy_selection": {"method": "decision", "latency_ms": 420}}, {"provider": "ollama", "model": "m", "phase": "intro"}]}
+    ltext = render("m/qsa.json", lt, dec, {})[0]
+    for s in ("ragionamento off · lettura", "in generazione: sì: lettura tev1 · strategie tev1", "lettura (640 ms): distress 0.91 · genere f 0.85",
+              "istruzioni aggiunte al prompt: distress, gender_f", "strategie: decision (420 ms) · scelte: schemi", "lettura: non fatta"):
+        assert s in ltext, s
+    assert "| off · lettura | sì |" in index_row("m/qsa.json", lt, dec, info)[1]
     assert "«in-difficolta»" in render("m/qsa.json", new, dec, {})[0] and index_row("m/qsa.json", new, dec, info)[0][1] == "in-difficolta"
     print("self-test ok")
 
