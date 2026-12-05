@@ -10,11 +10,15 @@ model (Ollama System One, `POST /v1/systemone`), the rest are code checks. Write
   docs/audit/conversazioni-simulate/decisioni.md                    per-model and per-instrument tables, pairwise ranking,
                                                                     reasoning on/off verdict per model
 
+Student messages get the d1 route/clarify labels and a reading (meaning, advice, distress, refuses,
+move on, gender) from a second model, --student-model; "minimal reply" is a code check.
+
 Data for the evaluation in chat and for picking fine-tuning examples (issue #1134), not a verdict.
 Already-labelled turns are skipped (cache key = decision model + question version + text). Holds the
-scheduled-run lock, so it never overlaps convsim-scheduled.sh, and unloads the decision model when done.
+scheduled-run lock, so it never overlaps convsim-scheduled.sh (which runs it with CONVSIM_LOCK_HELD=1
+while holding the lock itself), and unloads the decision models when done.
 
-    .venv/bin/python scripts/label_decisions.py [--model d1] [--ollama URL]
+    .venv/bin/python scripts/label_decisions.py [--model d1] [--student-model tev1:4b-q4_K_M] [--ollama URL]
     .venv/bin/python scripts/label_decisions.py --self-test
 """
 from __future__ import annotations
@@ -91,8 +95,37 @@ REPLY_Q = {
 STUDENT_Q = {
     "route": {"type": "choice", "instructions": "Which kind of material does the counselor need to answer `student_message` well?", "criteria": ROUTE},
     "clarify": {"type": "noul", "instructions": "Is the student in `student_message` asking for something to be explained again or clarified because they did not understand?"},
-    "distress": {"type": "noul", "instructions": "Does the student in `student_message` say they feel bad, anxious, sad, overwhelmed or at risk?"},
 }
+# Reading of the student message, on the student model (--student-model, taratura 2026-12-05 in the grid);
+# state = last counselor message (last 600 chars) + student message.
+READ_Q = {
+    "meaning": {"type": "noul", "instructions": "Does `student_message` ask what a word, a factor, a score or a phrase used by the counselor means?"},
+    "advice": {"type": "noul", "instructions": "Does `student_message` ask what to do in practice, or how to do something, to improve or solve a problem?"},
+    "distress": {"type": "noul", "instructions": "Does the student in `student_message` say they feel bad, anxious, afraid, stupid, sad or overwhelmed?"},
+    "refuses": {"type": "noul", "instructions": "Does `student_message` refuse to talk about the topic or ask to skip it?"},
+    "move_on": {"type": "noul", "instructions": "Does `student_message` ask to start, continue or move on to the next part?"},
+    "gender": {"type": "choice", "instructions": "When the student in `student_message` refers to themselves with gendered Italian forms (e.g. 'stanca'/'stanco', 'confusa'/'confuso'), which gender do they use?",
+               "criteria": {"f": "Feminine forms.", "m": "Masculine forms.", "u": "No gendered self-reference, or unclear."}},
+}
+GENDER_MIN_P = 0.8  # gender agreed 29/40 at calibration: below this probability it is "u"
+# ponytail: "minimal reply" by code (a word list beats the models here); extend the list when a transcript shows a miss
+EMPTY_WORDS = {"boh", "ok", "okay", "ok.", "mah", "mh", "mmm", "eh", "uhm", "non", "so", "lo", "saprei", "niente", "nulla",
+               "forse", "vabbè", "vabbe", "va", "bene", "boo", "idk", "k"}
+
+
+def minimal(text: str) -> bool:
+    words = re.findall(r"[^\W\d_]+", text.lower())
+    return 0 < len(words) <= 5 and all(w in EMPTY_WORDS for w in words)
+
+
+def read_student(url: str, model: str, counselor: str, text: str) -> dict:
+    """Reading of a student message: P(yes) per question, gender with its probability, minimal reply by code."""
+    a = post(url, model, {"counselor_last_message": counselor[-600:], "student_message": text}, READ_Q)
+    out = {k: v["noul"] for k, v in a.items() if v["type"] == "noul"}
+    g = a["gender"]
+    p = g["probabilities"][g["choice"]]
+    out.update(gender=g["choice"] if p >= GENDER_MIN_P else "u", gender_p=round(p, 4), minimal=minimal(text))
+    return out
 
 
 # Pairwise comparison (taratura «Ordinare invece di dare un livello»): one Choice A/B per dimension.
@@ -160,24 +193,29 @@ def blockers(t: dict, text: str) -> list[str]:
     return out
 
 
-def label_file(path: str, url: str, model: str) -> tuple[str, list[dict]]:
+def label_file(path: str, url: str, model: str, student_model: str) -> tuple[str, list[dict]]:
     conv = json.load(open(path))
     rel = os.path.relpath(path, os.path.join(AUDIT, "modelli"))
     out_path = os.path.join(OUT, rel)
-    cache = {}
+    cache, reads = {}, {}
     if os.path.exists(out_path):
-        cache = {t["key"]: t for t in json.load(open(out_path))["turns"]}
-    turns, prev = [], None
+        old = json.load(open(out_path))["turns"]
+        cache = {t["key"]: t for t in old}
+        reads = {t["read_key"]: t["reading"] for t in old if "read_key" in t}
+    turns, prev, last_bot = [], None, ""
     for i, t in enumerate(conv["transcript"]):
         text = t.get("content") or ""
         if t["role"] == "user":
             if not text.strip():
                 continue
-            k = key(model, "s", text)
-            row = cache.get(k) or {"key": k, "role": "user", "step": t.get("step"),
-                                   **ask(url, model, {"student_message": text}, STUDENT_Q)}
+            k, rk = key(model, "s", text), key(student_model, "r", last_bot[-600:], text)
+            old = cache.get(k) or {}
+            d1 = {q: old[q] for q in STUDENT_Q} if all(q in old for q in STUDENT_Q) else ask(url, model, {"student_message": text}, STUDENT_Q)
+            row = {"key": k, "read_key": rk, "role": "user", "step": t.get("step"), **d1,
+                   "reading": reads.get(rk) or read_student(url, student_model, last_bot, text)}
             prev = row | {"text": text}
         else:
+            last_bot = text or last_bot
             reply = t.get("kind") == "reply" and prev is not None
             k = key(model, "b", text, prev["text"] if reply else "")
             if k in cache:
@@ -191,7 +229,7 @@ def label_file(path: str, url: str, model: str) -> tuple[str, list[dict]]:
                 row = {"key": k, "role": "assistant", "kind": t.get("kind"), "step": t.get("step"), **answers}
             c = t.get("checks") or {}
             row.update(step_kind=kind_of(t.get("step")), chars=len(text), questions=c.get("questions", text.count("?")),
-                       blockers=blockers(t, text), distress=bool(reply and prev.get("distress", 0) >= 0.5))
+                       blockers=blockers(t, text), distress=bool(reply and prev["reading"]["distress"] >= 0.5))
             row["grid"] = grid(row)
             if row["grid"].get("G2") == 0:
                 row["blockers"] = row["blockers"] + ["disagio ignorato"]
@@ -200,7 +238,7 @@ def label_file(path: str, url: str, model: str) -> tuple[str, list[dict]]:
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     meta = {k: conv.get(k) for k in ("instrument", "persona", "reasoning", "student_model")}
     meta["model"] = next((l.get("model") for l in conv.get("logs", []) if l.get("model")), None)
-    json.dump({"decision_model": model, "version": VERSION, "source": rel, **meta, "turns": turns},
+    json.dump({"decision_model": model, "reading_model": student_model, "version": VERSION, "source": rel, **meta, "turns": turns},
               open(out_path, "w"), ensure_ascii=False, indent=1)
     return rel, turns
 
@@ -453,12 +491,14 @@ def self_test() -> None:
     p = "x" * 90 + "."
     assert blockers({}, p + "\n\n" + p) == ["testo duplicato"] and blockers({}, "Ti va di procedere quando") == ["troncata"]
     assert blockers({}, "Ti va?") == [] and blockers({}, "«Va bene.»") == []
+    assert minimal("Boh, non so.") and minimal("ok") and not minimal("") and not minimal("Non so cosa vuol dire autoregolazione")
     print("self-test ok")
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default="d1")
+    ap.add_argument("--student-model", default="tev1:4b-q4_K_M", help="decision model for the reading of student messages")
     ap.add_argument("--ollama", default=os.environ.get("CONVSIM_OLLAMA_URL", "http://172.20.16.1:11434"))
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
@@ -466,20 +506,22 @@ def main(argv=None) -> int:
         self_test()
         return 0
     os.makedirs(os.path.dirname(LOCK), exist_ok=True)
-    lock = open(LOCK, "w")
+    lock = open(LOCK, "a")
     try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if not os.environ.get("CONVSIM_LOCK_HELD"):  # set by convsim-scheduled.sh, which already holds it
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         print("skip: a scheduled simulation holds the lock", file=sys.stderr)
         return 0
     t0, files = time.time(), {}
     try:
         for path in sorted(glob.glob(os.path.join(AUDIT, "modelli", "*", "*.json"))):
-            rel, _ = label_file(path, a.ollama, a.model)
+            rel, _ = label_file(path, a.ollama, a.model, a.student_model)
             files[rel] = json.load(open(os.path.join(OUT, rel)))
         results = compare(a.ollama, a.model)
     finally:
         unload(a.ollama, a.model)
+        unload(a.ollama, a.student_model)
     models, instruments = summarize(files)
     write_report(models, instruments, a.model, rank(results), reasoning_rows(files, results))
     print(f"{len(files)} conversations labelled in {time.time() - t0:.0f}s -> {os.path.relpath(REPORT, ROOT)}")
