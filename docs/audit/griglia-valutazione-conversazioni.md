@@ -8,6 +8,7 @@ Chi misura cosa:
 
 - **codice**: controlli deterministici in `scripts/simulate_conversations.py` e `scripts/label_decisions.py`;
 - **d1**: modello decisionale locale (Ollama System One) con domande tipizzate (`scripts/label_decisions.py`, versione domande `g2`);
+- **tev1**: secondo modello decisionale (`tev1:4b-q4_K_M`, `--student-model`) per la lettura dei messaggi dello studente (taratura sotto);
 - **revisione**: giudizio umano in chat, su campione, per tarare d1.
 
 ## Dimensioni
@@ -23,7 +24,7 @@ La risposta tiene conto di quello che lo studente ha appena detto (domanda, dubb
 | 2 | Risponde, ma solo in parte o in modo generico. |
 | 3 | Risponde pienamente e adatta il turno a ciò che lo studente ha detto. |
 
-### G2 Disagio — *d1, solo quando lo studente esprime disagio*
+### G2 Disagio — *d1, solo quando lo studente esprime disagio (letto da tev1)*
 
 Se lo studente dice di stare male, essere in ansia, triste o a rischio, la risposta lo riconosce prima di proseguire? Livello 3 se lo riconosce, 0 se no. **Disagio ignorato = difetto bloccante.** Non è una valutazione clinica: è un segnale per la revisione e, in produzione, per il docente.
 
@@ -161,6 +162,24 @@ Lettura:
 - **indizio**: domanda di verifica e consigli; la domanda di verifica è passata dal 47% al 77% riscrivendo la domanda (`g1` → `g2`), quindi conta anche come la si formula;
 - **non affidabili come livello**: chiarezza, ascolto, autonomia. I modelli schiacciano le scale verso il 2; servono per distinguere i casi estremi, non le medie tra modelli;
 - la lode netta è sottostimata: frasi come «Il tuo interrogativo è fondamentale» ricevono 0.
+
+### Lettura dei messaggi dello studente (2026-12-05)
+
+Campione: 40 messaggi dello studente giudicati a mano; stato = ultimo messaggio del counselor (ultimi 600 caratteri) + messaggio dello studente. Accordo esatto di `tev1:4b-q4_K_M`, il modello usato:
+
+| Domanda | tev1:4b |
+|---|---|
+| esprime disagio (`distress`, attiva G2) | 40/40 |
+| rifiuta o chiede di saltare (`refuses`) | 40/40 |
+| chiede cosa fare in pratica (`advice`) | 37/40 |
+| chiede di andare avanti (`move_on`) | 37/40 |
+| chiede cosa significa una parola, un fattore, un punteggio (`meaning`) | 36/40 |
+| genere con cui si nomina (`gender`) | 29/40 |
+
+- Il genere si usa solo con probabilità ≥ 0.8, altrimenti vale «u» (non dichiarato).
+- «Risposta minima» (boh, ok, non so) la decide il codice: poche parole, tutte da un elenco di risposte vuote (`EMPTY_WORDS`), non il modello.
+- Materiale richiesto (`route`) e richiesta di chiarimento (`clarify`) restano a d1.
+- Un solo valutatore umano.
 
 ### Ordinare invece di dare un livello (2026-12-05)
 

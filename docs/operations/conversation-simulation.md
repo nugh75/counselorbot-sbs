@@ -18,6 +18,7 @@ orientamento ripetuta, taccuino a ogni turno). Il rapporto `docs/audit/conversaz
 | `docs/audit/conversazioni-simulate/queue.json` | coda e stato dei blocchi |
 | `docs/audit/conversazioni-simulate.md` | rapporto: tabella modello · ragionamento · strumento con i controlli e i link |
 | `docs/audit/conversazioni-simulate/modelli/<modello>/` (ragionamento `on`), `modelli/<modello>-off/`, `matrice/` | trascrizioni `.md` e dati `.json`, una per conversazione |
+| `docs/audit/conversazioni-simulate/chat/` | **lettore delle chat**: `README.md` indice, un `.md` per conversazione con dati ed etichette di ogni turno (`scripts/render_conversations.py`) |
 | `docs/audit/conversazioni-simulate/riferimento-api/` | prime prove con studente e giudice via API: riferimento, non aggregate |
 
 Lo studente usa Ollama `qwen3.5:9b` (`CONVSIM_STUDENT_MODEL`) su `http://host.docker.internal:11434`
@@ -41,7 +42,8 @@ Ogni esecuzione di `convsim-scheduled.sh`:
    calcola le metriche aggregate delle sue conversazioni; se una soglia è superata, i suoi blocchi ancora `pending`
    diventano `skipped` con il motivo (in `queue.json` e nella sezione «Modelli scartati» del rapporto) e la coda
    passa oltre; l'altra variante dello stesso modello resta in coda;
-8. rigenera `docs/audit/conversazioni-simulate.md`, committa i file nuovi o cambiati della sola cartella
+8. rigenera `docs/audit/conversazioni-simulate.md`, le etichette (`label_decisions.py`, solo i turni nuovi) e il
+   lettore delle chat (`render_conversations.py`) sempre sotto il lock, committa i file nuovi o cambiati della sola cartella
    `docs/audit/conversazioni-simulate/` (percorso esplicito, solo sul branch `chore/conversation-simulation`,
    **nessun push**), poi ferma il backend dev se l'aveva avviato lui.
 
@@ -100,12 +102,28 @@ I commit restano locali: portarli sulla PR con `git push` quando servono.
 `scripts/label_decisions.py` fa domande tipizzate a un modello decisionale locale (Ollama System One, `POST /v1/systemone`, default `d1` di Liquid AI, 3B) su ogni turno delle conversazioni salvate:
 
 - risposte del bot: chiude con una domanda di verifica, livello di lode (0-3), dà consigli, risponde a ciò che lo studente ha detto;
-- messaggi dello studente: quale materiale serve al counselor (nessuno / concetto / strategie / orientamento / taccuino), chiede un chiarimento.
+- messaggi dello studente, con d1: quale materiale serve al counselor (nessuno / concetto / strategie / orientamento / taccuino), chiede un chiarimento;
+- lettura dei messaggi dello studente, con un secondo modello (`--student-model`, default `tev1:4b-q4_K_M`; stato = ultimo messaggio del counselor + messaggio): chiede un significato, chiede consigli, disagio, rifiuta, vuole andare avanti, genere (solo con probabilità ≥ 0.8); «risposta minima» la decide il codice. Taratura nella griglia.
 
 Scrive le etichette per turno in `docs/audit/conversazioni-simulate/decisioni/<modello>/` (cache: rietichetta solo i turni nuovi) e il riepilogo in `docs/audit/conversazioni-simulate/decisioni.md`. Prende lo stesso lock dei run programmati e scarica il modello alla fine. Le etichette sono dati per la valutazione in chat e per scegliere gli esempi di fine-tuning (#1134), non un verdetto.
 
-    ollama pull d1                     # una volta
-    python3 scripts/label_decisions.py # ~1 minuto per 50 conversazioni
+    ollama pull d1; ollama pull tev1:4b-q4_K_M   # una volta
+    python3 scripts/label_decisions.py           # solo i turni nuovi; la prima lettura di tutti gli studenti è più lunga
+    python3 scripts/render_conversations.py      # lettore delle chat
+
+## Leggere le chat
+
+`docs/audit/conversazioni-simulate/chat/README.md`: una riga per conversazione (modello, variante di ragionamento,
+strumento, personaggio, turni, media della griglia, bloccanti) con il link alla chat. Ogni chat ha in testa i metadati
+(modello, variante, preset, studente simulato, seed, data, canale) e poi i turni in ordine con il testo completo; sotto
+ogni turno, in un riquadro apribile:
+
+- **bot**: secondi, caratteri, domande, livelli G1-G8, bloccanti (nella riga visibile); controlli del simulatore,
+  punteggi continui e probabilità di d1, modello effettivo con ripiego e tentativi (esito del completamento, ragionamento) dai log;
+- **studente**: lettura (tipo, disagio, genere, materiale richiesto, chiarimento) con le probabilità.
+
+Lo rigenera il run programmato dopo ogni blocco; a mano `python3 scripts/render_conversations.py`. Sono solo file generati:
+i dati restano nei `.json` di `modelli/` e `decisioni/`.
 
 ## Leggere lo stato
 
