@@ -71,6 +71,7 @@ from .i18n_fields import localized
 from .idea_map import IDEA_INSTRUMENT
 from .journey_context import SYNTHESIS_STEPS, journey_context, session_evidence
 from .memory_service import session_memory
+from .model_context import LOCAL_PROVIDERS
 from .guided_step_label_i18n import resolve_step_label, strip_step_ordinal
 from .prompt_config import (
     DEFAULT_FREE_CHAT_CONTRACT, FREE_CHAT_MODE, STRATEGIES_STEP_MODE, SYSTEM_PROMPT_DEFAULTS, WELCOME_PHASE_IDS,
@@ -242,6 +243,14 @@ def _strategies_step_label(db, questionnaire_type: str, language: str) -> str | 
         .first()
     )
     return strip_step_ordinal(resolve_step_label(step, language)) if step else None
+
+
+def _model_channel(ai_service, provider, model) -> str:
+    """Canale del modello che rispondera' (stessa scelta di `AIService`)."""
+    try:
+        return "locale" if ai_service._selected_target(provider, model)[0] in LOCAL_PROVIDERS else "grande"
+    except Exception:  # noqa: BLE001 - un target non risolvibile resta sul canale di sempre
+        return "grande"
 
 
 def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
@@ -534,6 +543,7 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
             username=identity.get("username", "") if identity else "",
             practice_notebook_id=practice_notebook_id_for_turn(db, identity, request),
             skills_probe=skills_probe,
+            model_channel=_model_channel(ai_service, provider, model),
         )
     sanitize = _should_sanitize_ztpi_text(request.mode, request.phase)
     if sanitize:

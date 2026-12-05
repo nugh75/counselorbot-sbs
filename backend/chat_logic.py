@@ -2482,6 +2482,7 @@ def _retrieved_context(
     practice_notebook_id: int | None = None,
     vector_query: str | None = None,
     skills_probe: dict | None = None,
+    model_channel: str = "grande",
 ) -> tuple[str, List[str], List[str], dict[str, list[str]], List[str], dict[str, dict]]:
     """Fonti KNOWLEDGE per l'envelope: RAG (competenzestrategiche, counselorbot, questionari)
     + strategie approvate + certificate per-fattore + risposte votate.
@@ -2656,6 +2657,7 @@ def _retrieved_context(
                 "allowed_strategies": component_flags.get("allowed_strategies"),
                 "excluded_strategy_ids": sorted(excluded_certified_strategy_ids or set()),
                 "excluded_reading_ids": sorted(shown_reading_ids),
+                "model_channel": model_channel,
             },
             intent=student_intent(request, step_mode),
             session_id=session_id,
@@ -2718,6 +2720,8 @@ def _retrieved_context(
                     if isinstance(component_flags.get("allowed_strategies"), list)
                     else None
                 ),
+                channel=model_channel,
+                message=request.message or "",
             )
             certified = _filter_allowed_strategy_entries(certified, component_flags.get("allowed_strategies"))
         certified_context = certified_strategy_memory.render_context(certified, request.language or "it")
