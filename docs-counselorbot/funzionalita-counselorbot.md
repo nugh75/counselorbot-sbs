@@ -3593,6 +3593,12 @@ Sui modelli locali il ragionamento cede il posto: la sua riserva ha un tetto
 dopo risposta e contesto essenziale; sotto 512 token si spegne per quel turno,
 invece di far fallire la chiamata e passare al ripiego. Il log del turno lo
 segnala (`local_reasoning_reduced` o `local_reasoning_disabled`).
+Sempre sui modelli locali, con `decision_strategy_ranking` attivo (spento di
+default), le strategie certificate da passare al counselor le sceglie un modello
+decisionale locale (`decision_model`, default `d1`) fra quelle che superano il
+filtro sui fattori; se non risponde entro `decision_timeout_seconds` (default 2)
+resta la scelta di sempre. Il log del turno indica come sono state scelte
+(`strategy_selection`). I modelli via API non cambiano.
 Configurazione, stime e limiti della verifica automatica:
 `docs/operations/model-context-levels.md`.
 
