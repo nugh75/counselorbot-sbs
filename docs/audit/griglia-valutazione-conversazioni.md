@@ -114,6 +114,13 @@ Per ogni modello (e variante con o senza ragionamento) il report `decisioni.md` 
 
 La media complessiva serve a ordinare; la decisione si prende guardando le singole dimensioni e i bloccanti.
 
+Per ascolto, chiarezza e autonomia i livelli arrotondati non distinguono i modelli (vedi taratura). Per confrontarli il report aggiunge:
+
+- le **medie dei punteggi continui** di d1 (0-3, non arrotondati) per ascolto, chiarezza, autonomia e lode;
+- una **classifica a coppie**: per ogni situazione (stesso strumento, personaggio e passo; la prima risposta del bot a un messaggio dello studente in quel passo) si confrontano le risposte di ogni coppia di modelli, con una domanda A/B per dimensione, posta nei due ordini e mediata. Per ogni modello: percentuale di confronti vinti e numero di confronti. La variante con o senza ragionamento conta come modello a sé.
+
+Gli avversari non sono gli stessi per tutti: un modello simulato solo su QSA si confronta solo su QSA. Le percentuali si leggono insieme al numero di confronti.
+
 ## Taratura
 
 I livelli di d1 sono un'etichetta automatica, non una misura validata. Prima di usarli per decidere si confrontano con un campione giudicato a mano (in chat): per ogni dimensione si riportano accordo esatto e accordo entro un livello. Le dimensioni sotto il 70% di accordo entro un livello si leggono solo come indizio.
