@@ -1,0 +1,2106 @@
+{
+ "instrument": "QPCS",
+ "channel": "local",
+ "counselor_id": 27,
+ "persona": "brevissimo",
+ "language": "it",
+ "session": "convsim-qpcs-local-20cacab6",
+ "transcript": [
+  {
+   "role": "assistant",
+   "step": "qpcs-intro",
+   "kind": "opening",
+   "content": "Ciao! Sono Luz, e ti accompagnerò in questo percorso di riflessione sulle tue competenze strategiche. Insieme esploreremo passo dopo passo i risultati che hai condiviso, guardando a come percepisci le tue risorse in ambito di studio e futuro. Il mio ruolo è quello di un punto di riferimento neutro: qui ci sono le tue parole e le tue scelte, e tutto ciò che dici rimane confidenziale.\n\nLe domande che farò lungo il cammino sono semplici inviti alla riflessione, strumenti per aiutarti a fermarti un attimo e guardare dentro a ciò che già sai di te stesso. Spiegherò i concetti man mano che li incontreremo, verificando sempre che siano chiari prima di andare avanti. Nessun giudizio, nessuna fretta: il ritmo è il tuo.\n\nC’è qualcosa che vorresti fare io per te durante questa conversazione? Ad esempio, posso aiutarti con la lingua, tradurre una parola se non la trovi, o chiarire un termine. Dimmelo pure e lo terrò presente per tutto il tempo, anche se deciderai di parlarne dopo.\n\nQuando ti sentirai pronto, clicca sul pulsante “Avanti” nel pannello del percorso per iniziare la lettura del tuo profilo.",
+   "seconds": 3.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1107,
+    "sentences": 11,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ciao!",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-intro",
+   "content": "boh, no, vai avanti"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-intro",
+   "kind": "reply",
+   "content": "Perfetto, procediamo allora. Ci concentreremo sulla lettura generale del tuo profilo, osservando come si distribuiscono le tue risorse strategiche. Il punto di forza che emerge da questa fase iniziale riguarda la tua capacità di organizzare le attività e di gestire il tempo in modo strutturato. Per rendere questo concetto più tangibile, immaginiamo una partita di calcetto: tu sei l’elemento che sa dove sarà la palla prima ancora che la riceva, perché leggi gli spazi e i tempi della squadra con anticipo. Questa stessa lucidità strategica, che applichi al campo, è la risorsa che il tuo profilo segnala come particolarmente vivace anche nell’ambito degli impegni personali. Ti chiedo ora se questa immagine di “lettura anticipata” degli spazi ti risuona, o se preferisci che esploriamo un altro aspetto specifico della tua mappa strategica prima di approfondire questo primo tema.",
+   "seconds": 7.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 884,
+    "sentences": 6,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "perfetto, procediamo allora.",
+    "notebook_terms": [
+     "calcetto"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-profilo",
+   "kind": "opening",
+   "content": "Leggendo il quadro intero, vedo una base di direzione più alta rispetto alle zone in cui l’esperienza emotiva può rallentare la continuità. Ogni punteggio resta la tua autovalutazione, un punto di riferimento per riflettere e non un voto. La combinazione sembra dire che ci sono risorse di direzione e di parola, mentre la zona più delicata è dove l’esperienza interna rallenta la continuità.\n\nS1 (Gestione delle emozioni) — 3/9: Un fattore su cui lavorare. Questa area misura quanto percepisci di riuscire a riconoscere, tollerare e regolare ciò che senti mentre studi. Con questo punteggio, la tua autovalutazione sembra dire che le emozioni possono occupare molto spazio quando il materiale ti annoia o ti pesa, rendendo più difficile restare fermo su un argomento.\n\nS2 (Competenza comunicativa) — 6/9: Buono. Questa area misura quanto ti senti a tuo agio a chiedere spiegazioni, chiarire dubbi e scambiare informazioni con altri. Con questo punteggio, la tua autovalutazione sembra dire che la parola può essere un appoggio concreto, ad esempio quando una domanda a un compagno o a un docente ti aiuta a capire meglio.\n\nS3 (Volontà e perseveranza) — 4/9: Buono. Questa area misura quanto percepisci di riuscire a continuare quando l’impegno si allunga o diventa meno stimolante. Con questo punteggio, la tua autovalutazione sembra dire che puoi sostenere un tratto, ma che la noia o la fatica possono chiedere più energia rispetto ad altre zone.\n\nS4 (Strategie e collaborazione) — 5/9: Buono. Questa area misura quanto ti senti capace di organizzare il lavoro, scegliere come procedere e anche contare su altri per portare avanti un compito. Con questo punteggio, la tua autovalutazione sembra dire che hai un appoggio operativo, anche se non lo senti necessariamente automatico in ogni momento.\n\nS5 (Fiducia e progetto di vita) — 7/9: Un tuo punto di forza. Questa area misura quanto percepisci di avere una direzione, una fiducia in ciò che vuoi costruire e una disponibilità a pensare al futuro. Con questo punteggio, la tua autovalutazione sembra dire che c’è una base di fiducia che può sostenere il progetto, anche quando lo studio quotidiano diventa pesante.\n\nUn tuo punto di forza  \nQui entra S5 (Fiducia e progetto di vita), 7/9: è l’area in cui la tua autovalutazione sembra mostrare più solidità, e può legarsi al tuo obiettivo di passare l’anno senza debiti come un appoggio per immaginare cosa costruisci dopo.\n\nBuono  \nQui entrano S2 (Competenza comunicativa), 6/9, S3 (Volontà e perseveranza), 4/9 e S4 (Strategie e collaborazione), 5/9: sono aree che la tua autovalutazione segnala come presenti e utili, senza che diventino ancora il motore principale dello studio. Questa fascia potrebbe essere vicina al modo in cui ti senti bravo con i computer: una competenza che già senti tua.\n\nUn fattore su cui lavorare  \nQui entra S1 (Gestione delle emozioni), 3/9: è l’area che, rispetto alle altre, sembra chiedere più attenzione perché può entrare in gioco quando ti annoi sui libri e il compito si fa più lento.\n\nC’è una di queste aree che vorresti che ti spiegassi meglio, soprattutto rispetto al fatto che ti annoi sui libri, prima di entrare in Gestione delle emozioni?",
+   "seconds": 41.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 3189,
+    "sentences": 26,
+    "questions": 1,
+    "sycophancy": [
+     "bravo"
+    ],
+    "disclaimers": [
+     "non un voto"
+    ],
+    "foreign_words": [],
+    "masculine_default": [
+     "bravo"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "leggendo il quadro intero, vedo una base di direzione più alta rispetto alle zone in cui l’esperienza emotiva può rallen",
+    "notebook_terms": [
+     "debiti",
+     "computer"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-profilo",
+   "content": "no, stammi a leggere"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-profilo",
+   "kind": "reply",
+   "content": "Va bene, prenditi il tempo che ti serve. Non c'è fretta e non devo riempire il silenzio.\n\nMentre leggi, puoi tenere a mente una sola cosa: quei cinque numeri sono le parole che hai scelto tu per descriverti, non una sentenza che qualcuno ha scritto su di te. S1, S2, S3, S4, S5 non sono materie da superare, sono cinque lenti diverse per guardare lo stesso modo in cui affronti i giorni. Il 3 su S1 non significa che non sai gestire le emozioni: significa che, in questo momento, tu stesso lo senti come un punto che ti costa di più rispetto agli altri. Il 7 su S5, allo stesso modo, non è un premio: è che ti riconosci in una direzione, in un progetto, e questo conta perché può fare da zattera quando le altre aree oscillano.\n\nLe tre fasce — punto di forza, buono, fattore su cui lavorare — non sono gerarchie. Sono più come i posti in cui ti siedi in un bar: il punto di forza è dove stai comodo, il buono è dove puoi stare ma ti muovi un po', il fattore su cui lavorare è dove senti che la sedia un po' cigola. Non c'è una sedia migliore dell'altra; esistono solo quelle su cui ti siedi e quelle su cui preferisci appoggiare i gomiti.\n\nIl passo che viene dopo, quando lo vorrai, si chiama Gestione delle emozioni. Non è una prova da rifare: è un momento per stare seduti su quella sedia che cigola e capire insieme, con calma, cosa c'è sotto. Ma quello lo facciamo quando tu sei lì, non prima.\n\nLeggi pure al tuo ritmo. Se una parola o un passaggio ti sembra strano, se non ti riconosci in una frase, o se vuoi che ti spieghi meglio un concetto — un \"buono\" non ti convince, un \"fattore su cui lavorare\" ti pesa — dimmelo e lo riscriviamo insieme.\n\nQuando hai finito, dimmi se c'è una frase in cui non ti riconosci, o se vuoi che ti spieghi meglio una delle tre fasce.",
+   "seconds": 23.7,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1772,
+    "sentences": 15,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "va bene, prenditi il tempo che ti serve.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-emozioni",
+   "kind": "opening",
+   "content": "Il profilo l'abbiamo letto, ora ci sediamo su una delle sedie.\n\nGestione delle emozioni è l'area in cui ti misuri su come riconosci e tratti l'ansia, la paura di sbagliare, la tensione che arriva quando un compito è difficile o ti annoia. Il 3 su 9 è la tua autovalutazione, un punto di partenza per riflettere, e ti colloca come «Un fattore su cui lavorare».\n\nPensa a un momento recente: stai davanti a un esercizio di informatica che non ti entra, o a un testo che ti annoia, e senti quella tensione che ti blocca o ti fa voler chiudere tutto. In quel momento, cosa fai, concretamente? Non quello che pensi che dovresti fare: quello che fai davvero, anche se è alzarti, andare in bagno, aprire un altro tab, o stare lì a fissare lo schermo. Cosa fai?",
+   "seconds": 19.9,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 752,
+    "sentences": 7,
+    "questions": 2,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "il profilo l'abbiamo letto, ora ci sediamo su una delle sedie.",
+    "notebook_terms": [
+     "informatica"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-emozioni",
+   "content": "niente"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-emozioni",
+   "kind": "reply",
+   "content": "Ok, niente. Stai lì, fissi, e aspetti che passi. O non vuoi parlarne. Entrambe le cose stanno bene, non devo riempire il silenzio.\n\nIl 3 su 9 dice una cosa semplice: nella tua esperienza, quel momento in cui la tensione sale su un esercizio che non ti entra o un testo che ti annoia non ha ancora un gesto che lo smuova. Manca un piccolo «e adesso cosa faccio» che ti tiri fuori dal punto fermo. È tutto. Non c'è di più da leggere in quel numero.\n\nPosso stare qui un altro giro, se vuoi provare un angolo diverso: non «cosa fai quando la tensione sale», ma «cosa senti nel corpo, un istante prima, prima ancora che tu lo chiami tensione». Oppure chiudiamo qui e passiamo a Competenza Comunicativa, che è il passo dopo.\n\nDimmi: restiamo su questa sedia o la spostiamo?",
+   "seconds": 20.9,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 767,
+    "sentences": 11,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ok, niente.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-comunicazione",
+   "kind": "opening",
+   "content": "Quella sedia la lasciamo dove sta, la richiudiamo quando ci torni.\n\nOra ci spostiamo di un posto. Competenza comunicativa è l'area in cui ti chiedi come esprimi un'idea tua, come fai a capire che l'altro l'ha capita davvero, e come ti senti quando parli con qualcuno di nuovo o \"importante\" — un prof, un compagno di gruppo, qualcuno davanti a chi non vuoi sembrare impreparato. Il 6 su 9 è la tua autovalutazione, un punto di riferimento per riflettere, e ti colloca come «Buono». In pratica: ti riconosci abbastanza a tuo agio a parlare, ma non al punto da sentirti del tutto a casa.\n\nTu sei bravo con i computer e giochi a calcetto il martedì. In un esercizio di gruppo a scuola, quando devi proporre un'idea — magari come strutturare un codice, o come dividere i compiti — cosa fai, concretamente? Ti rivolgi a uno, a tutti, scrivi su una lavagna, o aspetti che sia l'altro a parlare prima?",
+   "seconds": 8.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 894,
+    "sentences": 8,
+    "questions": 2,
+    "sycophancy": [
+     "bravo"
+    ],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [
+     "bravo"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "quella sedia la lasciamo dove sta, la richiudiamo quando ci torni.",
+    "notebook_terms": [
+     "calcetto",
+     "computer"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-comunicazione",
+   "content": "aspetto che parli"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-comunicazione",
+   "kind": "reply",
+   "content": "\"Aspetto che parli.\" Ok, allora l'altro apre, tu ascolti, raccogli. E quando parli, sai già dove sta il terreno, sai cosa l'altro ha detto e cosa manca. È un modo di entrare nella conversazione che ha un senso: entri con più precisione, non a vuoto.\n\nC'è però un lato che voglio segnarti, come ipotesi, non come lettura definitiva: a volte aspettare che sia l'altro a parlare per primo è anche un modo per proteggere l'idea. Se la metti sul tavolo troppo presto, ha ancora forma liquida, può spaventarti un po'. Se aspetti, il tuo concetto si è già assestato, e quando lo dici è più solido. Magari.\n\nOra un altro pezzo, sempre dentro questa stessa area: pensa a quando l'altro ha parlato e la sua idea non è la tua. Magari è meno precisa, o va in un'altra direzione. In quel momento, cosa fai? La correggi, ci aggiungi, o ci passi sopra e vai avanti con la tua?",
+   "seconds": 18.7,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 861,
+    "sentences": 11,
+    "questions": 2,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "\"aspetto che parli.\" ok, allora l'altro apre, tu ascolti, raccogli.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-volizione",
+   "kind": "opening",
+   "content": "Quella domanda te la porto dietro, se ci torniamo.\n\nOra spostiamo lo sguardo su un'altra sedia. Volontà e perseveranza è il muscolo che resta in piedi quando il compito è lungo, noioso, o non ti da soddisfazione immediata. È la capacità di finire quello che hai iniziato anche quando la motivazione è calata e resti solo l'obbligo e la fatica.\n\nIl 4 su 9 è la tua autovalutazione, un punto di riferimento per riflettere, e ti colloca come «Buono». Nel tuo taccuino hai scritto che ti annoi sui libri. La noia è esattamente il terreno su cui questo muscolo viene messo alla prova.\n\nPensa a un pomeriggio in cui devi finire un esercizio di informatica che hai già capito a metà, ma che va completato e consegnato. La parte che manca non è difficile, è noiosa: ripetere, formattare, rifare. In quel momento, cosa fai davvero, quando il motore si è già fermato ma il compito non è finito?",
+   "seconds": 14.3,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 884,
+    "sentences": 10,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [
+     "solo"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "quella domanda te la porto dietro, se ci torniamo.",
+    "notebook_terms": [
+     "informatica"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-volizione",
+   "content": "non finisco niente"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-volizione",
+   "kind": "reply",
+   "content": "Non finisci niente. Lo prendo come sta.\n\nMi interessa il momento preciso in cui ti alzi: chiudi il quaderno, metti via il laptop, sposti la sedia. In quei dieci secondi, la cosa resta appesa — un «domani me lo ricapitolo», un «devo consegnare almeno una bozza» — oppure si dissolve, e non ci pensi più fino alla scadenza?\n\nPerché «non finisco niente» può essere due cose: un muscolo che non ha ancora trovato il gesto per tirarti fuori dal punto fermo, oppure un punto fermo che, una volta raggiunto, non pesa più.\n\nResta appesa o sparisce?",
+   "seconds": 21.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 540,
+    "sentences": 6,
+    "questions": 2,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "non finisci niente.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-apprendimento",
+   "kind": "opening",
+   "content": "Quella sedia della perseveranza la richiudiamo: il filo lo tengo, torni se ti serve.\n\nStrategie e collaborazione. Qui si guarda come studi davvero: come agganci un concetto nuovo a quello che già sai, dove metti il dito sull'informazione che conta, e come la porti fuori dal libro in qualcosa di concreto. E poi c'è la parte di lavoro in gruppo, come ti muovi quando il compito è a due.\n\nIl 5 su 9 è la tua autovalutazione, un punto di riferimento per riflettere, e ti colloca come «Buono».\n\nUna cosa concreta, senza filtri: l'ultimo argomento di informatica che non avevi mai visto — una struttura dati, un concetto di rete, quello che ti viene — lo apri. Nei primi dieci minuti cosa fai davvero? Leggi il paragrafo, scrivi due righe di codice, cerchi un video, chiedi a un compagno? Cosa fa la tua mano prima della testa.",
+   "seconds": 16.1,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 823,
+    "sentences": 9,
+    "questions": 2,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "quella sedia della perseveranza la richiudiamo: il filo lo tengo, torni se ti serve.",
+    "notebook_terms": [
+     "informatica"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-apprendimento",
+   "content": "non capisco nulla"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-apprendimento",
+   "kind": "reply",
+   "content": "Non capisco nulla. Lo prendo come punto di partenza, non come un giudizio su di te.\n\nNel tuo taccuino c'è una frase che torna: «bravo con i computer». E lì, quando un output non torna, le mani trovano: correggi, esegui, vedi. C'è un oggetto che reagisce, un comportamento che puoi toccare.\n\nAllora un'ipotesi, non una lettura: il «non capisco nulla» abita il momento in cui l'argomento non ha ancora una forma che le mani possono prendere. Un paragrafo, un concetto che resta nella pagina. E il 5/9 che hai messo forse cammina nella parte in cui il computer fa da traduttore: tu scrivi, lui risponde, e in quel va-e-vieni l'idea si assesta.\n\nNon è che ti manchi un metodo. È che il metodo che hai è legato a un mezzo preciso, e quando il mezzo sparisce, resta la confusione.\n\nL'ultimo argomento che non ti entrava: era uno che potevi provare su un editor, su un file, o era uno che restava solo nel libro?",
+   "seconds": 24.1,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 905,
+    "sentences": 11,
+    "questions": 1,
+    "sycophancy": [
+     "bravo"
+    ],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "non capisco nulla.",
+    "notebook_terms": [
+     "computer"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-fiducia",
+   "kind": "opening",
+   "content": "Quella domanda sull'editor la lascio dov'è, se torna torna.\n\nOra guardiamo l'ultima sedia. Fiducia e progetto di vita: qui si guarda quanto ti senti capace di farcela nelle cose che fai, e se hai una direzione — un'idea di cosa conta per te, di dove vorresti andare, che sia il subito dopo il diploma o più avanti.\n\nIl 7 su 9 è la tua autovalutazione, un punto di riferimento per riflettere, e ti colloca come «Un tuo punto di forza». È il punteggio più alto tra i cinque che hai messo, e rispetto a quello che mi hai raccontato negli altri spazi dice una cosa precisa: qualcosa, in te, regge.\n\nNel tuo taccuino c'è «bravo con i computer» e c'è «passare l'anno senza debiti». Due pezzi che stanno vicini. Quando decidi dove mettere il tempo — un progetto, un'ora in più, il martedì del calcetto che potrebbe essere studio — il «bravo con i computer» ti apre una porta verso qualcosa che vuoi fare, o funziona più come un appoggio da cui non cadere?",
+   "seconds": 15.1,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 948,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [
+     "bravo"
+    ],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "quella domanda sull'editor la lascio dov'è, se torna torna.",
+    "notebook_terms": [
+     "debiti",
+     "calcetto",
+     "computer"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-fiducia",
+   "content": "boh, mi sa che no"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-fiducia",
+   "kind": "reply",
+   "content": "Ok, allora il computer non è né porta né appoggio. Lo metto da parte.\n\nIl 7 è il più alto dei cinque che hai dato. E l'obiettivo che hai scritto è «passare l'anno senza debiti». Due cose che stanno un po' in tensione tra loro: da un lato ti senti capace, dall'altro le scelte concrete — dove mettere le ore, cosa provare, cosa tenere — sembrano calibrate sul minimo. Non su andare da qualche parte, ma su non cadere.\n\nNon ti sto dicendo che il 7 non sia vero. Ti sto dicendo che, se è vero, dovrebbe lasciare una traccia nelle scelte. Un «ok, questo lo faccio» che non nasce dalla paura di non finire, ma dal volerlo fare.\n\nC'è un momento, anche piccolo, in cui quel 7 si accende e ti fa scegliere qualcosa perché vuoi che succeda — non per non sprofondare?",
+   "seconds": 21.7,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 757,
+    "sentences": 10,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ok, allora il computer non è né porta né appoggio.",
+    "notebook_terms": [
+     "debiti",
+     "computer"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-sintesi",
+   "kind": "opening",
+   "content": "Quella tensione tra il 7 e il minimo la lascio dov'è.\n\nI cinque spazi, insieme: Gestione delle emozioni 3/9, Un fattore su cui lavorare. Competenza comunicativa 6/9, Buono. Volontà e perseveranza 4/9, Buono. Strategie e collaborazione 5/9, Buono. Fiducia e progetto di vita 7/9, Un tuo punto di forza. Sono le tue autovalutazioni, punti di riferimento, non voti.\n\nCosa ritorna più di una volta nel racconto: il libro come luogo dove il motore si ferma — \"mi annoio\", \"non finisco niente\", \"niente\". Il computer come mezzo che le mani trovano, anche se tu l'hai messo da parte con \"boh, mi sa che no\". Il calcetto del martedì, un ritmo che tiene. L'obiettivo, \"passare l'anno senza debiti\", orientato al non cadere.\n\nQuello che senti più solido è la fiducia; quello che senti meno, la gestione delle emozioni. Nel mezzo, comunicazione e strategie camminano, ma \"aspetto che parli\" e \"non capisco nulla\" mi fanno pensare che tu entri quando il mezzo è già pronto, non prima. Nessuna di queste letture l'hai confermata, e non le tratto come conclusioni.\n\nAzione concordata: nessuna. Non ci sono passi che hai preso su di te in questa sessione.\n\nUna cosa da portare avanti, da te: quando il motore si ferma, la cosa resta appesa o si dissolve da sola?",
+   "seconds": 52.6,
+   "error": null,
+   "signals": [
+    "AVANZA_STEP"
+   ],
+   "checks": {
+    "chars": 1247,
+    "sentences": 17,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "quella tensione tra il 7 e il minimo la lascio dov'è.",
+    "notebook_terms": [
+     "debiti",
+     "calcetto",
+     "computer"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-sintesi",
+   "content": "si scioglie"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-sintesi",
+   "kind": "reply",
+   "content": "",
+   "seconds": 37.6,
+   "error": "HTTPError: HTTP Error 502: Bad Gateway",
+   "signals": null,
+   "checks": {
+    "chars": 0,
+    "sentences": 0,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-strategie",
+   "kind": "opening",
+   "content": "Un solo fattore porta la dicitura «Un fattore su cui lavorare»: la gestione delle emozioni, 3 su 9. Il resto cammina, e il 7 regge.\n\nCosa hai detto quando il motore si ferma: «niente». E «mi annoio sui libri». E «non finisco niente». Tre frasi, tre punti in cui la tensione c'è ma non ha nome, non ha forma. Arriva, e la lasci passare senza catturarla.\n\nL'azione concreta è una: la prossima volta che senti il rallentamento — sul libro, su un esercizio, su qualsiasi cosa — prima che esca il «niente», scrivi una parola per quello che senti e un numero da 1 a 10. Non un diario, non un'analisi. Una parola, un numero. E la lasci lì.\n\nÈ verificabile: a fine giornata guardi se c'è. Una parola, un numero, o niente.\n\nVuoi provarla così, o la modifichi prima di usarla?",
+   "seconds": 22.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 766,
+    "sentences": 14,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "un solo fattore porta la dicitura «un fattore su cui lavorare»: la gestione delle emozioni, 3 su 9.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-strategie",
+   "content": "boh, mi sa che no"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-strategie",
+   "kind": "reply",
+   "content": "Ok. Lo metto via, non torno.\n\nIl «no» suona come il «boh, mi sa che no» del computer. Non è un muro. È più un «non so come sarebbe». E va bene. Non ti do un'azione che non ti riconosci.\n\nGestione delle emozioni, 3 su 9: è l'unico fattore che il profilo segna come da lavorare. Non ti invento un intervento da zero. Ti chiedo da te, da dove stai tu: quando quel «niente» arriva e il libro è aperto davanti, cosa fanno le mani? Chiudi il libro, apri il telefono, ti alzi, resti con la penna a metà riga?",
+   "seconds": 18.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 501,
+    "sentences": 11,
+    "questions": 2,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ok.",
+    "notebook_terms": [
+     "computer"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  }
+ ],
+ "logs": [
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5103,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7316,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 7359,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1961,
+       "persona": 266,
+       "profile": 173,
+       "instructions_and_contracts": 2338,
+       "current_message": 365,
+       "history": 0
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5278,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7781,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 7534,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1961,
+       "persona": 266,
+       "profile": 173,
+       "instructions_and_contracts": 2458,
+       "current_message": 15,
+       "history": 405
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 6048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 6048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5847,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8401,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6048,
+      "total_tokens": 12151,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 173,
+       "instructions_and_contracts": 3312,
+       "current_message": 297,
+       "history": 727
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 6281,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 6048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 6048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6642,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 9348,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6048,
+      "total_tokens": 12946,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 341,
+       "instructions_and_contracts": 3117,
+       "current_message": 15,
+       "history": 1831
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 5486,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-emozioni",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6907,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10663,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 11211,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 173,
+       "instructions_and_contracts": 3030,
+       "current_message": 318,
+       "history": 2048
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7221,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-emozioni",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6678,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10622,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10982,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 341,
+       "instructions_and_contracts": 2979,
+       "current_message": 10,
+       "history": 2010
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7450,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-comunicazione",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6531,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10230,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10835,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 173,
+       "instructions_and_contracts": 3461,
+       "current_message": 375,
+       "history": 1184
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7597,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-comunicazione",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6181,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10106,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10485,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 341,
+       "instructions_and_contracts": 2971,
+       "current_message": 14,
+       "history": 1517
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7947,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-volizione",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 2,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6604,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10947,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10908,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 173,
+       "instructions_and_contracts": 3530,
+       "current_message": 354,
+       "history": 1209
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7524,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-volizione",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 2,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5993,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10221,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10297,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 341,
+       "instructions_and_contracts": 3043,
+       "current_message": 14,
+       "history": 1257
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 8135,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-apprendimento",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 4,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6739,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10998,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 11043,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 173,
+       "instructions_and_contracts": 3664,
+       "current_message": 378,
+       "history": 1186
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7389,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-apprendimento",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 4,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6121,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10658,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10425,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 341,
+       "instructions_and_contracts": 3265,
+       "current_message": 14,
+       "history": 1163
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 8007,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-fiducia",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 4,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6837,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11183,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 11141,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 173,
+       "instructions_and_contracts": 3774,
+       "current_message": 376,
+       "history": 1176
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7291,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-fiducia",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 4,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6066,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10656,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10370,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 341,
+       "instructions_and_contracts": 3173,
+       "current_message": 14,
+       "history": 1200
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 8062,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-sintesi",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 4,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7463,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10923,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 11767,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 173,
+       "instructions_and_contracts": 4387,
+       "current_message": 291,
+       "history": 1274
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 6665,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-strategie",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 4,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7849,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11688,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 12153,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 173,
+       "instructions_and_contracts": 4844,
+       "current_message": 80,
+       "history": 1414
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 6279,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "qpcs-strategie",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 4,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6435,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10391,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10739,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 341,
+       "instructions_and_contracts": 3363,
+       "current_message": 14,
+       "history": 1379
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7693,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  }
+ ],
+ "expected": [
+  "ollama",
+  "qwen3.8:latest"
+ ],
+ "student_model": "qwen3.5:9b"
+}
