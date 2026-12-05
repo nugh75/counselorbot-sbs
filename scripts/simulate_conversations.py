@@ -472,9 +472,15 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(OUT_ROOT / "matrice"))
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--summarize", action="store_true", help=f"rewrite {REPORT.name} from every saved conversation")
+    ap.add_argument("--gate", metavar="DIR", help="print why the model whose conversations are in DIR fails the thresholds (empty = passes)")
+    ap.add_argument("--thresholds", nargs=5, type=float, default=[0.20, 0.30, 0.05, 1400, 90],
+                    metavar=("BAD", "FALLBACK", "GARBLED", "CHARS", "SECONDS"), help="--gate thresholds")
     args = ap.parse_args(argv)
     if args.self_test:
         return self_test()
+    if args.gate:
+        print(gate(load_convs(Path(args.gate)), *args.thresholds))
+        return 0
     if not args.summarize:
         global SEED
         SEED = args.seed
@@ -487,6 +493,32 @@ def main(argv=None) -> int:
             run_conversation(*job, args.turns, outdir)
             print(f"done: {job}", flush=True)
     return summarize(OUT_ROOT)
+
+
+def gate(convs: list[dict], max_bad: float, max_fallback: float, max_garbled: float, max_chars: float, max_seconds: float) -> str:
+    """Early discard of a model: the reasons it fails the thresholds, empty when it passes."""
+    turns = [t for c in convs for t in c["transcript"] if t["role"] == "assistant"]
+    logs = [r for c in convs for r in c["logs"]]
+    if not turns:
+        return ""
+    visible = [t for t in turns if t["content"] and not t.get("error") and not t["checks"].get("canned_fallback")]  # model text only
+    bad = sum(1 for t in turns if not t["content"] or t.get("error") or t["checks"].get("canned_fallback")) / len(turns)
+    expected = lambda c: tuple(c.get("expected") or ("ollama", LOCAL_MODEL))
+    fallback = sum(1 for c in convs for r in c["logs"] if r["provider"] and (r["provider"], r.get("model")) != expected(c)) / max(len(logs), 1)
+    garbled = sum(1 for t in turns if t["checks"]["garbled"]) / len(turns)
+    chars = sum(t["checks"]["chars"] for t in visible) / max(len(visible), 1)
+    seconds = sum(t.get("seconds") or 0 for t in turns) / len(turns)
+    checks = [(bad > max_bad, f"turni vuoti, di ripiego o con errore {bad:.0%} > {max_bad:.0%}"),
+              (fallback > max_fallback, f"chiamate servite da un altro modello {fallback:.0%} > {max_fallback:.0%}"),
+              (garbled > max_garbled, f"testo corrotto {garbled:.0%} > {max_garbled:.0%}"),
+              (chars > max_chars, f"lunghezza media {chars:.0f} > {max_chars:.0f} caratteri"),
+              (seconds > max_seconds, f"tempo medio per turno {seconds:.0f} s > {max_seconds:.0f} s")]
+    return "; ".join(msg for failed, msg in checks if failed)
+
+
+def load_convs(root: Path) -> list[dict]:
+    return [apply_checks(d) for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(root.rglob("*.json")))
+            if isinstance(d, dict) and "transcript" in d]
 
 
 def summarize(root: Path) -> int:
@@ -504,6 +536,14 @@ def summarize(root: Path) -> int:
         write_transcript(conv, path.parent)
         convs.append(conv | {"_path": rel})
     text = summary_md(aggregate(convs), convs, reference)
+    queue = root / "queue.json"
+    skipped = {}
+    for b in (json.loads(queue.read_text(encoding="utf-8"))["blocks"] if queue.exists() else []):
+        if b["status"] == "skipped":
+            skipped.setdefault(b.get("model") or "?", [0, b.get("note", "")])[0] += 1
+    if skipped:
+        text += "\n## Modelli scartati (scarto precoce)\n\n" + "\n".join(
+            f"- `{m}`: {n} blocchi saltati — {note}" for m, (n, note) in sorted(skipped.items())) + "\n"
     REPORT.write_text(text, encoding="utf-8")
     print(text)
     return 0
@@ -535,6 +575,13 @@ def self_test() -> int:
             "transcript": [{"role": "assistant", "content": "x" * 1300, "checks": {**c, "chars": 1300}}]}
     row = aggregate([conv])["gemma4:12b|QSA"]
     assert row["over_1200"] == 1 and row["fallback"] == 1 and row["sycophancy"] == 1 and row["links"] == ["[confuso](x/q.md)"], row
+    ok = {"expected": ["ollama", "m"], "logs": [{"provider": "ollama", "model": "m"}] * 4,
+          "transcript": [{"role": "assistant", "content": "x" * 800, "seconds": 20, "checks": {"chars": 800, "garbled": [], "canned_fallback": False}}] * 9
+          + [{"role": "assistant", "content": "", "seconds": 20, "error": "HTTP 502", "checks": {"chars": 0, "garbled": [], "canned_fallback": False}}]}
+    assert gate([ok], 0.20, 0.30, 0.05, 1400, 90) == "", gate([ok], 0.20, 0.30, 0.05, 1400, 90)
+    slow = ok | {"logs": [{"provider": "ollama", "model": "other"}] * 2 + [{"provider": "ollama", "model": "m"}] * 2}
+    why = gate([slow], 0.05, 0.30, 0.05, 1400, 15)
+    assert "errore 10% > 5%" in why and "altro modello 50%" in why and "tempo medio" in why and "lunghezza" not in why, why
     print("self-test ok")
     return 0
 

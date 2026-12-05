@@ -31,6 +31,16 @@ class SimulateConversationsTests(unittest.TestCase):
         reply = sim.guided_payload("QSA", "cognitive", "factor", "s", "it", 27, "ciao")
         self.assertEqual((reply["mode"], reply["response_length"]), ("factor-qa", "medium"))
 
+    def test_gate_discards_a_model_over_threshold(self):
+        turn = lambda chars, canned=False: {"role": "assistant", "content": "x" * chars, "seconds": 30,
+                                            "checks": {"chars": chars, "garbled": [], "canned_fallback": canned}}
+        conv = {"expected": ["ollama", "gemma4:e4b"], "logs": [{"provider": "ollama", "model": "gemma4:e4b"}],
+                "transcript": [turn(1500)] * 7 + [turn(170, canned=True)] * 3}
+        why = sim.gate([conv], 0.20, 0.30, 0.05, 1400, 90)
+        self.assertIn("ripiego", why)
+        self.assertIn("lunghezza media", why)
+        self.assertEqual(sim.gate([conv], 0.50, 0.30, 0.05, 2000, 90), "")
+
 
 if __name__ == '__main__':
     unittest.main()
