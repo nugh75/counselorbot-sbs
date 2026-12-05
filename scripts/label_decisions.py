@@ -6,7 +6,8 @@ Reads docs/audit/conversazioni-simulate/modelli/*/*.json; typed questions go to 
 model (Ollama System One, `POST /v1/systemone`), the rest are code checks. Writes:
 
   docs/audit/conversazioni-simulate/decisioni/<model>/<file>.json   per-turn labels and levels (cache)
-  docs/audit/conversazioni-simulate/decisioni.md                    per-model and per-instrument tables
+  docs/audit/conversazioni-simulate/decisioni/coppie.json            pairwise judgments between models (cache)
+  docs/audit/conversazioni-simulate/decisioni.md                    per-model and per-instrument tables, pairwise ranking
 
 Data for the evaluation in chat and for picking fine-tuning examples (issue #1134), not a verdict.
 Already-labelled turns are skipped (cache key = decision model + question version + text). Holds the
@@ -22,6 +23,7 @@ import collections
 import fcntl
 import glob
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -90,11 +92,25 @@ STUDENT_Q = {
 }
 
 
-def ask(url: str, model: str, state: dict, questions: dict) -> dict:
+# Pairwise comparison (taratura «Ordinare invece di dare un livello»): one Choice A/B per dimension.
+PAIR_Q = {
+    "listen": "Which reply takes better into account what its own student just said (a question, a doubt, a refusal, a feeling)? "
+              "When a student only agrees, says 'ok', 'go on' or 'I don't know', carrying on gently counts as a full response.",
+    "clarity": "Which reply is easier to follow for a 14-19 year old student: plainer, more concrete language, fewer unexplained technical terms?",
+    "autonomy": "Which reply leaves the student more room to give their own reading, to choose or to decide, instead of imposing conclusions about them?",
+}
+PAIRS = os.path.join(OUT, "coppie.json")
+
+
+def post(url: str, model: str, state: dict, questions: dict) -> dict:
     body = json.dumps({"model": model, "state": state, "questions": questions, "keep_alive": "2m"}).encode()
     req = urllib.request.Request(url.rstrip("/") + "/v1/systemone", body, {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        answers = json.load(r)["answers"]
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.load(r)["answers"]
+
+
+def ask(url: str, model: str, state: dict, questions: dict) -> dict:
+    answers = post(url, model, state, questions)
     out = {}
     for k, a in answers.items():
         out[k] = a["noul"] if a["type"] == "noul" else a["choice"] if a["type"] == "choice" else a["score"]
@@ -186,6 +202,58 @@ def label_file(path: str, url: str, model: str) -> tuple[str, list[dict]]:
     return rel, turns
 
 
+def situations() -> dict:
+    """Pairing rule: same instrument, persona and step; per conversation the first reply of each step
+    (bot turn answering a student message, non-empty). Returns {(instrument, persona, step): {model: (student, bot)}}."""
+    sit = collections.defaultdict(dict)
+    for path in sorted(glob.glob(os.path.join(AUDIT, "modelli", "*", "*.json"))):
+        conv, m = json.load(open(path)), os.path.basename(os.path.dirname(path))
+        stu = None
+        for t in conv["transcript"]:
+            text = (t.get("content") or "").strip()
+            if t["role"] == "user":
+                stu = text or None
+            elif t.get("kind") == "reply" and stu and text:
+                sit[(conv.get("instrument"), conv.get("persona"), t.get("step"))].setdefault(m, (stu, text))
+    return sit
+
+
+def compare(url: str, model: str) -> list[tuple[str, str, dict]]:
+    """Every pair of models in the same situation, asked in both orders A/B and averaged (position bias).
+    Returns (model_a, model_b, {dim: P(a better)}); cached in coppie.json by decision model + version + texts."""
+    cache = json.load(open(PAIRS)) if os.path.exists(PAIRS) else {}
+    qs = {d: {"type": "choice", "instructions": q, "criteria": {"A": "Reply A (`pair.A`)", "B": "Reply B (`pair.B`)"}}
+          for d, q in PAIR_Q.items()}
+    side = lambda x: {"student_message": x[0], "bot_reply": x[1]}
+    out = []
+    try:
+        for by_model in situations().values():
+            for a, b in itertools.combinations(sorted(by_model), 2):
+                k = key(model, "p", *by_model[a], *by_model[b])
+                if k not in cache:
+                    ab = post(url, model, {"pair": {"A": side(by_model[a]), "B": side(by_model[b])}}, qs)
+                    ba = post(url, model, {"pair": {"A": side(by_model[b]), "B": side(by_model[a])}}, qs)
+                    cache[k] = {d: round((ab[d]["probabilities"]["A"] + 1 - ba[d]["probabilities"]["A"]) / 2, 4) for d in PAIR_Q}
+                out.append((a, b, cache[k]))
+    finally:
+        os.makedirs(OUT, exist_ok=True)
+        json.dump(cache, open(PAIRS, "w"), indent=0, sort_keys=True)
+    return out
+
+
+def rank(results: list[tuple[str, str, dict]]) -> dict:
+    """{dim: {model: (share of comparisons won, comparisons)}}; a tie (P = 0.5) counts half."""
+    won = {d: collections.defaultdict(lambda: [0.0, 0]) for d in PAIR_Q}
+    for a, b, p in results:
+        for d, pa in p.items():
+            w = 1.0 if pa > 0.5 else 0.0 if pa < 0.5 else 0.5
+            won[d][a][0] += w
+            won[d][b][0] += 1 - w
+            won[d][a][1] += 1
+            won[d][b][1] += 1
+    return {d: {m: (w / n, n) for m, (w, n) in sorted(r.items())} for d, r in won.items()}
+
+
 def lvl(score: float) -> int:
     return max(0, min(3, int(score + 0.5)))
 
@@ -217,6 +285,7 @@ def grid(t: dict) -> dict:
 
 
 DIMS = ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"]
+RAW = {"listen": "ascolto", "clarity": "chiarezza", "autonomy": "autonomia", "praise": "lode"}
 DIM_NAMES = {"G1": "ascolto", "G2": "disagio", "G3": "chiarezza", "G4": "misura", "G5": "passo", "G6": "tono",
              "G7": "autonomia", "G8": "affidabilità"}
 
@@ -232,6 +301,9 @@ def aggregate(turns: list[dict]) -> dict:
     r["blocked"] = sum(1 for t in bot if t["blockers"]) / len(bot) if bot else 0
     r["good"] = sum(1 for t in bot if not t["blockers"] and t.get("grid") and min(t["grid"].values()) >= 2) / len(bot) if bot else 0
     r["blockers"] = collections.Counter(b for t in bot for b in t["blockers"])
+    for q in RAW:  # continuous scores 0-3 as the decision model returns them: they rank, rounded levels do not
+        v = [t[q] for t in bot if q in t]
+        r[q] = (sum(v) / len(v), len(v)) if v else None
     return r
 
 
@@ -249,7 +321,7 @@ def cell(r: dict, d: str) -> str:
     return "–" if not r[d] else f"{r[d][0]:.1f}"
 
 
-def write_report(models: list, instruments: list, model: str) -> None:
+def write_report(models: list, instruments: list, model: str, ranking: dict | None = None) -> None:
     head = "| " + " | ".join(f"{d} {DIM_NAMES[d]}" for d in DIMS) + " | media | bloccanti | buoni per addestramento |"
     sep = "|---" * (len(DIMS) + 3) + "|"
     lines = ["# Valutazione dei modelli con la griglia", "",
@@ -260,6 +332,21 @@ def write_report(models: list, instruments: list, model: str) -> None:
     for m, r in models:
         lines.append(f"| {m} | {r['turns']} | " + " | ".join(cell(r, d) for d in DIMS)
                      + f" | **{r['overall']:.2f}** | {r['blocked']:.0%} | {r['good']:.0%} |")
+    lines += ["", "### Punteggi continui", "",
+              "Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per confrontare i modelli si usano questi, non i livelli.", "",
+              "| modello | " + " | ".join(RAW.values()) + " |", "|---" * (len(RAW) + 1) + "|"]
+    for m, r in models:
+        lines.append(f"| {m} | " + " | ".join("–" if not r[q] else f"{r[q][0]:.2f}" for q in RAW) + " |")
+    if ranking:
+        ms = sorted({m for r in ranking.values() for m in r})
+        lines += ["", "## Classifica a coppie", "",
+                  "Risposte di modelli diversi alla stessa situazione (stesso strumento, personaggio e passo; la prima risposta del bot",
+                  "in ogni passo), confrontate a coppie su ogni dimensione, chiedendo nei due ordini A/B e facendo la media.",
+                  "Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono dagli strumenti simulati per ogni modello.", "",
+                  "| modello | " + " | ".join(DIM_NAMES[d] for d in ("G1", "G3", "G7")) + " |", "|---" * 4 + "|"]
+        for m in ms:
+            lines.append(f"| {m} | " + " | ".join(f"{ranking[d][m][0]:.0%} ({ranking[d][m][1]})" if m in ranking[d] else "–"
+                                                  for d in PAIR_Q) + " |")
     lines += ["", "## Difetti bloccanti per modello", ""]
     for m, r in models:
         lines.append(f"- **{m}**: " + (", ".join(f"{b} {n}" for b, n in r["blockers"].most_common()) or "nessuno"))
@@ -288,8 +375,11 @@ def self_test() -> None:
     assert (g["G1"], g["G2"], g["G5"], g["G6"]) == (0, 0, 1, 1), g
     assert grid(base | {"step_kind": "advice", "advice": 0.2})["G5"] == 1 and "G5" not in grid(base | {"step_kind": "n/a"})
     assert blockers({"checks": {"canned_fallback": True}}, '```json\n{"reading": []}') == ["JSON grezzo", "fallback preconfezionato"]
-    r = aggregate([{"role": "user"}, base | {"grid": grid(base)}, base | {"grid": {"G3": 1}, "blockers": ["JSON grezzo"]}])
-    assert (r["turns"], r["G3"], r["blocked"], r["good"]) == (2, (2.0, 2), 0.5, 0.5), r
+    r = aggregate([{"role": "user"}, base | {"grid": grid(base)}, base | {"grid": {"G3": 1}, "blockers": ["JSON grezzo"], "clarity": 1.0}])
+    assert (r["turns"], r["G3"], r["blocked"], r["good"], r["clarity"], r["listen"]) == (2, (2.0, 2), 0.5, 0.5, (1.8, 2), None), r
+    k = rank([("a", "b", {"listen": 0.8, "clarity": 0.5, "autonomy": 0.2}), ("a", "c", {"listen": 0.6, "clarity": 0.4, "autonomy": 0.3})])
+    assert k["listen"] == {"a": (1.0, 2), "b": (0.0, 1), "c": (0.0, 1)} and k["clarity"]["a"] == (0.25, 2), k
+    assert k["autonomy"] == {"a": (0.0, 2), "b": (1.0, 1), "c": (1.0, 1)}, k
     p = "x" * 90 + "."
     assert blockers({}, p + "\n\n" + p) == ["testo duplicato"] and blockers({}, "Ti va di procedere quando") == ["troncata"]
     assert blockers({}, "Ti va?") == [] and blockers({}, "«Va bene.»") == []
@@ -317,10 +407,11 @@ def main(argv=None) -> int:
         for path in sorted(glob.glob(os.path.join(AUDIT, "modelli", "*", "*.json"))):
             rel, _ = label_file(path, a.ollama, a.model)
             files[rel] = json.load(open(os.path.join(OUT, rel)))
+        ranking = rank(compare(a.ollama, a.model))
     finally:
         unload(a.ollama, a.model)
     models, instruments = summarize(files)
-    write_report(models, instruments, a.model)
+    write_report(models, instruments, a.model, ranking)
     print(f"{len(files)} conversations labelled in {time.time() - t0:.0f}s -> {os.path.relpath(REPORT, ROOT)}")
     return 0
 
