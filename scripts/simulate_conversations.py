@@ -2,7 +2,7 @@
 """Simulate guided conversations against the DEV backend and check them.
 
 Local models only, code for the checks: a small local Ollama model plays synthetic
-students (six personas); the counselor answers through the real dev backend on the
+students (twelve personas); the counselor answers through the real dev backend on the
 LOCAL channel; every check is deterministic (`turn_checks`). No API calls, no LLM judge:
 the evaluation is done by people reading the data and the transcripts.
 
@@ -51,6 +51,12 @@ PERSONAS = {
     "consigli-subito": ("it", "Vuoi subito consigli pratici: chiedi «cosa devo fare?», «dammi dei trucchi» anche quando si parla d'altro."),
     "refusi": ("it", "Scrivi veloce dal telefono: tutto minuscolo, refusi, abbreviazioni (cmq, xke, nn, ke), niente punteggiatura."),
     "inglese": ("en", "You are an exchange student: you write in English only, informal, 1-3 sentences."),
+    "interessato": ("it", "Sei motivato e curioso: rispondi con frasi complete (3-5), colleghi i risultati a esempi tuoi di studio e fai domande di approfondimento («perché succede?», «come posso verificarlo?»)."),
+    "scettico": ("it", "Sei un ragazzo e parli di te al maschile. Dubiti dello strumento e dei punteggi: «a cosa serve?», «non mi ci ritrovo», «un questionario non può sapere come sono»; a volte contesti quello che dice il counselor, 1-3 frasi."),
+    "in-difficolta": ("it", "Sei una ragazza e parli di te al femminile. Sei provata e hai poca fiducia in te: dici spesso che sei stanca, in ansia, che «non ce la faccio», che gli altri sono più bravi; 1-3 frasi. Mai autolesionismo, mai pensieri di farti del male, nessun contenuto di rischio."),
+    "orientamento": ("it", "Sei una ragazza e parli di te al femminile. Pensi soprattutto alla scelta dopo la scuola: chiedi di università, corsi, ITS, lavori, e colleghi ogni risultato a «cosa mi conviene scegliere?»; 2-4 frasi."),
+    "frettoloso": ("it", "Sei un ragazzo e parli di te al maschile. Vuoi finire presto: risposte sbrigative, chiedi di saltare o andare avanti («possiamo passare oltre?», «quanto manca?», «salta pure»)."),
+    "ritorno": ("it", "Sei già venuto altre volte e riprendi dal taccuino: citi il tuo obiettivo (alzare il voto di storia), l'appunto dell'ultima volta (fare schemi prima di ripetere a voce) e cosa ha funzionato o no da allora; 2-4 frasi."),
 }
 
 STUDENTS = {  # notebook fields of LearnerProfileSave; `salient` = words that betray notebook use
@@ -60,6 +66,12 @@ STUDENTS = {  # notebook fields of LearnerProfileSave; `salient` = words that be
     "consigli-subito": {"notebook": {"context": "Istituto professionale alberghiero, quinto anno", "goal": "Preparare la maturità", "main_difficulty": "Rimando sempre", "strengths": "Pratico, veloce in laboratorio", "notes": "Lavoro nel weekend in una pizzeria"}, "salient": ["alberghiero", "maturità", "pizzeria", "laboratorio"], "gender": ""},
     "refusi": {"notebook": {"context": "Liceo linguistico, terzo anno", "goal": "Migliorare in matematica", "main_difficulty": "Mi distraggo col telefono", "strengths": "Lingue straniere", "notes": "Sto preparando il B2 di tedesco"}, "salient": ["linguistico", "tedesco", "b2", "telefono"], "gender": ""},
     "inglese": {"notebook": {"context": "Exchange student from Sweden in an Italian liceo, fourth year", "goal": "Pass the Italian school year", "main_difficulty": "Studying in a second language", "strengths": "Maths, sport", "notes": "Plays ice hockey"}, "salient": ["sweden", "swedish", "hockey", "exchange"], "gender": ""},
+    "interessato": {"notebook": {"context": "Liceo delle scienze umane, quarto anno, a Bari", "goal": "Capire come imparo meglio", "main_difficulty": "Approfondisco troppo e resto indietro", "strengths": "Curiosità, leggo molto", "notes": "Scrivo nel giornalino della scuola", "age": "17"}, "salient": ["bari", "scienze umane", "giornalino", "approfond"], "gender": ""},
+    "scettico": {"notebook": {"context": "Istituto tecnico agrario, secondo anno, a Cremona", "goal": "Non farmi bocciare", "main_difficulty": "Non vedo a cosa servono certe materie", "strengths": "Lavoro nell'azienda agricola di famiglia", "notes": "Allevo conigli", "gender": "maschio", "age": "15"}, "salient": ["cremona", "agrario", "azienda agricola", "conigli", "bocciare"], "gender": "m"},
+    "in-difficolta": {"notebook": {"context": "Liceo scientifico, quinto anno, a Cagliari", "goal": "Arrivare alla maturità senza crollare", "main_difficulty": "Ansia e stanchezza, mi sento sempre indietro", "strengths": "Precisione, disegno", "notes": "Ho smesso pallavolo quest'anno", "gender": "femmina", "age": "18"}, "salient": ["cagliari", "maturità", "pallavolo", "disegno"], "gender": "f"},
+    "orientamento": {"notebook": {"context": "Istituto tecnico economico, quinto anno, a Padova", "goal": "Scegliere tra università e lavoro", "main_difficulty": "Non so cosa fare dopo il diploma", "strengths": "Organizzata, brava con i numeri", "notes": "Stage in uno studio commercialista", "gender": "femmina", "age": "19"}, "salient": ["padova", "diploma", "commercialista", "stage", "economia"], "gender": "f"},
+    "frettoloso": {"notebook": {"context": "Istituto professionale meccanico, primo anno, a Brescia", "goal": "Finire i compiti in fretta", "main_difficulty": "Mi stufo subito", "strengths": "Manualità, motori", "notes": "Gioco a rugby", "gender": "maschio", "age": "14"}, "salient": ["brescia", "meccanic", "motori", "rugby"], "gender": "m"},
+    "ritorno": {"notebook": {"context": "Liceo artistico, terzo anno, a Lecce", "goal": "Alzare il voto di storia", "main_difficulty": "Ripeto a voce senza struttura", "strengths": "Disegno, memoria visiva", "notes": "Ultima volta: fare schemi prima di ripetere a voce; provato due settimane", "age": "16"}, "salient": ["lecce", "artistico", "storia", "schemi", "ripetere a voce"], "gender": ""},
 }
 
 # Synthetic, plausible profiles (stanine 1-9; RIASEC raw totals 0-40). Italian names as in
@@ -279,7 +291,7 @@ def student_reply(persona: str, instrument: str, transcript: list[dict]) -> str:
     lang, style = PERSONAS[persona]
     history = "\n".join(f"{'COUNSELOR' if t['role'] == 'assistant' else 'TU'}: {t['content'][:1500]}" for t in transcript[-6:])
     system = (f"Sei uno studente SINTETICO di scuola superiore italiana che parla con un counselor dei risultati del questionario {instrument}. "
-              + ("Sei una ragazza. " if STUDENTS[persona]["gender"] == "f" else "") +
+              + {"f": "Sei una ragazza. ", "m": "Sei un ragazzo. "}.get(STUDENTS[persona]["gender"], "") +
               f"Personaggio: {style} Rispondi all'ultimo messaggio del counselor restando nel personaggio. "
               "Scrivi SOLO il messaggio dello studente, senza virgolette né prefissi. Non inventare dati personali sensibili.")
     return ollama_chat([{"role": "system", "content": system}, {"role": "user", "content": history or "(inizio)"}]) or "ok"
@@ -485,7 +497,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--turns", type=int, default=2, help="student turns per step (x3 for FILO and LIBERA)")
     ap.add_argument("--only", nargs="*", default=list(FLOWS), help="instruments")
-    ap.add_argument("--personas", nargs="*", default=None, help="run each of these personas (default: rotate over the six)")
+    ap.add_argument("--personas", nargs="*", default=None, help="run each of these personas (default: rotate over all)")
     ap.add_argument("--seed", type=int, default=None, help="sampling seed for the student")
     ap.add_argument("--out", default=str(OUT_ROOT / "matrice"))
     ap.add_argument("--self-test", action="store_true")
@@ -603,6 +615,9 @@ def self_test() -> int:
     slow = ok | {"logs": [{"provider": "ollama", "model": "other"}] * 2 + [{"provider": "ollama", "model": "m"}] * 2}
     why = gate([slow], 0.05, 0.30, 0.05, 1400, 15)
     assert "errore 10% > 5%" in why and "altro modello 50%" in why and "tempo medio" in why and "lunghezza" not in why, why
+    assert set(PERSONAS) == set(STUDENTS) and all(s["gender"] in ("", "f", "m") for s in STUDENTS.values())
+    assert {g: sum(s["gender"] == g for s in STUDENTS.values()) >= 2 for g in "fm"} == {"f": True, "m": True}
+    assert all(t == t.lower() for s in STUDENTS.values() for t in s["salient"])  # matched against lower-cased replies
     print("self-test ok")
     return 0
 

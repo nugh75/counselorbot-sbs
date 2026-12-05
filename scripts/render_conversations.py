@@ -205,6 +205,8 @@ def self_test() -> None:
     assert info["turns"] == 3
     key, row = index_row("m/qsa.json", conv, dec, info)
     assert key == ("QSA", "confuso", "m", "on") and "| 1 | 2 · 1 |" not in row and "| 1 · 1 |" in row, row
+    new = conv | {"persona": "in-difficolta"}  # a style added later needs no special case
+    assert "«in-difficolta»" in render("m/qsa.json", new, dec, {})[0] and index_row("m/qsa.json", new, dec, info)[0][1] == "in-difficolta"
     print("self-test ok")
 
 
