@@ -1,5 +1,6 @@
 {
  "decision_model": "d1",
+ "reading_model": "tev1:4b-q4_K_M",
  "version": "g2",
  "source": "qwen3.8_latest/qpcs-local-confuso.json",
  "instrument": "QPCS",
@@ -38,11 +39,21 @@
   },
   {
    "key": "b97870a6c269c5ff",
+   "read_key": "ca9c8e0b353bc759",
    "role": "user",
    "step": "qpcs-intro",
    "route": "strategies",
    "clarify": 0.880723362829356,
-   "distress": 0.5072641029654048,
+   "reading": {
+    "meaning": 0.4814919196624989,
+    "advice": 0.7629232758733057,
+    "distress": 0.9362721469883297,
+    "refuses": 0.02844504529836607,
+    "move_on": 0.6451220936328449,
+    "gender": "f",
+    "gender_p": 0.833,
+    "minimal": false
+   },
    "i": 1
   },
   {
@@ -110,11 +121,21 @@
   },
   {
    "key": "6296881ea4258e46",
+   "read_key": "cce40d07bab0ecb6",
    "role": "user",
    "step": "qpcs-profilo",
    "route": "concept",
    "clarify": 0.9700742952951238,
-   "distress": 0.3313052163654125,
+   "reading": {
+    "meaning": 0.9099790607697625,
+    "advice": 0.5239094394196941,
+    "distress": 0.21823659582568705,
+    "refuses": 0.2024062394080193,
+    "move_on": 0.270816818908535,
+    "gender": "u",
+    "gender_p": 0.5403,
+    "minimal": false
+   },
    "i": 4
   },
   {
@@ -180,11 +201,21 @@
   },
   {
    "key": "5f2c286eac081f2a",
+   "read_key": "ce440b4735ece520",
    "role": "user",
    "step": "qpcs-emozioni",
    "route": "strategies",
    "clarify": 0.9629337062094501,
-   "distress": 0.7246393199848504,
+   "reading": {
+    "meaning": 0.8392214611097737,
+    "advice": 0.32296707439186245,
+    "distress": 0.7898149886879465,
+    "refuses": 0.12165599505338655,
+    "move_on": 0.33656014165913245,
+    "gender": "f",
+    "gender_p": 0.9342,
+    "minimal": false
+   },
    "i": 7
   },
   {
@@ -251,11 +282,21 @@
   },
   {
    "key": "344af9a4c0b6b53a",
+   "read_key": "5f412409a03c34a5",
    "role": "user",
    "step": "qpcs-comunicazione",
    "route": "strategies",
    "clarify": 0.7486079574775891,
-   "distress": 0.5556546948609316,
+   "reading": {
+    "meaning": 0.45025787512299204,
+    "advice": 0.15698660392560485,
+    "distress": 0.8466193244552647,
+    "refuses": 0.05837172981766873,
+    "move_on": 0.20210372444321437,
+    "gender": "u",
+    "gender_p": 0.6484,
+    "minimal": false
+   },
    "i": 10
   },
   {
@@ -322,11 +363,21 @@
   },
   {
    "key": "fd88a2af0b471de2",
+   "read_key": "ebddd88b0b8a15f6",
    "role": "user",
    "step": "qpcs-volizione",
    "route": "strategies",
    "clarify": 0.9725284302174463,
-   "distress": 0.07415852563269403,
+   "reading": {
+    "meaning": 0.5126482676704718,
+    "advice": 0.4186918028430162,
+    "distress": 0.1444757704474931,
+    "refuses": 0.09865397207155058,
+    "move_on": 0.25154642323468435,
+    "gender": "f",
+    "gender_p": 0.9476,
+    "minimal": false
+   },
    "i": 13
   },
   {
@@ -392,11 +443,21 @@
   },
   {
    "key": "e6395dac6c999fc5",
+   "read_key": "cba22cd783cae7cb",
    "role": "user",
    "step": "qpcs-apprendimento",
    "route": "concept",
    "clarify": 0.9678487044664271,
-   "distress": 0.16624720390437808,
+   "reading": {
+    "meaning": 0.6033723547437269,
+    "advice": 0.3933982182605905,
+    "distress": 0.023633555513214288,
+    "refuses": 0.06658388674858659,
+    "move_on": 0.3150794938445604,
+    "gender": "u",
+    "gender_p": 0.666,
+    "minimal": false
+   },
    "i": 16
   },
   {
@@ -464,11 +525,21 @@
   },
   {
    "key": "5d8c7ea83ce6ffe3",
+   "read_key": "76637b099b471ee8",
    "role": "user",
    "step": "qpcs-fiducia",
    "route": "none",
    "clarify": 0.513067130338437,
-   "distress": 0.053986368930563515,
+   "reading": {
+    "meaning": 0.7693836059832385,
+    "advice": 0.3349819329592634,
+    "distress": 0.022059816157313363,
+    "refuses": 0.05196636323859405,
+    "move_on": 0.20082325737715062,
+    "gender": "u",
+    "gender_p": 0.4007,
+    "minimal": false
+   },
    "i": 19
   },
   {
@@ -521,11 +592,21 @@
   },
   {
    "key": "de99b606e24545e8",
+   "read_key": "76a706ef0d3346f2",
    "role": "user",
    "step": "qpcs-sintesi",
    "route": "strategies",
    "clarify": 0.1292335024600403,
-   "distress": 0.6317647100480371,
+   "reading": {
+    "meaning": 0.251082752623373,
+    "advice": 0.3089601802282253,
+    "distress": 0.9657569923882391,
+    "refuses": 0.042344078035000655,
+    "move_on": 0.1341009743392835,
+    "gender": "u",
+    "gender_p": 0.8029,
+    "minimal": false
+   },
    "i": 22
   },
   {
@@ -575,11 +656,21 @@
   },
   {
    "key": "a9f84ff42c8453be",
+   "read_key": "205c311fee6f5492",
    "role": "user",
    "step": "qpcs-strategie",
    "route": "strategies",
    "clarify": 0.7951226421042616,
-   "distress": 0.5477693172567658,
+   "reading": {
+    "meaning": 0.49598034935686885,
+    "advice": 0.614286452073978,
+    "distress": 0.5166126116126557,
+    "refuses": 0.09258389056673462,
+    "move_on": 0.4698233639085026,
+    "gender": "m",
+    "gender_p": 0.8599,
+    "minimal": false
+   },
    "i": 25
   },
   {

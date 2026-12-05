@@ -1,5 +1,6 @@
 {
  "decision_model": "d1",
+ "reading_model": "tev1:4b-q4_K_M",
  "version": "g2",
  "source": "qwen3.5_9b/libera-local-confuso.json",
  "instrument": "LIBERA",
@@ -10,11 +11,21 @@
  "turns": [
   {
    "key": "cdc0d3e7fc1e903f",
+   "read_key": "0cb8364e5cc48deb",
    "role": "user",
    "step": "free",
    "route": "concept",
    "clarify": 0.9516734920057575,
-   "distress": 0.052690310284642085,
+   "reading": {
+    "meaning": 0.8333945226235802,
+    "advice": 0.4514866265723208,
+    "distress": 0.01690118531950563,
+    "refuses": 0.08744291716500227,
+    "move_on": 0.27962789139710226,
+    "gender": "u",
+    "gender_p": 0.701,
+    "minimal": false
+   },
    "i": 0
   },
   {
@@ -51,11 +62,21 @@
   },
   {
    "key": "09cdfc3e6d05d0d9",
+   "read_key": "fde11d2259e4f337",
    "role": "user",
    "step": "free",
    "route": "strategies",
    "clarify": 0.9306416747571146,
-   "distress": 0.6991533314111258,
+   "reading": {
+    "meaning": 0.7032012621432872,
+    "advice": 0.5560172806817775,
+    "distress": 0.4901226497671264,
+    "refuses": 0.059549664037446846,
+    "move_on": 0.4609679640129251,
+    "gender": "u",
+    "gender_p": 0.651,
+    "minimal": false
+   },
    "i": 2
   },
   {
@@ -77,10 +98,9 @@
    "chars": 1191,
    "questions": 1,
    "blockers": [],
-   "distress": true,
+   "distress": false,
    "grid": {
     "G1": 3,
-    "G2": 3,
     "G3": 2,
     "G4": 2,
     "G6": 2,
@@ -91,11 +111,21 @@
   },
   {
    "key": "412c0446662b1fb3",
+   "read_key": "f8078357fdffb06c",
    "role": "user",
    "step": "free",
    "route": "strategies",
    "clarify": 0.8486363590267749,
-   "distress": 0.6944463661934328,
+   "reading": {
+    "meaning": 0.8271859081029653,
+    "advice": 0.5728861307852611,
+    "distress": 0.7363817194864557,
+    "refuses": 0.16344074687537447,
+    "move_on": 0.33988196447160346,
+    "gender": "u",
+    "gender_p": 0.5221,
+    "minimal": false
+   },
    "i": 4
   },
   {

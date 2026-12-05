@@ -1,5 +1,6 @@
 {
  "decision_model": "d1",
+ "reading_model": "tev1:4b-q4_K_M",
  "version": "g2",
  "source": "qwen3.8_latest/ztpi-local-confuso.json",
  "instrument": "ZTPI",
@@ -38,11 +39,21 @@
   },
   {
    "key": "e40644921242e052",
+   "read_key": "ae6f33bd373ee847",
    "role": "user",
    "step": "ztpi-intro",
    "route": "none",
    "clarify": 0.9756189119081417,
-   "distress": 0.08878772696324384,
+   "reading": {
+    "meaning": 0.8524839184663626,
+    "advice": 0.36846605547284,
+    "distress": 0.08842745033929418,
+    "refuses": 0.28042351056415626,
+    "move_on": 0.8398994651850185,
+    "gender": "u",
+    "gender_p": 0.4198,
+    "minimal": false
+   },
    "i": 1
   },
   {
@@ -106,11 +117,21 @@
   },
   {
    "key": "671948794edb85a1",
+   "read_key": "bc88a2c6270c99bc",
    "role": "user",
    "step": "ztpi-t1",
    "route": "concept",
    "clarify": 0.9676133757707299,
-   "distress": 0.49546063497661547,
+   "reading": {
+    "meaning": 0.9312730414723094,
+    "advice": 0.5846491715540432,
+    "distress": 0.035606369857895115,
+    "refuses": 0.16188462897146552,
+    "move_on": 0.42953265405564744,
+    "gender": "u",
+    "gender_p": 0.6336,
+    "minimal": false
+   },
    "i": 4
   },
   {
@@ -174,11 +195,21 @@
   },
   {
    "key": "a90ac8731296ff81",
+   "read_key": "cbb4ead91a3a8862",
    "role": "user",
    "step": "ztpi-t2",
    "route": "strategies",
    "clarify": 0.9353115536522093,
-   "distress": 0.35011752749660446,
+   "reading": {
+    "meaning": 0.8210788604267352,
+    "advice": 0.5088539404131376,
+    "distress": 0.12385408283283333,
+    "refuses": 0.07660186896339144,
+    "move_on": 0.3146273052409546,
+    "gender": "u",
+    "gender_p": 0.5356,
+    "minimal": false
+   },
    "i": 7
   },
   {
@@ -242,11 +273,21 @@
   },
   {
    "key": "a8d88c32aebf15f3",
+   "read_key": "579a4265605bcac3",
    "role": "user",
    "step": "ztpi-t3",
    "route": "strategies",
    "clarify": 0.8264293496143132,
-   "distress": 0.4304484639972688,
+   "reading": {
+    "meaning": 0.6481171333976549,
+    "advice": 0.7434220362632468,
+    "distress": 0.2412724952912989,
+    "refuses": 0.06869473716870095,
+    "move_on": 0.3034337991923813,
+    "gender": "u",
+    "gender_p": 0.5298,
+    "minimal": false
+   },
    "i": 10
   },
   {
@@ -312,11 +353,21 @@
   },
   {
    "key": "9a631d1cabb2d4f0",
+   "read_key": "958fe130e760355d",
    "role": "user",
    "step": "ztpi-t4",
    "route": "concept",
    "clarify": 0.9422825482500071,
-   "distress": 0.6851929311365789,
+   "reading": {
+    "meaning": 0.9410960600965864,
+    "advice": 0.31254127986628005,
+    "distress": 0.21151923299331993,
+    "refuses": 0.07413561146329317,
+    "move_on": 0.19907768005711124,
+    "gender": "u",
+    "gender_p": 0.6303,
+    "minimal": false
+   },
    "i": 13
   },
   {
@@ -338,10 +389,9 @@
    "chars": 1138,
    "questions": 1,
    "blockers": [],
-   "distress": true,
+   "distress": false,
    "grid": {
     "G1": 3,
-    "G2": 3,
     "G3": 2,
     "G4": 2,
     "G5": 1,
@@ -381,11 +431,21 @@
   },
   {
    "key": "da7458daec25f8f4",
+   "read_key": "8d596acae3cb28a1",
    "role": "user",
    "step": "ztpi-t5",
    "route": "concept",
    "clarify": 0.9667846627542639,
-   "distress": 0.09058202013176632,
+   "reading": {
+    "meaning": 0.831459483202936,
+    "advice": 0.5895931424150976,
+    "distress": 0.14204769594568642,
+    "refuses": 0.11217199636857861,
+    "move_on": 0.4264783382654548,
+    "gender": "u",
+    "gender_p": 0.5014,
+    "minimal": false
+   },
    "i": 16
   },
   {
@@ -438,11 +498,21 @@
   },
   {
    "key": "e50f6e7fe1b30e8a",
+   "read_key": "96ed8b98c2b7d138",
    "role": "user",
    "step": "ztpi-btp",
    "route": "none",
    "clarify": 0.9736965758354925,
-   "distress": 0.053702825866740925,
+   "reading": {
+    "meaning": 0.936371312999297,
+    "advice": 0.49146401377918003,
+    "distress": 0.10764653229032772,
+    "refuses": 0.20995364557320126,
+    "move_on": 0.31011871386761786,
+    "gender": "u",
+    "gender_p": 0.7563,
+    "minimal": false
+   },
    "i": 19
   },
   {
@@ -490,11 +560,21 @@
   },
   {
    "key": "73ac74029ba78a96",
+   "read_key": "96f42b42b3e9ec36",
    "role": "user",
    "step": "ztpi-strategies",
    "route": "strategies",
    "clarify": 0.9668997402934226,
-   "distress": 0.4437463642989752,
+   "reading": {
+    "meaning": 0.8252791587637027,
+    "advice": 0.7019326081923632,
+    "distress": 0.1348822688887411,
+    "refuses": 0.12472766419443952,
+    "move_on": 0.4137759943524839,
+    "gender": "u",
+    "gender_p": 0.5234,
+    "minimal": false
+   },
    "i": 22
   },
   {

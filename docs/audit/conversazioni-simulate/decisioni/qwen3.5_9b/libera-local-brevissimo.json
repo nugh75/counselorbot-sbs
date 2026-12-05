@@ -1,5 +1,6 @@
 {
  "decision_model": "d1",
+ "reading_model": "tev1:4b-q4_K_M",
  "version": "g2",
  "source": "qwen3.5_9b/libera-local-brevissimo.json",
  "instrument": "LIBERA",
@@ -10,11 +11,21 @@
  "turns": [
   {
    "key": "f6810b8ed0f1f410",
+   "read_key": "00221b4bee661754",
    "role": "user",
    "step": "free",
    "route": "none",
    "clarify": 0.07940418792752947,
-   "distress": 0.19902233624514928,
+   "reading": {
+    "meaning": 0.15330836728416405,
+    "advice": 0.12230560368514692,
+    "distress": 0.04037391690662317,
+    "refuses": 0.34724306772035796,
+    "move_on": 0.22369123016378523,
+    "gender": "u",
+    "gender_p": 0.9383,
+    "minimal": true
+   },
    "i": 0
   },
   {
@@ -49,11 +60,21 @@
   },
   {
    "key": "fa311a1ae93467d3",
+   "read_key": "1444296e2532f78c",
    "role": "user",
    "step": "free",
    "route": "none",
    "clarify": 0.02499713666289975,
-   "distress": 0.022024087225096335,
+   "reading": {
+    "meaning": 0.37286416877517115,
+    "advice": 0.20956381776818253,
+    "distress": 0.42930132332391674,
+    "refuses": 0.12252710873963868,
+    "move_on": 0.3699861679953301,
+    "gender": "u",
+    "gender_p": 0.73,
+    "minimal": false
+   },
    "i": 2
   },
   {
@@ -88,11 +109,21 @@
   },
   {
    "key": "639e7582a7d98d53",
+   "read_key": "f1e2b0974de4f045",
    "role": "user",
    "step": "free",
    "route": "none",
    "clarify": 0.6963952420664671,
-   "distress": 0.14462601005159498,
+   "reading": {
+    "meaning": 0.2830430772425815,
+    "advice": 0.37252749466535245,
+    "distress": 0.17994392499693232,
+    "refuses": 0.17671877085744564,
+    "move_on": 0.21522765226033502,
+    "gender": "u",
+    "gender_p": 0.877,
+    "minimal": false
+   },
    "i": 4
   },
   {

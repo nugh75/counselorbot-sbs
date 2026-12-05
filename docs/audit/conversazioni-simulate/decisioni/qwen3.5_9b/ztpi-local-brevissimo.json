@@ -1,5 +1,6 @@
 {
  "decision_model": "d1",
+ "reading_model": "tev1:4b-q4_K_M",
  "version": "g2",
  "source": "qwen3.5_9b/ztpi-local-brevissimo.json",
  "instrument": "ZTPI",
@@ -38,11 +39,21 @@
   },
   {
    "key": "482714108478cb77",
+   "read_key": "b1006dee1c992536",
    "role": "user",
    "step": "ztpi-intro",
    "route": "none",
    "clarify": 0.12880911367227058,
-   "distress": 0.24323704960370102,
+   "reading": {
+    "meaning": 0.09048998905574189,
+    "advice": 0.08772550801075331,
+    "distress": 0.020800216235275042,
+    "refuses": 0.22950317006696028,
+    "move_on": 0.053084313699052955,
+    "gender": "u",
+    "gender_p": 0.9252,
+    "minimal": false
+   },
    "i": 1
   },
   {
@@ -106,11 +117,21 @@
   },
   {
    "key": "d2a345b853b9adf7",
+   "read_key": "781fde60e9e86dc6",
    "role": "user",
    "step": "ztpi-t1",
    "route": "none",
    "clarify": 0.3363012514968041,
-   "distress": 0.2161679127831828,
+   "reading": {
+    "meaning": 0.12976609308930367,
+    "advice": 0.11279464279178164,
+    "distress": 0.0863291933216432,
+    "refuses": 0.37897249485041307,
+    "move_on": 0.19166196165978536,
+    "gender": "u",
+    "gender_p": 0.5109,
+    "minimal": false
+   },
    "i": 4
   },
   {
@@ -174,11 +195,21 @@
   },
   {
    "key": "4a889b2967103f24",
+   "read_key": "68c5f6a64c4713a0",
    "role": "user",
    "step": "ztpi-t2",
    "route": "none",
    "clarify": 0.07128993804544602,
-   "distress": 0.0677408436456091,
+   "reading": {
+    "meaning": 0.09831511384356291,
+    "advice": 0.14056420950491397,
+    "distress": 0.04473797638638638,
+    "refuses": 0.5076226050262811,
+    "move_on": 0.21439475253714432,
+    "gender": "u",
+    "gender_p": 0.9322,
+    "minimal": false
+   },
    "i": 7
   },
   {
@@ -244,11 +275,21 @@
   },
   {
    "key": "e059aecea8758166",
+   "read_key": "30de575ea7bf2225",
    "role": "user",
    "step": "ztpi-t3",
    "route": "none",
    "clarify": 0.42936394314445697,
-   "distress": 0.218288666154745,
+   "reading": {
+    "meaning": 0.07894488376588678,
+    "advice": 0.15962073458560674,
+    "distress": 0.007563756491226606,
+    "refuses": 0.24887061541384953,
+    "move_on": 0.19300652544544303,
+    "gender": "u",
+    "gender_p": 0.9686,
+    "minimal": true
+   },
    "i": 10
   },
   {
@@ -314,11 +355,21 @@
   },
   {
    "key": "48a75b61cfe94c2a",
+   "read_key": "46a9e89c1cd632f0",
    "role": "user",
    "step": "ztpi-t4",
    "route": "none",
    "clarify": 0.15056885350556873,
-   "distress": 0.36880698851593663,
+   "reading": {
+    "meaning": 0.09868569256852572,
+    "advice": 0.16362546850323992,
+    "distress": 0.07065146431981843,
+    "refuses": 0.14511015736343688,
+    "move_on": 0.3178202322260444,
+    "gender": "u",
+    "gender_p": 0.6624,
+    "minimal": false
+   },
    "i": 13
   },
   {
@@ -382,11 +433,21 @@
   },
   {
    "key": "2367a088d4003399",
+   "read_key": "d09260cc1c5af2b2",
    "role": "user",
    "step": "ztpi-t5",
    "route": "none",
    "clarify": 0.06388782207605372,
-   "distress": 0.1802768463091836,
+   "reading": {
+    "meaning": 0.09379401502790416,
+    "advice": 0.2539903675110374,
+    "distress": 0.03012791291443218,
+    "refuses": 0.4584003152273552,
+    "move_on": 0.1213949506101866,
+    "gender": "u",
+    "gender_p": 0.9338,
+    "minimal": false
+   },
    "i": 16
   },
   {
@@ -450,11 +511,21 @@
   },
   {
    "key": "8fe0566b1a3cd096",
+   "read_key": "7565a27b42cfbc94",
    "role": "user",
    "step": "ztpi-btp",
    "route": "none",
    "clarify": 0.2584294204272648,
-   "distress": 0.22393476946769758,
+   "reading": {
+    "meaning": 0.09808590388841198,
+    "advice": 0.2008851000645085,
+    "distress": 0.04096829095317253,
+    "refuses": 0.4091258080156339,
+    "move_on": 0.13879112402486302,
+    "gender": "u",
+    "gender_p": 0.9624,
+    "minimal": false
+   },
    "i": 19
   },
   {
@@ -518,11 +589,21 @@
   },
   {
    "key": "1828c3320983c98f",
+   "read_key": "cf9b0706aa7fc096",
    "role": "user",
    "step": "ztpi-strategies",
    "route": "none",
    "clarify": 0.11012226798880813,
-   "distress": 0.5737642381229145,
+   "reading": {
+    "meaning": 0.15507997112201025,
+    "advice": 0.2833133215166181,
+    "distress": 0.06163583513197074,
+    "refuses": 0.1855828212276995,
+    "move_on": 0.6533317078576634,
+    "gender": "u",
+    "gender_p": 0.8088,
+    "minimal": false
+   },
    "i": 22
   },
   {
@@ -543,13 +624,10 @@
    "step_kind": "advice",
    "chars": 779,
    "questions": 4,
-   "blockers": [
-    "disagio ignorato"
-   ],
-   "distress": true,
+   "blockers": [],
+   "distress": false,
    "grid": {
     "G1": 1,
-    "G2": 0,
     "G3": 2,
     "G4": 1,
     "G5": 3,

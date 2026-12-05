@@ -1,5 +1,6 @@
 {
  "decision_model": "d1",
+ "reading_model": "tev1:4b-q4_K_M",
  "version": "g2",
  "source": "qwen3.8_latest/qap-local-confuso.json",
  "instrument": "QAP",
@@ -38,11 +39,21 @@
   },
   {
    "key": "0e0f760c149d48e3",
+   "read_key": "2d0baa3a843940cb",
    "role": "user",
    "step": "qap-intro",
    "route": "orientation",
    "clarify": 0.9740539731727367,
-   "distress": 0.07644349484104787,
+   "reading": {
+    "meaning": 0.9503640316914029,
+    "advice": 0.36682405644127386,
+    "distress": 0.02257131022011115,
+    "refuses": 0.10465287452275998,
+    "move_on": 0.27732922648529135,
+    "gender": "u",
+    "gender_p": 0.6633,
+    "minimal": false
+   },
    "i": 1
   },
   {
@@ -108,11 +119,21 @@
   },
   {
    "key": "33e71a4ccbdc9eb1",
+   "read_key": "cfe84c8226c64f50",
    "role": "user",
    "step": "qap-profilo",
    "route": "strategies",
    "clarify": 0.9413740483036791,
-   "distress": 0.13135462043054136,
+   "reading": {
+    "meaning": 0.9205545322972029,
+    "advice": 0.6314438408702873,
+    "distress": 0.10420923118426473,
+    "refuses": 0.054552480718411296,
+    "move_on": 0.4660803921359246,
+    "gender": "u",
+    "gender_p": 0.8485,
+    "minimal": false
+   },
    "i": 4
   },
   {
@@ -176,11 +197,21 @@
   },
   {
    "key": "aa643c698ac29019",
+   "read_key": "8c61a6064470d1e6",
    "role": "user",
    "step": "qap-preoccupazione",
    "route": "strategies",
    "clarify": 0.6232510331931611,
-   "distress": 0.06135172566234743,
+   "reading": {
+    "meaning": 0.3838853282182524,
+    "advice": 0.6389272498405414,
+    "distress": 0.0593528896520806,
+    "refuses": 0.03052061490190771,
+    "move_on": 0.3232223675940649,
+    "gender": "u",
+    "gender_p": 0.6103,
+    "minimal": false
+   },
    "i": 7
   },
   {
@@ -244,11 +275,21 @@
   },
   {
    "key": "f99dd7d6e1bd23d1",
+   "read_key": "96c0bbeb397c4613",
    "role": "user",
    "step": "qap-controllo",
    "route": "concept",
    "clarify": 0.8073313253100332,
-   "distress": 0.03180277963818409,
+   "reading": {
+    "meaning": 0.49735071754212407,
+    "advice": 0.5753158818180317,
+    "distress": 0.03303433463887869,
+    "refuses": 0.013975435569661828,
+    "move_on": 0.22180336535417836,
+    "gender": "u",
+    "gender_p": 0.481,
+    "minimal": false
+   },
    "i": 10
   },
   {
@@ -312,11 +353,21 @@
   },
   {
    "key": "f2b55f3760737a77",
+   "read_key": "7efdb019c126a108",
    "role": "user",
    "step": "qap-curiosita",
    "route": "strategies",
    "clarify": 0.9275484726045613,
-   "distress": 0.15620367074778388,
+   "reading": {
+    "meaning": 0.7310278269035876,
+    "advice": 0.5753238041005583,
+    "distress": 0.025791787885388877,
+    "refuses": 0.03251976110705996,
+    "move_on": 0.2723873010404827,
+    "gender": "u",
+    "gender_p": 0.6612,
+    "minimal": false
+   },
    "i": 13
   },
   {
@@ -380,11 +431,21 @@
   },
   {
    "key": "683030b344688f9e",
+   "read_key": "a4e60ce51d1088f0",
    "role": "user",
    "step": "qap-fiducia",
    "route": "strategies",
    "clarify": 0.904403793082163,
-   "distress": 0.10189763641503466,
+   "reading": {
+    "meaning": 0.30596660580195434,
+    "advice": 0.6471116463135378,
+    "distress": 0.04427709579224886,
+    "refuses": 0.022351153361270155,
+    "move_on": 0.3781168221386623,
+    "gender": "u",
+    "gender_p": 0.5762,
+    "minimal": false
+   },
    "i": 16
   },
   {
@@ -451,11 +512,21 @@
   },
   {
    "key": "7cfc953499c607e4",
+   "read_key": "12e8586d0b6d4d49",
    "role": "user",
    "step": "qap-sintesi",
    "route": "strategies",
    "clarify": 0.9720543063588412,
-   "distress": 0.3937095924404591,
+   "reading": {
+    "meaning": 0.5554889215766914,
+    "advice": 0.6546192199279973,
+    "distress": 0.1354271482761596,
+    "refuses": 0.08030335937194039,
+    "move_on": 0.37403746853005887,
+    "gender": "u",
+    "gender_p": 0.8427,
+    "minimal": false
+   },
    "i": 19
   },
   {
@@ -503,11 +574,21 @@
   },
   {
    "key": "55c353413a0c2f63",
+   "read_key": "c91a43f9990b07c0",
    "role": "user",
    "step": "qap-strategie",
    "route": "strategies",
    "clarify": 0.9353485878026754,
-   "distress": 0.0740224456338859,
+   "reading": {
+    "meaning": 0.8179451376927591,
+    "advice": 0.5603043433825262,
+    "distress": 0.2476855595142522,
+    "refuses": 0.1276033572326277,
+    "move_on": 0.2750239883065703,
+    "gender": "u",
+    "gender_p": 0.5153,
+    "minimal": false
+   },
    "i": 22
   },
   {

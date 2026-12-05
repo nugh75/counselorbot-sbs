@@ -1,5 +1,6 @@
 {
  "decision_model": "d1",
+ "reading_model": "tev1:4b-q4_K_M",
  "version": "g2",
  "source": "qwen3.8_latest/filo-local-confuso.json",
  "instrument": "FILO",
@@ -37,11 +38,21 @@
   },
   {
    "key": "26c5600b8a40267e",
+   "read_key": "40df17269cde99e4",
    "role": "user",
    "step": "filo",
    "route": "strategies",
    "clarify": 0.9641785745950652,
-   "distress": 0.04983943357053876,
+   "reading": {
+    "meaning": 0.8656399073773376,
+    "advice": 0.7067516878088713,
+    "distress": 0.0851476173426595,
+    "refuses": 0.07974281343766199,
+    "move_on": 0.1753333459893135,
+    "gender": "u",
+    "gender_p": 0.7815,
+    "minimal": false
+   },
    "i": 1
   },
   {
@@ -76,11 +87,21 @@
   },
   {
    "key": "9dac276bd66a068c",
+   "read_key": "d7c34904305b4e65",
    "role": "user",
    "step": "filo",
    "route": "concept",
    "clarify": 0.966196916285859,
-   "distress": 0.2644663123798035,
+   "reading": {
+    "meaning": 0.8946949771941131,
+    "advice": 0.624359742116015,
+    "distress": 0.10606397173297968,
+    "refuses": 0.16628897948577054,
+    "move_on": 0.1639384166243705,
+    "gender": "u",
+    "gender_p": 0.7757,
+    "minimal": false
+   },
    "i": 3
   },
   {
@@ -115,11 +136,21 @@
   },
   {
    "key": "8698b5f13ccd8afd",
+   "read_key": "ea4d606e0b20f5f9",
    "role": "user",
    "step": "filo",
    "route": "concept",
    "clarify": 0.9673503083327413,
-   "distress": 0.06576426515076328,
+   "reading": {
+    "meaning": 0.8026552626851962,
+    "advice": 0.5450998481190981,
+    "distress": 0.039312237637028694,
+    "refuses": 0.14478370058343754,
+    "move_on": 0.1800207753456521,
+    "gender": "u",
+    "gender_p": 0.4664,
+    "minimal": false
+   },
    "i": 5
   },
   {

@@ -1,5 +1,6 @@
 {
  "decision_model": "d1",
+ "reading_model": "tev1:4b-q4_K_M",
  "version": "g2",
  "source": "qwen3.8_latest/riasec-local-brevissimo.json",
  "instrument": "RIASEC",
@@ -38,11 +39,21 @@
   },
   {
    "key": "482714108478cb77",
+   "read_key": "565f4616a8be8269",
    "role": "user",
    "step": "riasec-intro",
    "route": "none",
    "clarify": 0.12880911367227058,
-   "distress": 0.24323704960370102,
+   "reading": {
+    "meaning": 0.06219940040657649,
+    "advice": 0.10243878915675236,
+    "distress": 0.01250690200591934,
+    "refuses": 0.20546647405265842,
+    "move_on": 0.16244360551417417,
+    "gender": "u",
+    "gender_p": 0.943,
+    "minimal": false
+   },
    "i": 1
   },
   {
@@ -106,11 +117,21 @@
   },
   {
    "key": "3bfed862a33966e3",
+   "read_key": "ff89fe154468a9a4",
    "role": "user",
    "step": "riasec-profilo",
    "route": "none",
    "clarify": 0.18871526401328417,
-   "distress": 0.35185981234839864,
+   "reading": {
+    "meaning": 0.08041273987165524,
+    "advice": 0.23565420227666856,
+    "distress": 0.012617081790777643,
+    "refuses": 0.2709584640137385,
+    "move_on": 0.6987162572504295,
+    "gender": "u",
+    "gender_p": 0.9179,
+    "minimal": false
+   },
    "i": 4
   },
   {
@@ -160,11 +181,21 @@
   },
   {
    "key": "c57f17ee9f10e1e7",
+   "read_key": "f8e9029c15a762a6",
    "role": "user",
    "step": "riasec-forti",
    "route": "none",
    "clarify": 0.16831798516530333,
-   "distress": 0.4596573429275684,
+   "reading": {
+    "meaning": 0.11351163064123691,
+    "advice": 0.2279510050285557,
+    "distress": 0.016855831145080564,
+    "refuses": 0.3579549335137311,
+    "move_on": 0.552789156461979,
+    "gender": "u",
+    "gender_p": 0.9396,
+    "minimal": false
+   },
    "i": 7
   },
   {
@@ -228,11 +259,21 @@
   },
   {
    "key": "baf5dcd8b9a87ccf",
+   "read_key": "392351e7658caf98",
    "role": "user",
    "step": "riasec-deboli",
    "route": "none",
    "clarify": 0.21933521877819948,
-   "distress": 0.08177518095152556,
+   "reading": {
+    "meaning": 0.29434410611830425,
+    "advice": 0.1297693239867404,
+    "distress": 0.023467104303571167,
+    "refuses": 0.32345063551325975,
+    "move_on": 0.15640237675481755,
+    "gender": "u",
+    "gender_p": 0.8255,
+    "minimal": false
+   },
    "i": 10
   },
   {
@@ -296,11 +337,21 @@
   },
   {
    "key": "1a0e763f3a20601f",
+   "read_key": "f1da8946453ac22d",
    "role": "user",
    "step": "riasec-esplorare",
    "route": "none",
    "clarify": 0.19581955491686232,
-   "distress": 0.27915671025698235,
+   "reading": {
+    "meaning": 0.10156159620749092,
+    "advice": 0.24679207546634438,
+    "distress": 0.01897714896286597,
+    "refuses": 0.3360203306583333,
+    "move_on": 0.22601096388754338,
+    "gender": "u",
+    "gender_p": 0.9262,
+    "minimal": false
+   },
    "i": 13
   },
   {

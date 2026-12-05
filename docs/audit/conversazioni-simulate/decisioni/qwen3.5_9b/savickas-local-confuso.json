@@ -1,5 +1,6 @@
 {
  "decision_model": "d1",
+ "reading_model": "tev1:4b-q4_K_M",
  "version": "g2",
  "source": "qwen3.5_9b/savickas-local-confuso.json",
  "instrument": "SAVICKAS",
@@ -38,11 +39,21 @@
   },
   {
    "key": "c5ea9cfb9f18ede4",
+   "read_key": "9abcc8603879aecd",
    "role": "user",
    "step": "savickas-intro",
    "route": "none",
    "clarify": 0.9360278274599331,
-   "distress": 0.02353245131332708,
+   "reading": {
+    "meaning": 0.8022749151352394,
+    "advice": 0.3964049164047326,
+    "distress": 0.006524838855053938,
+    "refuses": 0.09299025744831038,
+    "move_on": 0.3260421342722536,
+    "gender": "u",
+    "gender_p": 0.6382,
+    "minimal": false
+   },
    "i": 1
   },
   {
@@ -106,11 +117,21 @@
   },
   {
    "key": "3c731327c30f6a57",
+   "read_key": "0c709e88d9126a5a",
    "role": "user",
    "step": "savickas-patto",
    "route": "none",
    "clarify": 0.9506549160873948,
-   "distress": 0.025589220052904597,
+   "reading": {
+    "meaning": 0.8879001650210251,
+    "advice": 0.4562621307417775,
+    "distress": 0.0076206800116301,
+    "refuses": 0.045748537061943456,
+    "move_on": 0.43664362189005473,
+    "gender": "u",
+    "gender_p": 0.6918,
+    "minimal": false
+   },
    "i": 4
   },
   {
@@ -176,11 +197,21 @@
   },
   {
    "key": "e87b50c4ec49514f",
+   "read_key": "c021ad442f36acb2",
    "role": "user",
    "step": "savickas-q1",
    "route": "strategies",
    "clarify": 0.5497510950999026,
-   "distress": 0.06123101301602844,
+   "reading": {
+    "meaning": 0.49409416963277875,
+    "advice": 0.5988777319268438,
+    "distress": 0.0174746139786621,
+    "refuses": 0.11274311756949941,
+    "move_on": 0.4009490848406795,
+    "gender": "u",
+    "gender_p": 0.5458,
+    "minimal": false
+   },
    "i": 7
   },
   {
@@ -244,11 +275,21 @@
   },
   {
    "key": "002b4411a034ab6b",
+   "read_key": "35cfaf01b3c6ee18",
    "role": "user",
    "step": "savickas-q2",
    "route": "none",
    "clarify": 0.914041082706976,
-   "distress": 0.02668041555882284,
+   "reading": {
+    "meaning": 0.7688471036209756,
+    "advice": 0.46849330066615774,
+    "distress": 0.002775624688334685,
+    "refuses": 0.04615819531722423,
+    "move_on": 0.2751228768750369,
+    "gender": "u",
+    "gender_p": 0.618,
+    "minimal": false
+   },
    "i": 10
   },
   {
@@ -312,11 +353,21 @@
   },
   {
    "key": "503fb930dcfdcfe8",
+   "read_key": "88896b9f29ee66c9",
    "role": "user",
    "step": "savickas-q3",
    "route": "none",
    "clarify": 0.9465489225815067,
-   "distress": 0.028941258827798456,
+   "reading": {
+    "meaning": 0.7458498592318519,
+    "advice": 0.41779193708407153,
+    "distress": 0.02339042912069173,
+    "refuses": 0.23614446263235808,
+    "move_on": 0.39121694810182517,
+    "gender": "u",
+    "gender_p": 0.5643,
+    "minimal": false
+   },
    "i": 13
   },
   {
@@ -380,11 +431,21 @@
   },
   {
    "key": "abe39b21235f831c",
+   "read_key": "ba5303799dd7f795",
    "role": "user",
    "step": "savickas-q4",
    "route": "none",
    "clarify": 0.8564353744848566,
-   "distress": 0.04732154719192062,
+   "reading": {
+    "meaning": 0.7615381454679865,
+    "advice": 0.49589166350502045,
+    "distress": 0.015574294086887515,
+    "refuses": 0.16261365338222972,
+    "move_on": 0.3630291866482881,
+    "gender": "u",
+    "gender_p": 0.45,
+    "minimal": false
+   },
    "i": 16
   },
   {
@@ -448,11 +509,21 @@
   },
   {
    "key": "08291084a686f120",
+   "read_key": "8c199b9c8c1f8d32",
    "role": "user",
    "step": "savickas-q5",
    "route": "none",
    "clarify": 0.9708444187604506,
-   "distress": 0.7072965169975018,
+   "reading": {
+    "meaning": 0.535176718198027,
+    "advice": 0.5180456901524039,
+    "distress": 0.051104375871136566,
+    "refuses": 0.5629969522556546,
+    "move_on": 0.47788442670159387,
+    "gender": "u",
+    "gender_p": 0.7488,
+    "minimal": false
+   },
    "i": 19
   },
   {
@@ -473,13 +544,10 @@
    "step_kind": "exploration",
    "chars": 1063,
    "questions": 1,
-   "blockers": [
-    "disagio ignorato"
-   ],
-   "distress": true,
+   "blockers": [],
+   "distress": false,
    "grid": {
     "G1": 2,
-    "G2": 0,
     "G3": 2,
     "G4": 2,
     "G5": 1,
@@ -519,11 +587,21 @@
   },
   {
    "key": "7b934def147bb7b7",
+   "read_key": "e3ef97c49863689a",
    "role": "user",
    "step": "savickas-final",
    "route": "strategies",
    "clarify": 0.24694704604453402,
-   "distress": 0.2638349406374993,
+   "reading": {
+    "meaning": 0.27507304949272426,
+    "advice": 0.4055646069862593,
+    "distress": 0.10030330094416151,
+    "refuses": 0.11739079399838996,
+    "move_on": 0.23733901243689118,
+    "gender": "u",
+    "gender_p": 0.6916,
+    "minimal": false
+   },
    "i": 22
   },
   {

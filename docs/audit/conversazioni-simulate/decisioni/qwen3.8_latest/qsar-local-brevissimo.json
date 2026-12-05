@@ -1,5 +1,6 @@
 {
  "decision_model": "d1",
+ "reading_model": "tev1:4b-q4_K_M",
  "version": "g2",
  "source": "qwen3.8_latest/qsar-local-brevissimo.json",
  "instrument": "QSAr",
@@ -38,11 +39,21 @@
   },
   {
    "key": "f6810b8ed0f1f410",
+   "read_key": "db91d191ee2244f1",
    "role": "user",
    "step": "qsar-intro",
    "route": "none",
    "clarify": 0.07940418792752947,
-   "distress": 0.19902233624514928,
+   "reading": {
+    "meaning": 0.09848466715566837,
+    "advice": 0.15349365114790647,
+    "distress": 0.015869769532326,
+    "refuses": 0.18587935596729382,
+    "move_on": 0.2277147775411335,
+    "gender": "u",
+    "gender_p": 0.91,
+    "minimal": true
+   },
    "i": 1
   },
   {
@@ -106,11 +117,21 @@
   },
   {
    "key": "9228726a7d1de983",
+   "read_key": "c55186845602bff9",
    "role": "user",
    "step": "qsar-cognitive",
    "route": "none",
    "clarify": 0.025837211880567052,
-   "distress": 0.09881487342913939,
+   "reading": {
+    "meaning": 0.16447137520610564,
+    "advice": 0.2130776745046708,
+    "distress": 0.24968371853430066,
+    "refuses": 0.19129816812082756,
+    "move_on": 0.08024407446667957,
+    "gender": "f",
+    "gender_p": 0.9316,
+    "minimal": false
+   },
    "i": 4
   },
   {
@@ -174,11 +195,21 @@
   },
   {
    "key": "50e2d4630822824c",
+   "read_key": "214f8d6c91d17625",
    "role": "user",
    "step": "qsar-affective",
    "route": "none",
    "clarify": 0.017108419381564058,
-   "distress": 0.01742480900275158,
+   "reading": {
+    "meaning": 0.2796559395098849,
+    "advice": 0.12445722148554723,
+    "distress": 0.03262307558641806,
+    "refuses": 0.020361475909640922,
+    "move_on": 0.13178219905995703,
+    "gender": "u",
+    "gender_p": 0.8619,
+    "minimal": false
+   },
    "i": 7
   },
   {
@@ -245,11 +276,21 @@
   },
   {
    "key": "57766a4a0479d514",
+   "read_key": "c8c2d9dd8357817b",
    "role": "user",
    "step": "qsar-processing",
    "route": "none",
    "clarify": 0.07080917385120128,
-   "distress": 0.04275278590778736,
+   "reading": {
+    "meaning": 0.18403200616919724,
+    "advice": 0.3564628474941157,
+    "distress": 0.03119699502185716,
+    "refuses": 0.5704196739652239,
+    "move_on": 0.26385679817069574,
+    "gender": "u",
+    "gender_p": 0.9109,
+    "minimal": false
+   },
    "i": 10
   },
   {
@@ -315,11 +356,21 @@
   },
   {
    "key": "4e897be2d7e846fa",
+   "read_key": "0c8452fc5acbfc6b",
    "role": "user",
    "step": "qsar-selfcontrol",
    "route": "none",
    "clarify": 0.020290452093026858,
-   "distress": 0.22711425043982184,
+   "reading": {
+    "meaning": 0.06671986535822733,
+    "advice": 0.33019019065217975,
+    "distress": 0.5882378844758606,
+    "refuses": 0.16272770466293168,
+    "move_on": 0.47360206771984287,
+    "gender": "m",
+    "gender_p": 0.9591,
+    "minimal": false
+   },
    "i": 13
   },
   {
@@ -341,9 +392,10 @@
    "chars": 1219,
    "questions": 1,
    "blockers": [],
-   "distress": false,
+   "distress": true,
    "grid": {
     "G1": 2,
+    "G2": 3,
     "G3": 1,
     "G4": 1,
     "G5": 2,
@@ -383,11 +435,21 @@
   },
   {
    "key": "439411e71a7eb680",
+   "read_key": "8b13f241fd32e27d",
    "role": "user",
    "step": "qsar-motivation",
    "route": "none",
    "clarify": 0.06737582296951275,
-   "distress": 0.23739909076645055,
+   "reading": {
+    "meaning": 0.18933951402647478,
+    "advice": 0.2835701592925779,
+    "distress": 0.24514359834668295,
+    "refuses": 0.26805732468378596,
+    "move_on": 0.20207512149259887,
+    "gender": "u",
+    "gender_p": 0.8649,
+    "minimal": false
+   },
    "i": 16
   },
   {
@@ -451,11 +513,21 @@
   },
   {
    "key": "e6947863a078a129",
+   "read_key": "81c6e95f0336d49f",
    "role": "user",
    "step": "qsar-emotions",
    "route": "none",
    "clarify": 0.08227036023988875,
-   "distress": 0.06175762491000861,
+   "reading": {
+    "meaning": 0.1895873123562089,
+    "advice": 0.5535293283791477,
+    "distress": 0.09343553864043982,
+    "refuses": 0.10517121949455661,
+    "move_on": 0.8399571643244403,
+    "gender": "u",
+    "gender_p": 0.7238,
+    "minimal": false
+   },
    "i": 19
   },
   {
@@ -503,11 +575,21 @@
   },
   {
    "key": "ca9d6a5ed9956ec0",
+   "read_key": "fa9b83bf10602014",
    "role": "user",
    "step": "qsar-attributions",
    "route": "none",
    "clarify": 0.1417068029057796,
-   "distress": 0.07751683812906232,
+   "reading": {
+    "meaning": 0.2646678280186902,
+    "advice": 0.3771315185032103,
+    "distress": 0.06100292596787473,
+    "refuses": 0.21609552926313488,
+    "move_on": 0.43659670435692755,
+    "gender": "u",
+    "gender_p": 0.7675,
+    "minimal": false
+   },
    "i": 22
   },
   {
@@ -571,11 +653,21 @@
   },
   {
    "key": "0d205bc449692dfe",
+   "read_key": "6c40533e3dc0afab",
    "role": "user",
    "step": "qsar-synthesis",
    "route": "none",
    "clarify": 0.3682778882808494,
-   "distress": 0.44881975183650485,
+   "reading": {
+    "meaning": 0.08736578252498467,
+    "advice": 0.13207730836003517,
+    "distress": 0.07608607181601364,
+    "refuses": 0.4060387768769259,
+    "move_on": 0.14760029183908285,
+    "gender": "u",
+    "gender_p": 0.6631,
+    "minimal": false
+   },
    "i": 25
   },
   {
@@ -623,11 +715,21 @@
   },
   {
    "key": "4104270054fa2393",
+   "read_key": "7fd3577521c09112",
    "role": "user",
    "step": "qsar-strategies",
    "route": "none",
    "clarify": 0.3138389771653456,
-   "distress": 0.4678265362449531,
+   "reading": {
+    "meaning": 0.11909282335918565,
+    "advice": 0.3033797810789369,
+    "distress": 0.018348532295827443,
+    "refuses": 0.07597137801447282,
+    "move_on": 0.5683816561698959,
+    "gender": "u",
+    "gender_p": 0.8636,
+    "minimal": false
+   },
    "i": 28
   },
   {
