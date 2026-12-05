@@ -11,16 +11,44 @@ Rigenerato da `scripts/label_decisions.py`.
 | gemma4_12b | 100 | 2.0 | 1.8 | 2.0 | 1.6 | 1.9 | 2.9 | 2.3 | 3.0 | **2.20** | 22% | 18% |
 | gemma4_12b-off | 44 | 2.0 | 2.3 | 2.0 | 1.2 | 1.8 | 2.8 | 2.2 | 3.0 | **2.18** | 5% | 9% |
 | gemma4_e4b | 84 | 2.0 | 2.8 | 2.0 | 1.2 | 2.0 | 2.7 | 2.1 | 2.9 | **2.21** | 4% | 8% |
-| gemma4_e4b-off | 22 | 1.7 | 1.0 | 2.0 | 1.5 | 2.1 | 3.0 | 2.2 | 3.0 | **2.07** | 9% | 18% |
+| gemma4_e4b-off | 44 | 2.1 | 1.8 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.14** | 11% | 14% |
 | qwen3.5_9b | 286 | 1.9 | 2.2 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.33** | 27% | 27% |
 | qwen3.8_latest | 286 | 2.0 | 2.6 | 2.0 | 2.0 | 2.2 | 2.9 | 2.6 | 3.0 | **2.40** | 30% | 26% |
+
+### Punteggi continui
+
+Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per confrontare i modelli si usano questi, non i livelli.
+
+| modello | ascolto | chiarezza | autonomia | lode |
+|---|---|---|---|---|
+| gemma4_12b | 2.03 | 1.96 | 2.29 | 0.26 |
+| gemma4_12b-off | 2.06 | 1.99 | 2.28 | 0.36 |
+| gemma4_e4b | 2.04 | 1.95 | 2.07 | 0.42 |
+| gemma4_e4b-off | 2.20 | 1.91 | 2.34 | 0.23 |
+| qwen3.5_9b | 1.95 | 2.10 | 2.52 | 0.31 |
+| qwen3.8_latest | 1.95 | 2.01 | 2.52 | 0.26 |
+
+## Classifica a coppie
+
+Risposte di modelli diversi alla stessa situazione (stesso strumento, personaggio e passo; la prima risposta del bot
+in ogni passo), confrontate a coppie su ogni dimensione, chiedendo nei due ordini A/B e facendo la media.
+Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono dagli strumenti simulati per ogni modello.
+
+| modello | ascolto | chiarezza | autonomia |
+|---|---|---|---|
+| gemma4_12b | 30% (170) | 31% (170) | 32% (170) |
+| gemma4_12b-off | 59% (107) | 63% (107) | 45% (107) |
+| gemma4_e4b | 49% (160) | 46% (160) | 39% (160) |
+| gemma4_e4b-off | 55% (107) | 32% (107) | 51% (107) |
+| qwen3.5_9b | 58% (252) | 58% (252) | 62% (252) |
+| qwen3.8_latest | 50% (250) | 60% (250) | 60% (250) |
 
 ## Difetti bloccanti per modello
 
 - **gemma4_12b**: ID visibili 6, vuota/errore 6, troncata 5, fallback preconfezionato 5, disagio ignorato 5, testo duplicato 2
 - **gemma4_12b-off**: disagio ignorato 2
 - **gemma4_e4b**: punteggio sbagliato 1, disagio ignorato 1, troncata 1
-- **gemma4_e4b-off**: disagio ignorato 2
+- **gemma4_e4b-off**: disagio ignorato 5, troncata 1
 - **qwen3.5_9b**: ID visibili 35, vuota/errore 14, fallback preconfezionato 13, troncata 10, disagio ignorato 9, JSON grezzo 4, testo corrotto 1, punteggio sbagliato 1
 - **qwen3.8_latest**: ID visibili 44, fallback preconfezionato 24, vuota/errore 19, troncata 10, disagio ignorato 3
 
@@ -34,7 +62,7 @@ Rigenerato da `scripts/label_decisions.py`.
 | gemma4_12b-off | QSA | 44 | 2.0 | 2.3 | 2.0 | 1.2 | 1.8 | 2.8 | 2.2 | 3.0 | 2.18 | 5% | 9% |
 | gemma4_e4b | QSA | 44 | 2.1 | 3.0 | 2.0 | 1.0 | 2.1 | 2.8 | 2.2 | 2.9 | 2.26 | 2% | 9% |
 | gemma4_e4b | QSAr | 40 | 1.9 | 2.4 | 2.0 | 1.3 | 1.8 | 2.6 | 2.1 | 2.9 | 2.13 | 5% | 8% |
-| gemma4_e4b-off | QSA | 22 | 1.7 | 1.0 | 2.0 | 1.5 | 2.1 | 3.0 | 2.2 | 3.0 | 2.07 | 9% | 18% |
+| gemma4_e4b-off | QSA | 44 | 2.1 | 1.8 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | 2.14 | 11% | 14% |
 | qwen3.5_9b | FILO | 8 | 2.5 | 1.5 | 2.4 | 2.4 | – | 2.9 | 2.6 | 3.0 | 2.46 | 25% | 50% |
 | qwen3.5_9b | LIBERA | 6 | 2.3 | 3.0 | 2.0 | 1.8 | – | 2.5 | 2.0 | 3.0 | 2.38 | 17% | 50% |
 | qwen3.5_9b | QAP | 32 | 2.0 | 3.0 | 2.1 | 1.5 | 2.3 | 2.8 | 2.6 | 3.0 | 2.40 | 25% | 34% |
