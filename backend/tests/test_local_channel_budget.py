@@ -119,6 +119,20 @@ def test_large_channel_envelope_matches_the_reviewed_snapshot(db, name):
     assert snapshot.read_text(encoding="utf-8") == text, "UPDATE_CONTRACT_SNAPSHOTS=1 after reviewing the change"
 
 
+@pytest.mark.parametrize("name", sorted(SNAPSHOT_CASES))
+def test_local_channel_envelope_matches_the_reviewed_snapshot(db, name):
+    # Forme compatte del contratto (#1134): cambiano solo con la pagina di revisione.
+    instrument, phase, follow_up = SNAPSHOT_CASES[name]
+    turn, data = _prepare(db, instrument, phase, follow_up=follow_up)
+    system, message, _, _ = fit_context(turn.system_prompt_final, turn.full_message, turn.history + HISTORY,
+                                        LOCAL, turn.max_tokens or 1500, context_data=data)
+    snapshot = SNAPSHOT_DIR / f"locale-{name}.txt"
+    text = system + "\n\n=== MESSAGE ===\n" + message + "\n"
+    if os.environ.get("UPDATE_CONTRACT_SNAPSHOTS"):
+        snapshot.write_text(text, encoding="utf-8")
+    assert snapshot.read_text(encoding="utf-8") == text, "UPDATE_CONTRACT_SNAPSHOTS=1 after reviewing the change"
+
+
 def _contract_tokens(system):
     """Contract blocks in the spec's unit (UTF-8 bytes / 4)."""
     parts = re.split(r"(?m)(?=^\[[A-Z][A-Z0-9 _-]*\])", system)

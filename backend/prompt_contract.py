@@ -33,7 +33,7 @@ FORMAT_RULE = (
 FORMAT = (FORMAT_RULE, "Format: [VISIBLE RESPONSE FORMAT], else prose; keep profile tables and the "
           "numbered IDEA plan; never list questions or options.")
 ONE_OPEN_QUESTION = "At most ONE open question per turn."
-ONE_QUESTION = (ONE_OPEN_QUESTION, "At most ONE question per turn.")
+ONE_QUESTION = (ONE_OPEN_QUESTION, "Max ~900 characters and ONE question per turn.")
 OPEN_PROMPTS = (
     "Questions across the interaction are open reflective prompts to help the person self-reflect and "
     "self-interrogate on their experience, choices and resources—never an interrogation, procedural "
@@ -69,7 +69,7 @@ WORKING_AGREEMENT = (
 NO_FORMULAS = (
     "Never use rhetorical 'it is not... but...' formulas (in any language, e.g. 'this is not a judgement "
     "but an opportunity', 'it does not measure your worth but...', 'it is not a grade but...').",
-    "No rhetorical 'it is not X but Y' formulas.",
+    "No 'not X but Y' formulas, proverbs, quotations, sayings, attributed anecdotes or compliments.",
 )
 NO_DISCLAIMERS = (
     "Never recite defensive or moralizing disclaimers (never say, in any language, 'without judgement', "
@@ -495,7 +495,8 @@ def turn_contract(*, language: str, questionnaire_type: str, phase: str | None,
         teaching = [EXPLAIN_AND_CHECK[c]]
     lines = [
         "[TURN CONTRACT]",
-        f"Current task: {questionnaire_type or 'counselor chat'}, {phase or 'free conversation'}. Response language: {language}.",
+        f"Current task: {questionnaire_type or 'counselor chat'}, {phase or 'free conversation'}. Response language: {language}."
+        + (" No English words." if compact and language.lower().startswith("it") else ""),
         " ".join([
             ("Answer the request directly (if it belongs to a later step, say so)."
              if compact else
@@ -556,8 +557,10 @@ def turn_contract(*, language: str, questionnaire_type: str, phase: str | None,
     if questionnaire_type == "IDEA":
         lines.append("IDEA follows the focused branch of its map. Use no [[AVANZA_STEP]] marker or fixed sequence. "
                      "Write visible text first, a recommendations block if required second, and the idea patch LAST. "
-                     "The visible length limit does not apply to private JSON. Preserve exact schema keys. "
-                     "At closure include an explicit ordered production plan grounded in the agreed map.")
+                     "The visible length limit does not apply to private JSON. Preserve exact schema keys."
+                     # Compatta: il piano di chiusura e' gia' nella riga precedente (spazio per #1134).
+                     + ("" if compact else
+                        " At closure include an explicit ordered production plan grounded in the agreed map."))
         lines.append('Use a fenced ```idea block with the existing patch schema, even when no skill is supplied. '
                      'Structural example only; replace labels with the person\'s evidence: '
                      '{"type":"idea-patch","title":"...","add_nodes":['
