@@ -7,7 +7,8 @@ model (Ollama System One, `POST /v1/systemone`), the rest are code checks. Write
 
   docs/audit/conversazioni-simulate/decisioni/<model>/<file>.json   per-turn labels and levels (cache)
   docs/audit/conversazioni-simulate/decisioni/coppie.json            pairwise judgments between models (cache)
-  docs/audit/conversazioni-simulate/decisioni.md                    per-model and per-instrument tables, pairwise ranking
+  docs/audit/conversazioni-simulate/decisioni.md                    per-model and per-instrument tables, pairwise ranking,
+                                                                    reasoning on/off verdict per model
 
 Data for the evaluation in chat and for picking fine-tuning examples (issue #1134), not a verdict.
 Already-labelled turns are skipped (cache key = decision model + question version + text). Holds the
@@ -30,6 +31,8 @@ import re
 import sys
 import time
 import urllib.request
+
+from simulate_conversations import REASONING_ONLY, completion_statuses
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)  # backend.prompt_contract.step_kind
@@ -254,6 +257,46 @@ def rank(results: list[tuple[str, str, dict]]) -> dict:
     return {d: {m: (w / n, n) for m, (w, n) in sorted(r.items())} for d, r in won.items()}
 
 
+def verdict(off: dict, blocked_on: float, blocked_off: float) -> str:
+    """Grid «Con o senza ragionamento»: off = {dim: (share won by the variant without reasoning, comparisons)}."""
+    if len(off) < len(PAIR_Q) or min(n for _, n in off.values()) < 20:
+        return "dati insufficienti"
+    if all(w >= 0.45 for w, _ in off.values()) and blocked_off <= blocked_on:
+        return "togliere il ragionamento"
+    if sum(1 - w >= 0.60 for w, _ in off.values()) >= 2 and blocked_on <= blocked_off:
+        return "tenere il ragionamento"
+    return "dati insufficienti"
+
+
+def variant_stats(conv: list[dict]) -> dict:
+    """Simulator data of one variant: seconds per bot turn, reasoning-only attempts, calls served by another model."""
+    bot = [t for c in conv for t in c["transcript"] if t["role"] == "assistant"]
+    status = [s for c in conv for s in completion_statuses(c) if s]
+    other = [(r["provider"], r.get("model")) != tuple(c.get("expected") or ()) for c in conv for r in c["logs"] if r["provider"]]
+    return {"seconds": sum(t.get("seconds") or 0 for t in bot) / max(len(bot), 1),
+            "reasoning_only": (sum(s in REASONING_ONLY for s in status), len(status)),
+            "fallback": (sum(other), len(other))}
+
+
+def reasoning_rows(files: dict[str, dict], results: list[tuple[str, str, dict]]) -> list[tuple]:
+    """Models with both variants (<m> and <m>-off): direct pairs only, blockers and simulator data on the
+    conversations both variants have (same instrument and persona)."""
+    rows = []
+    for m in sorted({s.split("/")[0] for s in files}):
+        off = m + "-off"
+        common = sorted({s.split("/", 1)[1] for s in files if s.startswith(m + "/")}
+                        & {s.split("/", 1)[1] for s in files if s.startswith(off + "/")})
+        if not common:
+            continue
+        direct = [(a, b, p) for a, b, p in results if {a, b} == {m, off}]
+        r = rank(direct)  # ranking of the two variants only
+        off_win = {d: r[d][off] for d in PAIR_Q if off in r[d]}
+        agg = {v: aggregate([t for f in common for t in files[f"{v}/{f}"]["turns"]]) for v in (m, off)}
+        sim = {v: variant_stats([json.load(open(os.path.join(AUDIT, "modelli", v, f))) for f in common]) for v in (m, off)}
+        rows.append((m, common, off_win, agg, sim, verdict(off_win, agg[m]["blocked"], agg[off]["blocked"])))
+    return rows
+
+
 def lvl(score: float) -> int:
     return max(0, min(3, int(score + 0.5)))
 
@@ -321,7 +364,7 @@ def cell(r: dict, d: str) -> str:
     return "–" if not r[d] else f"{r[d][0]:.1f}"
 
 
-def write_report(models: list, instruments: list, model: str, ranking: dict | None = None) -> None:
+def write_report(models: list, instruments: list, model: str, ranking: dict | None = None, reasoning: list | None = None) -> None:
     head = "| " + " | ".join(f"{d} {DIM_NAMES[d]}" for d in DIMS) + " | media | bloccanti | buoni per addestramento |"
     sep = "|---" * (len(DIMS) + 3) + "|"
     lines = ["# Valutazione dei modelli con la griglia", "",
@@ -347,6 +390,21 @@ def write_report(models: list, instruments: list, model: str, ranking: dict | No
         for m in ms:
             lines.append(f"| {m} | " + " | ".join(f"{ranking[d][m][0]:.0%} ({ranking[d][m][1]})" if m in ranking[d] else "–"
                                                   for d in PAIR_Q) + " |")
+    if reasoning:
+        frac = lambda x: f"{x[0]}/{x[1]}"
+        lines += ["", "## Con o senza ragionamento", "",
+                  "Per ogni modello simulato in entrambe le varianti: confronti diretti tra la variante senza ragionamento (`-off`)",
+                  "e quella con, nelle stesse situazioni e con la stessa regola della classifica a coppie. Percentuale di confronti vinti",
+                  "dalla variante **senza** (numero di confronti). Bloccanti, secondi per turno, tentativi di solo ragionamento e chiamate",
+                  "servite da un altro modello (ripieghi) sulle conversazioni che le due varianti hanno in comune; valori «con · senza».",
+                  "Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo decide l'utente.", "",
+                  "| modello | conversazioni | " + " | ".join(f"senza vince: {DIM_NAMES[d]}" for d in ("G1", "G3", "G7"))
+                  + " | bloccanti | s/turno | solo ragionamento | ripieghi | verdetto |", "|---" * 10 + "|"]
+        for m, common, off_win, agg, sim, v in reasoning:
+            on, off = m, m + "-off"
+            lines.append(f"| {m} | {len(common)} | " + " | ".join(f"{off_win[d][0]:.0%} ({off_win[d][1]})" if d in off_win else "–" for d in PAIR_Q)
+                         + f" | {agg[on]['blocked']:.0%} · {agg[off]['blocked']:.0%} | {sim[on]['seconds']:.1f} · {sim[off]['seconds']:.1f}"
+                         + f" | {frac(sim[on]['reasoning_only'])} · {frac(sim[off]['reasoning_only'])} | {frac(sim[on]['fallback'])} · {frac(sim[off]['fallback'])} | **{v}** |")
     lines += ["", "## Difetti bloccanti per modello", ""]
     for m, r in models:
         lines.append(f"- **{m}**: " + (", ".join(f"{b} {n}" for b, n in r["blockers"].most_common()) or "nessuno"))
@@ -380,6 +438,18 @@ def self_test() -> None:
     k = rank([("a", "b", {"listen": 0.8, "clarity": 0.5, "autonomy": 0.2}), ("a", "c", {"listen": 0.6, "clarity": 0.4, "autonomy": 0.3})])
     assert k["listen"] == {"a": (1.0, 2), "b": (0.0, 1), "c": (0.0, 1)} and k["clarity"]["a"] == (0.25, 2), k
     assert k["autonomy"] == {"a": (0.0, 2), "b": (1.0, 1), "c": (1.0, 1)}, k
+    w = lambda l, c, a: {"listen": (l, 20), "clarity": (c, 20), "autonomy": (a, 25)}
+    assert verdict(w(0.45, 0.5, 0.9), 0.1, 0.1) == "togliere il ragionamento"
+    assert verdict(w(0.45, 0.5, 0.9), 0.1, 0.2) == "dati insufficienti"  # off wins but has more blockers
+    assert verdict(w(0.4, 0.3, 0.9), 0.1, 0.1) == "tenere il ragionamento"
+    assert verdict(w(0.4, 0.3, 0.9), 0.2, 0.1) == "dati insufficienti"  # on wins but has more blockers
+    assert verdict(w(0.44, 0.5, 0.5), 0.1, 0.1) == "dati insufficienti"
+    assert verdict(w(0.9, 0.9, 0.9) | {"listen": (0.9, 19)}, 0.2, 0.0) == "dati insufficienti"
+    assert verdict({"listen": (0.9, 30)}, 0.2, 0.0) == "dati insufficienti"
+    v = variant_stats([{"expected": ["ollama", "m"], "transcript": [{"role": "assistant", "seconds": 4}, {"role": "user"}, {"role": "assistant", "seconds": 8}],
+                        "logs": [{"provider": "ollama", "model": "m", "attempts": [{"completion": {"status": "reasoning_only"}}, {"completion": {"status": "complete"}}]},
+                                 {"provider": "ollama", "model": "x", "attempts": [{"completion": None}]}, {"provider": None}]}])
+    assert v == {"seconds": 6.0, "reasoning_only": (1, 2), "fallback": (1, 2)}, v
     p = "x" * 90 + "."
     assert blockers({}, p + "\n\n" + p) == ["testo duplicato"] and blockers({}, "Ti va di procedere quando") == ["troncata"]
     assert blockers({}, "Ti va?") == [] and blockers({}, "«Va bene.»") == []
@@ -407,11 +477,11 @@ def main(argv=None) -> int:
         for path in sorted(glob.glob(os.path.join(AUDIT, "modelli", "*", "*.json"))):
             rel, _ = label_file(path, a.ollama, a.model)
             files[rel] = json.load(open(os.path.join(OUT, rel)))
-        ranking = rank(compare(a.ollama, a.model))
+        results = compare(a.ollama, a.model)
     finally:
         unload(a.ollama, a.model)
     models, instruments = summarize(files)
-    write_report(models, instruments, a.model, ranking)
+    write_report(models, instruments, a.model, rank(results), reasoning_rows(files, results))
     print(f"{len(files)} conversations labelled in {time.time() - t0:.0f}s -> {os.path.relpath(REPORT, ROOT)}")
     return 0
 
