@@ -7,10 +7,11 @@
 #      (students first) or if Ollama has a model loaded that is not ours;
 #   3. takes the next pending block of docs/audit/conversazioni-simulate/queue.json;
 #   4. starts the dev backend if needed (scripts/dev-convsim-backend.sh, test DB only);
-#   5. for a model block, swaps the model of Luz's preset (17) in the TEST DB, restored on exit;
+#   5. for a model block, swaps the model of Luz's preset (17) in the TEST DB and, for a block with
+#      "reasoning": "off", turns its disable_thinking on; both restored on exit;
 #   6. runs the block with a 45-minute timeout (the simulator resumes what is already saved);
-#   7. early discard: from the model's GATE_MIN_BLOCKS-th finished block on, if its aggregated
-#      checks break a threshold below, its remaining blocks become "skipped" with the reason;
+#   7. early discard, per model + reasoning variant: from its GATE_MIN_BLOCKS-th finished block on,
+#      if its aggregated checks break a threshold below, its remaining blocks become "skipped";
 #   8. regenerates docs/audit/conversazioni-simulate.md, commits the new files of
 #      docs/audit/conversazioni-simulate/ (explicit path, no push) and stops what it started.
 # Log: .convsim/scheduled.log. Never touches production data.
@@ -39,7 +40,7 @@ exec 9>"$ROOT/.convsim/scheduled.lock"
 flock -n 9 || { log "skip: another run holds the lock"; exit 0; }
 export ENV_FILE="${ENV_FILE:-$HOME/counselorbot-sbs/.env}"  # read here and by dev-convsim-backend.sh
 set -a; source "$ENV_FILE"; set +a
-TESTDB=counselorbot_convsim_test PRESET=17 ORIGINAL_MODEL=qwen4:latest CONTAINER=counselorbot-convsim-backend
+TESTDB=counselorbot_convsim_test PRESET=17 ORIGINAL_MODEL=qwen4:latest CONTAINER=counselorbot-convsim-backend  # preset 17: disable_thinking false
 psql_q() { docker exec -i counselorbot_postgres psql -U "$POSTGRES_USER" -d "$1" -qAt -c "$2"; }
 
 pgrep -f "$GRAPHIFY_DIR/[^ ]*\.(sh|py)" >/dev/null && { log "skip: graphify-cron is running"; exit 0; }
@@ -66,9 +67,9 @@ set_status() {
     "$Q" >"$tmp" && mv "$tmp" "$Q"
 }
 
-started=0 model=$(jq -r '.model // empty' <<<"$block")
+started=0 model=$(jq -r '.model // empty' <<<"$block") reasoning=$(jq -r '.reasoning // "on"' <<<"$block")
 cleanup() {
-  [ -n "$model" ] && psql_q "$TESTDB" "UPDATE model_presets SET model = '$ORIGINAL_MODEL' WHERE id = $PRESET" >/dev/null
+  [ -n "$model" ] && psql_q "$TESTDB" "UPDATE model_presets SET model = '$ORIGINAL_MODEL', disable_thinking = false WHERE id = $PRESET" >/dev/null
   [ "$started" = 1 ] && docker stop "$CONTAINER" >/dev/null && log "dev backend stopped"
 }
 trap cleanup EXIT
@@ -84,13 +85,13 @@ if ! docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
 fi
 
 if [ -n "$model" ]; then
-  psql_q "$TESTDB" "UPDATE model_presets SET model = '$model' WHERE id = $PRESET" >/dev/null
-  export CONVSIM_LOCAL_MODEL="$model"
+  psql_q "$TESTDB" "UPDATE model_presets SET model = '$model', disable_thinking = $([ "$reasoning" = off ] && echo true || echo false) WHERE id = $PRESET" >/dev/null
+  export CONVSIM_LOCAL_MODEL="$model" CONVSIM_REASONING="$reasoning"
 fi
 mapfile -t args < <(jq -r '.args[]' <<<"$block")
 out="$AUDIT/$(jq -r .out <<<"$block")"
 set_status running ""
-log "block $id: ${args[*]} -> $out"
+log "block $id (reasoning $reasoning): ${args[*]} -> $out"
 timeout 45m python3 -u "$ROOT/scripts/simulate_conversations.py" "${args[@]}" --out "$out" >/dev/null
 rc=$?
 attempts=$(jq -r --arg id "$id" '.blocks[] | select(.id == $id) | .attempts' "$Q")
@@ -102,16 +103,17 @@ esac
 log "block $id exit $rc"
 
 if [ -n "$model" ]; then
-  finished=$(jq --arg m "$model" '[.blocks[] | select(.model == $m and .status == "done")] | length' "$Q")
+  variant='select(.model == $m and (.reasoning // "on") == $r)'  # $out holds only this model + variant
+  finished=$(jq --arg m "$model" --arg r "$reasoning" "[.blocks[] | $variant | select(.status == \"done\")] | length" "$Q")
   if [ "$finished" -ge "$GATE_MIN_BLOCKS" ]; then
     why=$(python3 "$ROOT/scripts/simulate_conversations.py" --gate "$out" \
       --thresholds "$MAX_BAD_TURNS" "$MAX_FALLBACK" "$MAX_GARBLED" "$MAX_AVG_CHARS" "$MAX_AVG_SECONDS")
     if [ -n "$why" ]; then
       tmp=$(mktemp)
-      jq --arg m "$model" --arg note "scarto precoce dopo $finished blocchi: $why" --arg t "$(date -Is)" \
-        '(.blocks[] | select(.model == $m and .status == "pending")) |= (.status = "skipped" | .note = $note | .updated = $t)' \
+      jq --arg m "$model" --arg r "$reasoning" --arg note "scarto precoce dopo $finished blocchi: $why" --arg t "$(date -Is)" \
+        "(.blocks[] | $variant | select(.status == \"pending\")) |= (.status = \"skipped\" | .note = \$note | .updated = \$t)" \
         "$Q" >"$tmp" && mv "$tmp" "$Q"
-      log "model $model discarded: $why"
+      log "model $model reasoning $reasoning discarded: $why"
     fi
   fi
 fi

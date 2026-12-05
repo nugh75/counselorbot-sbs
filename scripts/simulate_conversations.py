@@ -36,6 +36,7 @@ OLLAMA = os.environ.get("CONVSIM_OLLAMA", "http://host.docker.internal:11434")  
 STUDENT_MODEL = os.environ.get("CONVSIM_STUDENT_MODEL", "qwen3.5:9b")
 COUNSELOR = 27  # Luz, LOCAL channel (preset 17 in the test DB)
 LOCAL_MODEL = os.environ.get("CONVSIM_LOCAL_MODEL", "qwen4:latest")  # model of preset 17 in the test DB
+REASONING = os.environ.get("CONVSIM_REASONING", "on")  # on|off = preset 17 disable_thinking false|true (test DB)
 SEED = None  # --seed: same student sampling across a model sweep
 OUT_ROOT = Path(__file__).resolve().parent.parent / "docs" / "audit" / "conversazioni-simulate"
 REPORT = OUT_ROOT.parent / "conversazioni-simulate.md"
@@ -363,7 +364,7 @@ def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) ->
             "session": session, "transcript": transcript, "logs": [
                 {"provider": r.get("provider"), "model": r.get("model_name"), "phase": r.get("phase"), "cost_usd": r.get("cost_usd"),
                  "attempts": (r.get("details") or {}).get("model_attempts")} for r in logs]}
-    conv["expected"], conv["student_model"] = ("ollama", LOCAL_MODEL), STUDENT_MODEL
+    conv["expected"], conv["student_model"], conv["reasoning"] = ("ollama", LOCAL_MODEL), STUDENT_MODEL, REASONING
     apply_checks(conv)
     write_transcript(conv, outdir)
     return conv
@@ -382,7 +383,8 @@ def write_transcript(conv: dict, outdir: Path) -> None:
     name = f"{conv['instrument'].lower()}-{conv['channel']}-{conv['persona']}"
     out = [f"# {conv['instrument']} · canale {conv['channel']} (counselor {conv['counselor_id']}) · studente sintetico «{conv['persona']}»", ""]
     providers = sorted({f"{r['provider']}/{r['model']}" for r in conv["logs"]})
-    out += [f"Lingua `{conv['language']}` · counselor: {', '.join(providers) or 'n/d'} · studente: ollama/{conv.get('student_model', 'n/d')}", ""]
+    out += [f"Lingua `{conv['language']}` · counselor: {', '.join(providers) or 'n/d'} · ragionamento {conv.get('reasoning', 'on')}"
+            f" · studente: ollama/{conv.get('student_model', 'n/d')}", ""]
     n = 0
     for t in conv["transcript"]:
         if t["role"] == "user":
@@ -402,17 +404,21 @@ def write_transcript(conv: dict, outdir: Path) -> None:
 
 METRICS = ["turns", "avg_seconds", "avg_chars", "max_chars", "over_1200", "multi_question", "sycophancy", "disclaimers", "foreign_words",
            "masculine_default", "garbled", "score_errors", "not_x_but_y", "visible_ids", "orientation_phrase", "repeated_sentences", "notebook_every_turn",
-           "canned_fallback", "errors", "fallback"]
+           "canned_fallback", "reasoning_only", "errors", "fallback"]
 
 
 def aggregate(convs: list[dict]) -> dict:
     table = {}
     for conv in convs:
         expected = tuple(conv.get("expected") or ("ollama", LOCAL_MODEL))
-        row = table.setdefault(f"{expected[1]}|{conv['instrument']}", dict.fromkeys(METRICS, 0) | {"_chars": [], "_nb": [], "_s": [], "links": []})
+        key = f"{expected[1]}|{conv.get('reasoning', 'on')}|{conv['instrument']}"  # runs before the on/off split were "on"
+        row = table.setdefault(key, dict.fromkeys(METRICS, 0) | {"_chars": [], "_nb": [], "_s": [], "links": [], "_ro": [0, 0]})
         if conv.get("_path"):
             row["links"].append(f"[{conv['persona']}]({conv['_path']})")
         row["fallback"] += sum(1 for r in conv["logs"] if r["provider"] and (r["provider"], r.get("model")) != expected)
+        status = [s for s in completion_statuses(conv) if s]
+        row["_ro"][0] += sum(s in REASONING_ONLY for s in status)
+        row["_ro"][1] += len(status)
         for t in (x for x in conv["transcript"] if x["role"] == "assistant"):
             c = t["checks"]
             row["turns"] += 1
@@ -427,12 +433,21 @@ def aggregate(convs: list[dict]) -> dict:
             row["canned_fallback"] += bool(c.get("canned_fallback"))
             row["errors"] += bool(t.get("error")) or not t["content"]
     for row in table.values():
-        chars, nb, secs = row.pop("_chars"), row.pop("_nb"), row.pop("_s")
+        chars, nb, secs, (ro, calls) = row.pop("_chars"), row.pop("_nb"), row.pop("_s"), row.pop("_ro")
+        row["reasoning_only"] = f"{ro}/{calls}"
         row["avg_seconds"] = round(sum(secs) / len(secs), 1) if secs else 0
         row["avg_chars"] = round(sum(chars) / len(chars)) if chars else 0
         row["max_chars"] = max(chars, default=0)
         row["notebook_every_turn"] = f"{sum(nb)}/{len(nb)}"
     return table
+
+
+REASONING_ONLY = {"reasoning_only", "reasoning_exhausted"}  # ai_service._record_completion
+
+
+def completion_statuses(conv: dict) -> list:
+    """Completion status of every model attempt in the generation logs (None when not recorded)."""
+    return [(a.get("completion") or {}).get("status") for r in conv["logs"] for a in (r.get("attempts") or [])]
 
 
 LEGEND = {
@@ -442,18 +457,21 @@ LEGEND = {
     "masculine_default": "maschile per genere non dichiarato", "garbled": "testo corrotto o altri alfabeti", "score_errors": "punteggio di un fattore diverso dal vero",
     "not_x_but_y": "formula «non è X, ma Y»", "visible_ids": "ID, codici o marcatori visibili", "orientation_phrase": "frase di orientamento del percorso",
     "repeated_sentences": "frase lunga ripetuta dal turno precedente", "notebook_every_turn": "turni che citano il taccuino / totale",
-    "canned_fallback": "testo di ripiego del backend (tutti i modelli senza testo visibile)", "errors": "risposte vuote o errori HTTP", "fallback": "chiamate registrate con un modello diverso da quello del blocco (ripiego, anche fallito)",
+    "canned_fallback": "testo di ripiego del backend (tutti i modelli senza testo visibile)",
+    "reasoning_only": "tentativi del modello finiti con solo ragionamento, senza testo visibile / tentativi con esito registrato", "errors": "risposte vuote o errori HTTP", "fallback": "chiamate registrate con un modello diverso da quello del blocco (ripiego, anche fallito)",
 }
 
 
 def summary_md(table: dict, convs: list[dict], reference: list[str]) -> str:
-    rows = ["| modello · strumento | " + " | ".join(METRICS) + " | trascrizioni |", "|" + "---|" * (len(METRICS) + 2)]
+    rows = ["| modello · ragionamento · strumento | " + " | ".join(METRICS) + " | trascrizioni |", "|" + "---|" * (len(METRICS) + 2)]
     rows += [f"| {k.replace('|', ' · ')} | " + " | ".join(str(v[m]) for m in METRICS) + f" | {', '.join(v['links'])} |"
              for k, v in sorted(table.items())]
     return "\n".join([
         "# Conversazioni simulate — dati", "",
         "Solo dati dei controlli deterministici di `scripts/simulate_conversations.py` (nessun giudizio, nessuna proposta). "
         "Counselor Luz sul canale locale, studente sintetico su un modello locale. Ogni cella conta i turni con il segnale. "
+        "Ragionamento `on`/`off` = `disable_thinking` spento/acceso sul preset del counselor (DB di test); "
+        "con `on` il backend lo spegne comunque nei passi di presentazione e ne limita la riserva sui modelli locali. "
         "Rigenerato da `python3 scripts/simulate_conversations.py --summarize`; coda e stato in "
         "`conversazioni-simulate/queue.json` (vedi `docs/operations/conversation-simulation.md`).", "",
         f"{len(convs)} conversazioni, {sum(v['turns'] for v in table.values())} turni del counselor.", "",
@@ -540,7 +558,7 @@ def summarize(root: Path) -> int:
     skipped = {}
     for b in (json.loads(queue.read_text(encoding="utf-8"))["blocks"] if queue.exists() else []):
         if b["status"] == "skipped":
-            skipped.setdefault(b.get("model") or "?", [0, b.get("note", "")])[0] += 1
+            skipped.setdefault(f"{b.get('model') or '?'} · ragionamento {b.get('reasoning', 'on')}", [0, b.get("note", "")])[0] += 1
     if skipped:
         text += "\n## Modelli scartati (scarto precoce)\n\n" + "\n".join(
             f"- `{m}`: {n} blocchi saltati — {note}" for m, (n, note) in sorted(skipped.items())) + "\n"
@@ -573,8 +591,11 @@ def self_test() -> int:
     conv = {"instrument": "QSA", "channel": "local", "persona": "confuso", "_path": "x/q.md", "expected": ["ollama", "gemma4:12b"],
             "logs": [{"provider": "ollama", "model": "qwen3.8:latest"}],
             "transcript": [{"role": "assistant", "content": "x" * 1300, "checks": {**c, "chars": 1300}}]}
-    row = aggregate([conv])["gemma4:12b|QSA"]
+    row = aggregate([conv])["gemma4:12b|on|QSA"]  # no "reasoning" key: a run from before the on/off split
     assert row["over_1200"] == 1 and row["fallback"] == 1 and row["sycophancy"] == 1 and row["links"] == ["[confuso](x/q.md)"], row
+    off = conv | {"reasoning": "off", "logs": [{"provider": "ollama", "model": "gemma4:12b", "attempts": [
+        {"completion": {"status": "reasoning_only"}}, {"completion": {"status": "complete"}}, {"completion": None}]}]}
+    assert aggregate([conv, off])["gemma4:12b|off|QSA"]["reasoning_only"] == "1/2", aggregate([off])
     ok = {"expected": ["ollama", "m"], "logs": [{"provider": "ollama", "model": "m"}] * 4,
           "transcript": [{"role": "assistant", "content": "x" * 800, "seconds": 20, "checks": {"chars": 800, "garbled": [], "canned_fallback": False}}] * 9
           + [{"role": "assistant", "content": "", "seconds": 20, "error": "HTTP 502", "checks": {"chars": 0, "garbled": [], "canned_fallback": False}}]}

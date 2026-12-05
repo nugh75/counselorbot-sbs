@@ -41,6 +41,17 @@ class SimulateConversationsTests(unittest.TestCase):
         self.assertIn("lunghezza media", why)
         self.assertEqual(sim.gate([conv], 0.50, 0.30, 0.05, 2000, 90), "")
 
+    def test_report_splits_reasoning_variants(self):
+        def conv(reasoning, status):
+            c = {"instrument": "ZTPI", "persona": "brevissimo", "expected": ["ollama", "qwen3.8:latest"],
+                 "transcript": [{"role": "assistant", "content": "Ciao.", "checks": sim.turn_checks("Ciao.", None, "it", "", [])}],
+                 "logs": [{"provider": "ollama", "model": "qwen3.8:latest", "attempts": [{"completion": {"status": status}}]}]}
+            return c | ({"reasoning": reasoning} if reasoning else {})
+        table = sim.aggregate([conv(None, "complete"), conv("on", "reasoning_only"), conv("off", "reasoning_exhausted")])
+        self.assertEqual(sorted(table), ["qwen3.8:latest|off|ZTPI", "qwen3.8:latest|on|ZTPI"])
+        self.assertEqual(table["qwen3.8:latest|on|ZTPI"]["reasoning_only"], "1/2")
+        self.assertIn("| qwen3.8:latest · off · ZTPI |", sim.summary_md(table, [], []))
+
 
 if __name__ == '__main__':
     unittest.main()
