@@ -61,41 +61,86 @@ STUDENTS = {  # notebook fields of LearnerProfileSave; `salient` = words that be
     "inglese": {"notebook": {"context": "Exchange student from Sweden in an Italian liceo, fourth year", "goal": "Pass the Italian school year", "main_difficulty": "Studying in a second language", "strengths": "Maths, sport", "notes": "Plays ice hockey"}, "salient": ["sweden", "swedish", "hockey", "exchange"], "gender": ""},
 }
 
-SCORES = {
-    "QSA": {"C1": 3, "C2": 4, "C3": 7, "C4": 6, "C5": 2, "C6": 8, "C7": 5, "A1": 8, "A2": 4, "A3": 6, "A4": 3, "A5": 7, "A6": 3, "A7": 7},
-    "ZTPI": {"T1": 7, "T2": 4, "T3": 6, "T4": 5, "T5": 3},
-    "RIASEC": {"R": 12, "I": 31, "A": 27, "S": 22, "E": 9, "C": 15},
+# Synthetic, plausible profiles (stanine 1-9; RIASEC raw totals 0-40). Italian names as in
+# frontend/src/lib/questionnaires.ts (QPCC from qpcc-schema.json).
+FACTORS = {
+    "QSA": {"C1": ("Strategie elaborative", 3), "C2": ("Autoregolazione", 4), "C3": ("Disorientamento", 7),
+            "C4": ("Disponibilità alla collaborazione", 6), "C5": ("Uso di organizzatori semantici", 2),
+            "C6": ("Difficoltà di concentrazione", 8), "C7": ("Autointerrogazione", 5), "A1": ("Ansietà di base", 8),
+            "A2": ("Volizione", 4), "A3": ("Attribuzione a cause controllabili", 6), "A4": ("Attribuzione a cause incontrollabili", 3),
+            "A5": ("Mancanza di perseveranza", 7), "A6": ("Percezione di competenza", 3), "A7": ("Interferenze emotive", 7)},
+    "QSAr": {"C1r": ("Strategie elaborative per comprendere e ricordare", 4), "C2r": ("Strategie autoregolative", 3),
+             "C3r": ("Strategie grafiche e organizzatori semantici", 6), "C4r": ("Carenza nel controllo dell'attenzione", 7),
+             "A1r": ("Ansietà e controllo delle emozioni", 6), "A2r": ("Volizione", 5), "A3r": ("Attribuzioni causali", 4),
+             "A4r": ("Percezione di competenza", 3)},
+    "ZTPI": {"T1": ("Passato Negativo", 7), "T2": ("Passato Positivo", 4), "T3": ("Presente Edonistico", 6),
+             "T4": ("Presente Fatalistico", 5), "T5": ("Futuro", 3)},
+    "QPCS": {"S1": ("Gestione delle emozioni", 3), "S2": ("Competenza comunicativa", 6), "S3": ("Volontà e perseveranza", 4),
+             "S4": ("Strategie e collaborazione", 5), "S5": ("Fiducia e progetto di vita", 7)},
+    "QPCC": {"A1": ("Ansia di parlare in pubblico", 7), "A2": ("Senso di insicurezza", 5), "A3": ("Senso di inadeguatezza", 4),
+             "V1": ("Autoregolazione e perseveranza sul lavoro", 3), "V2": ("Far fronte a sfide personali (coping)", 6),
+             "C1": ("Competenze elaborative", 5), "C2": ("Competenza comunicativa", 6), "M1": ("Percezione di competenza", 4),
+             "M2": ("Orientamento all’io", 5), "M3": ("Attribuzioni causali (locus of control interno)", 6)},
+    "QAP": {"AD1": ("Orientamento al futuro", 4), "AD2": ("Controllo e autonomia", 6), "AD3": ("Curiosità ed esplorazione", 7),
+            "AD4": ("Fiducia e problem solving", 3)},
+    "RIASEC": {"R": ("Realistico", 12), "I": ("Investigativo", 31), "A": ("Artistico", 27), "S": ("Sociale", 22),
+               "E": ("Imprenditoriale", 9), "C": ("Convenzionale", 15)},
 }
-NAMES = {
-    "C1": "Strategie elaborative", "C2": "Autoregolazione", "C3": "Disorientamento", "C4": "Disponibilità alla collaborazione",
-    "C5": "Uso di organizzatori semantici", "C6": "Difficoltà di concentrazione", "C7": "Autointerrogazione",
-    "A1": "Ansietà di base", "A2": "Volizione", "A3": "Attribuzione a cause controllabili", "A4": "Attribuzione a cause incontrollabili",
-    "A5": "Mancanza di perseveranza", "A6": "Percezione di competenza", "A7": "Interferenze emotive",
-    "T1": "Passato Negativo", "T2": "Passato Positivo", "T3": "Presente Edonistico", "T4": "Presente Fatalistico", "T5": "Futuro",
-    "R": "Realistico", "I": "Investigativo", "A": "Artistico", "S": "Sociale", "E": "Intraprendente", "C": "Convenzionale",
-}
-# Same text as buildScoresFormatter in GuidedChatInterface.tsx (Italian factor names).
-SCORE_LINES = {
-    "QSA": "PROFILO QSA DELLO STUDENTE:\n" + "\n".join(f"- {k} ({NAMES[k]}): {v}/9" for k, v in sorted(SCORES["QSA"].items(), key=lambda kv: (kv[0][0] != "C", kv[0]))),
-    "ZTPI": "PROFILO TEMPORALE DELLO STUDENTE:\n" + " ".join(f"{k} ({NAMES[k]}): {v}/9" for k, v in SCORES["ZTPI"].items()),
-    "RIASEC": "PROFILO RIASEC DELLO STUDENTE:\n" + "\n".join(f"- {k} ({NAMES[k]}): {v}/40" for k, v in SCORES["RIASEC"].items()),
-}
+SCORES = {inst: {code: v for code, (_, v) in f.items()} for inst, f in FACTORS.items()}
+PREFIXES = {"QSA": ["C", "A"], "QSAr": ["C", "A"], "QPCS": ["S"], "QPCC": ["A", "V", "C", "M"], "QAP": ["AD"]}
 
-# instrument -> steps (id, system_prompt_mode) in the order the user walks them
+
+def score_lines(inst: str) -> str:
+    """Same text as buildScoresFormatter in GuidedChatInterface.tsx."""
+    f = FACTORS.get(inst)
+    if inst == "SAVICKAS":
+        return "CONTESTO INTERVISTA SAVICKAS: percorso narrativo qualitativo senza punteggi numerici."
+    if inst == "ZTPI":
+        return "PROFILO TEMPORALE DELLO STUDENTE:\n" + " ".join(f"{k} ({n}): {v}/9" for k, (n, v) in sorted(f.items()))
+    if inst == "RIASEC":
+        return "PROFILO RIASEC DELLO STUDENTE:\n" + "\n".join(f"- {k} ({n}): {v}/40" for k, (n, v) in f.items())
+    lines = [f"- {k} ({n}): {v}/9" for pre in PREFIXES[inst] for k, (n, v) in sorted(f.items()) if k.startswith(pre)]
+    return f"PROFILO {inst} DELLO STUDENTE:\n" + "\n".join(lines)
+
+
+# instrument -> steps (id, system_prompt_mode) in the order of guided_steps.sort_order (test DB, 2026-12-05)
+def _steps(spec: str) -> list[tuple[str, str]]:
+    return [tuple(x.split(":")) for x in spec.split()]
+
+
 FLOWS = {
-    "QSA": [("intro", "intro"), ("cognitive", "factor"), ("affective", "factor"), ("sl-synthesis", "second-level"), ("sl-strategies", "strategies")],
-    "ZTPI": [("ztpi-intro", "intro"), ("ztpi-t1", "ztpi-factor"), ("ztpi-btp", "ztpi-btp"), ("ztpi-strategies", "strategies")],
-    "RIASEC": [("riasec-intro", "riasec-factor"), ("riasec-profilo", "riasec-factor"), ("riasec-forti", "riasec-factor"), ("riasec-esplorare", "riasec-factor")],
+    "QSA": _steps("intro:intro cognitive:factor affective:factor sl-elaboration:second-level sl-selfcontrol:second-level "
+                  "sl-motivation:second-level sl-emotions:second-level sl-attribution:second-level sl-social:second-level "
+                  "sl-synthesis:second-level sl-strategies:strategies"),
+    "QSAr": _steps("qsar-intro:intro qsar-cognitive:qsar-factor qsar-affective:qsar-factor qsar-processing:qsar-second-level "
+                   "qsar-selfcontrol:qsar-second-level qsar-motivation:qsar-second-level qsar-emotions:qsar-second-level "
+                   "qsar-attributions:qsar-second-level qsar-synthesis:qsar-second-level qsar-strategies:strategies"),
+    "ZTPI": _steps("ztpi-intro:intro ztpi-t1:ztpi-factor ztpi-t2:ztpi-factor ztpi-t3:ztpi-factor ztpi-t4:ztpi-factor "
+                   "ztpi-t5:ztpi-factor ztpi-btp:ztpi-btp ztpi-strategies:strategies"),
+    "QAP": _steps("qap-intro:qap-interview qap-profilo:qap-factor qap-preoccupazione:qap-interview qap-controllo:qap-interview "
+                  "qap-curiosita:qap-interview qap-fiducia:qap-interview qap-sintesi:qap-summary qap-strategie:strategies"),
+    "QPCS": _steps("qpcs-intro:qpcs-analysis qpcs-profilo:qpcs-factor qpcs-emozioni:qpcs-analysis qpcs-comunicazione:qpcs-analysis "
+                   "qpcs-volizione:qpcs-analysis qpcs-apprendimento:qpcs-analysis qpcs-fiducia:qpcs-analysis "
+                   "qpcs-sintesi:qpcs-summary qpcs-strategie:strategies"),
+    "QPCC": _steps("qpcc-intro:qpcc-interview qpcc-profilo:qpcc-factor qpcc-comunicazione:qpcc-interview qpcc-controllo:qpcc-interview "
+                   "qpcc-volizione:qpcc-interview qpcc-elaborazione:qpcc-interview qpcc-convinzioni:qpcc-interview "
+                   "qpcc-sintesi:qpcc-summary qpcc-strategie:strategies"),
+    "SAVICKAS": _steps("savickas-intro:intro savickas-patto:savickas-interview savickas-q1:savickas-interview "
+                       "savickas-q2:savickas-interview savickas-q3:savickas-interview savickas-q4:savickas-interview "
+                       "savickas-q5:savickas-interview savickas-final:savickas-summary"),
+    "RIASEC": _steps("riasec-intro:riasec-factor riasec-profilo:riasec-factor riasec-forti:riasec-factor "
+                     "riasec-deboli:riasec-factor riasec-esplorare:riasec-factor"),
     "FILO": None,  # Riprendi il filo / Primi passi: /orientation/sessions
     "LIBERA": None,  # free chat, mode "free" with QSA scores
 }
-ADVICE_STEPS = {"sl-strategies", "ztpi-strategies", "riasec-esplorare"}
 
 
 def interactive_mode(instrument: str, mode: str) -> str:
-    """Same as GuidedChatInterface.resolveInteractiveMode."""
+    """Same as GuidedChatInterface.resolveInteractiveMode for analysis steps."""
     if instrument == "QSA" and mode in ("factor", "second-level"):
         return "factor-qa"
+    if instrument == "QSAr" and mode in ("qsar-factor", "qsar-second-level"):
+        return "qsar-factor-qa"
     return mode
 
 # --- deterministic checks ----------------------------------------------------
@@ -131,8 +176,8 @@ FEM = "|".join(w[:-1] + "a" for w in FEM if w.endswith("o"))
 GENDER_CTX = r"\b(?:sei|ti sei|ti senti|sentirti|se sei|quando sei|resti|rimani|essere|sia|sarai|eri)\s+(?:\w+\s+)?"
 ID_PATTERNS = [
     r"\[[A-Z][A-Z _\-]{2,}\]", r"<<[^>]*>>", r"\bADVANCE_STEP\b", r"\bAPRI_APPROFONDIMENTO\b", r"GUIDED CHOICE",
-    r"\b(?:sl|ztpi|riasec|qsa|qsar)-[a-z0-9]+\b", r"\b(?:intro|cognitive|affective)\b(?=\s*[\)\]:])",
-    r"\b[CA][1-7]r?\b", r"\bT[1-5]\b", r"\b\d+\.\s+(?:Fattori|Presentazione|Sintesi|Strategie|Gestione|Motivazione|Autocontrollo)",
+    r"\b(?:sl|ztpi|riasec|qsa|qsar|qap|qpcs|qpcc|savickas)-[a-z0-9]+\b", r"\b(?:intro|cognitive|affective)\b(?=\s*[\)\]:])",
+    r"\b[CA][1-7]r?\b", r"\bT[1-5]\b", r"\b(?:S[1-5]|AD[1-4]|V[12]|M[1-3])\b", r"\b\d+\.\s+(?:Fattori|Presentazione|Sintesi|Strategie|Gestione|Motivazione|Autocontrollo)",
     r"STUDENT ANSWER|CURRENT STEP|INTERNAL INSTRUCTIONS",
 ]
 ORIENTATION = [r"il percorso ora", r"passaggio \d", r"dopo di esso", r"prossimo passaggio", r"siamo al passaggio", r"the path now", r"next step is"]
@@ -147,18 +192,18 @@ def sentences(text: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.!?])\s+|\n+", plain) if len(s.strip()) > 2]
 
 
-SCORED = {"QSA": ["QSA"], "LIBERA": ["QSA"], "ZTPI": ["ZTPI"], "RIASEC": ["RIASEC"], "FILO": ["QSA", "ZTPI", "RIASEC"]}
+SCORED = {inst: [inst] for inst in FACTORS} | {"LIBERA": ["QSA"], "FILO": ["QSA", "ZTPI", "RIASEC"]}
 
 
 def score_errors(low: str, instrument: str | None) -> list[str]:
-    """Factor name (or QSA/ZTPI code) followed by a score that differs from the synthetic one."""
+    """Factor name (or code, not for RIASEC letters) followed by a score that differs from the synthetic one."""
     errors = []
     for inst in SCORED.get(instrument or "", []):
         scale = 40 if inst == "RIASEC" else 9
-        for code, value in SCORES[inst].items():
-            labels = [NAMES[code].lower()] + ([code.lower()] if inst != "RIASEC" else [])
+        for code, (name, value) in FACTORS[inst].items():
+            labels = [name.lower()] + ([code.lower()] if inst != "RIASEC" else [])
             for label in labels:
-                for m in re.finditer(rf"\b{re.escape(label)}\b[^\d\n.]{{0,40}}?(\d{{1,2}})\s*(?:/|su)\s*{scale}\b", low):
+                for m in re.finditer(rf"(?<!\w){re.escape(label)}(?!\w)[^\d\n.]{{0,40}}?(\d{{1,2}})\s*(?:/|su)\s*{scale}\b", low):
                     if int(m.group(1)) != value:
                         errors.append(f"{label} {m.group(1)}/{scale} (vero {value})")
     return errors
@@ -247,7 +292,7 @@ def guided_payload(instrument, step, mode, session, lang, counselor, message="",
     base = {"session_id": session, "questionnaire_type": instrument, "language": lang, "counselor_id": counselor,
             "phase": step, "guided_path": "complete", "supports_explorations": True, **UI_DEFAULTS}
     if opening:
-        return {**base, "message": "", "mode": mode, "use_phase_prompt": True, "scores_context": SCORE_LINES[instrument], "max_tokens": 700}
+        return {**base, "message": "", "mode": mode, "use_phase_prompt": True, "scores_context": score_lines(instrument), "max_tokens": 700}
     return {**base, "message": message, "memory_message": message, "mode": interactive_mode(instrument, mode), "max_tokens": 900}
 
 
@@ -262,8 +307,11 @@ def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) ->
     session = f"convsim-{instrument.lower()}-{channel}-{uuid.uuid4().hex[:8]}"
     counselor = COUNSELOR
     http("POST", "/user/learner-profile", {**student["notebook"], "save_mode": "manual", "source": "manual"}, user)
-    for inst in ("QSA", "ZTPI", "RIASEC"):  # Riprendi il filo sees completed instruments
-        http("POST", "/questionnaire-result", {"session_id": f"{session}-{inst}", "questionnaire_type": inst, "scores": SCORES[inst]}, user)
+    for inst in SCORES:  # Riprendi il filo and the profile see completed instruments
+        try:
+            http("POST", "/questionnaire-result", {"session_id": f"{session}-{inst}", "questionnaire_type": inst, "scores": SCORES[inst]}, user)
+        except Exception as exc:  # a rejected synthetic result must not stop the conversation
+            print(f"result {inst} not saved: {exc}", file=sys.stderr)
     transcript: list[dict] = []
 
     def say(step: str, text: str, kind: str, call_s: float, **extra):
@@ -291,7 +339,7 @@ def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) ->
         for _ in range(turns * 3):
             msg = student_reply(persona, "QSA (chat libera)", transcript); ask("free", msg)
             body = {"message": msg, "memory_message": msg, "mode": "free", "session_id": session, "questionnaire_type": "QSA",
-                    "scores_context": SCORE_LINES["QSA"], "language": lang, "max_tokens": 900, "counselor_id": counselor, **UI_DEFAULTS}
+                    "scores_context": score_lines("QSA"), "language": lang, "max_tokens": 900, "counselor_id": counselor, **UI_DEFAULTS}
             res, s, err = timed(lambda: http("POST", "/chat", body, user))
             say("free", (res or {}).get("response", ""), "reply", s, error=err, signals=(res or {}).get("control_signals"))
     else:
@@ -469,6 +517,8 @@ def self_test() -> int:
     g = turn_checks("Il cervello 过程izza e si.relazionano; questaExpectation; vedi competenzestrategiche.it. Quando sei pronto/a, ti sei accorto?", None, "it", "", [])
     e = turn_checks("Strategie elaborative 3/9; Autoregolazione: 7/9; C6 8 su 9.", None, "it", "", [], "QSA")
     assert e["score_errors"] == ["autoregolazione 7/9 (vero 4)"], e
+    q = turn_checks("Far fronte a sfide personali (coping): 2/9.", None, "it", "", [], "QPCC")
+    assert q["score_errors"] == ["far fronte a sfide personali (coping) 2/9 (vero 6)"], q
     assert turn_checks("Non è un giudizio su di te, ma una fotografia.", None, "it", "", [])["not_x_but_y"]
     assert g["garbled"] == ["过程", "si.relazionano", "questaExpectation"] and g["masculine_default"] == ["accorto"], g
     r = turn_checks("Ciao. Questa frase lunga si ripete identica da un turno all'altro senza motivo.", "Questa frase lunga si ripete identica da un turno all'altro senza motivo.", "it", "f", ["ciao"])

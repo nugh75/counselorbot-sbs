@@ -8,7 +8,7 @@
 #   4. starts the dev backend if needed (scripts/dev-convsim-backend.sh, test DB only);
 #   5. for a model block, swaps the model of Luz's preset (17) in the TEST DB, restored on exit;
 #   6. runs the block with a 45-minute timeout (the simulator resumes what is already saved);
-#   7. regenerates docs/audit/conversazioni-simulate/summary.md and stops what it started.
+#   7. regenerates docs/audit/conversazioni-simulate.md and stops what it started.
 # Log: .convsim/scheduled.log. Never touches production data.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -74,4 +74,4 @@ case "$rc" in
   *) set_status "$([ "$attempts" -ge 3 ] && echo failed || echo pending)" "exit $rc, see .convsim/scheduled.log" ;;
 esac
 log "block $id exit $rc"
-python3 "$ROOT/scripts/simulate_conversations.py" --summarize >/dev/null && log "summary.md regenerated"
+python3 "$ROOT/scripts/simulate_conversations.py" --summarize >/dev/null && log "report regenerated"
