@@ -131,8 +131,10 @@ delle strategie con il decision model e regole compatte più strette. Lo script:
 - avvia il backend dev **da quel worktree** (`CONVSIM_BACKEND_SRC`), stessa porta 8002 e stesso DB `counselorbot_convsim_test`;
   se il backend dev gira già da un altro sorgente, salta il giro;
 - accende nel solo DB di test `decision_message_reading = true`, `decision_strategy_ranking = true`,
-  `decision_reading_model` e `decision_model = tev1:4b-q4_K_M` (`DM_MODEL` in cima allo script); all'uscita il trap
-  rimette `false`, `false` e `decision_model = d1`;
+  `decision_reading_model` e `decision_model = tev1:4b-q4_K_M` (`DM_MODEL` in cima allo script) e
+  `decision_timeout_seconds = 20` (`DM_TIMEOUT`); all'uscita il trap rimette `false`, `false`, `decision_model = d1` e 2 s.
+  Il timeout è più largo della produzione (2 s) perché sulla GPU studente, counselor e decision model si scambiano a
+  ogni turno e il decision model riparte a freddo (~10 s): con 2 s ogni lettura scadeva. La latenza resta registrata per turno;
 - scrive in `modelli/<modello>[-off]-lettura/`, così report, classifica a coppie, verdetto e lettore la trattano come
   variante a sé; ogni blocco ha il gemello senza lettura (stesso modello, variante di ragionamento, strumento e stile);
 - il simulatore salva per ogni chiamata `message_reading` e `strategy_selection` dei dettagli del turno, con

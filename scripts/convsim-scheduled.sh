@@ -35,6 +35,9 @@ STUDENT_MODEL="${CONVSIM_STUDENT_MODEL:-qwen3.5:9b}"
 BRANCH=chore/conversation-simulation
 LETTURA_SRC=/home/nugh75/orca/workspaces/counselorbot-sbs/local-message-reading  # PR #1137
 DM_MODEL=tev1:4b-q4_K_M  # decision model in generation for the "lettura" variant (reading and strategies)
+# ponytail: student, counselor and DM_MODEL swap on the GPU every turn, so the DM reloads cold (~10 s) and the
+# production timeout (2 s) would drop every reading; latency is still logged per turn (latency_ms).
+DM_TIMEOUT=20
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 AUDIT="$ROOT/docs/audit/conversazioni-simulate"
 Q="$AUDIT/queue.json"
@@ -78,11 +81,12 @@ started=0 model=$(jq -r '.model // empty' <<<"$block") reasoning=$(jq -r '.reaso
 src="$ROOT"; [ "$variant" = lettura ] && src="$LETTURA_SRC"
 dm_set() {  # decision model in generation, test DB only (rows seeded by the lettura backend at startup)
   psql_q "$TESTDB" "INSERT INTO configs (key, value) VALUES ('decision_message_reading', '$1'), ('decision_strategy_ranking', '$1'),
-    ('decision_reading_model', '$DM_MODEL'), ('decision_model', '$2') ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value" >/dev/null
+    ('decision_reading_model', '$DM_MODEL'), ('decision_model', '$2'), ('decision_timeout_seconds', '$3')
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value" >/dev/null
 }
 cleanup() {
   [ -n "$model" ] && psql_q "$TESTDB" "UPDATE model_presets SET model = '$ORIGINAL_MODEL', disable_thinking = false WHERE id = $PRESET" >/dev/null
-  [ "$variant" = lettura ] && dm_set false d1
+  [ "$variant" = lettura ] && dm_set false d1 2
   [ "$started" = 1 ] && docker stop "$CONTAINER" >/dev/null && log "dev backend stopped"
 }
 trap cleanup EXIT
@@ -105,7 +109,7 @@ if [ -n "$model" ]; then
   export CONVSIM_LOCAL_MODEL="$model" CONVSIM_REASONING="$reasoning"
 fi
 if [ "$variant" = lettura ]; then
-  dm_set true "$DM_MODEL"
+  dm_set true "$DM_MODEL" "$DM_TIMEOUT"
   export CONVSIM_VARIANT=lettura CONVSIM_DM_READING="$DM_MODEL" CONVSIM_DM_STRATEGY="$DM_MODEL"
 fi
 mapfile -t args < <(jq -r '.args[]' <<<"$block")
