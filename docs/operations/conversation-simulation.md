@@ -122,6 +122,47 @@ qwen3.5:9b (anche modello dello studente) resta solo `on`.
 Un blocco dura in media 7 minuti (massimo 15 con qwen3.8/qwen3.5; i modelli grandi sono più lenti).
 I commit restano locali: portarli sulla PR con `git push` quando servono.
 
+## Variante lettura (decision model in generazione)
+
+Decisione dell'utente del 2026-12-05. Un blocco con `"variant": "lettura"` prova il codice della PR bozza #1137
+(worktree `local-message-reading`, branch `feat/local-message-reading`): lettura del messaggio dello studente, scelta
+delle strategie con il decision model e regole compatte più strette. Lo script:
+
+- avvia il backend dev **da quel worktree** (`CONVSIM_BACKEND_SRC`), stessa porta 8002 e stesso DB `counselorbot_convsim_test`;
+  se il backend dev gira già da un altro sorgente, salta il giro;
+- accende nel solo DB di test `decision_message_reading = true`, `decision_strategy_ranking = true`,
+  `decision_reading_model` e `decision_model = tev1:4b-q4_K_M` (`DM_MODEL` in cima allo script); all'uscita il trap
+  rimette `false`, `false` e `decision_model = d1`;
+- scrive in `modelli/<modello>[-off]-lettura/`, così report, classifica a coppie, verdetto e lettore la trattano come
+  variante a sé; ogni blocco ha il gemello senza lettura (stesso modello, variante di ragionamento, strumento e stile);
+- il simulatore salva per ogni chiamata `message_reading` e `strategy_selection` dei dettagli del turno, con
+  `certified_strategy_ids`.
+
+In coda, dopo i blocchi degli stili: gemma4:12b senza ragionamento e qwen3.8:latest con ragionamento, QSA poi QPCS,
+tutti i 12 stili alternati. Un blocco singolo si lancia con `CONVSIM_BLOCK=<id> bash scripts/convsim-scheduled.sh`.
+
+## Decision model nei test
+
+Nei test i decision model (Ollama System One, `POST /v1/systemone`) hanno due ruoli diversi; girano tutti su Ollama
+locale, nessun dato esce dalla macchina.
+
+| Ruolo | Modelli | Quando | Effetto sulla chat |
+|---|---|---|---|
+| **in valutazione** | `d1` (3B) per le risposte del bot; `tev1:4b-q4_K_M` per i messaggi dello studente | dopo la chat, `scripts/label_decisions.py` | nessuno: danno solo etichette e livelli della griglia |
+| **in generazione** | `tev1:4b-q4_K_M` per la lettura del messaggio e per la scelta delle strategie | durante la chat, solo variante `lettura` | cambia il prompt (fino a 3 istruzioni brevi per turno) e l'ordine delle strategie certificate |
+
+Il lettore delle chat lo dichiara in testa a ogni chat (riga «decision model»: in generazione / in valutazione), sotto
+ogni turno del bot della variante lettura (lettura con probabilità, istruzioni aggiunte, strategie con metodo
+`decision|default` e latenza) e nella colonna «DM in gen.» dell'indice; `decisioni.md` marca le righe `-lettura`.
+
+Taratura del 2026-12-05 (dettagli nella [griglia](../audit/griglia-valutazione-conversazioni.md#taratura)): d1 su 30
+risposte del bot è affidabile per affermazioni inventate (100%), predica (97%), spiega un concetto (83%), disagio (80%);
+non come livello per chiarezza, ascolto e autonomia (40-53% esatto), che si confrontano con i punteggi continui
+(70-83% delle coppie ordinate come il giudizio umano) o a coppie (80-90%). tev1 su 40 messaggi dello studente:
+disagio e rifiuto 40/40, consigli e andare avanti 37/40, significato 36/40, genere 29/40 (usato solo con
+probabilità ≥ 0.8). Limiti: giudizio umano di un solo valutatore, campioni piccoli (30 e 40), coppie scelte tra i
+casi con almeno un livello di differenza; la taratura vale per la valutazione, non misura l'effetto della lettura in generazione.
+
 ## Etichette con un modello decisionale
 
 `scripts/label_decisions.py` fa domande tipizzate a un modello decisionale locale (Ollama System One, `POST /v1/systemone`, default `d1` di Liquid AI, 3B) su ogni turno delle conversazioni salvate:

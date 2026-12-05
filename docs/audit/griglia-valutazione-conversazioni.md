@@ -11,6 +11,10 @@ Chi misura cosa:
 - **tev1**: secondo modello decisionale (`tev1:4b-q4_K_M`, `--student-model`) per la lettura dei messaggi dello studente (taratura sotto);
 - **revisione**: giudizio umano in chat, su campione, per tarare d1.
 
+d1 e tev1 qui lavorano **in valutazione**: etichettano dopo la chat e non la cambiano. Nella variante `lettura` delle
+conversazioni simulate tev1 lavora anche **in generazione** (legge il messaggio e sceglie le strategie durante la chat):
+vedi «Decision model nei test» in `docs/operations/conversation-simulation.md`.
+
 ## Dimensioni
 
 ### G1 Ascolto — *d1, solo risposte a un messaggio dello studente*
