@@ -127,6 +127,34 @@ def render(rel: str, conv: dict, dec: dict | None, block: dict | None) -> tuple[
     return "\n".join(out), {"turns": bot, "agg": agg}
 
 
+def index_row(rel: str, conv: dict, dec: dict | None, info: dict) -> tuple:
+    """One index line: (sort key, markdown row)."""
+    exp = conv.get("expected") or ["", "?"]
+    model = "/".join(exp[1:]) or "?"
+    bots = [t for t in conv["transcript"] if t["role"] == "assistant"]
+    secs = [t["seconds"] for t in bots if t.get("seconds")]
+    chars = [len(t.get("content") or "") for t in bots if (t.get("content") or "").strip()]
+    served_models = logs_by_turn(conv)
+    fallbacks = sum(1 for r in served_models.values() if r.get("model") and r.get("model") != exp[-1])
+    labs = (dec or {}).get("turns", [])
+    blab = [t for t in labs if t["role"] == "assistant" and "clarity" in t]
+    def mean(k):
+        v = [t[k] for t in blab if k in t]
+        return f"{sum(v) / len(v):.1f}" if v else "–"
+    praise = sum(1 for t in blab if t.get("praise", 0) >= 1.5)
+    distress = sum(1 for t in labs if t["role"] == "user" and (t.get("reading") or {}).get("distress", 0) >= 0.5)
+    ignored = sum(1 for t in labs if "disagio ignorato" in (t.get("blockers") or []))
+    a = info["agg"]
+    top = ", ".join(f"{b} {n}" for b, n in a["blockers"].most_common(2)) if a and a.get("blockers") else ""
+    blocked = (f"{a['blocked']:.0%}" + (f" ({top})" if top else "")) if a else "–"
+    overall = f"{a['overall']:.2f}" if a and a["overall"] is not None else "–"
+    avg = lambda xs, f: f.format(sum(xs) / len(xs)) if xs else "–"
+    row = (f"| {conv['instrument']} | {conv.get('persona')} | {model} | {conv.get('reasoning') or 'on'} | {info['turns']} | {overall} "
+           f"| {mean('listen')} | {mean('clarity')} | {mean('autonomy')} | {praise} | {avg(secs, '{:.0f}')} | {avg(chars, '{:.0f}')} "
+           f"| {fallbacks} | {distress} · {ignored} | {blocked} | [leggi]({rel[:-5]}.md) |")
+    return (conv["instrument"], conv.get("persona") or "", model, conv.get("reasoning") or "on"), row
+
+
 def main() -> int:
     q, rows = blocks(), []
     for path in sorted(glob.glob(os.path.join(AUDIT, "modelli", "*", "*.json"))):
@@ -139,18 +167,20 @@ def main() -> int:
         md = os.path.join(CHAT, rel[:-5] + ".md")
         os.makedirs(os.path.dirname(md), exist_ok=True)
         open(md, "w").write(text + "\n")
-        a = info["agg"]
-        mean = f"{a['overall']:.2f}" if a and a["overall"] is not None else "–"
-        blocked = f"{a['blocked']:.0%}" if a else "–"
-        rows.append(f"| {'/'.join((conv.get('expected') or ['', '?'])[1:])} | {conv.get('reasoning') or 'on'} | {conv['instrument']} | {conv.get('persona')} "
-                    f"| {info['turns']} | {mean} | {blocked} | [leggi]({rel[:-5]}.md) |")
+        rows.append(index_row(rel, conv, dec, info))
+    rows.sort(key=lambda r: r[0])
     index = ["# Chat di prova", "",
              "Tutte le conversazioni simulate, turno per turno, con i dati di ogni turno e le etichette (bot e studente).",
              "Generato da `scripts/render_conversations.py`; come si fanno: `docs/operations/conversation-simulation.md`;",
-             "riepilogo per modello: [decisioni.md](../decisioni.md). Media = media dei livelli della griglia (0-3);",
-             "bloccanti = quota di turni del bot con almeno un difetto bloccante.", "",
+             "riepilogo per modello: [decisioni.md](../decisioni.md).", "",
+             "Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno vicini. Colonne:",
+             "**media** = media dei livelli della griglia (0-3); **ascolto / chiarezza / autonomia** = punteggi continui medi di d1 (0-3);",
+             "**lode** = risposte con lode netta; **sec** e **car.** = medie per risposta del bot; **ripieghi** = risposte servite da un modello diverso;",
+             "**disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,",
+             "seguita dai difetti più frequenti.", "",
              f"{len(rows)} conversazioni.", "",
-             "| modello | ragion. | strumento | personaggio | turni bot | media | bloccanti | chat |", "|---|---|---|---|---|---|---|---|", *rows]
+             "| strumento | personaggio | modello | ragion. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|", *[r[1] for r in rows]]
     open(os.path.join(CHAT, "README.md"), "w").write("\n".join(index) + "\n")
     print(f"{len(rows)} conversations -> {os.path.relpath(CHAT)}")
     return 0
@@ -173,6 +203,8 @@ def self_test() -> None:
               "| seed | 17 |", "| data | 2026-12-05 19:04 |", "ERRORE Timeout", "modello: ollama/x **ripiego**", "etichette: non ancora"):
         assert s in text, s
     assert info["turns"] == 3
+    key, row = index_row("m/qsa.json", conv, dec, info)
+    assert key == ("QSA", "confuso", "m", "on") and "| 1 | 2 · 1 |" not in row and "| 1 · 1 |" in row, row
     print("self-test ok")
 
 
