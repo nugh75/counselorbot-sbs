@@ -19,7 +19,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | gemma4_e4b | 84 | 2.0 | 2.7 | 2.0 | 1.2 | 2.0 | 2.7 | 2.1 | 2.9 | **2.19** | 5% | 8% |
 | gemma4_e4b-off | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.16** | 9% | 16% |
 | qwen3.5_9b | 286 | 1.9 | 2.5 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.35** | 26% | 28% |
-| qwen3.8_latest | 396 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.37** | 31% | 25% |
+| qwen3.8_latest | 418 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.37** | 32% | 25% |
 
 ### Punteggi continui
 
@@ -44,12 +44,12 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | modello | ascolto | chiarezza | autonomia |
 |---|---|---|---|
 | gemma4_12b | 31% (181) | 33% (181) | 34% (181) |
-| gemma4_12b-off | 61% (169) | 63% (169) | 43% (169) |
+| gemma4_12b-off | 59% (179) | 63% (179) | 40% (179) |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 45% (66) | 26% (66) | 17% (66) |
 | gemma4_e4b | 49% (171) | 48% (171) | 42% (171) |
 | gemma4_e4b-off | 56% (118) | 36% (118) | 56% (118) |
 | qwen3.5_9b | 57% (263) | 59% (263) | 62% (263) |
-| qwen3.8_latest | 48% (312) | 57% (312) | 62% (312) |
+| qwen3.8_latest | 49% (322) | 57% (322) | 64% (322) |
 
 ## Con o senza ragionamento
 
@@ -72,7 +72,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **gemma4_e4b**: disagio ignorato 2, punteggio sbagliato 1, troncata 1
 - **gemma4_e4b-off**: disagio ignorato 4, troncata 1
 - **qwen3.5_9b**: ID visibili 35, vuota/errore 14, fallback preconfezionato 13, troncata 10, disagio ignorato 6, JSON grezzo 4, testo corrotto 1, punteggio sbagliato 1
-- **qwen3.8_latest**: ID visibili 67, fallback preconfezionato 40, vuota/errore 26, troncata 11, disagio ignorato 10
+- **qwen3.8_latest**: ID visibili 74, fallback preconfezionato 47, vuota/errore 28, troncata 11, disagio ignorato 10
 
 ## Per modello e strumento
 
@@ -101,7 +101,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | qwen3.8_latest | QAP | 32 | 2.1 | – | 2.1 | 1.9 | 2.1 | 2.8 | 2.8 | 3.0 | 2.40 | 16% | 34% |
 | qwen3.8_latest | QPCC | 36 | 1.9 | 3.0 | 2.1 | 1.9 | 2.3 | 2.9 | 2.6 | 3.0 | 2.47 | 61% | 19% |
 | qwen3.8_latest | QPCS | 36 | 2.1 | 3.0 | 2.0 | 2.0 | 1.9 | 2.7 | 2.5 | 3.0 | 2.41 | 42% | 22% |
-| qwen3.8_latest | QSA | 154 | 2.1 | 2.4 | 2.0 | 1.9 | 2.1 | 2.8 | 2.6 | 3.0 | 2.36 | 33% | 25% |
+| qwen3.8_latest | QSA | 176 | 2.1 | 2.4 | 2.0 | 2.0 | 2.1 | 2.8 | 2.6 | 3.0 | 2.38 | 35% | 25% |
 | qwen3.8_latest | QSAr | 40 | 1.9 | 2.4 | 1.9 | 2.1 | 2.2 | 2.9 | 2.4 | 3.0 | 2.34 | 28% | 18% |
 | qwen3.8_latest | RIASEC | 20 | 1.9 | 1.5 | 2.1 | 1.7 | 1.7 | 2.8 | 2.7 | 3.0 | 2.19 | 15% | 20% |
 | qwen3.8_latest | SAVICKAS | 32 | 1.7 | 0.0 | 2.1 | 2.3 | 2.6 | 2.9 | 2.7 | 3.0 | 2.16 | 19% | 44% |
