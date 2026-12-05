@@ -1,0 +1,531 @@
+{
+ "_readme": "Coda di scripts/convsim-scheduled.sh: un blocco per esecuzione, in ordine. status pending|running|done|failed; attempts massimo 3. Per rilanciare un blocco: status=pending, attempts=0 e cancella i suoi .json.",
+ "blocks": [
+  {
+   "id": "matrix-qsa-local-brevissimo",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "brevissimo",
+    "--turns",
+    "2"
+   ],
+   "out": "2026-12-05",
+   "model": null,
+   "status": "done",
+   "attempts": 1,
+   "updated": "2026-12-05T07:00:00+01:00",
+   "note": "eseguito a mano"
+  },
+  {
+   "id": "matrix-qsa-api-prolisso",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "api",
+    "--personas",
+    "prolisso",
+    "--turns",
+    "2"
+   ],
+   "out": "2026-12-05",
+   "model": null,
+   "status": "done",
+   "attempts": 1,
+   "updated": "2026-12-05T07:00:00+01:00",
+   "note": "eseguito a mano"
+  },
+  {
+   "id": "matrix-ztpi-local-confuso",
+   "args": [
+    "--only",
+    "ZTPI",
+    "--channels",
+    "local",
+    "--personas",
+    "confuso",
+    "--turns",
+    "2"
+   ],
+   "out": "2026-12-05",
+   "model": null,
+   "status": "done",
+   "attempts": 1,
+   "updated": "2026-12-05T07:00:00+01:00",
+   "note": "eseguito a mano"
+  },
+  {
+   "id": "matrix-ztpi-api-consigli-subito",
+   "args": [
+    "--only",
+    "ZTPI",
+    "--channels",
+    "api",
+    "--personas",
+    "consigli-subito",
+    "--turns",
+    "2"
+   ],
+   "out": "2026-12-05",
+   "model": null,
+   "status": "done",
+   "attempts": 1,
+   "updated": "2026-12-05T07:00:00+01:00",
+   "note": "eseguito a mano"
+  },
+  {
+   "id": "matrix-riasec-local-refusi",
+   "args": [
+    "--only",
+    "RIASEC",
+    "--channels",
+    "local",
+    "--personas",
+    "refusi",
+    "--turns",
+    "2"
+   ],
+   "out": "2026-12-05",
+   "model": null,
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "matrix-riasec-api-inglese",
+   "args": [
+    "--only",
+    "RIASEC",
+    "--channels",
+    "api",
+    "--personas",
+    "inglese",
+    "--turns",
+    "2"
+   ],
+   "out": "2026-12-05",
+   "model": null,
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "matrix-filo-local-brevissimo",
+   "args": [
+    "--only",
+    "FILO",
+    "--channels",
+    "local",
+    "--personas",
+    "brevissimo",
+    "--turns",
+    "2"
+   ],
+   "out": "2026-12-05",
+   "model": null,
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "matrix-filo-api-prolisso",
+   "args": [
+    "--only",
+    "FILO",
+    "--channels",
+    "api",
+    "--personas",
+    "prolisso",
+    "--turns",
+    "2"
+   ],
+   "out": "2026-12-05",
+   "model": null,
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "matrix-libera-local-confuso",
+   "args": [
+    "--only",
+    "LIBERA",
+    "--channels",
+    "local",
+    "--personas",
+    "confuso",
+    "--turns",
+    "2"
+   ],
+   "out": "2026-12-05",
+   "model": null,
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "matrix-libera-api-consigli-subito",
+   "args": [
+    "--only",
+    "LIBERA",
+    "--channels",
+    "api",
+    "--personas",
+    "consigli-subito",
+    "--turns",
+    "2"
+   ],
+   "out": "2026-12-05",
+   "model": null,
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-qwen3.8_latest-brevissimo",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "brevissimo",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/qwen3.8_latest",
+   "model": "qwen3.8:latest",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-qwen3.8_latest-confuso",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "confuso",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/qwen3.8_latest",
+   "model": "qwen3.8:latest",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-inkling-2-mini_latest-brevissimo",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "brevissimo",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/inkling-2-mini_latest",
+   "model": "inkling-2-mini:latest",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-inkling-2-mini_latest-confuso",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "confuso",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/inkling-2-mini_latest",
+   "model": "inkling-2-mini:latest",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-qwen3.6_latest-brevissimo",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "brevissimo",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/qwen3.6_latest",
+   "model": "qwen3.6:latest",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-qwen3.6_latest-confuso",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "confuso",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/qwen3.6_latest",
+   "model": "qwen3.6:latest",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-gemma4_31b-brevissimo",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "brevissimo",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/gemma4_31b",
+   "model": "gemma4:31b",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-gemma4_31b-confuso",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "confuso",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/gemma4_31b",
+   "model": "gemma4:31b",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-qwen4_latest-brevissimo",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "brevissimo",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/qwen4_latest",
+   "model": "qwen4:latest",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-qwen4_latest-confuso",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "confuso",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/qwen4_latest",
+   "model": "qwen4:latest",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-qwen3.5_9b-brevissimo",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "brevissimo",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/qwen3.5_9b",
+   "model": "qwen3.5:9b",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-qwen3.5_9b-confuso",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "confuso",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/qwen3.5_9b",
+   "model": "qwen3.5:9b",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-gemma4_12b-brevissimo",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "brevissimo",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/gemma4_12b",
+   "model": "gemma4:12b",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-gemma4_12b-confuso",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "confuso",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/gemma4_12b",
+   "model": "gemma4:12b",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-gemma4_e4b-brevissimo",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "brevissimo",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/gemma4_e4b",
+   "model": "gemma4:e4b",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  },
+  {
+   "id": "model-gemma4_e4b-confuso",
+   "args": [
+    "--only",
+    "QSA",
+    "--channels",
+    "local",
+    "--personas",
+    "confuso",
+    "--turns",
+    "1",
+    "--seed",
+    "17"
+   ],
+   "out": "modelli/gemma4_e4b",
+   "model": "gemma4:e4b",
+   "status": "pending",
+   "attempts": 0,
+   "updated": null,
+   "note": ""
+  }
+ ]
+}
