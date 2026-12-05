@@ -1876,9 +1876,9 @@
       "out": "modelli/gemma4_12b-off-lettura",
       "model": "gemma4:12b",
       "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
+      "attempts": 1,
+      "updated": "2026-12-05T19:37:02+01:00",
+      "note": "exit 143, see .convsim/scheduled.log",
       "reasoning": "off",
       "variant": "lettura"
     },

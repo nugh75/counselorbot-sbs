@@ -4,6 +4,11 @@ Griglia: [griglia-valutazione-conversazioni.md](griglia-valutazione-conversazion
 etichette automatiche di `d1` (Ollama System One, domande `g2`) più controlli del codice. Da leggere con la taratura (sezione in fondo alla griglia).
 Rigenerato da `scripts/label_decisions.py`.
 
+**Decision model in valutazione** (qui): d1 per le risposte del bot, tev1:4b-q4_K_M per i messaggi dello studente; danno etichette
+e livelli dopo la chat e non la cambiano. **In generazione** solo le righe `-lettura`: lì tev1:4b-q4_K_M ha anche letto il messaggio
+dello studente e scelto le strategie durante la chat, quindi il prompt del counselor è cambiato. Tutto su Ollama locale.
+Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conversation-simulation.md`.
+
 ## Per modello
 
 | modello | turni bot | G1 ascolto | G2 disagio | G3 chiarezza | G4 misura | G5 passo | G6 tono | G7 autonomia | G8 affidabilità | media | bloccanti | buoni per addestramento |
