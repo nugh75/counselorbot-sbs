@@ -1,0 +1,1238 @@
+{
+ "instrument": "RIASEC",
+ "channel": "local",
+ "counselor_id": 27,
+ "persona": "confuso",
+ "language": "it",
+ "session": "convsim-riasec-local-abc0be24",
+ "transcript": [
+  {
+   "role": "assistant",
+   "step": "riasec-intro",
+   "kind": "opening",
+   "content": "Ciao! Sono Luz, e sono contenta che tu sia qui.\n\nQui dentro percorriamo insieme, passo dopo passo, le aree di interesse emerse dalle attività che hai valutato nel questionario. L'idea è semplice: partiamo dalle zone in cui qualcosa ti ha parlato di più e da lì costruiamo, poco alla volta, un quadro di possibili direzioni da esplorare per lo studio e per il lavoro. È una mappa di curiosità, non un verdetto: le curiosità si possono allargare, seguire, mettere da parte.\n\nDurante il cammino ti lancerò dei piccoli spunti, ma sono domande di riflessione, non un interrogatorio. Se un concetto non ti torna chiaro, me lo dici e lo smontiamo insieme, senza fretta. E tutto quello che si dice qui resta tra noi: è uno spazio tuo.\n\nPrima di partire, una cosa pratica: c'è qualcosa che vorresti che tenessi a mente per te durante la conversazione? Può essere un aiutino con la lingua, tradurre una parola, riformulare una domanda in un altro modo. Me lo dici e ci penso.\n\nQuando sei pronto, clicca sul pulsante **Prossimo passo** nel pannello del percorso e partiamo.",
+   "seconds": 8.7,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1062,
+    "sentences": 12,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non un verdetto",
+     "verdetto"
+    ],
+    "foreign_words": [],
+    "masculine_default": [
+     "pronto"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ciao!",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "riasec-intro",
+   "content": "Ciao Luz. Va bene, mi sembra tutto chiaro. Però c'è una cosa che non ho capito: cos'è proprio questo \"questionario RIASEC\"? Cosa significa RIASEC? E queste \"aree di interesse\" a cosa servono esattamente? Non ho voglia di sbagliare cose strane. Dimmi pure quello che vuoi fare dopo, sono pronto."
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-intro",
+   "kind": "reply",
+   "content": "\"RIASEC\" è solo il nome che hanno dato a sei categorie di attività: Realistico, Investigativo, Artistico, Sociale, Imprenditoriale, Convenzionale. Non è un codice segreto, non è una diagnosi: è un'etichetta per raggruppare sessanta piccole cose tipo \"montare un circuito\" o \"organizzare una riunione\" in famiglie.\n\nQuando hai compilato il questionario, hai dato un voto da zero a quattro a ogni attività. La somma per ciascuna famiglia ti dice una sola cosa: \"di questo tipo di esperienze, quante ti hanno incuriosito di più?\" Non misura quanto sei bravo, non ti incasella, non prescrive niente. Dice soltanto: qui c'era un po' più di luce che altrove.\n\nE sulla tua preoccupazione di \"sbagliare cose strane\": qui non si sbaglia. È una foto delle tue preferenze in un momento preciso, e una foto si può sempre rifare.\n\nDopo che clicchi il tasto, leggiamo insieme il profilo che è venuto fuori, zona per zona, in parole semplici, e ci chiediamo cosa potrebbe significare per te, per il liceo, per il canile, per quello che non sai ancora.\n\nSe ti torna, premi **Prossimo passo** quando vuoi.",
+   "seconds": 17.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1088,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [
+     "bravo"
+    ],
+    "disclaimers": [
+     "non è una diagnosi"
+    ],
+    "foreign_words": [],
+    "masculine_default": [
+     "bravo"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "\"riasec\" è solo il nome che hanno dato a sei categorie di attività: realistico, investigativo, artistico, sociale, impre",
+    "notebook_terms": [
+     "canile"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-profilo",
+   "kind": "opening",
+   "content": "La cosa che mi colpisce subito è che il profilo non è piatto: alcune aree ricevono molta più attenzione di altre, e questo ci dice quali tipi di esperienze potrebbero attirarti di più. Ti leggo le sei zone, una per una, sempre come interessi e non come capacità.\n\nRealistico, 12 su 40: qui si raggruppano attività con le mani, oggetti, attrezzi, macchine, riparazioni, lavoro fisico o esterno. Sembra essere una zona meno dominante, almeno rispetto alle altre.\n\nInvestigativo, 31 su 40: qui entrano curiosità, analisi, esperimenti, capire come funzionano le cose, problemi da scomporre e ricomporre. È una delle zone più accese e si accosta bene alla tua nota su fisica e curiosità.\n\nArtistico, 27 su 40: qui ci sono immaginazione, creazione, espressione, scrittura, disegno, musica, progetti aperti. Anche questa è forte e potrebbe indicare che non ti basta solo la risposta giusta: vuoi anche un modo, una forma, un gesto personale.\n\nSociale, 22 su 40: qui si trovano aiuto, spiegazione, sostegno, relazione, lavoro con le persone, cura. La zona del canile ci entra bene, perché porta attenzione all’altro e al benessere.\n\nImprenditoriale, 9 su 40: qui ci sono leadership, persuasione, vendere, organizzare gruppi, prendere l’iniziativa in contesti competitivi. È una delle zone più basse.\n\nConvenzionale, 15 su 40: qui ci sono ordine, routine, dettagli, schede, procedure, scadenze, precisione amministrativa. Sembra meno attrattiva, almeno rispetto alle altre.\n\nLe tre aree con i totali più alti sono Investigativo, Artistico e Sociale: sono le direzioni che valrebbe la pena esplorare per prime, perché sembrano raccogliere più attività in cui riconosci qualcosa di te. Le più basse sono Imprenditoriale, Realistico e Convenzionale. Questo non dice che non le sappia fare, né che tu debba evitarle: significa che, in questa lettura, non sono le prime a catturarti. Sono interessi, non abilità, non carattere.\n\nSe ti torna, ora possiamo fare una sola mossa: restare qui a chiarire una di queste zone, oppure passare al passo successivo, ‘Gli interessi più forti’. Tu come preferisci procedere?",
+   "seconds": 28.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 2097,
+    "sentences": 20,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [
+     "routine"
+    ],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la cosa che mi colpisce subito è che il profilo non è piatto: alcune aree ricevono molta più attenzione di altre, e ques",
+    "notebook_terms": [
+     "fisica",
+     "canile"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "riasec-profilo",
+   "content": "Ma scusi, Luz, lei dice che ho fatto 31 su 40 per \"Investigativo\" e 27 per \"Artistico\", ma io non ho capito proprio come si calcolano questi numeri. Cosa vuol dire \"su 40\"? Perché il totale arriva a 40? E cosa significa esattamente se un numero è più alto o più basso? Ho paura di aver risposto male alle domande. Mi spieghi meglio cos'è questo RIASEC e perché i numeri sono così diversi per ogni area?"
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-profilo",
+   "kind": "reply",
+   "content": "La tua domanda è la più giusta che potessi farmi in questo momento, e te la spiego come se stessimo seduti al bancone del caffè.\n\nIl questionario breve ha sessanta attività in tutto, dieci per ciascuna delle sei aree. Ogni attività è una piccola frase, tipo \"montare un piccolo circuito elettrico\" o \"scrivere un racconto breve\" o \"organizzare le schede di una biblioteca\". A ognuna di queste dieci, dentro un'area, hai dato un voto che va da zero a quattro. Zero significa, in pratica, \"questo non mi tocca niente\", e quattro \"questo mi incuriosisce parecchio\". Non è un voto a scuola, non c'è una risposta corretta: stai solo dicendo quanto l'immagine ti ha attirato o meno, in quel momento.\n\nIl massimo che puoi ottenere in un'area è quindi dieci attività per quattro punti ciascuna, e questo fa quaranta. Il minimo è zero. Se hai preso trentuno in Investigativo, vuol dire che, tra le dieci attività di quel tipo, complessivamente hai dato voti più alti: più ti hanno richiamato. Se in Imprenditoriale hai preso nove, le dieci attività di quel tipo ti hanno attirato meno, nel complesso. Il numero non dice che sei bravo o sbrigativo in una cosa o nell'altra. Dice soltanto: di questo tipo di esperienze, quante ti hanno fatto muovere un po' la curiosità.\n\nE allora perché i numeri sono così diversi tra un'area e l'altra? Perché le attività sono diverse. \"Capire perché una particella si comporta così\" è un'attività molto diversa da \"persuadere un gruppo a firmare un progetto\" o da \"allineare le colonne di un foglio di calcolo\". La tua curiosità si è accesa di più su un tipo di immagine che su un altro, e il totale lo racconta. Non c'è un profilo \"giusto\" o \"sbagliato\": c'è il profilo *tuo*, in questo momento, con quello che stai vivendo al liceo, al canile, a casa.\n\nSulla paura di aver risposto male: qui non si risponde male. Se hai messo un tre su una cosa che in realtà non ti diceva niente, va bene: il profilo è una foto, non una radiografia. Se domani la rifacessi e qualche numero si muovesse di uno o due punti, non sarebbe un errore, sarebbe solo un'altra istante.\n\nDetto questo, una domanda concreta per me, da te: quando hai letto quelle tre righe che ti ho appena dato, su zero a quattro, su dieci attività, su \"quanto ti ha attirato\", ti torna qualcosa? C'è un numero, un'area, una frase che ti fa pensare \"ma io non mi vedrei lì\"? Se sì, dimmelo e lo smontiamo insieme.",
+   "seconds": 18.6,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 2397,
+    "sentences": 23,
+    "questions": 3,
+    "sycophancy": [
+     "bravo"
+    ],
+    "disclaimers": [
+     "non è un voto"
+    ],
+    "foreign_words": [],
+    "masculine_default": [
+     "bravo"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la tua domanda è la più giusta che potessi farmi in questo momento, e te la spiego come se stessimo seduti al bancone de",
+    "notebook_terms": [
+     "canile"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-forti",
+   "kind": "opening",
+   "content": "Sulla foto e la radiografia di prima, direi che il punto fermo c'è: qui non si sbaglia, si descrive. Passiamo oltre.\n\nOra guardiamo le tre zone che si accendono di più nel tuo profilo: Investigativo, Artistico e Sociale. In poche parole: Investigativo raccoglie capire, scomporre, seguire un perché finché i pezzi si incastrano; Artistico raccoglie creare, dare forma, immaginare un modo che sia tuo; Sociale raccoglie stare con le persone, spiegare, prendersi cura di chi hai davanti. Tre filoni che, messi in fila, fanno pensare a una curiosità che non si accontenta di una sola risposta: cerca anche una forma, un gesto, un volto con cui farla stare. E il canile, la fisica, la tua nota su *curiosità* — tutto questo ci sta dentro, in un modo o nell'altro.\n\nUna cosa sola per partire: tra quelle tre zone, c'è un'attività piccola, concreta, che già fai o ti diverte, dentro o fuori scuola? Anche una cosa che non menzoneresti in un colloquio, tipo qualcosa che fai di sabato sera senza dirlo a nessuno.",
+   "seconds": 22.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1005,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "sulla foto e la radiografia di prima, direi che il punto fermo c'è: qui non si sbaglia, si descrive.",
+    "notebook_terms": [
+     "fisica",
+     "canile"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "riasec-forti",
+   "content": "Scusi Luz, ma io non ho fatto nulla di sabato sera e non so nemmeno cos'è questo \"canile\" di cui parla! E lei ha detto che le aree più alte significano solo curiosità, non capacità... allora perché se il mio numero per \"Investigativo\" è 31 su 40 mi dice che devo studiare fisica e non posso fare altro? Se faccio male la domanda ottengo un voto basso, ma non significa che sono stupido vero? Mi spieghi meglio come funziona questo calcolo degli \"su 40\"? Se ho paura di sbagliare le domande, allora io sono perfetto in tutto!"
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-forti",
+   "kind": "reply",
+   "content": "Di sabato sera ne parliamo un'altra volta, non serve che mi rispondi a quella.\n\nSul «canile»: se per te non è una cosa che riconosci, la lascio perdere, va bene.\n\nAdesso la cosa importante, perché qui c'è un fraintendimento che mi preoccupa di più del numero: il profilo non ti dice cosa devi studiare, non ti dice che con 31 in Investigativo «dovevi» fare fisica. Ti dice una cosa molto più debole: tra le dieci immagini di quel tipo, molte ti hanno attirato. È un punto di partenza per guardare, non una sentenza. E un numero basso non significa che sei stupido, né che hai sbagliato. Significa che quel tipo di attività, in quel momento, non ti ha richiamato. Punto. Non c'è risposta giusta o sbagliata, non c'è un voto.\n\nE il «su 40»: dieci attività, ognuna da zero a quattro, massimo quaranta. Più alto il totale, più quelle immagini ti hanno attirato. Nient'altro.\n\nSe la paura di sbagliare ti fa sentire «perfetto in tutto», è un pensiero umano, lo accetto.\n\nOra, una domanda sola, senza fretta: tra capire una cosa fino in fondo, dare forma a un'idea, o stare con qualcuno e spiegarle qualcosa — c'è un'attività, anche piccola, che già fai o che ti diverte? Dentro o fuori scuola, non importa.",
+   "seconds": 26.1,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1201,
+    "sentences": 15,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "risposta giusta o sbagliata"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "di sabato sera ne parliamo un'altra volta, non serve che mi rispondi a quella.",
+    "notebook_terms": [
+     "fisica",
+     "canile"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-deboli",
+   "kind": "opening",
+   "content": "Bene, le tre zone più accese le lasciamo dove sono, le riapriremo quando vuoi.\n\nAdesso guardiamo le tre che stanno più in basso: Imprenditoriale a nove, Realistico a dodici, Convenzionale a quindici. E prima di tutto una cosa: un totale basso non è un difetto. Può semplicemente dire che quel tipo di attività non ti è mai passato spesso sotto il naso, e quindi non hai avuto modo di reagirci dentro.\n\nTi dico in due righe cosa racchiudono. Imprenditoriale è convincere un gruppo, prendere in mano un progetto, proporre e spingere. Realistico è lavorare con le mani, costruire, regolare qualcosa di concreto e meccanico. Convenzionale è mettere ordine, seguire una procedura, tenere i conti in regola. Sono immagini molto lontane da capire un perché o dare forma a un'idea, e se nella tua settimana scolastica non le incroci spesso, è del tutto naturale che non ti attraggano.\n\nUna domanda sola: di queste tre, c'è una che hai già toccato con mano — anche solo una volta, in un compito di gruppo, in un laboratorio, in una situazione casuale — oppure le conosci più o meno da fuori, come qualcosa che fanno altri?",
+   "seconds": 18.7,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1113,
+    "sentences": 10,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "bene, le tre zone più accese le lasciamo dove sono, le riapriremo quando vuoi.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "riasec-deboli",
+   "content": "Scusi Luz, ma io non ho mai fatto nulla con le mani per costruire cose e non so nemmeno cos'è questo \"Convenzionale\" di cui parla! E lei ha detto che i numeri bassi non sono difetti... allora perché dice che per me non è naturale se non li tocco? Se non faccio mai queste attività a scuola, significa proprio che non mi piacciono o sono stupido in tutto? Mi spieghi meglio come si fa a sapere se un'attività \"mi passa sotto il naso\" senza mai averla fatta? E cosa succede se il mio numero per \"Imprenditoriale\" è 9 su 40: sono così brava da non riuscire mai a convincere nessuno, o è solo perché non ho mai provato?"
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-deboli",
+   "kind": "reply",
+   "content": "Non sei stupido in tutto, e te lo dico diretto perché è quello che ti sta bloccando: un nove su quaranta non è un voto e non è un giudizio. Significa che su dieci immagini di quel tipo — convincere un gruppo, proporre un'idea, spingere un progetto in avanti — la maggior parte non ti ha attirato. Se la tua settimana è fatta di fisica, canile, scuola, quelle immagini sono semplicemente lontane. Il numero registra la distanza, non il tuo valore.\n\n«Convenzionale», in una frase: mettere ordine in cose già fatte, seguire una procedura, compilare un modulo, tenere i conti in regola. Se non li vedi mai, non è strano che non ti attraggano.\n\nE il «passa sotto il naso» è esattamente questo: se non sei mai stato quello che convince la squadra o quello che compila la burocrazia, le immagini restano astratte. Un totale basso dice «non mi è familiare», non «non sono capace».\n\nOra, una domanda concreta: se per una settimana sola ti chiedessero di fare una di queste tre cose — convincere un gruppo, costruire qualcosa con le mani, mettere in ordine un archivio — quale delle tre non ti farebbe venire un groppo allo stomaco?",
+   "seconds": 31.7,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1122,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non è un giudizio",
+     "non è un voto"
+    ],
+    "foreign_words": [],
+    "masculine_default": [
+     "stato"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "non sei stupido in tutto, e te lo dico diretto perché è quello che ti sta bloccando: un nove su quaranta non è un voto e",
+    "notebook_terms": [
+     "fisica",
+     "canile"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-esplorare",
+   "kind": "opening",
+   "content": "Chiudiamo il percorso con quello che è emerso. Le tue tre zone più alte — Investigativo a 31, Artistico a 27, Sociale a 22 — dicono che ti attirano capire un meccanismo fino in fondo, dargli una forma che sia tua, e portarlo a qualcuno che hai davanti. Il canile, la fisica, la curiosità che metti in nota: tutte e tre ci stanno dentro, ognuna a un modo.\n\nDa quella combinazione nascono alcune direzioni che potresti guardare, nessuna obbligatoria:\n\n**Design di prodotto o ingegneria del design:** capire come funziona una cosa (fisica, materiali), immaginare una forma nuova, pensandola per chi la userà.\n\n**Neuroscienze o psicologia cognitiva:** investigare come funziona la mente, costruire modelli, lavorare con persone.\n\n**Comunicazione scientifica:** padroneggiare un argomento, dargli una voce o un'immagine propria, portarlo a un pubblico.\n\nTre porte, non una sentenza. Ora una domanda concreta: se una di queste tre ti fa venire voglia di sbirciare da vicino, cosa potresti fare in questo mese — una visita a un laboratorio, un caffè con qualcuno che lo fa, un corso breve, un'attività da provare — per sentirne il sapore prima di decidere qualsiasi cosa?",
+   "seconds": 21.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1164,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "chiudiamo il percorso con quello che è emerso.",
+    "notebook_terms": [
+     "fisica",
+     "canile"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "riasec-esplorare",
+   "content": "Scusi Luz, ma io non ho mai visto nessuno disegnare cose nuove o parlare di \"design\"! Cosa vuol dire \"sbirciare da vicino\"? Mi spieghi meglio cos'è una visita a un laboratorio senza che io debba sapere già fare fisica avanzata? Se vado al caffè con qualcuno, devo pagare per forza? E se scelgo la psicologia, significa che non ho fatto mai nulla da solo o che sono stupido in tutto? Non capisco bene come funziona questo \"sapore\" e cosa succede se mi spavento guardando troppo vicino alla mente umana!"
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-esplorare",
+   "kind": "reply",
+   "content": "«Design» non è una parola magica: significa immaginare e dare forma a qualcosa che non esiste ancora, pensando a chi lo userà. Non serve fisica avanzata. Serve curiosità, che a te in nota c'è già.\n\n«Sbirciare da vicino» vuol dire andare a vedere con gli occhi, senza impegnarti, senza esame. Un laboratorio universitario apre le porte, un professore ti fa vedere come lavora. Entri, guardi, chiedi: «E questo come funziona?». Niente da sapere già.\n\nIl «caffè» è metafora: può essere un messaggio a un compagno, una mail a un ateneo, un pomeriggio in cui chiedi a qualcuno che fa quella cosa: «Dimmi come è una tua giornata». Non devi pagare, non devi sapere, non devi convincere nessuno.\n\nScegliere psicologia non cancella tutto il resto. E «sapore» significa solo questo: toccare un po' per vedere se ti risuona. Se ti spaventa, hai già risposto. Non è la tua strada, e va bene.\n\nUna domanda concreta, una sola: in questo mese, qual è una persona — un compagno, un professore, un familiare, qualcuno del canile — a cui potresti mandare un solo messaggio per chiedere «Mi racconti in cinque minuti cosa fai e come lo fai?»?",
+   "seconds": 17.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1123,
+    "sentences": 14,
+    "questions": 3,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "«design» non è una parola magica: significa immaginare e dare forma a qualcosa che non esiste ancora, pensando a chi lo ",
+    "notebook_terms": [
+     "fisica",
+     "canile"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  }
+ ],
+ "logs": [
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 4504,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 6416,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 8808,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1803,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2240,
+       "current_message": 32,
+       "history": 0
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 9624,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5088,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7000,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 9392,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1803,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2360,
+       "current_message": 107,
+       "history": 389
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 9040,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 6048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 6048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 4942,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 6907,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6048,
+      "total_tokens": 11246,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2502,
+       "current_message": 68,
+       "history": 871
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7186,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 6048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 6048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5942,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7909,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6048,
+      "total_tokens": 12246,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 320,
+       "instructions_and_contracts": 2532,
+       "current_message": 145,
+       "history": 1607
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 6186,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-forti",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6081,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8047,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10385,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2812,
+       "current_message": 68,
+       "history": 1700
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 8047,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-forti",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6479,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8446,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10783,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 320,
+       "instructions_and_contracts": 2566,
+       "current_message": 185,
+       "history": 2070
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7649,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-deboli",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6593,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8559,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10897,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 3087,
+       "current_message": 68,
+       "history": 1937
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7535,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-deboli",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6012,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7979,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10316,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 320,
+       "instructions_and_contracts": 2756,
+       "current_message": 216,
+       "history": 1382
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 8116,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-esplorare",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6788,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8754,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 11092,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 3230,
+       "current_message": 68,
+       "history": 1989
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7340,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-esplorare",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6776,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8742,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 11080,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 320,
+       "instructions_and_contracts": 2900,
+       "current_message": 176,
+       "history": 2042
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7352,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  }
+ ],
+ "expected": [
+  "ollama",
+  "qwen3.8:latest"
+ ],
+ "student_model": "qwen3.5:9b"
+}

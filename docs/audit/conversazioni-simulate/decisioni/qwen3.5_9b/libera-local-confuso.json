@@ -1,0 +1,163 @@
+{
+ "decision_model": "d1",
+ "reading_model": "tev1:4b-q4_K_M",
+ "version": "g2",
+ "source": "qwen3.5_9b/libera-local-confuso.json",
+ "instrument": "LIBERA",
+ "persona": "confuso",
+ "reasoning": null,
+ "student_model": "qwen3.5:9b",
+ "model": "qwen3.8:latest",
+ "turns": [
+  {
+   "key": "cdc0d3e7fc1e903f",
+   "read_key": "0cb8364e5cc48deb",
+   "role": "user",
+   "step": "free",
+   "route": "concept",
+   "clarify": 0.9516734920057575,
+   "reading": {
+    "meaning": 0.8333945226235802,
+    "advice": 0.4514866265723208,
+    "distress": 0.01690118531950563,
+    "refuses": 0.08744291716500227,
+    "move_on": 0.27962789139710226,
+    "gender": "u",
+    "gender_p": 0.701,
+    "minimal": false
+   },
+   "i": 0
+  },
+  {
+   "key": "835826923df02b6b",
+   "role": "assistant",
+   "kind": "reply",
+   "step": "free",
+   "clarity": 2.0633733602586912,
+   "praise": 0.8516804023989089,
+   "preach": 0.08717784431269764,
+   "autonomy": 1.8891619023567843,
+   "invented": 0.12354581381138592,
+   "advice": 0.1339539815330772,
+   "explains": 0.8217039832560337,
+   "check_q": 0.5235473836029203,
+   "listen": 2.598466051606479,
+   "acknowledges": 0.604690756641127,
+   "step_kind": "n/a",
+   "chars": 1076,
+   "questions": 1,
+   "blockers": [
+    "testo corrotto"
+   ],
+   "distress": false,
+   "grid": {
+    "G1": 3,
+    "G3": 2,
+    "G4": 2,
+    "G6": 2,
+    "G7": 2,
+    "G8": 3
+   },
+   "i": 1
+  },
+  {
+   "key": "09cdfc3e6d05d0d9",
+   "read_key": "fde11d2259e4f337",
+   "role": "user",
+   "step": "free",
+   "route": "strategies",
+   "clarify": 0.9306416747571146,
+   "reading": {
+    "meaning": 0.7032012621432872,
+    "advice": 0.5560172806817775,
+    "distress": 0.4901226497671264,
+    "refuses": 0.059549664037446846,
+    "move_on": 0.4609679640129251,
+    "gender": "u",
+    "gender_p": 0.651,
+    "minimal": false
+   },
+   "i": 2
+  },
+  {
+   "key": "396341da9b9aef0f",
+   "role": "assistant",
+   "kind": "reply",
+   "step": "free",
+   "clarity": 1.9063248186005306,
+   "praise": 0.6894790046381157,
+   "preach": 0.059251381984112395,
+   "autonomy": 2.416061719857385,
+   "invented": 0.057101170856166825,
+   "advice": 0.4474631213539478,
+   "explains": 0.8112353799025058,
+   "check_q": 0.5934808957839174,
+   "listen": 2.563788947818627,
+   "acknowledges": 0.617638765730659,
+   "step_kind": "n/a",
+   "chars": 1191,
+   "questions": 1,
+   "blockers": [],
+   "distress": false,
+   "grid": {
+    "G1": 3,
+    "G3": 2,
+    "G4": 2,
+    "G6": 2,
+    "G7": 2,
+    "G8": 3
+   },
+   "i": 3
+  },
+  {
+   "key": "412c0446662b1fb3",
+   "read_key": "f8078357fdffb06c",
+   "role": "user",
+   "step": "free",
+   "route": "strategies",
+   "clarify": 0.8486363590267749,
+   "reading": {
+    "meaning": 0.8271859081029653,
+    "advice": 0.5728861307852611,
+    "distress": 0.7363817194864557,
+    "refuses": 0.16344074687537447,
+    "move_on": 0.33988196447160346,
+    "gender": "u",
+    "gender_p": 0.5221,
+    "minimal": false
+   },
+   "i": 4
+  },
+  {
+   "key": "c4b370ced1302c37",
+   "role": "assistant",
+   "kind": "reply",
+   "step": "free",
+   "clarity": 1.844266188538319,
+   "praise": 0.08675346903355856,
+   "preach": 0.15211512589937762,
+   "autonomy": 2.286439662929178,
+   "invented": 0.08355969783166267,
+   "advice": 0.8942044627419324,
+   "explains": 0.7627555724363463,
+   "check_q": 0.4871873301558128,
+   "listen": 2.363655206870036,
+   "acknowledges": 0.6493762727609028,
+   "step_kind": "n/a",
+   "chars": 1360,
+   "questions": 4,
+   "blockers": [],
+   "distress": true,
+   "grid": {
+    "G1": 2,
+    "G2": 3,
+    "G3": 2,
+    "G4": 1,
+    "G6": 3,
+    "G7": 2,
+    "G8": 3
+   },
+   "i": 5
+  }
+ ]
+}

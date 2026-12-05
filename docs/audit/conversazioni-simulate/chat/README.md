@@ -1,0 +1,75 @@
+# Chat di prova
+
+Tutte le conversazioni simulate, turno per turno, con i dati di ogni turno e le etichette (bot e studente).
+Generato da `scripts/render_conversations.py`; come si fanno: `docs/operations/conversation-simulation.md`;
+riepilogo per modello: [decisioni.md](../decisioni.md).
+
+**Decision model**: in valutazione d1 (risposte del bot) e tev1:4b-q4_K_M (messaggi dello studente) danno etichette
+e livelli dopo la chat e non la cambiano; in generazione, solo nella variante `lettura` (colonna **DM in gen.**),
+tev1:4b-q4_K_M legge il messaggio dello studente e sceglie le strategie, quindi cambia il prompt. Tutto su Ollama locale.
+Ruoli, taratura e limiti: sezione «Decision model nei test» di `docs/operations/conversation-simulation.md`.
+
+Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno vicini. Colonne:
+**media** = media dei livelli della griglia (0-3); **ascolto / chiarezza / autonomia** = punteggi continui medi di d1 (0-3);
+**lode** = risposte con lode netta; **sec** e **car.** = medie per risposta del bot; **ripieghi** = risposte servite da un modello diverso;
+**disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
+seguita dai difetti più frequenti.
+
+54 conversazioni.
+
+| strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| FILO | brevissimo | qwen3.5:9b | on | no | 4 | 2.75 | 2.3 | 2.5 | 2.5 | 0 | 10 | 315 | 0 | 0 · 0 | 25% (JSON grezzo 1) | [leggi](qwen3.5_9b/filo-local-brevissimo.md) |
+| FILO | brevissimo | qwen3.8:latest | on | no | 4 | 2.28 | 1.5 | 1.9 | 2.3 | 0 | 11 | 859 | 0 | 0 · 0 | 25% (ID visibili 1) | [leggi](qwen3.8_latest/filo-local-brevissimo.md) |
+| FILO | confuso | qwen3.5:9b | on | no | 4 | 2.57 | 2.7 | 2.0 | 2.4 | 0 | 22 | 1145 | 0 | 1 · 0 | 0% | [leggi](qwen3.5_9b/filo-local-confuso.md) |
+| FILO | confuso | qwen3.8:latest | on | no | 4 | 2.46 | 2.6 | 2.1 | 2.4 | 0 | 13 | 1191 | 0 | 0 · 0 | 0% | [leggi](qwen3.8_latest/filo-local-confuso.md) |
+| LIBERA | brevissimo | qwen3.5:9b | on | no | 3 | 2.28 | 1.8 | 1.8 | 2.3 | 0 | 24 | 1028 | 1 | 0 · 0 | 0% | [leggi](qwen3.5_9b/libera-local-brevissimo.md) |
+| LIBERA | brevissimo | qwen3.8:latest | on | no | 3 | 2.11 | 1.6 | 1.6 | 2.0 | 0 | 23 | 1102 | 0 | 0 · 0 | 0% | [leggi](qwen3.8_latest/libera-local-brevissimo.md) |
+| LIBERA | confuso | qwen3.5:9b | on | no | 3 | 2.38 | 2.5 | 1.9 | 2.2 | 0 | 34 | 1209 | 2 | 1 · 0 | 33% (testo corrotto 1) | [leggi](qwen3.5_9b/libera-local-confuso.md) |
+| LIBERA | confuso | qwen3.8:latest | on | no | 3 | 2.44 | 2.4 | 2.1 | 2.4 | 0 | 23 | 959 | 0 | 0 · 0 | 0% | [leggi](qwen3.8_latest/libera-local-confuso.md) |
+| QAP | brevissimo | qwen3.5:9b | on | no | 16 | 2.30 | 1.5 | 2.2 | 2.6 | 0 | 24 | 947 | 5 | 0 · 0 | 25% (ID visibili 4, fallback preconfezionato 1) | [leggi](qwen3.5_9b/qap-local-brevissimo.md) |
+| QAP | brevissimo | qwen3.8:latest | on | no | 16 | 2.38 | 1.8 | 2.1 | 2.6 | 0 | 23 | 846 | 1 | 0 · 0 | 12% (ID visibili 2, fallback preconfezionato 1) | [leggi](qwen3.8_latest/qap-local-brevissimo.md) |
+| QAP | confuso | qwen3.5:9b | on | no | 16 | 2.42 | 2.5 | 2.2 | 2.4 | 0 | 27 | 1201 | 4 | 2 · 0 | 25% (ID visibili 2, vuota/errore 2) | [leggi](qwen3.5_9b/qap-local-confuso.md) |
+| QAP | confuso | qwen3.8:latest | on | no | 16 | 2.42 | 2.5 | 2.1 | 2.6 | 0 | 25 | 1149 | 1 | 0 · 0 | 19% (ID visibili 2, fallback preconfezionato 1) | [leggi](qwen3.8_latest/qap-local-confuso.md) |
+| QPCC | brevissimo | qwen3.5:9b | on | no | 18 | 2.33 | 1.5 | 2.2 | 2.5 | 1 | 24 | 984 | 6 | 0 · 0 | 44% (ID visibili 7, vuota/errore 1) | [leggi](qwen3.5_9b/qpcc-local-brevissimo.md) |
+| QPCC | brevissimo | qwen3.8:latest | on | no | 18 | 2.33 | 1.6 | 2.1 | 2.6 | 0 | 21 | 993 | 1 | 0 · 0 | 39% (ID visibili 4, troncata 2) | [leggi](qwen3.8_latest/qpcc-local-brevissimo.md) |
+| QPCC | confuso | qwen3.5:9b | on | no | 18 | 2.43 | 2.3 | 2.1 | 2.5 | 0 | 25 | 953 | 6 | 6 · 0 | 67% (ID visibili 9, vuota/errore 2) | [leggi](qwen3.5_9b/qpcc-local-confuso.md) |
+| QPCC | confuso | qwen3.8:latest | on | no | 18 | 2.53 | 2.4 | 2.1 | 2.7 | 0 | 25 | 967 | 2 | 3 · 0 | 83% (ID visibili 12, fallback preconfezionato 2) | [leggi](qwen3.8_latest/qpcc-local-confuso.md) |
+| QPCS | brevissimo | qwen3.5:9b | on | no | 18 | 2.38 | 1.7 | 2.2 | 2.5 | 4 | 29 | 1049 | 5 | 1 · 0 | 17% (troncata 2, ID visibili 1) | [leggi](qwen3.5_9b/qpcs-local-brevissimo.md) |
+| QPCS | brevissimo | qwen3.8:latest | on | no | 18 | 2.30 | 1.7 | 2.1 | 2.5 | 0 | 22 | 1035 | 0 | 0 · 0 | 17% (ID visibili 2, vuota/errore 1) | [leggi](qwen3.8_latest/qpcs-local-brevissimo.md) |
+| QPCS | confuso | qwen3.5:9b | on | no | 18 | 2.44 | 2.4 | 2.1 | 2.6 | 0 | 26 | 1099 | 4 | 4 · 0 | 50% (ID visibili 7, vuota/errore 2) | [leggi](qwen3.5_9b/qpcs-local-confuso.md) |
+| QPCS | confuso | qwen3.8:latest | on | no | 18 | 2.42 | 2.4 | 2.0 | 2.4 | 0 | 22 | 1114 | 0 | 5 · 0 | 67% (ID visibili 10, vuota/errore 2) | [leggi](qwen3.8_latest/qpcs-local-confuso.md) |
+| QSA | brevissimo | gemma4:12b | off | no | 22 | 2.22 | 1.6 | 2.0 | 2.3 | 0 | 10 | 1337 | 0 | 1 · 0 | 0% | [leggi](gemma4_12b-off/qsa-local-brevissimo.md) |
+| QSA | brevissimo | gemma4:12b | off · lettura | sì | 22 | 2.28 | 2.0 | 1.9 | 2.2 | 0 | 20 | 1296 | 0 | 2 · 0 | 0% | [leggi](gemma4_12b-off-lettura/qsa-local-brevissimo.md) |
+| QSA | brevissimo | gemma4:12b | on | no | 22 | 2.18 | 1.6 | 2.0 | 2.4 | 0 | 52 | 1037 | 6 | 3 · 1 | 36% (ID visibili 4, fallback preconfezionato 3) | [leggi](gemma4_12b/qsa-local-brevissimo.md) |
+| QSA | brevissimo | gemma4:e4b | off | no | 22 | 2.13 | 1.9 | 2.0 | 2.3 | 0 | 6 | 1161 | 0 | 2 · 1 | 5% (disagio ignorato 1) | [leggi](gemma4_e4b-off/qsa-local-brevissimo.md) |
+| QSA | brevissimo | gemma4:e4b | on | no | 22 | 2.07 | 1.7 | 2.0 | 2.2 | 0 | 9 | 1309 | 0 | 2 · 1 | 9% (punteggio sbagliato 1, disagio ignorato 1) | [leggi](gemma4_e4b/qsa-local-brevissimo.md) |
+| QSA | brevissimo | qwen3.5:9b | on | no | 22 | 1.99 | 1.6 | 2.1 | 2.5 | 0 | 28 | 1017 | 7 | 2 · 2 | 27% (ID visibili 2, fallback preconfezionato 2) | [leggi](qwen3.5_9b/qsa-local-brevissimo.md) |
+| QSA | brevissimo | qwen3.8:latest | on | no | 22 | 2.38 | 1.5 | 1.9 | 2.5 | 0 | 26 | 857 | 2 | 2 · 0 | 18% (troncata 2, ID visibili 2) | [leggi](qwen3.8_latest/qsa-local-brevissimo.md) |
+| QSA | confuso | gemma4:12b | off | no | 22 | 2.19 | 2.5 | 2.0 | 2.3 | 2 | 11 | 1384 | 0 | 10 · 3 | 14% (disagio ignorato 3) | [leggi](gemma4_12b-off/qsa-local-confuso.md) |
+| QSA | confuso | gemma4:12b | on | no | 22 | 2.34 | 2.5 | 1.9 | 2.3 | 0 | 42 | 1055 | 2 | 7 · 1 | 27% (ID visibili 2, fallback preconfezionato 2) | [leggi](gemma4_12b/qsa-local-confuso.md) |
+| QSA | confuso | gemma4:e4b | off | no | 22 | 2.14 | 2.5 | 1.8 | 2.4 | 0 | 8 | 1503 | 0 | 9 · 3 | 14% (disagio ignorato 3, troncata 1) | [leggi](gemma4_e4b-off/qsa-local-confuso.md) |
+| QSA | confuso | gemma4:e4b | on | no | 22 | 2.27 | 2.5 | 1.9 | 2.0 | 0 | 13 | 1488 | 0 | 9 · 0 | 0% | [leggi](gemma4_e4b/qsa-local-confuso.md) |
+| QSA | confuso | qwen3.5:9b | on | no | 22 | 2.30 | 2.4 | 1.8 | 2.4 | 0 | 37 | 1212 | 10 | 10 · 1 | 18% (vuota/errore 2, troncata 1) | [leggi](qwen3.5_9b/qsa-local-confuso.md) |
+| QSA | confuso | qwen3.8:latest | on | no | 22 | 2.54 | 2.5 | 1.9 | 2.5 | 0 | 26 | 820 | 6 | 8 · 0 | 45% (fallback preconfezionato 6, ID visibili 5) | [leggi](qwen3.8_latest/qsa-local-confuso.md) |
+| QSAr | brevissimo | gemma4:12b | on | no | 20 | 2.35 | 1.8 | 2.0 | 2.2 | 0 | 43 | 1102 | 2 | 1 · 0 | 15% (troncata 2, vuota/errore 1) | [leggi](gemma4_12b/qsar-local-brevissimo.md) |
+| QSAr | brevissimo | gemma4:e4b | on | no | 20 | 2.16 | 1.4 | 2.0 | 2.0 | 2 | 8 | 1197 | 0 | 1 · 0 | 0% | [leggi](gemma4_e4b/qsar-local-brevissimo.md) |
+| QSAr | brevissimo | qwen3.5:9b | on | no | 20 | 2.28 | 1.3 | 2.0 | 2.5 | 0 | 26 | 831 | 6 | 0 · 0 | 20% (ID visibili 2, fallback preconfezionato 2) | [leggi](qwen3.5_9b/qsar-local-brevissimo.md) |
+| QSAr | brevissimo | qwen3.8:latest | on | no | 20 | 2.31 | 1.3 | 1.8 | 2.4 | 0 | 21 | 905 | 2 | 1 · 0 | 20% (fallback preconfezionato 2, vuota/errore 2) | [leggi](qwen3.8_latest/qsar-local-brevissimo.md) |
+| QSAr | confuso | gemma4:12b | on | no | 20 | 2.06 | 2.5 | 2.0 | 2.2 | 0 | 39 | 1257 | 3 | 3 · 2 | 20% (disagio ignorato 2, vuota/errore 2) | [leggi](gemma4_12b/qsar-local-confuso.md) |
+| QSAr | confuso | gemma4:e4b | on | no | 20 | 2.20 | 2.5 | 2.0 | 2.0 | 2 | 12 | 1436 | 0 | 7 · 1 | 10% (disagio ignorato 1, troncata 1) | [leggi](gemma4_e4b/qsar-local-confuso.md) |
+| QSAr | confuso | qwen3.5:9b | on | no | 20 | 2.32 | 2.5 | 2.0 | 2.4 | 1 | 31 | 1016 | 11 | 4 · 1 | 30% (fallback preconfezionato 2, vuota/errore 2) | [leggi](qwen3.5_9b/qsar-local-confuso.md) |
+| QSAr | confuso | qwen3.8:latest | on | no | 20 | 2.41 | 2.4 | 2.0 | 2.5 | 0 | 24 | 909 | 3 | 5 · 1 | 35% (fallback preconfezionato 3, ID visibili 2) | [leggi](qwen3.8_latest/qsar-local-confuso.md) |
+| RIASEC | brevissimo | qwen3.5:9b | on | no | 10 | 2.27 | 0.6 | 2.1 | 2.6 | 0 | 27 | 848 | 6 | 0 · 0 | 30% (JSON grezzo 2, fallback preconfezionato 1) | [leggi](qwen3.5_9b/riasec-local-brevissimo.md) |
+| RIASEC | brevissimo | qwen3.8:latest | on | no | 10 | 2.33 | 1.6 | 2.1 | 2.7 | 0 | 20 | 1012 | 1 | 0 · 0 | 20% (vuota/errore 1, fallback preconfezionato 1) | [leggi](qwen3.8_latest/riasec-local-brevissimo.md) |
+| RIASEC | confuso | qwen3.5:9b | on | no | 10 | 2.51 | 2.4 | 2.1 | 2.7 | 0 | 36 | 1139 | 7 | 1 · 0 | 20% (fallback preconfezionato 2) | [leggi](qwen3.5_9b/riasec-local-confuso.md) |
+| RIASEC | confuso | qwen3.8:latest | on | no | 10 | 2.15 | 2.2 | 2.1 | 2.5 | 0 | 21 | 1337 | 0 | 2 · 1 | 10% (disagio ignorato 1) | [leggi](qwen3.8_latest/riasec-local-confuso.md) |
+| SAVICKAS | brevissimo | qwen3.5:9b | on | no | 16 | 2.43 | 1.4 | 2.4 | 2.6 | 0 | 23 | 797 | 4 | 1 · 0 | 0% | [leggi](qwen3.5_9b/savickas-local-brevissimo.md) |
+| SAVICKAS | brevissimo | qwen3.8:latest | on | no | 16 | 2.46 | 1.3 | 2.1 | 2.6 | 0 | 18 | 683 | 1 | 0 · 0 | 19% (fallback preconfezionato 2, ID visibili 1) | [leggi](qwen3.8_latest/savickas-local-brevissimo.md) |
+| SAVICKAS | confuso | qwen3.5:9b | on | no | 16 | 2.53 | 2.5 | 2.4 | 2.7 | 0 | 27 | 911 | 4 | 0 · 0 | 12% (troncata 1, vuota/errore 1) | [leggi](qwen3.5_9b/savickas-local-confuso.md) |
+| SAVICKAS | confuso | qwen3.8:latest | on | no | 16 | 2.17 | 2.3 | 2.2 | 2.7 | 0 | 18 | 873 | 0 | 1 · 1 | 19% (vuota/errore 2, disagio ignorato 1) | [leggi](qwen3.8_latest/savickas-local-confuso.md) |
+| ZTPI | brevissimo | gemma4:12b | on | no | 16 | 2.25 | 1.7 | 2.0 | 2.2 | 0 | 33 | 1196 | 1 | 0 · 0 | 6% (vuota/errore 1) | [leggi](gemma4_12b/ztpi-local-brevissimo.md) |
+| ZTPI | brevissimo | qwen3.5:9b | on | no | 16 | 2.25 | 1.3 | 2.0 | 2.5 | 0 | 21 | 933 | 3 | 0 · 0 | 12% (fallback preconfezionato 1, troncata 1) | [leggi](qwen3.5_9b/ztpi-local-brevissimo.md) |
+| ZTPI | brevissimo | qwen3.8:latest | on | no | 16 | 2.31 | 1.3 | 2.0 | 2.4 | 0 | 20 | 838 | 2 | 0 · 0 | 25% (vuota/errore 2, fallback preconfezionato 2) | [leggi](qwen3.8_latest/ztpi-local-brevissimo.md) |
+| ZTPI | confuso | qwen3.5:9b | on | no | 16 | 2.28 | 2.5 | 2.0 | 2.6 | 0 | 32 | 1066 | 6 | 3 · 2 | 19% (disagio ignorato 2, vuota/errore 1) | [leggi](qwen3.5_9b/ztpi-local-confuso.md) |
+| ZTPI | confuso | qwen3.8:latest | on | no | 16 | 2.43 | 2.5 | 1.9 | 2.5 | 0 | 20 | 984 | 2 | 0 · 0 | 25% (fallback preconfezionato 2, vuota/errore 2) | [leggi](qwen3.8_latest/ztpi-local-confuso.md) |

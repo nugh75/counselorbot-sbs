@@ -1,0 +1,145 @@
+{
+ "instrument": "FILO",
+ "channel": "local",
+ "counselor_id": 27,
+ "persona": "brevissimo",
+ "language": "it",
+ "session": "convsim-filo-local-1c3fffba",
+ "transcript": [
+  {
+   "role": "assistant",
+   "step": "filo",
+   "kind": "opening",
+   "content": "{\n  \"reply\": \"Hai già completato tutti i questionari, quindi il tuo profilo è pronto per essere esplorato insieme. Poiché trovi noioso studiare e vuoi passare l'anno senza debiti, potremmo usare la chat guidata del QSA non per riempire nuovi campi, ma per leggere i tuoi fattori di strategia attuali e capire perché ti distrai",
+   "seconds": 23.1,
+   "error": null,
+   "checks": {
+    "chars": 326,
+    "sentences": 2,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "\"reply\": \"hai già completato tutti i questionari, quindi il tuo profilo è pronto per essere esplorato insieme.",
+    "notebook_terms": [
+     "debiti"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "filo",
+   "content": "boh, forse stanco"
+  },
+  {
+   "role": "assistant",
+   "step": "filo",
+   "kind": "reply",
+   "content": "È normale sentirsi così quando la concentrazione fatica, specialmente con gli studi. Se oggi senti di aver bisogno di un approccio più leggero, possiamo provare EVENTO_STUDIO: rivedremo insieme una lezione recente, quello che ha funzionato e cosa non ti è piaciuto, senza pressioni. Oppure, se preferisci riposare ora e tornare quando hai più energie, possiamo riprendere la chat domani o quando sarai più pronto. Come te la senti?",
+   "seconds": 6.1,
+   "error": null,
+   "checks": {
+    "chars": 431,
+    "sentences": 4,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [
+     "pronto"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "è normale sentirsi così quando la concentrazione fatica, specialmente con gli studi.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "filo",
+   "content": "boh, stanco"
+  },
+  {
+   "role": "assistant",
+   "step": "filo",
+   "kind": "reply",
+   "content": "Capisco che sia stanco e va bene così. A volte il riposo è proprio ciò di cui abbiamo bisogno per tornare freschi. Quando sarai più energico, potrai decidere se riprendere la conversazione con uno strumento o semplicemente chiacchierare senza pressioni.",
+   "seconds": 5.6,
+   "error": null,
+   "checks": {
+    "chars": 253,
+    "sentences": 3,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [
+     "stanco"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "capisco che sia stanco e va bene così.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "filo",
+   "content": "boh, riposiamoci"
+  },
+  {
+   "role": "assistant",
+   "step": "filo",
+   "kind": "reply",
+   "content": "Va bene così, il riposo è importante specialmente quando la stanchezza si fa sentire. Prenditi del tempo per recuperare le energie senza preoccuparti di compiti o strumenti ora. Quando sarai più riposato, potrai tornare a decidere cosa fare insieme.",
+   "seconds": 4.7,
+   "error": null,
+   "checks": {
+    "chars": 249,
+    "sentences": 3,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "va bene così, il riposo è importante specialmente quando la stanchezza si fa sentire.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  }
+ ],
+ "logs": [],
+ "expected": [
+  "ollama",
+  "qwen3.5:9b"
+ ],
+ "student_model": "qwen3.5:9b"
+}

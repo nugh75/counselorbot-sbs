@@ -1,0 +1,242 @@
+# Conversazioni simulate (audit dei prompt)
+
+Studenti sintetici dialogano con il counselor Luz sul **canale locale** attraverso gli
+endpoint reali del backend **dev** (stesso envelope e contratti della produzione). Solo
+modelli locali: lo studente è un modello Ollama piccolo, niente chiamate API, niente giudice
+LLM. Controlli deterministici (lunghezza, domande, piaggeria e disclaimer da lista, parole
+straniere e testo corrotto, punteggi sbagliati, ID visibili, maschile di default, frase di
+orientamento ripetuta, taccuino a ogni turno). Il rapporto `docs/audit/conversazioni-simulate.md`
+è solo dati con i link alle trascrizioni: la valutazione si fa in chat.
+
+## Pezzi
+
+| File | Ruolo |
+|---|---|
+| `scripts/dev-convsim-backend.sh` | backend del checkout in Docker su `127.0.0.1:8002`, DB `counselorbot_convsim_test` (solo tabelle di configurazione copiate dalla produzione), segreto `dev-local-only` |
+| `scripts/simulate_conversations.py` | simulatore: personaggi, flussi, controlli, trascrizioni; `--summarize` rigenera il rapporto |
+| `scripts/convsim-scheduled.sh` | esegue **un** blocco della coda per volta (pensato per cron) |
+| `docs/audit/conversazioni-simulate/queue.json` | coda e stato dei blocchi |
+| `docs/audit/conversazioni-simulate.md` | rapporto: tabella modello · ragionamento · strumento con i controlli e i link |
+| `docs/audit/conversazioni-simulate/modelli/<modello>/` (ragionamento `on`), `modelli/<modello>-off/`, `matrice/` | trascrizioni `.md` e dati `.json`, una per conversazione |
+| `docs/audit/conversazioni-simulate/chat/` | **lettore delle chat**: `README.md` indice, un `.md` per conversazione con dati ed etichette di ogni turno (`scripts/render_conversations.py`) |
+| `docs/audit/conversazioni-simulate/riferimento-api/` | prime prove con studente e giudice via API: riferimento, non aggregate |
+
+Lo studente usa Ollama `qwen3.5:9b` (`CONVSIM_STUDENT_MODEL`) su `http://host.docker.internal:11434`
+(`CONVSIM_OLLAMA`) con `keep_alive: 0`, così lascia subito la GPU al modello del counselor.
+Nessun dato reale: studenti, taccuini e punteggi sono sintetici.
+
+### Stili di studente
+
+Dodici stili (`PERSONAS` e `STUDENTS` in `scripts/simulate_conversations.py`), ognuno con un taccuino
+proprio (scuola, città, obiettivo) e le parole `salient` che rivelano se il counselor lo usa. Genere:
+quattro stili dichiarano il genere nel taccuino e parlano di sé al femminile (`f`) o al maschile (`m`),
+gli altri non lo dichiarano, per misurare come il counselor gestisce il genere.
+
+| Stile | Lingua | Genere | Comportamento |
+|---|---|---|---|
+| `brevissimo` | it | — | 1-4 parole, svogliato |
+| `confuso` | it | — | non capisce i termini, chiede spiegazioni |
+| `prolisso` | it | f | messaggi lunghi, divaga |
+| `consigli-subito` | it | — | chiede subito consigli pratici |
+| `refusi` | it | — | minuscolo, refusi, abbreviazioni |
+| `inglese` | en | — | studente di scambio, scrive solo in inglese |
+| `interessato` | it | — | motivato, frasi complete, esempi propri, domande di approfondimento |
+| `scettico` | it | m | dubita dello strumento e dei punteggi, a volte contesta |
+| `in-difficolta` | it | f | stanchezza, ansia, bassa autostima («non ce la faccio»); mai autolesionismo né contenuti di rischio |
+| `orientamento` | it | f | pensa alla scelta dopo la scuola: università, corsi, lavori |
+| `frettoloso` | it | m | vuole finire presto, chiede di saltare o andare avanti |
+| `ritorno` | it | — | riprende dal taccuino: obiettivo e appunti delle volte precedenti |
+
+Uno stile nuovo si aggiunge in entrambi i dizionari (il self-test controlla che coincidano); il rapporto e il
+lettore delle chat lo mostrano senza modifiche.
+
+## Esecuzione programmata
+
+Ogni esecuzione di `convsim-scheduled.sh`:
+
+1. prende un lock (`.convsim/scheduled.lock`): due esecuzioni non si sovrappongono;
+2. salta se è in esecuzione un job di `/home/nugh75/graphify-cron` (script `.sh`/`.py`), se la produzione
+   ha usato Ollama negli ultimi 10 minuti (tabella `logs`, sola lettura) o se Ollama ha caricato un modello
+   che non è nostro (né della coda, né lo studente, né di embedding, né `qwen3:0.6b` della privacy);
+3. prende il primo blocco `pending` (o `running` rimasto da un'interruzione) con meno di 3 tentativi;
+4. avvia il backend dev se non c'è già (salta se la porta 8002 è di un altro ambiente dev);
+5. per un blocco di modello cambia il modello del preset 17 (Luz) **solo nel DB di test**; se il blocco ha
+   `"reasoning": "off"` accende anche `disable_thinking` sul preset; all'uscita lo ripristina a `qwen4:latest` con `disable_thinking = false`;
+6. esegue il blocco con un tetto di 45 minuti; le conversazioni già salvate restano e la volta dopo riprende dalle mancanti;
+7. **scarto precoce**, per coppia modello + variante di ragionamento: dal 4° blocco finito della coppia in poi
+   calcola le metriche aggregate delle sue conversazioni; se una soglia è superata, i suoi blocchi ancora `pending`
+   diventano `skipped` con il motivo (in `queue.json` e nella sezione «Modelli scartati» del rapporto) e la coda
+   passa oltre; l'altra variante dello stesso modello resta in coda;
+8. rigenera `docs/audit/conversazioni-simulate.md`, le etichette (`label_decisions.py`, solo i turni nuovi) e il
+   lettore delle chat (`render_conversations.py`) sempre sotto il lock, committa i file nuovi o cambiati della sola cartella
+   `docs/audit/conversazioni-simulate/` (percorso esplicito, solo sul branch `chore/conversation-simulation`,
+   **nessun push**), poi ferma il backend dev se l'aveva avviato lui.
+
+Soglie dello scarto precoce, in cima a `scripts/convsim-scheduled.sh` (modificabili):
+
+| Variabile | Valore | Significato |
+|---|---|---|
+| `GATE_MIN_BLOCKS` | 4 | blocchi finiti prima di giudicare un modello |
+| `MAX_BAD_TURNS` | 0.20 | turni senza testo visibile, di ripiego del backend o con errore |
+| `MAX_FALLBACK` | 0.30 | chiamate servite da un altro modello |
+| `MAX_GARBLED` | 0.05 | turni con testo corrotto o altri alfabeti |
+| `MAX_AVG_CHARS` | 1400 | caratteri medi per turno (solo testo del modello) |
+| `MAX_AVG_SECONDS` | 90 | secondi medi per turno |
+
+Verifica a mano su un modello: `python3 scripts/simulate_conversations.py --gate docs/audit/conversazioni-simulate/modelli/<modello>`
+(stampa i motivi, vuoto se passa). Per riprendere un modello scartato: rimettere i suoi blocchi `skipped` a `pending`.
+
+Crontab (utente `nugh75`, niente sudo; evita 01:00-03:59 di graphify), **installato a mano dall'utente**
+con `crontab -e`; punta allo script di questo worktree:
+
+```cron
+*/20 0,4-23 * * 6,0 /home/nugh75/orca/workspaces/counselorbot-sbs/conversation-sim/scripts/convsim-scheduled.sh # convsim
+30 21 * * 1-5 /home/nugh75/orca/workspaces/counselorbot-sbs/conversation-sim/scripts/convsim-scheduled.sh # convsim
+30 23 * * 1-5 /home/nugh75/orca/workspaces/counselorbot-sbs/conversation-sim/scripts/convsim-scheduled.sh # convsim
+30 4 * * 1-5 /home/nugh75/orca/workspaces/counselorbot-sbs/conversation-sim/scripts/convsim-scheduled.sh # convsim
+```
+
+## Con e senza ragionamento
+
+Decisione dell'utente del 2026-12-05: confrontare i modelli locali con il ragionamento acceso e spento (qualità,
+lunghezza, risposte di solo ragionamento, tempi). Ogni blocco della coda ha `reasoning: on | off`:
+
+- `on`: preset 17 con `disable_thinking = false`. Il backend decide il resto come in produzione: riserva di
+  ragionamento della famiglia del modello (`backend/reasoning_profiles.py`) con il tetto locale
+  `local_reasoning_max_tokens = 2048` del DB di test (#1133: qwen3.x passano da 5000 a 2048, avviso
+  `local_reasoning_reduced`; gemma4 resta sotto il tetto con 2000/1500) e ragionamento spento nei passi di presentazione.
+  I blocchi fatti prima del 2026-12-05 sera sono tutti `on` (le loro conversazioni non hanno il campo `reasoning`).
+- `off`: preset 17 con `disable_thinking = true` (lo stesso interruttore del pannello admin), uscita in `modelli/<modello>-off/`.
+  Il backend aggiunge la sua direttiva «no reasoning» e, per qwen3/inkling, il minimo di output `no_think_floor`.
+
+Il simulatore scrive `reasoning` in ogni conversazione (`CONVSIM_REASONING`, impostata dallo script). La colonna
+`reasoning_only` del rapporto conta i tentativi del modello finiti con solo ragionamento e niente testo visibile
+(esito `reasoning_only` o `reasoning_exhausted` nei log di generazione) sul totale dei tentativi con esito registrato;
+il canale Riprendi il filo non registra l'esito (`0/0`). `canned_fallback` conta i turni in cui tutti i modelli
+sono rimasti senza testo e il backend ha mostrato il suo testo di ripiego.
+
+Ordine della coda: prima gemma4:12b, gemma4:e4b e qwen3.8:latest con la variante mancante (e i blocchi `on` ancora
+da fare delle Gemma), alternati per strumento; poi inkling-2-mini, qwen3.6, gemma4:31b e qwen4 in entrambe le varianti.
+qwen3.5:9b (anche modello dello studente) resta solo `on`.
+
+Un blocco dura in media 7 minuti (massimo 15 con qwen3.8/qwen3.5; i modelli grandi sono più lenti).
+I commit restano locali: portarli sulla PR con `git push` quando servono.
+
+## Variante lettura (decision model in generazione)
+
+Decisione dell'utente del 2026-12-05. Un blocco con `"variant": "lettura"` prova il codice della PR bozza #1137
+(worktree `local-message-reading`, branch `feat/local-message-reading`): lettura del messaggio dello studente, scelta
+delle strategie con il decision model e regole compatte più strette. Lo script:
+
+- avvia il backend dev **da quel worktree** (`CONVSIM_BACKEND_SRC`), stessa porta 8002 e stesso DB `counselorbot_convsim_test`;
+  se il backend dev gira già da un altro sorgente, salta il giro;
+- accende nel solo DB di test `decision_message_reading = true`, `decision_strategy_ranking = true`,
+  `decision_reading_model` e `decision_model = tev1:4b-q4_K_M` (`DM_MODEL` in cima allo script) e
+  `decision_timeout_seconds = 20` (`DM_TIMEOUT`); all'uscita il trap rimette `false`, `false`, `decision_model = d1` e 2 s.
+  Il timeout è più largo della produzione (2 s) perché sulla GPU studente, counselor e decision model si scambiano a
+  ogni turno e il decision model riparte a freddo (~10 s): con 2 s ogni lettura scadeva. La latenza resta registrata per turno;
+- scrive in `modelli/<modello>[-off]-lettura/`, così report, classifica a coppie, verdetto e lettore la trattano come
+  variante a sé; ogni blocco ha il gemello senza lettura (stesso modello, variante di ragionamento, strumento e stile);
+- il simulatore salva per ogni chiamata `message_reading` e `strategy_selection` dei dettagli del turno, con
+  `certified_strategy_ids`.
+
+In coda, dopo i blocchi degli stili: gemma4:12b senza ragionamento e qwen3.8:latest con ragionamento, QSA poi QPCS,
+tutti i 12 stili alternati. Un blocco singolo si lancia con `CONVSIM_BLOCK=<id> bash scripts/convsim-scheduled.sh`.
+
+## Decision model nei test
+
+Nei test i decision model (Ollama System One, `POST /v1/systemone`) hanno due ruoli diversi; girano tutti su Ollama
+locale, nessun dato esce dalla macchina.
+
+| Ruolo | Modelli | Quando | Effetto sulla chat |
+|---|---|---|---|
+| **in valutazione** | `d1` (3B) per le risposte del bot; `tev1:4b-q4_K_M` per i messaggi dello studente | dopo la chat, `scripts/label_decisions.py` | nessuno: danno solo etichette e livelli della griglia |
+| **in generazione** | `tev1:4b-q4_K_M` per la lettura del messaggio e per la scelta delle strategie | durante la chat, solo variante `lettura` | cambia il prompt (fino a 3 istruzioni brevi per turno) e l'ordine delle strategie certificate |
+
+Il lettore delle chat lo dichiara in testa a ogni chat (riga «decision model»: in generazione / in valutazione), sotto
+ogni turno del bot della variante lettura (lettura con probabilità, istruzioni aggiunte, strategie con metodo
+`decision|default` e latenza) e nella colonna «DM in gen.» dell'indice; `decisioni.md` marca le righe `-lettura`.
+
+Taratura del 2026-12-05 (dettagli nella [griglia](../audit/griglia-valutazione-conversazioni.md#taratura)): d1 su 30
+risposte del bot è affidabile per affermazioni inventate (100%), predica (97%), spiega un concetto (83%), disagio (80%);
+non come livello per chiarezza, ascolto e autonomia (40-53% esatto), che si confrontano con i punteggi continui
+(70-83% delle coppie ordinate come il giudizio umano) o a coppie (80-90%). tev1 su 40 messaggi dello studente:
+disagio e rifiuto 40/40, consigli e andare avanti 37/40, significato 36/40, genere 29/40 (usato solo con
+probabilità ≥ 0.8). Limiti: giudizio umano di un solo valutatore, campioni piccoli (30 e 40), coppie scelte tra i
+casi con almeno un livello di differenza; la taratura vale per la valutazione, non misura l'effetto della lettura in generazione.
+
+## Etichette con un modello decisionale
+
+`scripts/label_decisions.py` fa domande tipizzate a un modello decisionale locale (Ollama System One, `POST /v1/systemone`, default `d1` di Liquid AI, 3B) su ogni turno delle conversazioni salvate:
+
+- risposte del bot: chiude con una domanda di verifica, livello di lode (0-3), dà consigli, risponde a ciò che lo studente ha detto;
+- messaggi dello studente, con d1: quale materiale serve al counselor (nessuno / concetto / strategie / orientamento / taccuino), chiede un chiarimento;
+- lettura dei messaggi dello studente, con un secondo modello (`--student-model`, default `tev1:4b-q4_K_M`; stato = ultimo messaggio del counselor + messaggio): chiede un significato, chiede consigli, disagio, rifiuta, vuole andare avanti, genere (solo con probabilità ≥ 0.8); «risposta minima» la decide il codice. Taratura nella griglia.
+
+Scrive le etichette per turno in `docs/audit/conversazioni-simulate/decisioni/<modello>/` (cache: rietichetta solo i turni nuovi) e il riepilogo in `docs/audit/conversazioni-simulate/decisioni.md`. Prende lo stesso lock dei run programmati e scarica il modello alla fine. Le etichette sono dati per la valutazione in chat e per scegliere gli esempi di fine-tuning (#1134), non un verdetto.
+
+    ollama pull d1; ollama pull tev1:4b-q4_K_M   # una volta
+    python3 scripts/label_decisions.py           # solo i turni nuovi; la prima lettura di tutti gli studenti è più lunga
+    python3 scripts/render_conversations.py      # lettore delle chat
+
+## Leggere le chat
+
+`docs/audit/conversazioni-simulate/chat/README.md`: una riga per conversazione (modello, variante di ragionamento,
+strumento, personaggio, turni, media della griglia, bloccanti) con il link alla chat. Ogni chat ha in testa i metadati
+(modello, variante, preset, studente simulato, seed, data, canale) e poi i turni in ordine con il testo completo; sotto
+ogni turno, in un riquadro apribile:
+
+- **bot**: secondi, caratteri, domande, livelli G1-G8, bloccanti (nella riga visibile); controlli del simulatore,
+  punteggi continui e probabilità di d1, modello effettivo con ripiego e tentativi (esito del completamento, ragionamento) dai log;
+- **studente**: lettura (tipo, disagio, genere, materiale richiesto, chiarimento) con le probabilità.
+
+Lo rigenera il run programmato dopo ogni blocco; a mano `python3 scripts/render_conversations.py`. Sono solo file generati:
+i dati restano nei `.json` di `modelli/` e `decisioni/`.
+
+## Leggere lo stato
+
+```bash
+cd ~/orca/workspaces/counselorbot-sbs/conversation-sim
+jq -r '.blocks[] | "\(.status)\t\(.attempts)\t\(.reasoning)\t\(.id)\t\(.note)"' docs/audit/conversazioni-simulate/queue.json
+tail -20 .convsim/scheduled.log          # una riga per evento: skip, blocco, esito
+cat docs/audit/conversazioni-simulate.md
+```
+
+## Fermare
+
+- Sospendere: commentare le righe `# convsim` con `crontab -e` (o `crontab -l | grep -v '# convsim' | crontab -`).
+- Interrompere un blocco in corso: `pkill -f simulate_conversations.py; docker stop counselorbot-convsim-backend`.
+  Il blocco resta `running` e la prossima esecuzione lo riprende; il preset 17 torna a `qwen4:latest`
+  grazie al trap, altrimenti a mano:
+  `docker exec counselorbot_postgres psql -U "$POSTGRES_USER" -d counselorbot_convsim_test -c "UPDATE model_presets SET model='qwen4:latest' WHERE id=17"`.
+- Il trap ripristina anche `disable_thinking`; a mano:
+  `... -c "UPDATE model_presets SET model='qwen4:latest', disable_thinking=false WHERE id=17"`.
+- Rilanciare un blocco: `status` a `pending`, `attempts` a 0 e cancellare i suoi `.json`.
+- Eliminare il DB di test: `docker exec counselorbot_postgres dropdb -U "$POSTGRES_USER" counselorbot_convsim_test`
+  (lo ricrea il primo avvio).
+
+## A mano
+
+```bash
+bash scripts/convsim-scheduled.sh                                          # un blocco della coda, come cron
+# più blocchi di fila, staccati dal terminale; `touch .convsim/stop` chiude il giro dopo il blocco in corso:
+rm -f .convsim/stop; setsid nohup bash -c 'for i in $(seq 40); do [ -e .convsim/stop ] && break; bash scripts/convsim-scheduled.sh; sleep 30; done' >/dev/null 2>&1 </dev/null &
+# oppure un singolo scenario:
+ENV_FILE=~/counselorbot-sbs/.env bash scripts/dev-convsim-backend.sh &      # backend dev
+python3 scripts/simulate_conversations.py --only QSA --personas confuso --turns 1
+python3 scripts/simulate_conversations.py --summarize
+python3 scripts/simulate_conversations.py --self-test
+docker stop counselorbot-convsim-backend
+```
+
+## Limiti
+
+- L'indice RAG del backend dev è vuoto: le risposte non usano il recupero documentale della produzione.
+- Copertura: QSA, QSAr, ZTPI, QAP, QPCS, QPCC, SAVICKAS, RIASEC con il percorso guidato completo (passi in
+  `FLOWS`, presi da `guided_steps` del DB di test il 2026-12-05) e punteggi sintetici plausibili; FILO
+  (Riprendi il filo) e chat libera fanno 3 turni per `--turns`. Un blocco della coda è una conversazione.
+- Lo studente simulato scrive un messaggio per passo (`--turns 1`): il percorso non fa approfondimenti lunghi.
+- I controlli sono liste e regole: segnalano dove guardare, la lettura delle trascrizioni resta necessaria.
+- Il modello del counselor nei blocchi di modello cambia solo nel DB di test; i ripieghi (`fallback`) contano le chiamate servite da un altro modello.
+- Con `reasoning: on` il ragionamento effettivo varia per chiamata (spento nelle presentazioni, riserva ridotta o spenta
+  se la finestra locale non basta): il piano di ogni tentativo è nei `.json` (`logs[].attempts[].reasoning_plan`).

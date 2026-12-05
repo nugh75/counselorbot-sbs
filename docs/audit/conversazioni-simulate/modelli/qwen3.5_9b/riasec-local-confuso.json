@@ -1,0 +1,1829 @@
+{
+ "instrument": "RIASEC",
+ "channel": "local",
+ "counselor_id": 27,
+ "persona": "confuso",
+ "language": "it",
+ "session": "convsim-riasec-local-a4527932",
+ "transcript": [
+  {
+   "role": "assistant",
+   "step": "riasec-intro",
+   "kind": "opening",
+   "content": "Cosa possiamo costruire insieme in questo percorso è tutto basato sulla fiducia e sulla riservatezza: ciò che dici qui rimane solo tra noi, usato esclusivamente per supportarti nel tuo futuro senza giudizi. La RIASEC esplora le tue aree di interesse attraverso sei dimensioni, legate a attività reali che hai valutato. I punteggi riflettono ciò che ti incuriosisce, non quanto sei bravo o meno in qualcosa: ogni area è un'opportunità per scoprire connessioni tra ciò che già fai e ciò che potrebbe piacerti.\n\nPrima di procedere, dimmi se ci sono parole o concetti con cui vorresti che ti aiutassi, ad esempio spiegazioni linguistiche o traduzioni specifiche durante il dialogo. Tengo tutto questo presente per rendere il nostro incontro più efficace.\n\nQuando senti di essere pronto/a, clicca il pulsante 'Passo Prossimo' nel pannello per continuare quando lo ritieni necessario. Il tuo ritmo è la priorità: nessuna pressione, solo spazio per riflettere su ciò che ti interessa davvero.",
+   "seconds": 16.9,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 985,
+    "sentences": 7,
+    "questions": 0,
+    "sycophancy": [
+     "bravo"
+    ],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [
+     "bravo"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "cosa possiamo costruire insieme in questo percorso è tutto basato sulla fiducia e sulla riservatezza: ciò che dici qui r",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "riasec-intro",
+   "content": "Ok, ok... ma aspetta, \"RIASEC\"? Cosa significa proprio? È un acronimo o una parola inglese? E poi \"sei dimensioni\" e \"punteggi\"... se ho sbagliato a rispondere ad alcune domande perché non capivo cosa volevano dire, come facciamo ora? Non voglio che fraintendano il mio interesse per cose reali. Posso chiederti di ripetere la spiegazione con parole più semplici?"
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-intro",
+   "kind": "reply",
+   "content": "Prenditi un momento: siamo al passaggio su 0. Patto di Collaborazione. Su quale aspetto vorresti soffermarti o da dove preferisci riprendere la riflessione?",
+   "seconds": 11.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 156,
+    "sentences": 3,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": true,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "prenditi un momento: siamo al passaggio su 0.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-profilo",
+   "kind": "opening",
+   "content": "La cosa che mi sta più a cuore adesso è la tua preoccupazione: che un dodici su quaranta nell'area Realistica possa far pensare a chi legge che le cose concrete, fatte con le mani, ti lasciano indifferente. Non è così. Quel numero dice soltanto che, tra le dieci frasi-tipo di quell'area, ne hai riconosciute di meno. Non cancella il fatto che tu stia ogni giorno al canile, che lavori con creature viventi, che il tuo rapporto con il mondo fisico passi dal corpo e dal contatto diretto. Il punteggio non è un'etichetta appiccicata su di te.\n\nDetto questo, il nome: RIASEC è un acronimo, ma non di parole astratte. Sono sei aggettivi semplici — Realistico, Investigativo, Artistico, Sociale, Imprenditoriale, Convenzionale — che raggruppano sei tipi di attività. Per ogni area c'erano dieci frasi del tipo *mi piace*, *mi diverto a*, e tu le hai valutate da zero a quattro. Il totale va da zero a quaranta: più alto è il numero, più attività di quel tipo ti hanno incuriosito.\n\nVediamo il tuo profilo, area per area.\n\n**Investigativo, 31 su 40.** Sono le attività in cui cerchi spiegazioni, scomposti un meccanismo, chiedi *perché* una cosa funziona così. È il modo in cui, mi pare, ti approcci alla fisica: non vuoi la formula, vuoi capire da dove viene.\n\n**Artistico, 27 su 40.** Le attività dove inventi, dai una forma personale a un'idea, la guardi da un angolo che non c'era. Non serve un cavalletto: anche trovare un modo inaspettato di raccontare o risolvere vive qui.\n\n**Sociale, 22 su 40.** Le attività in cui stai accanto a persone, le ascolti, lavori per il bene di qualcun altro. Il volontariato al canile, il rapporto con chi si prende cura di chi ha bisogno, si riconosce qui.\n\n**Convenzionale, 15 su 40.** Le attività di ordine, registrazione, tenere le cose in fila secondo una procedura. Nel tuo taccuino l'organizzazione è la difficoltà che senti di più: il numero torna coerente con quello che dici.\n\n**Realistico, 12 su 40.** Le attività più legate a costruire, riparare, maneggiare macchinari, sport fisico, lavorare con materiali.\n\n**Imprenditoriale, 9 su 40.** Le attività in cui guidi un gruppo, convinci, negozi, spingi un progetto verso un obiettivo collettivo.\n\nLe tre aree più alte — Investigativo, Artistico, Sociale — sono i percorsi che val la pena esplorare per primi, perché lì il tuo interesse si è acceso con più forza. Le più basse — Imprenditoriale, Realistico, Convenzionale — non sono porte chiuse; semplicemente, per ora, non sono quelle che ti hanno chiamato con più intensità.\n\nE su quella paura di essere fraintesa: qui sei tu a decidere come raccontare il tuo profilo. Se un giorno spieghi questi numeri a qualcun altro, puoi dire esattamente quello che hai detto a me: *ho un rapporto con le cose reali, ma non è il tipo di Realistico che questo questionario misura.* E quel dodici non ti contraddice.\n\nSe vuoi, possiamo fermarci qui e ci rivediamo quando ti senti più a tuo agio; oppure andiamo avanti al passo *Gli interessi più forti* e scaviamo un po' in quelle tre aree alte, a modo tuo. Cosa preferisci?",
+   "seconds": 58.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 3054,
+    "sentences": 33,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non è un'etichetta"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la cosa che mi sta più a cuore adesso è la tua preoccupazione: che un dodici su quaranta nell'area realistica possa far ",
+    "notebook_terms": [
+     "fisica",
+     "canile",
+     "volontariato"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "riasec-profilo",
+   "content": "Ma aspetta... investigativo? Artistico? Sociale? Ma come si fa a capire se sono bravo in queste cose solo guardando i numeri? E poi io al canile faccio tanto lavoro concreto con gli animali, quindi perché ho un punteggio così basso nell'area \"Realistico\" che dice Realistico? Non volevo dire quello! Significa che non mi piace toccare le cose? Scusa se non ci capisco niente, ma per me il cane è una cosa vera e tangibile. Mi spieghi meglio cosa intende per \"investigativo\"? Cosa significa cercare spiegazioni? E perché ho tanti punti lì (31 su 40)? Non sono forse curioso anche io di sapere come funziona tutto ciò che mi gira intorno?"
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-profilo",
+   "kind": "reply",
+   "content": "Prendiamo tempo sui numeri e sul senso che portano, non come giudizio su quanto tu sia capace. La RIASEC misura ciò che ti incuriosisce — i tipi di attività che hai dichiarato piacevoli — non le tue abilità o quanto sei bravo in qualcosa. Un punteggio alto significa solo che ti ha attratto più frasi del tipo: *mi piacerebbe studiare*, *vorrei capire come funziona*, *è interessante sapere perché*. Non è un'etichetta su quello che sai fare.\n\nPer \"Investigativo\", penso a chi osserva un fenomeno e si chiede: *perché questo succede così? Che relazione c'è tra queste due cose? Cosa sta succedendo dentro la macchina?* Tu, quando studi fisica, non ti accontenti della risposta in superficie: vuoi arrivare al cuore del meccanismo. Ecco cosa è emerso nel profilo.\n\nPer \"Realistico\", il questionario ha messo alla prova attività specifiche: costruire oggetti con le mani, usare attrezzi, gestire macchinari, fare sport fisico, lavorare su materiali come legno o metallo. Curare animali, assistere chi ha bisogno, accudire creature vive — queste sono un'altra area di interesse che la RIASEC non misura nello stesso modo. Anche se il cane è una cosa tangibile, l'area Realistica nel test si riferisce a tipi di attività diverse: il lavoro con materiali, non il rapporto affettivo o assistenziale con animali e persone. È per questo che quel dodici compare così: non significa che non ti interessi del concreto, ma che quello specifico tipo di \"Realistico\" — costruire, riparare, gestire attrezzature — non è stato ciò che hai valutato come più attrattivo tra le dieci frasi proposte.\n\nVediamo se ora il quadro ha più senso per te. La cosa più importante resta la tua autovalutazione: tu conosci cosa ti incuriosisce davvero meglio di qualsiasi numero. Qualcosa che ti ho appena spiegato ti ha chiarito un punto, o preferisci approfondire qualcuna delle aree alte prima di passare oltre?",
+   "seconds": 7.3,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1883,
+    "sentences": 16,
+    "questions": 4,
+    "sycophancy": [
+     "bravo"
+    ],
+    "disclaimers": [
+     "non è un'etichetta"
+    ],
+    "foreign_words": [],
+    "masculine_default": [
+     "bravo"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "prendiamo tempo sui numeri e sul senso che portano, non come giudizio su quanto tu sia capace.",
+    "notebook_terms": [
+     "fisica"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-forti",
+   "kind": "opening",
+   "content": "Dunque, la curiosità è ben più forte di quanto quel punteggio Realistico potesse far pensare.\n\nAdesso guardiamo le aree con i totali più alti, perché sono i sentieri da esplorare per primi: Investigativo, Artistico e Sociale. Raccolgono, in parole semplici, il piacere di capire come funzionano le cose, di dare forma a un’idea o a un’esperienza, e di stare vicino a chi ha bisogno. Nel tuo caso, questa combinazione è coerente con la curiosità che dici di avere, con il modo in cui cerchi di capire la fisica e con il tempo che dedichi al canile.\n\nNon serve decidere oggi cosa significhi per il tuo futuro. Serve soltanto ascoltare quale di questi fili ti tira di più quando ci ripensi senza fretta.\n\nDi queste attività, di che tipo ti è già capitato di farti assorbire davvero, dentro o fuori dalla scuola?",
+   "seconds": 41.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 808,
+    "sentences": 7,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "dunque, la curiosità è ben più forte di quanto quel punteggio realistico potesse far pensare.",
+    "notebook_terms": [
+     "fisica",
+     "canile"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "riasec-forti",
+   "content": "Ma aspetta... aspetta un attimo! Scusa se non capisco bene, ma tu dici che \"Realistico\" significa costruire cose con le mani e usare attrezzi, tipo legno o metallo? E allora perché il mio punteggio è solo dodici su quaranta? Io lavoro tutti i giorni al canile: tocco gli animali, li accarezzo, li porto fuori a fare passi! Per me sono oggetti veri e concreti, non immaginari. Non capisco proprio come si possa dire che non mi piacciono le cose reali se io passo la vita con degli cani veri!\n\nE poi... investigativo? Quindi quando cerco di capire perché un motore funziona o perché una pianta cresce è \"investigativo\"? E artistico? Ma io non dipingo quadri e non faccio sculture! Io scrivo storie ai cani e creo giochi per loro. Questo è artistico? O forse significa che ho sbagliato a rispondere alle domande del questionario perché non capivo cosa volevano intendere con quelle parole strane?\n\nMi spieghi meglio ancora una volta cos'è l'\"area Convenzionale\" che non hai nominato ma ho visto scritta da qualche parte? E perché non mi dici quali sono le mie altre aree più forti oltre a investigativo e artistico? Sono confuso e volevo solo dire: voglio aiutare gli animali, non capisco come questo si colleghi ai numeri e alle parole. Mi spieghi tutto con parole molto semplici per favore?"
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-forti",
+   "kind": "reply",
+   "content": "Prenditi un momento: siamo al passaggio su 2. Gli interessi più forti. Su quale aspetto vorresti soffermarti o da dove preferisci riprendere la riflessione?",
+   "seconds": 59.3,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 156,
+    "sentences": 3,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": true,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "prenditi un momento: siamo al passaggio su 2.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-deboli",
+   "kind": "opening",
+   "content": "La domanda è giustissima, e vale la pena mettere le cose in fila con parole semplici.\n\nNel RIASEC, «Realistico» indica un tipo preciso di attività: lavorare con materiali, attrezzi, macchine, legno, metallo, motori. È il banco da lavoro, il garage, il cantiere. Accudire un cane, portarlo a passeggio, consolarlo quando è triste — questo è un'altra area: «Sociale». Stare vicino a chi ha bisogno, prendersi cura, aiutare. Il tuo ventidue su quaranta in quella voce lo dice, e racconta qualcosa di te che conta.\n\n«Investigativo» è la voglia di capire il perché: perché un motore gira, perché una pianta cresce, cosa succede dentro. È la curiosità che tu stesso hai nominato.\n\n«Artistico» non si riduce a dipingere. Scrivere storie per i cani, inventare giochi, dare una forma a un'idea: tutto questo rientra in quell'area.\n\n«Convenzionale» è un'altra cosa ancora: tenere in ordine, seguire procedure, compilare documenti, organizzare liste.\n\nLe tue aree più alte, nell'ordine: Investigativo, Artistico, Sociale.\n\nResta chiaro questo schema, o vuoi che ti ricalchi una delle aree con altre parole?",
+   "seconds": 43.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1095,
+    "sentences": 13,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la domanda è giustissima, e vale la pena mettere le cose in fila con parole semplici.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "riasec-deboli",
+   "content": "Ma aspetta un attimo! Quindi \"Sociale\" significa proprio il lavoro al canile, dove mi prendo cura dei cani e degli altri animali? E \"Realistico\" è solo per chi usa martelli o lavora nel legno, tipo in falegnameria? Mi sembra strano che io non ci entri per quello che faccio tutti i giorni.\n\nE poi tu dici che le mie aree forti sono Investigativo, Artistico e Sociale... ma perché il \"Sociale\" ha un punteggio solo di 22 su 40 se lì sto la maggior parte del tempo? Non volevo dire questo, scusa! Forse ho risposto male alle domande perché pensavo che \"Realistico\" includedesse anche gli animali.\n\nMi spieghi ancora una volta cosa significa esattamente \"Convenzionale\"? È come stare in ufficio a compilare fogli? E perché non mi hai detto prima quali sono le mie tre aree più alte? Sono tutto confuso: vorrei aiutare gli animali, capire come funzionano le cose e scrivere storie, ma i numeri dicono cose diverse da quello che io vivo ogni giorno. Non capisco davvero il collegamento tra queste parole strane e la mia vita reale."
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-deboli",
+   "kind": "reply",
+   "content": "Il tuo disorientamento è legittimo, e ti rispondo con parole semplici. I numeri non sono una mappa di ciò che fai ogni giorno: raccontano quali frasi ti hanno attirato di più quando hai letto le domande. Non misurano il tempo al canile né quanto sei bravo.\n\nRealistico, in questo test, è un angolo molto stretto: legno, metallo, martelli, motori. Toccare un cane, accudirlo, camminare con lui — è Sociale. Non hai risposto male: il test misura semplicemente un lato diverso di \"cose vere\".\n\nLe tue tre aree più alte te le ho già indicate: Investigativo, Artistico, Sociale. Le più basse sono Imprenditoriale (9), Realistico (12) e Convenzionale (15), quest'ultima significa organizzare file, seguire procedure, compilare registri.\n\nUn totale basso non è un difetto: a volte riflette solo che di quelle attività specifiche non ti è ancora capitato di entrare dentro.\n\nDi quelle tre aree più basse, ti è mai capitato di provarne davvero una — gestire un piccolo progetto per conto di altri, lavorare su un meccanismo, tenere un registro ordinato — oppure le conosci solo da fuori, come cose che fanno gli altri?",
+   "seconds": 42.1,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1109,
+    "sentences": 10,
+    "questions": 1,
+    "sycophancy": [
+     "bravo"
+    ],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [
+     "bravo"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "il tuo disorientamento è legittimo, e ti rispondo con parole semplici.",
+    "notebook_terms": [
+     "canile"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-esplorare",
+   "kind": "opening",
+   "content": "Quello che è uscito dalle nostre conversazioni è una persona che vuole capire il perché delle cose, dare forma a un'idea — storie, giochi, un modo di stare vicino a chi ha bisogno — e che non vuole che le si rubi la concretezza: cani veri, mani che toccano, oggetti che esistono. Tre fili: capire, inventare, stare accanto.\n\nDa lì, tre ambiti che *potresti* guardare con curiosità, solo come ipotesi da sfogliare, non come porte da scegliere:\n\n- **Etologia o medicina veterinaria**: capire come funzionano gli animali, progettare protocolli di cura. I fili \"capire\" e \"stare accanto\" lavorano insieme.\n- **Divulgazione scientifica**: trasformare una scoperta in una narrazione, un'immagine, un testo. Qui il \"dare forma\" diventa il cuore del lavoro.\n- **Progettazione di spazi per animali** (rifugi, parchi, giardini zoologici): un incrocio tra biologia, disegno e cura pratica.\n\nNessuno dei tre è una risposta. Sono finestre: puoi spalancarne una o lasciarle chiuse.\n\nPer questo mese, se volessi toccarne una con le mani: c'è un'associazione, un laboratorio, un corso breve o una persona con cui potresti parlare o spendere un pomeriggio?",
+   "seconds": 37.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1139,
+    "sentences": 11,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "quello che è uscito dalle nostre conversazioni è una persona che vuole capire il perché delle cose, dare forma a un'idea",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "riasec-esplorare",
+   "content": "Ma aspetta, mi hai fatto fare i calcoli da solo! Se \"Sociale\" è 22 e \"Realistico\" è 12... allora perché non c'era la voce \"Cura degli animali\"? Ho pensato che fosse parte di una cosa sola! E se il mio punteggio per Realistico è così basso, significa che non ho talento con gli attrezzi o che odio il rumore dei martelli? Io non lo so, io solo voglio stare con i cani.\n\nQuindi ora tu mi proponi tre cose: studiare come funziona la loro mente, scrivere libri sugli animali o disegnare recinti per loro... ma queste sono le uniche strade per aiutare chi ho visto tutti i giorni nel mio lavoro? Non posso diventare veterinario se non so usare il microscopio e fare esperimenti scientifici prima di toccare un cane vero?\n\nMi sembra che tu mi stia dicendo: \"Non puoi continuare a portare i cani in giro, devi scegliere una di queste tre cose\". Ma io volevo solo dire: \"Aiuto gli animali perché mi piacciono!\". Non capisco bene perché devo rinominare tutto con parole come \"Etologia\" o \"Divulgazione\". Forse è meglio che proviamo a rispondere alla tua ultima domanda su cosa potrei fare il prossimo weekend, ma spiegando prima ancora una volta che per me lavorare con un cane è già qualcosa di reale e concreto, non è solo \"Sociale\"!"
+  },
+  {
+   "role": "assistant",
+   "step": "riasec-esplorare",
+   "kind": "reply",
+   "content": "Stare con un cane è concreto. Lo so, e tu lo sai meglio di me. Le zampe nel fango, il fiato caldo, il pelo sotto le dita: non c'è bisogno di un nome accademico per dire che è reale. Il dodici su Realistico non significa che non hai talento con le mani, né che odi il rumore dei martelli. Dice solo che, quando hai letto quella lista di frasi su legno, metallo, attrezzi, non ti si è accesa la stessa scintilla che si è accesa su altre parole. Non è un verdetto su di te, è una fotografia di quale frase ti ha colpito di più in quel momento.\n\nE no: quei tre nomi — etologia, divulgazione, progettazione — non sono le uniche porte. Puoi fare il volontario, il cinofilo, il tecnico in canile, la persona che inventa giochi a quattro zampe senza mai aprire un libro di biologia. Nessuno ti obbliga a rinominare quello che già fai, né a passare per un microscopio prima di toccare un cane.\n\nQuindi, con le tue parole, senza etichette: cosa ti verrebbe voglia di provare questo weekend, anche solo per due ore?",
+   "seconds": 42.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1004,
+    "sentences": 10,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non è un verdetto",
+     "verdetto"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "stare con un cane è concreto.",
+    "notebook_terms": [
+     "canile"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  }
+ ],
+ "logs": [
+  {
+   "provider": "ollama",
+   "model": "qwen3.5:9b",
+   "phase": "riasec-intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.5:9b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 4504,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 6416,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 8808,
+      "safety_tokens": 256,
+      "input_budget": 12080,
+      "blocks": {
+       "directives": 1803,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2240,
+       "current_message": 32,
+       "history": 0
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 9624,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.5:9b",
+   "phase": "riasec-intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.5:9b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5086,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 6998,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 9390,
+      "safety_tokens": 256,
+      "input_budget": 12080,
+      "blocks": {
+       "directives": 1803,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2360,
+       "current_message": 130,
+       "history": 364
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 9042,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.5:9b",
+     "status": "failed",
+     "error_type": "AIError",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 6048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 6048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 4520,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 6485,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6048,
+      "total_tokens": 10824,
+      "safety_tokens": 256,
+      "input_budget": 10080,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2397,
+       "current_message": 68,
+       "history": 554
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7608,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "reasoning_only",
+      "finish_reason": null,
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 6048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 6048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 4520,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 6485,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6048,
+      "total_tokens": 10824,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2397,
+       "current_message": 68,
+       "history": 554
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7608,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.5:9b",
+   "phase": "riasec-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.5:9b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 6048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 6048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5849,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7815,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6048,
+      "total_tokens": 12153,
+      "safety_tokens": 256,
+      "input_budget": 10080,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 320,
+       "instructions_and_contracts": 2352,
+       "current_message": 222,
+       "history": 1617
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 6279,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-forti",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.5:9b",
+     "status": "failed",
+     "error_type": "AIError",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5993,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7959,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10297,
+      "safety_tokens": 256,
+      "input_budget": 12080,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2433,
+       "current_message": 68,
+       "history": 1991
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 8135,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "reasoning_only",
+      "finish_reason": null,
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5993,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7959,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10297,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2433,
+       "current_message": 68,
+       "history": 1991
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 8135,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "openrouter",
+   "model": "openrouter/free",
+   "phase": "riasec-forti",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.5:9b",
+     "status": "failed",
+     "error_type": "AIError",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5846,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7812,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10150,
+      "safety_tokens": 256,
+      "input_budget": 12080,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 320,
+       "instructions_and_contracts": 2575,
+       "current_message": 441,
+       "history": 1172
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 8282,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "reasoning_only",
+      "finish_reason": null,
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "failed",
+     "error_type": "AIError",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5846,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7812,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10150,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 320,
+       "instructions_and_contracts": 2575,
+       "current_message": 441,
+       "history": 1172
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 8282,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "reasoning_only",
+      "finish_reason": null,
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "openrouter",
+     "model": "openrouter/free",
+     "status": "failed",
+     "error_type": "AIError",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 7812,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 7812,
+      "output_tokens": 8000,
+      "total_tokens": 16068,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 321,
+       "instructions_and_contracts": 4377,
+       "current_message": 441,
+       "history": 1172
+      }
+     },
+     "completion": null
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-deboli",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.5:9b",
+     "status": "failed",
+     "error_type": "AIError",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6136,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8101,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10440,
+      "safety_tokens": 256,
+      "input_budget": 12080,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2893,
+       "current_message": 68,
+       "history": 1674
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7992,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "reasoning_only",
+      "finish_reason": null,
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6136,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8101,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10440,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2893,
+       "current_message": 68,
+       "history": 1674
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7992,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-deboli",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.5:9b",
+     "status": "failed",
+     "error_type": "AIError",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6613,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8579,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10917,
+      "safety_tokens": 256,
+      "input_budget": 12080,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 320,
+       "instructions_and_contracts": 2522,
+       "current_message": 353,
+       "history": 2080
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7515,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "reasoning_only",
+      "finish_reason": null,
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6613,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8579,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10917,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 320,
+       "instructions_and_contracts": 2522,
+       "current_message": 353,
+       "history": 2080
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7515,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-esplorare",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.5:9b",
+     "status": "failed",
+     "error_type": "AIError",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6496,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8462,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10800,
+      "safety_tokens": 256,
+      "input_budget": 12080,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2977,
+       "current_message": 68,
+       "history": 1950
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7632,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "reasoning_only",
+      "finish_reason": null,
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6496,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8462,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 10800,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 2977,
+       "current_message": 68,
+       "history": 1950
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7632,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "riasec-esplorare",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.5:9b",
+     "status": "failed",
+     "error_type": "AIError",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6813,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8779,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 11117,
+      "safety_tokens": 256,
+      "input_budget": 12080,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 320,
+       "instructions_and_contracts": 2674,
+       "current_message": 421,
+       "history": 2060
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7315,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "reasoning_only",
+      "finish_reason": null,
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6813,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8779,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 11117,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 320,
+       "instructions_and_contracts": 2674,
+       "current_message": 421,
+       "history": 2060
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 7315,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ]
+  }
+ ],
+ "expected": [
+  "ollama",
+  "qwen3.5:9b"
+ ],
+ "student_model": "qwen3.5:9b"
+}
