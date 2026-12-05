@@ -29,29 +29,51 @@ Nessun dato reale: studenti, taccuini e punteggi sono sintetici.
 Ogni esecuzione di `convsim-scheduled.sh`:
 
 1. prende un lock (`.convsim/scheduled.lock`): due esecuzioni non si sovrappongono;
-2. salta se la produzione ha usato Ollama negli ultimi 10 minuti (tabella `logs`, sola lettura);
+2. salta se è in esecuzione un job di `/home/nugh75/graphify-cron` (script `.sh`/`.py`), se la produzione
+   ha usato Ollama negli ultimi 10 minuti (tabella `logs`, sola lettura) o se Ollama ha caricato un modello
+   che non è nostro (né della coda, né lo studente, né di embedding, né `qwen3:0.6b` della privacy);
 3. prende il primo blocco `pending` (o `running` rimasto da un'interruzione) con meno di 3 tentativi;
 4. avvia il backend dev se non c'è già (salta se la porta 8002 è di un altro ambiente dev);
 5. per un blocco di modello cambia il modello del preset 17 (Luz) **solo nel DB di test** e lo ripristina a `qwen4:latest` all'uscita;
 6. esegue il blocco con un tetto di 45 minuti; le conversazioni già salvate restano e la volta dopo riprende dalle mancanti;
-7. rigenera `docs/audit/conversazioni-simulate.md`, poi ferma il backend dev se l'aveva avviato lui.
+7. **scarto precoce**: dal 4° blocco finito di un modello in poi calcola le metriche aggregate delle sue
+   conversazioni; se una soglia è superata, i suoi blocchi ancora `pending` diventano `skipped` con il
+   motivo (in `queue.json` e nella sezione «Modelli scartati» del rapporto) e la coda passa al modello successivo;
+8. rigenera `docs/audit/conversazioni-simulate.md`, committa i file nuovi o cambiati della sola cartella
+   `docs/audit/conversazioni-simulate/` (percorso esplicito, solo sul branch `chore/conversation-simulation`,
+   **nessun push**), poi ferma il backend dev se l'aveva avviato lui.
 
-Crontab proposto (utente `nugh75`, niente sudo; evita 01:00-03:00 di graphify). **Da installare
-a mano** con `crontab -e` dopo l'ok:
+Soglie dello scarto precoce, in cima a `scripts/convsim-scheduled.sh` (modificabili):
+
+| Variabile | Valore | Significato |
+|---|---|---|
+| `GATE_MIN_BLOCKS` | 4 | blocchi finiti prima di giudicare un modello |
+| `MAX_BAD_TURNS` | 0.20 | turni senza testo visibile, di ripiego del backend o con errore |
+| `MAX_FALLBACK` | 0.30 | chiamate servite da un altro modello |
+| `MAX_GARBLED` | 0.05 | turni con testo corrotto o altri alfabeti |
+| `MAX_AVG_CHARS` | 1400 | caratteri medi per turno (solo testo del modello) |
+| `MAX_AVG_SECONDS` | 90 | secondi medi per turno |
+
+Verifica a mano su un modello: `python3 scripts/simulate_conversations.py --gate docs/audit/conversazioni-simulate/modelli/<modello>`
+(stampa i motivi, vuoto se passa). Per riprendere un modello scartato: rimettere i suoi blocchi `skipped` a `pending`.
+
+Crontab (utente `nugh75`, niente sudo; evita 01:00-03:59 di graphify), **installato a mano dall'utente**
+con `crontab -e`; punta allo script di questo worktree:
 
 ```cron
-30 21 * * * /home/nugh75/counselorbot-sbs/scripts/convsim-scheduled.sh # convsim
-30 23 * * * /home/nugh75/counselorbot-sbs/scripts/convsim-scheduled.sh # convsim
-30 4 * * * /home/nugh75/counselorbot-sbs/scripts/convsim-scheduled.sh # convsim
+*/20 0,4-23 * * 6,0 /home/nugh75/orca/workspaces/counselorbot-sbs/conversation-sim/scripts/convsim-scheduled.sh # convsim
+30 21 * * 1-5 /home/nugh75/orca/workspaces/counselorbot-sbs/conversation-sim/scripts/convsim-scheduled.sh # convsim
+30 23 * * 1-5 /home/nugh75/orca/workspaces/counselorbot-sbs/conversation-sim/scripts/convsim-scheduled.sh # convsim
+30 4 * * 1-5 /home/nugh75/orca/workspaces/counselorbot-sbs/conversation-sim/scripts/convsim-scheduled.sh # convsim
 ```
 
-Il percorso è quello del checkout principale: le trascrizioni si accumulano lì come file non
-committati e vanno portate in una PR quando servono.
+Un blocco dura in media 7 minuti (massimo 15 con qwen3.8/qwen3.5; i modelli grandi sono più lenti).
+I commit restano locali: portarli sulla PR con `git push` quando servono.
 
 ## Leggere lo stato
 
 ```bash
-cd ~/counselorbot-sbs
+cd ~/orca/workspaces/counselorbot-sbs/conversation-sim
 jq -r '.blocks[] | "\(.status)\t\(.attempts)\t\(.id)\t\(.note)"' docs/audit/conversazioni-simulate/queue.json
 tail -20 .convsim/scheduled.log          # una riga per evento: skip, blocco, esito
 cat docs/audit/conversazioni-simulate.md
