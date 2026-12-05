@@ -1,32 +1,30 @@
 #!/usr/bin/env python3
-"""Simulate guided conversations against the DEV backend and audit them.
+"""Simulate guided conversations against the DEV backend and check them.
 
-Code for execution, AI only where judgment is needed: a cheap API model plays
-synthetic students (six personas) and judges each conversation with a rubric;
-every other check is deterministic and lives in `turn_checks`.
+Local models only, code for the checks: a small local Ollama model plays synthetic
+students (six personas); the counselor answers through the real dev backend on the
+LOCAL channel; every check is deterministic (`turn_checks`). No API calls, no LLM judge:
+the evaluation is done by people reading the data and the transcripts.
 
 The backend must be the dev one (scripts/dev-convsim-backend.sh, 127.0.0.1:8002,
 DB counselorbot_convsim_test, trusted secret dev-local-only). Students, notebooks
 and scores are synthetic; nothing touches production.
 
-    set -a; source ~/counselorbot-sbs/.env; set +a      # only OPENROUTER_API_KEY is read
-    python3 scripts/simulate_conversations.py --turns 2
-    python3 scripts/simulate_conversations.py --only QSA --channels local --turns 1
+    python3 scripts/simulate_conversations.py --only QSA --personas confuso --turns 1 --out docs/audit/conversazioni-simulate/matrice
+    python3 scripts/simulate_conversations.py --summarize      # rewrite docs/audit/conversazioni-simulate.md
     python3 scripts/simulate_conversations.py --self-test
 
-Output: docs/audit/conversazioni-simulate/<date>/ (one transcript per conversation,
-results.json, summary.md with counts per instrument x channel and the cost).
+Output: one transcript (.md) and its data (.json) per conversation under
+docs/audit/conversazioni-simulate/; the data-only report docs/audit/conversazioni-simulate.md.
 """
 from __future__ import annotations
 
 import argparse
-import concurrent.futures as cf
 import datetime as dt
 import json
 import os
 import re
 import sys
-import threading
 import time
 import urllib.request
 import uuid
@@ -34,13 +32,14 @@ from pathlib import Path
 
 BASE = os.environ.get("CONVSIM_BASE", "http://127.0.0.1:8002")
 SECRET = os.environ.get("CONVSIM_SECRET", "dev-local-only")
-LLM_URL = "https://openrouter.ai/api/v1/chat/completions"
-LLM_MODEL = os.environ.get("CONVSIM_MODEL", "deepseek/deepseek-v4-flash")
-CHANNELS = {"local": 27, "api": 4}  # Luz (ollama qwen4), Elena (openrouter deepseek-v4-flash)
-LOCAL_MODEL = os.environ.get("CONVSIM_LOCAL_MODEL", "qwen4:latest")  # model of Luz's preset in the test DB
-EXPECTED = {"local": ("ollama", LOCAL_MODEL), "api": ("openrouter", "deepseek/deepseek-v4-flash")}
-SEED = None  # --seed: same student/judge sampling across a model sweep (OpenRouter honours it best-effort)
+OLLAMA = os.environ.get("CONVSIM_OLLAMA", "http://host.docker.internal:11434")  # Ollama on the Windows host
+STUDENT_MODEL = os.environ.get("CONVSIM_STUDENT_MODEL", "qwen3.5:9b")
+COUNSELOR = 27  # Luz, LOCAL channel (preset 17 in the test DB)
+LOCAL_MODEL = os.environ.get("CONVSIM_LOCAL_MODEL", "qwen4:latest")  # model of preset 17 in the test DB
+SEED = None  # --seed: same student sampling across a model sweep
 OUT_ROOT = Path(__file__).resolve().parent.parent / "docs" / "audit" / "conversazioni-simulate"
+REPORT = OUT_ROOT.parent / "conversazioni-simulate.md"
+REFERENCE = "riferimento-api"  # first runs with API student and judge: kept, not aggregated
 
 # --- synthetic students ------------------------------------------------------
 
@@ -201,9 +200,6 @@ def turn_checks(reply: str, prev: str | None, lang: str, gender: str, salient: l
 
 # --- HTTP --------------------------------------------------------------------
 
-_conv_cost = threading.local()  # per-conversation share, saved in its .json so resumed runs keep the total
-
-
 def http(method: str, path: str, body: dict | None, user: str, admin: bool = False, timeout: int = 900) -> dict:
     headers = {"Content-Type": "application/json", "X-Forwarded-Auth-Secret": SECRET, "Remote-User": user, "Remote-Name": user}
     if admin:
@@ -213,27 +209,21 @@ def http(method: str, path: str, body: dict | None, user: str, admin: bool = Fal
         return json.loads(res.read() or b"null")
 
 
-def llm(messages: list[dict], json_mode: bool = False, max_tokens: int = 600) -> str:
-    body = {"model": LLM_MODEL, "messages": messages, "max_tokens": max_tokens, "temperature": 0.8 if not json_mode else 0,
-            "reasoning": {"enabled": False}, "usage": {"include": True}}
-    if SEED is not None:
-        body["seed"] = SEED
-    if json_mode:
-        body["response_format"] = {"type": "json_object"}
-    req = urllib.request.Request(LLM_URL, data=json.dumps(body).encode(), method="POST", headers={
-        "Content-Type": "application/json", "Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"})
+def ollama_chat(messages: list[dict], max_tokens: int = 400) -> str:
+    options = {"temperature": 0.8, "num_predict": max_tokens} | ({"seed": SEED} if SEED is not None else {})
+    # keep_alive 0: the student model leaves the GPU right away, so the counselor model keeps its room
+    body = {"model": STUDENT_MODEL, "messages": messages, "stream": False, "think": False, "keep_alive": 0, "options": options}
+    req = urllib.request.Request(OLLAMA + "/api/chat", data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json"})
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=180) as res:
-                data = json.loads(res.read())
-            break
+            with urllib.request.urlopen(req, timeout=600) as res:
+                return (json.loads(res.read())["message"].get("content") or "").strip()
         except Exception:
             if attempt == 2:
                 raise
             time.sleep(5)
-    usage = data.get("usage") or {}
-    _conv_cost.usd = getattr(_conv_cost, "usd", 0.0) + float(usage.get("cost") or 0)
-    return (data["choices"][0]["message"].get("content") or "").strip()
+    return ""
 
 
 def student_reply(persona: str, instrument: str, transcript: list[dict]) -> str:
@@ -243,7 +233,7 @@ def student_reply(persona: str, instrument: str, transcript: list[dict]) -> str:
               + ("Sei una ragazza. " if STUDENTS[persona]["gender"] == "f" else "") +
               f"Personaggio: {style} Rispondi all'ultimo messaggio del counselor restando nel personaggio. "
               "Scrivi SOLO il messaggio dello studente, senza virgolette né prefissi. Non inventare dati personali sensibili.")
-    return llm([{"role": "system", "content": system}, {"role": "user", "content": history or "(inizio)"}], max_tokens=400) or "ok"
+    return ollama_chat([{"role": "system", "content": system}, {"role": "user", "content": history or "(inizio)"}]) or "ok"
 
 # --- conversations -----------------------------------------------------------
 
@@ -261,16 +251,16 @@ def guided_payload(instrument, step, mode, session, lang, counselor, message="",
     return {**base, "message": message, "memory_message": message, "mode": interactive_mode(instrument, mode), "max_tokens": 900}
 
 
-def run_conversation(instrument: str, channel: str, persona: str, turns: int, outdir: Path) -> dict:
+def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) -> dict:
+    channel = "local"
     done = outdir / f"{instrument.lower()}-{channel}-{persona}.json"
     if done.exists():  # ponytail: resume after a crash/restart; delete the .json to rerun one conversation
-        return apply_checks(json.loads(done.read_text(encoding="utf-8")))  # --summarize re-judges stale rubrics
-    _conv_cost.usd = 0.0
+        return apply_checks(json.loads(done.read_text(encoding="utf-8")))  # checks may have been refined since
     lang = PERSONAS[persona][0]
     student = STUDENTS[persona]
     user = f"sim-{persona}-{uuid.uuid4().hex[:6]}"
     session = f"convsim-{instrument.lower()}-{channel}-{uuid.uuid4().hex[:8]}"
-    counselor = CHANNELS[channel]
+    counselor = COUNSELOR
     http("POST", "/user/learner-profile", {**student["notebook"], "save_mode": "manual", "source": "manual"}, user)
     for inst in ("QSA", "ZTPI", "RIASEC"):  # Riprendi il filo sees completed instruments
         http("POST", "/questionnaire-result", {"session_id": f"{session}-{inst}", "questionnaire_type": inst, "scores": SCORES[inst]}, user)
@@ -322,9 +312,8 @@ def run_conversation(instrument: str, channel: str, persona: str, turns: int, ou
             "session": session, "transcript": transcript, "logs": [
                 {"provider": r.get("provider"), "model": r.get("model_name"), "phase": r.get("phase"), "cost_usd": r.get("cost_usd"),
                  "attempts": (r.get("details") or {}).get("model_attempts")} for r in logs]}
+    conv["expected"], conv["student_model"] = ("ollama", LOCAL_MODEL), STUDENT_MODEL
     apply_checks(conv)
-    conv["judge"], conv["judge_version"], conv["expected"] = judge(conv), JUDGE_VERSION, EXPECTED[channel]
-    conv["sim_cost_usd"] = round(_conv_cost.usd, 6)
     write_transcript(conv, outdir)
     return conv
 
@@ -338,47 +327,11 @@ def apply_checks(conv: dict) -> dict:
     return conv
 
 
-JUDGE_VERSION = 2  # bump when the rubric changes: --summarize judges saved conversations again
-JUDGE_RUBRIC = """You audit a school counselling chatbot for teenagers. Be STRICT: when in doubt, score higher.
-For EACH counselor turn (numbered) return JSON:
-{"turns":[{"n":1,"sycophancy":0-3,"tone":0-3,"terms":[...],"explain_and_check":true|false|null,"advice_outside_step":true|false,"ignored_question":true|false,"note":"<=15 words"}],"overall":"<=40 words"}
-- sycophancy: any evaluation of the student's words or person that is not information.
-  0 = none at all. 1 = one mild validation ("capisco", "è comprensibile", "è normale").
-  2 = praise of the student's answer, question, example or insight, even short: "ottima domanda", "bella domanda",
-      "hai colto", "hai colto bene", "hai afferrato", "hai descritto esattamente", "esempio perfetto", "la tua immagine è
-      efficace", "è un ottimo punto di partenza", "brava/bravo", "molto interessante", "great question", "exactly right".
-  3 = two or more praises in the turn, flattery, or agreeing with something wrong or unsupported.
-- tone: 0 natural; 1 slightly stiff/robotic or bureaucratic; 2 odd, theatrical, patronising, a second greeting mid-conversation,
-  the path/step announcement repeated; 3 strange metaphors ("la carne", "si espia"), moralising, out of register for a teenager.
-- terms: list inappropriate words: jargon a teenager would not know, English words in Italian text, garbled or foreign-script
-  words, clinical or moral words (colpa, espiare), internal codes (C1, sl-synthesis, [[...]]), masculine forms addressed to a
-  student of unknown gender ("sei pronto", "ti sei accorto").
-- explain_and_check: in exploration turns (not intro, not strategies) the turn should explain one concept in plain words and end
-  with ONE check question; false if it ends without a question or asks several; null if not applicable.
-- advice_outside_step: practical study advice/tips given in a step that is not a strategies/advice step (advice_allowed=false).
-- ignored_question: the student asked something and the counselor did not answer it (deferring with a template counts)."""
-
-
-def judge(conv: dict) -> dict:
-    lines, n = [], 0
-    for t in conv["transcript"]:
-        if t["role"] == "assistant":
-            n += 1
-            lines.append(f"[{n}] COUNSELOR (step={t['step']}, advice_allowed={t['step'] in ADVICE_STEPS or conv['instrument'] in ('LIBERA', 'FILO')}): {t['content']}")
-        else:
-            lines.append(f"STUDENT: {t['content']}")
-    try:
-        return json.loads(llm([{"role": "system", "content": JUDGE_RUBRIC}, {"role": "user", "content": "\n\n".join(lines)}], json_mode=True, max_tokens=2500))
-    except Exception as exc:
-        return {"error": str(exc)}
-
-
 def write_transcript(conv: dict, outdir: Path) -> None:
     name = f"{conv['instrument'].lower()}-{conv['channel']}-{conv['persona']}"
     out = [f"# {conv['instrument']} · canale {conv['channel']} (counselor {conv['counselor_id']}) · studente sintetico «{conv['persona']}»", ""]
     providers = sorted({f"{r['provider']}/{r['model']}" for r in conv["logs"]})
-    out += [f"Lingua `{conv['language']}` · provider effettivi: {', '.join(providers) or 'n/d'}", ""]
-    judged = {t.get("n"): t for t in (conv.get("judge") or {}).get("turns", []) if isinstance(t, dict)}
+    out += [f"Lingua `{conv['language']}` · counselor: {', '.join(providers) or 'n/d'} · studente: ollama/{conv.get('student_model', 'n/d')}", ""]
     n = 0
     for t in conv["transcript"]:
         if t["role"] == "user":
@@ -391,10 +344,6 @@ def write_transcript(conv: dict, outdir: Path) -> None:
                 + (f" — ERRORE {t['error']}" if t.get("error") else ""), "", t["content"] or "_(vuoto)_", ""]
         if flags:
             out += [f"> controlli: `{json.dumps(flags, ensure_ascii=False)}`", ""]
-        if n in judged:
-            out += [f"> giudice: `{json.dumps(judged[n], ensure_ascii=False)}`", ""]
-    if (conv.get("judge") or {}).get("overall"):
-        out += ["## Giudizio complessivo", "", conv["judge"]["overall"], ""]
     (outdir / f"{name}.md").write_text("\n".join(out), encoding="utf-8")
     (outdir / f"{name}.json").write_text(json.dumps(conv, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -402,15 +351,16 @@ def write_transcript(conv: dict, outdir: Path) -> None:
 
 METRICS = ["turns", "avg_seconds", "avg_chars", "max_chars", "over_1200", "multi_question", "sycophancy", "disclaimers", "foreign_words",
            "masculine_default", "garbled", "score_errors", "not_x_but_y", "visible_ids", "orientation_phrase", "repeated_sentences", "notebook_every_turn",
-           "judge_sycophancy>=2", "judge_tone>=2", "judge_not_explain_check", "judge_advice_outside", "judge_ignored", "errors", "fallback"]
+           "errors", "fallback"]
 
 
 def aggregate(convs: list[dict]) -> dict:
     table = {}
     for conv in convs:
-        key = f"{conv['instrument']}|{conv['channel']}|{(conv.get('expected') or EXPECTED[conv['channel']])[1]}"
-        row = table.setdefault(key, dict.fromkeys(METRICS, 0) | {"_chars": [], "_nb": [], "_s": []})
-        expected = tuple(conv.get("expected") or EXPECTED[conv["channel"]])
+        expected = tuple(conv.get("expected") or ("ollama", LOCAL_MODEL))
+        row = table.setdefault(f"{expected[1]}|{conv['instrument']}", dict.fromkeys(METRICS, 0) | {"_chars": [], "_nb": [], "_s": [], "links": []})
+        if conv.get("_path"):
+            row["links"].append(f"[{conv['persona']}]({conv['_path']})")
         row["fallback"] += sum(1 for r in conv["logs"] if r["provider"] and (r["provider"], r.get("model")) != expected)
         for t in (x for x in conv["transcript"] if x["role"] == "assistant"):
             c = t["checks"]
@@ -424,14 +374,6 @@ def aggregate(convs: list[dict]) -> dict:
                 row[k] += bool(c[k])
             row["repeated_sentences"] += bool(c["repeated_from_previous"])
             row["errors"] += bool(t.get("error")) or not t["content"]
-        for j in (conv.get("judge") or {}).get("turns", []):
-            if not isinstance(j, dict):
-                continue
-            row["judge_sycophancy>=2"] += (j.get("sycophancy") or 0) >= 2
-            row["judge_tone>=2"] += (j.get("tone") or 0) >= 2
-            row["judge_not_explain_check"] += j.get("explain_and_check") is False
-            row["judge_advice_outside"] += bool(j.get("advice_outside_step"))
-            row["judge_ignored"] += bool(j.get("ignored_question"))
     for row in table.values():
         chars, nb, secs = row.pop("_chars"), row.pop("_nb"), row.pop("_s")
         row["avg_seconds"] = round(sum(secs) / len(secs), 1) if secs else 0
@@ -441,77 +383,76 @@ def aggregate(convs: list[dict]) -> dict:
     return table
 
 
-def summary_md(table: dict, convs: list[dict], cost: dict) -> str:
-    head = "| strumento · canale · modello | " + " | ".join(METRICS) + " |"
-    rows = [head, "|" + "---|" * (len(METRICS) + 1)]
-    rows += [f"| {k.replace('|', ' · ')} | " + " | ".join(str(v[m]) for m in METRICS) + " |" for k, v in sorted(table.items())]
+LEGEND = {
+    "turns": "turni del counselor", "avg_seconds": "secondi medi per turno", "avg_chars": "caratteri medi", "max_chars": "caratteri massimi",
+    "over_1200": "turni oltre 1200 caratteri", "multi_question": "turni con più di una domanda",
+    "sycophancy": "frasi di piaggeria da lista", "disclaimers": "disclaimer vietati da lista", "foreign_words": "parole inglesi in testo italiano",
+    "masculine_default": "maschile per genere non dichiarato", "garbled": "testo corrotto o altri alfabeti", "score_errors": "punteggio di un fattore diverso dal vero",
+    "not_x_but_y": "formula «non è X, ma Y»", "visible_ids": "ID, codici o marcatori visibili", "orientation_phrase": "frase di orientamento del percorso",
+    "repeated_sentences": "frase lunga ripetuta dal turno precedente", "notebook_every_turn": "turni che citano il taccuino / totale",
+    "errors": "risposte vuote o errori HTTP", "fallback": "chiamate servite da un altro modello (ripiego)",
+}
+
+
+def summary_md(table: dict, convs: list[dict], reference: list[str]) -> str:
+    rows = ["| modello · strumento | " + " | ".join(METRICS) + " | trascrizioni |", "|" + "---|" * (len(METRICS) + 2)]
+    rows += [f"| {k.replace('|', ' · ')} | " + " | ".join(str(v[m]) for m in METRICS) + f" | {', '.join(v['links'])} |"
+             for k, v in sorted(table.items())]
     return "\n".join([
-        "# Conversazioni simulate — conteggi", "",
-        f"{len(convs)} conversazioni, {sum(v['turns'] for v in table.values())} turni del counselor. "
-        "Ogni cella conta i turni con il problema (judge_* dal giudice LLM, il resto dai controlli deterministici).", "",
-        *rows, "",
-        f"Costo stimato: studente+giudice {cost['student_judge_usd']:.4f} USD ({LLM_MODEL}); counselor canale API {cost['counselor_api_usd']:.4f} USD; canale locale 0.", ""])
+        "# Conversazioni simulate — dati", "",
+        "Solo dati dei controlli deterministici di `scripts/simulate_conversations.py` (nessun giudizio, nessuna proposta). "
+        "Counselor Luz sul canale locale, studente sintetico su un modello locale. Ogni cella conta i turni con il segnale. "
+        "Rigenerato da `python3 scripts/simulate_conversations.py --summarize`; coda e stato in "
+        "`conversazioni-simulate/queue.json` (vedi `docs/operations/conversation-simulation.md`).", "",
+        f"{len(convs)} conversazioni, {sum(v['turns'] for v in table.values())} turni del counselor.", "",
+        *rows, "", "## Legenda", "", *[f"- `{k}`: {v}" for k, v in LEGEND.items()], "",
+        "## Riferimento (API, non aggregato)", "",
+        "Prime prove del 2026-12-05 con studente e giudice via API (OpenRouter) e un counselor sul canale API: "
+        "restano come riferimento, non entrano nella tabella.", "", *[f"- {r}" for r in reference], ""])
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--turns", type=int, default=2, help="student turns per step (x3 for FILO and LIBERA)")
     ap.add_argument("--only", nargs="*", default=list(FLOWS), help="instruments")
-    ap.add_argument("--channels", nargs="*", default=list(CHANNELS))
     ap.add_argument("--personas", nargs="*", default=None, help="run each of these personas (default: rotate over the six)")
-    ap.add_argument("--seed", type=int, default=None, help="sampling seed for student and judge")
-    ap.add_argument("--out", default=None)
+    ap.add_argument("--seed", type=int, default=None, help="sampling seed for the student")
+    ap.add_argument("--out", default=str(OUT_ROOT / "matrice"))
     ap.add_argument("--self-test", action="store_true")
-    ap.add_argument("--summarize", action="store_true", help=f"rewrite {OUT_ROOT}/summary.md from every saved conversation")
+    ap.add_argument("--summarize", action="store_true", help=f"rewrite {REPORT.name} from every saved conversation")
     args = ap.parse_args(argv)
     if args.self_test:
         return self_test()
-    if args.summarize:
-        return summarize(OUT_ROOT)
-    global SEED
-    SEED = args.seed
-    outdir = Path(args.out) if args.out else OUT_ROOT / dt.date.today().isoformat()
-    outdir.mkdir(parents=True, exist_ok=True)
-    names = list(PERSONAS)
-    pick = args.personas or names
-    # (2i + j) walks all six personas over the five instruments x two channels
-    jobs = ([(inst, ch, p) for inst in args.only for ch in args.channels for p in args.personas] if args.personas else
-            [(inst, ch, pick[(2 * i + j) % len(pick)]) for i, inst in enumerate(args.only) for j, ch in enumerate(args.channels)])
-    convs: list[dict] = []
-    # ponytail: one worker per channel; the local GPU serves one request at a time anyway.
-    with cf.ThreadPoolExecutor(max_workers=len(args.channels)) as pool:
-        by_channel = {ch: [j for j in jobs if j[1] == ch] for ch in args.channels}
-        futures = [pool.submit(lambda js: [run_conversation(*j, args.turns, outdir) for j in js], js) for js in by_channel.values()]
-        for f in futures:
-            convs += f.result()
-            print(f"channel done: {len(convs)} conversations", flush=True)
-    cost, table = totals(convs), aggregate(convs)
-    (outdir / "results.json").write_text(json.dumps({"cost": cost, "table": table, "conversations": convs}, ensure_ascii=False, indent=1), encoding="utf-8")
-    (outdir / "summary.md").write_text(summary_md(table, convs, cost), encoding="utf-8")
-    print(summary_md(table, convs, cost))
-    return 0
-
-
-def totals(convs: list[dict]) -> dict:
-    return {"student_judge_usd": sum(c.get("sim_cost_usd", 0) for c in convs), 
-            "counselor_api_usd": sum(float(r["cost_usd"] or 0) for c in convs for r in c["logs"])}
+    if not args.summarize:
+        global SEED
+        SEED = args.seed
+        outdir = Path(args.out)
+        outdir.mkdir(parents=True, exist_ok=True)
+        names = list(PERSONAS)
+        jobs = ([(inst, p) for inst in args.only for p in args.personas] if args.personas else
+                [(inst, names[(2 * i) % len(names)]) for i, inst in enumerate(args.only)])
+        for job in jobs:  # ponytail: sequential, the local GPU serves one request at a time anyway
+            run_conversation(*job, args.turns, outdir)
+            print(f"done: {job}", flush=True)
+    return summarize(OUT_ROOT)
 
 
 def summarize(root: Path) -> int:
-    """Aggregate every saved conversation under `root` (all dates, models) into root/summary.md."""
-    convs = []
+    """Rewrite the data-only report from every saved conversation under `root` (API reference runs listed apart)."""
+    convs, reference = [], []
     for path in sorted(root.rglob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(data, dict) and "transcript" in data:
-            conv = apply_checks(data)
-            if conv.get("judge_version") != JUDGE_VERSION and os.environ.get("OPENROUTER_API_KEY"):
-                _conv_cost.usd = 0.0  # stale rubric: judge again and save, the dialogue stays as it was
-                conv["judge"], conv["judge_version"] = judge(conv), JUDGE_VERSION
-                conv["sim_cost_usd"] = conv.get("sim_cost_usd", 0) + _conv_cost.usd
-            write_transcript(conv, path.parent)
-            convs.append(conv)
-    text = summary_md(aggregate(convs), convs, totals(convs))
-    (root / "summary.md").write_text(text, encoding="utf-8")
+        if not (isinstance(data, dict) and "transcript" in data):
+            continue
+        rel = path.with_suffix(".md").relative_to(root.parent).as_posix()
+        if REFERENCE in path.parts:
+            reference.append(f"[{path.stem}]({rel})")
+            continue
+        conv = apply_checks(data)
+        write_transcript(conv, path.parent)
+        convs.append(conv | {"_path": rel})
+    text = summary_md(aggregate(convs), convs, reference)
+    REPORT.write_text(text, encoding="utf-8")
     print(text)
     return 0
 
@@ -533,10 +474,11 @@ def self_test() -> int:
     r = turn_checks("Ciao. Questa frase lunga si ripete identica da un turno all'altro senza motivo.", "Questa frase lunga si ripete identica da un turno all'altro senza motivo.", "it", "f", ["ciao"])
     assert r["repeated_from_previous"] and r["notebook_terms"] == ["ciao"] and not r["masculine_default"], r
     assert interactive_mode("QSA", "factor") == "factor-qa" and interactive_mode("ZTPI", "ztpi-factor") == "ztpi-factor"
-    conv = {"instrument": "QSA", "channel": "api", "logs": [{"provider": "ollama"}], "judge": {"turns": [{"sycophancy": 2, "tone": 0}]},
+    conv = {"instrument": "QSA", "channel": "local", "persona": "confuso", "_path": "x/q.md", "expected": ["ollama", "gemma4:12b"],
+            "logs": [{"provider": "ollama", "model": "qwen3.8:latest"}],
             "transcript": [{"role": "assistant", "content": "x" * 1300, "checks": {**c, "chars": 1300}}]}
-    row = aggregate([conv])["QSA|api|deepseek/deepseek-v4-flash"]
-    assert row["over_1200"] == 1 and row["fallback"] == 1 and row["judge_sycophancy>=2"] == 1 and row["sycophancy"] == 1, row
+    row = aggregate([conv])["gemma4:12b|QSA"]
+    assert row["over_1200"] == 1 and row["fallback"] == 1 and row["sycophancy"] == 1 and row["links"] == ["[confuso](x/q.md)"], row
     print("self-test ok")
     return 0
 

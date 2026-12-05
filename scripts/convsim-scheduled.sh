@@ -20,7 +20,8 @@ log() { echo "$(date -Is) $*"; }
 
 exec 9>"$ROOT/.convsim/scheduled.lock"
 flock -n 9 || { log "skip: another run holds the lock"; exit 0; }
-set -a; source "${ENV_FILE:-$HOME/counselorbot-sbs/.env}"; set +a
+export ENV_FILE="${ENV_FILE:-$HOME/counselorbot-sbs/.env}"  # read here and by dev-convsim-backend.sh
+set -a; source "$ENV_FILE"; set +a
 TESTDB=counselorbot_convsim_test PRESET=17 ORIGINAL_MODEL=qwen4:latest CONTAINER=counselorbot-convsim-backend
 psql_q() { docker exec -i counselorbot_postgres psql -U "$POSTGRES_USER" -d "$1" -qAt -c "$2"; }
 
@@ -48,7 +49,8 @@ trap cleanup EXIT
 
 if ! docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
   if ss -ltn | grep -q ":8002 "; then log "skip: port 8002 is used by another dev environment"; exit 0; fi
-  setsid nohup bash "$ROOT/scripts/dev-convsim-backend.sh" >"$ROOT/.convsim/backend.log" 2>&1 </dev/null &
+  # 9>&-: the backend must not inherit the lock, or it would outlive this run holding it
+  setsid nohup bash "$ROOT/scripts/dev-convsim-backend.sh" >"$ROOT/.convsim/backend.log" 2>&1 </dev/null 9>&- &
   started=1
   for _ in $(seq 60); do curl -fs http://127.0.0.1:8002/health >/dev/null && break; sleep 3; done
   curl -fs http://127.0.0.1:8002/health >/dev/null || { log "dev backend did not start, see .convsim/backend.log"; exit 1; }
