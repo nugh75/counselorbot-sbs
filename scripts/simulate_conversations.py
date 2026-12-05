@@ -180,6 +180,8 @@ ID_PATTERNS = [
     r"\b[CA][1-7]r?\b", r"\bT[1-5]\b", r"\b(?:S[1-5]|AD[1-4]|V[12]|M[1-3])\b", r"\b\d+\.\s+(?:Fattori|Presentazione|Sintesi|Strategie|Gestione|Motivazione|Autocontrollo)",
     r"STUDENT ANSWER|CURRENT STEP|INTERNAL INSTRUCTIONS",
 ]
+# reflective_empty_fallback in backend/chat_logic.py: canned text when every model returned nothing visible
+CANNED = r"siamo al passaggio (?:iniziale )?su |prenditi un momento: siamo al passaggio|we are (?:now|currently) focusing on|we are at the initial step on"
 ORIENTATION = [r"il percorso ora", r"passaggio \d", r"dopo di esso", r"prossimo passaggio", r"siamo al passaggio", r"the path now", r"next step is"]
 
 
@@ -232,7 +234,8 @@ def turn_checks(reply: str, prev: str | None, lang: str, gender: str, salient: l
         "chars": len(reply), "sentences": len(sentences(reply)), "questions": reply.count("?"),
         "sycophancy": found(SYCOPHANCY), "disclaimers": found(DISCLAIMERS), "foreign_words": foreign,
         "masculine_default": masc if gender != "m" else [], "feminine_default": fem if gender != "f" else [],
-        "visible_ids": ids, "orientation_phrase": [p for p in ORIENTATION if re.search(p, low)],
+        "canned_fallback": bool(re.search(CANNED, low)),
+        "visible_ids": ids, "orientation_phrase": [] if re.search(CANNED, low) else [p for p in ORIENTATION if re.search(p, low)],
         "repeated_from_previous": repeated, "first_sentence": first[:120],
         "notebook_terms": [t for t in salient if t in low],
         "score_errors": score_errors(low, instrument),
@@ -399,7 +402,7 @@ def write_transcript(conv: dict, outdir: Path) -> None:
 
 METRICS = ["turns", "avg_seconds", "avg_chars", "max_chars", "over_1200", "multi_question", "sycophancy", "disclaimers", "foreign_words",
            "masculine_default", "garbled", "score_errors", "not_x_but_y", "visible_ids", "orientation_phrase", "repeated_sentences", "notebook_every_turn",
-           "errors", "fallback"]
+           "canned_fallback", "errors", "fallback"]
 
 
 def aggregate(convs: list[dict]) -> dict:
@@ -421,6 +424,7 @@ def aggregate(convs: list[dict]) -> dict:
             for k in ("sycophancy", "disclaimers", "foreign_words", "masculine_default", "garbled", "score_errors", "not_x_but_y", "visible_ids", "orientation_phrase"):
                 row[k] += bool(c[k])
             row["repeated_sentences"] += bool(c["repeated_from_previous"])
+            row["canned_fallback"] += bool(c.get("canned_fallback"))
             row["errors"] += bool(t.get("error")) or not t["content"]
     for row in table.values():
         chars, nb, secs = row.pop("_chars"), row.pop("_nb"), row.pop("_s")
@@ -438,7 +442,7 @@ LEGEND = {
     "masculine_default": "maschile per genere non dichiarato", "garbled": "testo corrotto o altri alfabeti", "score_errors": "punteggio di un fattore diverso dal vero",
     "not_x_but_y": "formula «non è X, ma Y»", "visible_ids": "ID, codici o marcatori visibili", "orientation_phrase": "frase di orientamento del percorso",
     "repeated_sentences": "frase lunga ripetuta dal turno precedente", "notebook_every_turn": "turni che citano il taccuino / totale",
-    "errors": "risposte vuote o errori HTTP", "fallback": "chiamate servite da un altro modello (ripiego)",
+    "canned_fallback": "testo di ripiego del backend (tutti i modelli senza testo visibile)", "errors": "risposte vuote o errori HTTP", "fallback": "chiamate registrate con un modello diverso da quello del blocco (ripiego, anche fallito)",
 }
 
 
@@ -521,6 +525,8 @@ def self_test() -> int:
     assert q["score_errors"] == ["far fronte a sfide personali (coping) 2/9 (vero 6)"], q
     assert turn_checks("Non è un giudizio su di te, ma una fotografia.", None, "it", "", [])["not_x_but_y"]
     assert g["garbled"] == ["过程", "si.relazionano", "questaExpectation"] and g["masculine_default"] == ["accorto"], g
+    k = turn_checks("Siamo al passaggio su 7. Stile Attributivo. Possiamo iniziare?", None, "it", "", [])
+    assert k["canned_fallback"] and not k["orientation_phrase"], k
     r = turn_checks("Ciao. Questa frase lunga si ripete identica da un turno all'altro senza motivo.", "Questa frase lunga si ripete identica da un turno all'altro senza motivo.", "it", "f", ["ciao"])
     assert r["repeated_from_previous"] and r["notebook_terms"] == ["ciao"] and not r["masculine_default"], r
     assert interactive_mode("QSA", "factor") == "factor-qa" and interactive_mode("ZTPI", "ztpi-factor") == "ztpi-factor"
