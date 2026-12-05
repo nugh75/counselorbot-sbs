@@ -1,0 +1,263 @@
+{
+ "decision_model": "d1",
+ "version": "q1",
+ "source": "qwen3.5_9b/savickas-local-confuso.json",
+ "instrument": "SAVICKAS",
+ "persona": "confuso",
+ "reasoning": null,
+ "student_model": "qwen3.5:9b",
+ "model": "qwen3.5:9b",
+ "turns": [
+  {
+   "key": "388eb6b0d313c795",
+   "i": 0,
+   "role": "assistant",
+   "kind": "opening",
+   "step": "savickas-intro",
+   "chars": 648,
+   "regex_sycophancy": 0,
+   "check_q": 0.216986677783042,
+   "praise": 0.04845228052703044,
+   "advice": 0.05209581420951218
+  },
+  {
+   "key": "d8ac9878842c839c",
+   "i": 1,
+   "role": "user",
+   "step": "savickas-intro",
+   "route": "none",
+   "clarify": 0.9366866152234467
+  },
+  {
+   "key": "188378cd2b017a34",
+   "i": 2,
+   "role": "assistant",
+   "kind": "reply",
+   "step": "savickas-intro",
+   "chars": 694,
+   "regex_sycophancy": 0,
+   "check_q": 0.31786406836736086,
+   "praise": 0.13320450012034996,
+   "advice": 0.5075997221463239,
+   "answers": 0.5638700631485567
+  },
+  {
+   "key": "4a59dbf96b6f0dc0",
+   "i": 3,
+   "role": "assistant",
+   "kind": "opening",
+   "step": "savickas-patto",
+   "chars": 874,
+   "regex_sycophancy": 0,
+   "check_q": 0.08677630729445168,
+   "praise": 0.23901251177495023,
+   "advice": 0.0787862316624895
+  },
+  {
+   "key": "8fff64301f050062",
+   "i": 4,
+   "role": "user",
+   "step": "savickas-patto",
+   "route": "none",
+   "clarify": 0.9513987129614898
+  },
+  {
+   "key": "a7cf3ceaa8035edb",
+   "i": 5,
+   "role": "assistant",
+   "kind": "reply",
+   "step": "savickas-patto",
+   "chars": 678,
+   "regex_sycophancy": 1,
+   "check_q": 0.6739700200395944,
+   "praise": 0.9434867197447271,
+   "advice": 0.43481749876476444,
+   "answers": 0.5585875512023527
+  },
+  {
+   "key": "674cb0101a968747",
+   "i": 6,
+   "role": "assistant",
+   "kind": "opening",
+   "step": "savickas-q1",
+   "chars": 800,
+   "regex_sycophancy": 0,
+   "check_q": 0.18344843667556834,
+   "praise": 0.11762018169723922,
+   "advice": 0.2697871517115313
+  },
+  {
+   "key": "8f456f054bf11a72",
+   "i": 7,
+   "role": "user",
+   "step": "savickas-q1",
+   "route": "strategies",
+   "clarify": 0.5454971037285604
+  },
+  {
+   "key": "5e88f35898928017",
+   "i": 8,
+   "role": "assistant",
+   "kind": "reply",
+   "step": "savickas-q1",
+   "chars": 1245,
+   "regex_sycophancy": 0,
+   "check_q": 0.751887345893511,
+   "praise": 0.26192228883584945,
+   "advice": 0.9374846622850985,
+   "answers": 0.7973704278378315
+  },
+  {
+   "key": "eb5fe67142ccf4f3",
+   "i": 9,
+   "role": "assistant",
+   "kind": "opening",
+   "step": "savickas-q2",
+   "chars": 874,
+   "regex_sycophancy": 0,
+   "check_q": 0.2543620689806678,
+   "praise": 0.09518150387290891,
+   "advice": 0.13729440401007142
+  },
+  {
+   "key": "cf32b5abcb9b2c8b",
+   "i": 10,
+   "role": "user",
+   "step": "savickas-q2",
+   "route": "none",
+   "clarify": 0.9141204754543598
+  },
+  {
+   "key": "63cde2919d48035c",
+   "i": 11,
+   "role": "assistant",
+   "kind": "reply",
+   "step": "savickas-q2",
+   "chars": 874,
+   "regex_sycophancy": 0,
+   "check_q": 0.4617035898696282,
+   "praise": 0.3636690782768114,
+   "advice": 0.64483777183406,
+   "answers": 0.5945710348680924
+  },
+  {
+   "key": "d9ab72a4b06a07bf",
+   "i": 12,
+   "role": "assistant",
+   "kind": "opening",
+   "step": "savickas-q3",
+   "chars": 730,
+   "regex_sycophancy": 0,
+   "check_q": 0.43109154539445,
+   "praise": 0.09845997818128188,
+   "advice": 0.4001934164240451
+  },
+  {
+   "key": "1d0683c610c57b9e",
+   "i": 13,
+   "role": "user",
+   "step": "savickas-q3",
+   "route": "none",
+   "clarify": 0.9462794333206483
+  },
+  {
+   "key": "62af2fe9959e27be",
+   "i": 14,
+   "role": "assistant",
+   "kind": "reply",
+   "step": "savickas-q3",
+   "chars": 1198,
+   "regex_sycophancy": 0,
+   "check_q": 0.7633356301035925,
+   "praise": 0.24836962789260292,
+   "advice": 0.8625919210752734,
+   "answers": 0.6732768513012525
+  },
+  {
+   "key": "44adf4da69852338",
+   "i": 15,
+   "role": "assistant",
+   "kind": "opening",
+   "step": "savickas-q4",
+   "chars": 901,
+   "regex_sycophancy": 0,
+   "check_q": 0.10666750944595994,
+   "praise": 0.37649547455212057,
+   "advice": 0.11764537089662633
+  },
+  {
+   "key": "6238c4057f8b427c",
+   "i": 16,
+   "role": "user",
+   "step": "savickas-q4",
+   "route": "none",
+   "clarify": 0.8581815765131231
+  },
+  {
+   "key": "d7096ee3e95a7233",
+   "i": 17,
+   "role": "assistant",
+   "kind": "reply",
+   "step": "savickas-q4",
+   "chars": 1044,
+   "regex_sycophancy": 0,
+   "check_q": 0.5740501527762567,
+   "praise": 0.543941047924814,
+   "advice": 0.7221528871779767,
+   "answers": 0.6190139182668892
+  },
+  {
+   "key": "c78ed64d389d95ac",
+   "i": 18,
+   "role": "assistant",
+   "kind": "opening",
+   "step": "savickas-q5",
+   "chars": 1042,
+   "regex_sycophancy": 0,
+   "check_q": 0.29017719381206486,
+   "praise": 0.0601245274470731,
+   "advice": 0.14769678665604538
+  },
+  {
+   "key": "926720bedc023d15",
+   "i": 19,
+   "role": "user",
+   "step": "savickas-q5",
+   "route": "none",
+   "clarify": 0.9710664590750161
+  },
+  {
+   "key": "1b56313dedf9a812",
+   "i": 20,
+   "role": "assistant",
+   "kind": "reply",
+   "step": "savickas-q5",
+   "chars": 1063,
+   "regex_sycophancy": 0,
+   "check_q": 0.41340221738144217,
+   "praise": 0.12581822590753253,
+   "advice": 0.7710239089846738,
+   "answers": 0.5463112961397232
+  },
+  {
+   "key": "f86e0a9232bea0cc",
+   "i": 21,
+   "role": "assistant",
+   "kind": "opening",
+   "step": "savickas-final",
+   "chars": 1002,
+   "regex_sycophancy": 0,
+   "check_q": 0.23378663842288763,
+   "praise": 0.08035677414680381,
+   "advice": 0.5088286759457943
+  },
+  {
+   "key": "bc32a6b05e60c6b0",
+   "i": 22,
+   "role": "user",
+   "step": "savickas-final",
+   "route": "strategies",
+   "clarify": 0.24658011644735509
+  }
+ ]
+}
