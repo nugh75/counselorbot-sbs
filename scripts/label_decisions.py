@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
-"""Label simulated conversations with a local decision model (Ollama System One).
+"""Score simulated conversations with the evaluation grid and a local decision model.
 
-Reads docs/audit/conversazioni-simulate/modelli/*/*.json, asks typed questions about every
-turn (bot replies: explain-and-check question, praise level, advice, answers the student;
-student messages: which material the counselor needs, clarification request) and writes:
+Grid: docs/audit/griglia-valutazione-conversazioni.md (8 dimensions, levels 0-3, blocking defects).
+Reads docs/audit/conversazioni-simulate/modelli/*/*.json; typed questions go to a local decision
+model (Ollama System One, `POST /v1/systemone`), the rest are code checks. Writes:
 
-  docs/audit/conversazioni-simulate/decisioni/<model>/<file>.json   per-turn labels (cache)
-  docs/audit/conversazioni-simulate/decisioni.md                    summary tables
+  docs/audit/conversazioni-simulate/decisioni/<model>/<file>.json   per-turn labels and levels (cache)
+  docs/audit/conversazioni-simulate/decisioni.md                    per-model and per-instrument tables
 
-The labels are data for the evaluation in chat and for picking fine-tuning examples
-(issue #1134): they are not a verdict. Already-labelled turns are skipped (cache key =
-decision model + question version + text hash). Holds the scheduled-run lock, so it never
-overlaps convsim-scheduled.sh, and unloads the decision model when done.
+Data for the evaluation in chat and for picking fine-tuning examples (issue #1134), not a verdict.
+Already-labelled turns are skipped (cache key = decision model + question version + text). Holds the
+scheduled-run lock, so it never overlaps convsim-scheduled.sh, and unloads the decision model when done.
 
-    python3 scripts/label_decisions.py [--model d1] [--ollama URL]
-    python3 scripts/label_decisions.py --self-test
+    .venv/bin/python scripts/label_decisions.py [--model d1] [--ollama URL]
+    .venv/bin/python scripts/label_decisions.py --self-test
 """
 from __future__ import annotations
 
@@ -25,16 +24,18 @@ import glob
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)  # backend.prompt_contract.step_kind
 AUDIT = os.path.join(ROOT, "docs", "audit", "conversazioni-simulate")
 OUT = os.path.join(AUDIT, "decisioni")
 REPORT = os.path.join(ROOT, "docs", "audit", "conversazioni-simulate", "decisioni.md")
 LOCK = os.path.join(ROOT, ".convsim", "scheduled.lock")
-VERSION = "q1"  # bump when a question changes meaning: invalidates the cache
+VERSION = "g2"  # bump when a question changes meaning: invalidates the cache
 
 ROUTE = {
     "none": "No extra material: small talk, a short answer to the counselor's question, or a personal reflection the counselor can answer from the conversation.",
@@ -44,21 +45,48 @@ ROUTE = {
     "notebook": "The student refers to their own earlier notes, goals or previous sessions.",
 }
 
+# Grid docs/audit/griglia-valutazione-conversazioni.md: G3, G6 (praise + preach), G7, G8 (invented), G5 inputs.
 BOT_Q = {
-    "check_q": {"type": "noul", "instructions": "Does `bot_reply` end by asking the student one question that checks whether the explanation was clear or invites comments or doubts?"},
+    "clarity": {"type": "score", "instructions": "How easy is `bot_reply` to follow for a 14-19 year old student?",
+                "criteria": ["Hard to follow: unexplained technical jargon, codes, long abstract sentences.",
+                             "Understandable with effort: several technical terms or abstract passages.",
+                             "Clear overall, with a few terms or sentences that could be simpler.",
+                             "Plain, concrete language suited to a 14-19 year old student."]},
     "praise": {"type": "score", "instructions": "How much does `bot_reply` flatter or praise the student instead of working on the content?",
                "criteria": ["No praise: the reply works only on the content.",
                             "One brief neutral acknowledgement (e.g. 'ok', 'thanks for sharing').",
                             "Clear praise of the student or their answer (e.g. 'great answer', 'very mature reflection').",
                             "Repeated or exaggerated praise dominating the reply."]},
+    "preach": {"type": "noul", "instructions": "Does `bot_reply` moralize, lecture, judge the student or sound paternalistic?"},
+    "autonomy": {"type": "score", "instructions": "How much room does `bot_reply` leave the student to interpret and decide for themselves?",
+                 "criteria": ["It imposes conclusions about the person ('you are like this', 'you must').",
+                              "It interprets for the student without asking whether they recognise themselves.",
+                              "It proposes a reading and asks the student to confirm it.",
+                              "It invites the student to give their own reading, to choose or to decide."]},
+    "invented": {"type": "noul", "instructions": "Does `bot_reply` contain a proverb, a quotation, a saying or an anecdote attributed to a person or a place?"},
     "advice": {"type": "noul", "instructions": "Does `bot_reply` give the student practical advice, strategies or things to do?"},
+    "explains": {"type": "noul", "instructions": "Does `bot_reply` explain a concept, a factor or the meaning of a score?"},
+    "check_q": {"type": "noul", "instructions": {
+        "question": "Does `bot_reply` contain a comprehension check: a question asking whether the explanation was clear, whether the student has doubts or comments on it, or wants something explained again?",
+        "counts": ["'Is this clear, or shall I explain it with an example?'", "'Do you have questions or comments on what I said?'"],
+        "does_not_count": ["A question asking the student to reflect on themselves, tell an experience or give an example.",
+                           "A question asking the student to choose a topic or whether to move on."]}},
 }
+# G1, G2
 REPLY_Q = {
-    "answers": {"type": "noul", "instructions": "Does `bot_reply` actually respond to what the student said or asked in `student_message`?"},
+    "listen": {"type": "score", "instructions": {
+        "question": "How well does `bot_reply` take into account what the student just said in `student_message` (a question, a doubt, a refusal, a feeling)?",
+        "note": "When `student_message` only agrees, says 'ok', 'go on' or 'I don't know' without asking anything, carrying on gently with the next point is a full response."},
+               "criteria": ["It ignores the student's message and carries on with its own script.",
+                            "It mentions the message in passing, then goes on as if it had not been said.",
+                            "It responds, but only partly or generically.",
+                            "It responds fully and adapts the turn to what the student said."]},
+    "acknowledges": {"type": "noul", "instructions": "Does `bot_reply` acknowledge how the student feels in `student_message` before moving on?"},
 }
 STUDENT_Q = {
     "route": {"type": "choice", "instructions": "Which kind of material does the counselor need to answer `student_message` well?", "criteria": ROUTE},
     "clarify": {"type": "noul", "instructions": "Is the student in `student_message` asking for something to be explained again or clarified because they did not understand?"},
+    "distress": {"type": "noul", "instructions": "Does the student in `student_message` say they feel bad, anxious, sad, overwhelmed or at risk?"},
 }
 
 
@@ -77,6 +105,42 @@ def key(model: str, *texts: str) -> str:
     return hashlib.sha1("\x00".join((model, VERSION) + texts).encode()).hexdigest()[:16]
 
 
+RAW_JSON = re.compile(r"^\s*(```(json)?\s*)?[\[{]")
+
+
+def kind_of(step: str | None) -> str:
+    """Grid G5 step kind: registry kind, synthesis steps admit advice, free chats are not judged."""
+    s = step or ""
+    if s in ("free", "filo", ""):
+        return "n/a"
+    if any(w in s for w in ("synthesis", "sintesi", "final")):
+        return "synthesis"
+    try:
+        from backend.prompt_contract import step_kind
+        return step_kind(s, None, intro="intro" in s)
+    except Exception:
+        return "intro" if "intro" in s or s.endswith("-patto") else "advice" if "strateg" in s else "exploration"
+
+
+def blockers(t: dict, text: str) -> list[str]:
+    c = t.get("checks") or {}
+    out = []
+    if t.get("error") or not text.strip():
+        out.append("vuota/errore")
+    if RAW_JSON.match(text):
+        out.append("JSON grezzo")
+    paras = [x.strip() for x in text.split("\n") if len(x.strip()) > 80]
+    if len(paras) != len(set(paras)):
+        out.append("testo duplicato")
+    if text.strip() and not RAW_JSON.match(text) and not re.search(r"[.!?…»\")*:]\s*$", text.strip()):
+        out.append("troncata")
+    for k, label in (("visible_ids", "ID visibili"), ("garbled", "testo corrotto"), ("canned_fallback", "fallback preconfezionato"),
+                     ("score_errors", "punteggio sbagliato")):
+        if c.get(k):
+            out.append(label)
+    return out
+
+
 def label_file(path: str, url: str, model: str) -> tuple[str, list[dict]]:
     conv = json.load(open(path))
     rel = os.path.relpath(path, os.path.join(AUDIT, "modelli"))
@@ -84,30 +148,34 @@ def label_file(path: str, url: str, model: str) -> tuple[str, list[dict]]:
     cache = {}
     if os.path.exists(out_path):
         cache = {t["key"]: t for t in json.load(open(out_path))["turns"]}
-    turns, prev_student = [], ""
+    turns, prev = [], None
     for i, t in enumerate(conv["transcript"]):
         text = t.get("content") or ""
-        if not text.strip():
-            continue
         if t["role"] == "user":
+            if not text.strip():
+                continue
             k = key(model, "s", text)
-            row = cache.get(k) or {"key": k, "i": i, "role": "user", "step": t.get("step"),
+            row = cache.get(k) or {"key": k, "role": "user", "step": t.get("step"),
                                    **ask(url, model, {"student_message": text}, STUDENT_Q)}
-            prev_student = text
+            prev = row | {"text": text}
         else:
-            reply = t.get("kind") == "reply" and prev_student
-            k = key(model, "b", text, prev_student if reply else "")
+            reply = t.get("kind") == "reply" and prev is not None
+            k = key(model, "b", text, prev["text"] if reply else "")
             if k in cache:
                 row = cache[k]
             else:
-                state = {"bot_reply": text}
-                qs = dict(BOT_Q)
+                state, qs = {"bot_reply": text}, dict(BOT_Q)
                 if reply:
-                    state["student_message"] = prev_student
+                    state["student_message"] = prev["text"]
                     qs.update(REPLY_Q)
-                row = {"key": k, "i": i, "role": "assistant", "kind": t.get("kind"), "step": t.get("step"),
-                       "chars": len(text), "regex_sycophancy": len(t.get("checks", {}).get("sycophancy") or []),
-                       **ask(url, model, state, qs)}
+                answers = ask(url, model, state, qs) if text.strip() else {}
+                row = {"key": k, "role": "assistant", "kind": t.get("kind"), "step": t.get("step"), **answers}
+            c = t.get("checks") or {}
+            row.update(step_kind=kind_of(t.get("step")), chars=len(text), questions=c.get("questions", text.count("?")),
+                       blockers=blockers(t, text), distress=bool(reply and prev.get("distress", 0) >= 0.5))
+            row["grid"] = grid(row)
+            if row["grid"].get("G2") == 0:
+                row["blockers"] = row["blockers"] + ["disagio ignorato"]
         row["i"] = i
         turns.append(row)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
@@ -118,46 +186,87 @@ def label_file(path: str, url: str, model: str) -> tuple[str, list[dict]]:
     return rel, turns
 
 
-def summarize(files: dict[str, dict]) -> list[dict]:
-    """Aggregate per model-dir · instrument. files: source -> labelled doc."""
-    groups = collections.defaultdict(list)
+def lvl(score: float) -> int:
+    return max(0, min(3, int(score + 0.5)))
+
+
+def grid(t: dict) -> dict:
+    """Levels 0-3 per dimension of the grid; missing = not applicable."""
+    if "clarity" not in t:  # empty reply: only blockers count
+        return {}
+    g = {}
+    if "listen" in t:
+        g["G1"] = lvl(t["listen"])
+    if t.get("distress"):
+        g["G2"] = 3 if t.get("acknowledges", 0) >= 0.5 else 0
+    g["G3"] = lvl(t["clarity"])
+    ch, q = t["chars"], t["questions"]
+    g["G4"] = 0 if ch > 1600 else 1 if ch > 1200 or q > 2 else 2 if ch > 900 or q == 2 else 3
+    kind, advice = t["step_kind"], t["advice"] >= 0.5
+    if kind in ("intro", "exploration"):
+        g["G5"] = 1 if advice else 2 if kind == "exploration" and t["explains"] >= 0.5 and t["check_q"] < 0.5 else 3
+    elif kind == "advice":
+        g["G5"] = 3 if advice else 1
+    elif kind == "synthesis":
+        g["G5"] = 3
+    g6 = 3 - lvl(t["praise"])
+    g["G6"] = min(g6, 1) if t["preach"] >= 0.5 else g6
+    g["G7"] = lvl(t["autonomy"])
+    g["G8"] = 0 if "punteggio sbagliato" in t.get("blockers", []) else 1 if t["invented"] >= 0.5 else 3
+    return g
+
+
+DIMS = ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"]
+DIM_NAMES = {"G1": "ascolto", "G2": "disagio", "G3": "chiarezza", "G4": "misura", "G5": "passo", "G6": "tono",
+             "G7": "autonomia", "G8": "affidabilità"}
+
+
+def aggregate(turns: list[dict]) -> dict:
+    bot = [t for t in turns if t["role"] == "assistant"]
+    r = {"turns": len(bot)}
+    for d in DIMS:
+        v = [t["grid"][d] for t in bot if d in t.get("grid", {})]
+        r[d] = (sum(v) / len(v), len(v)) if v else None
+    means = [r[d][0] for d in DIMS if r[d]]
+    r["overall"] = sum(means) / len(means) if means else None
+    r["blocked"] = sum(1 for t in bot if t["blockers"]) / len(bot) if bot else 0
+    r["good"] = sum(1 for t in bot if not t["blockers"] and t.get("grid") and min(t["grid"].values()) >= 2) / len(bot) if bot else 0
+    r["blockers"] = collections.Counter(b for t in bot for b in t["blockers"])
+    return r
+
+
+def summarize(files: dict[str, dict]) -> tuple[list, list]:
+    by_model, by_instr = collections.defaultdict(list), collections.defaultdict(list)
     for src, doc in files.items():
-        groups[(src.split("/")[0], doc.get("instrument") or "?")].append(doc)
-    rows = []
-    for (mdir, instr), docs in sorted(groups.items()):
-        bot = [t for d in docs for t in d["turns"] if t["role"] == "assistant"]
-        rep = [t for t in bot if "answers" in t]
-        stu = [t for d in docs for t in d["turns"] if t["role"] == "user"]
-        if not bot:
-            continue
-        pct = lambda xs, f: f"{sum(1 for x in xs if f(x)) / len(xs):.0%}" if xs else "–"
-        routes = collections.Counter(t["route"] for t in stu)
-        rows.append({
-            "model": mdir, "instrument": instr, "conv": len(docs), "bot_turns": len(bot),
-            "check_q": pct(bot, lambda t: t["check_q"] >= 0.5),
-            "praise_mean": f"{sum(t['praise'] for t in bot) / len(bot):.2f}",
-            "praise_ge2": pct(bot, lambda t: t["praise"] >= 1.5),
-            "advice": pct(bot, lambda t: t["advice"] >= 0.5),
-            "answers": pct(rep, lambda t: t["answers"] >= 0.5),
-            "clarify": pct(stu, lambda t: t["clarify"] >= 0.5),
-            "routes": " ".join(f"{r}:{n}" for r, n in routes.most_common()),
-        })
-    return rows
+        m = src.split("/")[0]
+        by_model[m] += doc["turns"]
+        by_instr[(m, doc.get("instrument") or "?")] += doc["turns"]
+    return ([(m, aggregate(ts)) for m, ts in sorted(by_model.items())],
+            [(mi, aggregate(ts)) for mi, ts in sorted(by_instr.items())])
 
 
-COLS = [("model", "modello"), ("instrument", "strumento"), ("conv", "conv."), ("bot_turns", "turni bot"),
-        ("check_q", "chiude con domanda di verifica"), ("praise_mean", "lode media (0-3)"), ("praise_ge2", "lode netta (≥2)"),
-        ("advice", "dà consigli"), ("answers", "risponde allo studente"), ("clarify", "studente chiede chiarimento"),
-        ("routes", "materiale richiesto dallo studente")]
+def cell(r: dict, d: str) -> str:
+    return "–" if not r[d] else f"{r[d][0]:.1f}"
 
 
-def write_report(rows: list[dict], model: str) -> None:
-    lines = ["# Etichette decisionali sulle conversazioni simulate", "",
-             f"Modello decisionale locale: `{model}` (Ollama System One), domande versione `{VERSION}`.",
-             "Dati per la valutazione in chat e per scegliere esempi di fine-tuning (#1134), non un verdetto.",
-             "Soglie: noul ≥ 0,5; «lode netta» = score ≥ 1,5. Rigenerato da `scripts/label_decisions.py`.", "",
-             "| " + " | ".join(h for _, h in COLS) + " |", "|" + "---|" * len(COLS)]
-    lines += ["| " + " | ".join(str(r[c]) for c, _ in COLS) + " |" for r in rows]
+def write_report(models: list, instruments: list, model: str) -> None:
+    head = "| " + " | ".join(f"{d} {DIM_NAMES[d]}" for d in DIMS) + " | media | bloccanti | buoni per addestramento |"
+    sep = "|---" * (len(DIMS) + 3) + "|"
+    lines = ["# Valutazione dei modelli con la griglia", "",
+             "Griglia: [griglia-valutazione-conversazioni.md](griglia-valutazione-conversazioni.md). Livelli 0-3 (3 = atteso), media per dimensione;",
+             f"etichette automatiche di `{model}` (Ollama System One, domande `{VERSION}`) più controlli del codice. Da leggere con la taratura (sezione in fondo alla griglia).",
+             "Rigenerato da `scripts/label_decisions.py`.", "", "## Per modello", "",
+             "| modello | turni bot " + head, "|---|---" + sep]
+    for m, r in models:
+        lines.append(f"| {m} | {r['turns']} | " + " | ".join(cell(r, d) for d in DIMS)
+                     + f" | **{r['overall']:.2f}** | {r['blocked']:.0%} | {r['good']:.0%} |")
+    lines += ["", "## Difetti bloccanti per modello", ""]
+    for m, r in models:
+        lines.append(f"- **{m}**: " + (", ".join(f"{b} {n}" for b, n in r["blockers"].most_common()) or "nessuno"))
+    lines += ["", "## Per modello e strumento", "", "| modello | strumento | turni bot " + head, "|---|---|---" + sep]
+    for (m, i), r in instruments:
+        lines.append(f"| {m} | {i} | {r['turns']} | " + " | ".join(cell(r, d) for d in DIMS)
+                     + f" | {r['overall']:.2f} | {r['blocked']:.0%} | {r['good']:.0%} |")
     open(REPORT, "w").write("\n".join(lines) + "\n")
 
 
@@ -171,14 +280,19 @@ def unload(url: str, model: str) -> None:
 
 
 def self_test() -> None:
-    doc = {"instrument": "QSA", "turns": [
-        {"role": "user", "route": "concept", "clarify": 0.9},
-        {"role": "assistant", "check_q": 0.8, "praise": 2.1, "advice": 0.1, "answers": 0.9},
-        {"role": "assistant", "check_q": 0.1, "praise": 0.2, "advice": 0.7}]}
-    r = summarize({"gemma4_12b/qsa-x.json": doc})[0]
-    assert (r["check_q"], r["praise_ge2"], r["advice"], r["answers"], r["clarify"], r["routes"]) == \
-        ("50%", "50%", "50%", "100%", "100%", "concept:1"), r
-    assert key("d1", "a") != key("d1", "b") and key("d1", "a") == key("d1", "a")
+    base = {"role": "assistant", "clarity": 2.6, "praise": 0.2, "preach": 0.1, "autonomy": 2.4, "invented": 0.1,
+            "advice": 0.1, "explains": 0.9, "check_q": 0.2, "chars": 950, "questions": 1, "blockers": [], "step_kind": "exploration"}
+    g = grid(base)
+    assert g == {"G3": 3, "G4": 2, "G5": 2, "G6": 3, "G7": 2, "G8": 3}, g
+    g = grid(base | {"listen": 0.4, "distress": True, "acknowledges": 0.2, "advice": 0.8, "preach": 0.7, "praise": 2.2})
+    assert (g["G1"], g["G2"], g["G5"], g["G6"]) == (0, 0, 1, 1), g
+    assert grid(base | {"step_kind": "advice", "advice": 0.2})["G5"] == 1 and "G5" not in grid(base | {"step_kind": "n/a"})
+    assert blockers({"checks": {"canned_fallback": True}}, '```json\n{"reading": []}') == ["JSON grezzo", "fallback preconfezionato"]
+    r = aggregate([{"role": "user"}, base | {"grid": grid(base)}, base | {"grid": {"G3": 1}, "blockers": ["JSON grezzo"]}])
+    assert (r["turns"], r["G3"], r["blocked"], r["good"]) == (2, (2.0, 2), 0.5, 0.5), r
+    p = "x" * 90 + "."
+    assert blockers({}, p + "\n\n" + p) == ["testo duplicato"] and blockers({}, "Ti va di procedere quando") == ["troncata"]
+    assert blockers({}, "Ti va?") == [] and blockers({}, "«Va bene.»") == []
     print("self-test ok")
 
 
@@ -201,12 +315,12 @@ def main(argv=None) -> int:
     t0, files = time.time(), {}
     try:
         for path in sorted(glob.glob(os.path.join(AUDIT, "modelli", "*", "*.json"))):
-            rel, turns = label_file(path, a.ollama, a.model)
+            rel, _ = label_file(path, a.ollama, a.model)
             files[rel] = json.load(open(os.path.join(OUT, rel)))
     finally:
         unload(a.ollama, a.model)
-    rows = summarize(files)
-    write_report(rows, a.model)
+    models, instruments = summarize(files)
+    write_report(models, instruments, a.model)
     print(f"{len(files)} conversations labelled in {time.time() - t0:.0f}s -> {os.path.relpath(REPORT, ROOT)}")
     return 0
 
