@@ -43,6 +43,19 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | qwen3.5_9b | 58% (252) | 58% (252) | 62% (252) |
 | qwen3.8_latest | 50% (250) | 60% (250) | 60% (250) |
 
+## Con o senza ragionamento
+
+Per ogni modello simulato in entrambe le varianti: confronti diretti tra la variante senza ragionamento (`-off`)
+e quella con, nelle stesse situazioni e con la stessa regola della classifica a coppie. Percentuale di confronti vinti
+dalla variante **senza** (numero di confronti). Bloccanti, secondi per turno, tentativi di solo ragionamento e chiamate
+servite da un altro modello (ripieghi) sulle conversazioni che le due varianti hanno in comune; valori «con · senza».
+Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo decide l'utente.
+
+| modello | conversazioni | senza vince: ascolto | senza vince: chiarezza | senza vince: autonomia | bloccanti | s/turno | solo ragionamento | ripieghi | verdetto |
+|---|---|---|---|---|---|---|---|---|---|
+| gemma4_12b | 2 | 81% (21) | 76% (21) | 62% (21) | 32% · 5% | 46.9 · 10.4 | 13/50 · 0/44 | 8/42 · 0/44 | **togliere il ragionamento** |
+| gemma4_e4b | 2 | 77% (22) | 41% (22) | 77% (22) | 2% · 11% | 11.0 · 7.0 | 0/44 · 0/44 | 0/44 · 0/44 | **dati insufficienti** |
+
 ## Difetti bloccanti per modello
 
 - **gemma4_12b**: ID visibili 6, vuota/errore 6, troncata 5, fallback preconfezionato 5, disagio ignorato 5, testo duplicato 2
