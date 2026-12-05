@@ -121,6 +121,18 @@ Per ascolto, chiarezza e autonomia i livelli arrotondati non distinguono i model
 
 Gli avversari non sono gli stessi per tutti: un modello simulato solo su QSA si confronta solo su QSA. Le percentuali si leggono insieme al numero di confronti.
 
+### Con o senza ragionamento
+
+Decisione dell'utente (2026-12-05): se per un modello il ragionamento non porta miglioramenti, per quel modello va tolto. Per ogni modello simulato in entrambe le varianti il report confronta **direttamente** le due varianti dello stesso modello: solo le coppie «con» contro «senza» della classifica a coppie (stesse situazioni, stessa regola di accoppiamento, stesse domande A/B nei due ordini). Accanto riporta, sulle conversazioni che le due varianti hanno in comune (stesso strumento e personaggio): quota di turni con bloccanti, secondi medi per turno, tentativi finiti con solo ragionamento e chiamate servite da un altro modello (ripieghi), presi dai json del simulatore.
+
+Verdetto per modello:
+
+- **togliere il ragionamento** se la variante senza non perde nei confronti diretti (vince almeno il 45% su ognuna delle tre dimensioni: ascolto, chiarezza, autonomia) e non ha più bloccanti;
+- **tenere il ragionamento** se la variante con vince nettamente (almeno il 60% su almeno due dimensioni) e non ha più bloccanti;
+- altrimenti **dati insufficienti**, anche quando una dimensione ha meno di 20 confronti diretti.
+
+Tempo, solo ragionamento e ripieghi non entrano nella regola: si leggono accanto al verdetto. Il verdetto è una proposta: il cambio dei preset (`disable_thinking`) lo decide l'utente.
+
 ## Taratura
 
 I livelli di d1 sono un'etichetta automatica, non una misura validata. Prima di usarli per decidere si confrontano con un campione giudicato a mano (in chat): per ogni dimensione si riportano accordo esatto e accordo entro un livello. Le dimensioni sotto il 70% di accordo entro un livello si leggono solo come indizio.
