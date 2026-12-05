@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Chat reader: every simulated conversation as a Markdown file, with all turn data and labels.
+
+Reads docs/audit/conversazioni-simulate/modelli/<model>/<file>.json (transcript, checks, generation logs),
+decisioni/<model>/<file>.json (labels of scripts/label_decisions.py) and queue.json (seed, date). Writes
+only generated files:
+
+  docs/audit/conversazioni-simulate/chat/README.md          index, one row per conversation
+  docs/audit/conversazioni-simulate/chat/<model>/<file>.md  one per conversation, turn by turn
+
+    python3 scripts/render_conversations.py [--self-test]
+"""
+from __future__ import annotations
+
+import collections
+import glob
+import json
+import os
+import sys
+
+from label_decisions import AUDIT, DIM_NAMES, DIMS, aggregate
+
+CHAT = os.path.join(AUDIT, "chat")
+PRESET = 17  # Luz's local preset in the test DB, as convsim-scheduled.sh
+SCORES = {"clarity": "chiarezza", "praise": "lode", "autonomy": "autonomia", "listen": "ascolto"}
+PROBS = {"preach": "predica", "invented": "inventato", "advice": "consigli", "explains": "spiega", "check_q": "verifica",
+         "acknowledges": "riconosce disagio"}
+SILENT = ("chars", "sentences", "questions", "first_sentence")
+KINDS = {"minimal": "risposta minima", "refuses": "rifiuta", "meaning": "chiede un significato",
+         "advice": "chiede consigli", "move_on": "vuole andare avanti"}
+
+
+def blocks() -> dict:
+    """{(out, INSTRUMENT, persona): queue block} for seed and date."""
+    q = json.load(open(os.path.join(AUDIT, "queue.json")))
+    out = {}
+    for b in q["blocks"]:
+        a = dict(zip(b["args"][::2], b["args"][1::2]))
+        out[(b["out"], a.get("--only", "").upper(), a.get("--personas"))] = b | {"seed": a.get("--seed")}
+    return out
+
+
+def logs_by_turn(conv: dict) -> dict:
+    """{transcript index: generation log}: logs are chronological, one per /chat call that did not fail,
+    with the step as phase (none in free chat; Riprendi il filo logs nothing)."""
+    left = collections.defaultdict(list)
+    for r in conv.get("logs", []):
+        left[r.get("phase") or "free"].append(r)
+    return {i: left[t.get("step")].pop(0) for i, t in enumerate(conv["transcript"])
+            if t["role"] == "assistant" and not t.get("error") and left[t.get("step")]}
+
+
+def served(r: dict | None, expected) -> str:
+    if not r:
+        return "modello: n/d (nessun log)"
+    name = f"{r['provider']}/{r.get('model')}"
+    out = f"modello: {name}" + (" **ripiego**" if (r["provider"], r.get("model")) != tuple(expected or ()) else "")
+    att = []
+    for a in r.get("attempts") or []:
+        plan, comp = a.get("reasoning_plan") or {}, (a.get("completion") or {}).get("status")
+        rsn = f"ragion. {plan.get('reasoning_budget')}" if plan.get("enabled") else "ragion. no"
+        att.append(f"{a.get('model')} {a.get('status')}" + (f"/{comp}" if comp else "") + f" ({rsn})")
+    return out + (" · tentativi: " + "; ".join(att) if att else "")
+
+
+def bot_turn(n: int, t: dict, lab: dict | None, log: dict | None, expected) -> list[str]:
+    c = t.get("checks") or {}
+    head = f"**[{n}] Counselor** · {t.get('step')} · {t.get('kind')}" + (f" · ERRORE {t['error']}" if t.get("error") else "")
+    summary = [f"{t.get('seconds')} s", f"{c.get('chars', len(t.get('content') or ''))} car.", f"{c.get('questions', 0)} dom."]
+    rows = []
+    if lab:
+        g = lab.get("grid") or {}
+        summary.append(" ".join(f"{d} {g[d]}" for d in DIMS if d in g) or "griglia –")
+        if lab.get("blockers"):
+            summary.append("⛔ " + ", ".join(lab["blockers"]))
+        rows.append("- punteggi: " + " · ".join(f"{v} {lab[k]:.2f}" for k, v in SCORES.items() if k in lab)
+                    + " · " + " · ".join(f"{v} {lab[k]:.2f}" for k, v in PROBS.items() if k in lab))
+        rows.append(f"- tipo di passo: {lab.get('step_kind')}" + (" · lo studente aveva espresso disagio" if lab.get("distress") else ""))
+    else:
+        summary.append("etichette: non ancora")
+    if log and (log["provider"], log.get("model")) != tuple(expected or ()):
+        summary.append("ripiego")
+    flags = {k: v for k, v in c.items() if v and k not in SILENT}
+    rows.insert(0, "- controlli: " + ("; ".join(f"{k} {', '.join(map(str, v)) if isinstance(v, list) else v}" for k, v in flags.items()) or "nessuno"))
+    rows.append("- " + served(log, expected))
+    return [head, "", t.get("content") or "_(vuoto)_", "", f"<details><summary>{' · '.join(summary)}</summary>", "", *rows, "", "</details>", ""]
+
+
+def student_turn(t: dict, lab: dict | None) -> list[str]:
+    head = f"**Studente** · {t.get('step')}"
+    r = (lab or {}).get("reading")
+    if not r:
+        return [head, "", t["content"], "", "_lettura: non ancora_", ""]
+    kind = [v for k, v in KINDS.items() if (r[k] is True if k == "minimal" else r[k] >= 0.5)] or ["risposta"]
+    summary = [", ".join(kind), f"disagio {r['distress']:.2f}", f"genere {r['gender']} ({r['gender_p']:.2f})",
+               f"materiale {lab.get('route')}", f"chiarimento {lab.get('clarify', 0):.2f}"]
+    probs = " · ".join(f"{v} {r[k]:.2f}" for k, v in KINDS.items() if k != "minimal")
+    return [head, "", t["content"], "", f"<details><summary>{' · '.join(summary)}</summary>", "",
+            f"- {probs} · risposta minima (codice) {'sì' if r['minimal'] else 'no'}", "", "</details>", ""]
+
+
+def render(rel: str, conv: dict, dec: dict | None, block: dict | None) -> tuple[str, dict | None]:
+    labels = {t["i"]: t for t in (dec or {}).get("turns", [])}
+    logs = logs_by_turn(conv)
+    exp = conv.get("expected") or []
+    agg = aggregate(list(labels.values())) if labels else None
+    bot = sum(t["role"] == "assistant" for t in conv["transcript"])
+    meta = [("modello", "/".join(exp) or "n/d"), ("variante", f"ragionamento {conv.get('reasoning') or 'on'}"),
+            ("preset", f"{PRESET} (counselor {conv.get('counselor_id')})"),
+            ("studente simulato", f"«{conv.get('persona')}» su ollama/{conv.get('student_model', 'n/d')}, lingua {conv.get('language')}"),
+            ("seed", (block or {}).get("seed") or "n/d"), ("data", ((block or {}).get("updated") or "n/d")[:16].replace("T", " ")),
+            ("canale", conv.get("channel")), ("sessione", f"`{conv.get('session')}`"),
+            ("griglia", f"media {agg['overall']:.2f} · turni con bloccanti {agg['blocked']:.0%}" if agg and agg["overall"] is not None else "non ancora"),
+            ("etichette", f"{dec['decision_model']} (bot, materiale, chiarimento) · {dec.get('reading_model', 'n/d')} (lettura studente), domande {dec['version']}" if dec else "non ancora")]
+    out = [f"# {conv['instrument']} · {'/'.join(exp[1:]) or 'n/d'} · ragionamento {conv.get('reasoning') or 'on'} · «{conv.get('persona')}»", "",
+           "[← indice](../README.md) · trascrizione grezza: [`modelli/" + rel + "`](../../modelli/" + rel + ")", "",
+           "| | |", "|---|---|", *[f"| {k} | {v} |" for k, v in meta], "",
+           "Livelli " + ", ".join(f"{d} {n}" for d, n in DIM_NAMES.items()) + " (0-3, 3 = atteso): vedi la "
+           "[griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.", ""]
+    n = 0
+    for i, t in enumerate(conv["transcript"]):
+        if t["role"] == "user":
+            out += student_turn(t, labels.get(i))
+        else:
+            n += 1
+            out += bot_turn(n, t, labels.get(i), logs.get(i), exp)
+    return "\n".join(out), {"turns": bot, "agg": agg}
+
+
+def main() -> int:
+    q, rows = blocks(), []
+    for path in sorted(glob.glob(os.path.join(AUDIT, "modelli", "*", "*.json"))):
+        rel = os.path.relpath(path, os.path.join(AUDIT, "modelli"))
+        conv = json.load(open(path))
+        dpath = os.path.join(AUDIT, "decisioni", rel)
+        dec = json.load(open(dpath)) if os.path.exists(dpath) else None
+        block = q.get(("modelli/" + os.path.dirname(rel), conv["instrument"], conv.get("persona")))
+        text, info = render(rel, conv, dec, block)
+        md = os.path.join(CHAT, rel[:-5] + ".md")
+        os.makedirs(os.path.dirname(md), exist_ok=True)
+        open(md, "w").write(text + "\n")
+        a = info["agg"]
+        mean = f"{a['overall']:.2f}" if a and a["overall"] is not None else "–"
+        blocked = f"{a['blocked']:.0%}" if a else "–"
+        rows.append(f"| {'/'.join((conv.get('expected') or ['', '?'])[1:])} | {conv.get('reasoning') or 'on'} | {conv['instrument']} | {conv.get('persona')} "
+                    f"| {info['turns']} | {mean} | {blocked} | [leggi]({rel[:-5]}.md) |")
+    index = ["# Chat di prova", "",
+             "Tutte le conversazioni simulate, turno per turno, con i dati di ogni turno e le etichette (bot e studente).",
+             "Generato da `scripts/render_conversations.py`; come si fanno: `docs/operations/conversation-simulation.md`;",
+             "riepilogo per modello: [decisioni.md](../decisioni.md). Media = media dei livelli della griglia (0-3);",
+             "bloccanti = quota di turni del bot con almeno un difetto bloccante.", "",
+             f"{len(rows)} conversazioni.", "",
+             "| modello | ragion. | strumento | personaggio | turni bot | media | bloccanti | chat |", "|---|---|---|---|---|---|---|---|", *rows]
+    open(os.path.join(CHAT, "README.md"), "w").write("\n".join(index) + "\n")
+    print(f"{len(rows)} conversations -> {os.path.relpath(CHAT)}")
+    return 0
+
+
+def self_test() -> None:
+    conv = {"instrument": "QSA", "persona": "confuso", "expected": ["ollama", "m"], "transcript": [
+        {"role": "assistant", "step": "intro", "kind": "opening", "content": "Ciao.", "seconds": 1, "checks": {"chars": 5, "sycophancy": ["bravo"]}},
+        {"role": "user", "step": "intro", "content": "boh"},
+        {"role": "assistant", "step": "intro", "kind": "reply", "content": "", "error": "Timeout"},
+        {"role": "assistant", "step": "intro", "kind": "reply", "content": "Ok.", "seconds": 2, "checks": {}}],
+        "logs": [{"provider": "ollama", "model": "m", "phase": "intro"}, {"provider": "ollama", "model": "x", "phase": "intro"}]}
+    assert {i: r["model"] for i, r in logs_by_turn(conv).items()} == {0: "m", 3: "x"}
+    dec = {"decision_model": "d1", "reading_model": "t", "version": "g2", "turns": [
+        {"i": 1, "role": "user", "route": "none", "clarify": 0.1,
+         "reading": {"meaning": 0.1, "advice": 0.1, "distress": 0.7, "refuses": 0.2, "move_on": 0.1, "gender": "u", "gender_p": 0.6, "minimal": True}},
+        {"i": 3, "role": "assistant", "grid": {"G1": 3, "G2": 0}, "blockers": ["disagio ignorato"], "clarity": 2.5, "distress": True}]}
+    text, info = render("m/qsa.json", conv, dec, {"seed": "17", "updated": "2026-12-05T19:04:57+01:00"})
+    for s in ("risposta minima · disagio 0.70 · genere u (0.60)", "⛔ disagio ignorato · ripiego", "controlli: sycophancy bravo",
+              "| seed | 17 |", "| data | 2026-12-05 19:04 |", "ERRORE Timeout", "modello: ollama/x **ripiego**", "etichette: non ancora"):
+        assert s in text, s
+    assert info["turns"] == 3
+    print("self-test ok")
+
+
+if __name__ == "__main__":
+    if "--self-test" in sys.argv:
+        self_test()
+        sys.exit(0)
+    sys.exit(main())
