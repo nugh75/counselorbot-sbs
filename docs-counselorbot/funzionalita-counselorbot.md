@@ -3599,6 +3599,15 @@ decisionale locale (`decision_model`, default `d1`) fra quelle che superano il
 filtro sui fattori; se non risponde entro `decision_timeout_seconds` (default 2)
 resta la scelta di sempre. Il log del turno indica come sono state scelte
 (`strategy_selection`). I modelli via API non cambiano.
+Con `decision_message_reading` attivo (spento di default), prima della risposta
+un modello decisionale locale (`decision_reading_model`, default
+`tev1:4b-q4_K_M`) legge il messaggio dello studente (disagio, rifiuto, richiesta
+di significato, richiesta di consigli, passaggio avanti, genere) e aggiunge al
+contratto del turno fino a 3 istruzioni brevi; se non risponde il turno resta
+quello di sempre. Il log del turno lo riporta (`message_reading`). Sui modelli
+locali il contratto compatto chiede anche risposte entro circa 900 caratteri,
+niente proverbi, citazioni o complimenti e niente parole inglesi in italiano.
+Testi e soglie: `docs/prompts/lettura-messaggio-locale.md`.
 Configurazione, stime e limiti della verifica automatica:
 `docs/operations/model-context-levels.md`.
 

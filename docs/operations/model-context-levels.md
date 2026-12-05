@@ -35,6 +35,18 @@ l'ordinamento di sempre. Il log del turno riporta `strategy_selection`
 (`method` = `decision` | `default`, `latency_ms`). Il canale grande non
 interroga mai il modello decisionale.
 
+Sempre e solo sul canale locale, la **lettura del messaggio**
+(`decision_message_reading`, default `false`; modello `decision_reading_model`,
+default `tev1:4b-q4_K_M`; stesso `decision_timeout_seconds`): una richiesta
+System One con l'ultimo messaggio del counselor (ultimi 600 caratteri) e quello
+dello studente. Le letture sopra soglia aggiungono alla forma compatta del
+TURN CONTRACT fino a 3 istruzioni fisse in inglese (priorità disagio > rifiuto >
+significato > consigli fuori dal passo dedicato > genere). La forma compatta va
+solo ai livelli `short_prompt`, quindi il canale grande non le riceve nemmeno se
+un ripiego passa a un modello API. Client `None`: nessuna istruzione. Il log del
+turno riporta `message_reading` (`reading`, `instructions`, `latency_ms`).
+Domande, soglie e testi: `docs/prompts/lettura-messaggio-locale.md`.
+
 ```text
 Generale → Contesto per modello
   Livelli: Totale | Ristretto | Minimo | Aggiungi livello

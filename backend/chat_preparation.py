@@ -71,6 +71,7 @@ from .i18n_fields import localized
 from .idea_map import IDEA_INSTRUMENT
 from .journey_context import SYNTHESIS_STEPS, journey_context, session_evidence
 from .memory_service import session_memory
+from . import decision_models
 from .model_context import LOCAL_PROVIDERS
 from .guided_step_label_i18n import resolve_step_label, strip_step_ordinal
 from .prompt_config import (
@@ -757,9 +758,23 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
             intro=bool(request.phase in WELCOME_PHASE_IDS or (step and _is_intro_step_mode(step.system_prompt_mode)))),
     )
     contract = free_chat_contract(configs, request.language or "it") if free_chat else turn_contract(**contract_args)
+    compact_contract = contract
     if not free_chat:
-        components["turn_contract_compact"] = turn_contract(**contract_args, compact=True)
-        compact_swaps.append((contract, components["turn_contract_compact"]))
+        compact_contract = components["turn_contract_compact"] = turn_contract(**contract_args, compact=True)
+    # Lettura del messaggio: solo se rispondera' un modello locale, e solo nella
+    # forma compatta del contratto, che il canale grande (livello totale) non riceve.
+    ai_config = getattr(ai_service, "config", None) or {}
+    ai_service.last_message_reading = None
+    if (request.message or "").strip() and decision_models.reading_enabled(ai_config) \
+            and _model_channel(ai_service, provider, model) == "locale":
+        counselor_last = next((turn.get("content") or "" for turn in reversed(history or [])
+                               if turn.get("role") == "assistant"), "")
+        reading = decision_models.read_message(ai_config, counselor_last, request.message, contract_args["step_kind"])
+        ai_service.last_message_reading = {key: reading[key] for key in ("reading", "instructions", "latency_ms")}
+        if reading["text"]:
+            compact_contract += "\n" + reading["text"]
+    if compact_contract != contract:
+        compact_swaps.append((contract, compact_contract))
     if not descriptive and contract and "[TURN CONTRACT]" not in system_prompt_final and contract.strip() not in system_prompt_final:
         system_prompt_final += "\n\n" + contract
     if questionnaire_type.upper() == 'QPCC':
