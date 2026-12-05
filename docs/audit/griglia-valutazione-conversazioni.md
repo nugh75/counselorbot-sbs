@@ -142,3 +142,17 @@ Lettura:
 - **indizio**: domanda di verifica e consigli; la domanda di verifica è passata dal 47% al 77% riscrivendo la domanda (`g1` → `g2`), quindi conta anche come la si formula;
 - **non affidabili come livello**: chiarezza, ascolto, autonomia. I modelli schiacciano le scale verso il 2; servono per distinguere i casi estremi, non le medie tra modelli;
 - la lode netta è sottostimata: frasi come «Il tuo interrogativo è fondamentale» ricevono 0.
+
+### Ordinare invece di dare un livello (2026-12-05)
+
+Stesso campione: 30 coppie di risposte per dimensione, scelte tra quelle a cui il giudizio umano dà livelli diversi. Percentuale di coppie ordinate come il giudizio umano:
+
+| Dimensione | punteggio continuo di d1 (non arrotondato) | d1 a coppie | tev1:4b a coppie |
+|---|---|---|---|
+| ascolto | 83% | 87% | 80% |
+| chiarezza | 70% | 80% | 77% |
+| autonomia | 70% | 90% | 87% |
+
+- Il punteggio continuo ordina molto meglio del livello arrotondato: per confrontare modelli si usano le medie dei punteggi continui, non i livelli.
+- Il confronto a coppie è il più preciso, ma ha un forte effetto posizione su ascolto e chiarezza (un terzo delle coppie cambia verdetto invertendo A e B): va chiesto nei due ordini e mediato, al doppio del costo (resta sotto il secondo per coppia).
+- Le coppie hanno differenze di almeno un livello: sono i casi più facili. Un solo valutatore umano.
