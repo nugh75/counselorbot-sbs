@@ -521,6 +521,16 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
         }).catch(() => {});
         return () => { cancelled = true; };
     }, [access?.view, frozenSnapshot]);
+    // Apertura dello strumento: il backend carica in sottofondo i modelli locali
+    // (lettura del messaggio, strategie), cosi' il primo turno non li aspetta.
+    useEffect(() => {
+        if (frozenSnapshot) return;
+        void apiFetch('/api/chat/prewarm', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ counselor_id: counselorId }),
+        }).catch(() => {});
+    }, [counselorId, frozenSnapshot]);
     useEffect(() => {
         if (reasoningMandatory && reasoningEffort === 'off') setReasoningEffort('standard');
     }, [reasoningMandatory, reasoningEffort]);
