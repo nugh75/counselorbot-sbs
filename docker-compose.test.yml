@@ -79,7 +79,6 @@ services:
       - ${RESEARCH_DOCS_SRC:?RESEARCH_DOCS_SRC obbligatorio (docs/audit di chore/conversation-simulation)}:/research-docs:ro
     restart: unless-stopped
     networks:
-      - default
       - counselorbot-prod
       - proxy-network
       - auth-network
@@ -104,7 +103,6 @@ services:
       - backend-test
     restart: unless-stopped
     networks:
-      - default
       - proxy-network
 
 volumes:
@@ -115,8 +113,10 @@ volumes:
   chatgpt_credentials:
   personal_api_credentials:
 
+# Nessuna rete propria: il demone Docker non ha più blocchi di indirizzi liberi
+# ("all predefined address pools have been fully subnetted"), quindi il test usa
+# solo reti esistenti; frontend-test raggiunge backend-test su proxy-network.
 networks:
-  default:
   # Rete della produzione: Postgres, piper, transcription (sola lettura dei nomi).
   counselorbot-prod:
     external: true
