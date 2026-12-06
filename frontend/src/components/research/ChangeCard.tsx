@@ -113,11 +113,12 @@ export function ChangeExample({ card, text }: { card: ChangeCard; text: Text }) 
 
 const pct = (value: number | null | undefined) => (typeof value === 'number' ? `${Math.round(value * 100)}%` : '–');
 
-function PairStory({ pair, verdict, text }: { pair: ChangePair; verdict: ReactNode; text: Text }) {
+function PairStory({ pair, verdict, locale, text }: { pair: ChangePair; verdict: ReactNode; locale: string; text: Text }) {
     const out = pairOutcome(pair);
+    const times = (x: number, digits: number) => x.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
     const speed = out.speed === null ? '–'
-        : out.speed > 1.05 ? text('experiments.outcome.slower', { x: out.speed.toFixed(2) })
-            : out.speed < 0.95 ? text('experiments.outcome.faster', { x: (1 / out.speed).toFixed(1) })
+        : out.speed > 1.05 ? text('experiments.outcome.slower', { x: times(out.speed, 2) })
+            : out.speed < 0.95 ? text('experiments.outcome.faster', { x: times(1 / out.speed, 1) })
                 : text('experiments.outcome.sameSpeed');
     return (
         <div className="space-y-2 rounded-control border border-line p-3">
@@ -146,13 +147,13 @@ function PairStory({ pair, verdict, text }: { pair: ChangePair; verdict: ReactNo
     );
 }
 
-export function ChangeOutcome({ change, verdict, text }: { change: Change; verdict: (pair: ChangePair) => ReactNode; text: Text }) {
+export function ChangeOutcome({ change, verdict, locale, text }: { change: Change; verdict: (pair: ChangePair) => ReactNode; locale: string; text: Text }) {
     const decision = change.scheda?.decisione;
     return (
         <Section title={text('experiments.outcome')}>
             <p className="text-xs text-ink-muted">{text('experiments.outcome.note')}</p>
             <div className="grid gap-3 md:grid-cols-2">
-                {change.coppie.map((pair) => <PairStory key={pair.dopo} pair={pair} verdict={verdict(pair)} text={text} />)}
+                {change.coppie.map((pair) => <PairStory key={pair.dopo} pair={pair} verdict={verdict(pair)} locale={locale} text={text} />)}
             </div>
             {(decision?.testo || change.stato) && (
                 <dl className="grid gap-x-4 gap-y-2 text-sm md:grid-cols-[10rem_1fr]">

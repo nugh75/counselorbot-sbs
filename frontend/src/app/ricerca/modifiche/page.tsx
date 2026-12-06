@@ -80,7 +80,7 @@ export default function ResearchExperimentsPage() {
                 {load === 'ready' && data?.available && data.changes.length > 0 && (
                     <>
                         <ChangeList changes={data.changes} selected={selected} onSelect={setSelected} text={text} />
-                        {change && <ChangeDetail change={change} judge={data.judge ?? '–'} version={data.version ?? '–'} text={text} />}
+                        {change && <ChangeDetail change={change} judge={data.judge ?? '–'} version={data.version ?? '–'} lang={lang} text={text} />}
                         <section className="space-y-2 rounded-card border border-line bg-surface p-4 shadow-card">
                             <h2 className="text-base font-semibold text-ink">{text('experiments.howTo')}</h2>
                             <p className="text-sm text-ink-body">{text('experiments.howTo.body')}</p>
@@ -157,7 +157,7 @@ function criterionLabel(criterion: Criterion, text: Text): string {
     return text(`experiments.crit.${criterion.tipo}` as ResearchTextKey, { value: shown, defect: criterion.difetto ?? '' });
 }
 
-function ChangeDetail({ change, judge, version, text }: { change: Change; judge: string; version: string; text: Text }) {
+function ChangeDetail({ change, judge, version, lang, text }: { change: Change; judge: string; version: string; lang: string; text: Text }) {
     const pct = (v: number | null) => (v === null ? null : Math.round(v * 1000) / 10);
     const blockedMax = Math.max(40, ...change.coppie.flatMap((p) => [pct(p.valori_prima.bloccanti) ?? 0, pct(p.valori_dopo.bloccanti) ?? 0]).map((v) => Math.ceil(v / 10) * 10));
     const secondsTop = Math.max(10, ...change.coppie.flatMap((p) => [p.valori_prima.secondi ?? 0, p.valori_dopo.secondi ?? 0]));
@@ -198,7 +198,7 @@ function ChangeDetail({ change, judge, version, text }: { change: Change; judge:
             )}
             <ChangeExplainer card={scheda} fallback={change.cosa_cambia} text={text} />
             <ChangeExample card={scheda} text={text} />
-            <ChangeOutcome change={change} verdict={(pair) => <VerdictBadge verdict={pairVerdict(pair)} text={text} />} text={text} />
+            <ChangeOutcome change={change} locale={lang} verdict={(pair) => <VerdictBadge verdict={pairVerdict(pair)} text={text} />} text={text} />
             <section className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{text('experiments.numbers')}</h3>
                 <dl className="grid gap-3 text-sm md:grid-cols-[10rem_1fr]">
