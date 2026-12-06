@@ -1,0 +1,128 @@
+# Istanza di test sempre accesa (#1139): counselorbot-test.ai4educ.org.
+#
+# Progetto Compose separato (`counselorbot-test`): container, immagini e volumi
+# propri, quindi `up`/`rebuild`/`down` non toccano mai `counselorbot-10-step`.
+# Si avvia solo con scripts/test-instance.sh, che usa il codice del ramo di
+# integrazione `test-env` (worktree dedicato) come directory di progetto.
+#
+# Riusa dalla produzione solo i servizi condivisi, raggiunti per nome di rete:
+# Postgres (database separato `counselorbot_convsim_test`, mai `counselorbot`),
+# piper e transcription sulla rete `counselorbot-10-step_default`, ai4auth sulla
+# rete della Console. Dettagli: docs/operations/test-instance.md.
+#
+# Validazione senza avviare nulla:
+#   docker compose -f docker-compose.test.yml --env-file .env.test-instance.example config
+name: counselorbot-test
+
+services:
+  backend-test:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        PYTHON_BASE_IMAGE: ${COUNSELORBOT_PYTHON_BASE_IMAGE:-python:3.12-slim}
+    image: counselorbot-test-backend:test-env
+    container_name: counselorbot_test_backend
+    expose:
+      - "8000"
+    ports:
+      - "127.0.0.1:${TEST_BACKEND_PORT:-8098}:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Prima le chiavi dei provider della produzione (gestite dalla Console),
+    # poi le variabili del test, che prevalgono. Lo script passa i percorsi
+    # assoluti; mancanti = ignorati (validazione `config` senza segreti).
+    env_file:
+      - path: ${COUNSELORBOT_BASE_ENV_FILE:-.env}
+        required: false
+      - path: ${TEST_INSTANCE_ENV_FILE:-.env.test-instance}
+        required: false
+    environment:
+      # Obbligatori e solo del test: l'avvio fallisce se mancano.
+      - DATABASE_URL=${DATABASE_URL:?DATABASE_URL del test obbligatorio (counselorbot_convsim_test)}
+      - FORWARD_AUTH_SHARED_SECRET=${FORWARD_AUTH_SHARED_SECRET:?FORWARD_AUTH_SHARED_SECRET del test obbligatorio}
+      - RESEARCH_PAGES=${RESEARCH_PAGES:-true}
+      - RESEARCH_DOCS_DIR=/research-docs
+      - OMNIROUTE_API_URL=${OMNIROUTE_API_URL:-http://omniroute:20128/v1}
+      - SESSION_MEMORY_DIR=/app/session_memory
+      - AI4AUTH_VERIFY_URL=${AI4AUTH_VERIFY_URL:-http://ai4auth:9091/api/verify}
+      - AI4AUTH_PUBLIC_HOST=${AI4AUTH_PUBLIC_HOST:-counselorbot-test.ai4educ.org}
+      - ADMIN_GROUPS=${ADMIN_GROUPS:-admins,counselorbot-sbs-admin}
+      - RAG_DOCS_DIR=/app/docs
+      - RAG_INDEX_DIR=/app/rag_index
+      - COUNSELORBOT_DOCS_DIR=/app/docs-counselorbot
+      - QSA_OCR_MODEL=${QSA_OCR_MODEL:-glm-ocr:latest}
+      - QSA_PARSER_MODEL=${QSA_PARSER_MODEL:-qwen3.8:latest}
+      - QSA_PDF_STORAGE_DIR=/app/uploads/qsa
+      - IDEA_SOURCES_STORAGE_DIR=/app/uploads/idea-sources
+      - RAG_DYNAMIC_COLLECTIONS_DIR=/app/rag-collections
+      # Canali esterni della produzione spenti: il bot Telegram e le email
+      # restano della produzione anche se .env li configura.
+      - TELEGRAM_BOT_ENABLED=false
+      - TELEGRAM_BOT_TOKEN=
+      - TELEGRAM_WEBHOOK_SECRET=
+      - TELEGRAM_PUBLIC_WEBHOOK_URL=
+      - SMTP_HOST=
+    volumes:
+      - session_memory:/app/session_memory
+      - ./knowledge:/app/knowledge:ro
+      # Documenti dal worktree test-env in sola lettura: niente upload RAG
+      # dal pannello admin del test (il worktree resta pulito per `sync`).
+      - ./docs:/app/docs:ro
+      - ./docs-counselorbot:/app/docs-counselorbot:ro
+      - rag_collections:/app/rag-collections
+      - rag_index:/app/rag_index
+      - uploads:/app/uploads
+      - chatgpt_credentials:/app/chatgpt_credentials
+      - personal_api_credentials:/app/personal_api_credentials
+      # docs/audit del ramo chore/conversation-simulation (report di ricerca).
+      - ${RESEARCH_DOCS_SRC:?RESEARCH_DOCS_SRC obbligatorio (docs/audit di chore/conversation-simulation)}:/research-docs:ro
+    restart: unless-stopped
+    networks:
+      - default
+      - counselorbot-prod
+      - proxy-network
+      - auth-network
+
+  frontend-test:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Il rewrite /api/* di Next si fissa al build: senza questo il default
+        # `backend:8000` risolverebbe al backend di PRODUZIONE su proxy-network.
+        BACKEND_ORIGIN: http://backend-test:8000
+    image: counselorbot-test-frontend:test-env
+    container_name: counselorbot_test_frontend
+    ports:
+      # 3010 (proposta in #1139) è già di prin-frontend: default 3011.
+      - "127.0.0.1:${TEST_FRONTEND_PORT:-3011}:3000"
+    environment:
+      - BACKEND_ORIGIN=http://backend-test:8000
+      - COUNSELORBOT_APP_URL=${COUNSELORBOT_APP_URL:-https://counselorbot-test.ai4educ.org}
+    depends_on:
+      - backend-test
+    restart: unless-stopped
+    networks:
+      - default
+      - proxy-network
+
+volumes:
+  session_memory:
+  rag_index:
+  rag_collections:
+  uploads:
+  chatgpt_credentials:
+  personal_api_credentials:
+
+networks:
+  default:
+  # Rete della produzione: Postgres, piper, transcription (sola lettura dei nomi).
+  counselorbot-prod:
+    external: true
+    name: counselorbot-10-step_default
+  proxy-network:
+    external: true
+  auth-network:
+    external: true
+    name: ai4educ-console_default
