@@ -110,18 +110,23 @@ export function DefectLegend({ names, other }: { names: string[]; other: string 
     );
 }
 
-export interface DefectBar { id: string; label: string; segments: number[]; tooltip: string[] }
+export interface DefectBar { id: string; group: string; label: string; segments: number[]; tooltip: string[] }
 
-// Barre impilate: per ogni coppia una barra «prima» e una «dopo», segmenti = quota
-// di risposte con quel difetto (una risposta può averne più d'uno).
+// Barre impilate: per ogni coppia un titolo e due barre, «prima» e «dopo»; segmenti =
+// quota di risposte con quel difetto (una risposta può averne più d'uno).
 export function StackedDefects({ bars, max, expanded, ariaLabel }: { bars: DefectBar[]; max: number; expanded: boolean; ariaLabel: string }) {
     const [ref, width] = useWidth<HTMLDivElement>();
     const [hover, setHover] = useState<Hover | null>(null);
     const fontSize = expanded ? FONT + 2 : FONT;
     const rowH = expanded ? 34 : 26;
+    const headH = fontSize + 10;
     const m = { top: 6, right: 48, bottom: 26, left: labelWidth(bars.map((b) => b.label), fontSize, width) };
     const plotW = Math.max(0, width - m.left - m.right);
-    const height = m.top + bars.length * rowH + m.bottom;
+    const layout = bars.map((bar, i) => {
+        const groupsBefore = new Set(bars.slice(0, i + 1).map((b) => b.group)).size;
+        return { bar, y: m.top + groupsBefore * headH + i * rowH, first: i === 0 || bars[i - 1].group !== bar.group };
+    });
+    const height = m.top + new Set(bars.map((b) => b.group)).size * headH + bars.length * rowH + m.bottom;
     const sx = (v: number) => (Math.min(v, max) / max) * plotW;
     const step = max > 40 ? 10 : 5;
     const ticks = Array.from({ length: Math.floor(max / step) + 1 }, (_, i) => i * step);
@@ -131,18 +136,19 @@ export function StackedDefects({ bars, max, expanded, ariaLabel }: { bars: Defec
                 <svg width={width} height={height} className="block">
                     {ticks.map((t) => (
                         <g key={t}>
-                            <line x1={m.left + sx(t)} x2={m.left + sx(t)} y1={m.top} y2={m.top + bars.length * rowH} stroke="var(--line)" />
+                            <line x1={m.left + sx(t)} x2={m.left + sx(t)} y1={m.top} y2={height - m.bottom} stroke="var(--line)" />
                             <text x={m.left + sx(t)} y={height - 8} textAnchor="middle" fontSize={FONT} fill="var(--ink-muted)">{t}%</text>
                         </g>
                     ))}
-                    {bars.map((b, i) => {
-                        const y = m.top + i * rowH + 4;
+                    {layout.map(({ bar: b, y: rowTop, first }) => {
+                        const y = rowTop + 4;
                         const h = rowH - 8;
                         let x = m.left;
                         const total = b.segments.reduce((a, c) => a + c, 0);
                         return (
                             <g key={b.id} onMouseEnter={() => setHover({ x: m.left + sx(total) / 2, y, lines: b.tooltip })} onMouseLeave={() => setHover(null)}>
-                                <rect x={0} y={y - 4} width={width} height={rowH} fill="transparent" />
+                                {first && <text x={4} y={rowTop - 6} fontSize={fontSize} fontWeight={600} fill="var(--ink)">{b.group}</text>}
+                                <rect x={0} y={rowTop} width={width} height={rowH} fill="transparent" />
                                 <text x={m.left - 10} y={y + h / 2} dy="0.32em" textAnchor="end" fontSize={fontSize} fill="var(--ink-body)">{b.label}</text>
                                 {b.segments.map((v, s) => {
                                     if (v <= 0) return null;

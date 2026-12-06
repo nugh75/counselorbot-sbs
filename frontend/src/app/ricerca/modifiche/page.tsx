@@ -158,7 +158,8 @@ function ChangeDetail({ change, judge, version, text }: { change: Change; judge:
         const other = Object.entries(side.difetti).filter(([name]) => !defects.includes(name)).reduce((a, [, v]) => a + v * 100, 0);
         return {
             id: `${pair.dopo}-${when}`,
-            label: `${pair.etichetta} · ${text(when === 'prima' ? 'experiments.before' : 'experiments.after')}`,
+            group: pair.etichetta,
+            label: text(when === 'prima' ? 'experiments.before' : 'experiments.after'),
             segments: [...named, other],
             tooltip: [`${pair.etichetta} · ${text(when === 'prima' ? 'experiments.before' : 'experiments.after')}`,
                 ...Object.entries(side.difetti).map(([name, v]) => `${name}: ${(v * 100).toFixed(1)}%`)],
