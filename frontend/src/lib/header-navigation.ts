@@ -14,13 +14,17 @@ import type { Identity } from './auth';
 import { canUseAssistant, canUsePersonalPage, canUseResearchConsole, canUseTeacherAssistant } from './roles.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { isToolAllowed, type UserAccess } from './user-access.ts';
+// @ts-expect-error -- Node's direct TypeScript runner requires the extension.
+import { hasResearchSection, type ResearchAccess } from './research-access.ts';
 
-export type HeaderLinkKey = 'orientation' | 'assistant' | 'guide' | 'presentation' | 'profile' | 'teacher-panel' | 'admin';
+export type HeaderLinkKey = 'orientation' | 'assistant' | 'guide' | 'presentation' | 'profile' | 'teacher-panel' | 'admin' | 'research-evaluations';
 
 // `support`: tools and help open to everyone allowed. `area`: the workspaces a
 // person can enter (Studente / Docente / Amministrazione), the entries of the
 // desktop «Area» selector (P4) and a group of the grouped mobile menu (P5).
-export type HeaderLinkGroup = 'support' | 'area';
+// `research`: the «Ricerca» pages (#1140, #1141), only where the backend opens
+// them (RESEARCH_PAGES and the teacher/researcher/admin role).
+export type HeaderLinkGroup = 'support' | 'area' | 'research';
 
 export interface HeaderLink {
     key: HeaderLinkKey;
@@ -39,6 +43,8 @@ export interface HeaderNavigationInput {
     // the server stays the guard of every tool.
     access: UserAccess | null | undefined;
     accessLoading: boolean;
+    // GET /research: `null`/absent hides the «Ricerca» group.
+    research?: ResearchAccess | null;
 }
 
 export interface HeaderNavigation {
@@ -86,6 +92,10 @@ export const HEADER_LINKS: readonly (HeaderLink & { visible: Visible })[] = [
     {
         key: 'admin', href: '/admin', labelKey: 'nav.admin', group: 'area',
         visible: ({ identity }) => canUseResearchConsole(identity),
+    },
+    {
+        key: 'research-evaluations', href: '/ricerca/valutazioni', labelKey: 'nav.researchEvaluations', group: 'research',
+        visible: ({ research }) => hasResearchSection(research, 'evaluations'),
     },
 ];
 
