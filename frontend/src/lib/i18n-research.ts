@@ -128,6 +128,17 @@ const texts = {
     'leaderboard.cost.total': ['Spesa nei test', 'Spent in the tests'],
     'leaderboard.cost.local': ['gratis (locale)', 'free (local)'],
     'leaderboard.axis.strength': ['Forza', 'Strength'],
+    'leaderboard.absolute': ['Classifica assoluta (0-100)', 'Absolute ranking (0-100)'],
+    'leaderboard.absolute.note': [
+        'Voto di ogni modello sulle sue sole risposte: media della griglia G1-G8 riportata a 100, una risposta rotta vale 0. Non cambia quando entrano altri modelli. Soglie fisse: sotto 60 rosso, 60-75 giallo, oltre 75 verde. Tra parentesi l\u2019intervallo al 95%.',
+        'Each model’s score on its own replies only: mean of the G1-G8 grid scaled to 100, a broken reply counts 0. It does not change when other models are added. Fixed thresholds: below 60 red, 60-75 yellow, above 75 green. In brackets the 95% interval.',
+    ],
+    'leaderboard.absolute.few': ['poche chat', 'few chats'],
+    'leaderboard.col.absolute': ['Assoluto (0-100)', 'Absolute (0-100)'],
+    'leaderboard.howTo.absolute': [
+        'Classifica assoluta: per ogni risposta del bot la media dei livelli della griglia (0-3) divisa per 3; una risposta con un difetto bloccante vale 0; la media sulle risposte, per 100, è il punteggio. A differenza della forza non dipende dagli avversari: 100 vuol dire ogni risposta al livello atteso su ogni voce. Intervallo bootstrap sulle chat; sotto 5 chat il punteggio è indicativo.',
+        'Absolute ranking: for every bot reply the mean of the grid levels (0-3) divided by 3; a reply with a blocking defect counts 0; the mean over replies, times 100, is the score. Unlike strength it does not depend on the opponents: 100 means every reply at the expected level on every item. Chat bootstrap interval; below 5 chats the score is indicative.',
+    ],
     'leaderboard.table': ['Tutti i numeri', 'All the figures'],
     'leaderboard.col.variant': ['Modello e variante', 'Model and variant'],
     'leaderboard.col.channel': ['Canale', 'Channel'],

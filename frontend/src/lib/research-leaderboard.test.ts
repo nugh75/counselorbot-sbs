@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
-import { filterRows, headline, instrumentNames, isReliable, percent, score, scoreInterval, sortRows, winShare, type LeaderboardRow } from './research-leaderboard.ts';
+import { absoluteRows, filterRows, headline, instrumentNames, isReliable, percent, score, scoreInterval, sortRows, winShare, type LeaderboardRow } from './research-leaderboard.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { headerNavigation } from './header-navigation.ts';
 import type { ResearchSection } from './research-access';
@@ -68,4 +68,10 @@ test('strength orders the leaderboard when present, with its interval', () => {
     assert.deepEqual(scoreInterval(strong), [0.6, 0.8]);
     assert.equal(scoreInterval(weak), null);
     assert.equal(score({ ...base, vince_media: 0.5 }), 0.5);
+});
+
+test('absolute ranking sorts by the 0-100 score and drops rows without it', () => {
+    const base = { variante: 'x', modello: 'x', canale: null } as LeaderboardRow;
+    const rows = [{ ...base, variante: 'a', assoluto: 61.2, forza: 0.9 }, { ...base, variante: 'b', assoluto: 70.4, forza: 0.2 }, { ...base, variante: 'c' }];
+    assert.deepEqual(absoluteRows(rows).map((r: LeaderboardRow) => r.variante), ['b', 'a']);
 });

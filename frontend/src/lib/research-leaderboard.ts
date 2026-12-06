@@ -20,6 +20,11 @@ export interface LeaderboardRow {
     forza?: number | null;
     forza_min?: number | null;
     forza_max?: number | null;
+    // Punteggio assoluto 0-100: media della griglia su tutte le risposte, una risposta rotta vale 0.
+    // Dipende solo dalle risposte del modello; intervallo bootstrap sulle chat.
+    assoluto?: number | null;
+    assoluto_min?: number | null;
+    assoluto_max?: number | null;
     vince_ascolto?: number | null;
     vince_chiarezza?: number | null;
     vince_autonomia?: number | null;
@@ -135,3 +140,13 @@ export function winShare(row: LeaderboardRow | undefined): number | null {
 export const FEW_PAIRS = 20;
 // Intervallo più largo di così (30 punti): la casella è tratteggiata, il dato è incerto.
 export const WIDE_INTERVAL = 0.3;
+
+// Classifica assoluta: punteggio 0-100 su scala fissa, dal più alto; senza dato esclusi.
+// Soglie fisse (non relative ai modelli presenti): sotto 60 rosso, 60-75 giallo, oltre 75 verde.
+export const ABSOLUTE_DOMAIN = { min: 55, max: 85 };
+// Sotto queste chat il punteggio è indicativo: l'intervallo è largo.
+export const FEW_CHATS = 5;
+
+export function absoluteRows(rows: LeaderboardRow[]): LeaderboardRow[] {
+    return rows.filter((row) => typeof row.assoluto === 'number').sort((a, b) => (b.assoluto ?? 0) - (a.assoluto ?? 0));
+}

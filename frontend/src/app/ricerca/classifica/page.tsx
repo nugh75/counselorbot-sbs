@@ -10,9 +10,12 @@ import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import {
+    ABSOLUTE_DOMAIN,
+    FEW_CHATS,
     FEW_PAIRS,
     UNRELIABLE_SHARE,
     WIDE_INTERVAL,
+    absoluteRows,
     filterRows,
     headline,
     instrumentNames,
@@ -27,6 +30,7 @@ import {
     type LeaderboardRow,
 } from '@/lib/research-leaderboard';
 import { cn } from '@/lib/utils';
+import { valueColor } from '@/lib/value-scale';
 import {
     ChartCard,
     DimensionDots,
@@ -113,6 +117,7 @@ export default function ResearchLeaderboardPage() {
                         ) : (
                             <>
                                 <Headline rows={rows} text={text} />
+                                <AbsoluteRanking rows={rows} text={text} />
                                 {instrument === 'all' && instruments.length > 0 && data.instruments && (
                                     <InstrumentChart rows={rows} instruments={instruments} byInstrument={data.instruments} onPick={pickInstrument} text={text} />
                                 )}
@@ -217,6 +222,52 @@ function Headline({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
             <p>{bestReliable ? text('leaderboard.headline.best', values(bestReliable)) : text('leaderboard.headline.none', { limit: LIMIT })}</p>
             {strongest && <p className="mt-1">{text('leaderboard.headline.strongest', values(strongest))}</p>}
         </Callout>
+    );
+}
+
+// Classifica assoluta: voto 0-100 di ogni modello sulle sue sole risposte, su soglie fisse
+// (docs/design.md §2.9), con l'intervallo al 95%; sotto FEW_CHATS chat la riga è attenuata.
+function absoluteText(row: LeaderboardRow): string {
+    if (typeof row.assoluto !== 'number') return '–';
+    const range = typeof row.assoluto_min === 'number' && typeof row.assoluto_max === 'number'
+        ? ` (${Math.round(row.assoluto_min)}–${Math.round(row.assoluto_max)})` : '';
+    return `${row.assoluto.toFixed(1)}${range}`;
+}
+
+function AbsoluteRanking({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
+    const ranked = absoluteRows(rows);
+    if (ranked.length === 0) return null;
+    return (
+        <Card title={text('leaderboard.absolute')}>
+            <p className="text-sm text-ink-muted">{text('leaderboard.absolute.note')}</p>
+            <ol className="space-y-2">
+                {ranked.map((row, index) => {
+                    const value = row.assoluto ?? 0;
+                    const few = (row.chat ?? 0) < FEW_CHATS;
+                    return (
+                        <li key={row.variante} className={cn('grid gap-1 text-sm sm:grid-cols-[2rem_minmax(0,16rem)_1fr] sm:items-center sm:gap-3', few && 'text-ink-muted')}>
+                            <span className="hidden tabular-nums text-ink-muted sm:block">{index + 1}</span>
+                            <span className="min-w-0 truncate font-semibold text-ink" title={row.variante}>
+                                <span className="tabular-nums text-ink-muted sm:hidden">{index + 1}. </span>{row.variante}
+                            </span>
+                            <div className="flex min-w-0 items-center gap-2">
+                                <div className="h-3 flex-1 overflow-hidden rounded-full bg-surface-sunken" role="meter" aria-label={row.variante}
+                                    aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}>
+                                    <div className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, value))}%`, background: valueColor(value, ABSOLUTE_DOMAIN) }} />
+                                </div>
+                                <span className="shrink-0 tabular-nums text-ink-body">
+                                    <strong className="text-ink">{value.toFixed(1)}</strong>
+                                    {typeof row.assoluto_min === 'number' && typeof row.assoluto_max === 'number' && (
+                                        <span className="ml-1 text-xs text-ink-muted">({Math.round(row.assoluto_min)}–{Math.round(row.assoluto_max)})</span>
+                                    )}
+                                </span>
+                                {few && <span className="shrink-0 rounded-control bg-surface-sunken px-1.5 py-0.5 text-xs">{text('leaderboard.absolute.few')}</span>}
+                            </div>
+                        </li>
+                    );
+                })}
+            </ol>
+        </Card>
     );
 }
 
@@ -365,6 +416,7 @@ function LeaderboardTable({ rows, text }: { rows: LeaderboardRow[]; text: Text }
     const columns: { key: ResearchTextKey; cell: (row: LeaderboardRow) => React.ReactNode }[] = [
         { key: 'leaderboard.col.channel', cell: (row) => text(`leaderboard.channel.${row.canale ?? 'unknown'}` as ResearchTextKey) },
         { key: 'leaderboard.col.strength', cell: (row) => <ValueRange value={score(row)} range={scoreInterval(row)} strong /> },
+        { key: 'leaderboard.col.absolute', cell: (row) => absoluteText(row) },
         { key: 'leaderboard.col.wins', cell: (row) => <ValueRange value={row.vince_media} range={interval(row.vince_media_min, row.vince_media_max)} /> },
         { key: 'leaderboard.col.winsNet', cell: (row) => <ValueRange value={row.vince_netto} range={interval(row.vince_netto_min, row.vince_netto_max)} /> },
         { key: 'leaderboard.col.listen', cell: (row) => percent(row.vince_ascolto) },
@@ -469,6 +521,7 @@ function HowToRead({ data, text }: { data: Leaderboard; text: Text }) {
         <Card title={text('leaderboard.howTo')}>
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-body">
                 <li>{text('leaderboard.howTo.strength')}</li>
+                <li>{text('leaderboard.howTo.absolute')}</li>
                 <li>{text('leaderboard.howTo.intervals')}</li>
                 <li>{text('leaderboard.howTo.wins')}</li>
                 <li>{text('leaderboard.howTo.blocked', { limit: LIMIT })}</li>
