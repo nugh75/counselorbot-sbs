@@ -16,7 +16,7 @@
 #   6. runs the block with a 45-minute timeout (the simulator resumes what is already saved);
 #   7. early discard, per model + reasoning variant: from its GATE_MIN_BLOCKS-th finished block on,
 #      if its aggregated checks break a threshold below, its remaining blocks become "skipped";
-#   8. regenerates docs/audit/conversazioni-simulate.md, the labels (label_decisions.py) and the chat
+#   8. regenerates docs/audit/conversazioni-simulate.md, the labels (label_decisions.py), the leaderboard rows and the chat
 #      reader (render_conversations.py), commits the new files of
 #      docs/audit/conversazioni-simulate/ (explicit path, no push).
 # Log: .convsim/scheduled.log. Never touches production data.
@@ -142,6 +142,7 @@ fi
 python3 "$ROOT/scripts/simulate_conversations.py" --summarize >/dev/null && log "report regenerated"
 # Labels (cached: only the new turns go to the decision models) and chat reader, still under our lock.
 CONVSIM_LOCK_HELD=1 timeout 30m python3 "$ROOT/scripts/label_decisions.py" --ollama "$OLLAMA_URL" >/dev/null && log "labels regenerated"
+python3 "$ROOT/scripts/leaderboard_rows.py" >/dev/null && log "leaderboard rows regenerated"
 python3 "$ROOT/scripts/render_conversations.py" >/dev/null && log "chat reader regenerated"
 # Commit only the audit folder (explicit path: other work in this tree stays out), never push.
 if [ "$(git -C "$ROOT" branch --show-current)" = "$BRANCH" ]; then
