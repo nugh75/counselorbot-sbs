@@ -54,7 +54,9 @@ def rows(data: dict) -> list[dict]:
 def main() -> int:
     data = json.load(open(SRC))
     me = open(os.path.abspath(__file__)).read()
-    doc = {"rows": rows(data), "meta": [
+    # Per instrument: same rows, comparisons only between replies to that instrument.
+    by_instrument = {ins: rows({"models": models}) for ins, models in (data.get("by_instrument") or {}).items()}
+    doc = {"rows": rows(data), "strumenti": by_instrument, "meta": [
         {"label": "leaderboard_rows.py", "value": me, "type": "code", "lang": "python"},
         {"label": "Input", "value": "docs/audit/conversazioni-simulate/decisioni/classifica.json"},
         {"label": "Generato", "value": data["generated"]},

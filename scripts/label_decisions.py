@@ -309,7 +309,22 @@ def net_win(blocked_a: bool, blocked_b: bool, pa: float | None) -> float | None:
     return 1.0 if pa > 0.5 else 0.0 if pa < 0.5 else 0.5
 
 
-def net_rank(model: str) -> tuple[dict, dict]:
+def cached_pairs(model: str, instrument: str | None = None) -> list[tuple[str, str, dict]]:
+    """The comparisons of compare(), read back from the coppie.json cache (no new calls), optionally for one
+    instrument only."""
+    cache = json.load(open(PAIRS)) if os.path.exists(PAIRS) else {}
+    out = []
+    for s, by_model in situations().items():
+        if instrument is not None and s[0] != instrument:
+            continue
+        for a, b in itertools.combinations(sorted(by_model), 2):
+            p = cache.get(key(model, "p", *by_model[a], *by_model[b]))
+            if p:
+                out.append((a, b, p))
+    return out
+
+
+def net_rank(model: str, instrument: str | None = None) -> tuple[dict, dict]:
     """Comparisons counting a broken reply as a loss ({dim: {model: (share won, n)}}) and the length check
     (how often the longer of two intact replies wins, by length gap). Judge answers come from the coppie.json
     cache written by compare(): no new calls."""
@@ -318,6 +333,8 @@ def net_rank(model: str) -> tuple[dict, dict]:
     won = {d: collections.defaultdict(lambda: [0.0, 0]) for d in PAIR_Q}
     gaps = {"<20%": [0, 0.0], "20-50%": [0, 0.0], ">50%": [0, 0.0]}
     for s, flags in first.items():
+        if instrument is not None and s[0] != instrument:
+            continue
         for a, b in itertools.combinations(sorted(flags), 2):
             p, la, lb = None, 0, 0
             if not flags[a] and not flags[b]:
@@ -474,8 +491,8 @@ def shown(m: str) -> str:
     return f"{m} (lettura: DM in generazione)" if m.endswith("-lettura") else m
 
 
-def write_leaderboard(models: list, ranking: dict, files: dict, net: dict | None = None, length: dict | None = None) -> None:
-    """decisioni/classifica.json: one row per model folder, read by the leaderboard page."""
+def leaderboard_rows(models: list, ranking: dict, files: dict, net: dict | None = None) -> list[dict]:
+    """One row per model folder (all instruments, or the subset of `files` given)."""
     chats, secs = collections.Counter(), collections.defaultdict(list)
     for src in files:
         m = src.split("/")[0]
@@ -495,8 +512,24 @@ def write_leaderboard(models: list, ranking: dict, files: dict, net: dict | None
             "pairwise": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (ranking or {}).items() if m in v},
             "pairwise_net": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (net or {}).items() if m in v},
         })
+    return rows
+
+
+def write_leaderboard(models: list, ranking: dict, files: dict, net: dict | None = None, length: dict | None = None,
+                      judge: str | None = None) -> None:
+    """decisioni/classifica.json: one row per model folder, read by the leaderboard page; `by_instrument` repeats
+    the rows per instrument (comparisons only between replies to the same instrument)."""
+    rows = leaderboard_rows(models, ranking, files, net)
+    by_instrument = {}
+    if judge:
+        for ins in sorted({doc.get("instrument") for doc in files.values() if doc.get("instrument")}):
+            sub = {src: doc for src, doc in files.items() if doc.get("instrument") == ins}
+            models_i, _ = summarize(sub)
+            net_i, _ = net_rank(judge, ins)
+            by_instrument[ins] = leaderboard_rows(models_i, rank(cached_pairs(judge, ins)), sub, net_i)
     with open(os.path.join(OUT, "classifica.json"), "w") as f:
-        json.dump({"version": VERSION, "generated": time.strftime("%Y-%m-%dT%H:%M"), "models": rows, "length_check": length}, f, ensure_ascii=False, indent=1)
+        json.dump({"version": VERSION, "generated": time.strftime("%Y-%m-%dT%H:%M"), "models": rows, "length_check": length,
+                   "by_instrument": by_instrument}, f, ensure_ascii=False, indent=1)
 
 
 def write_report(models: list, instruments: list, model: str, ranking: dict | None = None, reasoning: list | None = None) -> None:
@@ -630,7 +663,7 @@ def main(argv=None) -> int:
     ranking = rank(results)
     write_report(models, instruments, a.model, ranking, reasoning_rows(files, results))
     net, length = net_rank(a.model)
-    write_leaderboard(models, ranking, files, net, length)
+    write_leaderboard(models, ranking, files, net, length, a.model)
     print(f"{len(files)} conversations labelled in {time.time() - t0:.0f}s -> {os.path.relpath(REPORT, ROOT)}")
     return 0
 
