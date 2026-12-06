@@ -3,6 +3,15 @@
 type Localized = readonly [string, string];
 
 const texts = {
+    'home.title': ['Ricerca', 'Research'],
+    'home.subtitle': [
+        'Istanza di test: chat simulate, confronti tra modelli, valutazioni dei collaboratori e documentazione.',
+        'Test instance: simulated chats, model comparisons, collaborator evaluations and documentation.',
+    ],
+    'home.evaluations': ['Segna le prove aperte: quali domande togliere, quale risposta è migliore.', 'Mark the open tasks: which questions to drop, which reply is better.'],
+    'home.leaderboard': ['Classifica e confronti a coppie dei modelli provati nelle chat simulate.', 'Leaderboard and pairwise comparisons of the models tried in the simulated chats.'],
+    'home.docs': ['Diario degli esperimenti, resoconti, griglia, decisioni e chat simulate.', 'Experiment diary, reports, grid, decisions and simulated chats.'],
+    'home.open': ['Apri', 'Open'],
     'evaluations.title': ['Valutazioni', 'Evaluations'],
     'evaluations.subtitle': [
         'Il tuo giudizio su casi presi dalle chat simulate. Ognuno vede solo le proprie risposte; l’esportazione è anonima.',

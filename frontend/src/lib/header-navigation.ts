@@ -115,7 +115,8 @@ export function headerNavigation(input: HeaderNavigationInput): HeaderNavigation
     return {
         loading: identity === undefined,
         authenticated: isAuthenticated,
-        links: identity === undefined ? [] : HEADER_LINKS.filter((link) => link.visible(input)),
+        // Istanza solo ricerca: il menu mostra soltanto le sezioni «Ricerca».
+        links: identity === undefined ? [] : HEADER_LINKS.filter((link) => link.visible(input) && (!input.research?.only || link.group === 'research')),
         account: label ? {
             label,
             detail,

@@ -27,6 +27,11 @@ def research_pages_enabled() -> bool:
     return os.environ.get("RESEARCH_PAGES", "").strip().lower() in _TRUE
 
 
+def research_only_enabled() -> bool:
+    """`RESEARCH_ONLY=true` (istanza di test): l'interfaccia mostra solo la ricerca."""
+    return os.environ.get("RESEARCH_ONLY", "").strip().lower() in _TRUE
+
+
 def research_docs_dir() -> Path:
     """Radice dei documenti di ricerca (diario esperimenti, report)."""
     configured = os.environ.get("RESEARCH_DOCS_DIR", "").strip()

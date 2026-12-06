@@ -12,15 +12,18 @@ from sqlalchemy.orm import Session
 from .. import research_evaluations as evaluations
 from .. import research_library as library
 from ..database import get_db
-from ..research_pages import RESEARCH_SECTIONS, require_research_pages
+from ..research_pages import RESEARCH_SECTIONS, require_research_pages, research_only_enabled
 
 router = APIRouter(prefix="/research", tags=["research"], dependencies=[Depends(require_research_pages)])
 
 
 @router.get("")
 def research_sections():
-    """Sezioni del menu «Ricerca» visibili a chi chiama (404 se nessuna)."""
-    return {"sections": list(RESEARCH_SECTIONS)}
+    """Sezioni del menu «Ricerca» visibili a chi chiama (404 se nessuna).
+
+    `only`: l'istanza serve solo la ricerca, il frontend porta ogni altra
+    pagina a /ricerca e il menu mostra solo queste sezioni."""
+    return {"sections": list(RESEARCH_SECTIONS), "only": research_only_enabled()}
 
 
 @router.get("/evaluations")

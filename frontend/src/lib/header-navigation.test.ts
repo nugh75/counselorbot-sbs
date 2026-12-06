@@ -200,6 +200,12 @@ for (const [key, pathname, search, expected] of CURRENT_CASES) {
     });
 }
 
+test('a research-only instance shows only the research links', () => {
+    const sections = ['evaluations', 'leaderboard', 'docs'] as const;
+    assert.deepEqual(keys(nav('R', { research: { sections: [...sections], only: true } })), ['research-evaluations', 'research-leaderboard', 'research-docs']);
+    assert.ok(keys(nav('R', { research: { sections: [...sections], only: false } })).includes('orientation'));
+});
+
 test('the most specific link is the current one', () => {
     const links = [
         { key: 'teacher-panel', href: '/docente', labelKey: '', group: 'area' },

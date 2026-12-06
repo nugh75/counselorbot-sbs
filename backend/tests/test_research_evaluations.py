@@ -101,7 +101,13 @@ def test_teachers_researchers_and_admins_see_the_sections(api, user):
     as_user(identity, user)
     response = client.get("/research")
     assert response.status_code == 200
-    assert response.json() == {"sections": ["evaluations", "leaderboard", "docs"]}
+    assert response.json() == {"sections": ["evaluations", "leaderboard", "docs"], "only": False}
+
+
+def test_research_only_instance_says_so(api):
+    client, _db, _identity, _root, monkeypatch = api
+    monkeypatch.setenv("RESEARCH_ONLY", "true")
+    assert client.get("/research").json()["only"] is True
 
 
 def test_list_shows_tasks_with_my_progress(api):
