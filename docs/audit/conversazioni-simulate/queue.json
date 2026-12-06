@@ -3062,9 +3062,9 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-06T19:37:29+01:00",
       "note": "",
       "reasoning": "on"
     },
