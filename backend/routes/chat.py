@@ -29,6 +29,7 @@ from .. import (
     class_access,
     control_markers,
     database,
+    decision_models,
     event_booklet,
     futuro_blocks,
     goal_draft,
@@ -40,7 +41,7 @@ from .. import (
     thread_guard,
 )
 from .. import recommendation_service as _recommendation_service
-from ..ai_service import AIError, AIService, generation_details
+from ..ai_service import LOCAL_PROVIDERS, AIError, AIService, generation_details
 from ..anonymous_codes import code_for_identity
 from ..api_models import ChatRequest, QsaAuditRequest, TTSRequest
 from ..certified_reading_service import certified_reading_memory
@@ -98,6 +99,7 @@ from ..idea_map import (
     strip_patch_for_display,
 )
 from ..memory_service import session_memory
+from ..model_context import context_profile
 from ..obiettivo_layout import active_guided_steps
 from ..prompt_config import (
     DEFAULT_GUIDED_TEXT_EVENTO_PROFESSIONALE_CONCLUSION,
@@ -716,6 +718,33 @@ def _apply_revisit(db: Session, request: ChatRequest, identity: dict, session_id
     request.internal_message = True
     request.use_phase_prompt = False
     return item["slug"]
+
+
+class PrewarmRequest(BaseModel):
+    counselor_id: int | None = None
+
+
+@router.post("/chat/prewarm", status_code=204)
+def prewarm_tool(request: PrewarmRequest, background_tasks: BackgroundTasks, db: Session = Depends(get_db), identity: dict = Depends(auth.get_identity_view_as)):
+    """Apertura di uno strumento: carica in sottofondo i modelli locali, la risposta non li aspetta."""
+    class_access.require_counselor(db, identity, request.counselor_id)
+    personal_api.bind_counselor(db, request.counselor_id)
+    ai_service = AIService(db, username=identity.get("username") if identity.get("authenticated") else None)
+    c_provider, c_model, *_ = _resolve_counselor(db, request.counselor_id)
+    try:
+        provider, model = ai_service._selected_target(c_provider, c_model)
+    except Exception:  # noqa: BLE001 - target non risolvibile: niente da caricare
+        return None
+    if provider not in LOCAL_PROVIDERS:
+        return None
+    ollama = provider == "ollama"
+    num_ctx = context_profile(ai_service.config, "ollama", model).get("context_tokens") or ai_service.ollama_num_ctx
+    background_tasks.add_task(
+        decision_models.prewarm, ai_service.config,
+        counselor_model=model if ollama else None,
+        counselor_options={"num_ctx": num_ctx}, counselor_keep_alive=ai_service.ollama_keep_alive,
+    )
+    return None
 
 
 @router.post("/chat")
