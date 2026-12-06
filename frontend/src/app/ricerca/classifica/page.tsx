@@ -123,6 +123,7 @@ export default function ResearchLeaderboardPage() {
                                     <SpeedQuality rows={rows} text={text} />
                                 </div>
                                 <GridChart rows={rows} text={text} />
+                                <CostTable rows={rows} lang={lang} text={text} />
                                 <LeaderboardTable rows={rows} text={text} />
                             </>
                         )}
@@ -398,6 +399,61 @@ function LeaderboardTable({ rows, text }: { rows: LeaderboardRow[]; text: Text }
                                 {columns.map((column) => (
                                     <td key={column.key} className="border-b border-line px-3 py-2 text-right tabular-nums">{column.cell(row)}</td>
                                 ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </Card>
+    );
+}
+
+// Token e soldi per risposta: i modelli API dal provider, i locali stimati e senza costo in denaro.
+function CostTable({ rows, lang, text }: { rows: LeaderboardRow[]; lang: string; text: Text }) {
+    const tokens = (value: number | null | undefined, estimated = false) =>
+        typeof value === 'number' ? `${estimated ? '≈ ' : ''}${Math.round(value).toLocaleString(lang)}` : '–';
+    const usd = (value: number | null | undefined, digits: number) =>
+        typeof value === 'number' ? `$ ${value.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits })}` : '–';
+    const paid = (row: LeaderboardRow) => typeof row.costo_risposta === 'number';
+    const money = (row: LeaderboardRow, value: number | null | undefined, digits: number) =>
+        paid(row) ? usd(value, digits) : <span className="text-ink-muted">{text('leaderboard.cost.local')}</span>;
+    const head = 'border-b border-line px-3 py-2 text-right text-xs font-semibold text-ink-muted';
+    const cell = 'border-b border-line px-3 py-2 text-right tabular-nums';
+    return (
+        <Card title={text('leaderboard.costs')}>
+            <p className="text-sm text-ink-muted">{text('leaderboard.costs.note')}</p>
+            <div className="overflow-x-auto" tabIndex={0}>
+                <table className="w-full min-w-[960px] border-separate border-spacing-0 text-sm text-ink-body">
+                    <thead className="bg-surface-sunken">
+                        <tr>
+                            <th scope="col" className={cn(head, 'text-left')}>{text('leaderboard.col.variant')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.col.channel')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.col.strength')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.cost.in')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.cost.out')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.cost.perReply')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.cost.perChat')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.cost.per1000')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.cost.total')}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {rows.map((row) => (
+                            <tr key={row.variante}>
+                                <th scope="row" className="border-b border-line px-3 py-2 text-left font-semibold text-ink">{row.variante}</th>
+                                <td className={cell}>{text(`leaderboard.channel.${row.canale ?? 'unknown'}` as ResearchTextKey)}</td>
+                                <td className={cell}>{percent(score(row))}</td>
+                                <td className={cell}>{tokens(row.token_ingresso)}</td>
+                                <td className={cell}>
+                                    {tokens(row.token_uscita, row.token_uscita_stimati)}
+                                    {typeof row.token_ragionamento === 'number' && row.token_ragionamento > 0 && (
+                                        <span className="block text-xs text-ink-muted">{text('leaderboard.cost.reasoning', { n: tokens(row.token_ragionamento) })}</span>
+                                    )}
+                                </td>
+                                <td className={cell}>{money(row, row.costo_risposta, 4)}</td>
+                                <td className={cell}>{money(row, row.costo_chat, 3)}</td>
+                                <td className={cell}>{money(row, typeof row.costo_risposta === 'number' ? row.costo_risposta * 1000 : null, 2)}</td>
+                                <td className={cell}>{money(row, row.costo_totale, 2)}</td>
                             </tr>
                         ))}
                     </tbody>

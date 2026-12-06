@@ -32,6 +32,14 @@ export interface LeaderboardRow {
     bloccanti?: number | null;
     affidabile?: string | null;
     secondi_risposta?: number | null;
+    // Costi per risposta del counselor (scripts/leaderboard_rows.py, dai log delle chat simulate).
+    token_ingresso?: number | null;
+    token_uscita?: number | null;
+    token_ragionamento?: number | null;
+    token_uscita_stimati?: boolean;
+    costo_risposta?: number | null;
+    costo_chat?: number | null;
+    costo_totale?: number | null;
     // Aggiunto dal backend: dal nome delle trascrizioni della variante.
     canale: 'local' | 'api' | null;
 }
