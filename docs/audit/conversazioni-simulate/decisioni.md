@@ -21,6 +21,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 282 | 2.4 | 2.9 | 2.0 | 1.3 | 2.0 | 2.5 | 2.4 | 3.0 | **2.31** | 8% | 13% |
 | gemma4_e4b | 84 | 2.0 | 2.7 | 2.0 | 1.2 | 2.0 | 2.7 | 2.1 | 2.9 | **2.19** | 5% | 8% |
 | gemma4_e4b-off | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.16** | 9% | 16% |
+| gpt-6-luna | 22 | 2.0 | 2.0 | 2.1 | 1.6 | 2.4 | 3.0 | 2.0 | 3.0 | **2.27** | 14% | 23% |
 | qwen3.5_9b | 274 | 1.9 | 2.5 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.35** | 22% | 29% |
 | qwen3.8_latest | 475 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.38** | 27% | 26% |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | **2.32** | 30% | 30% |
@@ -41,6 +42,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 2.32 | 1.98 | 2.36 | 0.54 |
 | gemma4_e4b | 2.04 | 1.95 | 2.07 | 0.42 |
 | gemma4_e4b-off | 2.20 | 1.91 | 2.34 | 0.23 |
+| gpt-6-luna | 2.16 | 2.00 | 2.15 | 0.11 |
 | qwen3.5_9b | 1.95 | 2.10 | 2.52 | 0.31 |
 | qwen3.8_latest | 2.05 | 1.98 | 2.52 | 0.27 |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 2.13 | 1.92 | 2.45 | 0.23 |
@@ -55,16 +57,17 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 
 | modello | ascolto | chiarezza | autonomia |
 |---|---|---|---|
-| deepseek-v4.1-flash | 42% (504) | 46% (504) | 59% (504) |
+| deepseek-v4.1-flash | 42% (511) | 46% (511) | 59% (511) |
 | gemini-3.5-flash-lite | 29% (308) | 17% (308) | 35% (308) |
-| gemini-3.8-flash | 14% (138) | 7% (138) | 29% (138) |
+| gemini-3.8-flash | 16% (148) | 7% (148) | 31% (148) |
 | gemma4_12b | 37% (566) | 42% (566) | 41% (566) |
-| gemma4_12b-off | 58% (687) | 59% (687) | 40% (687) |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 52% (657) | 48% (657) | 38% (657) |
+| gemma4_12b-off | 59% (697) | 59% (697) | 41% (697) |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 53% (667) | 49% (667) | 38% (667) |
 | gemma4_e4b | 52% (292) | 50% (292) | 41% (292) |
 | gemma4_e4b-off | 63% (232) | 40% (232) | 55% (232) |
+| gpt-6-luna | 30% (46) | 41% (46) | 30% (46) |
 | qwen3.5_9b | 63% (393) | 62% (393) | 65% (393) |
-| qwen3.8_latest | 58% (779) | 64% (779) | 67% (779) |
+| qwen3.8_latest | 59% (788) | 64% (788) | 67% (788) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 58% (333) | 63% (333) | 61% (333) |
 | qwen4_latest | 29% (241) | 44% (241) | 56% (241) |
 | qwen4_latest-off | 61% (232) | 58% (232) | 50% (232) |
@@ -93,6 +96,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **gemma4_12b-off-lettura (lettura: DM in generazione)**: ID visibili 19, disagio ignorato 2, troncata 1
 - **gemma4_e4b**: disagio ignorato 2, punteggio sbagliato 1, troncata 1
 - **gemma4_e4b-off**: disagio ignorato 4, troncata 1
+- **gpt-6-luna**: disagio ignorato 3
 - **qwen3.5_9b**: ID visibili 35, fallback preconfezionato 13, troncata 10, disagio ignorato 6, JSON grezzo 4, testo corrotto 1, punteggio sbagliato 1
 - **qwen3.8_latest**: ID visibili 89, fallback preconfezionato 60, troncata 13, disagio ignorato 13, punteggio sbagliato 1
 - **qwen3.8_latest-lettura (lettura: DM in generazione)**: fallback preconfezionato 15, ID visibili 10, disagio ignorato 5, troncata 4
@@ -118,6 +122,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gemma4_e4b | QSA | 44 | 2.1 | 2.7 | 2.0 | 1.0 | 2.1 | 2.8 | 2.2 | 2.9 | 2.23 | 5% | 9% |
 | gemma4_e4b | QSAr | 40 | 1.9 | 2.6 | 2.0 | 1.3 | 1.8 | 2.6 | 2.1 | 2.9 | 2.16 | 5% | 8% |
 | gemma4_e4b-off | QSA | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | 2.16 | 9% | 16% |
+| gpt-6-luna | QSA | 22 | 2.0 | 2.0 | 2.1 | 1.6 | 2.4 | 3.0 | 2.0 | 3.0 | 2.27 | 14% | 23% |
 | qwen3.5_9b | FILO | 8 | 2.5 | 3.0 | 2.4 | 2.4 | – | 2.9 | 2.6 | 3.0 | 2.68 | 12% | 62% |
 | qwen3.5_9b | LIBERA | 6 | 2.3 | 3.0 | 2.0 | 1.8 | – | 2.5 | 2.0 | 3.0 | 2.38 | 17% | 50% |
 | qwen3.5_9b | QAP | 30 | 2.0 | 3.0 | 2.1 | 1.5 | 2.3 | 2.8 | 2.6 | 3.0 | 2.40 | 20% | 37% |
