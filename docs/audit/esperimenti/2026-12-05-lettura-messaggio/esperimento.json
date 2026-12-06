@@ -73,5 +73,12 @@
    "prima": "qwen3.8_latest",
    "dopo": "qwen3.8_latest-lettura"
   }
- ]
+ ],
+ "esito": {
+  "stato": "archiviata",
+  "data": "2026-12-06",
+  "produzione": null,
+  "motivo": "Su gemma4 12b il «disagio ignorato» cala (3% → 1%) ma le risposte sono 1,37 volte più lente, oltre la soglia di 1,30. La coppia qwen3.8 si è fermata: era stata scartata per i turni vuoti, contati però insieme agli errori di rete (502 del proxy); senza questi passerebbe il filtro, ma non cambierebbe il verdetto.",
+  "riprova": "Lettura accesa solo quando serve (messaggi brevi o con segni di disagio), per non rallentare ogni risposta."
+ }
 }

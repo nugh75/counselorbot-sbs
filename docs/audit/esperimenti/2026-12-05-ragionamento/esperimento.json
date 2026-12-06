@@ -65,5 +65,10 @@
    "prima": "gemma4_e4b",
    "dopo": "gemma4_e4b-off"
   }
- ]
+ ],
+ "esito": {
+  "stato": "in_prova",
+  "data": null,
+  "produzione": null
+ }
 }

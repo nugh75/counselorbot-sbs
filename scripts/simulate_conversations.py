@@ -386,6 +386,8 @@ def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) ->
                 for r in logs]}
     conv["expected"], conv["student_model"], conv["reasoning"] = (PROVIDER, LOCAL_MODEL), STUDENT_MODEL, REASONING
     conv["cost_usd"] = round(sum(r.get("cost_usd") or 0 for r in logs), 6)
+    # When the chat ended: fixes are measured on the chats finished after the fixed backend went live.
+    conv["finished"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")
     if VARIANT:
         conv["variant"], conv["dm_generation"] = VARIANT, DM_GENERATION
     apply_checks(conv)
