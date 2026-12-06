@@ -39,6 +39,30 @@ export interface ChangePair {
     superata: boolean | null;
 }
 
+// Scheda in parole semplici della modifica (esperimento.json → `scheda`): si scrive prima
+// della prova e resta con i dati, così chi riapre la pagina dopo giorni sa cosa è stato fatto.
+export interface ExampleReply { studente?: string; risposta: string }
+
+export interface ChangeCard {
+    problema_breve?: string;
+    problema?: string;
+    passi?: string[];
+    invariato?: string;
+    dove?: string;
+    attese?: { meglio?: string[]; rischi?: string[] };
+    prima?: string;
+    dopo?: string;
+    esempio?: {
+        situazione?: string;
+        studente?: string;
+        passaggi?: string[];
+        prima?: ExampleReply;
+        dopo?: ExampleReply;
+        nota?: string;
+    };
+    decisione?: { stato?: string; testo?: string };
+}
+
 export interface Change {
     id: string;
     data: string;
@@ -49,6 +73,8 @@ export interface Change {
     regola_fissata: 'prima' | 'dopo';
     regola_fonte?: string;
     cartella?: string;
+    scheda?: ChangeCard;
+    avvisi?: string[];
     coppie: ChangePair[];
 }
 
@@ -91,4 +117,51 @@ export function topDefects(pairs: ChangePair[], limit = 5): string[] {
 
 export function prUrl(pr: number): string {
     return `https://github.com/nugh75/counselorbot-sbs/pull/${pr}`;
+}
+
+export type Trend = 'down' | 'up' | 'same';
+export type Quality = 'better' | 'worse' | 'even' | 'mixed' | 'unknown';
+
+export interface PairOutcome {
+    blocked: { before: number | null; after: number | null; trend: Trend };
+    quality: Quality;
+    shares: (number | null)[];
+    speed: number | null;
+    defect: { name: string; before: number; after: number } | null;
+}
+
+const DIMS: Dimension[] = ['listen', 'clarity', 'autonomy'];
+
+// «Com'è andata», ricavato dai numeri e mai scritto a mano: un cambiamento conta solo
+// quando gli intervalli al 95% non si toccano (bloccanti) o escludono il 50% (confronto diretto).
+export function pairOutcome(pair: ChangePair, criteria: Criterion[] = pair.criteri): PairOutcome {
+    const b = pair.valori_prima;
+    const a = pair.valori_dopo;
+    let trend: Trend = 'same';
+    if (typeof b.bloccanti_min === 'number' && typeof b.bloccanti_max === 'number'
+        && typeof a.bloccanti_min === 'number' && typeof a.bloccanti_max === 'number') {
+        if (a.bloccanti_max < b.bloccanti_min) trend = 'down';
+        else if (a.bloccanti_min > b.bloccanti_max) trend = 'up';
+    }
+    const calls = DIMS.map((d) => {
+        const cell = pair.confronto[d];
+        if (!cell || cell.vinti === null) return null;
+        if (typeof cell.min === 'number' && cell.min > 0.5) return 'better';
+        if (typeof cell.max === 'number' && cell.max < 0.5) return 'worse';
+        return 'even';
+    });
+    let quality: Quality = 'unknown';
+    if (calls.every((c) => c !== null)) {
+        const better = calls.includes('better');
+        const worse = calls.includes('worse');
+        quality = better && worse ? 'mixed' : better ? 'better' : worse ? 'worse' : 'even';
+    }
+    const named = criteria.find((c) => c.tipo === 'difetto_ridotto')?.difetto;
+    return {
+        blocked: { before: b.bloccanti, after: a.bloccanti, trend },
+        quality,
+        shares: DIMS.map((d) => pair.confronto[d]?.vinti ?? null),
+        speed: b.secondi && a.secondi ? a.secondi / b.secondi : null,
+        defect: named ? { name: named, before: b.difetti[named] ?? 0, after: a.difetti[named] ?? 0 } : null,
+    };
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node runs TypeScript files directly.
-import { changeSummary, pairVerdict, topDefects } from './research-experiments.ts';
+import { changeSummary, pairOutcome, pairVerdict, topDefects } from './research-experiments.ts';
 import type { Change, ChangePair } from './research-experiments';
 
 const side = (difetti: Record<string, number>) => ({ turni: 10, bloccanti: 0.1, difetti, secondi: 5 });
@@ -26,4 +26,21 @@ test('the summary counts passed pairs among the measured ones', () => {
 
 test('defects are ordered by total share before and after', () => {
     assert.deepEqual(topDefects([pair({})], 2), ['ID visibili', 'troncata']);
+});
+
+test('the outcome calls a change only when the intervals say so', () => {
+    const before = { turni: 40, bloccanti: 0.32, bloccanti_min: 0.2, bloccanti_max: 0.46, difetti: { 'disagio ignorato': 0.03 }, secondi: 38 };
+    const after = { turni: 40, bloccanti: 0.07, bloccanti_min: 0.02, bloccanti_max: 0.18, difetti: {}, secondi: 10 };
+    const out = pairOutcome(pair({
+        valori_prima: before, valori_dopo: after,
+        confronto: { listen: { vinti: 0.81, min: 0.6, max: 0.92, n: 21 }, clarity: { vinti: 0.76, min: 0.55, max: 0.89, n: 21 }, autonomy: { vinti: 0.62, min: 0.41, max: 0.79, n: 21 } },
+        criteri: [{ tipo: 'difetto_ridotto', difetto: 'disagio ignorato', superato: true, valore_misurato: '' }],
+    }));
+    assert.equal(out.blocked.trend, 'down');
+    assert.equal(out.quality, 'better');
+    assert.equal(Math.round((out.speed ?? 0) * 100), 26);
+    assert.deepEqual(out.defect, { name: 'disagio ignorato', before: 0.03, after: 0 });
+    const even = pairOutcome(pair({ confronto: { listen: { vinti: 0.49, min: 0.41, max: 0.57, n: 141 }, clarity: { vinti: 0.56, min: 0.51, max: 0.6, n: 141 }, autonomy: { vinti: 0.4, min: 0.3, max: 0.48, n: 141 } } }));
+    assert.equal(even.blocked.trend, 'same');
+    assert.equal(even.quality, 'mixed');
 });

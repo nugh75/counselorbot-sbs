@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { SkeletonEntryList } from '@/components/ui/Skeleton';
 import { ChartCard, SERIES_VARS } from '@/components/research/LeaderboardCharts';
 import { BeforeAfterLegend, DefectLegend, DirectBars, Dumbbell, StackedDefects } from '@/components/research/ExperimentCharts';
+import { ChangeExample, ChangeExplainer, ChangeOutcome } from '@/components/research/ChangeCard';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
@@ -126,6 +127,7 @@ function ChangeList({ changes, selected, onSelect, text }: { changes: Change[]; 
                             >
                                 <span className="text-xs text-ink-muted tabular-nums">{change.data}{change.pr ? ` · ${text('experiments.pr', { n: change.pr })}` : ''}</span>
                                 <span className="text-base font-semibold text-ink">{change.titolo}</span>
+                                {change.scheda?.problema_breve && <span className="text-sm text-ink-body">{change.scheda.problema_breve}</span>}
                                 <span className="text-sm text-ink-muted">{change.coppie.map((pair) => pair.etichetta).join(' · ')}</span>
                                 <span className="mt-1 text-sm font-semibold text-ink-body">
                                     {text('experiments.passed', { passed: summary.passed, measured: summary.measured })}
@@ -179,22 +181,27 @@ function ChangeDetail({ change, judge, version, text }: { change: Change; judge:
     const legend = <BeforeAfterLegend before={text('experiments.before')} after={text('experiments.after')} />;
     const card = { expandLabel: text('leaderboard.expand'), closeLabel: text('leaderboard.close') };
 
+    const scheda = change.scheda ?? {};
     return (
         <div className="space-y-4">
+            <div className="flex flex-wrap items-start gap-2">
+                <h2 className="min-w-0 flex-1 text-xl font-semibold text-ink">{change.titolo}</h2>
+                <span className="text-sm text-ink-muted tabular-nums">{change.data}</span>
+                {change.pr && (
+                    <a href={prUrl(change.pr)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-link underline underline-offset-2">
+                        {text('experiments.pr', { n: change.pr })}<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                )}
+            </div>
+            {change.avvisi && change.avvisi.length > 0 && (
+                <Callout variant="warning">{text('experiments.card.warnings', { list: change.avvisi.join(', ') })}</Callout>
+            )}
+            <ChangeExplainer card={scheda} fallback={change.cosa_cambia} text={text} />
+            <ChangeExample card={scheda} text={text} />
+            <ChangeOutcome change={change} verdict={(pair) => <VerdictBadge verdict={pairVerdict(pair)} text={text} />} text={text} />
             <section className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card">
-                <div className="flex flex-wrap items-start gap-2">
-                    <h2 className="min-w-0 flex-1 text-xl font-semibold text-ink">{change.titolo}</h2>
-                    <span className="text-sm text-ink-muted tabular-nums">{change.data}</span>
-                    {change.pr && (
-                        <a href={prUrl(change.pr)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-link underline underline-offset-2">
-                            {text('experiments.pr', { n: change.pr })}<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                    )}
-                </div>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{text('experiments.numbers')}</h3>
                 <dl className="grid gap-3 text-sm md:grid-cols-[10rem_1fr]">
-                    <dt className="font-semibold text-ink-muted">{text('experiments.what')}</dt>
-                    <dd className="text-ink-body">{change.cosa_cambia}</dd>
-                    {change.stato && <><dt className="font-semibold text-ink-muted">{text('experiments.state')}</dt><dd className="text-ink-body">{change.stato}</dd></>}
                     <dt className="font-semibold text-ink-muted">{text('experiments.rule')}</dt>
                     <dd className={cn(change.regola_fissata === 'dopo' ? 'text-warning' : 'text-ink-body')}>
                         {text(change.regola_fissata === 'prima' ? 'experiments.rule.before' : 'experiments.rule.after')}
