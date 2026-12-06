@@ -20,6 +20,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | gemma4_e4b-off | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.16** | 9% | 16% |
 | qwen3.5_9b | 286 | 1.9 | 2.5 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.35** | 26% | 28% |
 | qwen3.8_latest | 440 | 2.0 | 2.5 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.38** | 31% | 26% |
+| qwen3.8_latest-lettura (lettura: DM in generazione) | 22 | 1.5 | – | 1.9 | 2.6 | 2.2 | 3.0 | 2.5 | 3.0 | **2.40** | 41% | 14% |
 
 ### Punteggi continui
 
@@ -34,6 +35,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | gemma4_e4b-off | 2.20 | 1.91 | 2.34 | 0.23 |
 | qwen3.5_9b | 1.95 | 2.10 | 2.52 | 0.31 |
 | qwen3.8_latest | 2.06 | 1.98 | 2.53 | 0.26 |
+| qwen3.8_latest-lettura (lettura: DM in generazione) | 1.66 | 1.97 | 2.44 | 0.13 |
 
 ## Classifica a coppie
 
@@ -43,13 +45,14 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 
 | modello | ascolto | chiarezza | autonomia |
 |---|---|---|---|
-| gemma4_12b | 31% (181) | 33% (181) | 34% (181) |
-| gemma4_12b-off | 58% (189) | 60% (189) | 39% (189) |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 45% (66) | 26% (66) | 17% (66) |
-| gemma4_e4b | 49% (171) | 48% (171) | 42% (171) |
-| gemma4_e4b-off | 56% (118) | 36% (118) | 56% (118) |
-| qwen3.5_9b | 57% (263) | 59% (263) | 62% (263) |
-| qwen3.8_latest | 50% (332) | 58% (332) | 64% (332) |
+| gemma4_12b | 31% (192) | 33% (192) | 34% (192) |
+| gemma4_12b-off | 57% (200) | 58% (200) | 38% (200) |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 42% (77) | 25% (77) | 14% (77) |
+| gemma4_e4b | 48% (182) | 48% (182) | 41% (182) |
+| gemma4_e4b-off | 53% (129) | 36% (129) | 56% (129) |
+| qwen3.5_9b | 56% (274) | 58% (274) | 61% (274) |
+| qwen3.8_latest | 49% (343) | 57% (343) | 64% (343) |
+| qwen3.8_latest-lettura (lettura: DM in generazione) | 69% (77) | 58% (77) | 65% (77) |
 
 ## Con o senza ragionamento
 
@@ -73,6 +76,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **gemma4_e4b-off**: disagio ignorato 4, troncata 1
 - **qwen3.5_9b**: ID visibili 35, vuota/errore 14, fallback preconfezionato 13, troncata 10, disagio ignorato 6, JSON grezzo 4, testo corrotto 1, punteggio sbagliato 1
 - **qwen3.8_latest**: ID visibili 76, fallback preconfezionato 49, vuota/errore 29, troncata 11, disagio ignorato 11
+- **qwen3.8_latest-lettura (lettura: DM in generazione)**: fallback preconfezionato 6, ID visibili 4, troncata 2
 
 ## Per modello e strumento
 
@@ -106,3 +110,4 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | qwen3.8_latest | RIASEC | 20 | 1.9 | 1.5 | 2.1 | 1.7 | 1.7 | 2.8 | 2.7 | 3.0 | 2.19 | 15% | 20% |
 | qwen3.8_latest | SAVICKAS | 32 | 1.7 | 0.0 | 2.1 | 2.3 | 2.6 | 2.9 | 2.7 | 3.0 | 2.16 | 19% | 44% |
 | qwen3.8_latest | ZTPI | 32 | 2.0 | – | 2.0 | 2.0 | 2.4 | 2.9 | 2.5 | 2.9 | 2.38 | 25% | 16% |
+| qwen3.8_latest-lettura (lettura: DM in generazione) | QSA | 22 | 1.5 | – | 1.9 | 2.6 | 2.2 | 3.0 | 2.5 | 3.0 | 2.40 | 41% | 14% |
