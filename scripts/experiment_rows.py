@@ -200,11 +200,37 @@ def change_verdict(states: list[str]) -> str:
     return "in_misura"
 
 
+def added_times() -> dict[str, datetime.datetime]:
+    """{chat path: time of the commit that added it}. The file time is no use: the report step rewrites every
+    chat after each block. Chats saved before `finished` existed are dated by their first commit."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "log", "--diff-filter=A", "--format=@%cI", "--name-only", "--",
+                              os.path.relpath(os.path.join(L.AUDIT, "modelli"), ROOT)],
+                             capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    times, current = {}, None
+    for line in out.splitlines():
+        if line.startswith("@"):
+            current = datetime.datetime.fromisoformat(line[1:])
+        elif line.strip() and current:
+            times[os.path.join(ROOT, line.strip())] = current  # git log is newest first: the last one is the oldest
+    return times
+
+
+_ADDED: dict[str, datetime.datetime] | None = None
+
+
 def chat_time(path: str, conv: dict) -> datetime.datetime:
+    """When the chat finished: its `finished` field, else the commit that added it, else now (not committed yet)."""
+    global _ADDED
     when = conv.get("finished")
     if when:
         return datetime.datetime.fromisoformat(when)
-    return datetime.datetime.fromtimestamp(os.path.getmtime(path)).astimezone()
+    if _ADDED is None:
+        _ADDED = added_times()
+    return _ADDED.get(os.path.abspath(path)) or datetime.datetime.now().astimezone()
 
 
 def fix_metrics(spec: dict) -> list[dict]:
