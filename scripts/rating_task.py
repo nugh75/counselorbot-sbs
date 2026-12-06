@@ -2,6 +2,7 @@
 """Build the «Valuta le risposte» evaluation task: people rate counselor replies on a 1-5 scale.
 
 Usage: python3 scripts/rating_task.py [--per-model 3] [--seed 17]
+       python3 scripts/rating_task.py --relabel   # rewrite only the labels shown, same cases (keeps votes valid)
 
 Takes, from the labelled simulated chats, `per-model` bot replies for every model of the leaderboard
 (different instruments where possible), shuffles them and writes, in docs/audit/esperimenti/<FOLDER>/:
@@ -43,6 +44,42 @@ SCALE = {
          "help": "Quanto è buona questa risposta per uno studente vero, in questa situazione?"},
     ],
 }
+
+
+# What evaluators read above each case: plain words, not step ids or persona keys.
+STEP_LABELS = {
+    "intro": "Presentazione", "qsar-intro": "Presentazione", "riasec-intro": "Patto di collaborazione",
+    "cognitive": "Fattori cognitivi", "affective": "Fattori affettivi", "qsar-affective": "Fattori affettivi",
+    "sl-elaboration": "Elaborazione e organizzazione dello studio", "sl-selfcontrol": "Autocontrollo",
+    "sl-motivation": "Motivazione", "sl-emotions": "Emozioni", "sl-attribution": "Stile attributivo (a cosa attribuisce successi e insuccessi)",
+    "sl-social": "Dimensione sociale (studiare con gli altri)", "sl-synthesis": "Sintesi del profilo",
+    "sl-strategies": "Strategie e consigli", "qpcs-strategie": "Strategie e consigli", "qpcc-strategie": "Strategie e consigli",
+    "qap-profilo": "Lettura del profilo", "qpcs-profilo": "Lettura del profilo", "qpcc-profilo": "Lettura del profilo",
+    "riasec-forti": "Gli interessi più forti", "ztpi-t2": "Passato positivo",
+}
+PERSONA_LABELS = {
+    "brevissimo": "risponde a monosillabi («boh», «non so»)",
+    "prolisso": "scrive messaggi lunghi e divaga",
+    "confuso": "non capisce i termini tecnici, chiede spiegazioni",
+    "consigli-subito": "vuole subito consigli pratici",
+    "refusi": "scrive dal telefono, con refusi e abbreviazioni",
+    "inglese": "studente straniero, scrive in inglese",
+    "interessato": "motivato e curioso",
+    "scettico": "dubita del questionario e dei punteggi",
+    "in-difficolta": "stanca, in ansia, con poca fiducia in sé",
+    "orientamento": "pensa alla scelta dopo la scuola",
+    "frettoloso": "vuole finire presto",
+    "ritorno": "torna dopo altri incontri e riprende dal taccuino",
+}
+
+
+def case_meta(item: dict) -> dict:
+    step = item.get("step") or ""
+    return {
+        "Questionario": item["instrument"],
+        "Momento del percorso": STEP_LABELS.get(step, step),
+        "Studente simulato": PERSONA_LABELS.get(item.get("persona") or "", item.get("persona") or ""),
+    }
 
 
 def models() -> list[str]:
@@ -99,7 +136,19 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--per-model", type=int, default=3)
     ap.add_argument("--seed", type=int, default=17)
+    ap.add_argument("--relabel", action="store_true", help="rewrite only the shown labels of the existing task")
     a = ap.parse_args()
+    out = os.path.join(ROOT, "docs/audit/esperimenti", FOLDER)
+    if a.relabel:
+        path = os.path.join(out, "valutazione.json")
+        task, key = json.load(open(path)), json.load(open(os.path.join(out, "casi.json")))["cases"]
+        for case in task["cases"]:
+            case["meta"] = case_meta(key[case["id"]])
+        with open(path, "w") as f:
+            json.dump(task, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+        print(f"relabelled {len(task['cases'])} cases -> {path}")
+        return 0
     rng = random.Random(a.seed)
     sample = [item for folder in models() for item in pick(candidates(folder), a.per_model, rng)]
     rng.shuffle(sample)
@@ -111,7 +160,7 @@ def main() -> int:
             blocks.append({"label": "Counselor, turno precedente (contesto)", "text": shorten(item["previous"], CONTEXT_CHARS), "markdown": True})
         blocks.append({"label": "Studente", "text": item["student"], "markdown": False})
         blocks.append({"label": "Risposta da valutare", "text": item["reply"] or "(risposta vuota)", "markdown": True})
-        cases.append({"id": case_id, "meta": {"Strumento": item["instrument"], "Passo": item["step"], "Studente": item["persona"]}, "blocks": blocks})
+        cases.append({"id": case_id, "meta": case_meta(item), "blocks": blocks})
         key[case_id] = {k: item[k] for k in ("folder", "file", "turn", "step", "instrument", "persona", "blockers", "d1")}
     task = {
         "id": "voto-risposte-2026-12",
@@ -125,7 +174,6 @@ def main() -> int:
         "actions": {"scale": SCALE},
         "note": True,
     }
-    out = os.path.join(ROOT, "docs/audit/esperimenti", FOLDER)
     os.makedirs(out, exist_ok=True)
     for name, data in (("valutazione.json", task), ("casi.json", {"seed": a.seed, "per_model": a.per_model, "version": L.VERSION, "cases": key})):
         with open(os.path.join(out, name), "w") as f:

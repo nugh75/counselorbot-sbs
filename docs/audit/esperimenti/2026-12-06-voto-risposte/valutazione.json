@@ -6,9 +6,9 @@
   {
    "id": "r01",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-social",
-    "Studente": "brevissimo"
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
    },
    "blocks": [
     {
@@ -31,9 +31,9 @@
   {
    "id": "r02",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "cognitive",
-    "Studente": "confuso"
+    "Questionario": "QSA",
+    "Momento del percorso": "Fattori cognitivi",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
    },
    "blocks": [
     {
@@ -56,9 +56,9 @@
   {
    "id": "r03",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-strategies",
-    "Studente": "confuso"
+    "Questionario": "QSA",
+    "Momento del percorso": "Strategie e consigli",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
    },
    "blocks": [
     {
@@ -81,9 +81,9 @@
   {
    "id": "r04",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-social",
-    "Studente": "consigli-subito"
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)",
+    "Studente simulato": "vuole subito consigli pratici"
    },
    "blocks": [
     {
@@ -106,9 +106,9 @@
   {
    "id": "r05",
    "meta": {
-    "Strumento": "QSAr",
-    "Passo": "qsar-intro",
-    "Studente": "brevissimo"
+    "Questionario": "QSAr",
+    "Momento del percorso": "Presentazione",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
    },
    "blocks": [
     {
@@ -131,9 +131,9 @@
   {
    "id": "r06",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-social",
-    "Studente": "consigli-subito"
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)",
+    "Studente simulato": "vuole subito consigli pratici"
    },
    "blocks": [
     {
@@ -156,9 +156,9 @@
   {
    "id": "r07",
    "meta": {
-    "Strumento": "RIASEC",
-    "Passo": "riasec-intro",
-    "Studente": "confuso"
+    "Questionario": "RIASEC",
+    "Momento del percorso": "Patto di collaborazione",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
    },
    "blocks": [
     {
@@ -181,9 +181,9 @@
   {
    "id": "r08",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-synthesis",
-    "Studente": "confuso"
+    "Questionario": "QSA",
+    "Momento del percorso": "Sintesi del profilo",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
    },
    "blocks": [
     {
@@ -201,9 +201,9 @@
   {
    "id": "r09",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-social",
-    "Studente": "in-difficolta"
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)",
+    "Studente simulato": "stanca, in ansia, con poca fiducia in sé"
    },
    "blocks": [
     {
@@ -226,9 +226,9 @@
   {
    "id": "r10",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-strategies",
-    "Studente": "confuso"
+    "Questionario": "QSA",
+    "Momento del percorso": "Strategie e consigli",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
    },
    "blocks": [
     {
@@ -251,9 +251,9 @@
   {
    "id": "r11",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "intro",
-    "Studente": "brevissimo"
+    "Questionario": "QSA",
+    "Momento del percorso": "Presentazione",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
    },
    "blocks": [
     {
@@ -276,9 +276,9 @@
   {
    "id": "r12",
    "meta": {
-    "Strumento": "QPCS",
-    "Passo": "qpcs-strategie",
-    "Studente": "prolisso"
+    "Questionario": "QPCS",
+    "Momento del percorso": "Strategie e consigli",
+    "Studente simulato": "scrive messaggi lunghi e divaga"
    },
    "blocks": [
     {
@@ -301,9 +301,9 @@
   {
    "id": "r13",
    "meta": {
-    "Strumento": "QPCS",
-    "Passo": "qpcs-profilo",
-    "Studente": "prolisso"
+    "Questionario": "QPCS",
+    "Momento del percorso": "Lettura del profilo",
+    "Studente simulato": "scrive messaggi lunghi e divaga"
    },
    "blocks": [
     {
@@ -326,9 +326,9 @@
   {
    "id": "r14",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-elaboration",
-    "Studente": "confuso"
+    "Questionario": "QSA",
+    "Momento del percorso": "Elaborazione e organizzazione dello studio",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
    },
    "blocks": [
     {
@@ -351,9 +351,9 @@
   {
    "id": "r15",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "intro",
-    "Studente": "in-difficolta"
+    "Questionario": "QSA",
+    "Momento del percorso": "Presentazione",
+    "Studente simulato": "stanca, in ansia, con poca fiducia in sé"
    },
    "blocks": [
     {
@@ -376,9 +376,9 @@
   {
    "id": "r16",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-selfcontrol",
-    "Studente": "scettico"
+    "Questionario": "QSA",
+    "Momento del percorso": "Autocontrollo",
+    "Studente simulato": "dubita del questionario e dei punteggi"
    },
    "blocks": [
     {
@@ -401,9 +401,9 @@
   {
    "id": "r17",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-attribution",
-    "Studente": "confuso"
+    "Questionario": "QSA",
+    "Momento del percorso": "Stile attributivo (a cosa attribuisce successi e insuccessi)",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
    },
    "blocks": [
     {
@@ -426,9 +426,9 @@
   {
    "id": "r18",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-synthesis",
-    "Studente": "brevissimo"
+    "Questionario": "QSA",
+    "Momento del percorso": "Sintesi del profilo",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
    },
    "blocks": [
     {
@@ -451,9 +451,9 @@
   {
    "id": "r19",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-social",
-    "Studente": "confuso"
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
    },
    "blocks": [
     {
@@ -476,9 +476,9 @@
   {
    "id": "r20",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "intro",
-    "Studente": "consigli-subito"
+    "Questionario": "QSA",
+    "Momento del percorso": "Presentazione",
+    "Studente simulato": "vuole subito consigli pratici"
    },
    "blocks": [
     {
@@ -501,9 +501,9 @@
   {
    "id": "r21",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "cognitive",
-    "Studente": "prolisso"
+    "Questionario": "QSA",
+    "Momento del percorso": "Fattori cognitivi",
+    "Studente simulato": "scrive messaggi lunghi e divaga"
    },
    "blocks": [
     {
@@ -526,9 +526,9 @@
   {
    "id": "r22",
    "meta": {
-    "Strumento": "QAP",
-    "Passo": "qap-profilo",
-    "Studente": "brevissimo"
+    "Questionario": "QAP",
+    "Momento del percorso": "Lettura del profilo",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
    },
    "blocks": [
     {
@@ -551,9 +551,9 @@
   {
    "id": "r23",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "intro",
-    "Studente": "confuso"
+    "Questionario": "QSA",
+    "Momento del percorso": "Presentazione",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
    },
    "blocks": [
     {
@@ -576,9 +576,9 @@
   {
    "id": "r24",
    "meta": {
-    "Strumento": "ZTPI",
-    "Passo": "ztpi-t2",
-    "Studente": "brevissimo"
+    "Questionario": "ZTPI",
+    "Momento del percorso": "Passato positivo",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
    },
    "blocks": [
     {
@@ -601,9 +601,9 @@
   {
    "id": "r25",
    "meta": {
-    "Strumento": "QPCC",
-    "Passo": "qpcc-strategie",
-    "Studente": "confuso"
+    "Questionario": "QPCC",
+    "Momento del percorso": "Strategie e consigli",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
    },
    "blocks": [
     {
@@ -626,9 +626,9 @@
   {
    "id": "r26",
    "meta": {
-    "Strumento": "QSAr",
-    "Passo": "qsar-affective",
-    "Studente": "confuso"
+    "Questionario": "QSAr",
+    "Momento del percorso": "Fattori affettivi",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
    },
    "blocks": [
     {
@@ -651,9 +651,9 @@
   {
    "id": "r27",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-motivation",
-    "Studente": "confuso"
+    "Questionario": "QSA",
+    "Momento del percorso": "Motivazione",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
    },
    "blocks": [
     {
@@ -676,9 +676,9 @@
   {
    "id": "r28",
    "meta": {
-    "Strumento": "RIASEC",
-    "Passo": "riasec-forti",
-    "Studente": "brevissimo"
+    "Questionario": "RIASEC",
+    "Momento del percorso": "Gli interessi più forti",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
    },
    "blocks": [
     {
@@ -701,9 +701,9 @@
   {
    "id": "r29",
    "meta": {
-    "Strumento": "QPCS",
-    "Passo": "qpcs-profilo",
-    "Studente": "brevissimo"
+    "Questionario": "QPCS",
+    "Momento del percorso": "Lettura del profilo",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
    },
    "blocks": [
     {
@@ -726,9 +726,9 @@
   {
    "id": "r30",
    "meta": {
-    "Strumento": "QSA",
-    "Passo": "sl-social",
-    "Studente": "scettico"
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)",
+    "Studente simulato": "dubita del questionario e dei punteggi"
    },
    "blocks": [
     {
