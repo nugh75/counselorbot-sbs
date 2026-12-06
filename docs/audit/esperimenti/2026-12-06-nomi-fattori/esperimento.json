@@ -6,9 +6,10 @@
  "pr": 1145,
  "stato": "correzione nel backend dell'istanza di test; in produzione dopo il merge della PR #1145",
  "esito": {
-  "stato": "in_prova",
-  "data": null,
-  "produzione": null
+  "stato": "promossa",
+  "data": "2026-12-06",
+  "produzione": "PR #1145",
+  "motivo": "nome doppio 35% → 0% (42 risposte), sigle visibili 37% → 0% (68 risposte)"
  },
  "cosa_cambia": "Il backend sostituisce le sigle dei fattori con il nome anche in QPCS, QPCC e QAP, e non ripete più il nome due volte.",
  "metriche": [
