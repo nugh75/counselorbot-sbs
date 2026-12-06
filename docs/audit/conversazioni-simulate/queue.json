@@ -1669,9 +1669,9 @@
       ],
       "out": "modelli/gemma4_12b-off-lettura",
       "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-06T07:27:14+01:00",
       "note": "",
       "reasoning": "off",
       "variant": "lettura"
