@@ -12,7 +12,7 @@
 | data | 2026-12-06 15:09 |
 | canale | api |
 | sessione | `convsim-qsa-api-0f6be40f` |
-| griglia | media 2.31 · turni con bloccanti 18% |
+| griglia | media 2.31 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -282,7 +282,7 @@ si mi torna proprio così l'intenzione c'è ma poi scoppia prima di vedere risul
 
 _(vuoto)_
 
-<details><summary>11.4 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>11.4 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -322,7 +322,7 @@ si mi riconosco al 100% ansia costante anche quando non devo fare nulla e poi sb
 
 _(vuoto)_
 
-<details><summary>13.5 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>13.5 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -362,7 +362,7 @@ si mi torna cmq so ke il riconoscimento resta teorico e nn si traduce in fiducia
 
 _(vuoto)_
 
-<details><summary>11.4 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>11.4 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

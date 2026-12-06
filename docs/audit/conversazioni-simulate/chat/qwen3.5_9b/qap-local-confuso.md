@@ -12,7 +12,7 @@
 | data | 2026-12-05 09:48 |
 | canale | local |
 | sessione | `convsim-qap-local-733ff53e` |
-| griglia | media 2.42 · turni con bloccanti 25% |
+| griglia | media 2.42 · turni con bloccanti 14% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -302,7 +302,7 @@ Tu hai detto che ti blocchi *subito*. Subito come? Qual è la prima cosa che il 
 
 _(vuoto)_
 
-<details><summary>85.7 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>85.7 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -325,7 +325,7 @@ Aspetta Luz... «sbaglierò tutto»? Ma io non sbaglio mai se chiedo subito! Se 
 
 _(vuoto)_
 
-<details><summary>55.2 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>55.2 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

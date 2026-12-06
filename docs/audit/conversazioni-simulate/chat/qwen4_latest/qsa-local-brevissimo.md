@@ -12,7 +12,7 @@
 | data | 2026-12-06 16:34 |
 | canale | local |
 | sessione | `convsim-qsa-local-1127b173` |
-| griglia | media 2.00 · turni con bloccanti 18% |
+| griglia | media 2.00 · turni con bloccanti 9% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -50,7 +50,7 @@ boh, vado avanti
 
 _(vuoto)_
 
-<details><summary>12.7 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>12.7 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -98,7 +98,7 @@ passo affettivi
 
 _(vuoto)_
 
-<details><summary>14.4 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>14.4 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

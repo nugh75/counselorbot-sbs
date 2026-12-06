@@ -12,7 +12,7 @@
 | data | 2026-12-06 03:12 |
 | canale | local |
 | sessione | `convsim-qsa-local-aa79c035` |
-| griglia | media 2.40 · turni con bloccanti 41% |
+| griglia | media 2.40 · turni con bloccanti 35% |
 | decision model | in generazione: sì: lettura tev1:4b-q4_K_M · strategie tev1:4b-q4_K_M · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -482,7 +482,7 @@ Vuoi che ti mostri come questo si manifesta concretamente quando affronti la fis
 
 _(vuoto)_
 
-<details><summary>32.7 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>32.7 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -506,7 +506,7 @@ Aspetta... "Disponibilità alla collaborazione" è 6 e dici che è "adeguato", m
 
 _(vuoto)_
 
-<details><summary>27.4 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>27.4 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

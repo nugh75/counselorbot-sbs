@@ -3143,10 +3143,10 @@
       ],
       "out": "modelli/gemma4_12b",
       "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "gemello esperimento ragionamento 2026-12-06",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-06T21:12:38+01:00",
+      "note": "",
       "reasoning": "on"
     },
     {

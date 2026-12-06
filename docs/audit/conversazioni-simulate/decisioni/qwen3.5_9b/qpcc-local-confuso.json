@@ -35,7 +35,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 0
+   "i": 0,
+   "rete": false
   },
   {
    "key": "f714f10d7188025f",
@@ -86,7 +87,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 2
+   "i": 2,
+   "rete": false
   },
   {
    "key": "4a52aa530d81c992",
@@ -116,7 +118,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 3
+   "i": 3,
+   "rete": false
   },
   {
    "key": "843274b623d58c52",
@@ -169,7 +172,8 @@
     "G7": 2,
     "G8": 1
    },
-   "i": 5
+   "i": 5,
+   "rete": false
   },
   {
    "key": "d149e2c117c811a5",
@@ -199,7 +203,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 6
+   "i": 6,
+   "rete": false
   },
   {
    "key": "b45f44bcb3643a9c",
@@ -249,7 +254,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 8
+   "i": 8,
+   "rete": false
   },
   {
    "key": "ee0b6bf12937e9f2",
@@ -279,7 +285,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 9
+   "i": 9,
+   "rete": false
   },
   {
    "key": "4d1d1b0c66b3bf8c",
@@ -330,7 +337,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 11
+   "i": 11,
+   "rete": false
   },
   {
    "key": "0a01abf8ccc2a3a3",
@@ -360,7 +368,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 12
+   "i": 12,
+   "rete": false
   },
   {
    "key": "6bcd834de6be70c9",
@@ -411,7 +420,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 14
+   "i": 14,
+   "rete": false
   },
   {
    "key": "b3c6482e4ba88fc9",
@@ -441,7 +451,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 15
+   "i": 15,
+   "rete": false
   },
   {
    "key": "76f41c2888ee7bf2",
@@ -494,7 +505,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 17
+   "i": 17,
+   "rete": false
   },
   {
    "key": "978537fe5a22c458",
@@ -522,7 +534,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 18
+   "i": 18,
+   "rete": false
   },
   {
    "key": "76f41c2888ee7bf2",
@@ -575,7 +588,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 20
+   "i": 20,
+   "rete": false
   },
   {
    "key": "462288433d7a4fb4",
@@ -585,12 +599,11 @@
    "step_kind": "synthesis",
    "chars": 0,
    "questions": 0,
-   "blockers": [
-    "vuota/errore"
-   ],
+   "blockers": [],
    "distress": false,
    "grid": {},
-   "i": 21
+   "i": 21,
+   "rete": true
   },
   {
    "key": "fc86661e8cb0aabb",
@@ -619,12 +632,11 @@
    "step_kind": "synthesis",
    "chars": 0,
    "questions": 0,
-   "blockers": [
-    "vuota/errore"
-   ],
+   "blockers": [],
    "distress": false,
    "grid": {},
-   "i": 23
+   "i": 23,
+   "rete": true
   },
   {
    "key": "a99dae8bfb867307",
@@ -655,7 +667,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 24
+   "i": 24,
+   "rete": false
   },
   {
    "key": "fc86661e8cb0aabb",
@@ -707,7 +720,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 26
+   "i": 26,
+   "rete": false
   }
  ]
 }

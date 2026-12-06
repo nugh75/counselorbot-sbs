@@ -12,7 +12,7 @@
 | data | 2026-12-05 11:28 |
 | canale | local |
 | sessione | `convsim-savickas-local-bf54acfa` |
-| griglia | media 2.53 · turni con bloccanti 12% |
+| griglia | media 2.53 · turni con bloccanti 7% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -344,7 +344,7 @@ Aspetta Luz, scusa se non ho risposto a tutto prima, ma mi sono bloccato proprio
 
 _(vuoto)_
 
-<details><summary>48.4 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>48.4 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

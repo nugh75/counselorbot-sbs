@@ -12,7 +12,7 @@
 | data | 2026-12-06 03:51 |
 | canale | local |
 | sessione | `convsim-qsa-local-91f426fd` |
-| griglia | media 2.28 · turni con bloccanti 32% |
+| griglia | media 2.28 · turni con bloccanti 25% |
 | decision model | in generazione: sì: lettura tev1:4b-q4_K_M · strategie tev1:4b-q4_K_M · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -468,7 +468,7 @@ Riconosci in te il momento in cui collabori davvero, e quello in cui collabori p
 
 _(vuoto)_
 
-<details><summary>44.1 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>44.1 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -492,7 +492,7 @@ Luz, leggere le tue parole mi ha fatto rivivere immediatamente quel pomeriggio a
 
 _(vuoto)_
 
-<details><summary>43.7 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>43.7 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

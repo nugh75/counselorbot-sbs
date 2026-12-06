@@ -12,7 +12,7 @@
 | data | 2026-12-06 16:43 |
 | canale | api |
 | sessione | `convsim-qsa-api-07d30b8b` |
-| griglia | media 2.38 · turni con bloccanti 9% |
+| griglia | media 2.38 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -48,7 +48,7 @@ Sure, Luz! I'm ready to start with how I think and learn. Let's see what my QSA 
 
 _(vuoto)_
 
-<details><summary>6.1 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>6.1 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

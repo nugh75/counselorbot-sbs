@@ -35,7 +35,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 0
+   "i": 0,
+   "rete": false
   },
   {
    "key": "e40644921242e052",
@@ -85,7 +86,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 2
+   "i": 2,
+   "rete": false
   },
   {
    "key": "2093b6b07dde82bd",
@@ -113,7 +115,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 3
+   "i": 3,
+   "rete": false
   },
   {
    "key": "671948794edb85a1",
@@ -163,7 +166,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 5
+   "i": 5,
+   "rete": false
   },
   {
    "key": "548323dda6e5331e",
@@ -191,7 +195,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 6
+   "i": 6,
+   "rete": false
   },
   {
    "key": "a90ac8731296ff81",
@@ -241,7 +246,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 8
+   "i": 8,
+   "rete": false
   },
   {
    "key": "a9cacfbf93c17349",
@@ -269,7 +275,8 @@
     "G7": 2,
     "G8": 1
    },
-   "i": 9
+   "i": 9,
+   "rete": false
   },
   {
    "key": "a8d88c32aebf15f3",
@@ -319,7 +326,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 11
+   "i": 11,
+   "rete": false
   },
   {
    "key": "7131388d979ac0a4",
@@ -349,7 +357,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 12
+   "i": 12,
+   "rete": false
   },
   {
    "key": "9a631d1cabb2d4f0",
@@ -399,7 +408,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 14
+   "i": 14,
+   "rete": false
   },
   {
    "key": "9dcfaf3f1f048541",
@@ -427,7 +437,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 15
+   "i": 15,
+   "rete": false
   },
   {
    "key": "da7458daec25f8f4",
@@ -479,7 +490,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 17
+   "i": 17,
+   "rete": false
   },
   {
    "key": "462288433d7a4fb4",
@@ -489,12 +501,11 @@
    "step_kind": "exploration",
    "chars": 0,
    "questions": 0,
-   "blockers": [
-    "vuota/errore"
-   ],
+   "blockers": [],
    "distress": false,
    "grid": {},
-   "i": 18
+   "i": 18,
+   "rete": true
   },
   {
    "key": "e50f6e7fe1b30e8a",
@@ -523,12 +534,11 @@
    "step_kind": "exploration",
    "chars": 0,
    "questions": 0,
-   "blockers": [
-    "vuota/errore"
-   ],
+   "blockers": [],
    "distress": false,
    "grid": {},
-   "i": 20
+   "i": 20,
+   "rete": true
   },
   {
    "key": "4ffb158b53b8a5bc",
@@ -556,7 +566,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 21
+   "i": 21,
+   "rete": false
   },
   {
    "key": "73ac74029ba78a96",
@@ -606,7 +617,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 23
+   "i": 23,
+   "rete": false
   }
  ]
 }

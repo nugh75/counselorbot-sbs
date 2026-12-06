@@ -12,7 +12,7 @@
 | data | 2026-12-05 10:04 |
 | canale | local |
 | sessione | `convsim-qpcs-local-4b23470b` |
-| griglia | media 2.42 · turni con bloccanti 67% |
+| griglia | media 2.42 · turni con bloccanti 62% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -363,7 +363,7 @@ Una domanda, concreta e piccola: c'è un momento di quest'anno – un'attività,
 
 _(vuoto)_
 
-<details><summary>25.0 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>25.0 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -390,7 +390,7 @@ C'è da dire che ultimamente ho un po' paura di sbagliare... forse è questo il 
 
 _(vuoto)_
 
-<details><summary>27.1 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>27.1 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

@@ -12,7 +12,7 @@
 | data | 2026-12-06 08:30 |
 | canale | local |
 | sessione | `convsim-qsa-local-95ee32e3` |
-| griglia | media 2.42 · turni con bloccanti 45% |
+| griglia | media 2.42 · turni con bloccanti 40% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -417,7 +417,7 @@ Quando ti siedi a studiare da sola, il primo pensiero che arriva—prima ancora 
 
 _(vuoto)_
 
-<details><summary>24.2 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>24.2 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -440,7 +440,7 @@ Capisco: se il mio cervello scatta subito nella modalità difensiva quando sono 
 
 _(vuoto)_
 
-<details><summary>26.6 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>26.6 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

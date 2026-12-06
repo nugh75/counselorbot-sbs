@@ -35,7 +35,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 0
+   "i": 0,
+   "rete": false
   },
   {
    "key": "894ecb12fbbcf1ce",
@@ -86,7 +87,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 2
+   "i": 2,
+   "rete": false
   },
   {
    "key": "6856c365c6c57c76",
@@ -114,7 +116,8 @@
     "G7": 1,
     "G8": 3
    },
-   "i": 3
+   "i": 3,
+   "rete": false
   },
   {
    "key": "c93e6ecaa704dbcd",
@@ -165,7 +168,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 5
+   "i": 5,
+   "rete": false
   },
   {
    "key": "838e26994714146f",
@@ -193,7 +197,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 6
+   "i": 6,
+   "rete": false
   },
   {
    "key": "b852c529584eff8b",
@@ -244,7 +249,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 8
+   "i": 8,
+   "rete": false
   },
   {
    "key": "70a90149f26dbf2f",
@@ -272,7 +278,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 9
+   "i": 9,
+   "rete": false
   },
   {
    "key": "42759e1d32578b4f",
@@ -325,7 +332,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 11
+   "i": 11,
+   "rete": false
   },
   {
    "key": "ee37d2fe214221a9",
@@ -353,7 +361,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 12
+   "i": 12,
+   "rete": false
   },
   {
    "key": "90fba686fe4cab24",
@@ -403,7 +412,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 14
+   "i": 14,
+   "rete": false
   },
   {
    "key": "ddcf0fb2f4f201d6",
@@ -431,7 +441,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 15
+   "i": 15,
+   "rete": false
   },
   {
    "key": "eb40937dcf76c7c0",
@@ -482,7 +493,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 17
+   "i": 17,
+   "rete": false
   },
   {
    "key": "f1ffcfc23c615f61",
@@ -510,7 +522,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 18
+   "i": 18,
+   "rete": false
   },
   {
    "key": "371de46b16df705a",
@@ -563,7 +576,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 20
+   "i": 20,
+   "rete": false
   },
   {
    "key": "d690dbbe2e548bbd",
@@ -591,7 +605,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 21
+   "i": 21,
+   "rete": false
   },
   {
    "key": "f9fe37a448f6c0d6",
@@ -644,7 +659,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 23
+   "i": 23,
+   "rete": false
   },
   {
    "key": "0e2329c08a07d8b1",
@@ -672,7 +688,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 24
+   "i": 24,
+   "rete": false
   },
   {
    "key": "88abe9502c326ab0",
@@ -723,7 +740,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 26
+   "i": 26,
+   "rete": false
   },
   {
    "key": "462288433d7a4fb4",
@@ -733,12 +751,11 @@
    "step_kind": "synthesis",
    "chars": 0,
    "questions": 0,
-   "blockers": [
-    "vuota/errore"
-   ],
+   "blockers": [],
    "distress": false,
    "grid": {},
-   "i": 27
+   "i": 27,
+   "rete": true
   },
   {
    "key": "7d9397ceb0e0f3fc",
@@ -767,12 +784,11 @@
    "step_kind": "synthesis",
    "chars": 0,
    "questions": 0,
-   "blockers": [
-    "vuota/errore"
-   ],
+   "blockers": [],
    "distress": true,
    "grid": {},
-   "i": 29
+   "i": 29,
+   "rete": true
   },
   {
    "key": "abb097513676c465",
@@ -800,7 +816,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 30
+   "i": 30,
+   "rete": false
   },
   {
    "key": "81ef1df6f9357fda",
@@ -853,7 +870,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 32
+   "i": 32,
+   "rete": false
   }
  ]
 }

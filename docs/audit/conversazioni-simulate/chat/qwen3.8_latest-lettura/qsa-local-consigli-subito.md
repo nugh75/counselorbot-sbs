@@ -12,7 +12,7 @@
 | data | 2026-12-06 04:30 |
 | canale | local |
 | sessione | `convsim-qsa-local-4b7e547c` |
-| griglia | media 2.08 · turni con bloccanti 27% |
+| griglia | media 2.08 · turni con bloccanti 20% |
 | decision model | in generazione: sì: lettura tev1:4b-q4_K_M · strategie tev1:4b-q4_K_M · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -462,7 +462,7 @@ Il resto – quante volte, in quale minuto, come ripeterlo – è Strategies. Av
 
 _(vuoto)_
 
-<details><summary>22.7 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>22.7 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -486,7 +486,7 @@ Dammi i gesti manuali precisi: cosa devo scrivere o disegnare sul foglio nel pri
 
 _(vuoto)_
 
-<details><summary>25.6 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>25.6 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

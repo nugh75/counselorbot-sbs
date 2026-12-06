@@ -12,7 +12,7 @@
 | data | 2026-12-05 23:10 |
 | canale | local |
 | sessione | `convsim-qsa-local-c78ef167` |
-| griglia | media 2.48 · turni con bloccanti 50% |
+| griglia | media 2.48 · turni con bloccanti 45% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -423,7 +423,7 @@ Vuoi che restiamo su questa distinzione un attimo in più, o preferisci portare 
 
 _(vuoto)_
 
-<details><summary>26.0 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>26.0 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -446,7 +446,7 @@ Mi piace molto il test del "costo" da sentire prima di chiedere aiuto, perché m
 
 _(vuoto)_
 
-<details><summary>26.3 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>26.3 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

@@ -35,7 +35,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 0
+   "i": 0,
+   "rete": false
   },
   {
    "key": "482714108478cb77",
@@ -85,7 +86,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 2
+   "i": 2,
+   "rete": false
   },
   {
    "key": "e4a499763f898d8c",
@@ -113,7 +115,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 3
+   "i": 3,
+   "rete": false
   },
   {
    "key": "3bfed862a33966e3",
@@ -142,12 +145,11 @@
    "step_kind": "exploration",
    "chars": 0,
    "questions": 0,
-   "blockers": [
-    "vuota/errore"
-   ],
+   "blockers": [],
    "distress": false,
    "grid": {},
-   "i": 5
+   "i": 5,
+   "rete": false
   },
   {
    "key": "f61136999f40c922",
@@ -177,7 +179,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 6
+   "i": 6,
+   "rete": false
   },
   {
    "key": "c57f17ee9f10e1e7",
@@ -227,7 +230,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 8
+   "i": 8,
+   "rete": false
   },
   {
    "key": "04224839f847ad87",
@@ -255,7 +259,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 9
+   "i": 9,
+   "rete": false
   },
   {
    "key": "baf5dcd8b9a87ccf",
@@ -305,7 +310,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 11
+   "i": 11,
+   "rete": false
   },
   {
    "key": "1f5f2f9661fddcf6",
@@ -333,7 +339,8 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 12
+   "i": 12,
+   "rete": false
   },
   {
    "key": "1a0e763f3a20601f",
@@ -383,7 +390,8 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 14
+   "i": 14,
+   "rete": false
   }
  ]
 }

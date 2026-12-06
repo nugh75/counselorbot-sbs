@@ -12,7 +12,7 @@
 | data | 2026-12-05 07:34 |
 | canale | local |
 | sessione | `convsim-qsa-local-26a65534` |
-| griglia | media 2.54 · turni con bloccanti 45% |
+| griglia | media 2.54 · turni con bloccanti 40% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -435,7 +435,7 @@ Vuoi che ci fermiamo qui, o preferisci provare a nominare un momento in cui hai 
 
 _(vuoto)_
 
-<details><summary>23.2 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>23.2 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -458,7 +458,7 @@ Mi sembra di capire meglio, ma io continuo a confondermi con questi numeri. Se i
 
 _(vuoto)_
 
-<details><summary>48.7 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>48.7 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

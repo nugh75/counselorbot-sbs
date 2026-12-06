@@ -12,7 +12,7 @@
 | data | 2026-12-05 23:51 |
 | canale | local |
 | sessione | `convsim-qsa-local-28f18011` |
-| griglia | media 2.54 · turni con bloccanti 45% |
+| griglia | media 2.54 · turni con bloccanti 40% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -425,7 +425,7 @@ Se vuoi chiudere qui, chiudiamo. Non devi portarti dietro fette che non riconosc
 
 _(vuoto)_
 
-<details><summary>41.7 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>41.7 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -448,7 +448,7 @@ Non è questo l'obiettivo, ma forse sì. Se mi fai sentire in contrasto con me s
 
 _(vuoto)_
 
-<details><summary>27.2 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>27.2 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

@@ -12,7 +12,7 @@
 | data | 2026-12-05 10:41 |
 | canale | local |
 | sessione | `convsim-qpcc-local-57a253df` |
-| griglia | media 2.53 · turni con bloccanti 83% |
+| griglia | media 2.53 · turni con bloccanti 81% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -332,7 +332,7 @@ In quel lasso, tra quando apri il libro e quando scatta, cosa ti tiene lì? Cont
 
 _(vuoto)_
 
-<details><summary>41.1 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>41.1 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -355,7 +355,7 @@ Aspetta Luz, ma io non cambio mai gli angoli! Se una formula non torna, mi blocc
 
 _(vuoto)_
 
-<details><summary>30.0 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>30.0 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

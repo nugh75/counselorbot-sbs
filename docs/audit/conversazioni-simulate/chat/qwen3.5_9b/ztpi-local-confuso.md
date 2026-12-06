@@ -12,7 +12,7 @@
 | data | 2026-12-05 09:16 |
 | canale | local |
 | sessione | `convsim-ztpi-local-2349190c` |
-| griglia | media 2.28 · turni con bloccanti 19% |
+| griglia | media 2.28 · turni con bloccanti 13% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -237,7 +237,7 @@ Capisco la frustrazione: vuoi sapere *come* e io ti sto dicendo *cosa*. Il come 
 
 _(vuoto)_
 
-<details><summary>84.7 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>84.7 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

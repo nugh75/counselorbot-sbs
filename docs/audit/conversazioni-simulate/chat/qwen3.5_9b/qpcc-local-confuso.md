@@ -12,7 +12,7 @@
 | data | 2026-12-05 10:59 |
 | canale | local |
 | sessione | `convsim-qpcc-local-f6929050` |
-| griglia | media 2.43 · turni con bloccanti 67% |
+| griglia | media 2.43 · turni con bloccanti 62% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -338,7 +338,7 @@ Quando dici "mi vedo forte", cosa stai vedendo davvero? In un voto alto o in un 
 
 _(vuoto)_
 
-<details><summary>44.6 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>44.6 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -361,7 +361,7 @@ Ma Luz, scusa se mi sono ripetuto, ma io non capisco bene cosa intendi con «mi 
 
 _(vuoto)_
 
-<details><summary>48.3 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>48.3 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

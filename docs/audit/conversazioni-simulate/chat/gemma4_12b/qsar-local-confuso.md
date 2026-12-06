@@ -12,7 +12,7 @@
 | data | n/d |
 | canale | local |
 | sessione | `convsim-qsar-local-41e7df01` |
-| griglia | media 2.06 · turni con bloccanti 20% |
+| griglia | media 2.06 · turni con bloccanti 11% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -409,7 +409,7 @@ Se guardi un tuo schema attuale, senti che la sua estetica aiuta la tua comprens
 
 _(vuoto)_
 
-<details><summary>130.1 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>130.1 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -432,7 +432,7 @@ Aspetta Luz... "Attribuzioni causali" "Adeguato"? Quindi non mi prendo la colpa 
 
 _(vuoto)_
 
-<details><summary>72.5 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>72.5 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

@@ -12,7 +12,7 @@
 | data | 2026-12-06 13:41 |
 | canale | api |
 | sessione | `convsim-qsa-api-80067154` |
-| griglia | media 2.33 · turni con bloccanti 27% |
+| griglia | media 2.33 · turni con bloccanti 20% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -433,7 +433,7 @@ Restiamo nella Dimensione Sociale; dopo arriva la «3.7 Sintesi Integrata». C'�
 
 _(vuoto)_
 
-<details><summary>582.2 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>582.2 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -456,7 +456,7 @@ Ciao Luz, leggere il tuo punto sulle strutture e sui contesti mi ha fatto venire
 
 _(vuoto)_
 
-<details><summary>251.1 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>251.1 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

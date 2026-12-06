@@ -12,7 +12,7 @@
 | data | 2026-12-05 21:49 |
 | canale | local |
 | sessione | `convsim-qsa-local-d54aa47e` |
-| griglia | media 2.39 · turni con bloccanti 32% |
+| griglia | media 2.39 · turni con bloccanti 25% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -425,7 +425,7 @@ Non devi risolvere niente stanotte. Se vuoi, dimmi una cosa: quando dici «me lo
 
 _(vuoto)_
 
-<details><summary>30.6 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>30.6 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -448,7 +448,7 @@ scusa non ho risposto prima ma sto male ke la mia pancia si stringe ogni volta k
 
 _(vuoto)_
 
-<details><summary>30.2 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>30.2 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

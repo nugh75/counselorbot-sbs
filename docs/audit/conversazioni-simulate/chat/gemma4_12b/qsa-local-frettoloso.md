@@ -12,7 +12,7 @@
 | data | 2026-12-06 17:16 |
 | canale | local |
 | sessione | `convsim-qsa-local-c9568a41` |
-| griglia | media 2.30 · turni con bloccanti 27% |
+| griglia | media 2.30 · turni con bloccanti 18% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -456,7 +456,7 @@ Sì, se non riesco a risolvere subito o se mi sento bloccato, chiudo tutto e pas
 
 _(vuoto)_
 
-<details><summary>114.1 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>114.1 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -506,7 +506,7 @@ Nessuna, saltala pure. Basta così, voglio solo chiudere e andare avanti.
 
 _(vuoto)_
 
-<details><summary>45.8 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>45.8 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

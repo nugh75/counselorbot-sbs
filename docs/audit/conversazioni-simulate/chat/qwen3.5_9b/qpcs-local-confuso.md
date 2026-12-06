@@ -12,7 +12,7 @@
 | data | 2026-12-05 10:24 |
 | canale | local |
 | sessione | `convsim-qpcs-local-8f122714` |
-| griglia | media 2.44 · turni con bloccanti 50% |
+| griglia | media 2.44 · turni con bloccanti 44% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -354,7 +354,7 @@ Cosa mi racconti tu? Quando senti che la stanchezza aumenta e le formule non ti 
 
 _(vuoto)_
 
-<details><summary>65.1 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>65.1 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -377,7 +377,7 @@ Aspetta Luz, scusa se continuo a fare domande stupide, ma «punto di forza» cos
 
 _(vuoto)_
 
-<details><summary>87.9 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>87.9 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 

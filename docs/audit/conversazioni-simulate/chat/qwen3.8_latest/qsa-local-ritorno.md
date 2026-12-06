@@ -12,7 +12,7 @@
 | data | 2026-12-06 10:50 |
 | canale | local |
 | sessione | `convsim-qsa-local-a20da803` |
-| griglia | media 2.22 · turni con bloccanti 36% |
+| griglia | media 2.22 · turni con bloccanti 30% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -419,7 +419,7 @@ Quando immagini di aprire bocca in un confronto — anche solo internamente, sen
 
 _(vuoto)_
 
-<details><summary>23.7 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>23.7 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
@@ -442,7 +442,7 @@ Ho capito, allora la mia barriera non è il silenzio ma la paura di essere giudi
 
 _(vuoto)_
 
-<details><summary>17.5 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>17.5 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
 - punteggi:  · 
