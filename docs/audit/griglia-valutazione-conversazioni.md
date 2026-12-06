@@ -126,6 +126,37 @@ Per ascolto, chiarezza e autonomia i livelli arrotondati non distinguono i model
 
 Gli avversari non sono gli stessi per tutti: un modello simulato solo su QSA si confronta solo su QSA. Le percentuali si leggono insieme al numero di confronti.
 
+### Confronti vinti contando le risposte rotte (dal 2026-12-06)
+
+**Perché.** Nella classifica a coppie entra solo la prima risposta *non vuota* di ogni passo, e il giudice guarda solo ascolto, chiarezza e autonomia: una risposta vuota non partecipa, una troncata o con un punteggio sbagliato può vincere lo stesso. È come una gara in cui chi cade viene tolto dall'ordine d'arrivo: la percentuale premia chi rompe di più, perché le cadute spariscono dal conto. Esempio: su 10 situazioni il modello A dà 3 risposte rotte e 7 buone, di cui ne vince 5 → oggi 5/7 = 71%; il modello B dà 10 risposte buone e ne vince 5 → 50%. Per lo studente A ha dato 3 risposte inutilizzabili: contando le rotte come sconfitte A vince 5/10 = 50%, come B.
+
+**Regola** (`net_win` in `scripts/label_decisions.py`). Per ogni situazione e ogni coppia di modelli si guarda la prima risposta del passo, vuote comprese: se una sola è rotta (almeno un difetto bloccante, «disagio ignorato» compreso) vince l'altra; se sono rotte tutte e due è pari; se nessuna è rotta decide il giudice, con le stesse risposte A/B nei due ordini già in cache (`coppie.json`, nessuna nuova chiamata). Il risultato è `vince_netto` nella classifica.
+
+**Primo calcolo (2026-12-06, 10 varianti).**
+
+| Variante | Confronti vinti | Contando le rotte | Bloccanti (tutti i turni) |
+|---|---|---|---|
+| qwen3.5 9b · con ragionamento | 62,0% | 59,0% | 26% |
+| gemma4 e4b · con ragionamento | 47,2% | 56,5% | 5% |
+| gemma4 12b · senza ragionamento | 51,5% | 53,8% | 9% |
+| qwen3.8 · con ragionamento | 60,3% | 53,0% | 32% |
+| gemma4 e4b · senza ragionamento | 52,6% | 52,1% | 9% |
+| qwen3.8 · con ragionamento + lettura | 58,3% | 51,5% | 35% |
+| gemma4 12b · senza ragionamento + lettura | 41,6% | 49,0% | 8% |
+| DeepSeek V4.1 Flash (API) | 41,1% | 43,3% | 9% |
+| gemma4 12b · con ragionamento | 37,1% | 35,2% | 22% |
+| Gemini 3.5 Flash-Lite (API) | 26,8% | 30,6% | 27% |
+
+I qwen scendono (qwen3.8 da 60% a 53%), i gemma salgono. qwen3.5 9b resta primo: i suoi difetti cadono soprattutto fuori dalla prima risposta del passo (aperture, turni successivi), che il confronto non guarda; per questo i bloccanti su tutti i turni restano la seconda misura da leggere accanto.
+
+### Controllo della lunghezza (dal 2026-12-06)
+
+**Perché.** I modelli con ragionamento scrivono risposte più lunghe; se il giudice preferisse una risposta solo perché è più lunga, la percentuale di vittorie misurerebbe «scrive di più» e non «risponde meglio». Per uno studente la lunghezza è un difetto (G4 Misura).
+
+**Come.** Su tutte le coppie di risposte non rotte con lunghezza diversa si conta quanto spesso vince la più lunga (media delle tre dimensioni), per scarto di lunghezza. Il risultato è `length_check` in `classifica.json`.
+
+**Esito (2026-12-06, 1127 coppie).** La più lunga vince il 40% delle volte: 46% con scarto sotto il 20%, 34% tra 20% e 50%, 14% oltre il 50%. Il giudice non premia la lunghezza, anzi preferisce le risposte più corte, e la preferenza cresce con lo scarto. Le vittorie dei qwen non vengono dalla lunghezza.
+
 ### Con o senza ragionamento
 
 Decisione dell'utente (2026-12-05): se per un modello il ragionamento non porta miglioramenti, per quel modello va tolto. Per ogni modello simulato in entrambe le varianti il report confronta **direttamente** le due varianti dello stesso modello: solo le coppie «con» contro «senza» della classifica a coppie (stesse situazioni, stessa regola di accoppiamento, stesse domande A/B nei due ordini). Accanto riporta, sulle conversazioni che le due varianti hanno in comune (stesso strumento e personaggio): quota di turni con bloccanti, secondi medi per turno, tentativi finiti con solo ragionamento e chiamate servite da un altro modello (ripieghi), presi dai json del simulatore.

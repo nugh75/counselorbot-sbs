@@ -283,6 +283,72 @@ def compare(url: str, model: str) -> list[tuple[str, str, dict]]:
     return out
 
 
+def first_replies() -> dict:
+    """{(instrument, persona, step): {model: blocked}}: the first reply of each step, empty ones included, and
+    whether it has a blocking defect, read from the labelled files (code blockers plus «disagio ignorato»)."""
+    out = collections.defaultdict(dict)
+    for path in sorted(glob.glob(os.path.join(AUDIT, "modelli", "*", "*.json"))):
+        rel = os.path.relpath(path, os.path.join(AUDIT, "modelli"))
+        labelled = os.path.join(OUT, rel)
+        if not os.path.exists(labelled):
+            continue
+        lab, m = json.load(open(labelled)), rel.split(os.sep)[0]
+        for t in lab["turns"]:
+            if t.get("role") == "assistant" and t.get("kind") == "reply":
+                out[(lab.get("instrument"), lab.get("persona"), t.get("step"))].setdefault(m, bool(t.get("blockers")))
+    return out
+
+
+def net_win(blocked_a: bool, blocked_b: bool, pa: float | None) -> float | None:
+    """A's score in one comparison when a broken reply counts as a loss: both broken = tie, one broken = the other
+    wins, none broken = the judge (pa = P(A better)); None when the judge has no answer."""
+    if blocked_a or blocked_b:
+        return 0.5 if blocked_a and blocked_b else 0.0 if blocked_a else 1.0
+    if pa is None:
+        return None
+    return 1.0 if pa > 0.5 else 0.0 if pa < 0.5 else 0.5
+
+
+def net_rank(model: str) -> tuple[dict, dict]:
+    """Comparisons counting a broken reply as a loss ({dim: {model: (share won, n)}}) and the length check
+    (how often the longer of two intact replies wins, by length gap). Judge answers come from the coppie.json
+    cache written by compare(): no new calls."""
+    cache = json.load(open(PAIRS)) if os.path.exists(PAIRS) else {}
+    sit, first = situations(), first_replies()
+    won = {d: collections.defaultdict(lambda: [0.0, 0]) for d in PAIR_Q}
+    gaps = {"<20%": [0, 0.0], "20-50%": [0, 0.0], ">50%": [0, 0.0]}
+    for s, flags in first.items():
+        for a, b in itertools.combinations(sorted(flags), 2):
+            p, la, lb = None, 0, 0
+            if not flags[a] and not flags[b]:
+                if a not in sit.get(s, {}) or b not in sit[s]:
+                    continue
+                p = cache.get(key(model, "p", *sit[s][a], *sit[s][b]))
+                if not p:
+                    continue
+                la, lb = len(sit[s][a][1]), len(sit[s][b][1])
+            for d in PAIR_Q:
+                w = net_win(flags[a], flags[b], p[d] if p else None)
+                if w is None:
+                    continue
+                won[d][a][0] += w
+                won[d][b][0] += 1 - w
+                won[d][a][1] += 1
+                won[d][b][1] += 1
+            if p and la != lb:
+                gap = abs(la - lb) / max(la, lb)
+                bucket = "<20%" if gap < 0.2 else "20-50%" if gap < 0.5 else ">50%"
+                pa = sum(p.values()) / len(p)
+                longer = (1.0 if pa > 0.5 else 0.0 if pa < 0.5 else 0.5) if la > lb else (1.0 if pa < 0.5 else 0.0 if pa > 0.5 else 0.5)
+                gaps[bucket][0] += 1
+                gaps[bucket][1] += longer
+    ranking = {d: {m: (w / n, n) for m, (w, n) in sorted(r.items())} for d, r in won.items()}
+    total = sum(n for n, _ in gaps.values())
+    length = {"pairs": total, "longer_won": round(sum(w for _, w in gaps.values()) / total, 4) if total else None,
+              "by_gap": {g: {"pairs": n, "longer_won": round(w / n, 4) if n else None} for g, (n, w) in gaps.items()}}
+    return ranking, length
+
+
 def rank(results: list[tuple[str, str, dict]]) -> dict:
     """{dim: {model: (share of comparisons won, comparisons)}}; a tie (P = 0.5) counts half."""
     won = {d: collections.defaultdict(lambda: [0.0, 0]) for d in PAIR_Q}
@@ -408,7 +474,7 @@ def shown(m: str) -> str:
     return f"{m} (lettura: DM in generazione)" if m.endswith("-lettura") else m
 
 
-def write_leaderboard(models: list, ranking: dict, files: dict) -> None:
+def write_leaderboard(models: list, ranking: dict, files: dict, net: dict | None = None, length: dict | None = None) -> None:
     """decisioni/classifica.json: one row per model folder, read by the leaderboard page."""
     chats, secs = collections.Counter(), collections.defaultdict(list)
     for src in files:
@@ -427,9 +493,10 @@ def write_leaderboard(models: list, ranking: dict, files: dict) -> None:
             "blocked": r["blocked"], "good": r["good"], "blockers": dict(r["blockers"]),
             "seconds_median": statistics.median(secs[m]) if secs[m] else None,
             "pairwise": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (ranking or {}).items() if m in v},
+            "pairwise_net": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (net or {}).items() if m in v},
         })
     with open(os.path.join(OUT, "classifica.json"), "w") as f:
-        json.dump({"version": VERSION, "generated": time.strftime("%Y-%m-%dT%H:%M"), "models": rows}, f, ensure_ascii=False, indent=1)
+        json.dump({"version": VERSION, "generated": time.strftime("%Y-%m-%dT%H:%M"), "models": rows, "length_check": length}, f, ensure_ascii=False, indent=1)
 
 
 def write_report(models: list, instruments: list, model: str, ranking: dict | None = None, reasoning: list | None = None) -> None:
@@ -525,6 +592,8 @@ def self_test() -> None:
     p = "x" * 90 + "."
     assert blockers({}, p + "\n\n" + p) == ["testo duplicato"] and blockers({}, "Ti va di procedere quando") == ["troncata"]
     assert blockers({}, "Ti va?") == [] and blockers({}, "«Va bene.»") == []
+    assert [net_win(True, True, None), net_win(True, False, 0.9), net_win(False, True, 0.1)] == [0.5, 0.0, 1.0]
+    assert [net_win(False, False, 0.7), net_win(False, False, 0.5), net_win(False, False, None)] == [1.0, 0.5, None]
     assert minimal("Boh, non so.") and minimal("ok") and not minimal("") and not minimal("Non so cosa vuol dire autoregolazione")
     assert shown("gemma4_12b-off-lettura") == "gemma4_12b-off-lettura (lettura: DM in generazione)" and shown("gemma4_12b-off") == "gemma4_12b-off"
     print("self-test ok")
@@ -560,7 +629,8 @@ def main(argv=None) -> int:
     models, instruments = summarize(files)
     ranking = rank(results)
     write_report(models, instruments, a.model, ranking, reasoning_rows(files, results))
-    write_leaderboard(models, ranking, files)
+    net, length = net_rank(a.model)
+    write_leaderboard(models, ranking, files, net, length)
     print(f"{len(files)} conversations labelled in {time.time() - t0:.0f}s -> {os.path.relpath(REPORT, ROOT)}")
     return 0
 
