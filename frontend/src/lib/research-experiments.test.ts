@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node runs TypeScript files directly.
-import { changeSummary, pairOutcome, pairVerdict, topDefects } from './research-experiments.ts';
+import { baseline, changeState, changeSummary, pairOutcome, pairState, pairVerdict, progressShare, topDefects } from './research-experiments.ts';
 import type { Change, ChangePair } from './research-experiments';
 
 const side = (difetti: Record<string, number>) => ({ turni: 10, bloccanti: 0.1, difetti, secondi: 5 });
@@ -43,4 +43,38 @@ test('the outcome calls a change only when the intervals say so', () => {
     const even = pairOutcome(pair({ confronto: { listen: { vinti: 0.49, min: 0.41, max: 0.57, n: 141 }, clarity: { vinti: 0.56, min: 0.51, max: 0.6, n: 141 }, autonomy: { vinti: 0.4, min: 0.3, max: 0.48, n: 141 } } }));
     assert.equal(even.blocked.trend, 'same');
     assert.equal(even.quality, 'mixed');
+});
+
+const progress = (fatti: number, in_coda: number, motivo = '') => ({ fatti, in_coda, fermati: motivo ? 20 : 0, motivo, fine_stimata: null });
+const minimal = (over: Partial<ChangePair>): ChangePair => ({
+    etichetta: 'x', prima: 'a', dopo: 'b', chat: 10, pochi_dati: false, strumenti: [],
+    valori_prima: { turni: 0, bloccanti: null, difetti: {}, secondi: null },
+    valori_dopo: { turni: 0, bloccanti: null, difetti: {}, secondi: null },
+    confronto: { listen: { vinti: null, n: 0 }, clarity: { vinti: null, n: 0 }, autonomy: { vinti: null, n: 0 } },
+    criteri: [], superata: null, ...over,
+});
+
+test('pair state: verdict with enough data, stopped when the queue brings no more', () => {
+    assert.equal(pairState(minimal({ superata: true })), 'funziona');
+    assert.equal(pairState(minimal({ superata: false })), 'non_funziona');
+    assert.equal(pairState(minimal({ superata: true, pochi_dati: true, avanzamento: { prima: progress(4, 2), dopo: progress(2, 3) } })), 'in_misura');
+    assert.equal(pairState(minimal({ pochi_dati: true, avanzamento: { prima: progress(30, 0), dopo: progress(4, 0, 'scartata') } })), 'fermata');
+    assert.equal(pairState(minimal({ superata: true, verdetto: 'in_misura' })), 'in_misura');
+});
+
+test('change state: one failing pair fails it, stopped pairs do not block a working one', () => {
+    const change = (coppie: ChangePair[]) => ({ coppie } as unknown as Change);
+    assert.equal(changeState(change([minimal({ superata: false }), minimal({ superata: true })])), 'non_funziona');
+    assert.equal(changeState(change([minimal({ superata: true }), minimal({ pochi_dati: true, avanzamento: { prima: progress(1, 0, 'x'), dopo: progress(1, 0) } })])), 'funziona');
+    assert.equal(changeState(change([minimal({ superata: true }), minimal({ pochi_dati: true })])), 'in_misura');
+    const fix = { tipo: 'correzione', coppie: [], metriche: [{ verdetto: 'funziona' }, { verdetto: 'in_misura' }] } as unknown as Change;
+    assert.equal(changeState(fix), 'in_misura');
+});
+
+test('progress share and baseline', () => {
+    assert.equal(progressShare(progress(13, 11)), 13 / 24);
+    assert.equal(progressShare(progress(0, 0)), null);
+    const list = [{ id: 'a', esito: { stato: 'promossa' } }, { id: 'b', esito: { stato: 'archiviata' } }, { id: 'c' }] as unknown as Change[];
+    const base = baseline(list);
+    assert.deepEqual([base.promoted.map((c) => c.id), base.archived.map((c) => c.id), base.trial.map((c) => c.id)], [['a'], ['b'], ['c']]);
 });

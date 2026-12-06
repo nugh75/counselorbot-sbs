@@ -25,6 +25,42 @@ export interface Side {
 
 export type Dimension = 'listen' | 'clarity' | 'autonomy';
 
+// Verdetto in una parola (scripts/experiment_rows.py): quello che la pagina mostra per primo.
+export type ChangeState = 'funziona' | 'non_funziona' | 'in_misura' | 'fermata';
+
+// Blocchi di una variante nella coda delle chat simulate.
+export interface Progress {
+    fatti: number;
+    in_coda: number;
+    fermati: number;
+    // Non vuoto quando la coda non porterà altri dati (variante scartata o saltata).
+    motivo: string;
+    fine_stimata: string | null;
+}
+
+// Correzione di un bug: metrica diretta sul testo, prima e dopo che il backend corretto è entrato in funzione.
+export interface FixMetric {
+    nome: string;
+    difetto: string;
+    strumenti?: string[];
+    attivo_dal: string | null;
+    obiettivo: number;
+    prima: number | null;
+    dopo: number | null;
+    risposte_prima: number;
+    risposte_dopo: number;
+    verdetto: ChangeState;
+}
+
+// Decisione presa sul verdetto: le promosse formano la «base attuale» contro cui si misura il resto.
+export interface ChangeDecision {
+    stato: 'promossa' | 'archiviata' | 'in_prova';
+    data: string | null;
+    produzione: string | null;
+    motivo?: string;
+    riprova?: string;
+}
+
 export interface ChangePair {
     etichetta: string;
     prima: string;
@@ -37,6 +73,8 @@ export interface ChangePair {
     confronto: Record<Dimension, { vinti: number | null; min?: number | null; max?: number | null; n: number }>;
     criteri: Criterion[];
     superata: boolean | null;
+    verdetto?: ChangeState;
+    avanzamento?: { prima: Progress; dopo: Progress };
 }
 
 // Scheda in parole semplici della modifica (esperimento.json → `scheda`): si scrive prima
@@ -76,6 +114,10 @@ export interface Change {
     scheda?: ChangeCard;
     avvisi?: string[];
     coppie: ChangePair[];
+    tipo?: 'prova' | 'correzione';
+    metriche?: FixMetric[];
+    esito?: ChangeDecision;
+    verdetto?: ChangeState;
 }
 
 export interface Experiments {
@@ -83,7 +125,41 @@ export interface Experiments {
     changes: Change[];
     judge?: string | null;
     version?: string | null;
+    updated?: string | null;
+    minutes_per_block?: number | null;
+    queued_blocks?: number | null;
     meta: { label: string; value: string; type?: string }[];
+}
+
+// Verdetto di una coppia: dal file se c'è, altrimenti ricavato come fa experiment_rows.py.
+export function pairState(pair: ChangePair): ChangeState {
+    if (pair.verdetto) return pair.verdetto;
+    if (pair.superata !== null && !pair.pochi_dati) return pair.superata ? 'funziona' : 'non_funziona';
+    const stopped = pair.avanzamento && (pair.avanzamento.prima.motivo || pair.avanzamento.dopo.motivo);
+    return stopped ? 'fermata' : 'in_misura';
+}
+
+export function changeState(change: Change): ChangeState {
+    if (change.verdetto) return change.verdetto;
+    const states = change.tipo === 'correzione' ? (change.metriche ?? []).map((m) => m.verdetto) : change.coppie.map(pairState);
+    if (states.includes('non_funziona')) return 'non_funziona';
+    if (states.length && states.every((s) => s === 'funziona' || s === 'fermata')) {
+        return states.includes('funziona') ? 'funziona' : 'fermata';
+    }
+    return 'in_misura';
+}
+
+// Quota di blocchi già fatti di una variante (0–1); null se la variante non è in coda.
+export function progressShare(progress: Progress | undefined): number | null {
+    if (!progress) return null;
+    const planned = progress.fatti + progress.in_coda;
+    return planned > 0 ? progress.fatti / planned : null;
+}
+
+// Base attuale: le modifiche promosse e quelle archiviate, le più recenti prima; le altre sono in prova.
+export function baseline(changes: Change[]): { promoted: Change[]; archived: Change[]; trial: Change[] } {
+    const by = (stato: ChangeDecision['stato']) => changes.filter((c) => (c.esito?.stato ?? 'in_prova') === stato);
+    return { promoted: by('promossa'), archived: by('archiviata'), trial: by('in_prova') };
 }
 
 export type Verdict = 'passed' | 'failed' | 'few' | 'unknown';

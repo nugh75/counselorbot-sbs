@@ -9,11 +9,12 @@ import { SkeletonEntryList } from '@/components/ui/Skeleton';
 import { ChartCard, SERIES_VARS } from '@/components/research/LeaderboardCharts';
 import { BeforeAfterLegend, DefectLegend, DirectBars, Dumbbell, StackedDefects } from '@/components/research/ExperimentCharts';
 import { ChangeExample, ChangeExplainer, ChangeOutcome } from '@/components/research/ChangeCard';
+import { BaselinePanel, Fold, StateBadge, VerdictPanel } from '@/components/research/ChangeVerdict';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import {
-    changeSummary,
+    changeState,
     pairVerdict,
     prUrl,
     topDefects,
@@ -68,6 +69,7 @@ export default function ResearchExperimentsPage() {
         <div className="min-h-screen bg-surface-sunken">
             <section className={cn('page-wide space-y-6 px-4 py-8', SERIES_VARS)}>
                 <PageHeader title={text('experiments.title')} subtitle={text('experiments.subtitle')} />
+                {load === 'ready' && data?.updated && <UpdatedLine data={data} lang={lang} text={text} />}
                 {load === 'loading' && <SkeletonEntryList rows={3} />}
                 {load === 'unavailable' && <Callout>{text('evaluations.unavailable')}</Callout>}
                 {load === 'error' && (
@@ -79,6 +81,7 @@ export default function ResearchExperimentsPage() {
                 {load === 'ready' && data && (!data.available || data.changes.length === 0) && <Callout>{text('experiments.missing')}</Callout>}
                 {load === 'ready' && data?.available && data.changes.length > 0 && (
                     <>
+                        <BaselinePanel changes={data.changes} onSelect={setSelected} text={text} />
                         <ChangeList changes={data.changes} selected={selected} onSelect={setSelected} text={text} />
                         {change && <ChangeDetail change={change} judge={data.judge ?? '–'} version={data.version ?? '–'} lang={lang} text={text} />}
                         <section className="space-y-2 rounded-card border border-line bg-surface p-4 shadow-card">
@@ -89,6 +92,19 @@ export default function ResearchExperimentsPage() {
                 )}
             </section>
         </div>
+    );
+}
+
+// «Aggiornato alle 21:03 · 330 blocchi in coda, uno ogni ~20 min»: la pagina si ricalcola dopo ogni blocco.
+function UpdatedLine({ data, lang, text }: { data: Experiments; lang: string; text: Text }) {
+    const date = data.updated ? new Date(data.updated) : null;
+    const shown = date && !Number.isNaN(date.getTime())
+        ? date.toLocaleString(lang, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : data.updated ?? '–';
+    return (
+        <p className="text-sm text-ink-muted">
+            {text('experiments.updated', { when: shown })}
+            {typeof data.queued_blocks === 'number' && ` · ${text('experiments.queue', { n: data.queued_blocks, minutes: data.minutes_per_block ?? '–' })}`}
+        </p>
     );
 }
 
@@ -112,7 +128,6 @@ function ChangeList({ changes, selected, onSelect, text }: { changes: Change[]; 
         <nav aria-label={text('experiments.list')}>
             <ul className="grid gap-3 md:grid-cols-2">
                 {changes.map((change) => {
-                    const summary = changeSummary(change);
                     const active = change.id === selected;
                     return (
                         <li key={change.id}>
@@ -125,13 +140,14 @@ function ChangeList({ changes, selected, onSelect, text }: { changes: Change[]; 
                                     active ? 'border-brand ring-2 ring-brand/30' : 'border-line hover:border-line-strong',
                                 )}
                             >
-                                <span className="text-xs text-ink-muted tabular-nums">{change.data}{change.pr ? ` · ${text('experiments.pr', { n: change.pr })}` : ''}</span>
+                                <span className="flex flex-wrap items-center gap-2">
+                                    <StateBadge state={changeState(change)} text={text} />
+                                    <span className="text-xs text-ink-muted tabular-nums">{change.data}{change.pr ? ` · ${text('experiments.pr', { n: change.pr })}` : ''}</span>
+                                </span>
                                 <span className="text-base font-semibold text-ink">{change.titolo}</span>
                                 {change.scheda?.problema_breve && <span className="text-sm text-ink-body">{change.scheda.problema_breve}</span>}
-                                <span className="text-sm text-ink-muted">{change.coppie.map((pair) => pair.etichetta).join(' · ')}</span>
-                                <span className="mt-1 text-sm font-semibold text-ink-body">
-                                    {text('experiments.passed', { passed: summary.passed, measured: summary.measured })}
-                                    {summary.total > summary.measured && <span className="font-normal text-ink-muted"> · {summary.total - summary.measured} {text('experiments.few')}</span>}
+                                <span className="text-sm text-ink-muted">
+                                    {change.tipo === 'correzione' ? text('experiments.fix') : change.coppie.map((pair) => pair.etichetta).join(' · ')}
                                 </span>
                             </button>
                         </li>
@@ -196,65 +212,76 @@ function ChangeDetail({ change, judge, version, lang, text }: { change: Change; 
             {change.avvisi && change.avvisi.length > 0 && (
                 <Callout variant="warning">{text('experiments.card.warnings', { list: change.avvisi.join(', ') })}</Callout>
             )}
-            <ChangeExplainer card={scheda} fallback={change.cosa_cambia} text={text} />
-            <ChangeExample card={scheda} text={text} />
-            <ChangeOutcome change={change} locale={lang} verdict={(pair) => <VerdictBadge verdict={pairVerdict(pair)} text={text} />} text={text} />
-            <section className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{text('experiments.numbers')}</h3>
-                <dl className="grid gap-3 text-sm md:grid-cols-[10rem_1fr]">
-                    <dt className="font-semibold text-ink-muted">{text('experiments.rule')}</dt>
-                    <dd className={cn(change.regola_fissata === 'dopo' ? 'text-warning' : 'text-ink-body')}>
-                        {text(change.regola_fissata === 'prima' ? 'experiments.rule.before' : 'experiments.rule.after')}
-                        {change.regola_fonte && <span className="block text-xs text-ink-muted">{change.regola_fonte}</span>}
-                    </dd>
-                </dl>
-                <p className="text-xs text-ink-muted">{text('experiments.ruler', { judge, version })}</p>
-                <CriteriaTable change={change} text={text} />
-            </section>
+            <VerdictPanel change={change} locale={lang} text={text} />
+            <Fold title={text('experiments.fold.what')}>
+                <ChangeExplainer card={scheda} fallback={change.cosa_cambia} text={text} />
+            </Fold>
+            {scheda.esempio && (
+                <Fold title={text('experiments.fold.example')}>
+                    <ChangeExample card={scheda} text={text} />
+                </Fold>
+            )}
+            {change.tipo !== 'correzione' && change.coppie.length > 0 && (
+                <Fold title={text('experiments.fold.numbers')}>
+                    <ChangeOutcome change={change} locale={lang} verdict={(pair) => <VerdictBadge verdict={pairVerdict(pair)} text={text} />} text={text} />
+                    <section className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card">
+                        <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{text('experiments.numbers')}</h3>
+                        <dl className="grid gap-3 text-sm md:grid-cols-[10rem_1fr]">
+                            <dt className="font-semibold text-ink-muted">{text('experiments.rule')}</dt>
+                            <dd className={cn(change.regola_fissata === 'dopo' ? 'text-warning' : 'text-ink-body')}>
+                                {text(change.regola_fissata === 'prima' ? 'experiments.rule.before' : 'experiments.rule.after')}
+                                {change.regola_fonte && <span className="block text-xs text-ink-muted">{change.regola_fonte}</span>}
+                            </dd>
+                        </dl>
+                        <p className="text-xs text-ink-muted">{text('experiments.ruler', { judge, version })}</p>
+                        <CriteriaTable change={change} text={text} />
+                    </section>
 
-            <div className="grid gap-4 xl:grid-cols-2">
-                <ChartCard title={text('experiments.blocked')} note={text('experiments.blocked.note')} legend={legend} {...card}>
-                    {(expanded) => (
-                        <Dumbbell
-                            rows={change.coppie.map((pair) => ({
-                                id: pair.dopo, label: pair.etichetta,
-                                before: pct(pair.valori_prima.bloccanti), after: pct(pair.valori_dopo.bloccanti),
-                                tooltip: [pair.etichetta, `${pair.prima} → ${pair.dopo}`, blockedRange(text('experiments.before'), pair.valori_prima), blockedRange(text('experiments.after'), pair.valori_dopo), text('experiments.chats', { n: pair.chat, instruments: pair.strumenti.join(', ') })],
-                            }))}
-                            max={blockedMax} step={10} unit="%" format={(v) => `${v.toFixed(0)}%`}
-                            limit={BLOCKED_LIMIT * 100} limitLabel="20%" expanded={expanded} ariaLabel={text('experiments.blocked')}
-                        />
-                    )}
-                </ChartCard>
-                <ChartCard title={text('experiments.direct')} note={text('experiments.direct.note')} {...card}>
-                    {(expanded) => (
-                        <DirectBars
-                            rows={change.coppie.map((pair) => ({
-                                id: pair.dopo, label: pair.etichetta,
-                                values: DIMENSIONS.map((d) => ({ name: text(`experiments.dim.${d}` as ResearchTextKey), value: pair.confronto[d]?.vinti ?? null, low: pair.confronto[d]?.min, high: pair.confronto[d]?.max, n: pair.confronto[d]?.n ?? 0 })),
-                            }))}
-                            limit={directLimit} limitLabel={`${Math.round(directLimit * 100)}%`} countLabel={(n) => text('leaderboard.byInstrument.pairs', { n })}
-                            expanded={expanded} ariaLabel={text('experiments.direct')}
-                        />
-                    )}
-                </ChartCard>
-                <ChartCard title={text('experiments.defects')} note={text('experiments.defects.note')}
-                    legend={<DefectLegend names={defects} other={text('experiments.defects.other')} />} {...card}>
-                    {(expanded) => <StackedDefects bars={defectBars} max={defectMax} expanded={expanded} ariaLabel={text('experiments.defects')} />}
-                </ChartCard>
-                <ChartCard title={text('experiments.time')} note={text('experiments.time.note')} legend={legend} {...card}>
-                    {(expanded) => (
-                        <Dumbbell
-                            rows={change.coppie.map((pair) => ({
-                                id: pair.dopo, label: pair.etichetta, before: pair.valori_prima.secondi, after: pair.valori_dopo.secondi,
-                                tooltip: [pair.etichetta, `${pair.valori_prima.secondi ?? '–'} s → ${pair.valori_dopo.secondi ?? '–'} s`],
-                            }))}
-                            max={Math.ceil(secondsTop / secondsStep) * secondsStep} step={secondsStep} unit=" s" format={(v) => `${v.toFixed(1)} s`}
-                            expanded={expanded} ariaLabel={text('experiments.time')}
-                        />
-                    )}
-                </ChartCard>
-            </div>
+                    <div className="grid gap-4 xl:grid-cols-2">
+                        <ChartCard title={text('experiments.blocked')} note={text('experiments.blocked.note')} legend={legend} {...card}>
+                            {(expanded) => (
+                                <Dumbbell
+                                    rows={change.coppie.map((pair) => ({
+                                        id: pair.dopo, label: pair.etichetta,
+                                        before: pct(pair.valori_prima.bloccanti), after: pct(pair.valori_dopo.bloccanti),
+                                        tooltip: [pair.etichetta, `${pair.prima} → ${pair.dopo}`, blockedRange(text('experiments.before'), pair.valori_prima), blockedRange(text('experiments.after'), pair.valori_dopo), text('experiments.chats', { n: pair.chat, instruments: pair.strumenti.join(', ') })],
+                                    }))}
+                                    max={blockedMax} step={10} unit="%" format={(v) => `${v.toFixed(0)}%`}
+                                    limit={BLOCKED_LIMIT * 100} limitLabel="20%" expanded={expanded} ariaLabel={text('experiments.blocked')}
+                                />
+                            )}
+                        </ChartCard>
+                        <ChartCard title={text('experiments.direct')} note={text('experiments.direct.note')} {...card}>
+                            {(expanded) => (
+                                <DirectBars
+                                    rows={change.coppie.map((pair) => ({
+                                        id: pair.dopo, label: pair.etichetta,
+                                        values: DIMENSIONS.map((d) => ({ name: text(`experiments.dim.${d}` as ResearchTextKey), value: pair.confronto[d]?.vinti ?? null, low: pair.confronto[d]?.min, high: pair.confronto[d]?.max, n: pair.confronto[d]?.n ?? 0 })),
+                                    }))}
+                                    limit={directLimit} limitLabel={`${Math.round(directLimit * 100)}%`} countLabel={(n) => text('leaderboard.byInstrument.pairs', { n })}
+                                    expanded={expanded} ariaLabel={text('experiments.direct')}
+                                />
+                            )}
+                        </ChartCard>
+                        <ChartCard title={text('experiments.defects')} note={text('experiments.defects.note')}
+                            legend={<DefectLegend names={defects} other={text('experiments.defects.other')} />} {...card}>
+                            {(expanded) => <StackedDefects bars={defectBars} max={defectMax} expanded={expanded} ariaLabel={text('experiments.defects')} />}
+                        </ChartCard>
+                        <ChartCard title={text('experiments.time')} note={text('experiments.time.note')} legend={legend} {...card}>
+                            {(expanded) => (
+                                <Dumbbell
+                                    rows={change.coppie.map((pair) => ({
+                                        id: pair.dopo, label: pair.etichetta, before: pair.valori_prima.secondi, after: pair.valori_dopo.secondi,
+                                        tooltip: [pair.etichetta, `${pair.valori_prima.secondi ?? '–'} s → ${pair.valori_dopo.secondi ?? '–'} s`],
+                                    }))}
+                                    max={Math.ceil(secondsTop / secondsStep) * secondsStep} step={secondsStep} unit=" s" format={(v) => `${v.toFixed(1)} s`}
+                                    expanded={expanded} ariaLabel={text('experiments.time')}
+                                />
+                            )}
+                        </ChartCard>
+                    </div>
+                </Fold>
+            )}
         </div>
     );
 }

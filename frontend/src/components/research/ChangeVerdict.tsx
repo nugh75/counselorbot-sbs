@@ -1,0 +1,221 @@
+import type { ReactNode } from 'react';
+import { CheckCircle2, ChevronRight, CircleDashed, CirclePause, XCircle } from 'lucide-react';
+import type { ResearchTextKey } from '@/lib/i18n-research';
+import {
+    baseline,
+    changeState,
+    pairState,
+    progressShare,
+    type Change,
+    type ChangePair,
+    type ChangeState,
+    type Criterion,
+    type FixMetric,
+    type Progress,
+} from '@/lib/research-experiments';
+import { cn } from '@/lib/utils';
+import { scaleColor } from '@/lib/value-scale';
+
+type Text = (key: ResearchTextKey, values?: Record<string, string | number>) => string;
+
+// Verdetto delle modifiche (Ricerca → Modifiche): la risposta a «ha funzionato?» viene
+// prima di tutto il resto. Colori a semaforo (docs/design.md §2.9): verde funziona,
+// rosso non funziona, giallo in misura, grigio fermata.
+
+const STATE_POSITION: Record<ChangeState, number | null> = { funziona: 1, non_funziona: 0, in_misura: 0.5, fermata: null };
+const STATE_ICON = { funziona: CheckCircle2, non_funziona: XCircle, in_misura: CircleDashed, fermata: CirclePause } as const;
+
+export function StateBadge({ state, text, large = false }: { state: ChangeState; text: Text; large?: boolean }) {
+    const Icon = STATE_ICON[state];
+    const position = STATE_POSITION[state];
+    return (
+        <span
+            className={cn('inline-flex items-center gap-1.5 rounded-control font-semibold uppercase tracking-wide text-ink',
+                large ? 'px-3 py-1.5 text-sm' : 'px-2 py-0.5 text-xs')}
+            style={{ background: position === null ? 'var(--surface-sunken)' : scaleColor(position) }}
+        >
+            <Icon className={large ? 'h-4 w-4' : 'h-3.5 w-3.5'} aria-hidden="true" />
+            {text(`experiments.state.${state}` as ResearchTextKey)}
+        </span>
+    );
+}
+
+const pct = (value: number | null | undefined) => (typeof value === 'number' ? `${Math.round(value * 100)}%` : '–');
+
+function when(iso: string | null | undefined, locale: string): string {
+    if (!iso) return '–';
+    const date = new Date(iso);
+    return Number.isNaN(date.getTime()) ? iso : date.toLocaleString(locale, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+
+function Mark({ ok }: { ok: boolean | null }) {
+    if (ok === null) return <CircleDashed className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />;
+    return ok
+        ? <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+        : <XCircle className="h-4 w-4 shrink-0 text-danger" aria-hidden="true" />;
+}
+
+function criterionText(criterion: Criterion, text: Text): string {
+    const value = criterion.valore;
+    const shown = typeof value === 'number' ? (criterion.tipo === 'tempo_max' ? value.toFixed(2) : `${Math.round(value * 100)}%`) : '';
+    return text(`experiments.crit.${criterion.tipo}` as ResearchTextKey, { value: shown, defect: criterion.difetto ?? '' });
+}
+
+// Una barra per variante: blocchi fatti sul totale previsto, oppure il motivo per cui si è fermata.
+function ProgressRow({ label, progress, locale, text }: { label: string; progress: Progress | undefined; locale: string; text: Text }) {
+    const share = progressShare(progress);
+    if (!progress) return null;
+    const stopped = Boolean(progress.motivo);
+    const done = progress.in_coda === 0 && !stopped;
+    return (
+        <div className="grid gap-1 text-sm sm:grid-cols-[9rem_1fr] sm:items-center">
+            <span className="text-ink-muted">{label}</span>
+            <div className="min-w-0 space-y-1">
+                <div className="flex items-center gap-2">
+                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-sunken" role="progressbar" aria-label={label}
+                        aria-valuemin={0} aria-valuemax={progress.fatti + progress.in_coda} aria-valuenow={progress.fatti}>
+                        <div className={cn('h-full rounded-full', stopped ? 'bg-ink-muted' : 'bg-brand')} style={{ width: `${Math.round((share ?? 0) * 100)}%` }} />
+                    </div>
+                    <span className="shrink-0 tabular-nums text-ink-body">{text('experiments.progress.blocks', { done: progress.fatti, total: progress.fatti + progress.in_coda })}</span>
+                </div>
+                <p className={cn('text-xs', stopped ? 'text-danger' : 'text-ink-muted')}>
+                    {stopped ? text('experiments.progress.stopped', { why: progress.motivo })
+                        : done ? text('experiments.progress.done')
+                            : text('experiments.progress.end', { when: when(progress.fine_stimata, locale) })}
+                </p>
+            </div>
+        </div>
+    );
+}
+
+function PairVerdict({ pair, locale, text }: { pair: ChangePair; locale: string; text: Text }) {
+    return (
+        <div className="space-y-3 rounded-control border border-line p-3">
+            <div className="flex flex-wrap items-center gap-2">
+                <p className="min-w-0 flex-1 font-semibold text-ink">{pair.etichetta}</p>
+                <StateBadge state={pairState(pair)} text={text} />
+            </div>
+            <ul className="space-y-1.5 text-sm">
+                {pair.criteri.map((criterion, index) => (
+                    <li key={`${criterion.tipo}-${index}`} className="flex items-start gap-2">
+                        <Mark ok={criterion.superato} />
+                        <span className="min-w-0 flex-1 text-ink-body">{criterionText(criterion, text)}</span>
+                        <span className="shrink-0 tabular-nums font-semibold text-ink">{criterion.valore_misurato || '–'}</span>
+                    </li>
+                ))}
+            </ul>
+            <div className="space-y-2">
+                <p className="text-xs text-ink-muted">{text('experiments.progress.chats', { n: pair.chat })}</p>
+                <ProgressRow label={text('experiments.before')} progress={pair.avanzamento?.prima} locale={locale} text={text} />
+                <ProgressRow label={text('experiments.after')} progress={pair.avanzamento?.dopo} locale={locale} text={text} />
+            </div>
+        </div>
+    );
+}
+
+function MetricVerdict({ metric, locale, text }: { metric: FixMetric; locale: string; text: Text }) {
+    const needed = 40;
+    return (
+        <div className="space-y-2 rounded-control border border-line p-3">
+            <div className="flex flex-wrap items-center gap-2">
+                <p className="min-w-0 flex-1 font-semibold text-ink">{metric.nome}</p>
+                <StateBadge state={metric.verdetto} text={text} />
+            </div>
+            <p className="text-2xl font-semibold tabular-nums text-ink">
+                {pct(metric.prima)} <span className="text-ink-muted">→</span> {pct(metric.dopo)}
+                <span className="ml-2 text-sm font-normal text-ink-muted">{text('experiments.fix.goal', { goal: pct(metric.obiettivo) })}</span>
+            </p>
+            <p className="text-xs text-ink-muted">
+                {text('experiments.fix.counts', { before: metric.risposte_prima, after: metric.risposte_dopo })}
+                {metric.strumenti?.length ? ` · ${metric.strumenti.join(', ')}` : ''}
+            </p>
+            <p className="text-xs text-ink-muted">
+                {metric.attivo_dal ? text('experiments.fix.since', { when: when(metric.attivo_dal, locale) }) : text('experiments.fix.notLive')}
+                {metric.verdetto === 'in_misura' && metric.attivo_dal ? ` · ${text('experiments.fix.need', { n: Math.max(0, needed - metric.risposte_dopo) })}` : ''}
+            </p>
+        </div>
+    );
+}
+
+export function VerdictPanel({ change, locale, text }: { change: Change; locale: string; text: Text }) {
+    const state = changeState(change);
+    const decision = change.esito;
+    const next = decision?.riprova ?? change.scheda?.decisione?.testo;
+    return (
+        <section className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card">
+            <div className="flex flex-wrap items-center gap-3">
+                <h3 className="min-w-0 flex-1 text-xs font-semibold uppercase tracking-wide text-ink-muted">{text('experiments.didItWork')}</h3>
+                <StateBadge state={state} text={text} large />
+            </div>
+            <p className="text-sm text-ink-body">{text(`experiments.state.${state}.means` as ResearchTextKey)}</p>
+            <div className="grid gap-3 md:grid-cols-2">
+                {change.tipo === 'correzione'
+                    ? (change.metriche ?? []).map((metric) => <MetricVerdict key={metric.difetto} metric={metric} locale={locale} text={text} />)
+                    : change.coppie.map((pair) => <PairVerdict key={pair.dopo} pair={pair} locale={locale} text={text} />)}
+            </div>
+            {(decision?.motivo || next) && (
+                <dl className="grid gap-x-4 gap-y-2 text-sm md:grid-cols-[10rem_1fr]">
+                    {decision?.motivo && <><dt className="font-semibold text-ink-muted">{text('experiments.decision.why')}</dt><dd className="text-ink-body">{decision.motivo}</dd></>}
+                    {next && <><dt className="font-semibold text-ink-muted">{text('experiments.decision.next')}</dt><dd className="text-ink-body">{next}</dd></>}
+                </dl>
+            )}
+        </section>
+    );
+}
+
+function BaseRow({ change, onSelect, icon, note }: { change: Change; onSelect: (id: string) => void; icon: ReactNode; note: string }) {
+    return (
+        <li className="flex items-start gap-2 text-sm">
+            {icon}
+            <button type="button" onClick={() => onSelect(change.id)} className="min-w-0 flex-1 text-left text-link underline-offset-2 hover:underline">
+                {change.titolo}
+            </button>
+            <span className="shrink-0 text-xs text-ink-muted">{note}</span>
+        </li>
+    );
+}
+
+// «Base attuale»: le modifiche promosse sono il punto di partenza di ogni nuova prova;
+// le archiviate restano spente con il loro motivo; le altre sono ancora in prova.
+export function BaselinePanel({ changes, onSelect, text }: { changes: Change[]; onSelect: (id: string) => void; text: Text }) {
+    const { promoted, archived, trial } = baseline(changes);
+    return (
+        <section className="space-y-3 rounded-card border border-line bg-surface p-4 shadow-card">
+            <div>
+                <h2 className="text-base font-semibold text-ink">{text('experiments.base')}</h2>
+                <p className="text-sm text-ink-muted">{text('experiments.base.note')}</p>
+            </div>
+            <ul className="space-y-1.5">
+                {promoted.length === 0 && <li className="text-sm text-ink-muted">{text('experiments.base.none')}</li>}
+                {promoted.map((change) => (
+                    <BaseRow key={change.id} change={change} onSelect={onSelect}
+                        icon={<CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />}
+                        note={[change.esito?.data, change.esito?.produzione].filter(Boolean).join(' · ')} />
+                ))}
+                {archived.map((change) => (
+                    <BaseRow key={change.id} change={change} onSelect={onSelect}
+                        icon={<XCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger" aria-hidden="true" />}
+                        note={text('experiments.base.archived', { when: change.esito?.data ?? '' })} />
+                ))}
+                {trial.map((change) => (
+                    <BaseRow key={change.id} change={change} onSelect={onSelect}
+                        icon={<CircleDashed className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />}
+                        note={text('experiments.base.trial')} />
+                ))}
+            </ul>
+        </section>
+    );
+}
+
+// Sezione apribile: spiegazione, esempio e numeri restano sotto, a richiesta.
+export function Fold({ title, children, open = false }: { title: string; children: ReactNode; open?: boolean }) {
+    return (
+        <details open={open} className="group rounded-card border border-line bg-surface shadow-card">
+            <summary className="flex min-h-control cursor-pointer list-none items-center gap-2 px-4 py-2 text-sm font-semibold text-ink">
+                <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-open:rotate-90" aria-hidden="true" />
+                {title}
+            </summary>
+            <div className="space-y-4 border-t border-line p-4">{children}</div>
+        </details>
+    );
+}
