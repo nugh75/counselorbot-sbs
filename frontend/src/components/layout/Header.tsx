@@ -110,11 +110,15 @@ export function Header() {
                     <div className="ml-auto flex min-w-0 items-center gap-1">
                         {/* Contesto della conversazione: strumento e counselor scelti,
                             Riprendi. Selezioni salvate, non la prova di una chat aperta. */}
-                        <div role="group" aria-label={t('header.conversation')} className="header-group hidden shrink-0 items-center gap-1 lg:flex">
-                            <HeaderInstrument />
-                            {nav.authenticated && <HeaderCounselor />}
-                            {nav.authenticated && <HeaderAISource />}
-                        </div>
+                        {/* Istanza solo ricerca: niente chat, quindi niente strumento,
+                            counselor e fonte AI. */}
+                        {!research?.only && (
+                            <div role="group" aria-label={t('header.conversation')} className="header-group hidden shrink-0 items-center gap-1 lg:flex">
+                                <HeaderInstrument />
+                                {nav.authenticated && <HeaderCounselor />}
+                                {nav.authenticated && <HeaderAISource />}
+                            </div>
+                        )}
 
                         {!nav.loading && (
                             <>
