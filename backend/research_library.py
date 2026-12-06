@@ -236,5 +236,9 @@ def experiments() -> dict:
         "changes": [item for item in changes if isinstance(item, dict)],
         "judge": data.get("giudice"),
         "version": data.get("versione_domande"),
+        # Quando è stato rifatto il calcolo e quanta coda resta: la pagina non sembra ferma.
+        "updated": data.get("aggiornato"),
+        "minutes_per_block": data.get("minuti_per_blocco"),
+        "queued_blocks": data.get("blocchi_in_coda"),
         "meta": meta,
     }

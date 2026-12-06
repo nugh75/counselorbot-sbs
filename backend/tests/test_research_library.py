@@ -169,7 +169,10 @@ def test_experiments_are_served_and_a_missing_file_is_reported(api):
     client, _identity, root, *_ = api
     assert client.get("/research/experiments").json() == {"available": False, "changes": [], "meta": []}
     write(root, library.EXPERIMENTS_FILE, json.dumps({"giudice": "d1", "versione_domande": "v7", "meta": [],
+                                                      "aggiornato": "2026-12-06T21:03+01:00", "minuti_per_blocco": 20,
+                                                      "blocchi_in_coda": 330,
                                                       "modifiche": [{"id": "a", "coppie": []}, "rotto"]}))
     body = client.get("/research/experiments").json()
     assert body["available"] is True and body["judge"] == "d1" and body["version"] == "v7"
+    assert (body["updated"], body["minutes_per_block"], body["queued_blocks"]) == ("2026-12-06T21:03+01:00", 20, 330)
     assert body["changes"] == [{"id": "a", "coppie": []}]
