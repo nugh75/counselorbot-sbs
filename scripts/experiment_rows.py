@@ -53,7 +53,7 @@ def conversations(folder: str) -> dict[str, tuple[dict, dict]]:
 
 
 def side(convs: dict, names: set[str]) -> dict:
-    turns = [t for n in names for t in convs[n][1]["turns"] if t.get("role") == "assistant"]
+    turns = [t for n in names for t in convs[n][1]["turns"] if t.get("role") == "assistant" and not t.get("rete")]
     secs = [t["seconds"] for n in names for t in convs[n][0]["transcript"] if t["role"] == "assistant" and t.get("seconds")]
     counts = collections.Counter(b for t in turns for b in set(t.get("blockers") or []))
     n = len(turns)

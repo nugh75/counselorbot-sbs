@@ -544,8 +544,13 @@ def gate(convs: list[dict], max_bad: float, max_fallback: float, max_garbled: fl
     logs = [r for c in convs for r in c["logs"]]
     if not turns:
         return ""
+    # Errori di trasporto (502, connessione, timeout) e turni di solo passaggio allo step successivo
+    # non sono colpa del modello: fuori dal conto dei turni rotti (la lentezza resta nei secondi).
+    network = re.compile(r"HTTP Error 5\d\d|Bad Gateway|Connection re|timed out|Remote end closed|Internal Server Error", re.I)
+    judged = [t for t in turns if not (t.get("error") and network.search(str(t["error"])))
+              and not (not t["content"] and not t.get("error") and t.get("signals"))]
     visible = [t for t in turns if t["content"] and not t.get("error") and not t["checks"].get("canned_fallback")]  # model text only
-    bad = sum(1 for t in turns if not t["content"] or t.get("error") or t["checks"].get("canned_fallback")) / len(turns)
+    bad = sum(1 for t in judged if not t["content"] or t.get("error") or t["checks"].get("canned_fallback")) / max(len(judged), 1)
     expected = lambda c: tuple(c.get("expected") or ("ollama", LOCAL_MODEL))
     fallback = sum(1 for c in convs for r in c["logs"] if r["provider"] and (r["provider"], r.get("model")) != expected(c)) / max(len(logs), 1)
     garbled = sum(1 for t in turns if t["checks"]["garbled"]) / len(turns)

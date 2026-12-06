@@ -177,9 +177,25 @@ def kind_of(step: str | None) -> str:
         return "intro" if "intro" in s or s.endswith("-patto") else "advice" if "strateg" in s else "exploration"
 
 
+# Errori di trasporto tra simulatore e backend (502 del proxy, connessione chiusa, timeout, 500):
+# non sono una risposta del modello, quindi non contano come difetto bloccante né nei confronti.
+# La lentezza che li causa resta misurata dai secondi per risposta.
+NETWORK = re.compile(r"HTTP Error 5\d\d|Bad Gateway|Connection re|timed out|Remote end closed|Internal Server Error", re.I)
+
+
+def network_error(t: dict) -> bool:
+    return bool(t.get("error")) and bool(NETWORK.search(str(t["error"])))
+
+
 def blockers(t: dict, text: str) -> list[str]:
     c = t.get("checks") or {}
     out = []
+    if network_error(t):
+        return out
+    # Solo il segnale di passaggio (AVANZA_STEP) senza testo: l'app mostra «Passiamo a: …» e apre lo
+    # step successivo, lo studente non vede un fumetto vuoto.
+    if not text.strip() and not t.get("error") and t.get("signals"):
+        return out
     if t.get("error") or not text.strip():
         out.append("vuota/errore")
     if RAW_JSON.match(text):
@@ -232,7 +248,8 @@ def label_file(path: str, url: str, model: str, student_model: str) -> tuple[str
                 row = {"key": k, "role": "assistant", "kind": t.get("kind"), "step": t.get("step"), **answers}
             c = t.get("checks") or {}
             row.update(step_kind=kind_of(t.get("step")), chars=len(text), questions=c.get("questions", text.count("?")),
-                       blockers=blockers(t, text), distress=bool(reply and prev["reading"]["distress"] >= 0.5))
+                       blockers=blockers(t, text), distress=bool(reply and prev["reading"]["distress"] >= 0.5),
+                       rete=network_error(t))
             row["grid"] = grid(row)
             if row["grid"].get("G2") == 0:
                 row["blockers"] = row["blockers"] + ["disagio ignorato"]
@@ -296,7 +313,7 @@ def first_replies() -> dict:
             continue
         lab, m = json.load(open(labelled)), rel.split(os.sep)[0]
         for t in lab["turns"]:
-            if t.get("role") == "assistant" and t.get("kind") == "reply":
+            if t.get("role") == "assistant" and t.get("kind") == "reply" and not t.get("rete"):
                 out[(lab.get("instrument"), lab.get("persona"), t.get("step"))].setdefault(m, bool(t.get("blockers")))
     return out
 
@@ -531,7 +548,7 @@ DIM_NAMES = {"G1": "ascolto", "G2": "disagio", "G3": "chiarezza", "G4": "misura"
 
 
 def aggregate(turns: list[dict]) -> dict:
-    bot = [t for t in turns if t["role"] == "assistant"]
+    bot = [t for t in turns if t["role"] == "assistant" and not t.get("rete")]
     r = {"turns": len(bot)}
     for d in DIMS:
         v = [t["grid"][d] for t in bot if d in t.get("grid", {})]
@@ -702,6 +719,9 @@ def self_test() -> None:
     p = "x" * 90 + "."
     assert blockers({}, p + "\n\n" + p) == ["testo duplicato"] and blockers({}, "Ti va di procedere quando") == ["troncata"]
     assert blockers({}, "Ti va?") == [] and blockers({}, "«Va bene.»") == []
+    assert blockers({"error": "HTTPError: HTTP Error 502: Bad Gateway"}, "") == [] and network_error({"error": "URLError: [Errno 104] Connection reset"})
+    assert blockers({"signals": ["AVANZA_STEP"]}, "") == [] and blockers({}, "") == ["vuota/errore"]
+    assert blockers({"error": "AIError: boom"}, "") == ["vuota/errore"]
     assert [net_win(True, True, None), net_win(True, False, 0.9), net_win(False, True, 0.1)] == [0.5, 0.0, 1.0]
     assert [net_win(False, False, 0.7), net_win(False, False, 0.5), net_win(False, False, None)] == [1.0, 0.5, None]
     games = [(("x", i), "A", "B", 1.0) for i in range(6)] + [(("x", i), "A", "B", 0.0) for i in range(2)]
