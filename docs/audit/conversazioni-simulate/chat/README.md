@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-92 conversazioni.
+93 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -47,6 +47,7 @@ seguita dai difetti più frequenti.
 | QSA | brevissimo | gemma4:12b | on | no | 22 | 2.18 | 1.6 | 2.0 | 2.4 | 0 | 52 | 1037 | 6 | 3 · 1 | 36% (ID visibili 4, fallback preconfezionato 3) | [leggi](gemma4_12b/qsa-local-brevissimo.md) |
 | QSA | brevissimo | gemma4:e4b | off | no | 22 | 2.13 | 1.9 | 2.0 | 2.3 | 0 | 6 | 1161 | 0 | 2 · 1 | 5% (disagio ignorato 1) | [leggi](gemma4_e4b-off/qsa-local-brevissimo.md) |
 | QSA | brevissimo | gemma4:e4b | on | no | 22 | 2.07 | 1.7 | 2.0 | 2.2 | 0 | 9 | 1309 | 0 | 2 · 1 | 9% (punteggio sbagliato 1, disagio ignorato 1) | [leggi](gemma4_e4b/qsa-local-brevissimo.md) |
+| QSA | brevissimo | google/gemini-3.5-flash-lite | on | no | 22 | 2.03 | 1.2 | 1.7 | 2.4 | 0 | 124 | 998 | 0 | 1 · 1 | 45% (vuota/errore 9, disagio ignorato 1) | [leggi](gemini-3.5-flash-lite/qsa-api-brevissimo.md) |
 | QSA | brevissimo | qwen3.5:9b | on | no | 22 | 1.99 | 1.6 | 2.1 | 2.5 | 0 | 28 | 1017 | 7 | 2 · 2 | 27% (ID visibili 2, fallback preconfezionato 2) | [leggi](qwen3.5_9b/qsa-local-brevissimo.md) |
 | QSA | brevissimo | qwen3.8:latest | on | no | 22 | 2.38 | 1.5 | 1.9 | 2.5 | 0 | 26 | 857 | 2 | 2 · 0 | 18% (troncata 2, ID visibili 2) | [leggi](qwen3.8_latest/qsa-local-brevissimo.md) |
 | QSA | brevissimo | qwen3.8:latest | on · lettura | sì | 22 | 2.40 | 1.7 | 2.0 | 2.4 | 0 | 27 | 610 | 6 | 0 · 0 | 41% (fallback preconfezionato 6, ID visibili 4) | [leggi](qwen3.8_latest-lettura/qsa-local-brevissimo.md) |
