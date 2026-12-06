@@ -1,0 +1,71 @@
+// Classifica dei modelli (#1141): forma di GET /research/leaderboard e regole
+// pure della pagina, testate senza browser. Le righe arrivano da
+// `classifica-righe.json` (scripts/leaderboard_rows.py delle chat simulate).
+
+export interface LeaderboardRow {
+    variante: string;
+    modello: string;
+    ragionamento?: string | null;
+    lettura?: string | null;
+    chat?: number | null;
+    turni_bot?: number | null;
+    vince_media?: number | null;
+    vince_ascolto?: number | null;
+    vince_chiarezza?: number | null;
+    vince_autonomia?: number | null;
+    confronti?: number | null;
+    media_griglia?: number | null;
+    bloccanti?: number | null;
+    affidabile?: string | null;
+    secondi_risposta?: number | null;
+    // Aggiunto dal backend: dal nome delle trascrizioni della variante.
+    canale: 'local' | 'api' | null;
+}
+
+export interface LeaderboardMeta {
+    label: string;
+    value: string;
+    type?: string;
+    lang?: string;
+}
+
+export interface Leaderboard {
+    available: boolean;
+    rows: LeaderboardRow[];
+    meta: LeaderboardMeta[];
+}
+
+export type ChannelFilter = 'all' | 'local' | 'api';
+
+// Soglia dello script: oltre il 20% di risposte con un difetto bloccante il
+// modello non è affidabile.
+export const UNRELIABLE_SHARE = 0.2;
+
+export function isReliable(row: LeaderboardRow): boolean {
+    if (typeof row.bloccanti === 'number') return row.bloccanti <= UNRELIABLE_SHARE;
+    return row.affidabile === 'sì';
+}
+
+export function filterRows(rows: LeaderboardRow[], channel: ChannelFilter): LeaderboardRow[] {
+    return channel === 'all' ? rows : rows.filter((row) => row.canale === channel);
+}
+
+const wins = (row: LeaderboardRow) => (typeof row.vince_media === 'number' ? row.vince_media : -1);
+
+// Ordine della classifica: confronti vinti, dal più alto; senza dato in fondo.
+export function sortRows(rows: LeaderboardRow[]): LeaderboardRow[] {
+    return [...rows].sort((a, b) => wins(b) - wins(a));
+}
+
+// Frase in testa: il primo tra gli affidabili e il più forte nei confronti
+// (con i suoi bloccanti), se diverso.
+export function headline(rows: LeaderboardRow[]): { bestReliable: LeaderboardRow | null; strongest: LeaderboardRow | null } {
+    const ranked = sortRows(rows).filter((row) => typeof row.vince_media === 'number');
+    const bestReliable = ranked.find(isReliable) ?? null;
+    const strongest = ranked[0] ?? null;
+    return { bestReliable, strongest: strongest === bestReliable ? null : strongest };
+}
+
+export function percent(value: number | null | undefined, digits = 0): string {
+    return typeof value === 'number' ? `${(value * 100).toFixed(digits)}%` : '–';
+}

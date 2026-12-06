@@ -1,4 +1,4 @@
-// Pagine «Ricerca» (#1140): italiano e inglese. Le altre lingue leggono
+// Pagine «Ricerca» (#1140, #1141): italiano e inglese. Le altre lingue leggono
 // l'inglese, come il resto dell'interfaccia quando manca una traduzione.
 type Localized = readonly [string, string];
 
@@ -32,6 +32,87 @@ const texts = {
     'evaluations.saved': ['Salvato', 'Saved'],
     'evaluations.saveError': ['Salvataggio non riuscito: riprova con un altro clic.', 'Save failed: click again to retry.'],
     'evaluations.allDone': ['Hai segnato tutti i casi di questa prova. Grazie!', 'You have marked every case of this task. Thank you!'],
+    'leaderboard.title': ['Classifica dei modelli', 'Model leaderboard'],
+    'leaderboard.subtitle': [
+        'I modelli provati nelle chat simulate, confrontati a coppie e controllati con la griglia di valutazione.',
+        'The models tried in the simulated chats, compared in pairs and checked with the evaluation grid.',
+    ],
+    'leaderboard.missing': ['La classifica non è ancora stata generata.', 'The leaderboard has not been generated yet.'],
+    'leaderboard.filter': ['Modelli', 'Models'],
+    'leaderboard.filter.all': ['Tutti', 'All'],
+    'leaderboard.filter.local': ['Locali', 'Local'],
+    'leaderboard.filter.api': ['API', 'API'],
+    'leaderboard.noRows': ['Nessun modello in questo gruppo.', 'No model in this group.'],
+    'leaderboard.headline.best': [
+        'Primo tra gli affidabili: {name}, che vince il {wins} dei confronti con il {blocked} di risposte bloccanti.',
+        'Best reliable model: {name}, winning {wins} of the comparisons with {blocked} blocking replies.',
+    ],
+    'leaderboard.headline.strongest': [
+        'Il più forte nei confronti è {name} ({wins}), ma con il {blocked} di risposte bloccanti.',
+        'The strongest in the comparisons is {name} ({wins}), but with {blocked} blocking replies.',
+    ],
+    'leaderboard.headline.none': [
+        'Nessun modello affidabile: tutti superano il {limit} di risposte bloccanti.',
+        'No reliable model: all of them exceed {limit} blocking replies.',
+    ],
+    'leaderboard.scatter': ['Qualità contro affidabilità', 'Quality against reliability'],
+    'leaderboard.scatter.note': [
+        'In alto i modelli che vincono più confronti, a sinistra quelli con meno risposte bloccanti. A destra della linea al {limit} il modello non è affidabile.',
+        'Higher up, the models that win more comparisons; further left, those with fewer blocking replies. Right of the {limit} line a model is not reliable.',
+    ],
+    'leaderboard.axis.blocked': ['Risposte bloccanti', 'Blocking replies'],
+    'leaderboard.axis.wins': ['Confronti vinti', 'Comparisons won'],
+    'leaderboard.bars': ['Confronti vinti', 'Comparisons won'],
+    'leaderboard.table': ['Tutti i numeri', 'All the figures'],
+    'leaderboard.col.variant': ['Modello e variante', 'Model and variant'],
+    'leaderboard.col.channel': ['Canale', 'Channel'],
+    'leaderboard.col.chats': ['Chat', 'Chats'],
+    'leaderboard.col.turns': ['Turni del bot', 'Bot turns'],
+    'leaderboard.col.wins': ['Vinti (media)', 'Won (mean)'],
+    'leaderboard.col.listen': ['Ascolto', 'Listening'],
+    'leaderboard.col.clarity': ['Chiarezza', 'Clarity'],
+    'leaderboard.col.autonomy': ['Autonomia', 'Autonomy'],
+    'leaderboard.col.pairs': ['Confronti', 'Comparisons'],
+    'leaderboard.col.grid': ['Media griglia (0-3)', 'Grid mean (0-3)'],
+    'leaderboard.col.blocked': ['Bloccanti', 'Blocking'],
+    'leaderboard.col.reliable': ['Affidabile', 'Reliable'],
+    'leaderboard.col.seconds': ['Secondi per risposta', 'Seconds per reply'],
+    'leaderboard.channel.local': ['locale', 'local'],
+    'leaderboard.channel.api': ['API', 'API'],
+    'leaderboard.channel.unknown': ['–', '–'],
+    'leaderboard.yes': ['sì', 'yes'],
+    'leaderboard.no': ['no', 'no'],
+    'leaderboard.howTo': ['Come si legge e limiti', 'How to read it, and limits'],
+    'leaderboard.howTo.wins': [
+        'Confronti vinti: quota di confronti a coppie (ascolto, chiarezza, autonomia) in cui la risposta del modello è giudicata migliore di quella di un altro modello nella stessa situazione (stesso strumento, personaggio e passo), con la domanda posta nei due ordini. La media ordina la classifica.',
+        'Comparisons won: share of pairwise comparisons (listening, clarity, autonomy) in which the model’s reply is judged better than another model’s in the same situation (same tool, persona and step), asking in both orders. Their mean orders the leaderboard.',
+    ],
+    'leaderboard.howTo.blocked': [
+        'Bloccanti: quota di risposte del bot con almeno un difetto bloccante della griglia (disagio ignorato, contenuto inventato, testo troncato, codici visibili…). Oltre il {limit} il modello è segnato come non affidabile.',
+        'Blocking: share of bot replies with at least one blocking defect of the grid (distress ignored, invented content, truncated text, visible codes…). Above {limit} the model is marked as not reliable.',
+    ],
+    'leaderboard.howTo.limits': [
+        'Limiti: studenti simulati, mai veri; giudizi di decision model locali tarati su un campione di giudizi umani, affidabili sui confronti e sulla presenza dei difetti più che sui livelli 0-3; avversari e numero di chat diversi tra le varianti (un modello provato solo su QSA si confronta solo su QSA). Un modello con pochi confronti va letto con cautela.',
+        'Limits: simulated students, never real ones; judgements by local decision models calibrated on a sample of human judgements, reliable on comparisons and on whether defects are present rather than on the 0-3 levels; opponents and number of chats differ between variants (a model tried only on QSA is compared only on QSA). A model with few comparisons should be read with care.',
+    ],
+    'leaderboard.howTo.docs': ['Griglia, taratura e diario degli esperimenti sono nella Documentazione.', 'Grid, calibration and experiment diary are in the Documentation.'],
+    'leaderboard.meta': ['Come sono calcolati i numeri', 'How the figures are worked out'],
+    'docs.title': ['Documentazione', 'Documentation'],
+    'docs.subtitle': [
+        'Diario degli esperimenti, resoconti, griglia di valutazione, decisioni per modello e chat simulate.',
+        'Experiment diary, reports, evaluation grid, per-model decisions and simulated chats.',
+    ],
+    'docs.index': ['Indice dei documenti', 'Document index'],
+    'docs.empty': ['Nessun documento disponibile.', 'No document available.'],
+    'docs.select': ['Scegli un documento dall’indice.', 'Choose a document from the index.'],
+    'docs.notFound': ['Documento non trovato.', 'Document not found.'],
+    'docs.section.experiments': ['Diario esperimenti', 'Experiment diary'],
+    'docs.section.reports': ['Resoconti', 'Reports'],
+    'docs.section.grid': ['Griglia di valutazione', 'Evaluation grid'],
+    'docs.section.decisions': ['Decisioni per modello', 'Per-model decisions'],
+    'docs.section.chats': ['Chat simulate', 'Simulated chats'],
+    'docs.count': ['{n} documenti', '{n} documents'],
+    'docs.missingLink': ['Documento non disponibile qui', 'Document not available here'],
 } as const satisfies Record<string, Localized>;
 
 export type ResearchTextKey = keyof typeof texts;

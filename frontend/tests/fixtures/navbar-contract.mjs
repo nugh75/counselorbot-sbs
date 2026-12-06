@@ -110,6 +110,8 @@ export const LABELS = {
     admin: 'Area amministrazione',
     // «Ricerca» group (#1140): only when GET /api/research lists the section.
     evaluations: 'Valutazioni',
+    leaderboard: 'Classifica',
+    docs: 'Documentazione',
     privacy: 'Privacy e consensi',
     // Desktop «Area» selector outside the areas; inside one it names the area.
     area: 'Area',
@@ -154,6 +156,8 @@ export const ENTRY_HREFS = {
     teacher: '/docente',
     admin: '/admin',
     evaluations: '/ricerca/valutazioni',
+    leaderboard: '/ricerca/classifica',
+    docs: '/ricerca/documentazione',
     counselor: '/counselor',
 };
 
