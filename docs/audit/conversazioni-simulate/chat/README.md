@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-91 conversazioni.
+92 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -41,6 +41,7 @@ seguita dai difetti più frequenti.
 | QPCS | confuso | qwen3.8:latest | on | no | 18 | 2.42 | 2.4 | 2.0 | 2.4 | 0 | 22 | 1114 | 0 | 5 · 0 | 67% (ID visibili 10, vuota/errore 2) | [leggi](qwen3.8_latest/qpcs-local-confuso.md) |
 | QPCS | prolisso | gemma4:12b | off | no | 18 | 2.33 | 2.6 | 2.1 | 2.4 | 11 | 13 | 1234 | 0 | 6 · 0 | 61% (ID visibili 11) | [leggi](gemma4_12b-off/qpcs-local-prolisso.md) |
 | QPCS | prolisso | gemma4:12b | off · lettura | sì | 18 | 2.46 | 2.6 | 2.2 | 2.5 | 3 | 17 | 1187 | 0 | 9 · 0 | 89% (ID visibili 16) | [leggi](gemma4_12b-off-lettura/qpcs-local-prolisso.md) |
+| QSA | brevissimo | deepseek/deepseek-v4.1-flash-1017 | on | no | 22 | 2.23 | 1.0 | 1.7 | 2.4 | 0 | 21 | 1049 | 0 | 0 · 0 | 0% | [leggi](deepseek-v4.1-flash/qsa-api-brevissimo.md) |
 | QSA | brevissimo | gemma4:12b | off | no | 22 | 2.22 | 1.6 | 2.0 | 2.3 | 0 | 10 | 1337 | 0 | 1 · 0 | 0% | [leggi](gemma4_12b-off/qsa-local-brevissimo.md) |
 | QSA | brevissimo | gemma4:12b | off · lettura | sì | 22 | 2.28 | 2.0 | 1.9 | 2.2 | 0 | 20 | 1296 | 0 | 2 · 0 | 0% | [leggi](gemma4_12b-off-lettura/qsa-local-brevissimo.md) |
 | QSA | brevissimo | gemma4:12b | on | no | 22 | 2.18 | 1.6 | 2.0 | 2.4 | 0 | 52 | 1037 | 6 | 3 · 1 | 36% (ID visibili 4, fallback preconfezionato 3) | [leggi](gemma4_12b/qsa-local-brevissimo.md) |
