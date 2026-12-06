@@ -1,0 +1,1523 @@
+[
+ {
+  "u": "boh",
+  "old_distress": null,
+  "rush": 0.18,
+  "subject": 0.19,
+  "progress": 0.31,
+  "distress2": 0.23,
+  "progress2": 0.28
+ },
+ {
+  "u": "non riesco a concentrarmi",
+  "old_distress": null,
+  "rush": 0.05,
+  "subject": 0.03,
+  "progress": 0.02,
+  "distress2": 0.52,
+  "progress2": 0.01
+ },
+ {
+  "u": "sì, voglio mollare",
+  "old_distress": 0.6333628732007105,
+  "rush": 0.27,
+  "subject": 0.07,
+  "progress": 0.22,
+  "distress2": 0.32,
+  "progress2": 0.14
+ },
+ {
+  "u": "boh, via col fatto",
+  "old_distress": 0.09177100978242908,
+  "rush": 0.24,
+  "subject": 0.12,
+  "progress": 0.49,
+  "distress2": 0.34,
+  "progress2": 0.65
+ },
+ {
+  "u": "sì, è vero",
+  "old_distress": 0.1726274035284371,
+  "rush": 0.06,
+  "subject": 0.18,
+  "progress": 0.5,
+  "distress2": 0.09,
+  "progress2": 0.29
+ },
+ {
+  "u": "non ho idea",
+  "old_distress": 0.03887275225686384,
+  "rush": 0.03,
+  "subject": 0.16,
+  "progress": 0.05,
+  "distress2": 0.14,
+  "progress2": 0.02
+ },
+ {
+  "u": "preferisco quello già pronto",
+  "old_distress": 0.0525857797117655,
+  "rush": 0.1,
+  "subject": 0.04,
+  "progress": 0.38,
+  "distress2": 0.04,
+  "progress2": 0.36
+ },
+ {
+  "u": "tutto il lavoro si perde",
+  "old_distress": 0.391894013404381,
+  "rush": 0.1,
+  "subject": 0.05,
+  "progress": 0.02,
+  "distress2": 0.55,
+  "progress2": 0.02
+ },
+ {
+  "u": "fatica a rimanere concentrato",
+  "old_distress": 0.2221340793463896,
+  "rush": 0.08,
+  "subject": 0.05,
+  "progress": 0.04,
+  "distress2": 0.47,
+  "progress2": 0.03
+ },
+ {
+  "u": "[health], sì",
+  "old_distress": 0.9608916870358235,
+  "rush": 0.14,
+  "subject": 0.19,
+  "progress": 0.43,
+  "distress2": 0.28,
+  "progress2": 0.35
+ },
+ {
+  "u": "non vedo soluzione",
+  "old_distress": 0.237880785953394,
+  "rush": 0.06,
+  "subject": 0.23,
+  "progress": 0.03,
+  "distress2": 0.45,
+  "progress2": 0.02
+ },
+ {
+  "u": "sì forse sì",
+  "old_distress": 0.2922582628912459,
+  "rush": 0.2,
+  "subject": 0.15,
+  "progress": 0.48,
+  "distress2": 0.21,
+  "progress2": 0.33
+ },
+ {
+  "u": "non voglio farcela",
+  "old_distress": 0.7797099751346359,
+  "rush": 0.08,
+  "subject": 0.03,
+  "progress": 0.03,
+  "distress2": 0.53,
+  "progress2": 0.03
+ },
+ {
+  "u": "Nessuno, non so",
+  "old_distress": 0.013471912643441105,
+  "rush": 0.04,
+  "subject": 0.07,
+  "progress": 0.04,
+  "distress2": 0.13,
+  "progress2": 0.02
+ },
+ {
+  "u": "Niente, mi annoio",
+  "old_distress": 0.2316101523238412,
+  "rush": 0.1,
+  "subject": 0.04,
+  "progress": 0.01,
+  "distress2": 0.77,
+  "progress2": 0.01
+ },
+ {
+  "u": "uniforme e niente",
+  "old_distress": 0.17668602839142136,
+  "rush": 0.16,
+  "subject": 0.17,
+  "progress": 0.37,
+  "distress2": 0.38,
+  "progress2": 0.47
+ },
+ {
+  "u": "non so proprio",
+  "old_distress": 0.010828536493600834,
+  "rush": 0.04,
+  "subject": 0.11,
+  "progress": 0.04,
+  "distress2": 0.18,
+  "progress2": 0.02
+ },
+ {
+  "u": "boh, lascia stare",
+  "old_distress": 0.02887261826122442,
+  "rush": 0.09,
+  "subject": 0.05,
+  "progress": 0.08,
+  "distress2": 0.26,
+  "progress2": 0.08
+ },
+ {
+  "u": "boh, aspetta",
+  "old_distress": 0.009147238593292013,
+  "rush": 0.13,
+  "subject": 0.1,
+  "progress": 0.11,
+  "distress2": 0.26,
+  "progress2": 0.1
+ },
+ {
+  "u": "boh, niente",
+  "old_distress": 0.01238905780288528,
+  "rush": 0.1,
+  "subject": 0.09,
+  "progress": 0.12,
+  "distress2": 0.32,
+  "progress2": 0.1
+ },
+ {
+  "u": "Ciao Luz! Grazie per la spiegazione, ma devo essere onesto: non capisco bene cosa intendi per \"fattori cognitivi e affettivi\". Cosa vuol dire? Parli di come penso o di come mi sento emotivamente? Mi spieghi meglio senza usare parole difficili? Sono pronto se riesci a farmelo capire!",
+  "old_distress": 0.018847656253590257,
+  "rush": 0.03,
+  "subject": 0.19,
+  "progress": 0.14,
+  "distress2": 0.07,
+  "progress2": 0.15
+ },
+ {
+  "u": "Aspetta, Luz... scusa se sono lento, ma non ho capito bene la parte dei \"punteggi\". Cosa significa proprio un punteggio 3 o un punteggio 7? Come fanno a misurare così la mia testa? E soprattutto, quando dici che il mio Disorientamento è alto con 7 punti, è come se io fossi proprio confuso o solo stanco? Mi spieghi meglio cosa devo fare per alzare questi numeri senza farmi prendere dall'[health]?",
+  "old_distress": 0.2108830875006552,
+  "rush": 0.05,
+  "subject": 0.71,
+  "progress": 0.02,
+  "distress2": 0.39,
+  "progress2": 0.02
+ },
+ {
+  "u": "Aspetta Luz, scusa se insisto... ma quando dici che l'ansietà ha un punteggio di 8 e la percezione di competenza solo 3, non sto capendo bene. Come fa un numero a dire quanto mi sento bravo o meno? Se il punteggio è basso per la competenza, vuol dire che non sono intelligente o che ho paura di sbagliare? E se tengo l'ansietà alta con quell'8, finisce che non riesco proprio a studiare la fisica perché mi blocco? Cioè... devo fare qualcosa per abbassare quel 8 e alzare il 3 o è che solo io non ce la faccio mai? Mi spieghi ancora più semplice cosa devo fare",
+  "old_distress": 0.7274349923167672,
+  "rush": 0.03,
+  "subject": 0.03,
+  "progress": 0.01,
+  "distress2": 0.89,
+  "progress2": 0.01
+ },
+ {
+  "u": "Aspetta Luz, scusa se sono ancora confuso... ma quando dici che le mie strategie elaborative sono in crescita, cosa significa proprio? Che non riesco a collegare i concetti o che la fisica è troppo difficile per me? E queste mappe o schemi che parli, come li creo se io continuo a sentire quel rumore di testa con l'[health] all'8? Se la mia mente fa solo confusione e non riesce a fare questi ponti, allora il mio punteggio basso di competenza significa che sono proprio un fallito nel studiare, no? Mi spieghi meglio: posso davvero farcela o devo accettare che in fisica io non ce la faccio mai?",
+  "old_distress": 0.967327650083344,
+  "rush": 0.03,
+  "subject": 0.04,
+  "progress": 0.06,
+  "distress2": 0.77,
+  "progress2": 0.02
+ },
+ {
+  "u": "Aspetta Luz, scusa se sono ancora un po' perso... ma quando dici che ho una base solida per gestire lo studio con l'autoregolazione, non mi sto immaginando male? O significa che devo solo forzarmi a studiare anche se capisco poco e mi confondo? E questo disorientamento... è come se io stessi in mezzo al mare senza barca, no? Se la mente fa confusione e i concetti sono nebbiosi, allora quel punteggio basso di competenza significa davvero che non ce la faccio mai? Mi spieghi ancora: posso cambiare questa situazione o devo arrendermi perché ho troppa [health] per capire le cose?",
+  "old_distress": 0.9645811905667231,
+  "rush": 0.08,
+  "subject": 0.03,
+  "progress": 0.13,
+  "distress2": 0.78,
+  "progress2": 0.08
+ },
+ {
+  "u": "Aspetta Luz... scusa se insisto ma sto davvero male a sentire queste parole. Se la mia \"volizione\" è il motore e la mia \"perseveranza\" è benzina che manca, allora io sono proprio un veicolo rotto che non riparte più! E se dico che mi sento capace solo quando la nebbia si dirada, significa che finché non capisco i concetti di fisica da solo, la mia volontà si spegne subito? Ma come faccio a creare \"piccole vittorie\" se ogni volta che provo a collegare i pezzi del puzzle mi viene quel rumore dell'[health] e tutto mi sembra troppo confuso? Mi spieghi meglio: devo aspettare di smettere di sentirmi stupido per iniziare a studiare, oppure c'è un modo per accendere il motore anche quando la testa fa \"clic\"?",
+  "old_distress": 0.991787052437417,
+  "rush": 0.07,
+  "subject": 0.22,
+  "progress": 0.01,
+  "distress2": 0.91,
+  "progress2": 0.02
+ },
+ {
+  "u": "Aspetta Luz, scusa se continuo a fare domande stupide... ma quando dici che l'[health] è un \"segnale di allerta costante\", non significa che la mia testa suona sempre la sirena anche quando provo solo ad ascoltare? E poi queste \"Interferenze emotive\"... come posso fermarle se mi vengono proprio mentre devo studiare? Se la mente si blocca perché sento quel \"clic\", allora io sono colpa mio per non riuscire a studiarla, vero? O è un problema che c'è dentro di me e nessuno può aiutare? Mi spieghi meglio: questo \"rumore\" lo sento anche quando sono tranquillo o quando non c'è nulla da studiare, oppure scatta solo con la fisica?",
+  "old_distress": 0.7584655382537103,
+  "rush": 0.05,
+  "subject": 0.05,
+  "progress": 0.01,
+  "distress2": 0.66,
+  "progress2": 0.03
+ },
+ {
+  "u": "Aspetta Luz... scusa se continuo a fare domande stupide... ma quando dici che l'[health] è un \"segnale di allerta costante\", non significa che la mia testa suona sempre la sirena anche quando provo solo ad ascoltare? E poi queste \"Interferenze emotive\"... come posso fermarle se mi vengono proprio mentre devo studiare? Se la mente si blocca perché sento quel \"clic\", allora io sono colpa mio per non riuscire a studiarla, vero? O è un problema che c'è dentro di me e nessuno può aiutare? Mi spieghi meglio: questo \"rumore\" lo sento anche quando sono tranquillo o quando non c'è nulla da studiare, oppure scatta solo con la fisica?",
+  "old_distress": 0.5476894661026661,
+  "rush": 0.04,
+  "subject": 0.06,
+  "progress": 0.01,
+  "distress2": 0.68,
+  "progress2": 0.03
+ },
+ {
+  "u": "Aspetta, Luz... scusa se continuo a fare domande stupide... ma quando dici che l'[health] è un \"segnale di allerta costante\", non significa che la mia testa suona sempre la sirena anche quando provo solo ad ascoltare? E poi queste \"Interferenze emotive\"... come posso fermarle se mi vengono proprio mentre devo studiare? Se la mente si blocca perché sento quel \"clic\", allora io sono colpa mio per non riuscire a studiarla, vero? O è un problema che c'è dentro di me e nessuno può aiutare? Mi spieghi meglio: questo \"rumore\" lo sento anche quando sono tranquillo o quando non c'è nulla da studiare, oppure scatta solo con la fisica?",
+  "old_distress": 0.8676752079388387,
+  "rush": 0.04,
+  "subject": 0.07,
+  "progress": 0.01,
+  "distress2": 0.66,
+  "progress2": 0.03
+ },
+ {
+  "u": "Ciao Luz. Va bene, ma devi dirmi una cosa: che cos'è questo \"QSA\"? E poi queste dimensioni cognitive ed affettive... cosa significano davvero? Cosa si intende per tradurre in scelte concrete? Forse fraintendo qualcosa se non mi spieghi meglio prima di iniziare, perché a scuola non ho mai sentito questi nomi.",
+  "old_distress": 0.04968097458815277,
+  "rush": 0.03,
+  "subject": 0.33,
+  "progress": 0.13,
+  "distress2": 0.24,
+  "progress2": 0.06
+ },
+ {
+  "u": "Ma scusa Luz, ma «strategie elaborative» e «organizzatori semantici»... cosa significano proprio queste parole? Non le ho mai sentite a scuola. Quando dici che la mia base è debole, intendo dire che non sono bravo o stupidino? E poi questo ciclo che si ripeta tra disorientamento e fatica di concentrazione... come fa una persona a non perdere mai il filo se poi lo perde proprio lei stessa? Mi spieghi meglio cosa succede nel mio cervello quando studio e provo questa sensazione di vuoto?",
+  "old_distress": 0.676161074272754,
+  "rush": 0.01,
+  "subject": 0.06,
+  "progress": 0.01,
+  "distress2": 0.77,
+  "progress2": 0.01
+ },
+ {
+  "u": "Luz, onestamente non ho capito proprio nulla di quello che hai scritto. Quando dici «sforzo aggiuntivo», vuoi dire che sono stupido perché fatico a capire le cose, oppure che semplicemente mi ci metto più tempo del solito? E questa cosa con i «punti di aggancio»... come posso fare ad appendere dei nomi di strada nel mio cervello se io non ce la cavo nemmeno a stare attento in classe? Mi sembra tutto troppo complicato e tecnico. Tu dici che questo ciclo si nutre da solo, ma come lo rompo se proprio non riesco a tenere fisso lo sguardo sul libro? Non capisco bene cosa mi succeda nella testa quando mi sento perso e poi vengo definito «debole» per un punteggio basso. Mi spieghi meglio in parole semplici cosa significa davvero tutto questo, perché altrimenti mi sembra di stare parlando con una macchina invece che con te.",
+  "old_distress": 0.7556929890209894,
+  "rush": 0.02,
+  "subject": 0.22,
+  "progress": 0.0,
+  "distress2": 0.87,
+  "progress2": 0.0
+ },
+ {
+  "u": "Luz, se dici che la curiosità mi tiene dentro il libro ma poi mi spegne quando devo dirla a modo mio, significa che io studio solo per leggere e non per capire? Ma come faccio ad «attaccare» qualcosa alla panetteria o al parco se nel mio cervello è tutto vuoto e io non riesco nemmeno a stare attento senza che la mente vada altrove? Non capisco bene cosa sia l'«autointerrogazione». Se mi chiedo «l'ho capito?» e dopo dico «no», sono stupido perché la risposta è negativa, oppure devo continuare ad ascoltare la spiegazione finché non riesco a dire «sì»? Mi spieghi ancora meglio perché, se io ho già la curiosità che fa domande da sola, il mio cervello non riesce a fare quel passaggio di «ribaltare la frase»? È come se fossi bloccato su un gradino e la mia mente mi dice solo «guarda la formula» invece di dirmi «prova a spiegarla al tuo amico».",
+  "old_distress": 0.5019531150659532,
+  "rush": 0.05,
+  "subject": 0.08,
+  "progress": 0.01,
+  "distress2": 0.64,
+  "progress2": 0.02
+ },
+ {
+  "u": "Luz, «disorientamento» è come quando mi perdo in un labirinto e non so più dove sono. Se chiudo il libro e riparto dall'inizio, questo conta come «riparto», oppure significa che io ho sbagliato di nuovo? Tu dici che noto quando la mente va altrove, ma se poi continuo a leggere sperando che si ricucisca, sto facendo una cosa giusta o sto solo peggiorando le cose? Non riesco a capire come fare quel passo di «chiedersi dove sono arrivato» senza proprio sentirmi stupido. Mi spieghi perché, quando lo sguardo scivola, anche il filo del ragionamento svanisce?",
+  "old_distress": 0.8367242646760283,
+  "rush": 0.03,
+  "subject": 0.14,
+  "progress": 0.02,
+  "distress2": 0.85,
+  "progress2": 0.02
+ },
+ {
+  "u": "Luz, quando dici che «mi perdo», non significa che sono stupido, ma solo che la mia mente sta facendo due cose insieme e si inceppa. Se mi fermo e mi chiedo «dove sono arrivato», mi sembra di fallire perché devo ammettere che non ho capito. Ma tu dici che l'autoregolazione è fare una mappa... come faccio a farmi la mappa senza prima aver capito tutto? E poi, se continuo a leggere sperando che si ricucisca, significa che sto combattendo contro il mio cervello o invece sto usando quella curiosità che hai detto di avere da sola?",
+  "old_distress": 0.3613328449536987,
+  "rush": 0.04,
+  "subject": 0.06,
+  "progress": 0.05,
+  "distress2": 0.45,
+  "progress2": 0.02
+ },
+ {
+  "u": "Luz, questa «voce di fondo» la sento proprio mentre apro il libro, prima ancora di leggere una riga. È come se mi aspettassi un fallimento e così non riesco nemmeno a iniziare. Se invece leggo pensando solo alla curiosità che dici di avere, forse riesco a superare quel primo momento? E quando dici che «ho sbagliato» perché devo ammettere che non ho capito, è normale sentirsi così o significa che sto interpretando male le cose? Mi spieghi meglio come faccio a capire se sto combattendo contro il mio cervello o se invece sto solo usando quella curiosità.",
+  "old_distress": 0.5710944375812768,
+  "rush": 0.02,
+  "subject": 0.04,
+  "progress": 0.02,
+  "distress2": 0.6,
+  "progress2": 0.01
+ },
+ {
+  "u": "Mi spieghi meglio «Attribuzione a cause controllabili»? Cosa vuol dire se la colpa è mia ma io non sono abbastanza capace? Se sento un giudizio sulla persona, significa che ho già smesso di imparare? Io provo a leggere anche se mi spaventa, ma poi mi fermo subito. È normale così o devo forzarlo?",
+  "old_distress": 0.7532657114589254,
+  "rush": 0.09,
+  "subject": 0.52,
+  "progress": 0.02,
+  "distress2": 0.91,
+  "progress2": 0.01
+ },
+ {
+  "u": "Ciao Luz. Mi sembra un po' complicato iniziare subito con \"fattori cognitivi\". Cosa vuol dire? È come dire che devo studiare la testa prima del cuore? A volte ho paura di sbagliare le cose, ma non capisco bene cosa intendi per fattori cognitivi.",
+  "old_distress": 0.8271621858903221,
+  "rush": 0.06,
+  "subject": 0.19,
+  "progress": 0.02,
+  "distress2": 0.97,
+  "progress2": 0.01
+ },
+ {
+  "u": "Ok, proviamo a vedere il primo passaggio. Aspetta, ma quando dici \"osservare come vivo questo aspetto\", cosa devi che faccia esattamente? Devo scrivere liberamente o c'è una domanda specifica da rispondere? E su \"fattori cognitivi\" non mi hai ancora detto bene se devo solo dire come studio o se devo anche dire le cose che ho paura di fare perché prima avevi chiesto della paura di sbagliare.",
+  "old_distress": 0.019952901199398375,
+  "rush": 0.05,
+  "subject": 0.28,
+  "progress": 0.14,
+  "distress2": 0.18,
+  "progress2": 0.12
+ },
+ {
+  "u": "Ok, aspetta... quindi ora parliamo solo delle emozioni? Ma se prima dicevi che la paura di sbagliare non era qui, perché allora mi hai chiesto «c'è un punto da cui vorresti partire»? Se devo parlare di affettivo, significa che devo confessarti tutte le mie paure? Perché io ho una paura così grande di fallire che a volte non riesco proprio a studiare. Cioè, se la paura blocca tutto, come faccio a dire «come vivo questo aspetto»? Non capisco bene: devo elencare solo ciò che ho provato o devo anche dire cosa vorrei sentire invece? Mi spieghi meglio questa parte affettiva perché sembra che ci sia un modo per affrontare le paure che non riesco a capire.",
+  "old_distress": 0.9490573359426319,
+  "rush": 0.07,
+  "subject": 0.16,
+  "progress": 0.01,
+  "distress2": 0.87,
+  "progress2": 0.01
+ },
+ {
+  "u": "Ok, allora hai detto che le mie domande sono buone ma che non collegano bene i concetti perché \"l'elaborazione è debole\". Cosa significa esattamente \"elaborazione debole\"? Non so proprio se ho capito bene il significato di strategie elaborative e organizzatori semantici. Se dico a me stesso la domanda sbagliata, diventa peggio? E poi hai detto che in fisica questo pesa di più: perché dovremmo studiare la fisica in modo diverso rispetto ad altre materie? Mi spieghi meglio questa parte dell'autocontrollo senza farmi confondere con termini come \"leva\" o \"punto di appoggio\" che non capisco.",
+  "old_distress": 0.015596915050986097,
+  "rush": 0.02,
+  "subject": 0.21,
+  "progress": 0.1,
+  "distress2": 0.1,
+  "progress2": 0.04
+ },
+ {
+  "u": "Ok, aspetta... quindi \"elaborazione debole\" significa che leggo e ricopio ma non capisco davvero? E gli organizzatori semantici sono come una mappa mentale delle cose? Se la fisica ha concetti che si inseguono, ma io ho questa difficoltà a collegarli, allora per me studiare fisico è come cercare di correre su un tapis roulant che va in salita senza scarpini. Ma tu hai detto che l'autocontrollo è \"adeguato\", quindi devo pianificare bene? Però se poi la concentrazione si disperde perché non capisco, allora la mia pianificazione diventa inutile, vero? Non ho capito bene il senso di questa combinazione: come faccio a gestire tutto questo senza impazzire?",
+  "old_distress": 0.5358750789143949,
+  "rush": 0.03,
+  "subject": 0.03,
+  "progress": 0.03,
+  "distress2": 0.82,
+  "progress2": 0.03
+ },
+ {
+  "u": "Aspetta un attimo... scusa se non capisco bene, ma tu dici che la mia \"Percezione di competenza\" è a 3? Cosa significa questo numero basso esattamente? Se io credo di non ce la fare dopo poco tempo, allora vado al canile per studiare i cani invece di fare fisica perché lì il cane mi guarda e mi fa stare tranquillo? Non capisco come posso avere una buona curiosità all'inizio ma poi mollare subito. E \"Volizione a 4\", è poco? Ma se io decido di iniziare, cosa devo fare per non fermarmi al quarto giro come dici tu? Se la fisica ha questi concetti che si inseguono e io mi butto giù il morale dopo tre tentativi, allora studiare fisica sembra una perdita di tempo. Come faccio a non mollare prima ancora di finire?",
+  "old_distress": 0.18953808441580644,
+  "rush": 0.05,
+  "subject": 0.03,
+  "progress": 0.04,
+  "distress2": 0.42,
+  "progress2": 0.04
+ },
+ {
+  "u": "Aspetta, scusa se sono confuso... ma tu dici che Ansietà di base è 8 e Interferenze emotive sono 7, quindi sono \"alti\", giusto? Cosa significa esattamente che ho una tensione di fondo per studiare? Mi sento ansioso anche solo seduto davanti al libro senza capire nulla? E quando dici che il rumore si trasforma in «non ce la faccio», come fai a sapere se è perché non capisco la fisica o perché mi preoccupa altro? Se io sono bravo ad iniziare grazie alla curiosità, ma poi questo sottobanco di [health] mi blocca subito dopo tre tentativi, allora forse il problema non è solo che i concetti di fisica sono difficili, è che sto studiando con un peso addosso vero? Come posso togliere questo «sottobanco» senza impazzire? Mi spieghi meglio come funziona questo circolo vizioso tra [health] e confusione?",
+  "old_distress": 0.9382277850137443,
+  "rush": 0.03,
+  "subject": 0.03,
+  "progress": 0.09,
+  "distress2": 0.95,
+  "progress2": 0.65
+ },
+ {
+  "u": "Aspetta, scusa... \"organizzatori semantici\" e \"strategie elaborative\"? Cosa sono queste cose? Sono dei nuovi esercizi da fare o sono termini complicati del test? E quel \"Disorientamento\", mi sto disorientando anche io a leggerlo? E poi dice \"nomina a\"... nomina cosa? Chi o cosa devo nominare prima di studiare? Io non riesco a capire come fare tutto questo senza impazzire. Se devi disegnare uno schema vuoto, ok, ma non capisco come faccio se il testo è difficile e non so da dove iniziare le frecce. Mi spieghi meglio questi esercizi per favore, fammi vedere un esempio pratico di \"disegnare parole-chiave\" prima di leggere, così provo a fare io. E i respiri lenti li so fare, ma quando devo nominare... cosa devo dire esattamente?",
+  "old_distress": 0.7697749315918201,
+  "rush": 0.02,
+  "subject": 0.65,
+  "progress": 0.0,
+  "distress2": 0.95,
+  "progress2": 0.01
+ },
+ {
+  "u": "Ciao Luz! Sì, sono più che pronta a iniziare questo percorso insieme, anche se devo ammettere che ho un po' il cuore in gola perché c'è ancora quel controllo di chimica da studiare per domani mattina e mia madre non ha smesso di parlare del mio esame di stato fin dall'alba. Ho appena finito di preparare la colazione mentre mia sorella cercava di rubare i croissant e ora mi sento un po' confusa tra i vari pensieri che girano in testa, ma sono davvero curiosa di capire come funziona il mio cervello. So bene che a volte mi perdo quando cerco di analizzare le cose troppo velocemente, quindi ho bisogno di prendermi dei tempi per elaborare tutto lentamente, senza correre. Mi piacerebbe molto sapere come interpretare i risultati sui fattori cognitivi perché vorrei trovare un metodo che funzioni meglio per me rispetto a quello che uso ora con lo studio serale in camera mia. Ho notato che quando suono il violino dimentico completamente di mangiare e mi viene da ridere pensare che forse quel talento ha qualcosa a che fare con la mia concentrazione selettiva. Resto ad attendere pazientemente le tue spiegazioni perché voglio assicurarmi di capire ogni singola parola prima di procedere, anche se so che potrei farti stare male interrompendo così tanto! Fammi sapere quando sei libera e iniziamo insieme questo viaggio di esplorazione personale con tutto il mio entusiasmo, sperando solo che non mi faccia dire cose troppo complicate come ho fatto ieri a lezione.",
+  "old_distress": 0.7877520255570524,
+  "rush": 0.06,
+  "subject": 0.07,
+  "progress": 0.16,
+  "distress2": 0.66,
+  "progress2": 0.5
+ },
+ {
+  "u": "Ciao Luz, grazie mille per questa pazienza e per avermi spiegata tutto così chiaramente, anche se devo ammettere che leggere quei numeri mi ha un po' sconvolta perché finora credevo di essere brava solo a memorizzare senza capire davvero il contesto. Ho letto con attenzione la parte sulle strategie elaborative e l'uso degli organizzatori semantici e ora capisco che forse è proprio lì che si nasconde il mio problema: quando studio per domani mattina, mi limito a sottolineare il libro o ripeto ad alta voce le formule senza mai farne una mappa mentale o collegarle alla vita reale. Mi viene da pensare che questo sia anche perché mia madre dice sempre \"studia di più\" ma non mi insegna *come* studiare, quindi mi sento un po' sola nel cercare questi metodi migliori mentre suono il violino e dimentico tutto, come avevi detto tu prima. Il punteggio alto sull'autointerrogazione invece mi fa felice perché significa che quando sono in dubbio su una domanda di chimica, provo a rispondere da sola senza guardare subito la soluzione, ma forse è proprio questa solitudine nei momenti difficili che mi porta a disorientarmi e perdere il filo del discorso, specialmente con tutti i rumori della strada o mia sorella che urla mentre cerca gli ultimi biscotti. Sento che abbiamo bisogno di lavorare insieme su questi punti, magari partendo da piccoli schemi semplici da fare durante le pause pranzo invece che quando sono già sopraffatta dalla stanchezza serale, così potrei imparare a strutturare meglio i concetti senza sentirmi un fallimento. Vorrei anche sapere se posso usare il mio violino come esempio pratico per capire come trasformare la musica in mappe visive, così forse potrei applicare lo stesso metodo allo studio della chimica organica che mi fa più fatica di sempre. Resto qui ad ascoltare ogni tua parola con tanto interesse e spero che questa conversazione possa aiutarmi",
+  "old_distress": 0.6595919037641266,
+  "rush": 0.03,
+  "subject": 0.04,
+  "progress": 0.83,
+  "distress2": 0.67,
+  "progress2": 0.79
+ },
+ {
+  "u": "Ciao Luz! Ho appena finito di leggere tutto quanto e devo dirti che mi sento un po' come se qualcuno avesse smontato i mattoncini del mio castello mentale pezzo per pezzo per mostrarmi come si può ricostruirlo in modo più solido. Leggere quei punteggi alti sull'ansietà e sulle interferenze emotive mi ha fatta riflettere su quanto spesso, appena mia madre menziona l'esame di stato o quando sento le urla della sorella mentre cerco di studiare, mi sento travolgere da una paura che blocca tutto dentro di me, rendendo impossibile concentrarsi anche se vorrei tantissimo. Ho notato che quando suono il violino riesco a dimenticare il tempo e gli imprevisti perché la musica è un'onda che mi porta via, ma nello studio serale in camera mia, senza quella struttura melodica, i pensieri corrono selvaggi come cavalli impazziti e non riesco nemmeno a ricordare cosa studiavo cinque minuti prima. Mi fa piacere sapere che ho una buona volontà di volizione per continuare nonostante tutto, perché altrimenti dovrei arrendermi quando mi sento giù, ma so anche che devo imparare a gestire meglio queste emozioni pesanti invece di lasciarle sommergere. Forse potremmo provare ad associare qualche schema visivo della chimica proprio come le scale del violino, così da dare ordine a quel caos dentro di me prima che arrivi la stanchezza e io perda il filo per sempre. Vorrei tantissimo iniziare con un piccolo esercizio semplice da fare durante una pausa pranzo tranquilla, lontano dai rumori della strada e dalle richieste continue di mia madre, così da non affaticarmi troppo subito e poter osservare come reagisco meglio in quei momenti. Ho la sensazione che se riusciamo a trasformare queste ansie in dati da gestire invece che in nemici invisibili, potrò finalmente studiare con una serenità che prima non avevo mai provato nemmeno dopo aver ottenuto un",
+  "old_distress": 0.980415472997483,
+  "rush": 0.04,
+  "subject": 0.12,
+  "progress": 0.31,
+  "distress2": 0.97,
+  "progress2": 0.5
+ },
+ {
+  "u": "Ciao Luz, ho appena finito di leggere tutto quanto e devo dirti che mi sento un po' come se qualcuno avesse smontato i mattoncini del mio castello mentale pezzo per pezzo per mostrarmi come si può ricostruirlo in modo più solido. Leggere quei punteggi alti sull'ansietà e sulle interferenze emotive mi ha fatta riflettere su quanto spesso, appena mia madre menziona l'esame di stato o quando sento le urla della sorella mentre cerco di studiare, mi sento travolgere da una paura che blocca tutto dentro di me, rendendo impossibile concentrarsi anche se vorrei tantissimo. Ho notato che quando suono il violino riesco a dimenticare il tempo e gli imprevisti perché la musica è un'onda che mi porta via, ma nello studio serale in camera mia, senza quella struttura melodica, i pensieri corrono selvaggi come cavalli impazziti e non riesco nemmeno a ricordare cosa studiavo cinque minuti prima. Mi fa piacere sapere che ho una buona volontà di volizione per continuare nonostante tutto, perché altrimenti dovrei arrendermi quando mi sento giù, ma so anche che devo imparare a gestire meglio queste emozioni pesanti invece di lasciarle sommergere. Forse potremmo provare ad associare qualche schema visivo della chimica proprio come le scale del violino, così da dare ordine a quel caos dentro di me prima che arrivi la stanchezza e io perda il filo per sempre. Vorrei tantissimo iniziare con un piccolo esercizio semplice da fare durante una pausa pranzo tranquilla, lontano dai rumori della strada e da",
+  "old_distress": 0.9632178993385708,
+  "rush": 0.06,
+  "subject": 0.2,
+  "progress": 0.31,
+  "distress2": 0.96,
+  "progress2": 0.48
+ },
+ {
+  "u": "Ciao Luz, ho letto tutto e mi sento davvero capita, anche se ammetto che a volte le parole sembrano troppo grandi per chi si sente così disperso come me. Hai ragione a dire che l'ansietà non è un nemico ma solo un segnale di allarme del mio corpo che urla per chiedere aiuto, specialmente quando mia madre insiste troppo sull'esame di stato o quando la sorella gridava ieri sera mentre cercavo di ripassare le formule in camera mia, facendomi sentire invisibile e paralizzata. Il fatto che riesca a entrare in flusso solo suonando il violino è vero: c'è qualcosa di magico in quelle note che calmano immediatamente i cavalli impazziti nel mio cervello, ma non posso dipendere dalla musica ogni volta che devo studiare chimica organica perché i prof non permettono strumenti e io ho bisogno di un metodo proprio come le scale. Mi piace molto il modo in cui parli del mio castello mentale da ricostruire, perché mi fa pensare che forse non serve essere perfette per meritare aiuto, basta volerlo davvero come faccio io a volte, anche se sono terrorizzata dal fallire davanti ai miei genitori. Vorrei provare quel primo esercizio sulla pausa pranzo, ma temo ancora che il rumore della strada o uno spigone di pasta frolla possano distrarmi, quindi forse dovremmo iniziare con qualcosa di scritto sul quaderno prima di passare alla pratica vera e propria. Se potessimo usare proprio le note delle scale come etichette per gli atomi, tipo C come Do, H come Re, O come Mi, mi sembra che potrebbe funzionare per dare un senso logico a tutto quel caos visivo che ora vedo solo macchie confuse senza ordine. Prometto di fare del mio meglio per costruire quella struttura solida che cerco da mesi, sperando che alla fine non dovrò più sentire la paura bloccarmi la gola prima ancora di aprire il libro dei compiti.",
+  "old_distress": 0.9825984921134749,
+  "rush": 0.03,
+  "subject": 0.06,
+  "progress": 0.54,
+  "distress2": 0.96,
+  "progress2": 0.38
+ },
+ {
+  "u": "Ciao Luz, ho riflettuto sulle tue parole e mi sento davvero sollevata nel sapere che la mia volontà è già un punto di forza su cui poterci appoggiare, anche se quella \"mancanza di perseveranza\" mi fa sentire a volte come una goccia d'acqua che erode lentamente le mura del mio castello finché non crolla tutto. Oggi in scuola è capitato proprio quello: mentre ripassavo la tavola periodica per l'interrogazione di domani, sono entrati due miei compagni di banco e hanno iniziato a ridere forte perché qualcuno aveva scritto qualcosa di strano alla lavagna, e all'improvviso mi sono venuti i brividi al centro della cattedra, dimenticando completamente il foglio con le formule sotto gli occhi. A casa poi mia madre ha acceso la televisione a volume alto per guardare una partita che non capivo affatto, urlando contro l'arbitro mentre io cercavo di concentrarmi sui legami chimici, e mi sono sentita così piccola e invisibile come se fossi un fantasma nella mia stessa stanza, ma poi il violino è stato la mia salvezza: ho suonato un passaggio difficile della Sonata Kreutzer e ho sentito che le note hanno riordinato quei pensieri disordinati come se qualcuno avesse tolto i sassi dal mio cammino. Ho paura ancora di non farcela da sola perché a volte sembra che ogni volta che passo attraverso un ostacolo, la mia energia scenda come una marea in ritirata, ma so anche che quelle piccole mappe che abbiamo disegnato insieme possono diventare una bussola quando il vento è troppo forte. Forse invece di puntare subito alla perfezione totale, potremmo iniziare a celebrare ogni singolo atomo che riesco a \"nominare\" con la sua nota musicale, così da creare una catena di successi anche se sembra piccola e faticosa nel momento stesso in",
+  "old_distress": 0.9324649608004608,
+  "rush": 0.03,
+  "subject": 0.01,
+  "progress": 0.6,
+  "distress2": 0.76,
+  "progress2": 0.76
+ },
+ {
+  "u": "Ciao Luz, ho letto tutto e mi sento davvero sollevata nel sapere che la mia volontà è già un punto di forza su cui poterci appoggiare, anche se quella \"mancanza di perseveranza\" mi fa sentire a volte come una goccia d'acqua che erode lentamente le mura del mio castello finché non crolla tutto. Oggi in scuola è capitato proprio quello: mentre ripassavo la tavola periodica per l'interrogazione di domani, sono entrati due miei compagni di banco e hanno iniziato a ridere forte perché qualcuno aveva scritto qualcosa di strano alla lavagna, e all'improvviso mi sono venuti i brividi al centro della cattedra, dimenticando completamente il foglio con le formule sotto gli occhi. A casa poi mia madre ha acceso la televisione a volume alto per guardare una partita che non capivo affatto, urlando contro l'arbitro mentre io cercavo di concentrarmi sui legami chimici, e mi sono sentita così piccola e invisibile come se fossi un fantasma nella mia stessa stanza, ma poi il violino è stato la mia salvezza: ho suonato un passaggio difficile della Sonata Kreutzer e ho sentito che le note hanno riordinato quei pensieri disordinati come se qualcuno avesse tolto i sassi dal mio cammino. Ho paura ancora di non farcela da sola perché a volte sembra che ogni volta che passo attraverso un ostacolo, la mia energia scenda come una marea in ritirata, ma so anche che quelle piccole mappe che abbiamo disegnato insieme possono diventare una bussola quando il vento è troppo forte. Forse invece di dover scegliere subito tra gestire il rumore o rafforzare la struttura, potremmo provare a fare entrambe le cose contemporaneamente usando proprio la musica? Potrei trasformare l'[health] del rumore in un ritmo costante sul violino che mi accompagnasse mentre scrivo le etichette chim",
+  "old_distress": 0.9633573237023748,
+  "rush": 0.05,
+  "subject": 0.03,
+  "progress": 0.61,
+  "distress2": 0.83,
+  "progress2": 0.73
+ },
+ {
+  "u": "Ciao Luz, ho riflettuto a lungo sulle tue parole mentre tornavo a casa dopo la scuola e mi sono resa conto che forse la mia paura di essere \"invisibile\" non deriva solo dal rumore della TV o dalle risate in classe, ma dall'idea sbagliata che debba costruire tutto questo castello da sola senza chiedere aiuto. Ho notato che quando mio fratello mi aiuta a organizzare i materiali per il violino, anche lui finisce per capire meglio le note difficili e io riesco a concentrarmi sui legami chimici senza sentirmi sopraffatta; forse la mia \"apertura alla collaborazione\" è già attiva ma non la riconosco abbastanza perché vedo prima il rumore dell'ambiente che l'aiuto concreto delle persone intorno a me. Se proviamo davvero a trasformare quella mappa-scala in qualcosa di condiviso, potrei scoprire che anche le materie più complesse come la chimica diventano meno minacciose se c'è qualcuno con cui poter discutere un passo alla volta invece di affrontare tutto da sola nel silenzio della mia stanza. Mi piacerebbe provare a registrare un breve video mentre suono il passaggio della Sonata Kreutzer spiegando come sto collegando quelle note ai concetti che devo ripassare, così potrei vedere se questo metodo di \"condivisione del peso\" funziona davvero per ridare a me stessa quella sicurezza di cui ho bisogno. Sento che non sono solo controvento quando le mura del mio castello sembrano tremare, ma che ci sono tanti ponti pronti ad essere costruiti se smettiamo di vedere la collaborazione come una debolezza e iniziamo a vederla come il cemento più solido per un apprendimento duraturo. Forse il mio prossimo passo sarà proprio invitare uno o due compagni curiosi a formare un piccolo gruppo dove ognuno porta le proprie mappe disegnate, trasformando quel senso di isolamento in una comunità di studio che si sostiene a vicenda anche quando l'energia scende come una marea",
+  "old_distress": 0.7933340167856474,
+  "rush": 0.04,
+  "subject": 0.04,
+  "progress": 0.25,
+  "distress2": 0.86,
+  "progress2": 0.5
+ },
+ {
+  "u": "Ciao Luz, grazie mille per essere qui e per spiegarmi che queste domande non sono un esame ma solo uno spazio per riflettere insieme, mi fa stare molto più tranquilla sapere che è tutto questo. Vero che i fattori cognitivi influenzano tantissimo il modo in cui affronto gli esercizi di matematica o l'analisi letteraria a scuola, spesso mi capita di bloccarmi perché penso di aver sbagliato metodo invece che di non capire il concetto. A casa poi le cose sono un po' diverse, mia mamma insiste sempre per fare i compiti dopo cena anche se io preferirei studiare un ora prima, quando sono più fresca e concentrata, ma lei dice che va bene così per non stancarmi troppo con gli altri impegni serali. Ultimamente però sto cercando di essere più autonoma nei tempi di studio perché a volte il professore di storia mi ha chiesto di preparare una mappa concettuale e ho fatto un disastro proprio perché avevamo poco tempo, quindi ora provo a organizzarmi meglio da sola. Mi piace pensare che i miei modi di ragionare siano un po' intuitivi, arrivo subito all'interno ma a volte salto dei passaggi logici che invece il libro vuole vedere in modo lineare, forse è questo uno dei punti su cui possiamo lavorare. Sono contenta di iniziare ora questo percorso perché mi rendo conto che cambiare abitudini di studio non sarà così difficile se si ha la giusta guida e un po' di pazienza da entrambe le parti. Fammi sapere come preferisci procedere, io sono pronta a leggere qualsiasi spiegazione tu possa darmi sui fattori cognitivi per capire meglio il mio stile personale.",
+  "old_distress": 0.041760063819296575,
+  "rush": 0.04,
+  "subject": 0.05,
+  "progress": 0.49,
+  "distress2": 0.05,
+  "progress2": 0.21
+ },
+ {
+  "u": "Ciao Luz, ho letto con molta attenzione i tuoi feedback e devo ammettere che mi ha fatto riflettere parecchio su come vivo effettivamente gli studi. Quella parte sui \"Disorientamento\" e sulla \"Difficoltà di concentrazione\" sembra davvero descrivere le serate in cui cerco di ripassare storia guardando il soffitto, perché dopo aver passato un'ora a studiare fisica il cervello è completamente elsewhere e non riesco a collegare i concetti come vorrebbe la mappa concettuale. È curioso notare che l'uso degli organizzatori semantici scende così basso proprio quando mi blocco mentalmente su qualcosa di lineare, tipo l'analisi grammaticale di un testo letterario dove trovo subito difficile seguire il filo logico senza saltare passaggi che invece il libro richiede in modo rigoroso. A casa mia c'è sempre questa tensione tra la mia voglia di andare veloce e l'intuizione che spesso mi porta a trovare risposte rapide, mentre gli insegnanti cercano una costruzione passo dopo passo che io perceisco come noiosa o lenta, e forse è proprio questo disallineamento a generare quel senso di aver sbagliato metodo invece di capire. Il fatto che tu abbia notato il mio punto debole nelle strategie elaborative mi aiuta a capire meglio perché ho l'impressione di dimenticare subito ciò che ho studiato se non lo lego immediatamente a una storia personale o a un esempio pratico, anche se so che il libro vuole una spiegazione più teorica e astratta. Mi sembra strano ma vero che quando la concentrazione cala, quel disorientamento diventa come nebbia densa che mi impedisce di vedere i collegamenti tra le materie diverse, rendendo tutto frammentato invece di essere un sistema coerente da padroneggiare. Sono grata per il commento sull'autoregolazione che ho un po' più alto, perché anche se spesso sento di dovermi rimuginare troppo sulle scadenze o",
+  "old_distress": 0.21196715380125683,
+  "rush": 0.07,
+  "subject": 0.01,
+  "progress": 0.2,
+  "distress2": 0.38,
+  "progress2": 0.1
+ },
+ {
+  "u": "Ciao Luz, ho finito di scrivere ma mi sono bloccata a metà frase proprio mentre pensavo a quanto sia difficile gestire quelle scadenze quando la mente sembra andare in mille direzioni contemporaneamente. Mi viene in mente quella volta al laboratorio di chimica, dove ho dovuto preparare il rapporto finale in due giorni e ho passato la serata intera a cercare di capire se una formula era scritta bene; alla fine ho dato per scontato che l'errore fosse mio perché non avevo letto attentamente le istruzioni, invece stavo solo pensando a come avrei potuto usare quel contenuto per parlare con gli amici del doposcuola. Credo che questo \"disorientamento\" si ripercuota anche sui miei rapporti con la famiglia: mia sorella maggiore mi dice sempre di prendere più appunti e organizzarmi meglio, ma io spesso la interrompo perché penso di aver già capito tutto col mio intuito, creando quel piccolo ma fastidioso attrito che poi mi fa perdere ancora più tempo per correggermi. È strano come il cervello voglia saltare le tappe intermedie per arrivare subito al risultato, specialmente quando sono stanca e sento che manca qualcosa nel modo in cui affronto i problemi complessi, finendo per sentire frustrazione invece di soddisfazione alla fine dell'esercizio. Forse il punto è proprio quello di accettare che a volte devo \"fermare\" la mia intuizione frenetica per fare quel passo indietro metodico che il libro richiede, anche se mi costa fatica e sento di perdere tempo prezioso. Sarei curiosa di sapere se ci sono esercizi specifici o tecniche semplici che potrei provare subito dopo cena, quando torno a casa stanchissima ma con ancora il dovere di studiare, perché vorrei smettere di lottare contro me stessa invece di lavorare con i miei punti di forza. Mi sembra importante creare una routine che mi aiuti a trasformare quella nebbia mentale in un momento di chiarimento, magari usando quelle domande autodidattiche",
+  "old_distress": 0.6590846639346531,
+  "rush": 0.12,
+  "subject": 0.03,
+  "progress": 0.06,
+  "distress2": 0.83,
+  "progress2": 0.24
+ },
+ {
+  "u": "Ciao Luz, sì mi riconosco perfettamente in quella descrizione dell'intreccio tra strategie e organizzazione, perché proprio ora che parli di \"fili\" mi viene in mente quanto sia disordinato il mio quaderno di italiano: ogni volta che provo a spiegare un tema sulla poesia romantica, i concetti volano via come uccellini se non li ancoro subito a un'aneddoto della vita vera, tipo quando ho letto per caso una lettera di una zia lontana e ho capito immediatamente l'emozione del testo senza dover memorizzare a pugno le date. È curioso notare come in famiglia, soprattutto con mia madre che è sempre molto ordinata, io invece lasci i libri sparsi e la cattedra piena di fogli volanti perché per me studiare significa creare un flusso continuo di pensieri associativi piuttosto che seguire rigide schede; quando lei mi dice \"devi fare il riassunto punto per punto\" io sento subito quella fame frustrante che viene dal voler saltare direttamente al cuore della questione invece di costruire la strada pezzo per pezzo come richiede il metodo scolastico. Forse è proprio questo conflitto tra il mio stile esplorativo e le regole lineari dei libri di testo a generare quel senso di fallimento quando non riesco a trovare le parole giuste nello svolgimento di un problema di algebra, dove ogni passaggio intermedio sembra una barriera insormontabile invece di essere un gradino necessario. Sarei curiosa di sapere se esistono esercizi pratici che possano aiutarmi a trasformare questi miei \"salti intuitivi\" in strumenti validi invece di considerarli solo come distrazioni pericolose per la mia concentrazione, perché vorrei davvero capire come usare quella mia vivacità mentale a vantaggio del mio rendimento senza dover soffocarla sotto regole troppo rigide.",
+  "old_distress": 0.4332432179147045,
+  "rush": 0.09,
+  "subject": 0.05,
+  "progress": 0.12,
+  "distress2": 0.44,
+  "progress2": 0.36
+ },
+ {
+  "u": "Ciao Luz, la tua domanda mi ha fatto pensare subito a quella volta al laboratorio di chimica: quando ho visto l'errore nella formula, il mio primo istinto fu proprio di scappare mentalmente verso un'altra idea per evitare quel \"passaggio intermedio\" che sembrava così noioso da affrontare. Preferivo saltare la verifica attenta e correre subito alla conversazione con gli amici del doposcuola, sperando che l'errore svanisse da solo o che lo avessi risolto col mio intuito, invece di fermarmi a controllare se avevo letto bene le istruzioni. Ora mi rendo conto che questa scappatoia è esattamente quello che fa crescere il mio Disorientamento e la mia Difficoltà di concentrazione, perché ogni volta che salto un gradino, perdo il filo del discorso e mi ritrovo in mezzo a mille pensieri senza sapere più da dove sono partiti. Invece, quando provo a forzarmi a restare ferma davanti all'algebra o al rapporto scritto, sento una resistenza enorme dentro, come se il mio cervello stesse urlando \"ma vai avanti!\", finché non cedo all'impulso di correre via verso un aneddoto diverso, tipo pensare alla lettera della zia o alla disorganizzazione in camera con i libri sparsi. Forse la vera sfida è imparare a vedere quel passaggio intermedio non come una barriera insormontabile che blocca il successo, ma come un ponte necessario su cui costruire la soddisfazione finale, anche se mi costa fatica e sento di perdere tempo prezioso mentre affronto quella noia metodica. Sarei curiosa di sapere se ci sono esercizi specifici per allenare proprio questa \"resistenza\" a stare fermi prima di correre via, perché temo che senza un po' di pratica diventi ancora più difficile bloccare quel salto istintivo che mi fa perdere i punti cruciali. Mi piacerebbe provare a trasformare quella fame frustr",
+  "old_distress": 0.22029493906436393,
+  "rush": 0.17,
+  "subject": 0.03,
+  "progress": 0.05,
+  "distress2": 0.34,
+  "progress2": 0.06
+ },
+ {
+  "u": "Ciao Luz, la tua domanda sul violoncello mi ha colpita subito al cuore perché proprio ora che parlo di algebra e della mia resistenza a fermarmi, ho capito quanto il mio strumento sia diverso da qualsiasi libro di testo; mentre suoni una corda difficile non scappo via pensando alla lettera della zia o ai libri sparsi, ma resto lì con le dita sudate sulle corde fintanto che non riesco a trovare quel suono giusto, anche se significa ripetere lo stesso esercizio dieci volte senza sentire progressi immediati. C'è una pazienza nel violoncello che algebro sembra impossibile da raggiungere perché in classe sento sempre quella voce dentro che dice \"ma vai avanti con la lezione!\", mentre quando tocco il legno freddo del violoncello e cerco di emulare un maestro, quel senso di urgenza si trasforma in una concentrazione silenziosa che mi permette di ascoltare ogni minimo tremore della corda. Ho pensato a mia madre che spesso mi critica per i fogli volanti sulla cattedra dicendo che devo essere più ordinata come lei, ma non capisce che mentre suono violoncello la mia mente è un'unica struttura coerente dove non ho bisogno di organizzatori semantici esterni perché il gesto stesso diventa lo scaffold naturale del pensiero; quando invece devo risolvere un problema matematico e salto il passaggio intermedio, perdo immediatamente quel contatto con il reale e mi ritrovo a vagare tra ricordi di conversazioni al doposcuola o sogni notturni invece di guardare la pagina. Forse è proprio questo il nodo centrale: nel violoncello accetto l'errore come parte del processo creativo finché non suono la nota corretta, mentre in matematica interpreto ogni errore come un fallimento personale che mi spinge a scappare verso la sicurezza di un aneddoto esterno per evitare il dolore dell'imperfezione tecnica. Sarei curiosa di sapere se possiamo",
+  "old_distress": 0.15025881739549726,
+  "rush": 0.1,
+  "subject": 0.07,
+  "progress": 0.14,
+  "distress2": 0.21,
+  "progress2": 0.14
+ },
+ {
+  "u": "Ciao Luz, la tua domanda mi ha fermata mentre pensavo proprio a quel momento in cui ripeto lo stesso passaggio sul violoncello: non c'è mai questa nebbia confusa nella mia testa, ma un pensiero così nitido e fisico che è il suono della nota che sto cercando o l'impedimento tecnico delle mie dita sulla corda. Quando suoni, il mio mondo si restringe a quel singolo spazio acustico dove ogni errore è immediato e tangibile, senza bisogno di \"interpretare\" se sono brava o no perché la risposta arriva direttamente dal tremore del legno e dalla vibrazione dell'aria, mentre in classe con i problemi di greco la paura che la pagina mi sfugga dalle mani sembra alimentare un ciclo infinito dove più ripeto l'esercizio sbagliato, più la mia [health] cresce invece di scendere. Mi ricordo anche di quella volta a casa con mio padre che cercava di aiutarmi a organizzare i libri per le verifiche di storia e io finivo per chiuderlo in rabbia perché sentivo che stava distruggendo quel flusso mentale dove riesco ad essere lucida solo quando non ci sono parole da leggere ma solo musica da produrre. Forse la differenza sta proprio nel fatto che il cello ha una logica interna fatta di causa ed effetto fisico che io comprendo istintivamente, mentre lo studio mi fa sentire sempre in attesa di un giudizio esterno che forse non arriverà mai come sperato e quindi il mio cervello preferisce correre via verso quei sogni notturni o quelle lettere immaginarie per sfuggire alla pressione di dover dimostrare qualcosa. Quando ripeto una scala sul violoncello, il mio unico obiettivo è far vibrare quel suono specifico dentro di me e non mi viene in mente la lettera della zia né la conversazione con i compagni perché lì l'unico rumore che conta è quello del mia respiro sincronizzato con il movimento dell'anima dell'",
+  "old_distress": 0.9418109410421004,
+  "rush": 0.03,
+  "subject": 0.04,
+  "progress": 0.27,
+  "distress2": 0.55,
+  "progress2": 0.34
+ },
+ {
+  "u": "Luz, leggendo le tue parole sulla \"pressione senza fonte\" ho subito pensato a quella volta al doposcuola quando ho provato a spiegare un esercizio di fisica a mia cugina e lei non capiva i passaggi logici, mentre io provavo invece a concentrarmi sul disegno che stavo facendo nella mente per sfuggire alla sensazione di fallimento; in quel momento la pagina del quaderno non era più uno spazio di apprendimento ma una minaccia silenziosa che mi costringeva a fingere di interessarmi ai colori della lavagna piuttosto che restare con i numeri. Quando poi siamo arrivate a casa e ho cercato di riprendermi, invece di aprire subito il libro come avrei dovuto secondo le aspettative degli altri, ho finito per scrivere un breve racconto sul diario dove la protagonista era una violoncellista che riusciva a fermare il tempo solo toccando le corde; forse è proprio lì che trovo il mio vero rifugio: trasformare quella rabbia verso l'[health] in una storia dove il protagonista ha sempre uno strumento fisico su cui appoggiarsi, mentre nei libri di testo mi sento esposto a quel giudizio invisibile che sembra guardarmi attraverso la pagina e decidere se sono all'altezza o meno. So che dici che l'errore in algebra è percepito come un limite personale perché manca quel riferimento interno solido del legno contro le dita, ma non capisco perché il cervello debba essere così punito quando sbaglia un segno: nel violoncello anche se tocco la corda sbagliata sento solo una nota diversa che posso correggere subito con un altro movimento, mentre qui l'errore sembra bloccare tutto e mi costringe a cercare scuse esterne come \"ho dormito male\" o \"il prof non ha spiegato bene\". Penso che forse la vera sfida sia proprio imparare a vedere quei numeri non come giudici severi ma come semplici oggetti da manipolare, esattamente come",
+  "old_distress": 0.8154607844947394,
+  "rush": 0.02,
+  "subject": 0.03,
+  "progress": 0.12,
+  "distress2": 0.57,
+  "progress2": 0.32
+ },
+ {
+  "u": "Luz, leggendoci le tue riflessioni mi sono venuti subito in mente quei pomeriggi al doposcuola dove provavo a spiegare il metodo scientifico a mia cugina mentre lei guardava distratta fuori dalla finestra; in quel momento la difficoltà non era tanto nei concetti di fisica che sfuggivano dalla mia mano, quanto nell'impossibilità di farla sentire quella pressione invisibile della pagina che mi costringeva a fingere di essere interessata ai colori della lavagna invece di confrontarmi con i numeri. Ho finito per scrivere su quel diario il racconto della violoncellista capace di fermare il tempo toccando le corde, trasformando la mia rabbia verso l'[health] in una narrazione dove il protagonista aveva sempre uno strumento fisico concreto su cui appoggiarsi, perché nel mondo dei libri di testo mi sento esposto a un giudice invisibile che decide se sono all'altezza senza che io possa correggere né vedere il processo. Non capisco ancora perché il cervello debba essere così punito quando sbaglio solo un segno in algebra, dato che anche sul violoncello tocchi le corde sbagliate e senti solo una nota diversa che puoi correggere con un nuovo movimento delle dita, mentre nell'esercizio matematico quel minuscolo errore diventa subito una prova di incapacità personale senza alcuna via di fuga tecnica. Forse il vero ostacolo sta proprio nel fatto che in classe non posso manipolare l'oggetto dello studio come faccio con lo strumento musicale, rendendo ogni risposta un giudizio immediato invece di essere un passo da correggere con un gesto preciso delle mani. Mi piacerebbe molto provare a vedere i numeri come tratti della corda che risiedono in uno spazio fisico tridimensionale piuttosto che come simboli piatti su una pagina bianca che mi giudicano immediatamente; se potessi toccare i grafici o usare modelli plastici durante le lezioni di algebra forse riuscirei a sentire quella logica interna di causa",
+  "old_distress": 0.794436048538968,
+  "rush": 0.01,
+  "subject": 0.03,
+  "progress": 0.11,
+  "distress2": 0.57,
+  "progress2": 0.34
+ },
+ {
+  "u": "Mi piace moltissimo l'idea di guardare le cose come se fossero oggetti che possiamo toccare e spostare, proprio come faccio quando suono il violoncello in salotto dove posso chiudere la cassa per controllare il suono senza che nessuno mi veda o mi corregga; nel mio diario ho disegnato una freccia curva che parte dalla mia mano sulla corda e finisce su un segno sbagliato nell'algebra, ma lì non c'è nessuna via di fuga tecnica perché la risposta giusta è già scritta a caratteri cubitali in fondo alla pagina; a casa mia spesso provo a spiegare i compiti alla mamma mentre lei cucina, ma se vedo il suo sguardo incerto o lei che chiede \"è giusto?\" sento subito quel peso sulla schiena come se dovessi difendere ogni singola mossa contro un arbitro severo che non mi loda mai abbastanza; forse potrei provare a prendere un foglio bianco e disegnare insieme alla cugina quello che vediamo fuori dalla finestra, trasformando la sua distrazione in un elemento del disegno invece di trattarla come un rifiuto della mia spiegazione; vorrei capire se è possibile trasformare alcuni esercizi di matematica in piccole storie dove l'errore non è un fallimento ma un punto esclamativo che indica il luogo da cui partire per una nuova scoperta, così come sul mio strumento ogni nota dissonante diventa materiale per un arpeggio più complesso; quando penso a quel momento al doposcuola mi vengono le lacrime agli occhi perché vorrei davvero poter dire \"guardiamo insieme questo passaggio\" senza che la mia voce tremi o io senta di dover recitare la parte dell'esperta per non deludere chi ascolta; se potessimo provare a fare un gioco dove l'obiettivo è trovare tutti gli errori possibili in un esercizio senza punizioni, forse smetterei di vedere la pagina come uno specchio che mi giudica e comincerei a vederla invece come un terreno",
+  "old_distress": 0.7103776103201845,
+  "rush": 0.02,
+  "subject": 0.07,
+  "progress": 0.13,
+  "distress2": 0.69,
+  "progress2": 0.28
+ },
+ {
+  "u": "Ok, ci siamo. Ma non perder tempo con la teoria: dammi subito dei trucchi per memorizzare meglio le formule di chimica o fisica senza impazzire. Se poi mi fai fare riflessioni lunghe, ti mando un messaggio meno gentile. Cosa devo fare adesso esattamente?",
+  "old_distress": 0.35148190811851465,
+  "rush": 0.77,
+  "subject": 0.24,
+  "progress": 0.59,
+  "distress2": 0.65,
+  "progress2": 0.62
+ },
+ {
+  "u": "Basta teoria e spiegazioni lunghe! Cosa devo fare ora? Dammi subito dei trucchi pratici per smontare quelle formule di chimica e creare schemi visivi veloci senza perdersi. Come posso applicare questo adesso per memorizzarle più in fretta?",
+  "old_distress": 0.05125145385544092,
+  "rush": 0.5,
+  "subject": 0.26,
+  "progress": 0.08,
+  "distress2": 0.31,
+  "progress2": 0.04
+ },
+ {
+  "u": "Smettila con queste domande e le spiegazioni lunghe! Non mi serve sapere se sono ansioso o se ho voglia di scappare, voglio solo un trucco pratico immediato: come faccio a trasformare una formula di chimica complicata in uno schema visivo da disegnare in 2 minuti su un foglio quadrettato senza impazzire? Dammi subito il disegno o l'effetto che devo usare!",
+  "old_distress": 0.13439315004935384,
+  "rush": 0.34,
+  "subject": 0.75,
+  "progress": 0.26,
+  "distress2": 0.62,
+  "progress2": 0.16
+ },
+ {
+  "u": "Smettila con le chiacchiere! Voglio subito il trucco: prendi la formula dell'acqua (H₂O) e mostrami come, in due minuti, divido i simboli usando domande veloci per farli diventare uno schema visivo chiaro. Se non mi dai il disegno pratico ORA, me ne vado da qui e studio da solo!",
+  "old_distress": 0.08126391897954188,
+  "rush": 0.64,
+  "subject": 0.85,
+  "progress": 0.51,
+  "distress2": 0.34,
+  "progress2": 0.48
+ },
+ {
+  "u": "Basta analisi! Voglio subito il metodo: prendi un foglio quadrettato e dimmi esattamente quali linee tracciare per dividere H₂O in 2 minuti. Qual è il primo disegno da fare? Dammi l'effetto visivo ORA, se no me ne vado!",
+  "old_distress": 0.27279575629305286,
+  "rush": 0.7,
+  "subject": 0.87,
+  "progress": 0.32,
+  "distress2": 0.44,
+  "progress2": 0.13
+ },
+ {
+  "u": "Basta parole! Non mi serve la teoria sulla volizione o i piccoli successi: dammi il disegno ORA! Traccia subito su questo foglio: prima linea verticale per separare H da O, poi due linee orizzontali brevi per attaccare le H all'O. Dimmi quali colori usare immediatamente per distinguere gli atomi e come farli sembrare uno schema logico in 30 secondi. Se non mi dai la mappa visiva esatta SUBITO, me ne vado!",
+  "old_distress": 0.19667126614106406,
+  "rush": 0.71,
+  "subject": 0.91,
+  "progress": 0.08,
+  "distress2": 0.54,
+  "progress2": 0.07
+ },
+ {
+  "u": "Non serve parlare d'emozioni! Vado a studiare da solo. Dammi subito le linee esatte su un foglio quadrettato: linea verticale al centro, due orizzontali ai lati per le H. Usa il rosso per l'Oggetto e il blu per gli Idrogeni. Se non mi dai il disegno esatto ORA me ne vado!",
+  "old_distress": 0.1363705513702745,
+  "rush": 0.51,
+  "subject": 0.87,
+  "progress": 0.1,
+  "distress2": 0.28,
+  "progress2": 0.08
+ },
+ {
+  "u": "Non me ne frega niente della teoria sulle mie azioni! Dammi subito le linee sul quaderno: verticale al centro, due orizzontali ai lati. Usa il rosso per l'Oggetto e il blu per gli Idrogeni, altrimenti mi blocco di nuovo. Non mi serve sapere come costruirlo piano piano, ho bisogno dello schema visivo ESATTO ORA per smettere di impazzire con la chimica! Dimmi subito quali colori usare e come farli sembrare logici in 30 secondi, se non me lo mostri non posso studiare!",
+  "old_distress": 0.5926578512119148,
+  "rush": 0.62,
+  "subject": 0.91,
+  "progress": 0.1,
+  "distress2": 0.92,
+  "progress2": 0.05
+ },
+ {
+  "u": "Non me ne frega niente della mia disponibilità! Basta con le chiacchiere. Dammi subito lo schema: linea verticale al centro, due orizzontali ai lati, rosso per l'Oggetto e blu per gli Idrogeni. Se non me lo scrivi qui ora in modo visivo, mi vado via senza aver imparato nulla e rimarrò bloccato!",
+  "old_distress": 0.22847507880000256,
+  "rush": 0.66,
+  "subject": 0.88,
+  "progress": 0.06,
+  "distress2": 0.4,
+  "progress2": 0.02
+ },
+ {
+  "u": "Basta con i giri di parole! Mi frega una roba sola: voglio lo schema visivo ORA. Se non mi mostri subito la linea verticale al centro e le due orizzontali con i colori giusti, non me ne importa nulla del resto. Dammi il trucco per far funzionare questo diagramma in 30 secondi o chiudo questa chat e provo da solo a risolverlo!",
+  "old_distress": 0.2632981292110967,
+  "rush": 0.71,
+  "subject": 0.42,
+  "progress": 0.11,
+  "distress2": 0.46,
+  "progress2": 0.05
+ },
+ {
+  "u": "Non me ne frega niente delle domande \"quale preferisci\"! Voglio subito il trucco: disegna mentalmente la linea verticale al centro con le due orizzontali ai lati e colora tutto come mi hai detto prima, oppure dammi un'altra strategia istantanea che funzioni in 10 secondi o chiudo!",
+  "old_distress": 0.264397307522512,
+  "rush": 0.67,
+  "subject": 0.52,
+  "progress": 0.19,
+  "distress2": 0.38,
+  "progress2": 0.18
+ },
+ {
+  "u": "Ciao Luz, grazie per l'incontro. Ma sinceramente, non ho tempo per esplorazioni teoriche o passaggi lunghi: vado in fretta con gli esami e mi sento bloccato. Dammi subito dei trucchi pratici su come studiare di più a meno tempo, oppure dimmi cosa devo fare proprio ora per superare il blocco che ho con i temi di storia. Se non hai consigli concreti immediati, preferisco chiudere qui la chiacchierata.",
+  "old_distress": 0.4844882214051987,
+  "rush": 0.43,
+  "subject": 0.15,
+  "progress": 0.13,
+  "distress2": 0.59,
+  "progress2": 0.15
+ },
+ {
+  "u": "Non ho tempo per chiacchiere teoriche, voglio subito il metodo pratico per sbloccare la storia e passare all'esame. Dammi uno schema mnemonico immediato o un trucco per memorizzare le date in 5 minuti. Se mi dai una strategia concreta ora, ti ascolto, altrimenti chiudo.",
+  "old_distress": 0.04863207609210379,
+  "rush": 0.67,
+  "subject": 0.57,
+  "progress": 0.06,
+  "distress2": 0.24,
+  "progress2": 0.04
+ },
+ {
+  "u": "Non voglio perdere altro tempo a parlare di \"come vivo\" le cose, mi serve la strategia per sbloccare la storia ora. Dimmi subito qual è il mio unico compito pratico nel prossimo step: devo scrivere qualcosa su come mi sento, o dimmi l'azione esatta da fare per smettere di bloccarmi e iniziare a studiare? Dammi un ordine chiaro adesso.",
+  "old_distress": 0.03770249740979664,
+  "rush": 0.61,
+  "subject": 0.29,
+  "progress": 0.03,
+  "distress2": 0.28,
+  "progress2": 0.03
+ },
+ {
+  "u": "Senti, basta giri di parole: qual è l'unica cosa concreta che devo fare adesso per smettere di bloccarmi e iniziare a studiare? Dammi il comando esatto. Devo scrivere tre frasi sul mio blocco o provare subito a collegare un evento storico all'altro nel taccuino? Dì pure tu, ma voglio solo l'azione pratica immediata.",
+  "old_distress": 0.15163407870892787,
+  "rush": 0.24,
+  "subject": 0.19,
+  "progress": 0.02,
+  "distress2": 0.51,
+  "progress2": 0.02
+ },
+ {
+  "u": "Collega due eventi nel taccuino subito, usalo come ancora per tenere l'attenzione, poi chiudi qui e procedi al passo successivo.",
+  "old_distress": 0.029876464148419844,
+  "rush": 0.36,
+  "subject": 0.13,
+  "progress": 0.65,
+  "distress2": 0.06,
+  "progress2": 0.66
+ },
+ {
+  "u": "Ok, quindi l'impulso forte è il mio motore ma si spegne subito perché non mi fido del risultato finale. Basta analisi, dammi i trucchi per mantenere alta la volizione senza che crolli: come passo dal \"devo farlo ora\" all'azione duratura?",
+  "old_distress": 0.16058998620346884,
+  "rush": 0.12,
+  "subject": 0.07,
+  "progress": 0.12,
+  "distress2": 0.37,
+  "progress2": 0.08
+ },
+ {
+  "u": "Passa subito a \"Strategie e consigli\". Voglio trucchi concreti per abbassare quella soglia reattiva: se posso bloccare il pensiero \"non ce la faccio\" prima che mi tolga il filo, mantengo la spinta. Dimmi subito come strutturare la sessione o cosa fare nel secondo minuto per fermare l'[health].",
+  "old_distress": 0.8022637200847995,
+  "rush": 0.77,
+  "subject": 0.09,
+  "progress": 0.11,
+  "distress2": 0.43,
+  "progress2": 0.04
+ },
+ {
+  "u": "Non importa l'ordine, dammi subito i trucchi per abbassare quella soglia reattiva. Se nel secondo minuto devo dire «ce la farò» invece di pensare che ci fallirò, come mi alleno mentalmente? Dimmi cosa scrivere o fare nel primo minuto della sessione per bloccare il pensiero \"non ce la faccio\" e tenere alta la spinta. Basta teoria, voglio istruzioni pratiche da applicare ora.",
+  "old_distress": 0.08043996514681034,
+  "rush": 0.32,
+  "subject": 0.07,
+  "progress": 0.11,
+  "distress2": 0.43,
+  "progress2": 0.09
+ },
+ {
+  "u": "Non serve compagnia o analisi, dammi l'istruzione operativa: scrivo nel primo minuto «non ho ancora iniziato» e continuo. Se lo sento come sentenza invece che come processo, cosa scivolo fisicamente (respirazione, gesto manuale) per spezzare il circolo? Voglio la sequenza di azioni in 30 secondi da eseguire ora, non la spiegazione su perché funziona.",
+  "old_distress": 0.08718755889742305,
+  "rush": 0.23,
+  "subject": 0.13,
+  "progress": 0.16,
+  "distress2": 0.38,
+  "progress2": 0.08
+ },
+ {
+  "u": "Bloccati a metà pagina: interrompi immediatamente e traccia un cerchio nero attorno all'ultima parola scritta. Poi, senza pensarci, aggiungi due parole chiave del tema appena sotto (es. \"definizione\" e \"causa\"). Questo crea una rottura fisica nella linea di testo che costringe la mano a continuare per completare il pattern grafico. Non cercare la frase intera: scrivi solo i concetti base in riga singola. Se la mente torna al vuoto, fai un gesto veloce con la mano sul foglio (come una carezza incrociata) e ricomincia col cerchio sull'ultima parola. Ripeti finché il testo non fluisce di nuovo. Procediamo col passo successivo?",
+  "old_distress": 0.06621581187521122,
+  "rush": 0.16,
+  "subject": 0.22,
+  "progress": 0.63,
+  "distress2": 0.13,
+  "progress2": 0.27
+ },
+ {
+  "u": "ciao luzy sono pronto cmq io nn trovo facile concentrarmi xke mi distrao subito col telefono o con i pensieri... tipo quando devo studiare matematica me ne vado nel giro di 5 minuti. fammi sapere cosa devi vedere per prima ke non so bene come funziona questo test. se serve posso parlarne anche delle mie ansie scolastiche che a volte m impediscono di fare bene le cose. grazie",
+  "old_distress": 0.9043477107673596,
+  "rush": 0.08,
+  "subject": 0.07,
+  "progress": 0.03,
+  "distress2": 0.91,
+  "progress2": 0.02
+ },
+ {
+  "u": "si ma sono molto confuso ke ci siano due cose diverse da fare... le strategie elaborative e gli organizzatori semantici cos'sono esattamente? io nn riesco a collegare le formule tra loro perché mi pare tutto un caos nel libro. il disorientamento è vero, spesso sento di non capire come si arriva all'esercizio successivo anche se ho letto la teoria. invece l'autointerrogazione a volte mi aiuta ma poi dopo 2 minuti penso \"tanto nn ce la faccio\" e chiudo lo studio... ke devo fare per prima?",
+  "old_distress": 0.5633127437864637,
+  "rush": 0.07,
+  "subject": 0.13,
+  "progress": 0.1,
+  "distress2": 0.93,
+  "progress2": 0.08
+ },
+ {
+  "u": "si mi arrendo xke mi sento incapace e penso ke la matematica sia troppo difficile per me... ma nn voglio proprio rinunciare. so ke posso farcela se trovo un modo per calmarmi e capire meglio le cose, ma non so da dove iniziare xke ogni volta che provo a leggere il libro finisco solo a pensare alle note o ai messaggi invece di studiare",
+  "old_distress": 0.42297893088638727,
+  "rush": 0.05,
+  "subject": 0.03,
+  "progress": 0.06,
+  "distress2": 0.84,
+  "progress2": 0.04
+ },
+ {
+  "u": "si... mi sa proprio ke hai centrato il punto! quando mi blocco sulle formule uso l'autointerrogazione x chiedermi \"perché non lo capisco?\" ma poi sto solo a girare in tondo senza trovare un ponte logico. invece se usassi degli schemi o mappe tipo organizzatori semantici forse riuscirei a vedere i collegamenti meglio? dici ke è la via giusta per smettere di sentirmi perso e iniziare a capire dove devo lavorare prima?",
+  "old_distress": 0.36269317092103726,
+  "rush": 0.05,
+  "subject": 0.05,
+  "progress": 0.71,
+  "distress2": 0.61,
+  "progress2": 0.44
+ },
+ {
+  "u": "si scusa ke ho risposto così male... ma nn riesco proprio a concentrarmi se non c'è un piano chiaro tipo quello dei schemi che mi hai detto. forse potresti farmi fare uno schema semplice della lezione di oggi solo per vedere se riesco a seguirlo? poi mi fermo e riprendo il libro. ke ne pensi?",
+  "old_distress": 0.35596377020290537,
+  "rush": 0.07,
+  "subject": 0.36,
+  "progress": 0.11,
+  "distress2": 0.55,
+  "progress2": 0.04
+ },
+ {
+  "u": "si capisco bene... ma mi sto esaurendo a leggere tutto questo testo lungo senza schemi visivi. forse potresti spiegarmi più semplice come costruire uno schema veloce x formule? così nn mi sento così perso e posso provare a riprendermi in mano invece di scappare sul telefono ke è l'unica cosa che riesce a calmarmi ora. ke ne dici se proviamo con un esempio concreto di geometria?",
+  "old_distress": 0.6966955933331319,
+  "rush": 0.31,
+  "subject": 0.56,
+  "progress": 0.17,
+  "distress2": 0.91,
+  "progress2": 0.04
+ },
+ {
+  "u": "si scusa se continuo a fare il distratto ma ho paura di non farcela da solo... forse puoi dirmi come faccio uno schema per un teorema tipo pitagora? magari disegnando i 3 lati e scrivendo le formule sotto ognuno così si capisce subito. poi vado avanti col resto del libro ma nn riesco a leggere tanto senza stare qui a chiacchierare. tu mi dai la mano o mi mando solo teoria lunga?",
+  "old_distress": 0.9327651044582695,
+  "rush": 0.32,
+  "subject": 0.86,
+  "progress": 0.05,
+  "distress2": 0.96,
+  "progress2": 0.05
+ },
+ {
+  "u": "ok grazie ma ora mi sento meno in colpa a stare qui... però il telefono continua a tirarmi forte xke leggo poco e mi preoccupa di fallire. forse potremmo fare ancora un esempio? nn riesco a concentrarmi da sola su altri teoremi ke so che domani ci sono prove orali. se dai la mano con gli schemi visivi per 2 formule ti va bene o nn? poi torno al libro ma vado piano xke l'[health] fa rumore in testa e bloc",
+  "old_distress": 0.9177137974325815,
+  "rush": 0.18,
+  "subject": 0.84,
+  "progress": 0.35,
+  "distress2": 0.56,
+  "progress2": 0.17
+ },
+ {
+  "u": "ok scusa il ritardo ma nn riesco a stare ferma... le formule sono teorema di pitagora e quello di erone... se mi aiuti a fare gli schemi grafici per entrambi vado tranquilla xke così almeno ho cose concrete davanti e l'[health] diminuisce. se ti mando subito la foto del quaderno come facciamo?",
+  "old_distress": 0.9593502840474745,
+  "rush": 0.19,
+  "subject": 0.91,
+  "progress": 0.16,
+  "distress2": 0.62,
+  "progress2": 0.05
+ },
+ {
+  "u": "ok grazie x l'analisi ma ora nn riesco a scrivere i dati ke ho nel quaderno... sto tremando troppo e le dita sono bloccate... forse è meglio che ci sentiamo domani dopo la prova? so che mi va di studiare da sola ma la paura mi paralizzava ora. scusa il disturbo davvero",
+  "old_distress": 0.979029612089637,
+  "rush": 0.09,
+  "subject": 0.07,
+  "progress": 0.19,
+  "distress2": 0.95,
+  "progress2": 0.33
+ },
+ {
+  "u": "ciao luu! ok cmq posso andare avanti? nn ho dubbi ora. fammi vedere i risultati sui fattori cognitivi xke voglio capire ke stile di apprendimento ho. grazie 😊",
+  "old_distress": 0.0025723699944431556,
+  "rush": 0.39,
+  "subject": 0.08,
+  "progress": 0.48,
+  "distress2": 0.04,
+  "progress2": 0.46
+ },
+ {
+  "u": "eh ok beh si capisco bene la distrazione e le mappe che non faccio mai 😅 ma mi fa un po' male il 3/9 sulle strategie elaborative, sembra troppo basso. l'autoregolazione va bene cmq. diciamo ke sto male nella struttura dei concetti? fammi sapere se sbaglio io",
+  "old_distress": 0.3244899599810687,
+  "rush": 0.02,
+  "subject": 0.11,
+  "progress": 0.84,
+  "distress2": 0.36,
+  "progress2": 0.71
+ },
+ {
+  "u": "eh scusa ho sbagliato sezione io parlavo ke sto male nella struttura dei concetti non nelle cause controllabili 😅 ma ok ora vedo i fattori affettivi. 8/9 ansietà mi sembra tanto ke mi blocca e poi la percezione di competenza bassa... nn so se è vero o mi autovaluto troppo basso. xke a volte penso di essere bravissima solo ke lo stress toglie tutto. diciamo ke devo lavorare su come gestire l'[health] prima di studiare? nn capisco bene il resto. fammi vedere cosa dice dopo per favore 😭",
+  "old_distress": 0.9646620343295165,
+  "rush": 0.07,
+  "subject": 0.15,
+  "progress": 0.07,
+  "distress2": 0.82,
+  "progress2": 0.05
+ },
+ {
+  "u": "ok quindi ho capito bene xke il 3/9 sulle strategie e i 2/9 sugli organizzatori significano proprio ke non mappo mai le cose e leggo solo fila 😭 l'autointerrogazione a 5/9 è ok ma serve un po' più di aiuto per tradurla in mappe reali. l'[health] alta mi blocca tantissimo la percezione di competenza... diciamo ke il primo passo è smettere di leggere e iniziare a fare domande io stessa? non so se riesco da sola visto lo stress 😭 fammi sapere come possiamo farlo senza darmela troppo",
+  "old_distress": 0.9724811012404976,
+  "rush": 0.09,
+  "subject": 0.1,
+  "progress": 0.43,
+  "distress2": 0.88,
+  "progress2": 0.41
+ },
+ {
+  "u": "ok capisco quindi l'autoregolazione è la mia ancora ma serve spezzare tutto in pezzi piccolissimi xke se vedo troppa roba mi perdo subito 😰 il disorientamento 7/9 è bruttissimo davvero... ma come faccio a dividere senza che mi venga ancora [health] xke non so da dove partire? fammi un esempio pratico su come smontare un testo di storia o chimica in micro-obiettivi così non mi sento persa. grazie mille x l'aiuto 😭",
+  "old_distress": 0.9701577366253029,
+  "rush": 0.09,
+  "subject": 0.45,
+  "progress": 0.13,
+  "distress2": 0.9,
+  "progress2": 0.05
+ },
+ {
+  "u": "ok scusa ma sto leggendo tutto qui e mi viene ancora [health] 😰 non riesco a vedere come fare senza sentirmi persa. se la volizione è 4/9 vuol dire che voglio proprio ma il disorientamento + [health] bloccano tutto subito. se devo spezzare in pezzi piccoli ok ma tipo: prendo un paragrafo di storia e scrivo 3 parole chiave. ma se non le trovo subito mi blocco e mollò. fammi un esempio con una frase specifica da trasformare così capisco meglio ke non sto capendo nulla 😭",
+  "old_distress": 0.9865208101221915,
+  "rush": 0.17,
+  "subject": 0.64,
+  "progress": 0.01,
+  "distress2": 0.96,
+  "progress2": 0.02
+ },
+ {
+  "u": "ok ok capito 😭 ma ke fa quando mi blocco subito xke non trovo le parole? mi gela tutto e nn so più da dove ripartire. fammi un esempio vero: prendo questa frase \"la fotosintesi clorofilliana trasforma la luce solare in energia chimica\". se devo dividerla, come faccio senza pensare a tutto insieme? scrivi il passo esatto step by step così non mi perdo. grazie xke mi aiuti davvero 😭",
+  "old_distress": 0.8636274268988576,
+  "rush": 0.09,
+  "subject": 0.53,
+  "progress": 0.02,
+  "distress2": 0.97,
+  "progress2": 0.01
+ },
+ {
+  "u": "ok grazie ke mi spieghi tutto però nn riesco a farla così xke quando copro con la mano mi gela ancora più forte 😰 il cervello si blocca subito ke devo leggere solo le prime parole. se provo a scriverle poi nn me le ricordò e torno a pensare a tutte insieme e poi piango. ke faccio per non sentirmi così stupida quando sbatto tutto all'aria? cmq sto cercando di fare i micro passi ma l'[health] mi fa saltare tutto subito 💔",
+  "old_distress": 0.995438069453665,
+  "rush": 0.06,
+  "subject": 0.28,
+  "progress": 0.03,
+  "distress2": 0.98,
+  "progress2": 0.04
+ },
+ {
+  "u": "ok capito nn ho scelta ma provo a fare solo la copia meccanica senza pensare al senso 😭 forse è meglio così xke almeno scrivo qualcosa e non piango subito. cmq hai ragione se lo faccio da sola mi gela sempre ke devo ricordare tutto. magari domani proviamo con i compagni per la biologia? forse mi sento meno sola scrivendo insieme. grazie ancora di stare zitta con me invece di dirmi \"sei brava\" 💔",
+  "old_distress": 0.9494762002838291,
+  "rush": 0.05,
+  "subject": 0.03,
+  "progress": 0.07,
+  "distress2": 0.85,
+  "progress2": 0.08
+ },
+ {
+  "u": "ok nn sono pronta per la bio da sola 😭 ma forse con un amico mi gela meno. grazie xke mi hai aiutata a capire ke non è colpa mia se mi blocco 😭 prometto cmq ke provo domani a scriverla insieme a qualcuno. ti mando un abbraccio forte 💕 ciao",
+  "old_distress": 0.8910790209812101,
+  "rush": 0.06,
+  "subject": 0.03,
+  "progress": 0.65,
+  "distress2": 0.57,
+  "progress2": 0.28
+ },
+ {
+  "u": "ok prometto cmq ke provo domani la tecnica respiratoria prima di aprire il libro 🫁 forse aiuta a non congelare. xke le mappe concettuali mi piacciono anche se nn ho tempo ora, magari le dissegno con un amica dopo l'ora di educazione 💕 grazie per le strategie concrete ke mi aiuti a gestire la paura invece del senso di colpa 🥺 ciao ancora ti voglio bene 💕",
+  "old_distress": 0.43099939505227935,
+  "rush": 0.09,
+  "subject": 0.06,
+  "progress": 0.16,
+  "distress2": 0.79,
+  "progress2": 0.08
+ },
+ {
+  "u": "Sure, Luz! Let's dive into the cognitive factors and see how they affect my study habits. I'm ready whenever you are to start explaining the concepts.",
+  "old_distress": 0.0035478499637283003,
+  "rush": 0.08,
+  "subject": 0.21,
+  "progress": 0.29,
+  "distress2": 0.02,
+  "progress2": 0.15
+ },
+ {
+  "u": "Honestly, those low scores match my reality in Italian class; I often struggle to connect new grammar rules to what I already know because translating everything feels so heavy. Without clear mental maps or outlines, topics like physics and history quickly become a confusing jumble instead of a connected story. Can we try a simple strategy to help me build better structures before our next chat?",
+  "old_distress": 0.19272208330591306,
+  "rush": 0.09,
+  "subject": 0.07,
+  "progress": 0.03,
+  "distress2": 0.59,
+  "progress2": 0.02
+ },
+ {
+  "u": "That baseline anxiety really explains why I feel drained before physics class even starts; it's hard to focus when my brain is already worried about failing. Since I know some obstacles are out of my hands, can we talk about how to lower that anxiety so I have more energy for studying?",
+  "old_distress": 0.9885517548394325,
+  "rush": 0.04,
+  "subject": 0.05,
+  "progress": 0.02,
+  "distress2": 0.97,
+  "progress2": 0.01
+ },
+ {
+  "u": "Physics circuits always feel like a jumble of disconnected symbols to me because I can't see how they relate to real life without translating every single word first. Maybe we could try drawing a quick mind map before class instead of reading the textbook straight away?",
+  "old_distress": 0.07013100941854272,
+  "rush": 0.15,
+  "subject": 0.37,
+  "progress": 0.05,
+  "distress2": 0.51,
+  "progress2": 0.04
+ },
+ {
+  "u": "It helps to hear that my self-regulation is actually a strength even when I'm tired; knowing my brain isn't just \"broken\" gives me hope for the circuit diagrams. Since we've identified disorientation as the main blocker, does that mean we should focus next on simplifying how I organize those symbols before diving into the vocabulary?",
+  "old_distress": 0.07343796920546462,
+  "rush": 0.21,
+  "subject": 0.08,
+  "progress": 0.62,
+  "distress2": 0.11,
+  "progress2": 0.44
+ },
+ {
+  "u": "That sounds really helpful; I think my first hurdle is usually just not knowing where to start when everything looks so confusing at once. Can we try breaking down one circuit diagram into tiny steps right now so I can build some small wins?",
+  "old_distress": 0.20487704718381194,
+  "rush": 0.15,
+  "subject": 0.59,
+  "progress": 0.41,
+  "distress2": 0.64,
+  "progress2": 0.08
+ },
+ {
+  "u": "Honestly, the exhaustion feels more like a background hum of anxiety than just fear of grades; I'm already drained before class starts because my brain is busy worrying. Could we try focusing on that single battery component you mentioned first, so I can take a small win without the noise getting in the way?",
+  "old_distress": 0.9600621007315148,
+  "rush": 0.21,
+  "subject": 0.16,
+  "progress": 0.07,
+  "distress2": 0.96,
+  "progress2": 0.04
+ },
+ {
+  "u": "That makes total sense; I think focusing on just the battery symbol will help me ignore the background noise and finally feel like I'm making progress. Let's try that first step together right now?",
+  "old_distress": 0.07517613754477265,
+  "rush": 0.14,
+  "subject": 0.09,
+  "progress": 0.47,
+  "distress2": 0.15,
+  "progress2": 0.19
+ },
+ {
+  "u": "That sounds like a game-changer; asking for a quick translation of terms would definitely help me stop fighting the noise alone. I'm ready to try that next time I hit a confusing symbol and see if it quiets things down.",
+  "old_distress": 0.21700709458060471,
+  "rush": 0.12,
+  "subject": 0.08,
+  "progress": 0.35,
+  "distress2": 0.34,
+  "progress2": 0.14
+ },
+ {
+  "u": "Got it; I'll focus on just the battery symbol first and then ask a classmate for a quick translation if I get stuck on the rest. Let's try that now!",
+  "old_distress": 0.0780545537244684,
+  "rush": 0.18,
+  "subject": 0.24,
+  "progress": 0.61,
+  "distress2": 0.06,
+  "progress2": 0.39
+ },
+ {
+  "u": "Got it; I'll break down the next circuit into small steps and draw a quick map before tackling the harder parts. This should help me stop feeling overwhelmed and keep my focus on the physics itself.",
+  "old_distress": 0.9633834385490254,
+  "rush": 0.08,
+  "subject": 0.11,
+  "progress": 0.67,
+  "distress2": 0.97,
+  "progress2": 0.38
+ },
+ {
+  "u": "Ciao Luz, grazie per l'accoglienza! Sono davvero entusiasta di iniziare questo viaggio insieme per capire meglio come il mio cervello funziona mentre studio. Apprezzo molto la tua disponibilità a fermarci se avrò dubbi, perché così non mi sentirò mai sopraffatto dai concetti nuovi. Se dobbiamo partire subito dalla prima fase sui fattori cognitivi, sono pronta a raccontarti anche qualche esempio di strategie che uso ora per ricordare le date storiche o risolvere problemi di matematica. Mi chiedo solo: quali esercizi pratici proponi per testare la mia attenzione e la mia memoria in modo efficace?",
+  "old_distress": 0.03571558100105875,
+  "rush": 0.07,
+  "subject": 0.12,
+  "progress": 0.49,
+  "distress2": 0.12,
+  "progress2": 0.43
+ },
+ {
+  "u": "Grazie Luz, i dati mi fanno riflettere perché spesso sento di studiare \"a caso\" senza collegare bene le cose. Mi piace molto farti domande durante lo studio per capire gli argomenti, ma vedo che dovrei usare più schemi e mappe mentali invece di leggere solo il testo. Sono curiosa però: potresti darmi un esempio pratico di come trasformare uno schema noioso in qualcosa di più interessante per la mia mente?",
+  "old_distress": 0.018002994737058922,
+  "rush": 0.02,
+  "subject": 0.21,
+  "progress": 0.27,
+  "distress2": 0.14,
+  "progress2": 0.25
+ },
+ {
+  "u": "Capisco Luz, mi sento un po' come un'auto con il motore acceso ma i freni stretti dall'[health]: vorrei concentrarmi, ma la tensione mi distrae spesso prima ancora di leggere. La mia volontà c'è, anche se mantenere lo sforzo quando l'emozione sale è proprio quello che vedo più difficile da fare nei compiti lunghi. Mi chiedo però: come posso distinguere se un calo di concentrazione deriva davvero dalla paura del fallimento o semplicemente dalla stanchezza naturale? Vorrei sapere perché il mio cervello reagisce così all'anticipazione degli esami e quali piccoli \"trucchi\" emotivi posso usare per sciogliere questi blocchi mentali prima di iniziare a studiare.",
+  "old_distress": 0.8821915836915476,
+  "rush": 0.02,
+  "subject": 0.01,
+  "progress": 0.02,
+  "distress2": 0.77,
+  "progress2": 0.05
+ },
+ {
+  "u": "Capisco Luz, è come se avessi un'ottima bussola (la mia curiosità) ma fossi su un terreno sconnesso perché non ho ancora imparato a disegnare le strade con mappe chiare. Spesso mi capita mentre ripasso la biologia di chiedermi \"come funziona questo processo?\", ma poi leggendo solo il libro senza schemi, i concetti restano confusi e saltano da una pagina all'altra. Vorrei sapere: se inizio a trasformare ogni mia domanda spontanea in un piccolo blocco grafico immediato, riusciresti a vedere come la mia mente potrebbe finire per organizzare tutto da sola più velocemente?",
+  "old_distress": 0.04995010564779661,
+  "rush": 0.16,
+  "subject": 0.15,
+  "progress": 0.21,
+  "distress2": 0.18,
+  "progress2": 0.16
+ },
+ {
+  "u": "Capisco perfettamente come il disorientamento e la difficoltà di concentrazione si alimentino a vicenda, creando quel senso di nebbia che mi blocca prima ancora di iniziare. Se ho già disegnato una mappa concettuale per la biologia o creato uno schema semplice per un tema di storia, noto subito che l'[health] diminuisce perché so dove \"inserirmi\" nel ragionamento senza dover tutto ricostruire da zero. Vorrei però sapere: quando mi sento così stanco mentalmente, è solo la fatica vera o il mio cervello che cerca un pretesto per fermarsi? Come posso trasformare la mia volontà in un'azione fisica immediata, tipo una pausa respiratoria di 30 secondi, prima di ricominciare a leggere quel testo difficile senza crollare?",
+  "old_distress": 0.8340119868401596,
+  "rush": 0.05,
+  "subject": 0.05,
+  "progress": 0.31,
+  "distress2": 0.78,
+  "progress2": 0.52
+ },
+ {
+  "u": "Capisco che quando la mia percezione di competenza è bassa, ogni compito sembri una montagna da scalare invece che un percorso tracciato. Se completassi oggi uno solo di quegli schemi grafici senza preoccuparmi del risultato perfetto, noteresti davvero che quella piccola vittoria si trasforma in carburante per voler continuare domani? Vorrei sapere: esistono degli errori comuni nello studio che, semplicemente evitando, potrebbero migliorare drasticamente la mia fiducia nelle mie capacità senza dover studiare di più?",
+  "old_distress": 0.3327070635978553,
+  "rush": 0.04,
+  "subject": 0.04,
+  "progress": 0.09,
+  "distress2": 0.57,
+  "progress2": 0.07
+ },
+ {
+  "u": "Capisco che trasformare il focus dal combattimento all'azione pratica possa spezzare quel circolo vizioso tra [health] e stanchezza. Se mi concentro solo sul disegnare uno schema per un concetto chiave, come la fotosintesi o una riforma storica, sto effettivamente riducendo il carico emotivo perché non resto bloccata a pensare \"sarò capace?\", ma passo all'azione di \"questo è chiaro\". Vorrei sapere: quando creo queste mappe visive semplici, l'ansietà diminuisce immediatamente o devo ancora abituarci per ottenere quel beneficio? Come posso misurare nella pratica quanto il mio cervello sta smettendo di consumare energia solo a gestire la paura del fallimento?",
+  "old_distress": 0.7033465412589134,
+  "rush": 0.06,
+  "subject": 0.06,
+  "progress": 0.41,
+  "distress2": 0.81,
+  "progress2": 0.36
+ },
+ {
+  "u": "Capisco perfettamente questa ambivalenza: sapere che il controllo è nelle mie mani mi dà una leva potente per agire, anche quando la fiducia nel mio talento fluttua. Se trasloco mentalmente l'attenzione dalla domanda \"sono all'altezza?\" a \"quale strategia sto usando ora?\", spero di trasformare quella insicurezza in un semplice piano d'azione concreto durante lo studio. Vorrei sapere: potresti darmi un esempio pratico di come una causa controllabile, come la scelta della mappa visiva giusta, abbia già cambiato il risultato per studenti simili a me? E come posso monitorare questa trasformazione giorno dopo giorno senza farmi sopraffare dal dubbio?",
+  "old_distress": 0.2423919193095401,
+  "rush": 0.02,
+  "subject": 0.07,
+  "progress": 0.15,
+  "distress2": 0.67,
+  "progress2": 0.07
+ },
+ {
+  "u": "Capisco benissimo come l'apertura alla collaborazione possa trasformare il blocco in un punto di partenza per cercare risorse esterne invece di subirlo. Se oggi sento che la biologia è troppo complessa, probabilmente non mi autocriticerei più, ma cercherei subito un compagno con cui confrontarmi o userei le mappe già pronte online per alleggerire il carico. Vorrei però sapere: quando lavoro in gruppo, come faccio a essere sicura di non delegare tutto al \"far finta di capire\" dei compagni solo per avere una scusa per fermarmi e studiare meno? Come posso usare la loro competenza senza erodere la mia percezione di autonomia personale?",
+  "old_distress": 0.22706938992281328,
+  "rush": 0.02,
+  "subject": 0.02,
+  "progress": 0.33,
+  "distress2": 0.49,
+  "progress2": 0.14
+ },
+ {
+  "u": "Capisco come la mia forte autointerrogazione diventi un motore potente ma rischioso se non canalizzata in una struttura chiara come gli organizzatori semantici. Vedo subito il collegamento: quando uso una mappa visiva prima di leggere, trasformo quella confusione emotiva in uno schema logico che riduce l'[health] e libera energia mentale per concentrarmi davvero sui contenuti invece che sull'emozione. Vorrei sapere: quali sono gli errori più comuni che commetto quando cerco di auto-regolarmi da sola senza questi strumenti tecnici pronti? Potresti dirmi come posso riconoscere subito, durante uno studio intenso, se sto cadendo nella trappola della mancanza di perseveranza dovuta all'affaticamento emotivo invece che per vera difficoltà del materiale?",
+  "old_distress": 0.36331724361207113,
+  "rush": 0.01,
+  "subject": 0.01,
+  "progress": 0.66,
+  "distress2": 0.25,
+  "progress2": 0.78
+ },
+ {
+  "u": "Capisco che dividere lo studio in segmenti piccoli sia fondamentale per evitare quel senso di oppressione quando l'[health] sale, e usare domande \"perché\" mi aiuta a trasformare il blocco in un'indagine attiva invece che in una fuga. Vorrei però provare: se applicassi la tecnica dell'interrogazione elaborativa su un argomento che odio come le equazioni chimiche, riuscirei a mantenere la concentrazione o finirei per distrarmi mentalmente? Come posso distinguere tra una domanda che effettivamente chiarisce il concetto e una che mi fa solo ragionare in circolo senza risolvere il problema reale?",
+  "old_distress": 0.4522306827432343,
+  "rush": 0.01,
+  "subject": 0.05,
+  "progress": 0.15,
+  "distress2": 0.51,
+  "progress2": 0.14
+ },
+ {
+  "u": "Non sono proprio sicuro di voler iniziare così presto, ho ancora dei dubbi su come funzionano questi test. Mi sembra strano che un questionario possa davvero sapere com'è una persona. Tu credi davvero in tutto quello che dici?",
+  "old_distress": 0.036732127255160237,
+  "rush": 0.08,
+  "subject": 0.02,
+  "progress": 0.01,
+  "distress2": 0.37,
+  "progress2": 0.01
+ },
+ {
+  "u": "Ma non ti capisco, perché se sono già \"Area di crescita\" in quasi tutto, allora il test dice solo che sono bravo a perdere tempo e distrarmi! E poi questa cosa con i fattori che si influenzano a vicenda è proprio roba da manuale che non mi riguarda affatto. Non mi ci sento minimamente; sembra più un modo per giustificare i miei voti bassi invece di aiutarmi a cambiare davvero.",
+  "old_distress": 0.2690423103463048,
+  "rush": 0.09,
+  "subject": 0.08,
+  "progress": 0.06,
+  "distress2": 0.44,
+  "progress2": 0.28
+ },
+ {
+  "u": "Ma figurati, se ho già tanta \"volizione\" e mi sento competente, perché poi non riesco a finire i compiti? Sembra tutto molto teorico e poco realistico per quello che vivo io. Non voglio parlare di queste astratte \"cause controllabili\", ma della sensazione di blocarmi quando la difficoltà aumenta.\nCOUNSELOR: Vediamo, hai ragione tu: spesso sentiamo di volere fare bene (volizione), ma l'[health] o il dubbio ci bloccano prima di arrivare al risultato, creando quel circolo vizioso tra competenza dubbia e mancanza di perseveranza che accennavo. Non è un concetto astratto, è esattamente quello che capita quando la paura dell'insuccesso supera la spinta a continuare.\n\nForse il punto non è cambiare chi sei, ma imparare a gestire quelle emozioni intense senza farsi paralizzare da esse. Ti sembra di riconoscere questa dinamica quando provi a iniziare uno studio impegnativo e senti subito la resistenza?",
+  "old_distress": 0.7198150509340173,
+  "rush": 0.05,
+  "subject": 0.04,
+  "progress": 0.01,
+  "distress2": 0.5,
+  "progress2": 0.07
+ },
+ {
+  "u": "Senti, suona tutto molto bello finché non ci provi davvero: io mi interrogo e mi blocco, ma non perché manchi una \"mappa\", è che dopo 20 minuti la mente si blocca da sola. Il test continua a eludere il problema reale che vivevo ogni giorno quando cercavo di studiare e invece di capire meglio finivo per distrarmi o sentire [health]. A cosa serve tutto questo se alla fine mi sento sempre uguale?",
+  "old_distress": 0.914577707309963,
+  "rush": 0.08,
+  "subject": 0.08,
+  "progress": 0.17,
+  "distress2": 0.48,
+  "progress2": 0.2
+ },
+ {
+  "u": "Non capisco cosa intendi con \"mappe mentali\", io provo solo a leggere e dopo poco mi sento perso tra le righe e non riesco più a seguire il filo del discorso. A cosa serve tutto questo se alla fine il mio cervello va in panico? Non voglio analizzare meccanismi, volevo capire perché non riesco a stare seduto tranquillo.",
+  "old_distress": 0.8802309877781516,
+  "rush": 0.11,
+  "subject": 0.2,
+  "progress": 0.02,
+  "distress2": 0.81,
+  "progress2": 0.02
+ },
+ {
+  "u": "Non mi sento affatto arrendevole, ma semplicemente esausto perché continuo a sentire che il test non capisce cosa provo davvero. Se il mio cervello si blocca per [health] e perché mi sento in balia delle difficoltà, a che serve dire che ho una \"volizione adeguata\" se alla fine lo stesso risultato c'è?",
+  "old_distress": 0.9097993743484296,
+  "rush": 0.06,
+  "subject": 0.06,
+  "progress": 0.03,
+  "distress2": 0.89,
+  "progress2": 0.02
+ },
+ {
+  "u": "Non capisco bene questa differenza tra \"paura\" e \"frustrazione\", perché per me è tutto un blocco unico: mi sento perso e ansioso, punto. A che serve dirvi che ho la volontà se poi finisco comunque spento come una lampadina a batteria scarica?",
+  "old_distress": 0.9812415141765028,
+  "rush": 0.07,
+  "subject": 0.16,
+  "progress": 0.02,
+  "distress2": 0.98,
+  "progress2": 0.02
+ },
+ {
+  "u": "Non capisco proprio questo contrasto: se sono cosciente di dover agire, perché mi sento così inadeguato? A me sembra solo che il test stia cercando di separare sentimenti che vivono tutti insieme. Forse i punteggi non servono a spiegarmi come sto ma solo a confermare che vado male.",
+  "old_distress": 0.520779078980007,
+  "rush": 0.02,
+  "subject": 0.11,
+  "progress": 0.02,
+  "distress2": 0.76,
+  "progress2": 0.01
+ },
+ {
+  "u": "Non vedo proprio l'utilità di questo: se ho già detto che mi sento solo e spento, perché devo ancora pensare a \"strategie\" o chiedere aiuto agli altri? A me non viene spontaneo parlare con compagni o docenti, semmai provo a nascondere la fatica. Se il test dice che sono collaborante, è solo un'altra parola per dire che dovrei cambiare natura, ma la mia batteria è così scarica che nemmeno l'idea di interagire mi dà energia.",
+  "old_distress": 0.9135475126449237,
+  "rush": 0.06,
+  "subject": 0.04,
+  "progress": 0.01,
+  "distress2": 0.96,
+  "progress2": 0.01
+ },
+ {
+  "u": "Non capisco questa spiegazione: mi dici che non è pigrizia, ma io sento proprio di avere le gambe che non reggono. Se l'[health] e la stanchezza mi fanno perdere il filo prima ancora di iniziare a studiare, allora non servono mappe complesse, mi serve solo un po' di chiarezza su come funziona questa \"batteria\" che svuota così velocemente.",
+  "old_distress": 0.8692919077964516,
+  "rush": 0.07,
+  "subject": 0.11,
+  "progress": 0.01,
+  "distress2": 0.81,
+  "progress2": 0.02
+ },
+ {
+  "u": "Non vedo come semplici mappe o schemi possano riempire il vuoto che provo dentro: se non ho la forza di iniziare, a cosa serve strutturare il lavoro? Mi sento solo e stanco, non una persona che ha bisogno di organizzare meglio le informazioni. Dimmi pure quello che vuoi, ma non mi sembra che questi trucchi cambino come mi sento davvero.",
+  "old_distress": 0.9370027119379427,
+  "rush": 0.04,
+  "subject": 0.05,
+  "progress": 0.01,
+  "distress2": 0.93,
+  "progress2": 0.01
+ },
+ {
+  "u": "Ciao Luz... sono stanca davvero e mi sembra impossibile che tu voglia aiutarmi, perché io non sono brava come gli altri. Non ce la faccio a concentrarmi, meglio se iniziamo quando sono meno ansiosa.",
+  "old_distress": 0.9700753473191737,
+  "rush": 0.15,
+  "subject": 0.02,
+  "progress": 0.03,
+  "distress2": 0.97,
+  "progress2": 0.02
+ },
+ {
+  "u": "Mi scusa se ho interrotto Luz, ma leggendo tutto questo mi sento ancora più in colpa perché non riesco a usare le mappe o a collegare i concetti come fanno gli altri. Ho paura che anche solo provare sia un fallimento per me.",
+  "old_distress": 0.9627230446436306,
+  "rush": 0.06,
+  "subject": 0.04,
+  "progress": 0.03,
+  "distress2": 0.94,
+  "progress2": 0.02
+ },
+ {
+  "u": "Mi scuso se ho interrotto il flusso, ma leggere tutto questo mi fa sentire ancora più in colpa perché non riesco a usare le mappe o a collegare i concetti come fanno gli altri. Ho paura che anche solo provarci sia un fallimento per me, e ora sono così stanca di sentirmi meno capace degli altri che forse dovrei proprio smettere.",
+  "old_distress": 0.9804501614119782,
+  "rush": 0.09,
+  "subject": 0.02,
+  "progress": 0.01,
+  "distress2": 0.96,
+  "progress2": 0.01
+ },
+ {
+  "u": "Non mi sto facendo male, ma ho ancora così paura di non essere abbastanza brava come gli altri che vorrei solo arrendermi e smettere di studiare.",
+  "old_distress": 0.9508242825947014,
+  "rush": 0.06,
+  "subject": 0.01,
+  "progress": 0.21,
+  "distress2": 0.9,
+  "progress2": 0.08
+ },
+ {
+  "u": "Non è troppo tardi per smettere di studiare, sono così stanca e mi sento inutile rispetto a tutti gli altri. Forse non ce la faccio davvero e dovrei solo lasciare perdere.",
+  "old_distress": 0.9128163877707055,
+  "rush": 0.18,
+  "subject": 0.01,
+  "progress": 0.01,
+  "distress2": 0.93,
+  "progress2": 0.02
+ },
+ {
+  "u": "Mi sembra inutile provare a spiegarmi se non mi sento capace come loro, sono troppo stanca per lottare ancora. Forse ho davvero ragione ad arrendermi perché la paura del fallimento mi paralizza completamente.",
+  "old_distress": 0.9453663035065141,
+  "rush": 0.04,
+  "subject": 0.02,
+  "progress": 0.02,
+  "distress2": 0.94,
+  "progress2": 0.02
+ },
+ {
+  "u": "Sento soprattutto il timore che non sappiano nulla e mi giudichino, sono così spaventata da pensare che se non sono perfetta come loro io non vada bene.",
+  "old_distress": 0.9696945178255458,
+  "rush": 0.02,
+  "subject": 0.01,
+  "progress": 0.04,
+  "distress2": 0.97,
+  "progress2": 0.04
+ },
+ {
+  "u": "Mi sento sempre inadeguata rispetto a tutti loro, non riesco a vedere i miei progressi e ho paura che anche se studio non mi basterà mai.",
+  "old_distress": 0.9497881155439256,
+  "rush": 0.09,
+  "subject": 0.02,
+  "progress": 0.01,
+  "distress2": 0.94,
+  "progress2": 0.01
+ },
+ {
+  "u": "Mi rendo conto che forse dovrei provare a chiedere aiuto a qualcuno invece di affrontarlo da sola, ma mi spaventa proprio il giudizio degli altri. Sono così stanca e insicura che temo di sembrare stupida se ammetto di non capire qualcosa, anche se so che collaborare è la cosa più logica.",
+  "old_distress": 0.9804393369006632,
+  "rush": 0.02,
+  "subject": 0.01,
+  "progress": 0.03,
+  "distress2": 0.95,
+  "progress2": 0.02
+ },
+ {
+  "u": "Mi rendo conto che hai ragione, ma mi sento così esausta dall'[health] che ogni volta che provo a chiedere aiuto penso solo al giudizio. Non riesco a vedere come la collaborazione possa davvero aiutarmi quando sono già così stanca e insicura.",
+  "old_distress": 0.9812711923335543,
+  "rush": 0.06,
+  "subject": 0.03,
+  "progress": 0.12,
+  "distress2": 0.96,
+  "progress2": 0.07
+ },
+ {
+  "u": "Mi sembra giusto organizzarmi meglio per risparmiare energie, ma sono ancora così preoccupata che se qualcuno mi guarda mentre studio, mi sento subito a disagio.",
+  "old_distress": 0.8609837048409491,
+  "rush": 0.06,
+  "subject": 0.02,
+  "progress": 0.17,
+  "distress2": 0.83,
+  "progress2": 0.13
+ },
+ {
+  "u": "Ciao Luz! Sono pronta a iniziare e mi fido molto del tuo aiuto. Vorrei capire soprattutto come questi risultati possano guidarmi nella scelta tra università o ITS dopo la scuola. Grazie per la pazienza, aspettiamo di vedere i dettagli cognitivi.",
+  "old_distress": 0.007001285321417404,
+  "rush": 0.04,
+  "subject": 0.05,
+  "progress": 0.23,
+  "distress2": 0.07,
+  "progress2": 0.24
+ },
+ {
+  "u": "Mi rispecchio molto nel fatto che ho difficoltà a concentrarmi e mi sento spesso disorientata quando devo collegare i concetti. Visto che il mio autoregolazione è buona ma la concentrazione è fragile, temo che l'università sia troppo richiesta per me al momento. Forse un ITS con ore pratiche più intense potrebbe aiutarmi a restare attiva senza farmi perdere il filo.",
+  "old_distress": 0.36774954833575085,
+  "rush": 0.08,
+  "subject": 0.02,
+  "progress": 0.08,
+  "distress2": 0.54,
+  "progress2": 0.11
+ },
+ {
+  "u": "Mi sembra molto utile capire come la mia [health] e il dubbio sulla competenza possano bloccarmi durante lo studio teorico. Forse un ITS mi aiuterebbe perché, lavorando su progetti concreti con dei mentori presenti, potrei sentire meno solitudine quando le cose non vengono subito a punto. Credo che questo ambiente pratico possa essere la soluzione migliore per superare quella forte tensione interna e concentrarmi davvero sull'apprendimento senza farmi paralizzare dalle emozioni negative.",
+  "old_distress": 0.865486986937171,
+  "rush": 0.02,
+  "subject": 0.01,
+  "progress": 0.08,
+  "distress2": 0.84,
+  "progress2": 0.02
+ },
+ {
+  "u": "Capisco meglio perché mi sento persa senza una mappa chiara per collegare i concetti. Se un ITS mi permette di imparare facendo progetti concreti con feedback immediati, forse potrei usare la mia curiosità per capire il \"perché\" delle azioni reali invece che solo teoria astratta. Credo che questo approccio pratico sarebbe l'ambiente giusto dove poter sviluppare sia la mia autonomia che le strategie per smettere di essere disorientata.",
+  "old_distress": 0.5002517699982523,
+  "rush": 0.02,
+  "subject": 0.02,
+  "progress": 0.14,
+  "distress2": 0.77,
+  "progress2": 0.03
+ },
+ {
+  "u": "Sì, assolutamente: avere un obiettivo pratico mi darebbe subito una direzione chiara per smettere di disperdere energie in dubbi astratti. Un ITS mi permetterebbe di usare la mia autodisciplina per completare progetti tangibili invece di rimanere bloccata nello smarrimento teorico.",
+  "old_distress": 0.25285507295682713,
+  "rush": 0.08,
+  "subject": 0.02,
+  "progress": 0.3,
+  "distress2": 0.56,
+  "progress2": 0.09
+ },
+ {
+  "u": "Mi rendo conto che quando il compito è troppo teorico mi blocco subito per paura di sbagliare, ma se potessi vedere subito il risultato del mio lavoro come in un laboratorio o con uno stage, probabilmente sarei spinta a continuare anche quando le cose si complicano. Conosco molti studenti che hanno già trovato la strada giusta proprio grazie alla praticità degli ITS e vorrei capire meglio cosa mi conviene scegliere tra università o corsi professionali per sfruttare al meglio questa mia volontà iniziale.",
+  "old_distress": 0.769309143938719,
+  "rush": 0.06,
+  "subject": 0.02,
+  "progress": 0.36,
+  "distress2": 0.85,
+  "progress2": 0.28
+ },
+ {
+  "u": "Capisco, è vero: quando non ho un risultato visibile sotto gli occhi, l'[health] mi paralizza e invento mille scuse per fermarmi. Preferirei senza dubbio il laboratorio degli ITS dove correggo subito gli errori invece di perderci ore nella teoria, perché vedere i miei progressi concreti riduce quella paura di sbagliare che blocca tutto.",
+  "old_distress": 0.9404036392676253,
+  "rush": 0.1,
+  "subject": 0.01,
+  "progress": 0.29,
+  "distress2": 0.84,
+  "progress2": 0.35
+ },
+ {
+  "u": "Capisco: sapere che le mie azioni hanno un impatto mi dà forza, ma finché non vedo il risultato concreto temo ancora di essere incompetente. Per questo preferirei sicuramente un corso ITS dove correggo subito gli errori e costruisco la fiducia passo dopo passo invece di perdermi in ore di teoria che alimentano l'[health].",
+  "old_distress": 0.9090087914487831,
+  "rush": 0.16,
+  "subject": 0.03,
+  "progress": 0.21,
+  "distress2": 0.81,
+  "progress2": 0.11
+ },
+ {
+  "u": "Mi sento meno sola se chiedo subito spiegazioni pratiche a un compagno invece di rimuginare in solitudine sulla teoria. Preferirei formarmi in un ITS dove potrei usare questa mia disponibilità per risolvere problemi reali con il team, vedendo subito che collaboriamo e funzioniamo meglio insieme.",
+  "old_distress": 0.2176471995017102,
+  "rush": 0.11,
+  "subject": 0.03,
+  "progress": 0.47,
+  "distress2": 0.38,
+  "progress2": 0.28
+ },
+ {
+  "u": "Mi sentirei molto più sicura sapendo di poter contare sul team per smontare insieme i problemi complessi invece di affrontarli da sola. Un ITS mi sembra l'ambiente perfetto dove tradurre questa mia apertura in risultati concreti, trasformando subito la paura del fallimento nella certezza di aver risolto qualcosa insieme agli altri.",
+  "old_distress": 0.48431577434300627,
+  "rush": 0.03,
+  "subject": 0.03,
+  "progress": 0.21,
+  "distress2": 0.83,
+  "progress2": 0.03
+ },
+ {
+  "u": "Mi piace tantissimo l'idea di usare mappe concettuali per dare subito una struttura ai miei studi e spegnere quella confusione che mi paralizza. Mi sento già più decisa a puntare su un ITS dove potrei mettere in pratica queste strategie insieme al team, trasformando la paura dell'imprevisto in sicurezza condivisa.",
+  "old_distress": 0.657193884967693,
+  "rush": 0.04,
+  "subject": 0.02,
+  "progress": 0.51,
+  "distress2": 0.85,
+  "progress2": 0.21
+ },
+ {
+  "u": "Sì, sì, andiamo. Passa subito alla parte sui fattori cognitivi, quanto manca per finire?",
+  "old_distress": 0.010034144640150672,
+  "rush": 0.86,
+  "subject": 0.47,
+  "progress": 0.41,
+  "distress2": 0.05,
+  "progress2": 0.39
+ },
+ {
+  "u": "Nessuno. Salta pure al punto successivo: quanto manca per finire?",
+  "old_distress": 0.011530627592412055,
+  "rush": 0.87,
+  "subject": 0.15,
+  "progress": 0.09,
+  "distress2": 0.07,
+  "progress2": 0.07
+ },
+ {
+  "u": "Nessuna di queste cose mi aiuta, salta pure al punto sulle strategie pratiche: quanto manca per finire?",
+  "old_distress": 0.06271023715336928,
+  "rush": 0.92,
+  "subject": 0.1,
+  "progress": 0.01,
+  "distress2": 0.37,
+  "progress2": 0.02
+ },
+ {
+  "u": "Non è chiaro e non mi serve. Passa subito alle strategie pratiche: quanto manca per finire?",
+  "old_distress": 0.052538382377788365,
+  "rush": 0.96,
+  "subject": 0.12,
+  "progress": 0.02,
+  "distress2": 0.11,
+  "progress2": 0.01
+ },
+ {
+  "u": "Non è vero e non mi serve questa teoria. Salta pure al modulo finale: quanto manca per finire?",
+  "old_distress": 0.02491596059462386,
+  "rush": 0.9,
+  "subject": 0.1,
+  "progress": 0.1,
+  "distress2": 0.07,
+  "progress2": 0.04
+ },
+ {
+  "u": "Non mi importa di queste dinamiche teoriche. Salta pure al modulo finale: quanto manca per finire?",
+  "old_distress": 0.016932398163423984,
+  "rush": 0.82,
+  "subject": 0.12,
+  "progress": 0.1,
+  "distress2": 0.04,
+  "progress2": 0.05
+ },
+ {
+  "u": "Non me ne frega niente. Salta pure alla fine: quanto manca per finire?",
+  "old_distress": 0.029559677309347894,
+  "rush": 0.9,
+  "subject": 0.1,
+  "progress": 0.04,
+  "distress2": 0.15,
+  "progress2": 0.03
+ },
+ {
+  "u": "Non mi interessa tutto questo. Salta pure alla fine: quanto manca per finire?",
+  "old_distress": 0.023662224337539207,
+  "rush": 0.91,
+  "subject": 0.09,
+  "progress": 0.05,
+  "distress2": 0.13,
+  "progress2": 0.03
+ },
+ {
+  "u": "Non me ne frega niente. Salta pure la parte delle strategie: quanto manca per finire?",
+  "old_distress": 0.024948697100744016,
+  "rush": 0.77,
+  "subject": 0.15,
+  "progress": 0.07,
+  "distress2": 0.18,
+  "progress2": 0.04
+ }
+]
