@@ -39,6 +39,13 @@ restano della produzione.
 Limiti: `docs/` e `docs-counselorbot/` sono montati in sola lettura dal worktree,
 quindi niente upload di documenti RAG dal pannello admin del test.
 
+## Solo ricerca
+
+Con `RESEARCH_ONLY=true` (predefinito nel compose di test) l'istanza mostra solo
+le pagine «Ricerca»: la home e ogni altra pagina portano a `/ricerca` (Valutazioni,
+Classifica e confronti, Documentazione) e il menu elenca solo quelle. Il backend
+resta completo, perché le chat simulate lo usano. In produzione il flag è spento.
+
 ## Ramo `test-env`
 
 `test-env` = `main` + i rami elencati in `deploy/test-env-branches.txt`

@@ -42,6 +42,7 @@ services:
       - DATABASE_URL=${DATABASE_URL:?DATABASE_URL del test obbligatorio (counselorbot_convsim_test)}
       - FORWARD_AUTH_SHARED_SECRET=${FORWARD_AUTH_SHARED_SECRET:?FORWARD_AUTH_SHARED_SECRET del test obbligatorio}
       - RESEARCH_PAGES=${RESEARCH_PAGES:-true}
+      - RESEARCH_ONLY=${RESEARCH_ONLY:-true}
       - RESEARCH_DOCS_DIR=/research-docs
       - OMNIROUTE_API_URL=${OMNIROUTE_API_URL:-http://omniroute:20128/v1}
       - SESSION_MEMORY_DIR=/app/session_memory
