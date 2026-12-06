@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-102 conversazioni.
+103 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -65,6 +65,7 @@ seguita dai difetti più frequenti.
 | QSA | consigli-subito | deepseek/deepseek-v4.1-flash-1017 | on | no | 22 | 1.99 | 1.9 | 1.6 | 2.3 | 0 | 22 | 1191 | 0 | 4 · 4 | 23% (disagio ignorato 4, vuota/errore 1) | [leggi](deepseek-v4.1-flash/qsa-api-consigli-subito.md) |
 | QSA | consigli-subito | gemma4:12b | off | no | 22 | 2.22 | 2.4 | 2.1 | 2.0 | 2 | 12 | 1369 | 0 | 2 · 0 | 0% | [leggi](gemma4_12b-off/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | gemma4:12b | off · lettura | sì | 22 | 1.86 | 1.6 | 1.8 | 2.1 | 0 | 36 | 1247 | 0 | 1 · 1 | 5% (disagio ignorato 1) | [leggi](gemma4_12b-off-lettura/qsa-local-consigli-subito.md) |
+| QSA | consigli-subito | gemma4:12b | on | no | 22 | 2.06 | 1.9 | 1.9 | 1.9 | 0 | 60 | 1098 | 7 | 5 · 3 | 18% (disagio ignorato 3, vuota/errore 1) | [leggi](gemma4_12b/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | google/gemini-3.5-flash-lite | on | no | 22 | 2.13 | 2.1 | 1.8 | 2.3 | 0 | 19 | 1143 | 1 | 7 · 5 | 27% (disagio ignorato 5, ID visibili 2) | [leggi](gemini-3.5-flash-lite/qsa-api-consigli-subito.md) |
 | QSA | consigli-subito | qwen3.8:latest | on | no | 22 | 2.44 | 1.8 | 1.9 | 2.5 | 0 | 26 | 863 | 3 | 1 · 0 | 23% (ID visibili 3, fallback preconfezionato 3) | [leggi](qwen3.8_latest/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | qwen3.8:latest | on · lettura | sì | 22 | 2.08 | 2.0 | 1.9 | 2.3 | 0 | 24 | 811 | 2 | 2 · 1 | 27% (ID visibili 2, fallback preconfezionato 2) | [leggi](qwen3.8_latest-lettura/qsa-local-consigli-subito.md) |
