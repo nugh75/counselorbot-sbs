@@ -188,6 +188,7 @@ Misure della Classifica (dettaglio e motivazioni nella griglia, «Come si legge�
 - **confronti vinti**: quota dei confronti a coppie vinti (vinti / confronti fatti), per dimensione e in media;
 - **vinti contando le rotte**: una prima risposta del passo rotta perde contro una integra, due rotte pareggiano;
 - **forza** (Bradley-Terry): probabilità di battere un modello medio, stimata tenendo conto di quali avversari ogni modello ha affrontato; ordina la classifica;
+- **assoluto** (0-100): media della griglia su tutte le risposte del modello, una risposta rotta vale 0; non dipende dagli altri modelli, ordina la «Classifica assoluta»;
 - **intervalli al 95%**: Wilson per le quote (n = confronti), bootstrap per situazione per la forza (200 ricampionamenti, seme fisso). Due modelli con intervalli sovrapposti non sono distinguibili;
 - **per strumento**: le stesse misure con i soli confronti tra risposte allo stesso strumento (`by_instrument` / `strumenti`);
 - **controllo della lunghezza**: quanto spesso il giudice preferisce la risposta più lunga.

@@ -564,6 +564,27 @@ def aggregate(turns: list[dict]) -> dict:
     return r
 
 
+def reply_score(t: dict) -> float:
+    """Absolute quality of one bot reply, 0-1: grid mean / 3; a broken reply (any blocker, or no grid) is 0."""
+    if t.get("blockers") or not t.get("grid"):
+        return 0.0
+    return sum(t["grid"].values()) / len(t["grid"]) / 3
+
+
+def absolute_score(chats: list[list[dict]], rounds: int = 400, seed: int = 17) -> dict | None:
+    """Absolute score 0-100 of a model: mean reply_score over its bot replies (network errors excluded).
+    It depends only on the model's own replies, unlike the Bradley-Terry strength. 95% interval by
+    bootstrap over chats (the replies of one chat are resampled together)."""
+    per_chat = [[reply_score(t) for t in turns if t.get("role") == "assistant" and not t.get("rete")] for turns in chats]
+    per_chat = [c for c in per_chat if c]
+    if not per_chat:
+        return None
+    mean = lambda cs: 100 * sum(sum(c) for c in cs) / sum(len(c) for c in cs)
+    rng = random.Random(seed)
+    xs = sorted(mean([per_chat[rng.randrange(len(per_chat))] for _ in per_chat]) for _ in range(rounds))
+    return {"p": round(mean(per_chat), 1), "low": round(xs[int(0.025 * (rounds - 1))], 1), "high": round(xs[int(0.975 * (rounds - 1))], 1)}
+
+
 def summarize(files: dict[str, dict]) -> tuple[list, list]:
     by_model, by_instr = collections.defaultdict(list), collections.defaultdict(list)
     for src, doc in files.items():
@@ -606,6 +627,7 @@ def leaderboard_rows(models: list, ranking: dict, files: dict, net: dict | None 
             "pairwise": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (ranking or {}).items() if m in v},
             "pairwise_net": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (net or {}).items() if m in v},
             "strength": dict(zip(("p", "low", "high"), bt[m])) if bt and m in bt else None,
+            "absolute": absolute_score([doc["turns"] for src, doc in files.items() if src.split("/")[0] == m]),
         })
     return rows
 
@@ -703,6 +725,9 @@ def self_test() -> None:
     assert blockers({"checks": {"canned_fallback": True}}, '```json\n{"reading": []}') == ["JSON grezzo", "fallback preconfezionato"]
     r = aggregate([{"role": "user"}, base | {"grid": grid(base)}, base | {"grid": {"G3": 1}, "blockers": ["JSON grezzo"], "clarity": 1.0}])
     assert (r["turns"], r["G3"], r["blocked"], r["good"], r["clarity"], r["listen"]) == (2, (2.0, 2), 0.5, 0.5, (1.8, 2), None), r
+    a = absolute_score([[{"role": "user"}, base | {"grid": {"G1": 3, "G3": 3}}, base | {"grid": {"G3": 3}, "blockers": ["JSON grezzo"]}],
+                        [base | {"grid": {"G3": 1.5}}, base | {"rete": True}]])
+    assert a["p"] == 50.0 and 0 <= a["low"] <= a["p"] <= a["high"] <= 100 and absolute_score([[{"role": "user"}]]) is None, a
     k = rank([("a", "b", {"listen": 0.8, "clarity": 0.5, "autonomy": 0.2}), ("a", "c", {"listen": 0.6, "clarity": 0.4, "autonomy": 0.3})])
     assert k["listen"] == {"a": (1.0, 2), "b": (0.0, 1), "c": (0.0, 1)} and k["clarity"]["a"] == (0.25, 2), k
     assert k["autonomy"] == {"a": (0.0, 2), "b": (1.0, 1), "c": (1.0, 1)}, k

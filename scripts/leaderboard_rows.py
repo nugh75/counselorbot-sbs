@@ -105,6 +105,11 @@ def rows(data: dict, instrument: str | None = None) -> list[dict]:
             "forza": (m.get("strength") or {}).get("p"),
             "forza_min": (m.get("strength") or {}).get("low"),
             "forza_max": (m.get("strength") or {}).get("high"),
+            # Absolute score 0-100: grid mean of every reply, a broken reply counts 0. Depends only on the
+            # model's own replies, so it does not move when other models are added; interval by bootstrap over chats.
+            "assoluto": (m.get("absolute") or {}).get("p"),
+            "assoluto_min": (m.get("absolute") or {}).get("low"),
+            "assoluto_max": (m.get("absolute") or {}).get("high"),
             # Same comparisons, but a broken first reply counts as a loss (both broken: tie).
             "vince_netto": net(m),
             "vince_ascolto": round(m["pairwise"].get("listen", {}).get("won", 0), 4) if "listen" in m["pairwise"] else None,
