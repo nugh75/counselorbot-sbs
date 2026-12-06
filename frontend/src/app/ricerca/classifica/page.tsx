@@ -2,20 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import {
-    Bar,
-    BarChart,
-    CartesianGrid,
-    Cell,
-    LabelList,
-    ReferenceLine,
-    ResponsiveContainer,
-    Scatter,
-    ScatterChart,
-    Tooltip,
-    XAxis,
-    YAxis,
-} from 'recharts';
 import { Button } from '@/components/ui/Button';
 import { Callout } from '@/components/ui/Callout';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -29,20 +15,29 @@ import {
     headline,
     isReliable,
     percent,
+    shortName,
     sortRows,
     type ChannelFilter,
     type Leaderboard,
     type LeaderboardRow,
 } from '@/lib/research-leaderboard';
 import { cn } from '@/lib/utils';
+import {
+    ChartCard,
+    DimensionDots,
+    GridHeatmap,
+    LabeledScatter,
+    SeriesLegend,
+    StatusLegend,
+    WinBars,
+    type ScatterPoint,
+} from '@/components/research/LeaderboardCharts';
 
 type Load = 'loading' | 'ready' | 'unavailable' | 'error';
 type Text = (key: ResearchTextKey, values?: Record<string, string | number>) => string;
 
 const CHANNELS: ChannelFilter[] = ['all', 'local', 'api'];
 const LIMIT = percent(UNRELIABLE_SHARE);
-const RELIABLE_COLOR = 'var(--success)';
-const UNRELIABLE_COLOR = 'var(--danger)';
 
 // Classifica dei modelli (#1141): docenti, ricercatori e admin leggono come
 // vanno i modelli provati nelle chat simulate. Sola lettura; il backend
@@ -97,10 +92,13 @@ export default function ResearchLeaderboardPage() {
                         ) : (
                             <>
                                 <Headline rows={rows} text={text} />
-                                <div className="grid gap-4 lg:grid-cols-2">
+                                <div className="grid gap-4 xl:grid-cols-2">
                                     <QualityReliability rows={rows} text={text} />
-                                    <WinsBars rows={rows} text={text} />
+                                    <WinsChart rows={rows} text={text} />
+                                    <DimensionsChart rows={rows} text={text} />
+                                    <SpeedQuality rows={rows} text={text} />
                                 </div>
+                                <GridChart rows={rows} text={text} />
                                 <LeaderboardTable rows={rows} text={text} />
                             </>
                         )}
@@ -153,71 +151,100 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
     );
 }
 
-const AXIS_TICK = { fontSize: 11, fill: 'var(--ink-muted)' };
+function cardProps(text: Text) {
+    return { expandLabel: text('leaderboard.expand'), closeLabel: text('leaderboard.close') };
+}
+
+function statusLegend(text: Text) {
+    return <StatusLegend reliable={text('leaderboard.legend.reliable')} unreliable={text('leaderboard.legend.unreliable', { limit: LIMIT })} />;
+}
+
+const pct = (value: number | null | undefined) => Math.round((value ?? 0) * 1000) / 10;
+
+function tooltipLines(row: LeaderboardRow, text: Text): string[] {
+    return [
+        row.variante,
+        `${text('leaderboard.axis.wins')}: ${percent(row.vince_media, 1)}`,
+        `${text('leaderboard.axis.blocked')}: ${percent(row.bloccanti, 1)}`,
+        `${text('leaderboard.axis.seconds')}: ${typeof row.secondi_risposta === 'number' ? row.secondi_risposta.toFixed(1) : '–'}`,
+        `${text('leaderboard.col.chats')}: ${row.chat ?? '–'}`,
+    ];
+}
 
 function QualityReliability({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
-    const points = rows
+    const points: ScatterPoint[] = rows
         .filter((row) => typeof row.vince_media === 'number' && typeof row.bloccanti === 'number')
-        .map((row) => ({
-            name: row.variante,
-            x: Math.round((row.bloccanti ?? 0) * 1000) / 10,
-            y: Math.round((row.vince_media ?? 0) * 1000) / 10,
-            reliable: isReliable(row),
-        }));
-    const maxX = Math.max(30, ...points.map((point) => Math.ceil(point.x / 10) * 10));
+        .map((row) => ({ id: row.variante, label: shortName(row), x: pct(row.bloccanti), y: pct(row.vince_media), reliable: isReliable(row), tooltip: tooltipLines(row, text) }));
+    const xMax = Math.max(40, ...points.map((point) => Math.ceil(point.x / 10) * 10));
     return (
-        <Card title={text('leaderboard.scatter')}>
-            <p className="text-sm text-ink-muted">{text('leaderboard.scatter.note', { limit: LIMIT })}</p>
-            <div className="h-80" role="img" aria-label={text('leaderboard.scatter')}>
-                <ResponsiveContainer width="100%" height="100%">
-                    <ScatterChart margin={{ top: 16, right: 24, bottom: 24, left: 8 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
-                        <XAxis
-                            type="number" dataKey="x" domain={[0, maxX]} unit="%" tick={AXIS_TICK}
-                            label={{ value: text('leaderboard.axis.blocked'), position: 'insideBottom', offset: -12, fontSize: 12, fill: 'var(--ink-muted)' }}
-                        />
-                        <YAxis
-                            type="number" dataKey="y" domain={[0, 100]} unit="%" tick={AXIS_TICK}
-                            label={{ value: text('leaderboard.axis.wins'), angle: -90, position: 'insideLeft', fontSize: 12, fill: 'var(--ink-muted)' }}
-                        />
-                        <ReferenceLine x={UNRELIABLE_SHARE * 100} stroke="var(--danger)" strokeDasharray="4 4" label={{ value: LIMIT, position: 'top', fontSize: 11, fill: 'var(--danger)' }} />
-                        <Tooltip
-                            cursor={{ strokeDasharray: '3 3' }}
-                            formatter={(value, name) => [`${value}%`, name === 'x' ? text('leaderboard.axis.blocked') : text('leaderboard.axis.wins')]}
-                            labelFormatter={() => ''}
-                        />
-                        <Scatter data={points}>
-                            {points.map((point) => <Cell key={point.name} fill={point.reliable ? RELIABLE_COLOR : UNRELIABLE_COLOR} />)}
-                            <LabelList dataKey="name" position="right" style={{ fontSize: 10, fill: 'var(--ink-body)' }} />
-                        </Scatter>
-                    </ScatterChart>
-                </ResponsiveContainer>
-            </div>
-        </Card>
+        <ChartCard title={text('leaderboard.scatter')} note={text('leaderboard.scatter.note', { limit: LIMIT })} legend={statusLegend(text)} {...cardProps(text)}>
+            {(expanded) => (
+                <LabeledScatter
+                    points={points} xMax={xMax} xStep={10} xUnit="%" expanded={expanded} ariaLabel={text('leaderboard.scatter')}
+                    xLabel={text('leaderboard.axis.blocked')} yLabel={text('leaderboard.axis.wins')}
+                    refX={UNRELIABLE_SHARE * 100} refLabel={LIMIT}
+                />
+            )}
+        </ChartCard>
     );
 }
 
-function WinsBars({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
+function SpeedQuality({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
+    const points: ScatterPoint[] = rows
+        .filter((row) => typeof row.vince_media === 'number' && typeof row.secondi_risposta === 'number')
+        .map((row) => ({ id: row.variante, label: shortName(row), x: row.secondi_risposta ?? 0, y: pct(row.vince_media), reliable: isReliable(row), tooltip: tooltipLines(row, text) }));
+    const top = Math.max(10, ...points.map((point) => point.x));
+    const step = top > 60 ? 20 : top > 30 ? 10 : 5;
+    const xMax = Math.ceil(top / step) * step;
+    return (
+        <ChartCard title={text('leaderboard.speed')} note={text('leaderboard.speed.note')} legend={statusLegend(text)} {...cardProps(text)}>
+            {(expanded) => (
+                <LabeledScatter
+                    points={points} xMax={xMax} xStep={step} xUnit=" s" expanded={expanded} ariaLabel={text('leaderboard.speed')}
+                    xLabel={text('leaderboard.axis.seconds')} yLabel={text('leaderboard.axis.wins')}
+                />
+            )}
+        </ChartCard>
+    );
+}
+
+function WinsChart({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
     const bars = rows
         .filter((row) => typeof row.vince_media === 'number')
-        .map((row) => ({ name: row.variante, value: Math.round((row.vince_media ?? 0) * 1000) / 10, reliable: isReliable(row) }));
+        .map((row) => ({ id: row.variante, label: shortName(row), value: pct(row.vince_media), reliable: isReliable(row), tooltip: tooltipLines(row, text) }));
     return (
-        <Card title={text('leaderboard.bars')}>
-            <div style={{ height: Math.max(160, bars.length * 36 + 40) }} role="img" aria-label={text('leaderboard.bars')}>
-                <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={bars} layout="vertical" margin={{ top: 4, right: 40, bottom: 4, left: 8 }}>
-                        <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--line)" />
-                        <XAxis type="number" domain={[0, 100]} unit="%" tick={AXIS_TICK} />
-                        <YAxis type="category" dataKey="name" width={200} tick={{ fontSize: 11, fill: 'var(--ink-body)' }} />
-                        <ReferenceLine x={50} stroke="var(--line-strong)" />
-                        <Bar dataKey="value" isAnimationActive={false}>
-                            {bars.map((bar) => <Cell key={bar.name} fill={bar.reliable ? RELIABLE_COLOR : UNRELIABLE_COLOR} />)}
-                            <LabelList dataKey="value" position="right" formatter={(value) => `${value}%`} style={{ fontSize: 10, fill: 'var(--ink-body)' }} />
-                        </Bar>
-                    </BarChart>
-                </ResponsiveContainer>
-            </div>
-        </Card>
+        <ChartCard title={text('leaderboard.bars')} note={text('leaderboard.bars.note')} legend={statusLegend(text)} {...cardProps(text)}>
+            {(expanded) => <WinBars bars={bars} expanded={expanded} ariaLabel={text('leaderboard.bars')} />}
+        </ChartCard>
+    );
+}
+
+function DimensionsChart({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
+    const series = [text('leaderboard.col.listen'), text('leaderboard.col.clarity'), text('leaderboard.col.autonomy')];
+    const dots = rows.map((row) => {
+        const values = [row.vince_ascolto, row.vince_chiarezza, row.vince_autonomia].map((v) => (typeof v === 'number' ? pct(v) : null));
+        return {
+            id: row.variante, label: shortName(row), values,
+            tooltip: [row.variante, ...series.map((name, i) => `${name}: ${values[i] === null ? '–' : `${values[i]?.toFixed(1)}%`}`)],
+        };
+    });
+    return (
+        <ChartCard title={text('leaderboard.dimensions')} note={text('leaderboard.dimensions.note')} legend={<SeriesLegend names={series} />} {...cardProps(text)}>
+            {(expanded) => <DimensionDots rows={dots} series={series} expanded={expanded} ariaLabel={text('leaderboard.dimensions')} />}
+        </ChartCard>
+    );
+}
+
+function GridChart({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
+    const columns = [text('leaderboard.col.listen'), text('leaderboard.col.clarity'), text('leaderboard.col.autonomy'), text('leaderboard.grid.mean')];
+    const heat = rows.map((row) => ({
+        id: row.variante, label: shortName(row), praise: row.lode ?? null,
+        cells: [row.ascolto, row.chiarezza, row.autonomia, row.media_griglia].map((v) => (typeof v === 'number' ? v : null)),
+    }));
+    return (
+        <ChartCard title={text('leaderboard.grid')} note={text('leaderboard.grid.note')} {...cardProps(text)}>
+            {(expanded) => <GridHeatmap rows={heat} columns={columns} praiseLabel={text('leaderboard.grid.praise')} modelLabel={text('leaderboard.col.variant')} expanded={expanded} />}
+        </ChartCard>
     );
 }
 

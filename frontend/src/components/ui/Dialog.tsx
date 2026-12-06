@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 // means open: the parent unmounts it to close. Esc, the backdrop and the close
 // button all call `onClose`, so the parent can confirm unsaved work first.
 // Focus goes back to the opener on unmount.
-const WIDTHS = { md: 'sm:max-w-3xl', lg: 'sm:max-w-4xl' } as const;
+const WIDTHS = { md: 'sm:max-w-3xl', lg: 'sm:max-w-4xl', full: 'sm:max-w-[96vw] sm:w-[96vw] sm:max-h-[94vh]' } as const;
 
 interface DialogProps {
     title: ReactNode;

@@ -15,6 +15,10 @@ export interface LeaderboardRow {
     vince_autonomia?: number | null;
     confronti?: number | null;
     media_griglia?: number | null;
+    ascolto?: number | null;
+    chiarezza?: number | null;
+    autonomia?: number | null;
+    lode?: number | null;
     bloccanti?: number | null;
     affidabile?: string | null;
     secondi_risposta?: number | null;
@@ -68,4 +72,12 @@ export function headline(rows: LeaderboardRow[]): { bestReliable: LeaderboardRow
 
 export function percent(value: number | null | undefined, digits = 0): string {
     return typeof value === 'number' ? `${(value * 100).toFixed(digits)}%` : '–';
+}
+
+// Nome breve per grafici ed etichette: «qwen3.5 9b · rag. + lettura».
+export function shortName(row: LeaderboardRow): string {
+    const model = row.modello.replace(/_latest$/, '').replace(/_/g, ' ').replace(/:latest$/, '');
+    const reasoning = row.ragionamento === 'on' ? 'rag.' : row.ragionamento === 'off' ? 'no rag.' : '';
+    const reading = row.lettura === 'sì' || row.lettura === 'si' || row.lettura === 'yes' ? '+ lettura' : '';
+    return [model, [reasoning, reading].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
 }
