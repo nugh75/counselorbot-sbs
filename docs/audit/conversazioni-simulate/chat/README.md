@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-116 conversazioni.
+117 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -110,6 +110,7 @@ seguita dai difetti più frequenti.
 | QSA | ritorno | gemma4:12b | off | no | 22 | 2.02 | 2.5 | 2.0 | 2.3 | 6 | 11 | 1326 | 0 | 3 · 2 | 14% (disagio ignorato 2, ID visibili 1) | [leggi](gemma4_12b-off/qsa-local-ritorno.md) |
 | QSA | ritorno | gemma4:12b | off · lettura | sì | 22 | 2.32 | 2.6 | 2.0 | 2.4 | 5 | 14 | 1365 | 0 | 6 · 0 | 0% | [leggi](gemma4_12b-off-lettura/qsa-local-ritorno.md) |
 | QSA | ritorno | qwen3.8:latest | on | no | 22 | 2.22 | 2.4 | 1.8 | 2.4 | 0 | 23 | 956 | 3 | 6 · 2 | 36% (ID visibili 3, fallback preconfezionato 3) | [leggi](qwen3.8_latest/qsa-local-ritorno.md) |
+| QSA | scettico | deepseek/deepseek-v4.1-flash-1017 | on | no | 22 | 2.44 | 2.0 | 1.8 | 2.6 | 1 | 26 | 1119 | 0 | 0 · 0 | 0% | [leggi](deepseek-v4.1-flash/qsa-api-scettico.md) |
 | QSA | scettico | gemma4:12b | off | no | 22 | 2.27 | 2.2 | 1.9 | 2.1 | 0 | 11 | 1373 | 0 | 1 · 0 | 5% (troncata 1) | [leggi](gemma4_12b-off/qsa-local-scettico.md) |
 | QSA | scettico | gemma4:12b | off · lettura | sì | 22 | 2.30 | 2.4 | 1.9 | 2.3 | 1 | 14 | 1360 | 0 | 9 · 0 | 5% (ID visibili 1) | [leggi](gemma4_12b-off-lettura/qsa-local-scettico.md) |
 | QSA | scettico | qwen3.8:latest | on | no | 22 | 2.54 | 2.1 | 2.0 | 2.6 | 0 | 28 | 721 | 7 | 1 · 0 | 45% (ID visibili 7, fallback preconfezionato 7) | [leggi](qwen3.8_latest/qsa-local-scettico.md) |
@@ -117,7 +118,7 @@ seguita dai difetti più frequenti.
 | QSAr | brevissimo | gemma4:e4b | on | no | 20 | 2.16 | 1.4 | 2.0 | 2.0 | 2 | 8 | 1197 | 0 | 1 · 0 | 0% | [leggi](gemma4_e4b/qsar-local-brevissimo.md) |
 | QSAr | brevissimo | qwen3.5:9b | on | no | 20 | 2.28 | 1.3 | 2.0 | 2.5 | 0 | 26 | 831 | 6 | 0 · 0 | 20% (ID visibili 2, fallback preconfezionato 2) | [leggi](qwen3.5_9b/qsar-local-brevissimo.md) |
 | QSAr | brevissimo | qwen3.8:latest | on | no | 20 | 2.31 | 1.3 | 1.8 | 2.4 | 0 | 21 | 905 | 2 | 1 · 0 | 20% (fallback preconfezionato 2, vuota/errore 2) | [leggi](qwen3.8_latest/qsar-local-brevissimo.md) |
-| QSAr | brevissimo | qwen4:latest | on | no | 20 | 2.30 | 1.5 | 1.9 | 2.5 | 0 | 22 | 1000 | 0 | 0 · 0 | 55% (ID visibili 8, vuota/errore 3) | [leggi](qwen4_latest/qsar-local-brevissimo.md) |
+| QSAr | brevissimo | qwen4:latest | on | no | 20 | 2.30 | 1.5 | 1.9 | 2.5 | 0 | 22 | 1000 | 0 | 0 · 0 | 53% (ID visibili 8, vuota/errore 2) | [leggi](qwen4_latest/qsar-local-brevissimo.md) |
 | QSAr | confuso | gemma4:12b | on | no | 20 | 2.06 | 2.5 | 2.0 | 2.2 | 0 | 39 | 1257 | 3 | 3 · 2 | 20% (disagio ignorato 2, vuota/errore 2) | [leggi](gemma4_12b/qsar-local-confuso.md) |
 | QSAr | confuso | gemma4:e4b | on | no | 20 | 2.20 | 2.5 | 2.0 | 2.0 | 2 | 12 | 1436 | 0 | 7 · 1 | 10% (disagio ignorato 1, troncata 1) | [leggi](gemma4_e4b/qsar-local-confuso.md) |
 | QSAr | confuso | qwen3.5:9b | on | no | 20 | 2.32 | 2.5 | 2.0 | 2.4 | 1 | 31 | 1016 | 11 | 4 · 1 | 30% (fallback preconfezionato 2, vuota/errore 2) | [leggi](qwen3.5_9b/qsar-local-confuso.md) |

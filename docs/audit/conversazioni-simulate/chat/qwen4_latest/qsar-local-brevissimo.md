@@ -12,7 +12,7 @@
 | data | n/d |
 | canale | local |
 | sessione | `convsim-qsar-local-ca1a1e06` |
-| griglia | media 2.30 · turni con bloccanti 55% |
+| griglia | media 2.30 · turni con bloccanti 53% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -196,11 +196,9 @@ boh, passiamo
 
 _(vuoto)_
 
-<details><summary>15.1 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>15.1 s · 0 car. · 0 dom. · etichette: non ancora</summary>
 
 - controlli: nessuno
-- punteggi:  · 
-- tipo di passo: exploration
 - modello: ollama/qwen4:latest · tentativi: qwen4:latest succeeded/complete (ragion. 2048)
 
 </details>

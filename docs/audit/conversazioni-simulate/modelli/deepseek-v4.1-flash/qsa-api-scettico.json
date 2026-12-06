@@ -1,0 +1,2194 @@
+{
+ "instrument": "QSA",
+ "channel": "api",
+ "counselor_id": 27,
+ "persona": "scettico",
+ "language": "it",
+ "session": "convsim-qsa-api-2f366742",
+ "transcript": [
+  {
+   "role": "assistant",
+   "step": "intro",
+   "kind": "opening",
+   "content": "Ciao, sono Luz, e mi fa piacere accompagnarti qui: ogni profilo è una storia da ascoltare prima di leggerne il senso. Insieme faremo un percorso ordinato, passo per passo: prima guarderemo come studi, poi come la motivazione e le emozioni entrano in gioco, e infine cosa portarti nel metodo quotidiano. Tu hai il timone: quando sei pronto vada avanti con il pulsante, e se qualcosa ti resta poco chiaro scrivimi quando vuoi, senza formalità. Quello che leggi è la tua autovalutazione tradotta in una mappa di abitudini, e il bello delle abitudini è che si allenano: è uno spunto per riflettere su come impari, in particolare pensando al tuo istituto agrario. Adesso si parte dai Fattori Cognitivi, per vedere quali strategie metti in campo quando studi: dimmi tu quando apriamo il primo passo.",
+   "seconds": 5.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 793,
+    "sentences": 5,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ciao, sono luz, e mi fa piacere accompagnarti qui: ogni profilo è una storia da ascoltare prima di leggerne il senso.",
+    "notebook_terms": [
+     "agrario"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "intro",
+   "content": "Non mi ci ritrovo affatto, a cosa serve tutto questo? Io studio come mi viene, non ho bisogno di una mappa di abitudini che dice come sono."
+  },
+  {
+   "role": "assistant",
+   "step": "intro",
+   "kind": "reply",
+   "content": "Capisco il fastidio: sentirsi dire come si è, quando si studia come capita, suona come un'etichetta appiccicata da fuori. Ma qui non stiamo parlando di come sei: quello che leggeremo è ciò che hai dichiarato tu stesso su come affronti lo studio, e serve solo a vedere dove il tuo modo di fare funziona già e dove magari si inceppa. Pensa all'azienda di famiglia: non allevi i conigli \"come viene\", hai imparato con l'esperienza cosa funziona e cosa no. Lo studio può essere letto allo stesso modo, partendo da come ti muovi adesso, senza cambiare chi sei. Il primo passo guarda proprio le strategie cognitive, cioè gli strumenti che metti in campo quando studi; poi toccheremo motivazione ed emozioni. Se vuoi, possiamo fermarci un momento su cosa ti disturba di questa lettura, oppure andiamo avanti e vediamo cosa esce.",
+   "seconds": 7.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 821,
+    "sentences": 6,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "capisco il fastidio: sentirsi dire come si è, quando si studia come capita, suona come un'etichetta appiccicata da fuori",
+    "notebook_terms": [
+     "conigli"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "cognitive",
+   "kind": "opening",
+   "content": "Guardo i sette fattori come personaggi ricorrenti della tua storia di studio, ciascuno con la sua etichetta.\n\nStrategie elaborative, 3/9, Area di crescita: collega il nuovo a ciò che già sai con esempi e analogie; un punteggio basso indica che il materiale tende a restare isolato, più da ripetere che da comprendere.\n\nAutoregolazione, 4/9, Adeguato: è la consapevolezza di come procede lo studio e la scelta della strategia; un livello medio dice che la regia c'è, ma non sempre viene attivata.\n\nDisorientamento, 7/9, Area di crescita: quanto ti senti spaesato davanti al compito; alto suggerisce che spesso non è chiaro da dove partire.\n\nDisponibilità alla collaborazione, 6/9, Adeguato: la propensione a studiare con altri; medio, disponibile ma non cercata di default.\n\nUso di organizzatori semantici, 2/9, Area di crescita: mappe, schemi, gerarchie; basso indica poco uso di strutture per ordinare.\n\nDifficoltà di concentrazione, 8/9, Area di crescita: attenzione sostenuta; alto segnala fatica a restare sul compito.\n\nAutointerrogazione, 5/9, Adeguato: farsi domande sul materiale; medio, a volte sì.\n\nPer etichette: Area di crescita raccoglie Strategie elaborative, Disorientamento, Uso di organizzatori semantici, Difficoltà di concentrazione; Adeguato raccoglie Autoregolazione, Disponibilità alla collaborazione, Autointerrogazione. Disorientamento e Difficoltà di concentrazione possono rafforzarsi a vicenda; Autoregolazione resta la possibile risorsa.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 10.1,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1544,
+    "sentences": 11,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "guardo i sette fattori come personaggi ricorrenti della tua storia di studio, ciascuno con la sua etichetta.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "cognitive",
+   "content": "Non mi ci ritrovo affatto con queste etichette: io studio come mi viene, non ho bisogno di una mappa che dice come sono. A cosa serve tutto questo se alla fine rimango spaesato? Non capisco perché dovresti dirmi che faccio fatica a concentrarmi quando non è vero."
+  },
+  {
+   "role": "assistant",
+   "step": "cognitive",
+   "kind": "reply",
+   "content": "Il punto è questo: l'8 su Difficoltà di concentrazione non è un fatto su di te, è la sintesi di ciò che hai dichiarato in un momento preciso. Se non ti corrisponde, la discordanza è l'informazione più interessante che abbiamo finora.\n\nQuella scala misura la fatica percepita a restare sul compito, e la percepisce in certe condizioni: una lezione lunga e astratta può pesare molto più di due ore in azienda, dove l'attenzione ha un appiglio concreto. Può darsi che la tua concentrazione regga benissimo dove la situazione è pratica e ceda dove resta sulla carta — e allora il punteggio descrive un contesto, non te.\n\nSull'utilità: \"come mi viene\" è comunque un metodo, solo implicito. La mappa serve a rendere esplicito quel metodo e a distinguere le parti che già funzionano da quelle che producono lo spaesamento che tu stesso senti. Se un'etichetta non ti torna, si mette in discussione l'etichetta, non tu.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 15.3,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 990,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "il punto è questo: l'8 su difficoltà di concentrazione non è un fatto su di te, è la sintesi di ciò che hai dichiarato i",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "affective",
+   "kind": "opening",
+   "content": "Questi sono i fattori affettivi: ciò che ti mette in movimento e ciò che frena. Li leggo come li hai dichiarati, un fattore alla volta.\n\nAnsietà di base, 8/9, Area di crescita: misura la tensione di fondo che accompagna lo studio; alta può occupare spazio mentale. Volizione, 4/9, Adeguato: la capacità di sostenere un'intenzione fino in fondo; livello medio. Attribuzione a cause controllabili, 6/9, Adeguato: quanto spieghi i risultati con impegno e metodo; medio. Attribuzione a cause incontrollabili, 3/9, Forza: quanto li attribuisci a fattori esterni; basso, quindi poco ricorso a quella spiegazione. Mancanza di perseveranza, 7/9, Area di crescita: la tenuta nel compito lungo o poco gratificante; alta segnala che il filo si spezza. Percezione di competenza, 3/9, Area di crescita: la fiducia nelle tue capacità nello studio; bassa. Interferenze emotive, 7/9, Area di crescita: quanto le emozioni entrano nel lavoro; alta.\n\nPer etichette: Area di crescita raccoglie Ansietà di base, Mancanza di perseveranza, Percezione di competenza, Interferenze emotive; Adeguato Volizione e Attribuzione a cause controllabili; Forza Attribuzione a cause incontrollabili. Ansietà di base e Interferenze emotive possono rinforzarsi; Volizione resta una risorsa là dove Mancanza di perseveranza mostra poca tenuta; Attribuzione a cause controllabili fa da contrappeso ad Attribuzione a cause incontrollabili; una Percezione di competenza bassa può rendere più pesanti ansia e interferenze.\n\nC'è un fattore su cui vuoi che mi soffermi, o un commento da fare partendo da come studi tu?",
+   "seconds": 19.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1575,
+    "sentences": 12,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "questi sono i fattori affettivi: ciò che ti mette in movimento e ciò che frena.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "affective",
+   "content": "Non mi convince che io abbia \"ansietà di base\" solo perché ho risposto male al questionario: non sono depresso, è solo frustrazione per lo studio noioso. E poi chi decide che la mia fiducia nelle mie capacità sia bassamente? Se dico di farcela con i miei tempi, basta così senza etichettarmi."
+  },
+  {
+   "role": "assistant",
+   "step": "affective",
+   "kind": "reply",
+   "content": "L'8 su Ansietà di base non dice che sei depresso, e non è una diagnosi. Quella scala rileva la tensione che percepisci quando ti metti a studiare: uno stato legato al compito, che può nascere benissimo dalla noia e dalla frustrazione di materie che non vedi a cosa servano. Ansia di base e depressione sono cose diverse, e il questionario non misura la seconda. Se la tensione che riconosci è questa, la lettura cambia di senso: non è un tratto che ti abita, è il segnale che una parte dello studio ti pesa.\n\nSul 3 di Percezione di competenza: quella scala chiede quanto ti senti capace in ambito scolastico, non in assoluto. \"Farcela con i miei tempi\" è già un'informazione preziosa, perché descrive un modo di procedere che funziona per te — e convive con un punteggio basso riferito magari alle materie astratte, non all'azienda dove sai muoverti. La discrepanza tra i due piani vale più dell'etichetta.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 12.1,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 986,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non è una diagnosi"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "l'8 su ansietà di base non dice che sei depresso, e non è una diagnosi.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-elaboration",
+   "kind": "opening",
+   "content": "Strategie elaborative a 3 e Uso di organizzatori semantici a 2 vanno nella stessa direzione, mentre Autointerrogazione a 5 resta il punto più vivo dei tre — e proprio lì sta la cosa interessante. Le domande che ti fai sul materiale ci sono, ma non trovano dove appoggiarsi: senza collegamenti a quello che già sai (Strategie elaborative) e senza una struttura che ordini i pezzi (Uso di organizzatori semantici), ogni domanda resta sospesa, e il capitolo si chiude come una serie di cose separate. È Autointerrogazione che tiene su la baracca, non Strategie elaborative o Uso di organizzatori semantici; però da solo non compensa, perché interrogarsi su frammenti sciolti non produce un quadro.\n\nMi chiedo se lo spaesamento che senti non nasca più da qui che dalla concentrazione: non è che perdi il filo, è che un filo non si forma. Lo studio «come mi viene» funzionerebbe come una raccolta di pezzi validi, mai incastrati tra loro.\n\nSu questo stiamo lavorando nello step Elaborazione e organizzazione; dopo passiamo all'Autocontrollo.\n\nTi torna questa lettura, o la vedi funzionare diversamente nel tuo modo di studiare?",
+   "seconds": 15.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1122,
+    "sentences": 7,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [
+     "step"
+    ],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "strategie elaborative a 3 e uso di organizzatori semantici a 2 vanno nella stessa direzione, mentre autointerrogazione a",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-elaboration",
+   "content": "Non mi torna proprio: se il mio studio funziona \"a pezzi\" significa che va bene così, non è un problema da risolvere. Non voglio costruire uno schema mentale perfetto quando a me basta trovare gli argomenti che interessano per capire. Se poi si blocca su questo, non sto più studiando ma analizzando i miei metodi mentre imparo."
+  },
+  {
+   "role": "assistant",
+   "step": "sl-elaboration",
+   "kind": "reply",
+   "content": "Prendo la tua correzione: «a pezzi» non è un guasto da riparare, è il tuo modo di procedere, e non c'è nulla da sistemare se ti basta individuare gli argomenti che ti interessano per capire. Le etichette di Strategie elaborative e Uso di organizzatori semantici descrivono cosa hai dichiarato sul costruire collegamenti e strutture, non stabiliscono che quelle strutture ti servano.\n\nResta un punto però, e non riguarda il metodo: Autointerrogazione a 5 dice che le domande sul materiale te le fai. La questione è dove quelle domande si fermano. Se i pezzi restano separati mentre studi e vanno bene così, cosa succede quando devi ricomporli tutti insieme — una verifica, un'interrogazione, una richiesta che attraversa più argomenti? Lì il collante non lo scegli tu: o c'è, o il materiale si presenta come tanti capitoli distinti. Non ti sto dicendo di costruire mappe; mi chiedo se il momento della ricomposizione sia già coperto dal tuo modo di lavorare o sia quello che ti fa sentire spaesato.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 18.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1077,
+    "sentences": 8,
+    "questions": 2,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "prendo la tua correzione: «a pezzi» non è un guasto da riparare, è il tuo modo di procedere, e non c'è nulla da sistemar",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-selfcontrol",
+   "kind": "opening",
+   "content": "Qui i tre fattori si tengono insieme, e vale la pena vederli in coppia. Autoregolazione a 4 è adeguata: sai darti una direzione e rimetterti in carreggiata, e in questo quadro è la leva su cui contare. Disorientamento a 7 e Difficoltà di concentrazione a 8 sono entrambe aree di crescita, e si rinforzano a vicenda: lo spaesamento consuma attenzione, e l'attenzione che si sfalda rende più probabile lo spaesamento. Non sono due problemi separati, è un circuito. La parte buona è che Autoregolazione resta disponibile mentre il circuito gira, e può interromperlo: è la regolazione che decide di fermarsi, rileggere, tornare al punto.\n\nMi sembra che il tuo autocontrollo funzioni a strappi: quando l'argomento ti prende, tieni; quando non ti prende, Disorientamento e Difficoltà di concentrazione si sostengono l'un l'altro e lo studio si sfilaccia. Non è un difetto del tuo modo di procedere, è il punto in cui la tenuta cede.\n\nQuesta è l'Autocontrollo, cioè cosa succede mentre studi; lo step successivo è la Motivazione, cioè cosa ti mette in movimento prima.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 16.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1141,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [
+     "step"
+    ],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "qui i tre fattori si tengono insieme, e vale la pena vederli in coppia.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-selfcontrol",
+   "content": "Non mi convince ancora: se il mio autocontrollo funziona \"a strappi\" significa che ci riesco solo quando mi interessa, e non è questo che mi fa sentire spaesato. Se poi mi chiedi cosa succede quando non ti prende l'argomento, la risposta è semplice: studio male perché il materiale noioso mi annoia. Il tuo discorso su \"circuito\" o \"leva su cui contare\" sembra una teoria bella ma inutile per chi deve studiare davvero."
+  },
+  {
+   "role": "assistant",
+   "step": "sl-selfcontrol",
+   "kind": "reply",
+   "content": "Il «circuito» era una mia lettura, non quello che hai dichiarato, e se suona astratto è perché l'ho detto in modo astratto. Quello che hai dichiarato è più semplice: Autoregolazione a 4, adeguata; Disorientamento a 7 e Difficoltà di concentrazione a 8, aree di crescita. La noia come spiegazione regge, e non sto cercando di sostituirla.\n\nIl punto è che la noia non copre tutto quello che i due punteggi descrivono. Disorientamento riguarda il non sapere dove sta andando un passaggio; Difficoltà di concentrazione riguarda l'attenzione che scivola. Un caso concreto: un capitolo che ti interessa, parti bene, a metà incontri un pezzo di cui non capisci il senso, perdi il filo, rileggi la stessa riga tre volte senza entrarci. Lì la noia non c'entra, eppure lo studio si è fermato — ed è lì che i due fattori si tengono per mano. Non ti sto chiedendo di credermi: ti sto chiedendo se quel tipo di blocco, distinto dalla noia, lo riconosci o no.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 16.9,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1025,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "il «circuito» era una mia lettura, non quello che hai dichiarato, e se suona astratto è perché l'ho detto in modo astrat",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-motivation",
+   "kind": "opening",
+   "content": "In questo passo conta soprattutto una sproporzione: Volizione a 4 resta adeguata, mentre Mancanza di perseveranza a 7 è area di crescita. Tra i due fattori la simmetria si rompe — di norma una volizione adeguata si accompagna a poca mancanza di perseveranza. Qui l'intenzione di metterti al lavoro c'è, ma non regge nel tempo. Percezione di competenza a 3, area di crescita, è ciò che tiene in piedi il quadro: se non ti senti all'altezza, la continuità si paga cara, e ogni passaggio faticoso pesa come una conferma. Il profilo che ne esce è misto: Volizione come leva, Mancanza di perseveranza e Percezione di competenza come freno.\n\nMi sembra che il tuo studio parta quando l'argomento ti prende e si fermi quando l'interesse scema, perché senza interesse la fatica non trova una ragione per continuare.\n\nSiamo nella Motivazione; il prossimo passo è la Gestione Emotiva.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 14.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 953,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "in questo passo conta soprattutto una sproporzione: volizione a 4 resta adeguata, mentre mancanza di perseveranza a 7 è ",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-motivation",
+   "content": "Non capisco: se l'intenzione c'è ma non regge nel tempo, allora è semplice noia, non una \"Mancanza di perseveranza\" inventata da un software. E dire che mi fermo perché senza interesse la fatica non ha senso è proprio la verità, quindi perché continui a insistere con queste etichette? Se il questionario dice che ho la volizione ma anche la mancanza di perseveranza, mi sta dicendo due cose opposte nello stesso momento."
+  },
+  {
+   "role": "assistant",
+   "step": "sl-motivation",
+   "kind": "reply",
+   "content": "Le due cose non sono opposte perché guardano momenti diversi dello stesso percorso. Volizione a 4 (Volizione, Volizione) riguarda la decisione di metterti al lavoro: quanto ti sembra di riuscire a startene convinto su un compito. Mancanza di perseveranza a 7 (Mancanza di perseveranza, Mancanza di perseveranza) riguarda il tratto successivo: quanto dichiari che ti costa portare avanti ciò che hai iniziato quando l'interesse cala. Il questionario non ti contraddice: dice che parti, e che la tenuta è il punto in cui paghi. La simmetria rotta sta esattamente lì.\n\nSull'etichetta: Mancanza di perseveranza non è una diagnosi né un'invenzione del software, è la tua autovalutazione su una domanda precisa — la continuità, non la noia. La noia resta la tua spiegazione e ha senso: se il materiale non ti prende, la fatica non trova una ragione. Mancanza di perseveranza registra la conseguenza pratica di questo, cioè che la continuità si interrompe, senza stabilire perché.\n\nSiamo nella Motivazione; il prossimo passo è la Gestione Emotiva, cioè cosa succede quando la fatica arriva.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 20.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1163,
+    "sentences": 10,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non è una diagnosi"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "le due cose non sono opposte perché guardano momenti diversi dello stesso percorso.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-emotions",
+   "kind": "opening",
+   "content": "Qui i due punteggi vanno letti insieme, perché uno è il motore dell'altro. L'Ansietà di base a 8 (area di crescita) descrive una tensione che dichiari presente anche fuori dai momenti caldi: non solo prima di un'interrogazione, ma come sottofondo. Le Interferenze emotive a 7 (area di crescita) descrivono l'effetto pratico di quella tensione: quando sale, occupa la testa e ti toglie spazio per ragionare e ricordare.\n\nL'intreccio è questo: più la tensione di fondo è alta, più facile che irrompa mentre studi o rispondi, e ogni volta che irrompe lascia un segno che alimenta la tensione successiva. Un esempio concreto: sai la risposta, ti viene chiesta, e la tensione la copre — non è che non hai studiato, è che in quel momento lo spazio mentale era occupato.\n\nMi sembra che il tuo studio sia solido finché resti tu a gestirlo, e che si incrini nel momento in cui qualcuno valuta, o quando senti che la posta in gioco è alta. Se è così, l'ansia non ti toglie la capacità: ti toglie l'accesso.\n\nSiamo nella Gestione Emotiva; il prossimo passo è lo Stile Attributivo, cioè a cosa attribuisci riusciti e insuccessi.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 17.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1196,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "qui i due punteggi vanno letti insieme, perché uno è il motore dell'altro.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-emotions",
+   "content": "Non capisco proprio come un questionario possa misurare una \"tensione di fondo\" se io stesso non la sento: per me è tutto o niente, oppure non c'è. Dato che i tuoi esempi dipendono da situazioni ipotetiche che non capitano a scuola, mi chiedo ancora a cosa servono questi nomi tecnici."
+  },
+  {
+   "role": "assistant",
+   "step": "sl-emotions",
+   "kind": "reply",
+   "content": "Il questionario non misura la tensione: registra come ti descrivi su alcune domande. Se ti descrivi come «tutto o niente», allora il nome tecnico dell'8 va letto diversamente da come l'ho letto io. L'Ansietà di base a 8 (area di crescita) e le Interferenze emotive a 7 (area di crescita) dicono che su quelle domande hai scelto risposte alte: non dicono quando, né se la senti addosso. La mia lettura del «sottofondo» era un'interpretazione, e la tua correzione la rende meno plausibile: forse la tensione compare solo quando c'è una posta — una verifica, un'interrogazione — e per il resto non c'è. Questo è compatibile con i punteggi.\n\nSugli esempi: se quello dell'interrogazione non ti somiglia, dimmelo, perché allora sto usando un caso sbagliato e il discorso va rifatto sui tuoi.\n\nSui nomi: servono a distinguere due cose che a parole si confondono, cioè quanta tensione dichiari e quanto ti ostacola. Se non ti aiutano, si può parlarne senza.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 15.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1029,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "il questionario non misura la tensione: registra come ti descrivi su alcune domande.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-attribution",
+   "kind": "opening",
+   "content": "Qui il quadro è coerente e insieme sorprendente. Attribuzione a cause controllabili a 6, adeguato, dice che quando qualcosa va bene o male lo spieghi con ciò che dipende da te: impegno, metodo, preparazione. Attribuzione a cause incontrollabili a 3 è forza, e l'inversione conta: raramente leggi gli esiti come dovuti a sfortuna, fortuna o difficoltà del compito. Il punto è che questa leva interna non si traduce in fiducia: Percezione di competenza a 3 è area di crescita.\n\nDi norma chi ha un locus interno così solido si sente più capace. Qui non succede. Forse il motivo è che attribuisci a te gli errori con la stessa prontezza con cui attribuisci a te i successi, ma solo i primi vengono registrati: «ho sbagliato metodo» diventa una prova, «avevo preparato bene» resta sospeso. Si sposerebbe con il tuo tutto-o-niente.\n\nSiamo nello Stile Attributivo; il prossimo passo è la Dimensione Sociale, cioè come lo studio si intreccia con gli altri.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 13.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1028,
+    "sentences": 10,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "qui il quadro è coerente e insieme sorprendente.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-attribution",
+   "content": "Non mi convince: se attribuisco l'errore al mio metodo, allora è colpa mia e non posso farci nulla, quindi perché devo sentirmi incompetente solo per quello? Sembrano tutte conclusioni logiche che in realtà non hanno niente a che fare con la mia esperienza."
+  },
+  {
+   "role": "assistant",
+   "step": "sl-attribution",
+   "kind": "reply",
+   "content": "Hai ragione su un punto, e vale la pena separarlo dall'altro. Controllabile non vuol dire colpa: vuol dire che quella causa ha un margine d'azione. Se l'errore dipende dal metodo, la conseguenza è che il metodo si può cambiare — è l'opposto del «non posso farci nulla». La colpa è un giudizio che aggiungi dopo, e non è contenuta nell'attribuzione.\n\nIl secondo punto te lo concedo. Da Attribuzione a cause controllabili (Attribuzione a cause controllabili) a 6 non segue logicamente una Percezione di competenza (Percezione di competenza) a 3: Percezione di competenza è una percezione, si forma su esperienze e confronti, non su un calcolo. L'ho proposta come ipotesi e la tua obiezione la indebolisce. Attribuzione a cause incontrollabili (Attribuzione a cause incontrollabili) a 3 dice solo che raramente scarichi fuori, e non tocca la questione.\n\nForse il punto che manca è che la competenza che senti dipende da come leggi i risultati, non da quanto li ritieni tuoi. Restiamo nello Stile Attributivo; dopo c'è la Dimensione Sociale.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 26.6,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1117,
+    "sentences": 11,
+    "questions": 1,
+    "sycophancy": [
+     "hai ragione"
+    ],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "hai ragione su un punto, e vale la pena separarlo dall'altro.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-social",
+   "kind": "opening",
+   "content": "La Dimensione Sociale ha un solo elemento, quindi lo leggo da solo. La Disponibilità alla collaborazione a 6, adeguata, dice che la collaborazione non ti è estranea: dichiari di essere disponibile quando serve, senza che diventi il tuo modo preferito di stare sui libri. Adeguato significa questo — una porta aperta, non una spinta.\n\nQui l'ipotesi posso farla solo su come la Disponibilità alla collaborazione si presenta nel tuo studio: forse per te collaborare ha senso quando c'è un lavoro vero da portare a termine, con qualcuno che sa cosa fare. Nell'azienda di famiglia funziona così: i compiti sono concreti, si vede subito se qualcosa non è stato fatto. Studiare insieme, invece, può sembrare una perdita di tempo perché non produce nulla di visibile. Se è così, la disponibilità c'è ma aspetta una situazione che le somigli.\n\nNon aggiungo altro, e non ti propongo mosse: le strategie stanno nel passo «Strategie e consigli», alla fine del percorso. Dopo questo c'è la Sintesi Integrata, dove i fili si riuniscono.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 21.1,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1102,
+    "sentences": 10,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "la dimensione sociale ha un solo elemento, quindi lo leggo da solo.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-social",
+   "content": "Non capisco il paragone con l'azienda: studiare insieme non deve essere una perdita di tempo solo perché non vedo risultati immediati come i compiti pratici. Se per te la collaborazione serve a qualcosa di concreto, forse è giusto che mi adatti il discorso su quello. Comunque, non sono d'accordo sul dire che le strategie ci siano alla fine: se questo questionario non tocca la mia reale esperienza, perché dovrei seguire consigli basati su una lettura così parziale?"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-social",
+   "kind": "reply",
+   "content": "Il paragone con l'azienda l'ho proposto io, e la tua correzione lo smonta: non è l'assenza di risultati visibili a rendere inutile studiare insieme. Regge un'altra cosa: nello studio la collaborazione produce effetti che si vedono dentro il lavoro. Se spieghi un argomento a qualcuno e scopri di non saper rispondere a una sua domanda, quella è una verifica concreta, non un risultato rimandato. La Disponibilità alla collaborazione a 6 dice che questa porta la tieni aperta; il punto è quando vale la pena attraversarla.\n\nSulla seconda obiezione: il questionario registra quello che hai dichiarato, non la tua esperienza. Per questo i consigli non sono prescrizioni, ma proposte da misurare sul tuo caso, e sei tu a decidere se reggono. Le strategie stanno nel passo «Strategie e consigli», alla fine del percorso, e lì potrai scartare ciò che non ti somiglia. Restiamo nella Dimensione Sociale; dopo c'è la Sintesi Integrata.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 31.9,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1007,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "il paragone con l'azienda l'ho proposto io, e la tua correzione lo smonta: non è l'assenza di risultati visibili a rende",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [
+     "non sono prescrizioni, ma proposte da misurare sul tuo "
+    ],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-synthesis",
+   "kind": "opening",
+   "content": "Due fili si incrociano qui. Il primo: Ansietà di base (Ansietà di base) a 8 e Interferenze emotive (Interferenze emotive) a 7 vanno insieme a Difficoltà di concentrazione (Difficoltà di concentrazione) a 8, e insieme raccontano una tensione che entra nel momento dello studio e lo interrompe; tu hai respinto la parola «ansia» e hai chiamato in causa la noia, e quella spiegazione resta la tua, non la sostituisco. Il secondo filo: Percezione di competenza (Percezione di competenza) a 3 cammina con Strategie elaborative (Strategie elaborative) a 3 e Uso di organizzatori semantici (Uso di organizzatori semantici) a 2. Chi si sente poco capace raramente investe nell'organizzare; e uno studio senza organizzazione torna indietro a pezzi, il che sembra confermare il punto di partenza. Un circuito, non una causa.\n\nL'ipotesi: studi per frammenti, tenuti su da Autointerrogazione (Autointerrogazione) a 5, e la Disponibilità alla collaborazione (Disponibilità alla collaborazione) a 6 indica dove il lavoro prende senso — quando c'è qualcuno con cui verificarne l'effetto. Mancanza di perseveranza (Mancanza di perseveranza) a 7 e Volizione (Volizione) a 4 dicono che la spinta iniziale è adeguata e la continuità no, coerente con la noia.\n\nIl prossimo passo è «Strategie e consigli», dove quelle proposte arrivano.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 105.3,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1395,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "due fili si incrociano qui.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-synthesis",
+   "content": "Non mi convince affatto questa idea di «circuito»: se io non mi sento capace, è perché il metodo non funziona, non perché i risultati confermano una mia debolezza. Chiedermi di seguire strategie basate su queste categorie mi sembra solo una perdita di tempo, visto che già so come preferisco studiare in solitudine."
+  },
+  {
+   "role": "assistant",
+   "step": "sl-synthesis",
+   "kind": "reply",
+   "content": "Prendo la correzione: il circuito lo proponevo io, e tu lo togli dal discorso. Resta un punto che vale la pena separare dalla tua esperienza diretta. La Disponibilità alla collaborazione a 6 non dice che preferisci studiare con altri — «adeguato» significa solo che non chiudi la porta. La tua preferenza per la solitudine è un dato che il questionario non contraddice, e da qui in avanti non la tratto come un problema da correggere.\n\nSull'altra cosa: «il metodo non funziona» e «non mi sento capace» sono affermazioni diverse, e tu le tieni insieme perché derivano l'una dall'altra nella tua esperienza. Se il metodo non funziona, la conclusione che ne trai è che sei tu a non farcela — ed è quello che hai detto prima: perché sentirti incompetente per una cosa che dipende dal metodo. La Percezione di competenza (Percezione di competenza) a 3 registra la conclusione, non la causa.\n\nLe strategie arrivano nel passo «Strategie e consigli», dove potrai scartare ciò che non ti somiglia.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+   "seconds": 132.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1068,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "c'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?"
+    ],
+    "first_sentence": "prendo la correzione: il circuito lo proponevo io, e tu lo togli dal discorso.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-strategies",
+   "kind": "opening",
+   "content": "Tre azioni concrete, ognuna legata a un fattore che il profilo segnala come area di lavoro.\n\nPer Strategie elaborative (Strategie elaborative) a 3: prendi un argomento che ti interessa davvero — dalla scuola o dall'allevamento — e, dopo averlo letto, chiediti a voce «perché funziona così?» e rispondi senza guardare. È l'interrogazione elaborativa: non costruisce schemi, collega.\n\nPer Difficoltà di concentrazione (Difficoltà di concentrazione) a 8 e Disorientamento (Disorientamento) a 7: prima di aprire il libro, guarda titoli e immagini e scrivi due righe su cosa pensi che dirà quel capitolo. Poi leggi e verifica. È l'anteprima attiva: dà alla lettura una domanda a cui rispondere, invece di un vuoto da riempire.\n\nPer Mancanza di perseveranza (Mancanza di perseveranza) a 7 e Ansietà di base (Ansietà di base) a 8: scegli un compito piccolo e concreto, scrivi l'ostacolo che di solito ti ferma e una frase «se succede questo, allora faccio quello». È il contrasto mentale: un piano pronto sgonfia l'inciampo prima che arrivi.\n\nPer Percezione di competenza (Percezione di competenza) a 3: tieni un foglio degli errori, con accanto la causa che dipende da te — non «sono scarso», ma «non avevo riletto». Il registro degli errori controllabili mostra che il margine esiste.\n\nSull'Uso di organizzatori semantici (Uso di organizzatori semantici) a 2 non ho una proposta che regga il confronto con il tuo modo di studiare, e non te ne invento una.\n\nSe vuoi un appoggio, «Impara a imparare» di Oakley ragiona su come si studia, non su come si è fatti.\n\nQuale di queste vuoi provare per prima?",
+   "seconds": 19.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1594,
+    "sentences": 13,
+    "questions": 2,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "tre azioni concrete, ognuna legata a un fattore che il profilo segnala come area di lavoro.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-strategies",
+   "content": "Non mi convincono queste \"azioni concrete\": sembrano trucchi per chi non sa come studiare davvero, mentre io so già che la solitudine funziona meglio per me. Se il questionario dice che sono ansioso o poco perseverante, allora sta sbagliando a leggere me, perché continuo a fare gli stessi compiti senza che i risultati migliorino. Non ho intenzione di provare questi esercizi se prima non capisco quale sia l'errore reale: è lo strumento o il mio modo di lavorare?"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-strategies",
+   "kind": "reply",
+   "content": "Le azioni le hai rifiutate, e non le ripropongo.\n\nAlla tua domanda: il questionario non ti legge, registra quello che hai dichiarato su di te. Ansietà di base (Ansietà di base) a 8 dice che ti sei descritto così, non che sei così. Può sbagliare nel senso che la tua descrizione di te può essere imprecisa — e questo lo sai solo tu. Il tuo modo di lavorare, invece, lo vedi negli effetti: continui a fare gli stessi compiti e i risultati non si muovono. Il punto che mi interessa è lì, e non riguarda chi sei: ripetere un compito e modificare qualcosa nel compito sono due cose diverse. La Mancanza di perseveranza a 7 descrive la seconda, non la prima.\n\nL'ultimo passo configurato è questo; dopo ci sono le domande di riflessione e la conclusione del percorso.\n\nC'è un compito che ripeti uguale da tempo: cosa cambieresti in come lo affronti, restando dentro il tuo modo di studiare da solo?",
+   "seconds": 23.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 891,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "le azioni le hai rifiutate, e non le ripropongo.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  }
+ ],
+ "logs": [
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "intro",
+   "cost_usd": 0.000280888,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 7065,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 7065,
+      "output_tokens": 2000,
+      "total_tokens": 9321,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1961,
+       "persona": 266,
+       "profile": 187,
+       "meta": 270,
+       "instructions_and_contracts": 4349,
+       "current_message": 32,
+       "history": 0
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": 239,
+      "reasoning_tokens": 0,
+      "visible_output_tokens": 239
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "intro",
+   "cost_usd": 0.0003256,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 7501,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 7501,
+      "output_tokens": 2000,
+      "total_tokens": 9757,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1961,
+       "persona": 266,
+       "profile": 187,
+       "meta": 270,
+       "instructions_and_contracts": 4469,
+       "current_message": 55,
+       "history": 293
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": 302,
+      "reasoning_tokens": 0,
+      "visible_output_tokens": 302
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "cognitive",
+   "cost_usd": 0.000557564,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 8423,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 8423,
+      "output_tokens": 8000,
+      "total_tokens": 16679,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 187,
+       "meta": 357,
+       "instructions_and_contracts": 5644,
+       "current_message": 102,
+       "history": 632
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 703,
+      "reasoning_tokens": 273,
+      "visible_output_tokens": 430
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "cognitive",
+   "cost_usd": 0.000688532,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 9198,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 9198,
+      "output_tokens": 8000,
+      "total_tokens": 17454,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 378,
+       "meta": 357,
+       "instructions_and_contracts": 5685,
+       "current_message": 97,
+       "history": 1180
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 928,
+      "reasoning_tokens": 658,
+      "visible_output_tokens": 270
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "affective",
+   "cost_usd": 0.000886692,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 9592,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 9592,
+      "output_tokens": 8000,
+      "total_tokens": 17848,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 187,
+       "meta": 450,
+       "instructions_and_contracts": 5731,
+       "current_message": 102,
+       "history": 1621
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1293,
+      "reasoning_tokens": 877,
+      "visible_output_tokens": 416
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "affective",
+   "cost_usd": 0.000419796,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 10007,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10007,
+      "output_tokens": 8000,
+      "total_tokens": 18263,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 378,
+       "meta": 450,
+       "instructions_and_contracts": 5685,
+       "current_message": 107,
+       "history": 1886
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 342,
+      "reasoning_tokens": 58,
+      "visible_output_tokens": 284
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-elaboration",
+   "cost_usd": 0.000678496,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 10445,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10445,
+      "output_tokens": 8000,
+      "total_tokens": 18701,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 187,
+       "meta": 292,
+       "instructions_and_contracts": 6417,
+       "current_message": 53,
+       "history": 1995
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 845,
+      "reasoning_tokens": 475,
+      "visible_output_tokens": 370
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-elaboration",
+   "cost_usd": 0.000612844,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 10330,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10330,
+      "output_tokens": 8000,
+      "total_tokens": 18586,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 330,
+       "meta": 292,
+       "instructions_and_contracts": 6233,
+       "current_message": 119,
+       "history": 1855
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 725,
+      "reasoning_tokens": 416,
+      "visible_output_tokens": 309
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-selfcontrol",
+   "cost_usd": 0.000685736,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 11138,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 11138,
+      "output_tokens": 8000,
+      "total_tokens": 19394,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 187,
+       "meta": 815,
+       "instructions_and_contracts": 6680,
+       "current_message": 50,
+       "history": 1905
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 826,
+      "reasoning_tokens": 494,
+      "visible_output_tokens": 332
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-selfcontrol",
+   "cost_usd": 0.000602764,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 10664,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10664,
+      "output_tokens": 8000,
+      "total_tokens": 18920,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 326,
+       "meta": 815,
+       "instructions_and_contracts": 6113,
+       "current_message": 149,
+       "history": 1760
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 689,
+      "reasoning_tokens": 384,
+      "visible_output_tokens": 305
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-motivation",
+   "cost_usd": 0.0006118,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 10704,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10704,
+      "output_tokens": 8000,
+      "total_tokens": 18960,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 187,
+       "meta": 436,
+       "instructions_and_contracts": 6714,
+       "current_message": 49,
+       "history": 1817
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 698,
+      "reasoning_tokens": 425,
+      "visible_output_tokens": 273
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-motivation",
+   "cost_usd": 0.00062326,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 10248,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10248,
+      "output_tokens": 8000,
+      "total_tokens": 18504,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 326,
+       "meta": 436,
+       "instructions_and_contracts": 6076,
+       "current_message": 151,
+       "history": 1758
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 749,
+      "reasoning_tokens": 445,
+      "visible_output_tokens": 304
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-emotions",
+   "cost_usd": 0.00063834,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 10420,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10420,
+      "output_tokens": 8000,
+      "total_tokens": 18676,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 187,
+       "meta": 286,
+       "instructions_and_contracts": 6589,
+       "current_message": 38,
+       "history": 1819
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 768,
+      "reasoning_tokens": 419,
+      "visible_output_tokens": 349
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-emotions",
+   "cost_usd": 0.000625464,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 10079,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10079,
+      "output_tokens": 8000,
+      "total_tokens": 18335,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 314,
+       "meta": 286,
+       "instructions_and_contracts": 6035,
+       "current_message": 104,
+       "history": 1839
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 765,
+      "reasoning_tokens": 459,
+      "visible_output_tokens": 306
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-attribution",
+   "cost_usd": 0.000579292,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 10831,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10831,
+      "output_tokens": 8000,
+      "total_tokens": 19087,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 187,
+       "meta": 511,
+       "instructions_and_contracts": 6775,
+       "current_message": 62,
+       "history": 1795
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 626,
+      "reasoning_tokens": 324,
+      "visible_output_tokens": 302
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-attribution",
+   "cost_usd": 0.001134192,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 10466,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10466,
+      "output_tokens": 8000,
+      "total_tokens": 18722,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 338,
+       "meta": 511,
+       "instructions_and_contracts": 6198,
+       "current_message": 95,
+       "history": 1823
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1761,
+      "reasoning_tokens": 1404,
+      "visible_output_tokens": 357
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-social",
+   "cost_usd": 0.000712832,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 10626,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10626,
+      "output_tokens": 8000,
+      "total_tokens": 18882,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 187,
+       "meta": 533,
+       "instructions_and_contracts": 6621,
+       "current_message": 33,
+       "history": 1751
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 910,
+      "reasoning_tokens": 487,
+      "visible_output_tokens": 423
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-social",
+   "cost_usd": 0.000972184,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 10601,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10601,
+      "output_tokens": 8000,
+      "total_tokens": 18857,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 309,
+       "meta": 533,
+       "instructions_and_contracts": 6371,
+       "current_message": 166,
+       "history": 1721
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1439,
+      "reasoning_tokens": 1047,
+      "visible_output_tokens": 392
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-synthesis",
+   "cost_usd": 0.000937024,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 12932,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 12932,
+      "output_tokens": 8000,
+      "total_tokens": 21188,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 187,
+       "meta": 637,
+       "instructions_and_contracts": 8648,
+       "current_message": 186,
+       "history": 1773
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1202,
+      "reasoning_tokens": 776,
+      "visible_output_tokens": 426
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-synthesis",
+   "cost_usd": 0.000567496,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 13158,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 13158,
+      "output_tokens": 8000,
+      "total_tokens": 21414,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 463,
+       "meta": 637,
+       "instructions_and_contracts": 8546,
+       "current_message": 115,
+       "history": 1896
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 452,
+      "reasoning_tokens": 162,
+      "visible_output_tokens": 290
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-strategies",
+   "cost_usd": 0.001024236,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 12754,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 12754,
+      "output_tokens": 8000,
+      "total_tokens": 21010,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 187,
+       "meta": 270,
+       "instructions_and_contracts": 8708,
+       "current_message": 186,
+       "history": 1902
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1404,
+      "reasoning_tokens": 955,
+      "visible_output_tokens": 449
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": {
+    "method": "default",
+    "latency_ms": null
+   },
+   "certified_strategy_ids": [
+    "qsa-elaborative-interrogation",
+    "qsa-self-explanation-teach-back",
+    "qsa-successive-relearning",
+    "qsa-mental-contrasting-woop",
+    "qsa-active-preview-predict",
+    "qsa-error-log-control"
+   ]
+  },
+  {
+   "provider": "openrouter",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "phase": "sl-strategies",
+   "cost_usd": 0.000615404,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 6000,
+      "max_tokens": 8000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 8000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 6000,
+      "total_output_tokens": 8000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": null,
+      "input_tokens": 11364,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 11364,
+      "output_tokens": 8000,
+      "total_tokens": 19620,
+      "safety_tokens": 256,
+      "input_budget": null,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 463,
+       "meta": 270,
+       "instructions_and_contracts": 6896,
+       "current_message": 164,
+       "history": 2070
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 661,
+      "reasoning_tokens": 409,
+      "visible_output_tokens": 252
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  }
+ ],
+ "expected": [
+  "openrouter",
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "student_model": "qwen3.5:9b",
+ "reasoning": "on",
+ "cost_usd": 0.01478
+}
