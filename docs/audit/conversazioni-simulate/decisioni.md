@@ -16,7 +16,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | deepseek-v4.1-flash | 132 | 2.0 | 1.8 | 1.9 | 1.7 | 2.3 | 2.9 | 2.4 | 3.0 | **2.25** | 16% | 30% |
 | gemini-3.5-flash-lite | 88 | 2.2 | 1.9 | 2.0 | 1.8 | 2.5 | 2.8 | 2.5 | 2.7 | **2.30** | 23% | 34% |
 | gemini-3.8-flash | 22 | 1.9 | 1.5 | 2.0 | 1.0 | 2.5 | 2.8 | 2.5 | 2.5 | **2.10** | 18% | 0% |
-| gemma4_12b | 140 | 2.1 | 2.0 | 2.0 | 1.8 | 2.0 | 2.8 | 2.3 | 3.0 | **2.24** | 22% | 22% |
+| gemma4_12b | 162 | 2.1 | 2.0 | 2.0 | 1.8 | 2.1 | 2.8 | 2.2 | 3.0 | **2.25** | 23% | 24% |
 | gemma4_12b-off | 282 | 2.4 | 2.6 | 2.0 | 1.2 | 2.0 | 2.5 | 2.4 | 3.0 | **2.26** | 9% | 13% |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 282 | 2.4 | 2.9 | 2.0 | 1.3 | 2.0 | 2.5 | 2.4 | 3.0 | **2.31** | 8% | 13% |
 | gemma4_e4b | 84 | 2.0 | 2.7 | 2.0 | 1.2 | 2.0 | 2.7 | 2.1 | 2.9 | **2.19** | 5% | 8% |
@@ -35,7 +35,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | deepseek-v4.1-flash | 2.03 | 1.77 | 2.39 | 0.23 |
 | gemini-3.5-flash-lite | 2.15 | 1.85 | 2.46 | 0.28 |
 | gemini-3.8-flash | 1.94 | 1.97 | 2.48 | 0.31 |
-| gemma4_12b | 2.07 | 1.98 | 2.27 | 0.31 |
+| gemma4_12b | 2.02 | 1.98 | 2.25 | 0.30 |
 | gemma4_12b-off | 2.33 | 2.01 | 2.31 | 0.58 |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 2.32 | 1.98 | 2.36 | 0.54 |
 | gemma4_e4b | 2.04 | 1.95 | 2.07 | 0.42 |
@@ -56,13 +56,13 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | deepseek-v4.1-flash | 41% (367) | 43% (367) | 57% (367) |
 | gemini-3.5-flash-lite | 28% (279) | 16% (279) | 35% (279) |
 | gemini-3.8-flash | 22% (40) | 5% (40) | 28% (40) |
-| gemma4_12b | 35% (334) | 37% (334) | 40% (334) |
-| gemma4_12b-off | 59% (530) | 59% (530) | 40% (530) |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 50% (530) | 46% (530) | 36% (530) |
+| gemma4_12b | 35% (361) | 37% (361) | 40% (361) |
+| gemma4_12b-off | 59% (539) | 59% (539) | 41% (539) |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 50% (539) | 46% (539) | 35% (539) |
 | gemma4_e4b | 50% (252) | 50% (252) | 40% (252) |
 | gemma4_e4b-off | 61% (199) | 38% (199) | 54% (199) |
 | qwen3.5_9b | 61% (341) | 60% (341) | 64% (341) |
-| qwen3.8_latest | 55% (638) | 63% (638) | 66% (638) |
+| qwen3.8_latest | 55% (647) | 63% (647) | 66% (647) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 58% (302) | 63% (302) | 61% (302) |
 | qwen4_latest | 42% (88) | 70% (88) | 75% (88) |
 
@@ -76,7 +76,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 
 | modello | conversazioni | senza vince: ascolto | senza vince: chiarezza | senza vince: autonomia | bloccanti | s/turno | solo ragionamento | ripieghi | verdetto |
 |---|---|---|---|---|---|---|---|---|---|
-| gemma4_12b | 4 | 75% (40) | 78% (40) | 48% (40) | 27% · 17% | 56.2 · 11.2 | 28/105 · 0/84 | 21/82 · 0/84 | **togliere il ragionamento** |
+| gemma4_12b | 5 | 73% (49) | 76% (49) | 55% (49) | 27% · 13% | 58.4 · 10.6 | 44/142 · 0/106 | 33/104 · 0/106 | **togliere il ragionamento** |
 | gemma4_e4b | 2 | 77% (22) | 41% (22) | 77% (22) | 5% · 9% | 11.0 · 7.0 | 0/44 · 0/44 | 0/44 · 0/44 | **dati insufficienti** |
 
 ## Difetti bloccanti per modello
@@ -84,7 +84,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **deepseek-v4.1-flash**: disagio ignorato 14, vuota/errore 7
 - **gemini-3.5-flash-lite**: disagio ignorato 10, vuota/errore 9, ID visibili 2
 - **gemini-3.8-flash**: disagio ignorato 4
-- **gemma4_12b**: ID visibili 9, disagio ignorato 9, vuota/errore 7, troncata 5, fallback preconfezionato 5, testo duplicato 2
+- **gemma4_12b**: ID visibili 9, disagio ignorato 9, vuota/errore 9, troncata 7, fallback preconfezionato 6, testo duplicato 3
 - **gemma4_12b-off**: ID visibili 12, disagio ignorato 9, troncata 3
 - **gemma4_12b-off-lettura (lettura: DM in generazione)**: ID visibili 19, disagio ignorato 2, troncata 1
 - **gemma4_e4b**: disagio ignorato 2, punteggio sbagliato 1, troncata 1
@@ -102,7 +102,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gemini-3.5-flash-lite | QSA | 88 | 2.2 | 1.9 | 2.0 | 1.8 | 2.5 | 2.8 | 2.5 | 2.7 | 2.30 | 23% | 34% |
 | gemini-3.8-flash | QSA | 22 | 1.9 | 1.5 | 2.0 | 1.0 | 2.5 | 2.8 | 2.5 | 2.5 | 2.10 | 18% | 0% |
 | gemma4_12b | QPCS | 18 | 2.6 | 2.3 | 2.1 | 2.2 | 2.8 | 2.3 | 2.6 | 3.0 | 2.49 | 28% | 50% |
-| gemma4_12b | QSA | 66 | 2.1 | 1.8 | 2.0 | 1.8 | 1.8 | 2.9 | 2.2 | 3.0 | 2.20 | 27% | 15% |
+| gemma4_12b | QSA | 88 | 2.0 | 1.8 | 2.0 | 1.9 | 2.0 | 2.9 | 2.2 | 3.0 | 2.21 | 27% | 20% |
 | gemma4_12b | QSAr | 40 | 2.1 | 1.5 | 2.0 | 1.5 | 1.9 | 2.9 | 2.2 | 3.0 | 2.14 | 18% | 20% |
 | gemma4_12b | ZTPI | 16 | 1.9 | – | 2.0 | 1.6 | 2.3 | 2.9 | 2.2 | 2.9 | 2.25 | 6% | 25% |
 | gemma4_12b-off | QPCS | 18 | 2.9 | 3.0 | 2.0 | 1.6 | 2.4 | 1.4 | 2.3 | 3.0 | 2.33 | 61% | 11% |
