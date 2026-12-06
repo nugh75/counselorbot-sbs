@@ -17,7 +17,7 @@ import { isToolAllowed, type UserAccess } from './user-access.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { hasResearchSection, type ResearchAccess } from './research-access.ts';
 
-export type HeaderLinkKey = 'orientation' | 'assistant' | 'guide' | 'presentation' | 'profile' | 'teacher-panel' | 'admin' | 'research-evaluations' | 'research-leaderboard' | 'research-docs';
+export type HeaderLinkKey = 'orientation' | 'assistant' | 'guide' | 'presentation' | 'profile' | 'teacher-panel' | 'admin' | 'research-evaluations' | 'research-leaderboard' | 'research-experiments' | 'research-docs';
 
 // `support`: tools and help open to everyone allowed. `area`: the workspaces a
 // person can enter (Studente / Docente / Amministrazione), the entries of the
@@ -100,6 +100,10 @@ export const HEADER_LINKS: readonly (HeaderLink & { visible: Visible })[] = [
     {
         key: 'research-leaderboard', href: '/ricerca/classifica', labelKey: 'nav.researchLeaderboard', group: 'research',
         visible: ({ research }) => hasResearchSection(research, 'leaderboard'),
+    },
+    {
+        key: 'research-experiments', href: '/ricerca/modifiche', labelKey: 'nav.researchExperiments', group: 'research',
+        visible: ({ research }) => hasResearchSection(research, 'experiments'),
     },
     {
         key: 'research-docs', href: '/ricerca/documentazione', labelKey: 'nav.researchDocs', group: 'research',

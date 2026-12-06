@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react';
 import Link from 'next/link';
-import { ClipboardCheck, FileText, Trophy, type LucideIcon } from 'lucide-react';
+import { ClipboardCheck, FileText, GitCompare, Trophy, type LucideIcon } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
@@ -10,6 +10,7 @@ import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 const SECTIONS: { href: string; icon: LucideIcon; title: ResearchTextKey; body: ResearchTextKey }[] = [
     { href: '/ricerca/valutazioni', icon: ClipboardCheck, title: 'evaluations.title', body: 'home.evaluations' },
     { href: '/ricerca/classifica', icon: Trophy, title: 'leaderboard.title', body: 'home.leaderboard' },
+    { href: '/ricerca/modifiche', icon: GitCompare, title: 'experiments.title', body: 'home.experiments' },
     { href: '/ricerca/documentazione', icon: FileText, title: 'docs.title', body: 'home.docs' },
 ];
 
@@ -22,7 +23,7 @@ export default function ResearchHomePage() {
         <div className="min-h-screen bg-surface-sunken">
             <section className="page-wide space-y-6 px-4 py-8">
                 <PageHeader title={text('home.title')} subtitle={text('home.subtitle')} />
-                <ul className="grid gap-4 md:grid-cols-3">
+                <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                     {SECTIONS.map(({ href, icon: Icon, title, body }) => (
                         <li key={href}>
                             <Link href={href} className="flex h-full flex-col gap-2 rounded-card border border-line bg-surface p-4 shadow-card transition-colors hover:border-brand">

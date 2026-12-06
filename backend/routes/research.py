@@ -69,6 +69,12 @@ def get_leaderboard():
     return library.leaderboard()
 
 
+@router.get("/experiments")
+def get_experiments():
+    """Prima e dopo di ogni modifica al counselor; `available: false` se il file manca."""
+    return library.experiments()
+
+
 @router.get("/docs")
 def list_documents():
     return library.documents_index()

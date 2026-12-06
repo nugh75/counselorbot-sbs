@@ -57,7 +57,7 @@ def api(tmp_path, monkeypatch):
         yield client, identity, root, tmp_path, monkeypatch
 
 
-ROUTES = ["/research/leaderboard", "/research/docs", "/research/docs/file?path=esperimenti/README.md"]
+ROUTES = ["/research/leaderboard", "/research/experiments", "/research/docs", "/research/docs/file?path=esperimenti/README.md"]
 
 
 @pytest.mark.parametrize("url", ROUTES)
@@ -163,3 +163,13 @@ def test_missing_docs_dir_gives_an_empty_index(api):
     sections = client.get("/research/docs").json()["sections"]
     assert all(section["documents"] == [] for section in sections)
     assert client.get("/research/leaderboard").json()["available"] is False
+
+
+def test_experiments_are_served_and_a_missing_file_is_reported(api):
+    client, _identity, root, *_ = api
+    assert client.get("/research/experiments").json() == {"available": False, "changes": [], "meta": []}
+    write(root, library.EXPERIMENTS_FILE, json.dumps({"giudice": "d1", "versione_domande": "v7", "meta": [],
+                                                      "modifiche": [{"id": "a", "coppie": []}, "rotto"]}))
+    body = client.get("/research/experiments").json()
+    assert body["available"] is True and body["judge"] == "d1" and body["version"] == "v7"
+    assert body["changes"] == [{"id": "a", "coppie": []}]

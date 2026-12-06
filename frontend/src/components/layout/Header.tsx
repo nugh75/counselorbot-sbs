@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Bot, ClipboardCheck, FileText, GraduationCap, House, Route, Settings, Trophy, User, type LucideIcon } from 'lucide-react';
+import { BookOpen, Bot, ClipboardCheck, FileText, GitCompare, GraduationCap, House, Route, Settings, Trophy, User, type LucideIcon } from 'lucide-react';
 import { HeaderAccount, SignInLink } from './HeaderAccount';
 import { HeaderAreas } from './HeaderAreas';
 import { HeaderAISource } from './HeaderAISource';
@@ -32,6 +32,7 @@ const LINK_ICONS: Record<HeaderLinkKey, LucideIcon> = {
     admin: Settings,
     'research-evaluations': ClipboardCheck,
     'research-leaderboard': Trophy,
+    'research-experiments': GitCompare,
     'research-docs': FileText,
 };
 

@@ -15,9 +15,9 @@ import { cn } from '@/lib/utils';
 const FONT = 11;
 const SERIES = ['var(--lb-s1)', 'var(--lb-s2)', 'var(--lb-s3)'] as const;
 // Palette categoriale (validata in chiaro su #ffffff e in scuro su #1e293b).
-export const SERIES_VARS = '[--lb-s1:#257de0] [--lb-s2:#f47230] [--lb-s3:#00b894] dark:[--lb-s1:#338ced] dark:[--lb-s2:#e76624] dark:[--lb-s3:#00a888]';
+export const SERIES_VARS = '[--lb-s1:#257de0] [--lb-s2:#f47230] [--lb-s3:#00b894] [--lb-s4:#f2a600] [--lb-s5:#ee7fac] [--lb-s6:#008a17] dark:[--lb-s1:#338ced] dark:[--lb-s2:#e76624] dark:[--lb-s3:#00a888] dark:[--lb-s4:#d28e05] dark:[--lb-s5:#e24d8b] dark:[--lb-s6:#0aac23]';
 
-function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
+export function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
     const ref = useRef<T>(null);
     const [width, setWidth] = useState(0);
     useEffect(() => {
@@ -30,9 +30,9 @@ function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] 
     return [ref, width];
 }
 
-interface Hover { x: number; y: number; lines: string[] }
+export interface Hover { x: number; y: number; lines: string[] }
 
-function TooltipBox({ hover }: { hover: Hover | null }) {
+export function TooltipBox({ hover }: { hover: Hover | null }) {
     if (!hover) return null;
     return (
         <div

@@ -20,6 +20,7 @@ from .research_pages import research_docs_dir
 logger = logging.getLogger(__name__)
 
 LEADERBOARD_FILE = "conversazioni-simulate/decisioni/classifica-righe.json"
+EXPERIMENTS_FILE = "esperimenti/modifiche.json"
 DOC_SUFFIXES = (".md", ".json")
 DOC_MAX_BYTES = 2_000_000
 _CHANNELS = ("api", "local")
@@ -208,3 +209,32 @@ def read_document(relative: str) -> dict[str, Any]:
         except ValueError:
             pass
     return {"path": relative, "title": _title(path), "kind": kind, "content": content}
+
+
+# --- Modifiche ---------------------------------------------------------------
+
+def experiments() -> dict:
+    """`{available, changes, meta}`: prima e dopo di ogni modifica al counselor (scripts/experiment_rows.py);
+    `available: false` se il file manca o non è valido."""
+    path = _root() / EXPERIMENTS_FILE
+    empty = {"available": False, "changes": [], "meta": []}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return empty
+    except (OSError, ValueError) as exc:
+        logger.warning("Modifiche non leggibili (%s): %s", path, exc)
+        return empty
+    changes = data.get("modifiche") if isinstance(data, dict) else None
+    if not isinstance(changes, list):
+        logger.warning("Modifiche senza elenco: %s", path)
+        return empty
+    meta = data.get("meta")
+    meta = [item for item in meta if isinstance(item, dict)] if isinstance(meta, list) else []
+    return {
+        "available": True,
+        "changes": [item for item in changes if isinstance(item, dict)],
+        "judge": data.get("giudice"),
+        "version": data.get("versione_domande"),
+        "meta": meta,
+    }

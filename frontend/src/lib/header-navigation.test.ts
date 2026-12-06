@@ -22,6 +22,7 @@ const FIXTURE_ENTRY: Record<HeaderLink['key'], keyof typeof ENTRY_HREFS & keyof 
     admin: 'admin',
     'research-evaluations': 'evaluations',
     'research-leaderboard': 'leaderboard',
+    'research-experiments': 'experiments',
     'research-docs': 'docs',
 };
 const LINK_LABELS = Object.fromEntries(Object.entries(FIXTURE_ENTRY).map(([key, entry]) => [key, LABELS[entry]])) as Record<HeaderLink['key'], string>;
@@ -63,7 +64,7 @@ test('one description drives the bar, the Area selector and the menu at every wi
 });
 
 test('links keep their order, destinations and groups', () => {
-    assert.deepEqual(HEADER_LINKS.map((link: HeaderLink) => link.key), ['orientation', 'assistant', 'guide', 'presentation', 'profile', 'teacher-panel', 'admin', 'research-evaluations', 'research-leaderboard', 'research-docs']);
+    assert.deepEqual(HEADER_LINKS.map((link: HeaderLink) => link.key), ['orientation', 'assistant', 'guide', 'presentation', 'profile', 'teacher-panel', 'admin', 'research-evaluations', 'research-leaderboard', 'research-experiments', 'research-docs']);
     for (const link of HEADER_LINKS as readonly HeaderLink[]) assert.equal(link.href, ENTRY_HREFS[FIXTURE_ENTRY[link.key]], link.key);
     // The «Area» selector of P4 reads this group: Studente, Docente, Amministrazione.
     assert.deepEqual(HEADER_LINKS.filter((link: HeaderLink) => link.group === 'area').map((link: HeaderLink) => link.key), ['presentation', 'profile', 'teacher-panel', 'admin']);
@@ -201,8 +202,8 @@ for (const [key, pathname, search, expected] of CURRENT_CASES) {
 }
 
 test('a research-only instance shows only the research links', () => {
-    const sections = ['evaluations', 'leaderboard', 'docs'] as const;
-    assert.deepEqual(keys(nav('R', { research: { sections: [...sections], only: true } })), ['research-evaluations', 'research-leaderboard', 'research-docs']);
+    const sections = ['evaluations', 'leaderboard', 'experiments', 'docs'] as const;
+    assert.deepEqual(keys(nav('R', { research: { sections: [...sections], only: true } })), ['research-evaluations', 'research-leaderboard', 'research-experiments', 'research-docs']);
     assert.ok(keys(nav('R', { research: { sections: [...sections], only: false } })).includes('orientation'));
 });
 
