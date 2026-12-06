@@ -415,8 +415,9 @@ function CostTable({ rows, lang, text }: { rows: LeaderboardRow[]; lang: string;
     const usd = (value: number | null | undefined, digits: number) =>
         typeof value === 'number' ? `$ ${value.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits })}` : '–';
     const paid = (row: LeaderboardRow) => typeof row.costo_risposta === 'number';
-    const money = (row: LeaderboardRow, value: number | null | undefined, digits: number) =>
-        paid(row) ? usd(value, digits) : <span className="text-ink-muted">{text('leaderboard.cost.local')}</span>;
+    // Modelli locali: «gratis» solo nella prima colonna in denaro, «–» nelle altre (meno rumore).
+    const money = (row: LeaderboardRow, value: number | null | undefined, digits: number, first = false) =>
+        paid(row) ? usd(value, digits) : <span className="whitespace-nowrap text-ink-muted">{first ? text('leaderboard.cost.local') : '–'}</span>;
     const head = 'border-b border-line px-3 py-2 text-right text-xs font-semibold text-ink-muted';
     const cell = 'border-b border-line px-3 py-2 text-right tabular-nums';
     return (
@@ -450,7 +451,7 @@ function CostTable({ rows, lang, text }: { rows: LeaderboardRow[]; lang: string;
                                         <span className="block text-xs text-ink-muted">{text('leaderboard.cost.reasoning', { n: tokens(row.token_ragionamento) })}</span>
                                     )}
                                 </td>
-                                <td className={cell}>{money(row, row.costo_risposta, 4)}</td>
+                                <td className={cell}>{money(row, row.costo_risposta, 4, true)}</td>
                                 <td className={cell}>{money(row, row.costo_chat, 3)}</td>
                                 <td className={cell}>{money(row, typeof row.costo_risposta === 'number' ? row.costo_risposta * 1000 : null, 2)}</td>
                                 <td className={cell}>{money(row, row.costo_totale, 2)}</td>
