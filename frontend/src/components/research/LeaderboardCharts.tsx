@@ -327,7 +327,19 @@ export function DimensionDots({ rows, series, expanded, ariaLabel }: { rows: Dot
 
 export interface HeatRow { id: string; label: string; cells: (number | null)[]; praise: number | null }
 
-// Tabella a intensità: punteggi 0-3 su una sola tinta, più scuro = meglio.
+// Semaforo per colonna: verde = migliore della colonna, giallo = a metà, rosso = peggiore.
+// La scala va dal minimo al massimo dei valori mostrati, così le differenze piccole si vedono.
+function trafficLight(value: number, min: number, max: number, lowerIsBetter = false) {
+    let t = max > min ? (value - min) / (max - min) : 0.5;
+    if (lowerIsBetter) t = 1 - t;
+    const hue = Math.round(t * 130); // 0 rosso, ~55 giallo, 130 verde
+    return `color-mix(in oklab, hsl(${hue} 75% 50%) 42%, var(--surface))`;
+}
+
+function range(values: (number | null)[]) {
+    const nums = values.filter((v): v is number => typeof v === 'number');
+    return nums.length ? { min: Math.min(...nums), max: Math.max(...nums) } : { min: 0, max: 0 };
+}
 export function GridHeatmap({ rows, columns, praiseLabel, modelLabel, expanded }: {
     rows: HeatRow[];
     columns: string[];
@@ -335,10 +347,8 @@ export function GridHeatmap({ rows, columns, praiseLabel, modelLabel, expanded }
     modelLabel: string;
     expanded: boolean;
 }) {
-    const shade = (v: number) => {
-        const share = Math.round(6 + (Math.max(0, Math.min(3, v)) / 3) * 50);
-        return `color-mix(in oklab, var(--lb-s1) ${share}%, var(--surface))`;
-    };
+    const ranges = columns.map((_, i) => range(rows.map((r) => r.cells[i])));
+    const praiseRange = range(rows.map((r) => r.praise));
     return (
         <div className="overflow-x-auto" tabIndex={0}>
             <table className={cn('w-full border-separate border-spacing-[2px] text-ink-body', expanded ? 'text-base' : 'text-sm')}>
@@ -355,11 +365,14 @@ export function GridHeatmap({ rows, columns, praiseLabel, modelLabel, expanded }
                             <th scope="row" className="whitespace-nowrap px-2 py-1 text-left font-medium text-ink">{r.label}</th>
                             {r.cells.map((v, i) => (
                                 <td key={columns[i]} className="rounded-control px-2 py-1.5 text-center tabular-nums text-ink"
-                                    style={{ background: typeof v === 'number' ? shade(v) : 'var(--surface-sunken)' }}>
+                                    style={{ background: typeof v === 'number' ? trafficLight(v, ranges[i].min, ranges[i].max) : 'var(--surface-sunken)' }}>
                                     {typeof v === 'number' ? v.toFixed(2) : '–'}
                                 </td>
                             ))}
-                            <td className="px-2 py-1.5 text-center tabular-nums text-ink-body">{typeof r.praise === 'number' ? r.praise.toFixed(2) : '–'}</td>
+                            <td className="rounded-control px-2 py-1.5 text-center tabular-nums text-ink"
+                                style={{ background: typeof r.praise === 'number' ? trafficLight(r.praise, praiseRange.min, praiseRange.max, true) : 'var(--surface-sunken)' }}>
+                                {typeof r.praise === 'number' ? r.praise.toFixed(2) : '–'}
+                            </td>
                         </tr>
                     ))}
                 </tbody>

@@ -106,8 +106,8 @@ const texts = {
     ],
     'leaderboard.grid': ['Griglia di valutazione', 'Evaluation grid'],
     'leaderboard.grid.note': [
-        'Punteggi medi da 0 a 3: più scuro è meglio. Lodi: complimenti per risposta, meno è meglio.',
-        'Mean scores from 0 to 3: darker is better. Praise: compliments per reply, fewer is better.',
+        'Punteggi medi da 0 a 3. Colori per colonna: verde = il migliore della colonna, giallo = a metà, rosso = il peggiore (rispetto ai modelli mostrati, non in assoluto). Lodi: complimenti per risposta, meno è meglio (verde = meno lodi).',
+        'Mean scores from 0 to 3. Colours per column: green = best in the column, yellow = middle, red = worst (relative to the models shown, not absolute). Praise: compliments per reply, fewer is better (green = less praise).',
     ],
     'leaderboard.grid.mean': ['Media', 'Mean'],
     'leaderboard.grid.praise': ['Lodi', 'Praise'],
