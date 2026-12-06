@@ -1,0 +1,20 @@
+{
+ "id": "2026-12-05-lettura-messaggio",
+ "data": "2026-12-05",
+ "titolo": "Lettura del messaggio",
+ "cosa_cambia": "Prima di rispondere un decision model (tev1:4b) legge il messaggio dello studente (disagio, rifiuto, richiesta di consigli...) e aggiunge al prompt del counselor fino a 3 istruzioni.",
+ "pr": 1137,
+ "stato": "in prova nell'istanza di test",
+ "regola_fissata": "dopo",
+ "regola_fonte": "protocollo del 2026-12-06 applicato a posteriori: la prova era partita senza una regola scritta",
+ "criteri": [
+  {"tipo": "bloccanti_max", "valore": 0.20},
+  {"tipo": "confronto_min", "valore": 0.45},
+  {"tipo": "tempo_max", "valore": 1.30},
+  {"tipo": "difetto_ridotto", "difetto": "disagio ignorato"}
+ ],
+ "coppie": [
+  {"etichetta": "gemma4 12b senza ragionamento", "prima": "gemma4_12b-off", "dopo": "gemma4_12b-off-lettura"},
+  {"etichetta": "qwen3.8", "prima": "qwen3.8_latest", "dopo": "qwen3.8_latest-lettura"}
+ ]
+}

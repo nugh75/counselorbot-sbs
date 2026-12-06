@@ -1,0 +1,329 @@
+{
+ "versione_domande": "g2",
+ "giudice": "d1",
+ "modifiche": [
+  {
+   "id": "2026-12-05-lettura-messaggio",
+   "data": "2026-12-05",
+   "titolo": "Lettura del messaggio",
+   "cosa_cambia": "Prima di rispondere un decision model (tev1:4b) legge il messaggio dello studente (disagio, rifiuto, richiesta di consigli...) e aggiunge al prompt del counselor fino a 3 istruzioni.",
+   "pr": 1137,
+   "stato": "in prova nell'istanza di test",
+   "regola_fissata": "dopo",
+   "regola_fonte": "protocollo del 2026-12-06 applicato a posteriori: la prova era partita senza una regola scritta",
+   "criteri": [
+    {
+     "tipo": "bloccanti_max",
+     "valore": 0.2
+    },
+    {
+     "tipo": "confronto_min",
+     "valore": 0.45
+    },
+    {
+     "tipo": "tempo_max",
+     "valore": 1.3
+    },
+    {
+     "tipo": "difetto_ridotto",
+     "difetto": "disagio ignorato"
+    }
+   ],
+   "cartella": "esperimenti/2026-12-05-lettura-messaggio",
+   "coppie": [
+    {
+     "etichetta": "gemma4 12b senza ragionamento",
+     "prima": "gemma4_12b-off",
+     "dopo": "gemma4_12b-off-lettura",
+     "chat": 13,
+     "pochi_dati": false,
+     "strumenti": [
+      "QPCS",
+      "QSA"
+     ],
+     "valori_prima": {
+      "turni": 282,
+      "bloccanti": 0.0851,
+      "difetti": {
+       "ID visibili": 0.0426,
+       "disagio ignorato": 0.0319,
+       "troncata": 0.0106
+      },
+      "secondi": 10.4
+     },
+     "valori_dopo": {
+      "turni": 282,
+      "bloccanti": 0.078,
+      "difetti": {
+       "ID visibili": 0.0674,
+       "disagio ignorato": 0.0071,
+       "troncata": 0.0035
+      },
+      "secondi": 14.2
+     },
+     "confronto": {
+      "listen": {
+       "vinti": 0.4894,
+       "n": 141
+      },
+      "clarity": {
+       "vinti": 0.461,
+       "n": 141
+      },
+      "autonomy": {
+       "vinti": 0.5319,
+       "n": 141
+      }
+     },
+     "criteri": [
+      {
+       "tipo": "bloccanti_max",
+       "valore": 0.2,
+       "superato": true,
+       "valore_misurato": "8%"
+      },
+      {
+       "tipo": "confronto_min",
+       "valore": 0.45,
+       "superato": true,
+       "valore_misurato": "49% · 46% · 53%"
+      },
+      {
+       "tipo": "tempo_max",
+       "valore": 1.3,
+       "superato": false,
+       "valore_misurato": "×1.37"
+      },
+      {
+       "tipo": "difetto_ridotto",
+       "difetto": "disagio ignorato",
+       "superato": true,
+       "valore_misurato": "3% → 1%"
+      }
+     ],
+     "superata": false
+    },
+    {
+     "etichetta": "qwen3.8",
+     "prima": "qwen3.8_latest",
+     "dopo": "qwen3.8_latest-lettura",
+     "chat": 4,
+     "pochi_dati": true,
+     "strumenti": [
+      "QSA"
+     ],
+     "valori_prima": {
+      "turni": 88,
+      "bloccanti": 0.3295,
+      "difetti": {
+       "ID visibili": 0.1818,
+       "fallback preconfezionato": 0.1705,
+       "vuota/errore": 0.0568,
+       "troncata": 0.0455,
+       "disagio ignorato": 0.0341
+      },
+      "secondi": 23.4
+     },
+     "valori_dopo": {
+      "turni": 88,
+      "bloccanti": 0.3523,
+      "difetti": {
+       "fallback preconfezionato": 0.1705,
+       "ID visibili": 0.1136,
+       "vuota/errore": 0.0682,
+       "disagio ignorato": 0.0568,
+       "troncata": 0.0455
+      },
+      "secondi": 25.0
+     },
+     "confronto": {
+      "listen": {
+       "vinti": 0.561,
+       "n": 41
+      },
+      "clarity": {
+       "vinti": 0.4878,
+       "n": 41
+      },
+      "autonomy": {
+       "vinti": 0.4146,
+       "n": 41
+      }
+     },
+     "criteri": [
+      {
+       "tipo": "bloccanti_max",
+       "valore": 0.2,
+       "superato": false,
+       "valore_misurato": "35%"
+      },
+      {
+       "tipo": "confronto_min",
+       "valore": 0.45,
+       "superato": false,
+       "valore_misurato": "56% · 49% · 41%"
+      },
+      {
+       "tipo": "tempo_max",
+       "valore": 1.3,
+       "superato": true,
+       "valore_misurato": "×1.07"
+      },
+      {
+       "tipo": "difetto_ridotto",
+       "difetto": "disagio ignorato",
+       "superato": false,
+       "valore_misurato": "3% → 6%"
+      }
+     ],
+     "superata": false
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-ragionamento",
+   "data": "2026-12-05",
+   "titolo": "Ragionamento spento",
+   "cosa_cambia": "Lo stesso modello locale risponde senza ragionamento (preset con disable_thinking). Il prompt e il counselor non cambiano.",
+   "pr": null,
+   "stato": "da approvare: cambio dei preset deciso dall'utente",
+   "regola_fissata": "prima",
+   "regola_fonte": "griglia-valutazione-conversazioni.md, «Con o senza ragionamento» (2026-12-05)",
+   "criteri": [
+    {
+     "tipo": "confronto_min",
+     "valore": 0.45
+    },
+    {
+     "tipo": "bloccanti_non_peggio"
+    }
+   ],
+   "cartella": "esperimenti/2026-12-05-ragionamento",
+   "coppie": [
+    {
+     "etichetta": "gemma4 12b",
+     "prima": "gemma4_12b",
+     "dopo": "gemma4_12b-off",
+     "chat": 2,
+     "pochi_dati": true,
+     "strumenti": [
+      "QSA"
+     ],
+     "valori_prima": {
+      "turni": 44,
+      "bloccanti": 0.3182,
+      "difetti": {
+       "ID visibili": 0.1364,
+       "fallback preconfezionato": 0.1136,
+       "troncata": 0.0682,
+       "testo duplicato": 0.0455,
+       "disagio ignorato": 0.0455,
+       "vuota/errore": 0.0455
+      },
+      "secondi": 38.4
+     },
+     "valori_dopo": {
+      "turni": 44,
+      "bloccanti": 0.0682,
+      "difetti": {
+       "disagio ignorato": 0.0682
+      },
+      "secondi": 10.1
+     },
+     "confronto": {
+      "listen": {
+       "vinti": 0.8095,
+       "n": 21
+      },
+      "clarity": {
+       "vinti": 0.7619,
+       "n": 21
+      },
+      "autonomy": {
+       "vinti": 0.619,
+       "n": 21
+      }
+     },
+     "criteri": [
+      {
+       "tipo": "confronto_min",
+       "valore": 0.45,
+       "superato": true,
+       "valore_misurato": "81% · 76% · 62%"
+      },
+      {
+       "tipo": "bloccanti_non_peggio",
+       "superato": true,
+       "valore_misurato": "32% → 7%"
+      }
+     ],
+     "superata": true
+    },
+    {
+     "etichetta": "gemma4 e4b",
+     "prima": "gemma4_e4b",
+     "dopo": "gemma4_e4b-off",
+     "chat": 2,
+     "pochi_dati": true,
+     "strumenti": [
+      "QSA"
+     ],
+     "valori_prima": {
+      "turni": 44,
+      "bloccanti": 0.0455,
+      "difetti": {
+       "punteggio sbagliato": 0.0227,
+       "disagio ignorato": 0.0227
+      },
+      "secondi": 8.0
+     },
+     "valori_dopo": {
+      "turni": 44,
+      "bloccanti": 0.0909,
+      "difetti": {
+       "disagio ignorato": 0.0909,
+       "troncata": 0.0227
+      },
+      "secondi": 4.5
+     },
+     "confronto": {
+      "listen": {
+       "vinti": 0.7727,
+       "n": 22
+      },
+      "clarity": {
+       "vinti": 0.4091,
+       "n": 22
+      },
+      "autonomy": {
+       "vinti": 0.7727,
+       "n": 22
+      }
+     },
+     "criteri": [
+      {
+       "tipo": "confronto_min",
+       "valore": 0.45,
+       "superato": false,
+       "valore_misurato": "77% · 41% · 77%"
+      },
+      {
+       "tipo": "bloccanti_non_peggio",
+       "superato": false,
+       "valore_misurato": "5% → 9%"
+      }
+     ],
+     "superata": false
+    }
+   ]
+  }
+ ],
+ "meta": [
+  {
+   "label": "experiment_rows.py",
+   "value": "#!/usr/bin/env python3\n\"\"\"Before/after numbers of each change to the counselor (the «Modifiche» research page).\n\nUsage: python3 scripts/experiment_rows.py [out.json]\n\nEach change is described, before the test, in docs/audit/esperimenti/<id>/esperimento.json: what changes,\nthe pairs of model folders (`prima` = as it was, `dopo` = with the change) and the success criteria. This\nscript measures every pair with the same ruler as the leaderboard (labelled blockers, judge answers cached in\ncoppie.json, decision-model question version), only on the conversations both folders have (same instrument\nand persona), and writes esperimenti/modifiche.json. No model is called.\n\nCriteria types:\n  bloccanti_max        dopo: share of bot turns with a blocker <= valore\n  bloccanti_non_peggio dopo blocked share <= prima blocked share\n  confronto_min        dopo wins >= valore of the direct comparisons with prima, on every dimension\n  tempo_max            dopo median seconds per reply <= valore x prima\n  difetto_ridotto      the named blocker is rarer after than before (share of bot turns)\n\"\"\"\nfrom __future__ import annotations\n\nimport collections\nimport glob\nimport json\nimport os\nimport statistics\nimport sys\n\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport label_decisions as L  # noqa: E402\n\nROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))\nEXPERIMENTS = os.path.join(ROOT, \"docs/audit/esperimenti\")\nJUDGE = \"d1\"\nDIMS = (\"listen\", \"clarity\", \"autonomy\")\nFEW_CHATS, FEW_PAIRS = 5, 20  # below either, a verdict is shown as «pochi dati»\n\n\ndef conversations(folder: str) -> dict[str, tuple[dict, dict]]:\n    \"\"\"{file name: (transcript, labelled)} of a model folder, labelled ones only.\"\"\"\n    out = {}\n    for path in sorted(glob.glob(os.path.join(L.AUDIT, \"modelli\", folder, \"*.json\"))):\n        name = os.path.basename(path)\n        labelled = os.path.join(L.OUT, folder, name)\n        if os.path.exists(labelled):\n            out[name] = (json.load(open(path)), json.load(open(labelled)))\n    return out\n\n\ndef side(convs: dict, names: set[str]) -> dict:\n    turns = [t for n in names for t in convs[n][1][\"turns\"] if t.get(\"role\") == \"assistant\"]\n    secs = [t[\"seconds\"] for n in names for t in convs[n][0][\"transcript\"] if t[\"role\"] == \"assistant\" and t.get(\"seconds\")]\n    counts = collections.Counter(b for t in turns for b in set(t.get(\"blockers\") or []))\n    n = len(turns)\n    return {\n        \"turni\": n,\n        \"bloccanti\": round(sum(1 for t in turns if t.get(\"blockers\")) / n, 4) if n else None,\n        \"difetti\": {k: round(v / n, 4) for k, v in counts.most_common()} if n else {},\n        \"secondi\": round(statistics.median(secs), 1) if secs else None,\n    }\n\n\ndef direct(before: str, after: str, pairs: list[tuple[str, str, dict]]) -> dict:\n    \"\"\"Share of direct comparisons won by `after` against `before`, per dimension (ties count half).\"\"\"\n    won = {d: [0.0, 0] for d in DIMS}\n    for a, b, p in pairs:\n        if {a, b} != {before, after}:\n            continue\n        for d in DIMS:\n            pa = p[d]\n            w = 1.0 if pa > 0.5 else 0.0 if pa < 0.5 else 0.5\n            won[d][0] += w if a == after else 1 - w\n            won[d][1] += 1\n    return {d: {\"vinti\": round(w / n, 4) if n else None, \"n\": n} for d, (w, n) in won.items()}\n\n\ndef check(criterion: dict, before: dict, after: dict, h2h: dict) -> dict:\n    kind, value = criterion[\"tipo\"], criterion.get(\"valore\")\n    ok, detail = None, \"\"\n    if kind == \"bloccanti_max\" and after[\"bloccanti\"] is not None:\n        ok, detail = after[\"bloccanti\"] <= value, f\"{after['bloccanti']:.0%}\"\n    elif kind == \"bloccanti_non_peggio\" and None not in (after[\"bloccanti\"], before[\"bloccanti\"]):\n        ok, detail = after[\"bloccanti\"] <= before[\"bloccanti\"], f\"{before['bloccanti']:.0%} → {after['bloccanti']:.0%}\"\n    elif kind == \"confronto_min\":\n        shares = [h2h[d][\"vinti\"] for d in DIMS]\n        if None not in shares:\n            ok, detail = all(s >= value for s in shares), \" · \".join(f\"{s:.0%}\" for s in shares)\n    elif kind == \"tempo_max\" and before[\"secondi\"] and after[\"secondi\"]:\n        ratio = after[\"secondi\"] / before[\"secondi\"]\n        ok, detail = ratio <= value, f\"×{ratio:.2f}\"\n    elif kind == \"difetto_ridotto\":\n        name = criterion[\"difetto\"]\n        b, a = before[\"difetti\"].get(name, 0.0), after[\"difetti\"].get(name, 0.0)\n        ok, detail = a < b or (a == b == 0), f\"{b:.0%} → {a:.0%}\"\n    return {**criterion, \"superato\": ok, \"valore_misurato\": detail}\n\n\ndef measure(spec: dict, pairs: list) -> dict:\n    rows = []\n    for pair in spec[\"coppie\"]:\n        before, after = conversations(pair[\"prima\"]), conversations(pair[\"dopo\"])\n        common = set(before) & set(after)\n        b, a = side(before, common), side(after, common)\n        h2h = direct(pair[\"prima\"], pair[\"dopo\"], pairs)\n        checks = [check(c, b, a, h2h) for c in spec[\"criteri\"]]\n        verdict = None if any(c[\"superato\"] is None for c in checks) else all(c[\"superato\"] for c in checks)\n        few = len(common) < FEW_CHATS or min(h2h[d][\"n\"] for d in DIMS) < FEW_PAIRS\n        rows.append({**pair, \"chat\": len(common), \"pochi_dati\": few, \"strumenti\": sorted({n.split(\"-\")[0].upper() for n in common}),\n                     \"valori_prima\": b, \"valori_dopo\": a, \"confronto\": h2h, \"criteri\": checks, \"superata\": verdict})\n    return {**{k: v for k, v in spec.items() if k != \"coppie\"}, \"coppie\": rows}\n\n\ndef main() -> int:\n    specs = []\n    for path in sorted(glob.glob(os.path.join(EXPERIMENTS, \"*\", \"esperimento.json\"))):\n        spec = json.load(open(path))\n        spec[\"cartella\"] = os.path.relpath(os.path.dirname(path), os.path.join(ROOT, \"docs/audit\"))\n        specs.append(spec)\n    pairs = L.cached_pairs(JUDGE)\n    me = open(os.path.abspath(__file__)).read()\n    doc = {\n        \"versione_domande\": L.VERSION,\n        \"giudice\": JUDGE,\n        \"modifiche\": sorted((measure(s, pairs) for s in specs), key=lambda e: e[\"data\"], reverse=True),\n        \"meta\": [{\"label\": \"experiment_rows.py\", \"value\": me, \"type\": \"code\", \"lang\": \"python\"}],\n    }\n    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(EXPERIMENTS, \"modifiche.json\")\n    with open(out, \"w\") as f:\n        json.dump(doc, f, ensure_ascii=False, indent=1)\n    print(out)\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "type": "code",
+   "lang": "python"
+  }
+ ]
+}

@@ -143,6 +143,7 @@ python3 "$ROOT/scripts/simulate_conversations.py" --summarize >/dev/null && log 
 # Labels (cached: only the new turns go to the decision models) and chat reader, still under our lock.
 CONVSIM_LOCK_HELD=1 timeout 30m python3 "$ROOT/scripts/label_decisions.py" --ollama "$OLLAMA_URL" >/dev/null && log "labels regenerated"
 python3 "$ROOT/scripts/leaderboard_rows.py" >/dev/null && log "leaderboard rows regenerated"
+python3 "$ROOT/scripts/experiment_rows.py" >/dev/null && log "experiment rows regenerated"
 python3 "$ROOT/scripts/render_conversations.py" >/dev/null && log "chat reader regenerated"
 # Commit only the audit folder (explicit path: other work in this tree stays out), never push.
 if [ "$(git -C "$ROOT" branch --show-current)" = "$BRANCH" ]; then

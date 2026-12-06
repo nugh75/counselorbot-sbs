@@ -2,6 +2,8 @@
 
 Ogni esperimento sui modelli e sui decision model ha una voce qui: data, domanda, cosa è stato fatto, dati, risultato, decisione. I dati grezzi stanno nella cartella dell'esperimento; le chat simulate in [`../conversazioni-simulate/`](../conversazioni-simulate/), la griglia in [`../griglia-valutazione-conversazioni.md`](../griglia-valutazione-conversazioni.md).
 
+Ogni modifica al counselor ha anche un file `esperimento.json` nella sua cartella, scritto **prima** della prova: cosa cambia, le coppie di varianti (`prima` com'era, `dopo` con la modifica) e i criteri di successo. Il metro non cambia: stessi difetti bloccanti, stesso giudice e stesse domande della classifica. `scripts/experiment_rows.py` misura ogni coppia solo sulle chat che hanno in comune e scrive `modifiche.json`, letto dalla pagina Ricerca → Modifiche. Criteri: `bloccanti_max`, `bloccanti_non_peggio`, `confronto_min` (confronto diretto dopo contro prima, su ascolto, chiarezza e autonomia), `tempo_max` (rapporto dei secondi mediani), `difetto_ridotto`. Con meno di 5 chat in comune o meno di 20 confronti diretti l'esito è segnato «pochi dati». `regola_fissata: "dopo"` segnala una regola scritta a posteriori.
+
 Regole: i dati sono di studenti simulati, mai di studenti veri; gli script delle prove sono copiati com'erano (i nomi dei file letti e scritti sono quelli della cartella di lavoro, la mappa è nel README dell'esperimento); l'indirizzo di Ollama va impostato a mano.
 
 | Data | Esperimento | Esito | Cartella |

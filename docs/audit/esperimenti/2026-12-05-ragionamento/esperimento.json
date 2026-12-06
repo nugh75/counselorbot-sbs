@@ -1,0 +1,18 @@
+{
+ "id": "2026-12-05-ragionamento",
+ "data": "2026-12-05",
+ "titolo": "Ragionamento spento",
+ "cosa_cambia": "Lo stesso modello locale risponde senza ragionamento (preset con disable_thinking). Il prompt e il counselor non cambiano.",
+ "pr": null,
+ "stato": "da approvare: cambio dei preset deciso dall'utente",
+ "regola_fissata": "prima",
+ "regola_fonte": "griglia-valutazione-conversazioni.md, «Con o senza ragionamento» (2026-12-05)",
+ "criteri": [
+  {"tipo": "confronto_min", "valore": 0.45},
+  {"tipo": "bloccanti_non_peggio"}
+ ],
+ "coppie": [
+  {"etichetta": "gemma4 12b", "prima": "gemma4_12b", "dopo": "gemma4_12b-off"},
+  {"etichetta": "gemma4 e4b", "prima": "gemma4_e4b", "dopo": "gemma4_e4b-off"}
+ ]
+}
