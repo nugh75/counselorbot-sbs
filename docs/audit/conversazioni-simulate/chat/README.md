@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-123 conversazioni.
+124 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -90,6 +90,7 @@ seguita dai difetti più frequenti.
 | QSA | inglese | gemma4:12b | off · lettura | sì | 22 | 2.27 | 2.6 | 2.0 | 2.5 | 0 | 14 | 1266 | 0 | 3 · 1 | 5% (disagio ignorato 1) | [leggi](gemma4_12b-off-lettura/qsa-local-inglese.md) |
 | QSA | inglese | gemma4:12b | on | no | 22 | 2.40 | 2.5 | 1.9 | 2.4 | 0 | 57 | 1124 | 5 | 9 · 1 | 14% (troncata 2, disagio ignorato 1) | [leggi](gemma4_12b/qsa-local-inglese.md) |
 | QSA | inglese | google/gemini-3.8-flash | on | no | 22 | 2.38 | 2.5 | 1.9 | 2.6 | 0 | 24 | 1341 | 1 | 4 · 0 | 0% | [leggi](gemini-3.8-flash/qsa-api-inglese.md) |
+| QSA | inglese | openai/gpt-6-luna | on | no | 22 | 2.47 | 2.4 | 2.0 | 2.5 | 0 | 17 | 1173 | 0 | 3 · 0 | 0% | [leggi](gpt-6-luna/qsa-api-inglese.md) |
 | QSA | inglese | qwen3.8:latest | on | no | 22 | 2.16 | 2.4 | 1.7 | 2.3 | 0 | 23 | 1208 | 1 | 5 · 3 | 18% (disagio ignorato 3, ID visibili 1) | [leggi](qwen3.8_latest/qsa-local-inglese.md) |
 | QSA | interessato | deepseek/deepseek-v4.1-flash-1017 | on | no | 22 | 2.45 | 2.6 | 1.8 | 2.5 | 1 | 42 | 1231 | 3 | 4 · 0 | 0% | [leggi](deepseek-v4.1-flash/qsa-api-interessato.md) |
 | QSA | interessato | gemma4:12b | off | no | 22 | 2.17 | 2.6 | 2.0 | 2.3 | 2 | 11 | 1514 | 0 | 8 · 2 | 9% (disagio ignorato 2) | [leggi](gemma4_12b-off/qsa-local-interessato.md) |
