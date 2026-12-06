@@ -1,0 +1,394 @@
+{
+ "version": "g2",
+ "generated": "2026-12-06T11:14",
+ "models": [
+  {
+   "folder": "gemma4_12b",
+   "model": "gemma4_12b",
+   "reasoning": "on",
+   "lettura": false,
+   "chats": 5,
+   "turns": 100,
+   "overall": 2.225156550202804,
+   "grid": {
+    "G1": 2.0434782608695654,
+    "G2": 2.076923076923077,
+    "G3": 2.0106382978723403,
+    "G4": 1.648936170212766,
+    "G5": 1.872340425531915,
+    "G6": 2.872340425531915,
+    "G7": 2.297872340425532,
+    "G8": 2.978723404255319
+   },
+   "scores": {
+    "ascolto": 2.030933546628525,
+    "chiarezza": 1.9613380712630246,
+    "autonomia": 2.2853348372096165,
+    "lode": 0.26233522224504063
+   },
+   "blocked": 0.22,
+   "good": 0.18,
+   "blockers": {
+    "troncata": 5,
+    "ID visibili": 6,
+    "fallback preconfezionato": 5,
+    "testo duplicato": 2,
+    "disagio ignorato": 4,
+    "vuota/errore": 6
+   },
+   "seconds_median": 33.05,
+   "pairwise": {
+    "listen": {
+     "won": 0.3018867924528302,
+     "n": 212
+    },
+    "clarity": {
+     "won": 0.33962264150943394,
+     "n": 212
+    },
+    "autonomy": {
+     "won": 0.3632075471698113,
+     "n": 212
+    }
+   }
+  },
+  {
+   "folder": "gemma4_12b-off",
+   "model": "gemma4_12b",
+   "reasoning": "off",
+   "lettura": false,
+   "chats": 13,
+   "turns": 282,
+   "overall": 2.259645639796224,
+   "grid": {
+    "G1": 2.404255319148936,
+    "G2": 2.619718309859155,
+    "G3": 2.0460992907801416,
+    "G4": 1.2163120567375887,
+    "G5": 1.9539007092198581,
+    "G6": 2.482269503546099,
+    "G7": 2.354609929078014,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.3321186008210497,
+    "chiarezza": 2.006393144051005,
+    "autonomia": 2.311372432532169,
+    "lode": 0.5797079789117231
+   },
+   "blocked": 0.0851063829787234,
+   "good": 0.13120567375886524,
+   "blockers": {
+    "ID visibili": 12,
+    "disagio ignorato": 9,
+    "troncata": 3
+   },
+   "seconds_median": 10.350000000000001,
+   "pairwise": {
+    "listen": {
+     "won": 0.5471204188481675,
+     "n": 382
+    },
+    "clarity": {
+     "won": 0.5471204188481675,
+     "n": 382
+    },
+    "autonomy": {
+     "won": 0.3900523560209424,
+     "n": 382
+    }
+   }
+  },
+  {
+   "folder": "gemma4_12b-off-lettura",
+   "model": "gemma4_12b",
+   "reasoning": "off",
+   "lettura": true,
+   "chats": 12,
+   "turns": 264,
+   "overall": 2.303997859025033,
+   "grid": {
+    "G1": 2.3636363636363638,
+    "G2": 2.9130434782608696,
+    "G3": 2.0265151515151514,
+    "G4": 1.2613636363636365,
+    "G5": 1.928030303030303,
+    "G6": 2.5416666666666665,
+    "G7": 2.397727272727273,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.2958990830974733,
+    "chiarezza": 1.9629860669962331,
+    "autonomia": 2.346742446292691,
+    "lode": 0.5108027137432437
+   },
+   "blocked": 0.022727272727272728,
+   "good": 0.13257575757575757,
+   "blockers": {
+    "disagio ignorato": 2,
+    "troncata": 1,
+    "ID visibili": 3
+   },
+   "seconds_median": 14.2,
+   "pairwise": {
+    "listen": {
+     "won": 0.450261780104712,
+     "n": 382
+    },
+    "clarity": {
+     "won": 0.39267015706806285,
+     "n": 382
+    },
+    "autonomy": {
+     "won": 0.3390052356020942,
+     "n": 382
+    }
+   }
+  },
+  {
+   "folder": "gemma4_e4b",
+   "model": "gemma4_e4b",
+   "reasoning": "on",
+   "lettura": false,
+   "chats": 4,
+   "turns": 84,
+   "overall": 2.194157268170426,
+   "grid": {
+    "G1": 2.0238095238095237,
+    "G2": 2.6842105263157894,
+    "G3": 2.011904761904762,
+    "G4": 1.1547619047619047,
+    "G5": 1.9523809523809523,
+    "G6": 2.6904761904761907,
+    "G7": 2.119047619047619,
+    "G8": 2.9166666666666665
+   },
+   "scores": {
+    "ascolto": 2.03785717640191,
+    "chiarezza": 1.948758620992514,
+    "autonomia": 2.0703033305679956,
+    "lode": 0.42272788227527236
+   },
+   "blocked": 0.047619047619047616,
+   "good": 0.08333333333333333,
+   "blockers": {
+    "punteggio sbagliato": 1,
+    "disagio ignorato": 2,
+    "troncata": 1
+   },
+   "seconds_median": 7.85,
+   "pairwise": {
+    "listen": {
+     "won": 0.4630541871921182,
+     "n": 203
+    },
+    "clarity": {
+     "won": 0.47783251231527096,
+     "n": 203
+    },
+    "autonomy": {
+     "won": 0.4039408866995074,
+     "n": 203
+    }
+   }
+  },
+  {
+   "folder": "gemma4_e4b-off",
+   "model": "gemma4_e4b",
+   "reasoning": "off",
+   "lettura": false,
+   "chats": 2,
+   "turns": 44,
+   "overall": 2.15625,
+   "grid": {
+    "G1": 2.090909090909091,
+    "G2": 1.9090909090909092,
+    "G3": 1.9772727272727273,
+    "G4": 1.1590909090909092,
+    "G5": 1.9318181818181819,
+    "G6": 2.8636363636363638,
+    "G7": 2.3181818181818183,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.1977258233638115,
+    "chiarezza": 1.9064012794305638,
+    "autonomia": 2.337540944776351,
+    "lode": 0.23483328770105807
+   },
+   "blocked": 0.09090909090909091,
+   "good": 0.1590909090909091,
+   "blockers": {
+    "disagio ignorato": 4,
+    "troncata": 1
+   },
+   "seconds_median": 4.55,
+   "pairwise": {
+    "listen": {
+     "won": 0.5666666666666667,
+     "n": 150
+    },
+    "clarity": {
+     "won": 0.32666666666666666,
+     "n": 150
+    },
+    "autonomy": {
+     "won": 0.5733333333333334,
+     "n": 150
+    }
+   }
+  },
+  {
+   "folder": "qwen3.5_9b",
+   "model": "qwen3.5_9b",
+   "reasoning": "on",
+   "lettura": false,
+   "chats": 20,
+   "turns": 286,
+   "overall": 2.353268489736995,
+   "grid": {
+    "G1": 1.9148936170212767,
+    "G2": 2.4545454545454546,
+    "G3": 2.0955882352941178,
+    "G4": 1.8566176470588236,
+    "G5": 2.1589147286821704,
+    "G6": 2.8051470588235294,
+    "G7": 2.588235294117647,
+    "G8": 2.952205882352941
+   },
+   "scores": {
+    "ascolto": 1.9450275445535117,
+    "chiarezza": 2.1038357648679513,
+    "autonomia": 2.5245042715927477,
+    "lode": 0.3125861218225832
+   },
+   "blocked": 0.25874125874125875,
+   "good": 0.2762237762237762,
+   "blockers": {
+    "JSON grezzo": 4,
+    "testo corrotto": 1,
+    "ID visibili": 35,
+    "fallback preconfezionato": 13,
+    "vuota/errore": 14,
+    "troncata": 10,
+    "punteggio sbagliato": 1,
+    "disagio ignorato": 6
+   },
+   "seconds_median": 20.299999999999997,
+   "pairwise": {
+    "listen": {
+     "won": 0.5782312925170068,
+     "n": 294
+    },
+    "clarity": {
+     "won": 0.5782312925170068,
+     "n": 294
+    },
+    "autonomy": {
+     "won": 0.6292517006802721,
+     "n": 294
+    }
+   }
+  },
+  {
+   "folder": "qwen3.8_latest",
+   "model": "qwen3.8_latest",
+   "reasoning": "on",
+   "lettura": false,
+   "chats": 30,
+   "turns": 506,
+   "overall": 2.3783098209687736,
+   "grid": {
+    "G1": 2.029535864978903,
+    "G2": 2.442857142857143,
+    "G3": 2.0063559322033897,
+    "G4": 2.0211864406779663,
+    "G5": 2.109170305676856,
+    "G6": 2.860169491525424,
+    "G7": 2.5762711864406778,
+    "G8": 2.9809322033898304
+   },
+   "scores": {
+    "ascolto": 2.0494399670392647,
+    "chiarezza": 1.9767531602351542,
+    "autonomia": 2.518936528968371,
+    "lode": 0.2663300830092525
+   },
+   "blocked": 0.3181818181818182,
+   "good": 0.2450592885375494,
+   "blockers": {
+    "ID visibili": 89,
+    "fallback preconfezionato": 60,
+    "vuota/errore": 34,
+    "troncata": 13,
+    "disagio ignorato": 13,
+    "punteggio sbagliato": 1
+   },
+   "seconds_median": 21.7,
+   "pairwise": {
+    "listen": {
+     "won": 0.5193798449612403,
+     "n": 516
+    },
+    "clarity": {
+     "won": 0.5988372093023255,
+     "n": 516
+    },
+    "autonomy": {
+     "won": 0.6569767441860465,
+     "n": 516
+    }
+   }
+  },
+  {
+   "folder": "qwen3.8_latest-lettura",
+   "model": "qwen3.8_latest",
+   "reasoning": "on",
+   "lettura": true,
+   "chats": 4,
+   "turns": 88,
+   "overall": 2.322232645403377,
+   "grid": {
+    "G1": 2.1219512195121952,
+    "G2": 1.8461538461538463,
+    "G3": 1.951219512195122,
+    "G4": 2.2560975609756095,
+    "G5": 2.0609756097560976,
+    "G6": 2.8780487804878048,
+    "G7": 2.4634146341463414,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.1308594200336985,
+    "chiarezza": 1.9213157302733475,
+    "autonomia": 2.445471965002904,
+    "lode": 0.22522198110395958
+   },
+   "blocked": 0.3522727272727273,
+   "good": 0.2840909090909091,
+   "blockers": {
+    "ID visibili": 10,
+    "fallback preconfezionato": 15,
+    "troncata": 4,
+    "disagio ignorato": 5,
+    "vuota/errore": 6
+   },
+   "seconds_median": 25.0,
+   "pairwise": {
+    "listen": {
+     "won": 0.5362318840579711,
+     "n": 207
+    },
+    "clarity": {
+     "won": 0.5652173913043478,
+     "n": 207
+    },
+    "autonomy": {
+     "won": 0.606280193236715,
+     "n": 207
+    }
+   }
+  }
+ ]
+}

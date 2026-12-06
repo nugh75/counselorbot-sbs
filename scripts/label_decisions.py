@@ -33,6 +33,7 @@ import json
 import os
 import re
 import sys
+import statistics
 import time
 import urllib.request
 
@@ -407,6 +408,30 @@ def shown(m: str) -> str:
     return f"{m} (lettura: DM in generazione)" if m.endswith("-lettura") else m
 
 
+def write_leaderboard(models: list, ranking: dict, files: dict) -> None:
+    """decisioni/classifica.json: one row per model folder, read by the leaderboard page."""
+    chats, secs = collections.Counter(), collections.defaultdict(list)
+    for src in files:
+        m = src.split("/")[0]
+        chats[m] += 1
+        tr = json.load(open(os.path.join(AUDIT, "modelli", src)))["transcript"]
+        secs[m] += [t["seconds"] for t in tr if t["role"] == "assistant" and t.get("seconds")]
+    rows = []
+    for m, r in models:
+        rows.append({
+            "folder": m, "model": m.removesuffix("-lettura").removesuffix("-off"),
+            "reasoning": "off" if "-off" in m else "on", "lettura": m.endswith("-lettura"),
+            "chats": chats[m], "turns": r["turns"], "overall": r["overall"],
+            "grid": {d: r[d][0] for d in DIMS if r[d]},
+            "scores": {RAW[q]: r[q][0] for q in RAW if r[q]},
+            "blocked": r["blocked"], "good": r["good"], "blockers": dict(r["blockers"]),
+            "seconds_median": statistics.median(secs[m]) if secs[m] else None,
+            "pairwise": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (ranking or {}).items() if m in v},
+        })
+    with open(os.path.join(OUT, "classifica.json"), "w") as f:
+        json.dump({"version": VERSION, "generated": time.strftime("%Y-%m-%dT%H:%M"), "models": rows}, f, ensure_ascii=False, indent=1)
+
+
 def write_report(models: list, instruments: list, model: str, ranking: dict | None = None, reasoning: list | None = None) -> None:
     head = "| " + " | ".join(f"{d} {DIM_NAMES[d]}" for d in DIMS) + " | media | bloccanti | buoni per addestramento |"
     sep = "|---" * (len(DIMS) + 3) + "|"
@@ -533,7 +558,9 @@ def main(argv=None) -> int:
         unload(a.ollama, a.model)
         unload(a.ollama, a.student_model)
     models, instruments = summarize(files)
-    write_report(models, instruments, a.model, rank(results), reasoning_rows(files, results))
+    ranking = rank(results)
+    write_report(models, instruments, a.model, ranking, reasoning_rows(files, results))
+    write_leaderboard(models, ranking, files)
     print(f"{len(files)} conversations labelled in {time.time() - t0:.0f}s -> {os.path.relpath(REPORT, ROOT)}")
     return 0
 
