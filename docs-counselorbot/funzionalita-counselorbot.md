@@ -3595,7 +3595,7 @@ invece di far fallire la chiamata e passare al ripiego. Il log del turno lo
 segnala (`local_reasoning_reduced` o `local_reasoning_disabled`).
 Sempre sui modelli locali, con `decision_strategy_ranking` attivo (spento di
 default), le strategie certificate da passare al counselor le sceglie un modello
-decisionale locale (`decision_model`, default `d1`) fra quelle che superano il
+decisionale locale (`decision_model`, default `tev1:4b-q4_K_M`) fra quelle che superano il
 filtro sui fattori; se non risponde entro `decision_timeout_seconds` (default 2)
 resta la scelta di sempre. Il log del turno indica come sono state scelte
 (`strategy_selection`). I modelli via API non cambiano.
@@ -3608,6 +3608,15 @@ quello di sempre. Il log del turno lo riporta (`message_reading`). Sui modelli
 locali il contratto compatto chiede anche risposte entro circa 900 caratteri,
 niente proverbi, citazioni o complimenti e niente parole inglesi in italiano.
 Testi e soglie: `docs/prompts/lettura-messaggio-locale.md`.
+Lettura e strategie usano di default lo stesso modello decisionale, che resta in
+memoria per `decision_keep_alive` (default `30m`). Quando lo studente apre uno
+strumento il cui counselor è locale, e almeno una delle due funzioni è accesa,
+il backend carica in sottofondo il modello decisionale con una richiesta
+fittizia, senza dati dello studente e senza far aspettare la pagina (al massimo
+una volta al minuto per modello): così il primo messaggio non paga il ricarico
+a freddo. Con `local_counselor_prewarm` (spento di default) carica allo stesso
+modo anche il modello Ollama del counselor; con counselor diversi su modelli
+grandi i modelli si scacciano a vicenda dalla GPU.
 Configurazione, stime e limiti della verifica automatica:
 `docs/operations/model-context-levels.md`.
 

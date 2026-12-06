@@ -29,7 +29,7 @@ modello decisionale Ollama (System One, `POST <ollama>/v1/systemone`), dopo il
 filtro sui fattori di sempre: una domanda Choice con messaggio dello studente e
 fattori salienti, criteri = nome + descrizione localizzata, primi `limit` per
 probabilità con «none» escluso. Config: `decision_strategy_ranking` (default
-`false`), `decision_model` (default `d1`, da scaricare con `ollama pull d1`),
+`false`), `decision_model` (default `tev1:4b-q4_K_M`, lo stesso della lettura),
 `decision_timeout_seconds` (default 2). Timeout, errore o risposta vuota: resta
 l'ordinamento di sempre. Il log del turno riporta `strategy_selection`
 (`method` = `decision` | `default`, `latency_ms`). Il canale grande non
@@ -46,6 +46,23 @@ solo ai livelli `short_prompt`, quindi il canale grande non le riceve nemmeno se
 un ripiego passa a un modello API. Client `None`: nessuna istruzione. Il log del
 turno riporta `message_reading` (`reading`, `instructions`, `latency_ms`).
 Domande, soglie e testi: `docs/prompts/lettura-messaggio-locale.md`.
+
+**Permanenza e pre-caricamento.** Ogni chiamata System One (lettura e strategie)
+passa `keep_alive` = `decision_keep_alive` (default `30m`). All'apertura di uno
+strumento il frontend chiama `POST /api/chat/prewarm` (`counselor_id`); se il
+counselor risponde sul canale locale e `decision_message_reading` o
+`decision_strategy_ranking` è acceso, il backend, dopo aver già risposto 204,
+manda a `/v1/systemone` una domanda fittizia (`student_message` = «ok», nessun
+dato dello studente) con lo stesso `keep_alive`. Limite: una richiesta ogni
+60 s per modello, in memoria di processo (ogni worker ha la sua). Errori solo
+nel log a livello debug. `local_counselor_prewarm` (default `false`) carica
+allo stesso modo il modello Ollama del counselor (`/api/generate` senza
+prompt, stesso `num_ctx` e `ollama_keep_alive` della chat, altrimenti il primo
+turno lo ricaricherebbe). **Rischio**: con counselor diversi su modelli grandi
+(qwen3.8 17,7 GB, inkling-2-mini 18 GB su GPU da 32 GB) gli strumenti aperti
+si scacciano a vicenda i modelli; tenerla spenta se i counselor locali non
+usano tutti lo stesso modello. Nei DB esistenti `decision_model` resta il
+valore salvato: per un modello solo va impostato a mano `tev1:4b-q4_K_M`.
 
 ```text
 Generale → Contesto per modello

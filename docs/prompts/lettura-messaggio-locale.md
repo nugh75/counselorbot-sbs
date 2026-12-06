@@ -41,6 +41,21 @@ Non usate (lo spike le aveva): `answers`, `minimal`.
 
 Le istruzioni scelte vanno in coda al `[TURN CONTRACT]` compatto, una per riga.
 
+### Tempi e pre-caricamento
+
+- Misure (#1134): lettura a freddo ~10 s (ricarico del modello); a caldo 1,4-2,4 s con GPU
+  contesa (counselor + `qwen3:0.6b` privacy + decision model), 0,05-0,3 s senza contesa.
+  Il timeout di produzione è 2 s: a freddo la lettura salta sempre.
+- Un solo decision model: `decision_model` (strategie) ha lo stesso default di
+  `decision_reading_model` (`tev1:4b-q4_K_M`, 2,8 GB); restano configurabili a parte.
+- Permanenza: ogni chiamata passa `keep_alive` = `decision_keep_alive` (default `30m`).
+- Pre-caricamento: all'apertura di uno strumento con counselor locale e almeno una tra
+  lettura e strategie accesa, `POST /api/chat/prewarm` lancia in sottofondo una domanda
+  fittizia (`student_message` = «ok», nessun dato dello studente). Al massimo una volta
+  ogni 60 s per modello; la pagina non aspetta; errori solo nel log debug.
+- Opzione `local_counselor_prewarm` (default `false`): carica anche il modello Ollama del
+  counselor. Con counselor diversi su modelli grandi i modelli si scacciano a vicenda.
+
 ## 2. Regole compatte (solo canale locale)
 
 Le forme piene (canale grande) restano identiche.
