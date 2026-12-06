@@ -3245,9 +3245,9 @@
       "out": "modelli/gemma4_12b-off",
       "model": "gemma4:12b",
       "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-06T21:49:01+01:00",
       "note": ""
     },
     {
