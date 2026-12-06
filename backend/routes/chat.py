@@ -58,6 +58,8 @@ from ..chat_logic import (
     _phase_factor_codes,
     _reasoning_suppressed_for,
     _render_qsa_factor_labels,
+    competence_factor_names,
+    render_factor_names,
     _requires_complete_factor_output,
     _sanitize_ztpi_step_label,
     _sanitize_ztpi_user_text,
@@ -777,6 +779,7 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
     full_message = prepared.full_message
     history = prepared.history
     sanitize = prepared.sanitize
+    competence_names = competence_factor_names(db, questionnaire_type, request.language)
     session_memory.update_context(
         session_id, questionnaire_type=questionnaire_type,
         scores_context=model_scores_context, language=request.language or "",
@@ -836,6 +839,8 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
         response_content = _render_qsa_factor_labels(
             response_content, request.language, questionnaire_type
         )
+    elif competence_names:
+        response_content = render_factor_names(response_content, competence_names)
     response_content, idea_revision_id = _apply_idea_patch(
         response_content,
         questionnaire_type=questionnaire_type,
@@ -1088,6 +1093,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
     full_message = continuation_message(prepared.full_message, request.partial_response, system_prompt_final)
     history = prepared.history
     sanitize = prepared.sanitize
+    competence_names = competence_factor_names(db, questionnaire_type, request.language)
     session_memory.update_context(
         session_id, questionnaire_type=questionnaire_type,
         scores_context=model_scores_context, language=request.language or "",
@@ -1264,7 +1270,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                     chunks.append(sub_text)
                     raw_response = merge_continuation(chunks[0], "".join(chunks[1:]))
                     display_response = _student_visible_response(
-                        raw_response, questionnaire_type, request.language, sanitize
+                        raw_response, questionnaire_type, request.language, sanitize, factor_names=competence_names
                     )
                     if questionnaire_type == IDEA_INSTRUMENT:
                         display_response = strip_patch_for_display(display_response)
@@ -1308,7 +1314,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                     chunks.append(sub["text"])
                     raw_response = merge_continuation(chunks[0], "".join(chunks[1:]))
                     display_response = _student_visible_response(
-                        raw_response, questionnaire_type, request.language, sanitize
+                        raw_response, questionnaire_type, request.language, sanitize, factor_names=competence_names
                     )
                     if questionnaire_type == IDEA_INSTRUMENT:
                         display_response = strip_patch_for_display(display_response)
@@ -1352,11 +1358,11 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                     allow_write=not bool(request.exploration) and "APRI_APPROFONDIMENTO" not in control_signals,
                 )
                 response_content = _student_visible_response(
-                    response_content, questionnaire_type, request.language, sanitize
+                    response_content, questionnaire_type, request.language, sanitize, factor_names=competence_names
                 )
             else:
                 response_content = _student_visible_response(
-                    raw_response, questionnaire_type, request.language, sanitize,
+                    raw_response, questionnaire_type, request.language, sanitize, factor_names=competence_names,
                     required_codes=required_factor_codes,
                 )
                 response_content, idea_revision_id = _apply_idea_patch(
@@ -1412,7 +1418,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                         allow_write=not bool(request.exploration) and "APRI_APPROFONDIMENTO" not in control_signals,
                     )
                     retry = _student_visible_response(
-                        retry, questionnaire_type, request.language, sanitize,
+                        retry, questionnaire_type, request.language, sanitize, factor_names=competence_names,
                         required_codes=required_factor_codes,
                     )
                     retry = strip_thinking(retry)

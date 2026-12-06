@@ -331,6 +331,13 @@ analizzare abitudini o scegliere priorità personali. Si può proseguire dalla
 lettura senza una risposta personale. Il vincolo resta nei chiarimenti ripetuti,
 alla ripresa, nelle continuazioni e negli approfondimenti aperti dalla lettura.
 
+**Nomi dei fattori, mai sigle.** Nelle risposte lo studente legge il nome del
+fattore («Ansietà di base», «Gestire le emozioni», «Orientamento al futuro»),
+mai la sigla (A1, S1, AD1) e mai il nome ripetuto due volte: vale per QSA,
+QSAr, QPCS, QPCC e QAP, anche quando il modello scrive «nome (sigla)». Se il
+modello non risponde, il messaggio di riserva nomina il passo per esteso, senza
+il numero d'ordine.
+
 I suggerimenti visibili nei passi descrittivi riguardano il significato dei
 fattori e punteggi, nelle sei lingue. I suggerimenti salvati, anche personalizzati,
 restano disponibili nell’editor amministrativo; durante la descrizione la chat

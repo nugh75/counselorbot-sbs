@@ -1535,13 +1535,33 @@ def _render_qsa_factor_labels(
     dice niente a chi legge: l'etichetta si', e va usata sempre, non solo alla
     prima menzione.
     """
-    if not text:
+    return _render_factor_names(text, _qsa_factor_names(language, questionnaire_type))
+
+
+def render_factor_names(text: str, names: dict[str, str]) -> str:
+    """Sigle dei fattori -> nome, per qualunque strumento (QSA, QSAr, QPCS, QPCC, QAP).
+
+    Copre le forme che i modelli scrivono davvero: «C1 (Nome)», «Nome (C1)»,
+    «**Nome** (C1)», «(C1)», «C1» da sola. Alla fine collassa «Nome (Nome)»:
+    nasceva quando il modello scriveva «Nome (C1)» e l'annotazione aggiungeva il
+    nome dentro la parentesi (27% delle risposte nelle chat simulate, 2026-12-06).
+    """
+    if not text or not names:
         return text
     rendered = text
-    for code, name in _qsa_factor_names(language, questionnaire_type).items():
-        rendered = re.sub(rf"\b{code}\b\s*\({re.escape(name)}\)", name, rendered)
-        rendered = re.sub(rf"\b{code}\b", name, rendered)
+    # I codici piu' lunghi prima: «AD1» non deve diventare «A…D1».
+    for code, name in sorted(names.items(), key=lambda item: -len(item[0])):
+        if not name or name == code:
+            continue
+        c, n = re.escape(code), re.escape(name)
+        rendered = re.sub(rf"\b{c}\b\s*\(\s*{n}\s*\)", name, rendered)
+        rendered = re.sub(rf"\b{c}\b", name, rendered)
+        # «Nome (Nome)», anche con il grassetto o il corsivo del modello attorno al primo.
+        rendered = re.sub(rf"((?:\*\*|\*|_)?{n}(?:\*\*|\*|_)?)\s*\(\s*{n}\s*\)", r"\1", rendered, flags=re.IGNORECASE)
     return rendered
+
+
+_render_factor_names = render_factor_names
 
 
 def _ensure_required_qsa_factor_codes(
@@ -1992,7 +2012,10 @@ def _student_visible_response(
     language: Optional[str],
     sanitize_ztpi: bool,
     required_codes: Optional[set[str]] = None,
+    factor_names: Optional[dict[str, str]] = None,
 ) -> str:
+    """Testo che lo studente legge. `factor_names`: nomi dei fattori di QPCS/QPCC/QAP
+    (da `competence_factor_names`), per non lasciare sigle come «S1» o «AD3»."""
     from .chat_markdown import normalize_chat_markdown
     text = normalize_chat_markdown(strip_thinking(text))
     text = _strip_generic_acknowledgement(text)
@@ -2005,6 +2028,8 @@ def _student_visible_response(
         if required_codes:
             text = _ensure_required_qsa_factor_codes(text, questionnaire_type, language, required_codes)
         return _render_qsa_factor_labels(text, language, questionnaire_type)
+    if factor_names and (questionnaire_type or "").upper() in _COMPETENCE_INSTRUMENTS:
+        return render_factor_names(text, factor_names)
     return text
 
 
