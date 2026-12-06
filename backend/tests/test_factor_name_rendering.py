@@ -8,6 +8,7 @@ from backend.chat_logic import (
     _annotate_qsa_factor_codes,
     _render_qsa_factor_labels,
     _student_visible_response,
+    reflective_empty_fallback,
     render_factor_names,
 )
 
@@ -52,3 +53,10 @@ def test_student_visible_response_renders_competence_names_only_when_given():
     assert _student_visible_response("Partiamo da S1.", "QPCS", "it", False, factor_names=QPCS) == "Partiamo da Gestire le emozioni."
     assert _student_visible_response("Partiamo da S1.", "QPCS", "it", False) == "Partiamo da S1."
     assert _student_visible_response("Partiamo da S1.", "RIASEC", "it", False, factor_names=QPCS) == "Partiamo da S1."
+
+
+def test_fallback_names_the_step_without_ordinal_or_double_dot():
+    text = reflective_empty_fallback("3. Elaborazione e Org.", "it", is_entry=True)
+    assert "su Elaborazione e Org." in text
+    assert "3." not in text and ".." not in text
+    assert reflective_empty_fallback("0. Patto di collaborazione", "it", is_entry=True).startswith("Benvenuto/a.")

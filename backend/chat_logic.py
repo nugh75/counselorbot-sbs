@@ -879,10 +879,14 @@ def reflective_empty_fallback(step_label: Optional[str] = None, language: Option
     if lang not in {"it", "en", "es", "fr", "de", "sv"}:
         lang = "it"
 
-    cleaned_step = (step_label or "").strip()
+    raw_step = (step_label or "").strip()
+    # Nel testo il passo si nomina senza numero d'ordine e senza il punto finale
+    # di un'etichetta abbreviata («3. Elaborazione e Org.» dava «… Org..»).
+    from .guided_step_label_i18n import strip_step_ordinal
+    cleaned_step = strip_step_ordinal(raw_step).rstrip(" .:;") if raw_step else ""
     if cleaned_step:
         if is_entry:
-            if "patto" in cleaned_step.lower() or cleaned_step.startswith("0."):
+            if "patto" in cleaned_step.lower() or raw_step.startswith("0."):
                 intro_templates = {
                     "it": f"Benvenuto/a. Siamo al passaggio iniziale su {cleaned_step}. In questo percorso leggeremo ed esploreremo insieme i risultati del tuo profilo: possiamo partire?",
                     "en": f"Welcome. We are at the initial step on {cleaned_step}. In this session we will explore your profile results together: ready to start?",
