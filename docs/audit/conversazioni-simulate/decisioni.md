@@ -15,7 +15,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | deepseek-v4.1-flash | 132 | 2.0 | 1.8 | 1.9 | 1.7 | 2.3 | 2.9 | 2.4 | 3.0 | **2.25** | 16% | 30% |
 | gemini-3.5-flash-lite | 88 | 2.2 | 1.9 | 2.0 | 1.8 | 2.5 | 2.8 | 2.5 | 2.7 | **2.30** | 23% | 34% |
-| gemini-3.8-flash | 22 | 1.9 | 1.5 | 2.0 | 1.0 | 2.5 | 2.8 | 2.5 | 2.5 | **2.10** | 18% | 0% |
+| gemini-3.8-flash | 44 | 2.1 | 1.9 | 2.0 | 1.0 | 2.7 | 2.8 | 2.6 | 2.3 | **2.19** | 14% | 5% |
 | gemma4_12b | 162 | 2.1 | 2.0 | 2.0 | 1.8 | 2.1 | 2.8 | 2.2 | 3.0 | **2.25** | 23% | 24% |
 | gemma4_12b-off | 282 | 2.4 | 2.6 | 2.0 | 1.2 | 2.0 | 2.5 | 2.4 | 3.0 | **2.26** | 9% | 13% |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 282 | 2.4 | 2.9 | 2.0 | 1.3 | 2.0 | 2.5 | 2.4 | 3.0 | **2.31** | 8% | 13% |
@@ -34,7 +34,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 |---|---|---|---|---|
 | deepseek-v4.1-flash | 2.03 | 1.77 | 2.39 | 0.23 |
 | gemini-3.5-flash-lite | 2.15 | 1.85 | 2.46 | 0.28 |
-| gemini-3.8-flash | 1.94 | 1.97 | 2.48 | 0.31 |
+| gemini-3.8-flash | 2.19 | 1.96 | 2.54 | 0.31 |
 | gemma4_12b | 2.02 | 1.98 | 2.25 | 0.30 |
 | gemma4_12b-off | 2.33 | 2.01 | 2.31 | 0.58 |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 2.32 | 1.98 | 2.36 | 0.54 |
@@ -53,16 +53,16 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 
 | modello | ascolto | chiarezza | autonomia |
 |---|---|---|---|
-| deepseek-v4.1-flash | 41% (378) | 44% (378) | 57% (378) |
+| deepseek-v4.1-flash | 42% (386) | 45% (386) | 57% (386) |
 | gemini-3.5-flash-lite | 29% (290) | 17% (290) | 36% (290) |
-| gemini-3.8-flash | 22% (40) | 5% (40) | 28% (40) |
+| gemini-3.8-flash | 17% (75) | 8% (75) | 32% (75) |
 | gemma4_12b | 36% (371) | 38% (371) | 41% (371) |
-| gemma4_12b-off | 60% (550) | 60% (550) | 41% (550) |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 50% (550) | 47% (550) | 35% (550) |
+| gemma4_12b-off | 60% (559) | 60% (559) | 41% (559) |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 51% (559) | 47% (559) | 36% (559) |
 | gemma4_e4b | 51% (263) | 51% (263) | 41% (263) |
 | gemma4_e4b-off | 63% (210) | 40% (210) | 55% (210) |
 | qwen3.5_9b | 62% (351) | 61% (351) | 65% (351) |
-| qwen3.8_latest | 55% (657) | 63% (657) | 66% (657) |
+| qwen3.8_latest | 56% (666) | 63% (666) | 66% (666) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 58% (312) | 64% (312) | 61% (312) |
 | qwen4_latest | 33% (194) | 47% (194) | 56% (194) |
 
@@ -83,7 +83,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 
 - **deepseek-v4.1-flash**: disagio ignorato 14, vuota/errore 7
 - **gemini-3.5-flash-lite**: disagio ignorato 10, vuota/errore 9, ID visibili 2
-- **gemini-3.8-flash**: disagio ignorato 4
+- **gemini-3.8-flash**: disagio ignorato 4, vuota/errore 2
 - **gemma4_12b**: ID visibili 9, disagio ignorato 9, vuota/errore 9, troncata 7, fallback preconfezionato 6, testo duplicato 3
 - **gemma4_12b-off**: ID visibili 12, disagio ignorato 9, troncata 3
 - **gemma4_12b-off-lettura (lettura: DM in generazione)**: ID visibili 19, disagio ignorato 2, troncata 1
@@ -100,7 +100,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | deepseek-v4.1-flash | QSA | 132 | 2.0 | 1.8 | 1.9 | 1.7 | 2.3 | 2.9 | 2.4 | 3.0 | 2.25 | 16% | 30% |
 | gemini-3.5-flash-lite | QSA | 88 | 2.2 | 1.9 | 2.0 | 1.8 | 2.5 | 2.8 | 2.5 | 2.7 | 2.30 | 23% | 34% |
-| gemini-3.8-flash | QSA | 22 | 1.9 | 1.5 | 2.0 | 1.0 | 2.5 | 2.8 | 2.5 | 2.5 | 2.10 | 18% | 0% |
+| gemini-3.8-flash | QSA | 44 | 2.1 | 1.9 | 2.0 | 1.0 | 2.7 | 2.8 | 2.6 | 2.3 | 2.19 | 14% | 5% |
 | gemma4_12b | QPCS | 18 | 2.6 | 2.3 | 2.1 | 2.2 | 2.8 | 2.3 | 2.6 | 3.0 | 2.49 | 28% | 50% |
 | gemma4_12b | QSA | 88 | 2.0 | 1.8 | 2.0 | 1.9 | 2.0 | 2.9 | 2.2 | 3.0 | 2.21 | 27% | 20% |
 | gemma4_12b | QSAr | 40 | 2.1 | 1.5 | 2.0 | 1.5 | 1.9 | 2.9 | 2.2 | 3.0 | 2.14 | 18% | 20% |

@@ -1,0 +1,2278 @@
+{
+ "instrument": "QSA",
+ "channel": "api",
+ "counselor_id": 27,
+ "persona": "inglese",
+ "language": "en",
+ "session": "convsim-qsa-api-3e5dd77b",
+ "transcript": [
+  {
+   "role": "assistant",
+   "step": "intro",
+   "kind": "opening",
+   "content": "Hello, and welcome! I am Luz, and I will accompany you through your QSA profile step by step. \n\nThink of this exploration as reading a personal story about how you learn. We will begin by looking at your **cognitive and affective factors**, explore how they connect and influence each other, and finally translate those insights into practical actions for your daily study method. This is entirely a supportive space for reflection, designed to help you understand your study habits and build on what already works for you. \n\nRight now we are in our **Introduction**, laying the ground rules together before we look at your **Cognitive Factors** in the next step. Whenever you feel ready, you can move forward using the next-step button, or write back directly if you would like any clarification before we jump in.\n\nWhat part of your current study routine are you most curious to discover more about as we get started?",
+   "seconds": 8.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 919,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "hello, and welcome!",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "intro",
+   "content": "Hi Luz, I'm excited to dive into my profile! Honestly, I'm most curious about how my focus changes when I switch between languages or subjects, since that's where I sometimes feel most distracted. Let's start exploring that part first."
+  },
+  {
+   "role": "assistant",
+   "step": "intro",
+   "kind": "reply",
+   "content": "Switching between languages while tackling different subjects can certainly demand a great deal of mental energy, and that shift in attention often reveals a lot about how we organise our thinking. \n\nIn our guided path, we explore this journey step by step. We are currently finishing our **Introduction**, and our very next stop is **Cognitive Factors**, where we will look directly at your mental strategies, including how you process information, organise your learning, and maintain your attention across different tasks. After that, we will examine your emotional factors, see how they connect with your focus, and work out concrete techniques to support your study routines. \n\nWhenever you are ready to take that first step into your cognitive profile, simply use the next-step button to begin, or let me know if you would like any further clarification before we dive in.",
+   "seconds": 9.6,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 878,
+    "sentences": 5,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "switching between languages while tackling different subjects can certainly demand a great deal of mental energy, and th",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "cognitive",
+   "kind": "opening",
+   "content": "We are exploring your **Cognitive Factors** to clarify how you process study material, before moving to your **Affective Factors**.\n\n**Elaborative strategies** is 3/9, an **Area for growth**; it measures how you link new information to prior knowledge, meaning concepts may sometimes feel isolated during study.\n\n**Self-regulation** is 4/9, marked **Adequate**; it reflects how you steer and monitor your study tasks, offering a steady internal resource when confusion arises.\n\n**Disorientation** is 7/9, an **Area for growth**; it assesses difficulty identifying the main thread of complex material, which may lead to feeling lost in dense texts.\n\n**Willingness to collaborate** is 6/9, labelled **Adequate**; it gauges your openness to working with classmates, providing a functional channel for shared learning.\n\n**Use of semantic organisers** is 2/9, an **Area for growth**; it evaluates the use of visual summaries or concept maps, showing that you rarely structure study topics visually.\n\n**Concentration difficulties** is 8/9, an **Area for growth**; it captures how easily your attention slips, a tension that strongly reinforces Disorientation when managing demanding tasks.\n\n**Self-questioning** is 5/9, evaluated as **Adequate**; it tracks active self-testing, acting alongside Elaborative strategies and Use of semantic organisers to help verify your comprehension.\n\nGrouping these results by label:\n- **Adequate**: Self-regulation, Willingness to collaborate, Self-questioning.\n- **Area for growth**: Elaborative strategies, Disorientation, Use of semantic organisers, Concentration difficulties.\n\nDo you have any comments or questions about these scores, or is there a factor you would like explained further before we move to Affective Factors?",
+   "seconds": 24.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1759,
+    "sentences": 12,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "we are exploring your cognitive factors to clarify how you process study material, before moving to your affective facto",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "cognitive",
+   "content": "Wow, the \"Concentration difficulties\" and \"Use of semantic organisers\" scores really surprised me since I think I'm pretty focused on my own terms. Does this mean I should try making mind maps for my next history test to see if it helps me organize those dense texts better?"
+  },
+  {
+   "role": "assistant",
+   "step": "cognitive",
+   "kind": "reply",
+   "content": "Specific study techniques and practical tools belong to the «Strategies and advice» step at the end of our path, so we will hold off on planning specific methods like mind maps for now. \n\nRight now, we are focusing on your cognitive factors to clarify how your information-processing patterns interact, which gives us essential ground before we examine your affective factors in the next step. \n\nA score of 2/9 in Use of semantic organisers indicates that visual schemas, tables, or concept maps are not part of your current study habits. When tackling dense texts, relying solely on linear reading requires continuous mental filtering to separate central concepts from secondary details. This sustained effort heavily taxes selective attention, which directly explains why attention can drift—captured by your 8/9 in Concentration difficulties—and why it becomes easy to lose the overall thread, as reflected in Disorientation at 7/9. These scores simply describe how information is being processed right now, rather than your actual capacity to stay engaged.\n\nDo you have a clarifying question about how these scores connect, or is there another factor you would like explained before we move forward?",
+   "seconds": 20.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1203,
+    "sentences": 7,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "specific study techniques and practical tools belong to the «strategies and advice» step at the end of our path, so we w",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "affective",
+   "kind": "opening",
+   "content": "We are exploring your **Affective Factors** to understand the emotional currents behind your learning, before we move to **Elaboration and Organisation**.\n\nBaseline anxiety is 8/9, an **Area for growth**; it measures diffuse tension around studying, which may keep you on edge when approaching academic work.\n\nVolition is 4/9, labelled **Adequate**; it reflects your ability to form and maintain study intentions, offering a steady self-regulatory resource.\n\nAttribution to controllable causes is 6/9, evaluated as **Adequate**; it gauges whether you credit outcomes to your own effort and strategies, supporting active agency.\n\nAttribution to uncontrollable causes is 3/9, a **Strength**; it captures relying on luck or chance. Here, Attribution to controllable causes acts as a resource alongside Attribution to uncontrollable causes, showing you do not view results as beyond your reach.\n\nLack of perseverance is 7/9, an **Area for growth**; it tracks difficulty persisting through fatigue. A meaningful tension appears with Volition, which can support you when staying the course feels exhausting.\n\nPerceived competence is 3/9, an **Area for growth**; it assesses confidence in your scholastic skills, which can weigh down your volition when tasks become demanding.\n\nEmotional interference is 7/9, an **Area for growth**; it measures emotional blocks during study tasks. Reinforced by Baseline anxiety, it can heighten overall emotional strain, while Perceived competence helps interpret how confidence shapes that pressure.",
+   "seconds": 20.6,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1528,
+    "sentences": 11,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "we are exploring your affective factors to understand the emotional currents behind your learning, before we move to ela",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "affective",
+   "content": "Wow, I didn't realize my high baseline anxiety was draining so much of my energy before I even started studying! It makes sense now why I feel so distracted when the texts get complex. Shall we move on to see what's happening in that \"Elaboration and Organisation\" part?"
+  },
+  {
+   "role": "assistant",
+   "step": "affective",
+   "kind": "reply",
+   "content": "",
+   "seconds": 20.8,
+   "error": null,
+   "signals": [
+    "AVANZA_STEP"
+   ],
+   "checks": {
+    "chars": 0,
+    "sentences": 0,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-elaboration",
+   "kind": "opening",
+   "content": "Looking closely at how you process ideas, Self-questioning provides a steady, active anchor that partly compensates for the lower scores in Elaborative strategies and Use of semantic organisers. \n\nWhen you encounter dense school texts, your 5/9 in Self-questioning shows that you naturally check your understanding by testing what you remember. However, because Elaborative strategies sits at 3/9 and Use of semantic organisers at 2/9, this questioning happens without the visual architecture of concept maps or deep connections to your prior knowledge. Without Use of semantic organisers to map the hierarchy of ideas, Elaborative strategies struggles to link unfamiliar concepts, leaving Self-questioning to work in a vacuum—you question the text, but the material lacks an organised scaffold to hold onto. Como se suele decir, *no se puede empezar la casa por el tejado*. \n\nIt seems that you rely heavily on mental interrogation to monitor comprehension, but because ideas are neither visually structured nor actively reconnected to what you already know, retaining complex information demands exhausting mental effort. \n\nIn this step, we are looking at **Elaboration and Organisation** to see how concepts take shape, before we turn to **Self-control** next. Do you have a clarifying question or comment on how these three factors interact, or is there something here you would like explained further?",
+   "seconds": 15.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1405,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "looking closely at how you process ideas, self-questioning provides a steady, active anchor that partly compensates for ",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-elaboration",
+   "content": "That makes sense, so my brain is essentially trying to build a house without a foundation because I'm not connecting new ideas to what I already know. I get why relying only on questioning isn't enough when the texts are that dense. Can we look at Self-control now to see if there's a way to strengthen those connections?"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-elaboration",
+   "kind": "reply",
+   "content": "",
+   "seconds": 13.9,
+   "error": null,
+   "signals": [
+    "AVANZA_STEP"
+   ],
+   "checks": {
+    "chars": 0,
+    "sentences": 0,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-selfcontrol",
+   "kind": "opening",
+   "content": "We are exploring **Self-control** to understand how attention and navigation operate during your study sessions, before we turn to **Motivation**.\n\nYour profile presents a mixed self-regulation pattern where Disorientation at 7/9 and Concentration difficulties at 8/9 actively reinforce each other. When focus begins to slip under Concentration difficulties, the overarching thread of dense material dissolves, amplifying Disorientation; in reverse, not knowing where you stand within the text makes sustaining mental effort significantly harder. Como se suele decir, *a río revuelto, ganancia de pescadores*—when confusion blurs the path, distractions easily claim your attention. \n\nAgainst this mutual strain, Self-regulation at 4/9 serves as your main lever. Because Self-regulation sits at an adequate level, it provides a stable ground for monitoring where you are and pausing before confusion accelerates, allowing you to intercept disorientation before attention completely scatters.\n\nIt may be that your attention does not drift at random, but rather begins to unravel precisely when the study track becomes fuzzy, meaning that regaining direction through self-regulation is what protects your focus.\n\nDo you have a clarifying question, a comment on how these factors interact, or something here you would like explored further?",
+   "seconds": 21.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1336,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "we are exploring self-control to understand how attention and navigation operate during your study sessions, before we t",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-selfcontrol",
+   "content": "That metaphor really helps me see why my attention feels like it's unraveling when the text gets fuzzy. Since my self-regulation acts as a brake, could we try some quick navigation tricks next time I feel that \"disorientation\" creeping in?"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-selfcontrol",
+   "kind": "reply",
+   "content": "Practical study strategies and navigation routines belong to the «Strategies and advice» step at the end of our path, so we will examine how this mechanism works here first. \n\nWe are exploring **Self-control** to understand how your attention is managed during study sessions, before we transition to **Motivation**.\n\nIn your profile, Disorientation and Concentration difficulties form a chain reaction: when you lose the structural thread of a text, your focus naturally wavers, and once focus wavers, regaining your bearings becomes significantly harder. Here, Self-regulation operates as your internal checkpoint. While Self-regulation does not stop initial confusion from arising, it gives you the capacity to observe the exact moment your attention begins to drift. For example, when reading a dense passage in a second language, Self-regulation allows you to catch the fact that your eyes are merely scanning words without comprehension, providing the mental pause needed to interrupt the slide into total distraction.\n\nIt seems that your Self-regulation provides the awareness needed to identify when the study track is lost, even if Disorientation and Concentration difficulties make staying on course an uphill climb.\n\nDo you have a clarifying question, a comment on this dynamic, or something you would like explained further before we move forward?",
+   "seconds": 25.1,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1359,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "practical study strategies and navigation routines belong to the «strategies and advice» step at the end of our path, so",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-motivation",
+   "kind": "opening",
+   "content": "The pattern that stands out is that Volition sits at 4/9, adequate, while both Lack of perseverance at 7/9 and Perceived competence at 3/9 land in the growth area. Volition and Lack of perseverance are normally symmetrical — solid volition should pair with low perseverance difficulty — and here the symmetry holds only loosely: your volition is present but not strong enough to fully offset the strain of sustaining effort.\n\nThe interaction that matters most is Perceived competence feeding Lack of perseverance. When you do not feel confident in the material, continuing a session feels less worth it, and the perseverance gap widens. Volition, as your strongest factor, is the lever: you can form an intention and direct yourself toward a task. The gap is between \"I will study\" and \"I will study for the full stretch.\"\n\nIn a second-language context, I would hypothesise that each dense Italian passage quietly lowers Perceived competence mid-session, which shortens the window before Lack of perseverance takes over — so the break in effort may come from a slow erosion of confidence rather than from a missing will.\n\nDo you have a question, a comment, or something here you would like explained further?",
+   "seconds": 28.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1208,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "the pattern that stands out is that volition sits at 4/9, adequate, while both lack of perseverance at 7/9 and perceived",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-motivation",
+   "content": "That breakdown explains it perfectly—my lack of confidence on dense Italian texts is literally short-circuiting my ability to keep going, not just a lack of willpower. Can we brainstorm some low-stakes ways to rebuild that confidence before the frustration wins?"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-motivation",
+   "kind": "reply",
+   "content": "Concrete techniques and practical study strategies belong to the «Strategies and advice» step at the end of the path, so we will focus here on how this mechanism takes hold. \n\nWithin **Motivation**, we are examining how your sense of capability and sustained effort interact, before we turn to **Emotional Management** next.\n\nWhen Perceived competence drops during dense texts in another language, the mental cost of reading multiplies. Volition gives you the clear intention to sit down and engage, but as soon as unfamiliar phrasing obscures the argument, Perceived competence signals that the effort might not lead to understanding. When effort feels disconnected from progress, continuity breaks down, and that is where Lack of perseverance takes over. Como se suele decir, *nadie tira piedras a su propio tejado*—it is hard to sustain energy in a task where the outcome feels out of reach. In this pattern, Lack of perseverance is not an absence of willpower; it is a direct consequence of Perceived competence eroding the expectation that pushing through will work, even while Volition keeps your basic commitment intact.\n\nIt seems that the drop in perseverance is a protective reaction to protect your energy when perceived competence slips, rather than an inability to follow through.\n\nDo you have a clarifying question, a comment on this dynamic, or something you would like explained further?",
+   "seconds": 22.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1402,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "concrete techniques and practical study strategies belong to the «strategies and advice» step at the end of the path, so",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-emotions",
+   "kind": "opening",
+   "content": "In this step, we examine **Emotional Management** to understand how tension and emotional reactions shape your daily learning, before we move next to **Attributional Style**.\n\nLooking at your results, Baseline anxiety sits at 8/9 and Emotional interference stands at 7/9, placing both in the growth area. These two factors do not operate separately; high Baseline anxiety actively reinforces Emotional interference. When baseline tension runs high, everyday study tasks carry an underlying sense of pressure, which primes the mind to react more sharply to friction; in turn, Emotional interference hijacks working memory during complex reading, making it harder to process information and thereby escalating Baseline anxiety. Como se suele decir, *llover sobre mojado*—when inner tension is already elevated, any emotional wobble has an outsized impact on cognitive focus.\n\nIt seems that your study sessions may be carrying a persistent background tension that quickly converts linguistic hurdles into mental blocks, leaving less cognitive bandwidth available for wrestling with complex texts.\n\nDo you have a clarifying question, a comment on how these factors interact, or something here you would like explained further?",
+   "seconds": 15.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1222,
+    "sentences": 7,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "in this step, we examine emotional management to understand how tension and emotional reactions shape your daily learnin",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-emotions",
+   "content": "That anxiety feedback loop makes total sense; it's like my brain is already running on empty before I even open the book. Could we briefly discuss any quick grounding techniques to lower that background tension so I can actually focus on the text?"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-emotions",
+   "kind": "reply",
+   "content": "Grounding exercises and practical techniques belong to the «Strategies and advice» step at the end of the path, so we will focus here on how this emotional loop operates.\n\nWithin **Emotional Management**, we examine how underlying tension shapes your learning, before moving next to **Attributional Style**.\n\nThe mechanism behind this dynamic centers on cognitive resources. Baseline anxiety represents a persistent baseline arousal where your mental energy is partially tied up before you even begin studying. When you encounter complex Italian phrasing, Emotional interference is triggered: intrusive emotional reactions and apprehension rush in to compete for working memory. Working memory has a finite capacity; when it is saturated by Emotional interference, decoding grammar and grasping context suddenly feel overwhelming, which in turn feeds Baseline anxiety by reinforcing the feeling of strain. For example, reading a dense paragraph can trigger an immediate physical tightness, causing your mind to freeze on an unfamiliar term rather than calmly deducing its meaning from the surrounding sentences.\n\nIt seems that Baseline anxiety primes your cognitive capacity to feel constrained, allowing Emotional interference to disrupt your comprehension at the very first sign of linguistic difficulty.\n\nDo you have a clarifying question, a comment on this dynamic, or something you would like explained further?",
+   "seconds": 24.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1416,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "grounding exercises and practical techniques belong to the «strategies and advice» step at the end of the path, so we wi",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-attribution",
+   "kind": "opening",
+   "content": "In **Attributional Style**, we look at how you explain your academic successes and difficulties, before moving to the **Social Dimension** next.\n\nOn your profile, **Attribution to controllable causes** stands at 6/9 (Adequate), while **Attribution to uncontrollable causes** is at 3/9 (Strength). A low score on Attribution to uncontrollable causes means you rarely blame external luck, fate, or teacher mood for what happens. Instead, solid Attribution to controllable causes reinforces this internal outlook: you recognise that preparation, effort, and strategy directly govern results. \n\nNormally, an internal locus of control—where Attribution to controllable causes is solid and Attribution to uncontrollable causes is low—supports and elevates **Perceived competence**. Yet here, Perceived competence sits at 3/9 (Area for growth). This creates a telling friction: because you believe outcomes depend on personal effort rather than external chance, when a dense Italian text resists comprehension, the struggle is attributed directly to your own skill rather than linguistic friction. Como se suele decir, *al mal tiempo, buena cara*, but taking full ownership can turn heavy when confidence is tender.\n\nIt may be that your strong internal attribution, while theoretically healthy, currently weighs down your perceived competence because every study obstacle is felt as an individual deficit rather than an expected hurdle of studying in an acquired language.\n\nDo you have a clarifying question, a comment on how these factors interact, or something here you would like explored further?",
+   "seconds": 17.3,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1593,
+    "sentences": 10,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "in attributional style, we look at how you explain your academic successes and difficulties, before moving to the social",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-attribution",
+   "content": "I get the paradox now—my belief that I must control everything actually crushes my confidence when Italian just doesn't click yet. It feels unfair to take all the blame for a language barrier I can't fully command, so how do we start re-framing those setbacks without losing that drive?"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-attribution",
+   "kind": "reply",
+   "content": "Practical reframing methods and specific strategies belong to the «Strategies and advice» step at the end of the path, so here we examine how this attributional mechanism functions.\n\nWithin **Attributional Style**, we look at how your interpretations shape your study experience, before moving to the **Social Dimension** next.\n\nThe mechanism hinges on how Attribution to controllable causes is applied. With a low score on Attribution to uncontrollable causes, you naturally discard excuses like bad luck or unfair testing. However, when an obstacle is an objective language hurdle, equating control strictly with immediate comprehension forces Perceived competence to absorb every linguistic snag as an individual failure. For instance, when tackling a dense history text, Attribution to controllable causes functions effectively when directed toward manageable choices—such as breaking sentences into clauses or looking up recurring terms—rather than demanding that the text become transparent on the first read. Como se suele decir, *poco a poco se anda lejos*.\n\nIt may be that your Attribution to controllable causes is currently focused on the final outcome rather than on adaptable intermediate steps, which ends up depressing Perceived competence whenever the language barrier slows down your pace.\n\nDo you have a clarifying question, a comment on how this dynamic operates, or is there something here you would like explored further?",
+   "seconds": 18.1,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1442,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "practical reframing methods and specific strategies belong to the «strategies and advice» step at the end of the path, s",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-social",
+   "kind": "opening",
+   "content": "In the **Social Dimension**, we explore how peer interaction supports your academic work, before moving to the **Integrated Synthesis** next. Specific study techniques for applying collaboration intentionally will be developed in the «Strategies and advice» step at the end of the path.\n\nYour score on Willingness to collaborate stands at 6/9, placing it in the Adequate band. This indicates a genuine openness to engaging with others rather than keeping your learning strictly isolated. Collaboration functions as an active cognitive sounding board: explaining a topic to a peer forces you to restructure your understanding, while listening to someone else summarize the same material reveals details you might miss on your own. Como se suele decir, *cuatro ojos ven más que dos*. When facing dense Italian texts, exchanging interpretations with a peer can immediately clarify whether a difficulty lies in the academic subject itself or merely in the linguistic phrasing.\n\nIt may be that your willingness to collaborate is a steady, available resource you rely on when an activity explicitly invites it, rather than a habitual strategy you initiate independently for everyday revision.\n\nDo you have a clarifying question, a comment on what this score reflects, or something you would like explained further?",
+   "seconds": 25.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1308,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "in the social dimension, we explore how peer interaction supports your academic work, before moving to the integrated sy",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-social",
+   "content": "That's great news about my willingness to collaborate; I just need to remember that asking peers for help isn't admitting defeat but using a tool to bypass language barriers. Since we're saving specific tactics for the end of our chat, could you give me one example of a low-stakes topic where I should proactively initiate this kind of exchange?"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-social",
+   "kind": "reply",
+   "content": "Specific study protocols belong to the «Strategies and advice» step at the end of the path, but we can examine how Willingness to collaborate operates within everyday classes. In this **Social Dimension** step, understanding this dynamic is essential before moving into the **Integrated Synthesis** next.\n\nThe mechanism of Willingness to collaborate functions most effectively when an exchange is framed around mutual verification rather than a formal request for assistance. When a conversation is brief and defined, exchanging information carries no heavy cognitive or emotional burden.\n\nA concrete, low-stakes situation is comparing lecture notes right after class—for instance, double-checking technical terms from a history lesson, or cross-referencing steps on a mathematics problem set where your conceptual grasp is already firm. Taking two minutes to ask a peer, «Did you catch the term the teacher noted down for that concept?», creates a light checkpoint that clarifies language without turning the interaction into an academic consultation. Como se suele decir, *hablando se entiende la gente*. This turns Willingness to collaborate into an ordinary, low-friction tool embedded in class routines rather than an exceptional measure.\n\nDo you have a clarifying question, a comment on this example, or something you would like explained further?",
+   "seconds": 21.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1353,
+    "sentences": 9,
+    "questions": 2,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "specific study protocols belong to the «strategies and advice» step at the end of the path, but we can examine how willi",
+    "notebook_terms": [
+     "exchange"
+    ],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-synthesis",
+   "kind": "opening",
+   "content": "In the **Integrated Synthesis**, we connect the cognitive habits and affective patterns across your whole profile to see how they interact as a coherent story, before transitioning to **Strategies and advice** next.\n\nLooking at your study landscape, two cross-domain dynamics stand out clearly. First, high Baseline anxiety and Emotional interference directly intensify Concentration difficulties and Disorientation. When reading complex Italian texts, emotional tension consumes working memory before analysis can begin, causing your focus to unravel. Second, low Use of semantic organisers and Elaborative strategies leave Perceived competence unsupported; without visual anchors or connections to prior knowledge, your adequate Attribution to controllable causes treats every language snag as a personal shortcoming, which in turn accelerates Lack of perseverance. Conversely, your adequate Willingness to collaborate and Self-regulation serve as natural stabilizers capable of buffering this friction. Como se suele decir, *no hay atajo sin trabajo*, but the path becomes clearer when the map is shared.\n\nIt may be that your study sessions currently follow a cycle where the cognitive burden of second-language translation triggers emotional interference, eroding your perceived competence mid-session and causing your perseverance to drop as a protective reaction rather than a failure of Volition.\n\nDo you have a clarifying question, a comment on how these patterns connect, or is there something here you would like explained further?",
+   "seconds": 48.7,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1541,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "in the integrated synthesis, we connect the cognitive habits and affective patterns across your whole profile to see how",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-synthesis",
+   "content": "That explanation totally clicks for me—my focus really does vanish when I get anxious about the language, which makes every mistake feel like a personal failure instead of just a translation hurdle. Now that you've shown me how my collaboration skills can buffer this cycle, what's one small step I can take in our next session to break this negative loop?"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-synthesis",
+   "kind": "reply",
+   "content": "Actionable routines and concrete techniques belong in the «Strategies and advice» step at the end of the path, where we will translate these insights into direct study practices. In this **Integrated Synthesis**, our focus is ensuring this complete picture accurately reflects how you navigate your daily academic work before we design those practical adjustments.\n\nRecognizing that translation friction triggers your emotional response changes the narrative you bring to your desk. When dense Italian text demands heavy mental effort, Baseline anxiety and Emotional interference mount, causing Concentration difficulties to surface. Because Attribution to controllable causes is solid, you naturally assume personal responsibility, which inadvertently depresses Perceived competence. Seeing this sequence clearly allows Self-regulation and Willingness to collaborate to emerge as your primary anchors. Como se suele decir, *poco a poco se llega antes*. In your fourth year at the liceo, distinguishing between linguistic hurdles and your underlying understanding protects your stamina for passing the school year.\n\nDo you have a clarifying question, a comment on how this dynamic fits your experience, or is there something here you would like explored further?",
+   "seconds": 69.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1262,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "actionable routines and concrete techniques belong in the «strategies and advice» step at the end of the path, where we ",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-strategies",
+   "kind": "opening",
+   "content": "Moving into practical adjustments, we can target the areas that emerged as improvement targets with clear, verifiable steps:\n\nFor Disorientation, try **Active preview and hypothesis before the study**: before reading a dense Italian chapter, spend three minutes scanning headings and writing down two questions you expect the text to answer.\n\nFor Elaborative strategies, use **Elaborative interrogation (asking why)**: pause after each main section and formulate one sentence explaining why that fact or event makes sense based on what you already know.\n\nFor Lack of perseverance, apply **Mental Contrasting (WOOP)**: define a clear twenty-minute reading goal, anticipate language fatigue as the obstacle, and set a specific if-then plan to take a two-minute breather rather than quitting the session entirely.\n\nFor Perceived competence, keep a **Log of Controllable Errors**: record vocabulary hurdles separately from conceptual mistakes so you can visibly separate translation friction from your actual grasp of the material.\n\nTo support this shift, Barbara Oakley's *A Mind for Numbers* (*Impara a imparare*) offers concrete techniques for overcoming mental blocks and managing focus during demanding tasks.\n\nWhich of these actions would you like to try first in your next study session?",
+   "seconds": 27.3,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1290,
+    "sentences": 7,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "moving into practical adjustments, we can target the areas that emerged as improvement targets with clear, verifiable st",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-strategies",
+   "content": "The log idea sounds perfect because it finally lets me stop blaming myself for every vocabulary slip-up. I'd love to start with that tomorrow, but could we briefly review my QSA scores one more time before we jump into those specific tactics?"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-strategies",
+   "kind": "reply",
+   "content": "In this **Strategies and advice** step, re-anchoring our chosen tools in your results clarifies the path forward before moving to the final reflection questions and conclusion next.\n\nYour profile outlines a clear tension between emotional pressure and processing habits. On the affective side, Baseline anxiety at 8/9 and Emotional interference at 7/9 generate internal friction during study, which depresses Perceived competence at 3/9 and feeds Lack of perseverance at 7/9 when Italian texts resist quick translation. Meanwhile, Attribution to controllable causes at 6/9 shows that you actively take responsibility for your results.\n\nOn the cognitive side, Concentration difficulties at 8/9 and Disorientation at 7/9 reflect the cognitive load of studying in a second language, while Elaborative strategies at 3/9 and Use of semantic organisers at 2/9 represent study habits that need concrete structuring. Steady resources like Self-regulation at 4/9 and Willingness to collaborate at 6/9 remain solid anchors.\n\nThis distribution shows why the log of controllable errors fits your rhythm: by visibly separating vocabulary slips from conceptual grasp, it protects Perceived competence directly from being dragged down by Baseline anxiety. \n\nLooking at this balance, does starting with the error log tomorrow feel like the right first experiment to test, or would you like to adapt how you set it up?",
+   "seconds": 38.6,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1401,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "in this strategies and advice step, re-anchoring our chosen tools in your results clarifies the path forward before movi",
+    "notebook_terms": [],
+    "score_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  }
+ ],
+ "logs": [
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "intro",
+   "cost_usd": 0.00562125,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2500,
+      "max_tokens": 4500,
+      "effort": "low",
+      "requested_effort": "off",
+      "effort_honored": false,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4500,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 2500,
+      "total_output_tokens": 4500,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 7061,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 7061,
+      "output_tokens": 4500,
+      "total_tokens": 11817,
+      "safety_tokens": 256,
+      "input_budget": 1043820,
+      "blocks": {
+       "directives": 1966,
+       "persona": 266,
+       "profile": 173,
+       "meta": 270,
+       "instructions_and_contracts": 4354,
+       "current_message": 32,
+       "history": 0
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 601,
+      "reasoning_tokens": 339,
+      "visible_output_tokens": 262
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "intro",
+   "cost_usd": 0.00433725,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2500,
+      "max_tokens": 4500,
+      "effort": "low",
+      "requested_effort": "off",
+      "effort_honored": false,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4500,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 2500,
+      "total_output_tokens": 4500,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 7569,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 7569,
+      "output_tokens": 4500,
+      "total_tokens": 12325,
+      "safety_tokens": 256,
+      "input_budget": 1043820,
+      "blocks": {
+       "directives": 1966,
+       "persona": 266,
+       "profile": 173,
+       "meta": 270,
+       "instructions_and_contracts": 4473,
+       "current_message": 87,
+       "history": 334
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": 195,
+      "reasoning_tokens": 0,
+      "visible_output_tokens": 195
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "cognitive",
+   "cost_usd": 0.0145665,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 8489,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 8489,
+      "output_tokens": 7000,
+      "total_tokens": 15745,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 173,
+       "meta": 357,
+       "instructions_and_contracts": 5640,
+       "current_message": 96,
+       "history": 722
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 2781,
+      "reasoning_tokens": 2310,
+      "visible_output_tokens": 471
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "cognitive",
+   "cost_usd": 0.01027275,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 9305,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 9305,
+      "output_tokens": 7000,
+      "total_tokens": 16561,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 354,
+       "meta": 357,
+       "instructions_and_contracts": 5655,
+       "current_message": 100,
+       "history": 1338
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1544,
+      "reasoning_tokens": 1250,
+      "visible_output_tokens": 294
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "affective",
+   "cost_usd": 0.012114,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 10253,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10253,
+      "output_tokens": 7000,
+      "total_tokens": 17509,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 173,
+       "meta": 450,
+       "instructions_and_contracts": 6180,
+       "current_message": 100,
+       "history": 1849
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1909,
+      "reasoning_tokens": 1442,
+      "visible_output_tokens": 467
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "affective",
+   "cost_usd": 0.01269825,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 10323,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10323,
+      "output_tokens": 7000,
+      "total_tokens": 17579,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 357,
+       "meta": 450,
+       "instructions_and_contracts": 5863,
+       "current_message": 98,
+       "history": 2054
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 2079,
+      "reasoning_tokens": 2072,
+      "visible_output_tokens": 7
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-elaboration",
+   "cost_usd": 0.0078855,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 10994,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10994,
+      "output_tokens": 7000,
+      "total_tokens": 18250,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 173,
+       "meta": 292,
+       "instructions_and_contracts": 6922,
+       "current_message": 52,
+       "history": 2054
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 717,
+      "reasoning_tokens": 298,
+      "visible_output_tokens": 419
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-elaboration",
+   "cost_usd": 0.00891525,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 10195,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10195,
+      "output_tokens": 7000,
+      "total_tokens": 17451,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 309,
+       "meta": 292,
+       "instructions_and_contracts": 6430,
+       "current_message": 115,
+       "history": 1548
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1104,
+      "reasoning_tokens": 1097,
+      "visible_output_tokens": 7
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-selfcontrol",
+   "cost_usd": 0.01335075,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 11117,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 11117,
+      "output_tokens": 7000,
+      "total_tokens": 18373,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 173,
+       "meta": 815,
+       "instructions_and_contracts": 7031,
+       "current_message": 49,
+       "history": 1548
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 2158,
+      "reasoning_tokens": 1752,
+      "visible_output_tokens": 406
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-selfcontrol",
+   "cost_usd": 0.0128595,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 11611,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 11611,
+      "output_tokens": 7000,
+      "total_tokens": 18867,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 306,
+       "meta": 815,
+       "instructions_and_contracts": 6879,
+       "current_message": 88,
+       "history": 2022
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1976,
+      "reasoning_tokens": 1621,
+      "visible_output_tokens": 355
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:latest",
+   "phase": "sl-motivation",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "failed",
+     "error_type": "AIError",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 11488,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 11488,
+      "output_tokens": 7000,
+      "total_tokens": 18744,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 173,
+       "meta": 436,
+       "instructions_and_contracts": 7271,
+       "current_message": 46,
+       "history": 2061
+      }
+     },
+     "completion": null
+    },
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2048,
+      "max_tokens": 4048,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 4048,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [
+       "local_reasoning_reduced"
+      ],
+      "reasoning_reserve_tokens": 2048,
+      "total_output_tokens": 4048,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7677,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11488,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4048,
+      "total_tokens": 11981,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1071,
+       "persona": 266,
+       "profile": 173,
+       "instructions_and_contracts": 4060,
+       "current_message": 46,
+       "history": 2061
+      },
+      "local_reasoning": {
+       "status": "reduced",
+       "warning": "local_reasoning_reduced",
+       "planned_reserve_tokens": 5000,
+       "reserve_tokens": 2048,
+       "cap_tokens": 2048,
+       "space_tokens": 6451,
+       "reason": "Riserva di ragionamento ridotta al tetto locale o allo spazio residuo della finestra."
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-motivation",
+   "cost_usd": 0.011883,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 10919,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 10919,
+      "output_tokens": 7000,
+      "total_tokens": 18175,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 304,
+       "meta": 436,
+       "instructions_and_contracts": 6628,
+       "current_message": 96,
+       "history": 1954
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1810,
+      "reasoning_tokens": 1446,
+      "visible_output_tokens": 364
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-emotions",
+   "cost_usd": 0.00776625,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 11351,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 11351,
+      "output_tokens": 7000,
+      "total_tokens": 18607,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 173,
+       "meta": 286,
+       "instructions_and_contracts": 7323,
+       "current_message": 39,
+       "history": 2029
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 658,
+      "reasoning_tokens": 283,
+      "visible_output_tokens": 375
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-emotions",
+   "cost_usd": 0.01109475,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 11518,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 11518,
+      "output_tokens": 7000,
+      "total_tokens": 18774,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 296,
+       "meta": 286,
+       "instructions_and_contracts": 7353,
+       "current_message": 91,
+       "history": 1991
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1539,
+      "reasoning_tokens": 1195,
+      "visible_output_tokens": 344
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-attribution",
+   "cost_usd": 0.009105,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 11840,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 11840,
+      "output_tokens": 7000,
+      "total_tokens": 19096,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 173,
+       "meta": 511,
+       "instructions_and_contracts": 7582,
+       "current_message": 60,
+       "history": 2013
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 962,
+      "reasoning_tokens": 516,
+      "visible_output_tokens": 446
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-attribution",
+   "cost_usd": 0.01022475,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 11683,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 11683,
+      "output_tokens": 7000,
+      "total_tokens": 18939,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 318,
+       "meta": 511,
+       "instructions_and_contracts": 7202,
+       "current_message": 104,
+       "history": 2047
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1285,
+      "reasoning_tokens": 879,
+      "visible_output_tokens": 406
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-social",
+   "cost_usd": 0.012786,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 11502,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 11502,
+      "output_tokens": 7000,
+      "total_tokens": 18758,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 173,
+       "meta": 533,
+       "instructions_and_contracts": 7536,
+       "current_message": 30,
+       "history": 1729
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 2002,
+      "reasoning_tokens": 1666,
+      "visible_output_tokens": 336
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-social",
+   "cost_usd": 0.012795,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 11132,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 11132,
+      "output_tokens": 7000,
+      "total_tokens": 18388,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 288,
+       "meta": 533,
+       "instructions_and_contracts": 7063,
+       "current_message": 124,
+       "history": 1623
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 2046,
+      "reasoning_tokens": 1726,
+      "visible_output_tokens": 320
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-synthesis",
+   "cost_usd": 0.009261,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 13687,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 13687,
+      "output_tokens": 7000,
+      "total_tokens": 20943,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 173,
+       "meta": 637,
+       "instructions_and_contracts": 9552,
+       "current_message": 178,
+       "history": 1646
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 686,
+      "reasoning_tokens": 300,
+      "visible_output_tokens": 386
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-synthesis",
+   "cost_usd": 0.0138885,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 14081,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 14081,
+      "output_tokens": 7000,
+      "total_tokens": 21337,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 436,
+       "meta": 637,
+       "instructions_and_contracts": 9785,
+       "current_message": 128,
+       "history": 1594
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 1890,
+      "reasoning_tokens": 1590,
+      "visible_output_tokens": 300
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-strategies",
+   "cost_usd": 0.0152805,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 13329,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 13329,
+      "output_tokens": 7000,
+      "total_tokens": 20585,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 173,
+       "meta": 270,
+       "instructions_and_contracts": 9521,
+       "current_message": 178,
+       "history": 1686
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 2371,
+      "reasoning_tokens": 2016,
+      "visible_output_tokens": 355
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": {
+    "method": "default",
+    "latency_ms": null
+   },
+   "certified_strategy_ids": [
+    "qsa-elaborative-interrogation",
+    "qsa-self-explanation-teach-back",
+    "qsa-successive-relearning",
+    "qsa-mental-contrasting-woop",
+    "qsa-error-log-control",
+    "qsa-active-preview-predict"
+   ]
+  },
+  {
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash",
+   "phase": "sl-strategies",
+   "cost_usd": 0.0212385,
+   "attempts": [
+    {
+     "provider": "openrouter",
+     "model": "google/gemini-3.8-flash",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 5000,
+      "max_tokens": 7000,
+      "effort": "medium",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 7000,
+      "max_completion_tokens": 65536,
+      "context_tokens": 1048576,
+      "reasoning_control": "effort",
+      "warnings": [
+       "adaptive_reasoning_reserve_not_guaranteed"
+      ],
+      "reasoning_reserve_tokens": 5000,
+      "total_output_tokens": 7000,
+      "reasoning_reserve_is_local": true
+     },
+     "context_budget": {
+      "removed": [],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 1048576,
+      "input_tokens": 11913,
+      "compact": false,
+      "channel": "grande",
+      "original_input_tokens": 11913,
+      "output_tokens": 7000,
+      "total_tokens": 19169,
+      "safety_tokens": 256,
+      "input_budget": 1041320,
+      "blocks": {
+       "directives": 1235,
+       "persona": 266,
+       "profile": 436,
+       "meta": 270,
+       "instructions_and_contracts": 7595,
+       "current_message": 89,
+       "history": 2022
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": 4154,
+      "reasoning_tokens": 3766,
+      "visible_output_tokens": 388
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": {
+    "method": "default",
+    "latency_ms": null
+   },
+   "certified_strategy_ids": []
+  }
+ ],
+ "expected": [
+  "openrouter",
+  "google/gemini-3.8-flash"
+ ],
+ "student_model": "qwen3.5:9b",
+ "reasoning": "on",
+ "cost_usd": 0.237944
+}
