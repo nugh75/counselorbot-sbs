@@ -245,7 +245,7 @@ function AbsoluteRanking({ rows, text }: { rows: LeaderboardRow[]; text: Text })
                     const value = row.assoluto ?? 0;
                     const few = (row.chat ?? 0) < FEW_CHATS;
                     return (
-                        <li key={row.variante} className={cn('grid gap-1 text-sm sm:grid-cols-[2rem_minmax(0,16rem)_1fr] sm:items-center sm:gap-3', few && 'text-ink-muted')}>
+                        <li key={row.variante} className={cn('grid gap-1 text-sm sm:grid-cols-[2rem_minmax(0,20rem)_1fr] sm:items-center sm:gap-3', few && 'text-ink-muted')}>
                             <span className="hidden tabular-nums text-ink-muted sm:block">{index + 1}</span>
                             <span className="min-w-0 truncate font-semibold text-ink" title={row.variante}>
                                 <span className="tabular-nums text-ink-muted sm:hidden">{index + 1}. </span>{row.variante}
@@ -255,13 +255,13 @@ function AbsoluteRanking({ rows, text }: { rows: LeaderboardRow[]; text: Text })
                                     aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}>
                                     <div className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, value))}%`, background: valueColor(value, ABSOLUTE_DOMAIN) }} />
                                 </div>
-                                <span className="shrink-0 tabular-nums text-ink-body">
+                                <span className="flex w-48 shrink-0 items-center gap-2 tabular-nums text-ink-body">
                                     <strong className="text-ink">{value.toFixed(1)}</strong>
                                     {typeof row.assoluto_min === 'number' && typeof row.assoluto_max === 'number' && (
-                                        <span className="ml-1 text-xs text-ink-muted">({Math.round(row.assoluto_min)}–{Math.round(row.assoluto_max)})</span>
+                                        <span className="text-xs text-ink-muted">({Math.round(row.assoluto_min)}–{Math.round(row.assoluto_max)})</span>
                                     )}
+                                    {few && <span className="ml-auto rounded-control bg-surface-sunken px-1.5 py-0.5 text-xs">{text('leaderboard.absolute.few')}</span>}
                                 </span>
-                                {few && <span className="shrink-0 rounded-control bg-surface-sunken px-1.5 py-0.5 text-xs">{text('leaderboard.absolute.few')}</span>}
                             </div>
                         </li>
                     );
