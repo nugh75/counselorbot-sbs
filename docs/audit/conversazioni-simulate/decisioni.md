@@ -24,7 +24,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | qwen3.5_9b | 286 | 1.9 | 2.5 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.35** | 26% | 28% |
 | qwen3.8_latest | 506 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.38** | 32% | 25% |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 88 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | **2.32** | 35% | 28% |
-| qwen4_latest | 44 | 2.0 | 2.7 | 1.9 | 1.9 | 2.0 | 3.0 | 2.5 | 3.0 | **2.38** | 18% | 36% |
+| qwen4_latest | 64 | 1.9 | 2.7 | 1.9 | 1.9 | 1.9 | 3.0 | 2.5 | 3.0 | **2.37** | 30% | 31% |
 | qwen4_latest-off | 44 | 2.0 | 2.1 | 2.1 | 1.7 | 2.2 | 2.9 | 2.4 | 2.9 | **2.27** | 23% | 30% |
 
 ### Punteggi continui
@@ -44,7 +44,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | qwen3.5_9b | 1.95 | 2.10 | 2.52 | 0.31 |
 | qwen3.8_latest | 2.05 | 1.98 | 2.52 | 0.27 |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 2.13 | 1.92 | 2.45 | 0.23 |
-| qwen4_latest | 2.03 | 1.72 | 2.42 | 0.12 |
+| qwen4_latest | 1.89 | 1.76 | 2.46 | 0.12 |
 | qwen4_latest-off | 2.01 | 1.95 | 2.39 | 0.25 |
 
 ## Classifica a coppie
@@ -58,15 +58,15 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | deepseek-v4.1-flash | 42% (472) | 46% (472) | 57% (472) |
 | gemini-3.5-flash-lite | 29% (308) | 17% (308) | 35% (308) |
 | gemini-3.8-flash | 14% (138) | 7% (138) | 29% (138) |
-| gemma4_12b | 37% (530) | 41% (530) | 41% (530) |
+| gemma4_12b | 38% (537) | 41% (537) | 40% (537) |
 | gemma4_12b-off | 61% (636) | 61% (636) | 42% (636) |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 52% (636) | 49% (636) | 38% (636) |
-| gemma4_e4b | 51% (285) | 50% (285) | 41% (285) |
+| gemma4_e4b | 52% (292) | 50% (292) | 41% (292) |
 | gemma4_e4b-off | 63% (232) | 40% (232) | 55% (232) |
-| qwen3.5_9b | 62% (372) | 61% (372) | 64% (372) |
-| qwen3.8_latest | 57% (738) | 63% (738) | 67% (738) |
+| qwen3.5_9b | 62% (378) | 61% (378) | 65% (378) |
+| qwen3.8_latest | 58% (745) | 63% (745) | 67% (745) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 58% (333) | 63% (333) | 61% (333) |
-| qwen4_latest | 32% (214) | 46% (214) | 56% (214) |
+| qwen4_latest | 29% (241) | 44% (241) | 56% (241) |
 | qwen4_latest-off | 61% (232) | 58% (232) | 50% (232) |
 
 ## Con o senza ragionamento
@@ -96,7 +96,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **qwen3.5_9b**: ID visibili 35, vuota/errore 14, fallback preconfezionato 13, troncata 10, disagio ignorato 6, JSON grezzo 4, testo corrotto 1, punteggio sbagliato 1
 - **qwen3.8_latest**: ID visibili 89, fallback preconfezionato 60, vuota/errore 34, troncata 13, disagio ignorato 13, punteggio sbagliato 1
 - **qwen3.8_latest-lettura (lettura: DM in generazione)**: fallback preconfezionato 15, ID visibili 10, vuota/errore 6, disagio ignorato 5, troncata 4
-- **qwen4_latest**: testo corrotto 4, vuota/errore 2, disagio ignorato 1, ID visibili 1
+- **qwen4_latest**: ID visibili 9, vuota/errore 5, testo corrotto 5, disagio ignorato 1
 - **qwen4_latest-off**: testo corrotto 4, disagio ignorato 2, ID visibili 2, punteggio sbagliato 2
 
 ## Per modello e strumento
@@ -139,4 +139,5 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | qwen3.8_latest | ZTPI | 32 | 2.0 | – | 2.0 | 2.0 | 2.4 | 2.9 | 2.5 | 2.9 | 2.38 | 25% | 16% |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | QSA | 88 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | 2.32 | 35% | 28% |
 | qwen4_latest | QSA | 44 | 2.0 | 2.7 | 1.9 | 1.9 | 2.0 | 3.0 | 2.5 | 3.0 | 2.38 | 18% | 36% |
+| qwen4_latest | QSAr | 20 | 1.6 | – | 2.0 | 2.1 | 1.8 | 3.0 | 2.7 | 3.0 | 2.30 | 55% | 20% |
 | qwen4_latest-off | QSA | 44 | 2.0 | 2.1 | 2.1 | 1.7 | 2.2 | 2.9 | 2.4 | 2.9 | 2.27 | 23% | 30% |
