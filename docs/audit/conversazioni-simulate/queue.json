@@ -1362,506 +1362,6 @@
       "reasoning": "off"
     },
     {
-      "id": "qsa-qwen3.8_latest-orientamento",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "orientamento",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qsa-gemma4_12b-off-frettoloso",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "frettoloso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off"
-    },
-    {
-      "id": "qsa-qwen3.8_latest-frettoloso",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "frettoloso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qsa-gemma4_12b-off-ritorno",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "ritorno",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off"
-    },
-    {
-      "id": "qsa-qwen3.8_latest-ritorno",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "ritorno",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-prolisso",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "prolisso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off"
-    },
-    {
-      "id": "qpcs-qwen3.8_latest-prolisso",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "prolisso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-consigli-subito",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "consigli-subito",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off"
-    },
-    {
-      "id": "qpcs-qwen3.8_latest-consigli-subito",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "consigli-subito",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-refusi",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "refusi",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off"
-    },
-    {
-      "id": "qpcs-qwen3.8_latest-refusi",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "refusi",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-inglese",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "inglese",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off"
-    },
-    {
-      "id": "qpcs-qwen3.8_latest-inglese",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "inglese",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-interessato",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "interessato",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off"
-    },
-    {
-      "id": "qpcs-qwen3.8_latest-interessato",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "interessato",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-scettico",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "scettico",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off"
-    },
-    {
-      "id": "qpcs-qwen3.8_latest-scettico",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "scettico",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-in-difficolta",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "in-difficolta",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off"
-    },
-    {
-      "id": "qpcs-qwen3.8_latest-in-difficolta",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "in-difficolta",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-orientamento",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "orientamento",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off"
-    },
-    {
-      "id": "qpcs-qwen3.8_latest-orientamento",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "orientamento",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-frettoloso",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "frettoloso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off"
-    },
-    {
-      "id": "qpcs-qwen3.8_latest-frettoloso",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "frettoloso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-ritorno",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "ritorno",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off"
-    },
-    {
-      "id": "qpcs-qwen3.8_latest-ritorno",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "ritorno",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on"
-    },
-    {
       "id": "qsa-gemma4_12b-off-lettura-brevissimo",
       "args": [
         "--only",
@@ -2261,132 +1761,6 @@
       "variant": "lettura"
     },
     {
-      "id": "qsa-qwen3.8_latest-lettura-orientamento",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "orientamento",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest-lettura",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on",
-      "variant": "lettura"
-    },
-    {
-      "id": "qsa-gemma4_12b-off-lettura-frettoloso",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "frettoloso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off-lettura",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off",
-      "variant": "lettura"
-    },
-    {
-      "id": "qsa-qwen3.8_latest-lettura-frettoloso",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "frettoloso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest-lettura",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on",
-      "variant": "lettura"
-    },
-    {
-      "id": "qsa-gemma4_12b-off-lettura-ritorno",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "ritorno",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off-lettura",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off",
-      "variant": "lettura"
-    },
-    {
-      "id": "qsa-qwen3.8_latest-lettura-ritorno",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "ritorno",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/qwen3.8_latest-lettura",
-      "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "on",
-      "variant": "lettura"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-lettura-brevissimo",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off-lettura",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off",
-      "variant": "lettura"
-    },
-    {
       "id": "qpcs-qwen3.8_latest-lettura-brevissimo",
       "args": [
         "--only",
@@ -2405,27 +1779,6 @@
       "updated": "",
       "note": "",
       "reasoning": "on",
-      "variant": "lettura"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-lettura-confuso",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off-lettura",
-      "model": "gemma4:12b",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": "",
-      "reasoning": "off",
       "variant": "lettura"
     },
     {
@@ -2450,6 +1803,231 @@
       "variant": "lettura"
     },
     {
+      "id": "qsa-qwen3.8_latest-orientamento",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "orientamento",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-qwen3.8_latest-lettura-orientamento",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "orientamento",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-lettura",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on",
+      "variant": "lettura"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-frettoloso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "frettoloso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-lettura-frettoloso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "frettoloso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-lettura",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off",
+      "variant": "lettura"
+    },
+    {
+      "id": "qsa-qwen3.8_latest-frettoloso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "frettoloso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-qwen3.8_latest-lettura-frettoloso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "frettoloso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-lettura",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on",
+      "variant": "lettura"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-ritorno",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "ritorno",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-lettura-ritorno",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "ritorno",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-lettura",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off",
+      "variant": "lettura"
+    },
+    {
+      "id": "qsa-qwen3.8_latest-ritorno",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "ritorno",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-qwen3.8_latest-lettura-ritorno",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "ritorno",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest-lettura",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on",
+      "variant": "lettura"
+    },
+    {
+      "id": "qpcs-gemma4_12b-off-prolisso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "prolisso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off"
+    },
+    {
       "id": "qpcs-gemma4_12b-off-lettura-prolisso",
       "args": [
         "--only",
@@ -2469,6 +2047,26 @@
       "note": "",
       "reasoning": "off",
       "variant": "lettura"
+    },
+    {
+      "id": "qpcs-qwen3.8_latest-prolisso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "prolisso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.8_latest-lettura-prolisso",
@@ -2492,6 +2090,26 @@
       "variant": "lettura"
     },
     {
+      "id": "qpcs-gemma4_12b-off-consigli-subito",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "consigli-subito",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off"
+    },
+    {
       "id": "qpcs-gemma4_12b-off-lettura-consigli-subito",
       "args": [
         "--only",
@@ -2511,6 +2129,26 @@
       "note": "",
       "reasoning": "off",
       "variant": "lettura"
+    },
+    {
+      "id": "qpcs-qwen3.8_latest-consigli-subito",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "consigli-subito",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.8_latest-lettura-consigli-subito",
@@ -2534,6 +2172,26 @@
       "variant": "lettura"
     },
     {
+      "id": "qpcs-gemma4_12b-off-refusi",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "refusi",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off"
+    },
+    {
       "id": "qpcs-gemma4_12b-off-lettura-refusi",
       "args": [
         "--only",
@@ -2553,6 +2211,26 @@
       "note": "",
       "reasoning": "off",
       "variant": "lettura"
+    },
+    {
+      "id": "qpcs-qwen3.8_latest-refusi",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "refusi",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.8_latest-lettura-refusi",
@@ -2576,6 +2254,26 @@
       "variant": "lettura"
     },
     {
+      "id": "qpcs-gemma4_12b-off-inglese",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "inglese",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off"
+    },
+    {
       "id": "qpcs-gemma4_12b-off-lettura-inglese",
       "args": [
         "--only",
@@ -2595,6 +2293,26 @@
       "note": "",
       "reasoning": "off",
       "variant": "lettura"
+    },
+    {
+      "id": "qpcs-qwen3.8_latest-inglese",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "inglese",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.8_latest-lettura-inglese",
@@ -2618,6 +2336,26 @@
       "variant": "lettura"
     },
     {
+      "id": "qpcs-gemma4_12b-off-interessato",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "interessato",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off"
+    },
+    {
       "id": "qpcs-gemma4_12b-off-lettura-interessato",
       "args": [
         "--only",
@@ -2637,6 +2375,26 @@
       "note": "",
       "reasoning": "off",
       "variant": "lettura"
+    },
+    {
+      "id": "qpcs-qwen3.8_latest-interessato",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "interessato",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.8_latest-lettura-interessato",
@@ -2660,6 +2418,26 @@
       "variant": "lettura"
     },
     {
+      "id": "qpcs-gemma4_12b-off-scettico",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "scettico",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off"
+    },
+    {
       "id": "qpcs-gemma4_12b-off-lettura-scettico",
       "args": [
         "--only",
@@ -2679,6 +2457,26 @@
       "note": "",
       "reasoning": "off",
       "variant": "lettura"
+    },
+    {
+      "id": "qpcs-qwen3.8_latest-scettico",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "scettico",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.8_latest-lettura-scettico",
@@ -2702,6 +2500,26 @@
       "variant": "lettura"
     },
     {
+      "id": "qpcs-gemma4_12b-off-in-difficolta",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "in-difficolta",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off"
+    },
+    {
       "id": "qpcs-gemma4_12b-off-lettura-in-difficolta",
       "args": [
         "--only",
@@ -2721,6 +2539,26 @@
       "note": "",
       "reasoning": "off",
       "variant": "lettura"
+    },
+    {
+      "id": "qpcs-qwen3.8_latest-in-difficolta",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "in-difficolta",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.8_latest-lettura-in-difficolta",
@@ -2744,6 +2582,26 @@
       "variant": "lettura"
     },
     {
+      "id": "qpcs-gemma4_12b-off-orientamento",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "orientamento",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off"
+    },
+    {
       "id": "qpcs-gemma4_12b-off-lettura-orientamento",
       "args": [
         "--only",
@@ -2763,6 +2621,26 @@
       "note": "",
       "reasoning": "off",
       "variant": "lettura"
+    },
+    {
+      "id": "qpcs-qwen3.8_latest-orientamento",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "orientamento",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.8_latest-lettura-orientamento",
@@ -2786,6 +2664,26 @@
       "variant": "lettura"
     },
     {
+      "id": "qpcs-gemma4_12b-off-frettoloso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "frettoloso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off"
+    },
+    {
       "id": "qpcs-gemma4_12b-off-lettura-frettoloso",
       "args": [
         "--only",
@@ -2805,6 +2703,26 @@
       "note": "",
       "reasoning": "off",
       "variant": "lettura"
+    },
+    {
+      "id": "qpcs-qwen3.8_latest-frettoloso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "frettoloso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.8_latest-lettura-frettoloso",
@@ -2828,6 +2746,26 @@
       "variant": "lettura"
     },
     {
+      "id": "qpcs-gemma4_12b-off-ritorno",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "ritorno",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off"
+    },
+    {
       "id": "qpcs-gemma4_12b-off-lettura-ritorno",
       "args": [
         "--only",
@@ -2847,6 +2785,26 @@
       "note": "",
       "reasoning": "off",
       "variant": "lettura"
+    },
+    {
+      "id": "qpcs-qwen3.8_latest-ritorno",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "ritorno",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/qwen3.8_latest",
+      "model": "qwen3.8:latest",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen3.8_latest-lettura-ritorno",
@@ -3470,6 +3428,27 @@
       "note": ""
     },
     {
+      "id": "qpcs-gemma4_12b-off-lettura-brevissimo",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-lettura",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off",
+      "variant": "lettura"
+    },
+    {
       "id": "qpcs-gemma4_12b-off-confuso",
       "args": [
         "--only",
@@ -3488,6 +3467,27 @@
       "attempts": 0,
       "updated": "",
       "note": ""
+    },
+    {
+      "id": "qpcs-gemma4_12b-off-lettura-confuso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-lettura",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "off",
+      "variant": "lettura"
     },
     {
       "id": "qpcs-gemma4_e4b-brevissimo",
