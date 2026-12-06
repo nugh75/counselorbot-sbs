@@ -3150,6 +3150,148 @@
       "reasoning": "on"
     },
     {
+      "id": "qap-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-06T21:18:23+01:00",
+      "note": ""
+    },
+    {
+      "id": "qap-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-gpt-6-luna-refusi",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "refusi",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcs-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qpcc-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-gpt-6-luna-inglese",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "inglese",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcc-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
       "id": "qsar-qwen4_latest-confuso",
       "args": [
         "--only",
@@ -3170,6 +3312,27 @@
       "reasoning": "on"
     },
     {
+      "id": "qsa-gpt-6-luna-interessato",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "interessato",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qsa-gemini-3.8-flash-scettico",
       "args": [
         "--only",
@@ -3184,10 +3347,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -3231,6 +3394,27 @@
       "note": ""
     },
     {
+      "id": "qsa-gpt-6-luna-scettico",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "scettico",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qsa-deepseek-v4.1-flash-in-difficolta",
       "args": [
         "--only",
@@ -3272,6 +3456,27 @@
       "reasoning": "on"
     },
     {
+      "id": "qsa-gpt-6-luna-in-difficolta",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "in-difficolta",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qsar-qwen4_latest-off-confuso",
       "args": [
         "--only",
@@ -3306,10 +3511,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -3330,6 +3535,27 @@
       "attempts": 0,
       "updated": "",
       "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gpt-6-luna-orientamento",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "orientamento",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
       "reasoning": "on"
     },
     {
@@ -3374,6 +3600,27 @@
       "reasoning": "on"
     },
     {
+      "id": "qsa-gpt-6-luna-frettoloso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "frettoloso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qsa-gemma4_12b-scettico",
       "args": [
         "--only",
@@ -3414,6 +3661,27 @@
       "reasoning": "on"
     },
     {
+      "id": "qsa-gpt-6-luna-ritorno",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "ritorno",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qsa-gemini-3.8-flash-orientamento",
       "args": [
         "--only",
@@ -3428,10 +3696,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -3475,6 +3743,27 @@
       "note": ""
     },
     {
+      "id": "qsar-gpt-6-luna-brevissimo",
+      "args": [
+        "--only",
+        "QSAR",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qsa-deepseek-v4.1-flash-frettoloso",
       "args": [
         "--only",
@@ -3516,6 +3805,27 @@
       "note": ""
     },
     {
+      "id": "qsar-gpt-6-luna-confuso",
+      "args": [
+        "--only",
+        "QSAR",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "ztpi-qwen4_latest-off-confuso",
       "args": [
         "--only",
@@ -3550,10 +3860,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -3575,6 +3885,27 @@
       "attempts": 0,
       "updated": "",
       "note": ""
+    },
+    {
+      "id": "ztpi-gpt-6-luna-brevissimo",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qap-qwen4_latest-brevissimo",
@@ -3614,6 +3945,27 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "ztpi-gpt-6-luna-confuso",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
       "note": "",
       "reasoning": "on"
     },
@@ -3658,6 +4010,27 @@
       "reasoning": "on"
     },
     {
+      "id": "qap-gpt-6-luna-brevissimo",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qsa-gemini-3.8-flash-ritorno",
       "args": [
         "--only",
@@ -3672,10 +4045,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -3719,6 +4092,27 @@
       "note": ""
     },
     {
+      "id": "qap-gpt-6-luna-confuso",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qsar-deepseek-v4.1-flash-brevissimo",
       "args": [
         "--only",
@@ -3760,6 +4154,27 @@
       "reasoning": "on"
     },
     {
+      "id": "qpcs-gpt-6-luna-brevissimo",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qap-qwen4_latest-off-confuso",
       "args": [
         "--only",
@@ -3794,10 +4209,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -3819,6 +4234,27 @@
       "updated": "",
       "note": "gemello esperimento ragionamento 2026-12-06",
       "reasoning": "off"
+    },
+    {
+      "id": "qpcs-gpt-6-luna-confuso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcs-qwen4_latest-brevissimo",
@@ -3858,6 +4294,27 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcc-gpt-6-luna-brevissimo",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
       "note": "",
       "reasoning": "on"
     },
@@ -3902,6 +4359,27 @@
       "reasoning": "on"
     },
     {
+      "id": "qpcc-gpt-6-luna-confuso",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qsar-gemini-3.8-flash-confuso",
       "args": [
         "--only",
@@ -3916,10 +4394,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -3963,6 +4441,27 @@
       "note": ""
     },
     {
+      "id": "savickas-gpt-6-luna-brevissimo",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "ztpi-deepseek-v4.1-flash-brevissimo",
       "args": [
         "--only",
@@ -4004,6 +4503,27 @@
       "reasoning": "on"
     },
     {
+      "id": "savickas-gpt-6-luna-confuso",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qpcs-qwen4_latest-off-confuso",
       "args": [
         "--only",
@@ -4038,10 +4558,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4063,6 +4583,27 @@
       "updated": "",
       "note": "gemello esperimento ragionamento 2026-12-06",
       "reasoning": "off"
+    },
+    {
+      "id": "riasec-gpt-6-luna-brevissimo",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qpcc-qwen4_latest-brevissimo",
@@ -4102,6 +4643,27 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "riasec-gpt-6-luna-confuso",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
       "note": "",
       "reasoning": "on"
     },
@@ -4146,6 +4708,27 @@
       "reasoning": "on"
     },
     {
+      "id": "filo-gpt-6-luna-brevissimo",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "ztpi-gemini-3.8-flash-confuso",
       "args": [
         "--only",
@@ -4160,10 +4743,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4207,6 +4790,27 @@
       "note": ""
     },
     {
+      "id": "filo-gpt-6-luna-confuso",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qap-deepseek-v4.1-flash-brevissimo",
       "args": [
         "--only",
@@ -4242,10 +4846,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4267,6 +4871,27 @@
       "attempts": 0,
       "updated": "",
       "note": ""
+    },
+    {
+      "id": "libera-gpt-6-luna-brevissimo",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
+      "note": "",
+      "reasoning": "on"
     },
     {
       "id": "qap-deepseek-v4.1-flash-confuso",
@@ -4304,10 +4929,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4327,6 +4952,27 @@
       "status": "pending",
       "attempts": 0,
       "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "libera-gpt-6-luna-confuso",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gpt-6-luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:14:04+01:00",
       "note": "",
       "reasoning": "on"
     },
@@ -4366,10 +5012,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4428,10 +5074,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4490,10 +5136,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4552,10 +5198,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4614,10 +5260,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4676,10 +5322,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4738,10 +5384,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4800,10 +5446,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4862,10 +5508,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4924,10 +5570,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -4986,10 +5632,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -5048,10 +5694,10 @@
       "out": "modelli/gemini-3.8-flash",
       "model": "google/gemini-3.8-flash",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": "",
+      "updated": "2026-12-06T21:13:04+01:00",
+      "note": "tolto dall'utente il 2026-12-06: ultimo in classifica (forza 21%) e il più caro tra le API",
       "reasoning": "on"
     },
     {
@@ -6194,46 +6840,6 @@
       "reasoning": "on"
     },
     {
-      "id": "qap-gemma4_12b-off-brevissimo",
-      "args": [
-        "--only",
-        "QAP",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": ""
-    },
-    {
-      "id": "qap-gemma4_12b-off-confuso",
-      "args": [
-        "--only",
-        "QAP",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": ""
-    },
-    {
       "id": "qap-gemma4_e4b-brevissimo",
       "args": [
         "--only",
@@ -6392,26 +6998,6 @@
       "updated": null,
       "note": "",
       "reasoning": "on"
-    },
-    {
-      "id": "qpcs-gemma4_12b-off-brevissimo",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": ""
     },
     {
       "id": "qpcs-gemma4_12b-off-lettura-brevissimo",
@@ -6634,46 +7220,6 @@
       "updated": null,
       "note": "",
       "reasoning": "on"
-    },
-    {
-      "id": "qpcc-gemma4_12b-off-brevissimo",
-      "args": [
-        "--only",
-        "QPCC",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": ""
-    },
-    {
-      "id": "qpcc-gemma4_12b-off-confuso",
-      "args": [
-        "--only",
-        "QPCC",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": ""
     },
     {
       "id": "qpcc-gemma4_e4b-brevissimo",
