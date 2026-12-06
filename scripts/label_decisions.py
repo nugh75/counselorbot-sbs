@@ -574,12 +574,14 @@ def reply_score(t: dict) -> float:
 def absolute_score(chats: list[list[dict]], rounds: int = 400, seed: int = 17) -> dict | None:
     """Absolute score 0-100 of a model: mean reply_score over its bot replies (network errors excluded).
     It depends only on the model's own replies, unlike the Bradley-Terry strength. 95% interval by
-    bootstrap over chats (the replies of one chat are resampled together)."""
+    bootstrap over chats (the replies of one chat are resampled together); none with a single chat."""
     per_chat = [[reply_score(t) for t in turns if t.get("role") == "assistant" and not t.get("rete")] for turns in chats]
     per_chat = [c for c in per_chat if c]
     if not per_chat:
         return None
     mean = lambda cs: 100 * sum(sum(c) for c in cs) / sum(len(c) for c in cs)
+    if len(per_chat) < 2:  # one chat: no spread to resample
+        return {"p": round(mean(per_chat), 1), "low": None, "high": None}
     rng = random.Random(seed)
     xs = sorted(mean([per_chat[rng.randrange(len(per_chat))] for _ in per_chat]) for _ in range(rounds))
     return {"p": round(mean(per_chat), 1), "low": round(xs[int(0.025 * (rounds - 1))], 1), "high": round(xs[int(0.975 * (rounds - 1))], 1)}
@@ -728,6 +730,7 @@ def self_test() -> None:
     a = absolute_score([[{"role": "user"}, base | {"grid": {"G1": 3, "G3": 3}}, base | {"grid": {"G3": 3}, "blockers": ["JSON grezzo"]}],
                         [base | {"grid": {"G3": 1.5}}, base | {"rete": True}]])
     assert a["p"] == 50.0 and 0 <= a["low"] <= a["p"] <= a["high"] <= 100 and absolute_score([[{"role": "user"}]]) is None, a
+    assert absolute_score([[base | {"grid": {"G3": 3}}]]) == {"p": 100.0, "low": None, "high": None}
     k = rank([("a", "b", {"listen": 0.8, "clarity": 0.5, "autonomy": 0.2}), ("a", "c", {"listen": 0.6, "clarity": 0.4, "autonomy": 0.3})])
     assert k["listen"] == {"a": (1.0, 2), "b": (0.0, 1), "c": (0.0, 1)} and k["clarity"]["a"] == (0.25, 2), k
     assert k["autonomy"] == {"a": (0.0, 2), "b": (1.0, 1), "c": (1.0, 1)}, k
