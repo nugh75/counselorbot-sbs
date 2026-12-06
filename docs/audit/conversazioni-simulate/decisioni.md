@@ -14,7 +14,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | modello | turni bot | G1 ascolto | G2 disagio | G3 chiarezza | G4 misura | G5 passo | G6 tono | G7 autonomia | G8 affidabilità | media | bloccanti | buoni per addestramento |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | deepseek-v4.1-flash | 44 | 1.6 | 1.8 | 1.9 | 1.8 | 2.3 | 3.0 | 2.4 | 3.0 | **2.22** | 9% | 30% |
-| gemini-3.5-flash-lite | 22 | 1.3 | 0.0 | 1.8 | 2.2 | 2.4 | 3.0 | 2.5 | 3.0 | **2.03** | 45% | 23% |
+| gemini-3.5-flash-lite | 44 | 1.9 | 2.0 | 1.9 | 1.9 | 2.4 | 3.0 | 2.5 | 2.7 | **2.29** | 27% | 34% |
 | gemma4_12b | 100 | 2.0 | 2.1 | 2.0 | 1.6 | 1.9 | 2.9 | 2.3 | 3.0 | **2.23** | 22% | 18% |
 | gemma4_12b-off | 282 | 2.4 | 2.6 | 2.0 | 1.2 | 2.0 | 2.5 | 2.4 | 3.0 | **2.26** | 9% | 13% |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 282 | 2.4 | 2.9 | 2.0 | 1.3 | 2.0 | 2.5 | 2.4 | 3.0 | **2.31** | 8% | 13% |
@@ -31,7 +31,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | modello | ascolto | chiarezza | autonomia | lode |
 |---|---|---|---|---|
 | deepseek-v4.1-flash | 1.69 | 1.76 | 2.38 | 0.19 |
-| gemini-3.5-flash-lite | 1.23 | 1.74 | 2.37 | 0.16 |
+| gemini-3.5-flash-lite | 1.96 | 1.81 | 2.45 | 0.14 |
 | gemma4_12b | 2.03 | 1.96 | 2.29 | 0.26 |
 | gemma4_12b-off | 2.33 | 2.01 | 2.31 | 0.58 |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 2.32 | 1.98 | 2.36 | 0.54 |
@@ -49,16 +49,16 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 
 | modello | ascolto | chiarezza | autonomia |
 |---|---|---|---|
-| deepseek-v4.1-flash | 29% (179) | 39% (179) | 51% (179) |
-| gemini-3.5-flash-lite | 29% (63) | 21% (63) | 49% (63) |
-| gemma4_12b | 33% (240) | 36% (240) | 37% (240) |
-| gemma4_12b-off | 56% (420) | 56% (420) | 40% (420) |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 47% (420) | 41% (420) | 34% (420) |
-| gemma4_e4b | 48% (232) | 49% (232) | 41% (232) |
-| gemma4_e4b-off | 59% (179) | 37% (179) | 55% (179) |
-| qwen3.5_9b | 60% (322) | 60% (322) | 64% (322) |
-| qwen3.8_latest | 53% (544) | 61% (544) | 66% (544) |
-| qwen3.8_latest-lettura (lettura: DM in generazione) | 55% (235) | 58% (235) | 60% (235) |
+| deepseek-v4.1-flash | 31% (190) | 41% (190) | 52% (190) |
+| gemini-3.5-flash-lite | 26% (158) | 18% (158) | 36% (158) |
+| gemma4_12b | 34% (250) | 38% (250) | 39% (250) |
+| gemma4_12b-off | 57% (431) | 57% (431) | 41% (431) |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 48% (431) | 42% (431) | 34% (431) |
+| gemma4_e4b | 49% (243) | 51% (243) | 41% (243) |
+| gemma4_e4b-off | 62% (190) | 39% (190) | 57% (190) |
+| qwen3.5_9b | 61% (332) | 61% (332) | 64% (332) |
+| qwen3.8_latest | 54% (554) | 61% (554) | 66% (554) |
+| qwen3.8_latest-lettura (lettura: DM in generazione) | 56% (245) | 59% (245) | 60% (245) |
 
 ## Con o senza ragionamento
 
@@ -76,7 +76,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 ## Difetti bloccanti per modello
 
 - **deepseek-v4.1-flash**: disagio ignorato 4
-- **gemini-3.5-flash-lite**: vuota/errore 9, disagio ignorato 1
+- **gemini-3.5-flash-lite**: vuota/errore 9, disagio ignorato 3
 - **gemma4_12b**: ID visibili 6, vuota/errore 6, troncata 5, fallback preconfezionato 5, disagio ignorato 4, testo duplicato 2
 - **gemma4_12b-off**: ID visibili 12, disagio ignorato 9, troncata 3
 - **gemma4_12b-off-lettura (lettura: DM in generazione)**: ID visibili 19, disagio ignorato 2, troncata 1
@@ -91,7 +91,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | modello | strumento | turni bot | G1 ascolto | G2 disagio | G3 chiarezza | G4 misura | G5 passo | G6 tono | G7 autonomia | G8 affidabilità | media | bloccanti | buoni per addestramento |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | deepseek-v4.1-flash | QSA | 44 | 1.6 | 1.8 | 1.9 | 1.8 | 2.3 | 3.0 | 2.4 | 3.0 | 2.22 | 9% | 30% |
-| gemini-3.5-flash-lite | QSA | 22 | 1.3 | 0.0 | 1.8 | 2.2 | 2.4 | 3.0 | 2.5 | 3.0 | 2.03 | 45% | 23% |
+| gemini-3.5-flash-lite | QSA | 44 | 1.9 | 2.0 | 1.9 | 1.9 | 2.4 | 3.0 | 2.5 | 2.7 | 2.29 | 27% | 34% |
 | gemma4_12b | QSA | 44 | 2.1 | 2.3 | 2.0 | 1.8 | 1.7 | 2.9 | 2.4 | 3.0 | 2.27 | 32% | 14% |
 | gemma4_12b | QSAr | 40 | 2.1 | 1.5 | 2.0 | 1.5 | 1.9 | 2.9 | 2.2 | 3.0 | 2.14 | 18% | 20% |
 | gemma4_12b | ZTPI | 16 | 1.9 | – | 2.0 | 1.6 | 2.3 | 2.9 | 2.2 | 2.9 | 2.25 | 6% | 25% |
