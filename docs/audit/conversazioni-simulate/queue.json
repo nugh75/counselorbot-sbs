@@ -1,5 +1,5 @@
 {
-  "_readme": "Coda di scripts/convsim-scheduled.sh: un blocco (una conversazione) per esecuzione, in ordine. Solo modelli locali: counselor Luz sul canale locale con il modello del blocco, studente qwen3.5:9b. Percorsi guidati completi, un messaggio dello studente per passo. `reasoning` on|off: off accende disable_thinking sul preset 17 del DB di test (uscita in modelli/<modello>-off). I blocchi fatti prima del 2026-12-05 sera valgono come `on`: ragionamento acceso del preset, riserva locale con tetto local_reasoning_max_tokens=2048 (qwen3.x ridotti da 5000 a 2048, avviso local_reasoning_reduced; gemma4 sotto il tetto con 2000/1500), spento dal backend nei passi intro. Ordine dei pendenti (2026-12-05 sera): prima i 10 stili mai provati (prolisso, consigli-subito, refusi, inglese, interessato, scettico, in-difficolta, orientamento, frettoloso, ritorno) su QSA poi QPCS, alternando gemma4:12b senza ragionamento e qwen3.8:latest con ragionamento; poi la variante `lettura` (`variant`: backend del worktree local-message-reading con il decision model in generazione, uscita in modelli/<modello>[-off]-lettura) per gli stessi due modelli su QSA e QPCS con tutti i 12 stili alternati; poi, come prima: gemma4:12b, gemma4:e4b e qwen3.8:latest con la variante mancante alternati per strumento, poi i grandi inkling-2-mini, qwen3.6, gemma4:31b, qwen4 in entrambe le varianti. status pending|running|done|failed|skipped; al massimo 3 tentativi. Per rilanciare un blocco: status=pending, attempts=0 e cancella il suo .json.",
+  "_readme": "Coda di scripts/convsim-scheduled.sh: un blocco (una conversazione) per esecuzione, in ordine. Solo modelli locali: counselor Luz sul canale locale con il modello del blocco, studente qwen3.5:9b. Percorsi guidati completi, un messaggio dello studente per passo. `reasoning` on|off: off accende disable_thinking sul preset 17 del DB di test (uscita in modelli/<modello>-off). I blocchi fatti prima del 2026-12-05 sera valgono come `on`: ragionamento acceso del preset, riserva locale con tetto local_reasoning_max_tokens=2048 (qwen3.x ridotti da 5000 a 2048, avviso local_reasoning_reduced; gemma4 sotto il tetto con 2000/1500), spento dal backend nei passi intro. Ordine dei pendenti (2026-12-05 sera): prima i 10 stili mai provati (prolisso, consigli-subito, refusi, inglese, interessato, scettico, in-difficolta, orientamento, frettoloso, ritorno) su QSA poi QPCS, alternando gemma4:12b senza ragionamento e qwen3.8:latest con ragionamento; poi la variante `lettura` (`variant`: backend del worktree local-message-reading con il decision model in generazione, uscita in modelli/<modello>[-off]-lettura) per gli stessi due modelli su QSA e QPCS con tutti i 12 stili alternati; poi, come prima: gemma4:12b, gemma4:e4b e qwen3.8:latest con la variante mancante alternati per strumento, poi i grandi inkling-2-mini, qwen3.6, gemma4:31b, qwen4 in entrambe le varianti. status pending|running|done|failed|skipped; al massimo 3 tentativi. Per rilanciare un blocco: status=pending, attempts=0 e cancella il suo .json. 2026-12-06 pomeriggio: in testa, alternati, i gemelli dell'esperimento ragionamento (gemma4:12b on/off, gemma4:e4b on/off sulle stesse situazioni) e i blocchi API; Gemini 3.5 Flash-Lite sostituito da google/gemini-3.8-flash (i 4 blocchi fatti restano).",
   "blocks": [
     {
       "id": "qsa-deepseek-v4.1-flash-brevissimo",
@@ -205,31 +205,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qsa-deepseek-v4.1-flash-inglese",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "inglese",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -247,31 +226,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qsa-deepseek-v4.1-flash-interessato",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "interessato",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -289,31 +247,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qsa-deepseek-v4.1-flash-scettico",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "scettico",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -331,31 +268,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qsa-deepseek-v4.1-flash-in-difficolta",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "in-difficolta",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -373,31 +289,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qsa-deepseek-v4.1-flash-orientamento",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "orientamento",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -415,31 +310,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qsa-deepseek-v4.1-flash-frettoloso",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "frettoloso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -457,31 +331,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qsa-deepseek-v4.1-flash-ritorno",
-      "args": [
-        "--only",
-        "QSA",
-        "--personas",
-        "ritorno",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -499,31 +352,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qsar-deepseek-v4.1-flash-brevissimo",
-      "args": [
-        "--only",
-        "QSAR",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -541,31 +373,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qsar-deepseek-v4.1-flash-confuso",
-      "args": [
-        "--only",
-        "QSAR",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -583,31 +394,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "ztpi-deepseek-v4.1-flash-brevissimo",
-      "args": [
-        "--only",
-        "ZTPI",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -625,31 +415,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "ztpi-deepseek-v4.1-flash-confuso",
-      "args": [
-        "--only",
-        "ZTPI",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -667,31 +436,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qap-deepseek-v4.1-flash-brevissimo",
-      "args": [
-        "--only",
-        "QAP",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -709,31 +457,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qap-deepseek-v4.1-flash-confuso",
-      "args": [
-        "--only",
-        "QAP",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -751,31 +478,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcs-deepseek-v4.1-flash-brevissimo",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -793,31 +499,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcs-deepseek-v4.1-flash-confuso",
-      "args": [
-        "--only",
-        "QPCS",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -835,31 +520,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcc-deepseek-v4.1-flash-brevissimo",
-      "args": [
-        "--only",
-        "QPCC",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -877,31 +541,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "qpcc-deepseek-v4.1-flash-confuso",
-      "args": [
-        "--only",
-        "QPCC",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -919,31 +562,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "savickas-deepseek-v4.1-flash-brevissimo",
-      "args": [
-        "--only",
-        "SAVICKAS",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -961,31 +583,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "savickas-deepseek-v4.1-flash-confuso",
-      "args": [
-        "--only",
-        "SAVICKAS",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -1003,31 +604,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "riasec-deepseek-v4.1-flash-brevissimo",
-      "args": [
-        "--only",
-        "RIASEC",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -1045,31 +625,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "riasec-deepseek-v4.1-flash-confuso",
-      "args": [
-        "--only",
-        "RIASEC",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -1087,31 +646,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "filo-deepseek-v4.1-flash-brevissimo",
-      "args": [
-        "--only",
-        "FILO",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -1129,31 +667,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "filo-deepseek-v4.1-flash-confuso",
-      "args": [
-        "--only",
-        "FILO",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -1171,31 +688,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "libera-deepseek-v4.1-flash-brevissimo",
-      "args": [
-        "--only",
-        "LIBERA",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -1213,31 +709,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
-      "reasoning": "on"
-    },
-    {
-      "id": "libera-deepseek-v4.1-flash-confuso",
-      "args": [
-        "--only",
-        "LIBERA",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/deepseek-v4.1-flash",
-      "model": "deepseek/deepseek-v4.1-flash-1017",
-      "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -1255,10 +730,10 @@
       "out": "modelli/gemini-3.5-flash-lite",
       "model": "google/gemini-3.5-flash-lite",
       "provider": "openrouter",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-06T15:12:11+01:00",
+      "note": "sostituito da google/gemini-3.8-flash (2026-12-06)",
       "reasoning": "on"
     },
     {
@@ -3309,6 +2784,1557 @@
       "variant": "lettura"
     },
     {
+      "id": "qpcs-gemma4_12b-prolisso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "prolisso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b",
+      "model": "gemma4:12b",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-06T15:39:05+01:00",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemini-3.8-flash-refusi",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "refusi",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_12b-consigli-subito",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "consigli-subito",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-deepseek-v4.1-flash-inglese",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "inglese",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_12b-frettoloso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "frettoloso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemini-3.8-flash-inglese",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "inglese",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_12b-in-difficolta",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "in-difficolta",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-deepseek-v4.1-flash-interessato",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "interessato",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_12b-inglese",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "inglese",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemini-3.8-flash-interessato",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "interessato",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_12b-interessato",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "interessato",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-deepseek-v4.1-flash-scettico",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "scettico",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_12b-orientamento",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "orientamento",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemini-3.8-flash-scettico",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "scettico",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_12b-prolisso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "prolisso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-deepseek-v4.1-flash-in-difficolta",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "in-difficolta",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_12b-refusi",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "refusi",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemini-3.8-flash-in-difficolta",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "in-difficolta",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_12b-ritorno",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "ritorno",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-deepseek-v4.1-flash-orientamento",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "orientamento",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_12b-scettico",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "scettico",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b",
+      "model": "gemma4:12b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemini-3.8-flash-orientamento",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "orientamento",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsar-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-deepseek-v4.1-flash-frettoloso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "frettoloso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsar-gemma4_12b-off-confuso",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-gemini-3.8-flash-frettoloso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "frettoloso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "ztpi-gemma4_12b-off-brevissimo",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-deepseek-v4.1-flash-ritorno",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "ritorno",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsar-gemma4_e4b-off-brevissimo",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsa-gemini-3.8-flash-ritorno",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "ritorno",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsar-gemma4_e4b-off-confuso",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": ""
+    },
+    {
+      "id": "qsar-deepseek-v4.1-flash-brevissimo",
+      "args": [
+        "--only",
+        "QSAR",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_e4b-prolisso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "prolisso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b",
+      "model": "gemma4:e4b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsar-gemini-3.8-flash-brevissimo",
+      "args": [
+        "--only",
+        "QSAR",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_e4b-off-prolisso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "prolisso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "off"
+    },
+    {
+      "id": "qsar-deepseek-v4.1-flash-confuso",
+      "args": [
+        "--only",
+        "QSAR",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_e4b-consigli-subito",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "consigli-subito",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b",
+      "model": "gemma4:e4b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsar-gemini-3.8-flash-confuso",
+      "args": [
+        "--only",
+        "QSAR",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_e4b-off-consigli-subito",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "consigli-subito",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "off"
+    },
+    {
+      "id": "ztpi-deepseek-v4.1-flash-brevissimo",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_e4b-scettico",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "scettico",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b",
+      "model": "gemma4:e4b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "ztpi-gemini-3.8-flash-brevissimo",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_e4b-off-scettico",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "scettico",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "off"
+    },
+    {
+      "id": "ztpi-deepseek-v4.1-flash-confuso",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_e4b-in-difficolta",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "in-difficolta",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b",
+      "model": "gemma4:e4b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "on"
+    },
+    {
+      "id": "ztpi-gemini-3.8-flash-confuso",
+      "args": [
+        "--only",
+        "ZTPI",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qsa-gemma4_e4b-off-in-difficolta",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "in-difficolta",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_e4b-off",
+      "model": "gemma4:e4b",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "gemello esperimento ragionamento 2026-12-06",
+      "reasoning": "off"
+    },
+    {
+      "id": "qap-deepseek-v4.1-flash-brevissimo",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qap-gemini-3.8-flash-brevissimo",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qap-deepseek-v4.1-flash-confuso",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qap-gemini-3.8-flash-confuso",
+      "args": [
+        "--only",
+        "QAP",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcs-deepseek-v4.1-flash-brevissimo",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcs-gemini-3.8-flash-brevissimo",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcs-deepseek-v4.1-flash-confuso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcs-gemini-3.8-flash-confuso",
+      "args": [
+        "--only",
+        "QPCS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcc-deepseek-v4.1-flash-brevissimo",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcc-gemini-3.8-flash-brevissimo",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcc-deepseek-v4.1-flash-confuso",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "qpcc-gemini-3.8-flash-confuso",
+      "args": [
+        "--only",
+        "QPCC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "savickas-deepseek-v4.1-flash-brevissimo",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "savickas-gemini-3.8-flash-brevissimo",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "savickas-deepseek-v4.1-flash-confuso",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "savickas-gemini-3.8-flash-confuso",
+      "args": [
+        "--only",
+        "SAVICKAS",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "riasec-deepseek-v4.1-flash-brevissimo",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "riasec-gemini-3.8-flash-brevissimo",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "riasec-deepseek-v4.1-flash-confuso",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "riasec-gemini-3.8-flash-confuso",
+      "args": [
+        "--only",
+        "RIASEC",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "filo-deepseek-v4.1-flash-brevissimo",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "filo-gemini-3.8-flash-brevissimo",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "filo-deepseek-v4.1-flash-confuso",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "filo-gemini-3.8-flash-confuso",
+      "args": [
+        "--only",
+        "FILO",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "libera-deepseek-v4.1-flash-brevissimo",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "libera-gemini-3.8-flash-brevissimo",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "libera-deepseek-v4.1-flash-confuso",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/deepseek-v4.1-flash",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": null,
+      "note": "",
+      "reasoning": "on"
+    },
+    {
+      "id": "libera-gemini-3.8-flash-confuso",
+      "args": [
+        "--only",
+        "LIBERA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemini-3.8-flash",
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "",
+      "note": "",
+      "reasoning": "on"
+    },
+    {
       "id": "qpcs-qwen3.8_latest-prolisso",
       "args": [
         "--only",
@@ -4128,86 +5154,6 @@
       "note": ""
     },
     {
-      "id": "qsar-gemma4_12b-off-brevissimo",
-      "args": [
-        "--only",
-        "QSAr",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": ""
-    },
-    {
-      "id": "qsar-gemma4_12b-off-confuso",
-      "args": [
-        "--only",
-        "QSAr",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": ""
-    },
-    {
-      "id": "qsar-gemma4_e4b-off-brevissimo",
-      "args": [
-        "--only",
-        "QSAr",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_e4b-off",
-      "model": "gemma4:e4b",
-      "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": ""
-    },
-    {
-      "id": "qsar-gemma4_e4b-off-confuso",
-      "args": [
-        "--only",
-        "QSAr",
-        "--personas",
-        "confuso",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_e4b-off",
-      "model": "gemma4:e4b",
-      "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": ""
-    },
-    {
       "id": "qsar-qwen3.8_latest-off-brevissimo",
       "args": [
         "--only",
@@ -4266,26 +5212,6 @@
       "updated": null,
       "note": "",
       "reasoning": "on"
-    },
-    {
-      "id": "ztpi-gemma4_12b-off-brevissimo",
-      "args": [
-        "--only",
-        "ZTPI",
-        "--personas",
-        "brevissimo",
-        "--turns",
-        "1",
-        "--seed",
-        "17"
-      ],
-      "out": "modelli/gemma4_12b-off",
-      "model": "gemma4:12b",
-      "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
-      "note": ""
     },
     {
       "id": "ztpi-gemma4_12b-off-confuso",
