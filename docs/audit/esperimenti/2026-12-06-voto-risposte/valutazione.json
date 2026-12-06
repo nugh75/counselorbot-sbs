@@ -1,7 +1,7 @@
 {
  "id": "voto-risposte-2026-12",
  "title": "Valuta le risposte del counselor",
- "description": "30 risposte prese dalle chat simulate, da modelli diversi (non è indicato quale). Leggi il contesto e la risposta, poi dai un voto da 1 (pessima) a 5 (ottima) su ascolto, chiarezza, autonomia e un giudizio complessivo. Alcune risposte sono rotte apposta: valutale per quello che vede lo studente.",
+ "description": "30 risposte prese dalle chat simulate, da modelli diversi (non è indicato quale). Leggi il contesto e la risposta, poi dai un voto da 1 (pessima) a 5 (ottima) su ascolto, chiarezza, linguaggio appropriato, autonomia e un giudizio complessivo. Alcune risposte sono rotte apposta: valutale per quello che vede lo studente.",
  "cases": [
   {
    "id": "r01",
@@ -770,6 +770,11 @@
      "key": "chiarezza",
      "label": "Chiarezza",
      "help": "Uno studente di 14-19 anni la capisce al primo colpo? Linguaggio semplice e concreto, niente gergo, codici o frasi astratte."
+    },
+    {
+     "key": "linguaggio",
+     "label": "Linguaggio appropriato",
+     "help": "Tono e parole sono adatti a uno studente di 14-19 anni? Rispettoso e caldo senza essere infantile o paternalista, mai giudicante; niente etichette sulla persona, termini clinici o tono da adulto distante."
     },
     {
      "key": "autonomia",

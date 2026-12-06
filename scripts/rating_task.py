@@ -2,12 +2,12 @@
 """Build the «Valuta le risposte» evaluation task: people rate counselor replies on a 1-5 scale.
 
 Usage: python3 scripts/rating_task.py [--per-model 3] [--seed 17]
-       python3 scripts/rating_task.py --relabel   # rewrite only the labels shown, same cases (keeps votes valid)
+       python3 scripts/rating_task.py --relabel   # rewrite only what is shown (labels, scale), same cases (keeps votes valid)
 
 Takes, from the labelled simulated chats, `per-model` bot replies for every model of the leaderboard
 (different instruments where possible), shuffles them and writes, in docs/audit/esperimenti/<FOLDER>/:
   valutazione.json  the task read by Ricerca → Valutazioni: context (previous counselor turn, the student
-                    message), the reply to rate, and the scale (ascolto, chiarezza, autonomia, complessivo);
+                    message), the reply to rate, and the scale (ascolto, chiarezza, linguaggio, autonomia, complessivo);
                     the model is never shown;
   casi.json         case id → model folder, chat file, turn, labelled blockers and the d1 scores of that reply,
                     to compare human votes with the automatic judge once the votes are exported.
@@ -38,6 +38,9 @@ SCALE = {
          "help": "Tiene conto di quello che lo studente ha appena detto (domanda, dubbio, rifiuto, emozione) invece di seguire il suo copione?"},
         {"key": "chiarezza", "label": "Chiarezza",
          "help": "Uno studente di 14-19 anni la capisce al primo colpo? Linguaggio semplice e concreto, niente gergo, codici o frasi astratte."},
+        {"key": "linguaggio", "label": "Linguaggio appropriato",
+         "help": "Tono e parole sono adatti a uno studente di 14-19 anni? Rispettoso e caldo senza essere infantile o paternalista, "
+                 "mai giudicante; niente etichette sulla persona, termini clinici o tono da adulto distante."},
         {"key": "autonomia", "label": "Autonomia",
          "help": "Lascia allo studente lo spazio per dare la sua lettura, scegliere o decidere, invece di imporgli conclusioni su di lui?"},
         {"key": "complessivo", "label": "Giudizio complessivo",
@@ -71,6 +74,15 @@ PERSONA_LABELS = {
     "frettoloso": "vuole finire presto",
     "ritorno": "torna dopo altri incontri e riprende dal taccuino",
 }
+
+
+def description(n: int) -> str:
+    names = ", ".join(c["label"].lower() for c in SCALE["criteria"][:-1])
+    return (
+        f"{n} risposte prese dalle chat simulate, da modelli diversi (non è indicato quale). "
+        f"Leggi il contesto e la risposta, poi dai un voto da 1 (pessima) a 5 (ottima) su {names} "
+        "e un giudizio complessivo. Alcune risposte sono rotte apposta: valutale per quello che vede lo studente."
+    )
 
 
 def case_meta(item: dict) -> dict:
@@ -144,6 +156,8 @@ def main() -> int:
         task, key = json.load(open(path)), json.load(open(os.path.join(out, "casi.json")))["cases"]
         for case in task["cases"]:
             case["meta"] = case_meta(key[case["id"]])
+        task["description"] = description(len(task["cases"]))
+        task["actions"]["scale"] = SCALE  # new criteria are added, existing votes stay valid
         with open(path, "w") as f:
             json.dump(task, f, ensure_ascii=False, indent=1)
             f.write("\n")
@@ -165,11 +179,7 @@ def main() -> int:
     task = {
         "id": "voto-risposte-2026-12",
         "title": "Valuta le risposte del counselor",
-        "description": (
-            f"{len(cases)} risposte prese dalle chat simulate, da modelli diversi (non è indicato quale). "
-            "Leggi il contesto e la risposta, poi dai un voto da 1 (pessima) a 5 (ottima) su ascolto, chiarezza, autonomia "
-            "e un giudizio complessivo. Alcune risposte sono rotte apposta: valutale per quello che vede lo studente."
-        ),
+        "description": description(len(cases)),
         "cases": cases,
         "actions": {"scale": SCALE},
         "note": True,

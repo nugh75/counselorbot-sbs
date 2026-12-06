@@ -6,10 +6,11 @@
 
 - **ascolto**: tiene conto di quello che lo studente ha appena detto?
 - **chiarezza**: uno studente di 14-19 anni la capisce al primo colpo?
+- **linguaggio appropriato**: tono e parole adatti a uno studente di 14-19 anni, rispettosi e caldi, né infantili né paternalisti, mai giudicanti (aggiunto il 2026-12-06 sera; le risposte già salvate restano valide, manca solo questo voto);
 - **autonomia**: lascia allo studente lo spazio per dare la sua lettura e decidere?
 - **giudizio complessivo**.
 
-Le definizioni sono quelle della [griglia](../../griglia-valutazione-conversazioni.md) (G1, G3, G7). Quattro risposte sono rotte (vuota, troncata, codici interni visibili): sono un controllo e dovrebbero prendere voti bassi.
+Le definizioni sono quelle della [griglia](../../griglia-valutazione-conversazioni.md) (G1, G3, G6, G7). Quattro risposte sono rotte (vuota, troncata, codici interni visibili): sono un controllo e dovrebbero prendere voti bassi.
 
 **File.**
 - `valutazione.json`: la prova letta dalla pagina, generata da `scripts/rating_task.py` (seme 17, 3 risposte per modello, strumenti diversi dove possibile).
@@ -17,7 +18,7 @@ Le definizioni sono quelle della [griglia](../../griglia-valutazione-conversazio
 
 **Analisi prevista (dopo l'export anonimo dei voti).**
 1. Accordo tra valutatori sullo stesso caso.
-2. Correlazione tra voti umani e punteggi di d1 per ascolto, chiarezza e autonomia (taratura del giudice).
+2. Correlazione tra voti umani e punteggi di d1 per ascolto, chiarezza, linguaggio (G6 tono: lode e predica) e autonomia (taratura del giudice).
 3. Media dei voti per modello, confrontata con la forza in classifica.
 4. Controllo: le risposte rotte hanno voti più bassi delle altre?
 
