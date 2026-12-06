@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Dialog, DialogBody } from '@/components/ui/Dialog';
 import { estimateTextWidth, placeLabels } from '@/lib/research-chart-labels';
 import { cn } from '@/lib/utils';
+import { centredDomain, relativeDomain, valueColor } from '@/lib/value-scale';
 
 // Grafici della Classifica (#1141), in SVG semplice: le etichette dei punti non
 // si sovrappongono (research-chart-labels), ogni grafico si apre a schermo
@@ -327,19 +328,7 @@ export function DimensionDots({ rows, series, expanded, ariaLabel }: { rows: Dot
 
 export interface HeatRow { id: string; label: string; cells: (number | null)[]; praise: number | null }
 
-// Semaforo per colonna: verde = migliore della colonna, giallo = a metà, rosso = peggiore.
-// La scala va dal minimo al massimo dei valori mostrati, così le differenze piccole si vedono.
-function trafficLight(value: number, min: number, max: number, lowerIsBetter = false) {
-    let t = max > min ? (value - min) / (max - min) : 0.5;
-    if (lowerIsBetter) t = 1 - t;
-    const hue = Math.round(t * 130); // 0 rosso, ~55 giallo, 130 verde
-    return `color-mix(in oklab, hsl(${hue} 75% 50%) 42%, var(--surface))`;
-}
-
-function range(values: (number | null)[]) {
-    const nums = values.filter((v): v is number => typeof v === 'number');
-    return nums.length ? { min: Math.min(...nums), max: Math.max(...nums) } : { min: 0, max: 0 };
-}
+// Tabella punteggi: semaforo per colonna (value-scale, dominio relativo ai modelli mostrati).
 export function GridHeatmap({ rows, columns, praiseLabel, modelLabel, expanded }: {
     rows: HeatRow[];
     columns: string[];
@@ -347,8 +336,8 @@ export function GridHeatmap({ rows, columns, praiseLabel, modelLabel, expanded }
     modelLabel: string;
     expanded: boolean;
 }) {
-    const ranges = columns.map((_, i) => range(rows.map((r) => r.cells[i])));
-    const praiseRange = range(rows.map((r) => r.praise));
+    const domains = columns.map((_, i) => relativeDomain(rows.map((r) => r.cells[i])));
+    const praiseDomain = relativeDomain(rows.map((r) => r.praise), true);
     return (
         <div className="overflow-x-auto" tabIndex={0}>
             <table className={cn('w-full border-separate border-spacing-[2px] text-ink-body', expanded ? 'text-base' : 'text-sm')}>
@@ -365,12 +354,12 @@ export function GridHeatmap({ rows, columns, praiseLabel, modelLabel, expanded }
                             <th scope="row" className="whitespace-nowrap px-2 py-1 text-left font-medium text-ink">{r.label}</th>
                             {r.cells.map((v, i) => (
                                 <td key={columns[i]} className="rounded-control px-2 py-1.5 text-center tabular-nums text-ink"
-                                    style={{ background: typeof v === 'number' ? trafficLight(v, ranges[i].min, ranges[i].max) : 'var(--surface-sunken)' }}>
+                                    style={{ background: typeof v === 'number' ? valueColor(v, domains[i]) : 'var(--surface-sunken)' }}>
                                     {typeof v === 'number' ? v.toFixed(2) : '–'}
                                 </td>
                             ))}
                             <td className="rounded-control px-2 py-1.5 text-center tabular-nums text-ink"
-                                style={{ background: typeof r.praise === 'number' ? trafficLight(r.praise, praiseRange.min, praiseRange.max, true) : 'var(--surface-sunken)' }}>
+                                style={{ background: typeof r.praise === 'number' ? valueColor(r.praise, praiseDomain) : 'var(--surface-sunken)' }}>
                                 {typeof r.praise === 'number' ? r.praise.toFixed(2) : '–'}
                             </td>
                         </tr>
@@ -385,9 +374,11 @@ export function GridHeatmap({ rows, columns, praiseLabel, modelLabel, expanded }
 export interface WinCell { value: number | null; pairs: number; uncertain?: boolean }
 export interface WinHeatRow { id: string; label: string; cells: Record<string, WinCell | undefined> }
 
-// Mappa modelli × strumenti: quota di confronti vinti, divergente intorno al 50%
-// (blu sopra, arancio sotto, grigio alla parità). Le caselle incerte (intervallo
+// Mappa modelli × strumenti: quota di confronti vinti, semaforo centrato sul 50%
+// (giallo alla parità, verde pieno da 80%, rosso pieno da 20%). Le caselle incerte (intervallo
 // largo o pochi confronti) sono tratteggiate; il nome dello strumento apre i suoi grafici.
+const WIN_DOMAIN = centredDomain(50, 30);
+
 export function WinHeatmap({ rows, columns, few, modelLabel, pairsLabel, onPick, expanded }: {
     rows: WinHeatRow[];
     columns: string[];
@@ -397,10 +388,7 @@ export function WinHeatmap({ rows, columns, few, modelLabel, pairsLabel, onPick,
     onPick: (column: string) => void;
     expanded: boolean;
 }) {
-    const fill = (v: number) => {
-        const share = Math.round(Math.min(1, Math.abs(v - 50) / 30) * 60);
-        return `color-mix(in oklab, ${v >= 50 ? 'var(--lb-s1)' : 'var(--lb-s2)'} ${share}%, var(--surface-sunken))`;
-    };
+    const fill = (v: number) => valueColor(v, WIN_DOMAIN);
     const hatch = 'repeating-linear-gradient(45deg, transparent 0 4px, color-mix(in oklab, var(--ink-muted) 22%, transparent) 4px 5px)';
     return (
         <div className="overflow-x-auto" tabIndex={0}>

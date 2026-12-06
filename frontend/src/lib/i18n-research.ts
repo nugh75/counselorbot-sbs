@@ -82,8 +82,8 @@ const texts = {
     ],
     'leaderboard.byInstrument': ['Forza per strumento', 'Strength by instrument'],
     'leaderboard.byInstrument.note': [
-        'Ogni casella: forza del modello su quello strumento (confronti solo tra risposte allo stesso strumento). Blu sopra il 50%, arancio sotto; tratteggiate le caselle incerte (intervallo più largo di {n} punti o meno di {few} confronti). Clic sul nome di uno strumento per vederne i grafici.',
-        'Each cell: the model strength on that instrument (comparisons only between replies to the same instrument). Blue above 50%, orange below; hatched cells are uncertain (interval wider than {n} points or fewer than {few} comparisons). Click an instrument name to see its charts.',
+        'Ogni casella: forza del modello su quello strumento (confronti solo tra risposte allo stesso strumento). Verde sopra il 50%, giallo intorno alla parità, rosso sotto; tratteggiate le caselle incerte (intervallo più largo di {n} punti o meno di {few} confronti). Clic sul nome di uno strumento per vederne i grafici.',
+        'Each cell: the model strength on that instrument (comparisons only between replies to the same instrument). Green above 50%, yellow around parity, red below; hatched cells are uncertain (interval wider than {n} points or fewer than {few} comparisons). Click an instrument name to see its charts.',
     ],
     'leaderboard.byInstrument.pairs': ['{n} confronti', '{n} comparisons'],
     'leaderboard.close': ['Chiudi', 'Close'],
