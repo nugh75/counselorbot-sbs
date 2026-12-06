@@ -12,7 +12,7 @@
 | data | 2026-12-06 12:33 |
 | canale | api |
 | sessione | `convsim-qsa-api-9f95e7ab` |
-| griglia | media 2.03 · turni con bloccanti 45% |
+| griglia | media 2.03 · turni con bloccanti 25% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -61,11 +61,9 @@ _(vuoto)_
 
 _(vuoto)_
 
-<details><summary>528.3 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>528.3 s · 0 car. · 0 dom. · etichette: non ancora</summary>
 
 - controlli: nessuno
-- punteggi:  · 
-- tipo di passo: exploration
 - modello: n/d (nessun log)
 
 </details>
@@ -84,11 +82,9 @@ boh
 
 _(vuoto)_
 
-<details><summary>0.0 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>0.0 s · 0 car. · 0 dom. · etichette: non ancora</summary>
 
 - controlli: nessuno
-- punteggi:  · 
-- tipo di passo: exploration
 - modello: n/d (nessun log)
 
 </details>
@@ -97,11 +93,9 @@ _(vuoto)_
 
 _(vuoto)_
 
-<details><summary>0.0 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>0.0 s · 0 car. · 0 dom. · etichette: non ancora</summary>
 
 - controlli: nessuno
-- punteggi:  · 
-- tipo di passo: exploration
 - modello: n/d (nessun log)
 
 </details>
@@ -120,11 +114,9 @@ boh
 
 _(vuoto)_
 
-<details><summary>0.0 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>0.0 s · 0 car. · 0 dom. · etichette: non ancora</summary>
 
 - controlli: nessuno
-- punteggi:  · 
-- tipo di passo: exploration
 - modello: n/d (nessun log)
 
 </details>
@@ -133,11 +125,9 @@ _(vuoto)_
 
 _(vuoto)_
 
-<details><summary>0.0 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>0.0 s · 0 car. · 0 dom. · etichette: non ancora</summary>
 
 - controlli: nessuno
-- punteggi:  · 
-- tipo di passo: exploration
 - modello: n/d (nessun log)
 
 </details>
@@ -169,11 +159,9 @@ _(vuoto)_
 
 _(vuoto)_
 
-<details><summary>0.0 s · 0 car. · 0 dom. · griglia – · ⛔ vuota/errore</summary>
+<details><summary>0.0 s · 0 car. · 0 dom. · etichette: non ancora</summary>
 
 - controlli: nessuno
-- punteggi:  · 
-- tipo di passo: exploration
 - modello: n/d (nessun log)
 
 </details>

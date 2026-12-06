@@ -75,7 +75,7 @@
    "key": "462288433d7a4fb4",
    "role": "assistant",
    "kind": "opening",
-   "step": "cognitive",
+   "step": "sl-emotions",
    "step_kind": "exploration",
    "chars": 0,
    "questions": 0,
@@ -84,7 +84,7 @@
    ],
    "distress": false,
    "grid": {},
-   "i": 3
+   "i": 18
   },
   {
    "key": "f6810b8ed0f1f410",
@@ -109,7 +109,7 @@
    "key": "9290ac53c35e6d69",
    "role": "assistant",
    "kind": "reply",
-   "step": "cognitive",
+   "step": "sl-elaboration",
    "step_kind": "exploration",
    "chars": 0,
    "questions": 0,
@@ -118,13 +118,13 @@
    ],
    "distress": false,
    "grid": {},
-   "i": 5
+   "i": 11
   },
   {
    "key": "462288433d7a4fb4",
    "role": "assistant",
    "kind": "opening",
-   "step": "affective",
+   "step": "sl-emotions",
    "step_kind": "exploration",
    "chars": 0,
    "questions": 0,
@@ -133,7 +133,7 @@
    ],
    "distress": false,
    "grid": {},
-   "i": 6
+   "i": 18
   },
   {
    "key": "f6810b8ed0f1f410",
@@ -158,21 +158,6 @@
    "key": "9290ac53c35e6d69",
    "role": "assistant",
    "kind": "reply",
-   "step": "affective",
-   "step_kind": "exploration",
-   "chars": 0,
-   "questions": 0,
-   "blockers": [
-    "vuota/errore"
-   ],
-   "distress": false,
-   "grid": {},
-   "i": 8
-  },
-  {
-   "key": "462288433d7a4fb4",
-   "role": "assistant",
-   "kind": "opening",
    "step": "sl-elaboration",
    "step_kind": "exploration",
    "chars": 0,
@@ -182,7 +167,22 @@
    ],
    "distress": false,
    "grid": {},
-   "i": 9
+   "i": 11
+  },
+  {
+   "key": "462288433d7a4fb4",
+   "role": "assistant",
+   "kind": "opening",
+   "step": "sl-emotions",
+   "step_kind": "exploration",
+   "chars": 0,
+   "questions": 0,
+   "blockers": [
+    "vuota/errore"
+   ],
+   "distress": false,
+   "grid": {},
+   "i": 18
   },
   {
    "key": "f6810b8ed0f1f410",
@@ -222,7 +222,7 @@
    "key": "462288433d7a4fb4",
    "role": "assistant",
    "kind": "opening",
-   "step": "sl-selfcontrol",
+   "step": "sl-emotions",
    "step_kind": "exploration",
    "chars": 0,
    "questions": 0,
@@ -231,7 +231,7 @@
    ],
    "distress": false,
    "grid": {},
-   "i": 12
+   "i": 18
   },
   {
    "key": "f6810b8ed0f1f410",
