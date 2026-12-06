@@ -11,6 +11,9 @@
 #      "reasoning": "off", turns its disable_thinking on; both restored on exit;
 #      a block with "variant": "lettura" turns on, in the TEST DB only, the decision model IN GENERATION (message reading + strategy ranking,
 #      $DM_MODEL); restored on exit;
+#      a block with "directive": "<key>" switches on that experimental prompt directive (backend
+#      experimental_directives.py, config experimental_directives) in the TEST DB only, for the «after» twin;
+#      switched off on exit;
 #      a block with "provider" (e.g. openrouter) sets the preset's provider too: an API model, big channel;
 #      API blocks stop being picked once the test DB's API spend reaches $CONVSIM_API_BUDGET (default 10 USD);
 #   6. runs the block with a 45-minute timeout (the simulator resumes what is already saved);
@@ -84,15 +87,23 @@ set_status() {
 }
 
 provider=$(jq -r '.provider // "ollama"' <<<"$block") model=$(jq -r '.model // empty' <<<"$block") reasoning=$(jq -r '.reasoning // "on"' <<<"$block") variant=$(jq -r '.variant // ""' <<<"$block")
+# "directive": key of backend/experimental_directives.py switched on for this block only (the «after» twin).
+directive=$(jq -r '.directive // ""' <<<"$block")
 [ -n "$block" ] || { log "block $id not in the queue"; exit 1; }
 dm_set() {  # decision model in generation, test DB only (rows seeded by the lettura backend at startup)
   psql_q "$TESTDB" "INSERT INTO configs (key, value) VALUES ('decision_message_reading', '$1'), ('decision_strategy_ranking', '$1'),
     ('decision_reading_model', '$DM_MODEL'), ('decision_model', '$2'), ('decision_timeout_seconds', '$3')
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value" >/dev/null
 }
+directive_set() {  # experimental prompt directives, test DB only; empty = none
+  psql_q "$TESTDB" "INSERT INTO configs (key, value) VALUES ('experimental_directives', '$1')
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value" >/dev/null
+}
 cleanup() {
   [ -n "$model" ] && psql_q "$TESTDB" "UPDATE model_presets SET provider = 'ollama', model = '$ORIGINAL_MODEL', disable_thinking = false WHERE id = $PRESET" >/dev/null
   [ "$variant" = lettura ] && dm_set false d1 2
+  [ -n "$directive" ] && directive_set ""
+  return 0
 }
 trap cleanup EXIT
 
@@ -109,10 +120,15 @@ if [ "$variant" = lettura ]; then
   dm_set true "$DM_MODEL" "$DM_TIMEOUT"
   export CONVSIM_VARIANT=lettura CONVSIM_DM_READING="$DM_MODEL" CONVSIM_DM_STRATEGY="$DM_MODEL"
 fi
+if [ -n "$directive" ]; then
+  [[ "$directive" =~ ^[a-z_,]+$ ]] || { log "block $id: invalid directive '$directive'"; exit 1; }
+  directive_set "$directive"
+  export CONVSIM_DIRECTIVE="$directive"
+fi
 mapfile -t args < <(jq -r '.args[]' <<<"$block")
 out="$AUDIT/$(jq -r .out <<<"$block")"
 set_status running ""
-log "block $id ($provider, reasoning $reasoning${variant:+, variant $variant}): ${args[*]} -> $out"
+log "block $id ($provider, reasoning $reasoning${variant:+, variant $variant}${directive:+, directive $directive}): ${args[*]} -> $out"
 timeout 45m python3 -u "$ROOT/scripts/simulate_conversations.py" "${args[@]}" --out "$out" >/dev/null
 rc=$?
 attempts=$(jq -r --arg id "$id" '.blocks[] | select(.id == $id) | .attempts' "$Q")
@@ -124,14 +140,14 @@ esac
 log "block $id exit $rc"
 
 if [ -n "$model" ]; then
-  same='select(.model == $m and (.reasoning // "on") == $r and (.variant // "") == $v)'  # $out holds only this model + variant
-  finished=$(jq --arg m "$model" --arg r "$reasoning" --arg v "$variant" "[.blocks[] | $same | select(.status == \"done\")] | length" "$Q")
+  same='select(.model == $m and (.reasoning // "on") == $r and (.variant // "") == $v and (.directive // "") == $d)'  # $out holds only this model + variant
+  finished=$(jq --arg m "$model" --arg r "$reasoning" --arg v "$variant" --arg d "$directive" "[.blocks[] | $same | select(.status == \"done\")] | length" "$Q")
   if [ "$finished" -ge "$GATE_MIN_BLOCKS" ]; then
     why=$(python3 "$ROOT/scripts/simulate_conversations.py" --gate "$out" \
       --thresholds "$MAX_BAD_TURNS" "$MAX_FALLBACK" "$MAX_GARBLED" "$MAX_AVG_CHARS" "$MAX_AVG_SECONDS")
     if [ -n "$why" ]; then
       tmp=$(mktemp)
-      jq --arg m "$model" --arg r "$reasoning" --arg v "$variant" --arg note "scarto precoce dopo $finished blocchi: $why" --arg t "$(date -Is)" \
+      jq --arg m "$model" --arg r "$reasoning" --arg v "$variant" --arg d "$directive" --arg note "scarto precoce dopo $finished blocchi: $why" --arg t "$(date -Is)" \
         "(.blocks[] | $same | select(.status == \"pending\")) |= (.status = \"skipped\" | .note = \$note | .updated = \$t)" \
         "$Q" >"$tmp" && mv "$tmp" "$Q"
       log "model $model reasoning $reasoning${variant:+ variant $variant} discarded: $why"
