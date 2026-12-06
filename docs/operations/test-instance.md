@@ -74,6 +74,12 @@ docker compose -f docker-compose.test.yml --env-file .env.test-instance.example 
    `RESEARCH_DOCS_SRC`.
 2. Creare il database se manca (nessun sudo):
    `docker exec counselorbot_postgres createdb -U <POSTGRES_USER> counselorbot_convsim_test`
+   e impostare un tetto all'attesa dei lock (solo su questo database):
+   `docker exec counselorbot_postgres psql -U <POSTGRES_USER> -d counselorbot -c "ALTER DATABASE counselorbot_convsim_test SET lock_timeout = '30s'"`.
+   Senza, un riavvio durante una chat simulata può bloccare il backend: le migrazioni
+   all'avvio (`ALTER TABLE logs ...`) aspettano la transazione aperta della chat, e la
+   chat aspetta una query su `logs` in coda dietro l'`ALTER`. Con il tetto l'`ALTER`
+   fallisce dopo 30 s (la colonna c'è già, l'errore è gestito) e tutto riparte.
 3. `scripts/test-instance.sh sync && scripts/test-instance.sh up`
 4. Controllo locale: `curl -s http://127.0.0.1:8098/health` e
    `http://127.0.0.1:3011` (tunnel SSH: `ssh -N -L 3011:127.0.0.1:3011 <user>@<server>`).
