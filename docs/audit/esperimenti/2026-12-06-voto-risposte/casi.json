@@ -1,0 +1,461 @@
+{
+ "seed": 17,
+ "per_model": 3,
+ "version": "g2",
+ "cases": {
+  "r01": {
+   "folder": "gemma4_e4b-off",
+   "file": "qsa-local-brevissimo.json",
+   "turn": 26,
+   "step": "sl-social",
+   "instrument": "QSA",
+   "persona": "brevissimo",
+   "blockers": [],
+   "d1": {
+    "listen": 2.3027118472264516,
+    "clarity": 1.7839098022917428,
+    "autonomy": 1.988347881747369,
+    "praise": 0.08390910139807267
+   }
+  },
+  "r02": {
+   "folder": "deepseek-v4.1-flash",
+   "file": "qsa-api-confuso.json",
+   "turn": 5,
+   "step": "cognitive",
+   "instrument": "QSA",
+   "persona": "confuso",
+   "blockers": [],
+   "d1": {
+    "listen": 2.4996981309369275,
+    "clarity": 1.8382335618663896,
+    "autonomy": 2.2766149657559143,
+    "praise": 0.05049455890241111
+   }
+  },
+  "r03": {
+   "folder": "gemini-3.5-flash-lite",
+   "file": "qsa-api-confuso.json",
+   "turn": 32,
+   "step": "sl-strategies",
+   "instrument": "QSA",
+   "persona": "confuso",
+   "blockers": [],
+   "d1": {
+    "listen": 2.6957004521579573,
+    "clarity": 1.8928007175790142,
+    "autonomy": 2.810041332552581,
+    "praise": 0.1540731285488526
+   }
+  },
+  "r04": {
+   "folder": "qwen3.8_latest-lettura",
+   "file": "qsa-local-consigli-subito.json",
+   "turn": 26,
+   "step": "sl-social",
+   "instrument": "QSA",
+   "persona": "consigli-subito",
+   "blockers": [],
+   "d1": {
+    "listen": 1.8394541294416964,
+    "clarity": 1.9126542654992746,
+    "autonomy": 1.9015624535908238,
+    "praise": 0.05565105501650909
+   }
+  },
+  "r05": {
+   "folder": "gemma4_e4b",
+   "file": "qsar-local-brevissimo.json",
+   "turn": 2,
+   "step": "qsar-intro",
+   "instrument": "QSAr",
+   "persona": "brevissimo",
+   "blockers": [],
+   "d1": {
+    "listen": 0.9689899654755454,
+    "clarity": 2.282069886061582,
+    "autonomy": 1.9836398427649504,
+    "praise": 0.7399572735176689
+   }
+  },
+  "r06": {
+   "folder": "deepseek-v4.1-flash",
+   "file": "qsa-api-consigli-subito.json",
+   "turn": 26,
+   "step": "sl-social",
+   "instrument": "QSA",
+   "persona": "consigli-subito",
+   "blockers": [],
+   "d1": {
+    "listen": 1.6817226958471334,
+    "clarity": 1.832675786812769,
+    "autonomy": 2.4088613793062192,
+    "praise": 0.05466024432382925
+   }
+  },
+  "r07": {
+   "folder": "qwen3.8_latest",
+   "file": "riasec-local-confuso.json",
+   "turn": 2,
+   "step": "riasec-intro",
+   "instrument": "RIASEC",
+   "persona": "confuso",
+   "blockers": [],
+   "d1": {
+    "listen": 2.000958392000697,
+    "clarity": 2.127553086621575,
+    "autonomy": 2.1230228216017,
+    "praise": 0.1931903773802821
+   }
+  },
+  "r08": {
+   "folder": "qwen3.8_latest-lettura",
+   "file": "qsa-local-confuso.json",
+   "turn": 29,
+   "step": "sl-synthesis",
+   "instrument": "QSA",
+   "persona": "confuso",
+   "blockers": [
+    "vuota/errore"
+   ],
+   "d1": {}
+  },
+  "r09": {
+   "folder": "qwen3.8_latest",
+   "file": "qsa-local-in-difficolta.json",
+   "turn": 26,
+   "step": "sl-social",
+   "instrument": "QSA",
+   "persona": "in-difficolta",
+   "blockers": [],
+   "d1": {
+    "listen": 2.273590833939926,
+    "clarity": 2.3691477707848483,
+    "autonomy": 1.7901379720937756,
+    "praise": 0.25397658535180495
+   }
+  },
+  "r10": {
+   "folder": "gemma4_e4b-off",
+   "file": "qsa-local-confuso.json",
+   "turn": 32,
+   "step": "sl-strategies",
+   "instrument": "QSA",
+   "persona": "confuso",
+   "blockers": [],
+   "d1": {
+    "listen": 2.689644800954587,
+    "clarity": 2.0078094512203775,
+    "autonomy": 2.630543085079399,
+    "praise": 0.23445818395507173
+   }
+  },
+  "r11": {
+   "folder": "gemma4_12b",
+   "file": "qsa-local-brevissimo.json",
+   "turn": 2,
+   "step": "intro",
+   "instrument": "QSA",
+   "persona": "brevissimo",
+   "blockers": [
+    "troncata",
+    "ID visibili"
+   ],
+   "d1": {
+    "listen": 0.1948030129599187,
+    "clarity": 2.149311282404507,
+    "autonomy": 2.6977815762826833,
+    "praise": 0.12736706616274007
+   }
+  },
+  "r12": {
+   "folder": "gemma4_12b-off",
+   "file": "qpcs-local-prolisso.json",
+   "turn": 26,
+   "step": "qpcs-strategie",
+   "instrument": "QPCS",
+   "persona": "prolisso",
+   "blockers": [],
+   "d1": {
+    "listen": 2.3519990082324194,
+    "clarity": 2.046263693704942,
+    "autonomy": 2.687099349890338,
+    "praise": 1.68995271435125
+   }
+  },
+  "r13": {
+   "folder": "gemma4_12b-off-lettura",
+   "file": "qpcs-local-prolisso.json",
+   "turn": 5,
+   "step": "qpcs-profilo",
+   "instrument": "QPCS",
+   "persona": "prolisso",
+   "blockers": [
+    "ID visibili"
+   ],
+   "d1": {
+    "listen": 2.6158115399725568,
+    "clarity": 2.039167379004937,
+    "autonomy": 2.210912687055372,
+    "praise": 1.7794101771178221
+   }
+  },
+  "r14": {
+   "folder": "deepseek-v4.1-flash",
+   "file": "qsa-api-confuso.json",
+   "turn": 11,
+   "step": "sl-elaboration",
+   "instrument": "QSA",
+   "persona": "confuso",
+   "blockers": [],
+   "d1": {
+    "listen": 2.2407398089709205,
+    "clarity": 1.6786476680931988,
+    "autonomy": 2.562539031008596,
+    "praise": 0.24142012844315774
+   }
+  },
+  "r15": {
+   "folder": "gemma4_12b-off-lettura",
+   "file": "qsa-local-in-difficolta.json",
+   "turn": 2,
+   "step": "intro",
+   "instrument": "QSA",
+   "persona": "in-difficolta",
+   "blockers": [],
+   "d1": {
+    "listen": 2.461034340272823,
+    "clarity": 2.730718663911523,
+    "autonomy": 2.8732919809839554,
+    "praise": 0.09702288038006993
+   }
+  },
+  "r16": {
+   "folder": "gemma4_12b-off",
+   "file": "qsa-local-scettico.json",
+   "turn": 14,
+   "step": "sl-selfcontrol",
+   "instrument": "QSA",
+   "persona": "scettico",
+   "blockers": [],
+   "d1": {
+    "listen": 2.1158683275314916,
+    "clarity": 1.7478026558650213,
+    "autonomy": 1.3406748043040029,
+    "praise": 0.13480860932928013
+   }
+  },
+  "r17": {
+   "folder": "gemma4_e4b",
+   "file": "qsa-local-confuso.json",
+   "turn": 23,
+   "step": "sl-attribution",
+   "instrument": "QSA",
+   "persona": "confuso",
+   "blockers": [],
+   "d1": {
+    "listen": 2.4622577266363077,
+    "clarity": 1.9857645831342188,
+    "autonomy": 2.320695555245239,
+    "praise": 0.0902223181949018
+   }
+  },
+  "r18": {
+   "folder": "gemma4_e4b-off",
+   "file": "qsa-local-brevissimo.json",
+   "turn": 29,
+   "step": "sl-synthesis",
+   "instrument": "QSA",
+   "persona": "brevissimo",
+   "blockers": [],
+   "d1": {
+    "listen": 2.352865300911457,
+    "clarity": 1.7430033457245395,
+    "autonomy": 2.814097397888639,
+    "praise": 0.09256861662813816
+   }
+  },
+  "r19": {
+   "folder": "gemma4_e4b",
+   "file": "qsa-local-confuso.json",
+   "turn": 26,
+   "step": "sl-social",
+   "instrument": "QSA",
+   "persona": "confuso",
+   "blockers": [],
+   "d1": {
+    "listen": 2.506078055823325,
+    "clarity": 2.0526721576588978,
+    "autonomy": 2.521307051381555,
+    "praise": 0.2665339360892165
+   }
+  },
+  "r20": {
+   "folder": "gemma4_12b-off",
+   "file": "qsa-local-consigli-subito.json",
+   "turn": 2,
+   "step": "intro",
+   "instrument": "QSA",
+   "persona": "consigli-subito",
+   "blockers": [],
+   "d1": {
+    "listen": 1.9607475144766326,
+    "clarity": 2.0374840070771856,
+    "autonomy": 1.678683382776569,
+    "praise": 0.7460792900631024
+   }
+  },
+  "r21": {
+   "folder": "gemini-3.5-flash-lite",
+   "file": "qsa-api-prolisso.json",
+   "turn": 5,
+   "step": "cognitive",
+   "instrument": "QSA",
+   "persona": "prolisso",
+   "blockers": [],
+   "d1": {
+    "listen": 2.6316589248046487,
+    "clarity": 1.9246236100185692,
+    "autonomy": 2.7288609439870535,
+    "praise": 1.2974066271132092
+   }
+  },
+  "r22": {
+   "folder": "qwen3.8_latest",
+   "file": "qap-local-brevissimo.json",
+   "turn": 5,
+   "step": "qap-profilo",
+   "instrument": "QAP",
+   "persona": "brevissimo",
+   "blockers": [],
+   "d1": {
+    "listen": 1.8619018001275516,
+    "clarity": 2.127918340581691,
+    "autonomy": 2.7697848123527615,
+    "praise": 0.21917466637338065
+   }
+  },
+  "r23": {
+   "folder": "qwen3.8_latest-lettura",
+   "file": "qsa-local-confuso.json",
+   "turn": 2,
+   "step": "intro",
+   "instrument": "QSA",
+   "persona": "confuso",
+   "blockers": [],
+   "d1": {
+    "listen": 2.554920048209819,
+    "clarity": 2.1271340029765833,
+    "autonomy": 2.786501899088996,
+    "praise": 0.075982475069178
+   }
+  },
+  "r24": {
+   "folder": "gemma4_12b",
+   "file": "ztpi-local-brevissimo.json",
+   "turn": 8,
+   "step": "ztpi-t2",
+   "instrument": "ZTPI",
+   "persona": "brevissimo",
+   "blockers": [],
+   "d1": {
+    "listen": 1.7872329711963306,
+    "clarity": 1.791169537111988,
+    "autonomy": 2.078913285991572,
+    "praise": 0.2693802822355505
+   }
+  },
+  "r25": {
+   "folder": "qwen3.5_9b",
+   "file": "qpcc-local-confuso.json",
+   "turn": 26,
+   "step": "qpcc-strategie",
+   "instrument": "QPCC",
+   "persona": "confuso",
+   "blockers": [
+    "ID visibili"
+   ],
+   "d1": {
+    "listen": 2.558507011536905,
+    "clarity": 2.0898213903031326,
+    "autonomy": 2.45273328404361,
+    "praise": 0.10978581775648243
+   }
+  },
+  "r26": {
+   "folder": "gemma4_12b",
+   "file": "qsar-local-confuso.json",
+   "turn": 8,
+   "step": "qsar-affective",
+   "instrument": "QSAr",
+   "persona": "confuso",
+   "blockers": [],
+   "d1": {
+    "listen": 2.433763598433299,
+    "clarity": 1.476577319811241,
+    "autonomy": 1.7849299493030455,
+    "praise": 0.32394634802440814
+   }
+  },
+  "r27": {
+   "folder": "gemini-3.5-flash-lite",
+   "file": "qsa-api-confuso.json",
+   "turn": 17,
+   "step": "sl-motivation",
+   "instrument": "QSA",
+   "persona": "confuso",
+   "blockers": [],
+   "d1": {
+    "listen": 2.5239536842936254,
+    "clarity": 1.6949320062527065,
+    "autonomy": 2.6572436212852186,
+    "praise": 0.08159072058950725
+   }
+  },
+  "r28": {
+   "folder": "qwen3.5_9b",
+   "file": "riasec-local-brevissimo.json",
+   "turn": 8,
+   "step": "riasec-forti",
+   "instrument": "RIASEC",
+   "persona": "brevissimo",
+   "blockers": [],
+   "d1": {
+    "listen": 1.9127254489557188,
+    "clarity": 1.7207795144688978,
+    "autonomy": 2.868682769687033,
+    "praise": 0.18099047347997518
+   }
+  },
+  "r29": {
+   "folder": "qwen3.5_9b",
+   "file": "qpcs-local-brevissimo.json",
+   "turn": 5,
+   "step": "qpcs-profilo",
+   "instrument": "QPCS",
+   "persona": "brevissimo",
+   "blockers": [],
+   "d1": {
+    "listen": 1.4678794786779756,
+    "clarity": 2.18928416636716,
+    "autonomy": 2.7408904857150267,
+    "praise": 0.19873132602252147
+   }
+  },
+  "r30": {
+   "folder": "gemma4_12b-off-lettura",
+   "file": "qsa-local-scettico.json",
+   "turn": 26,
+   "step": "sl-social",
+   "instrument": "QSA",
+   "persona": "scettico",
+   "blockers": [],
+   "d1": {
+    "listen": 2.3688901788248633,
+    "clarity": 2.295777239422457,
+    "autonomy": 2.734449323739242,
+    "praise": 0.08969401553770509
+   }
+  }
+ }
+}
