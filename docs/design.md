@@ -225,6 +225,33 @@ Contrasti (WCAG, testo su tinta; tutti ≥ 4.5:1):
 
 `frontend/src/lib/role-colours.test.ts` verifica ≥ 4.5:1 sui token.
 
+### 2.9 Scala a semaforo per i valori
+
+**Regola, per tutti gli elementi presenti e futuri** (tabelle, mappe di calore,
+caselle di punteggio, grafici che colorano un valore): **verde = meglio, giallo =
+a metà, rosso = peggio**. Nessun'altra coppia di tinte (blu/arancio, una sola
+tinta più o meno scura) per dire «buono/cattivo».
+
+- Token in `globals.css`: `--scale-bad`, `--scale-mid`, `--scale-good`
+  (`:root` + blocco `.dark`). Non si usano direttamente al call-site.
+- Codice comune: `frontend/src/lib/value-scale.ts` (test in `value-scale.test.ts`).
+  `valueColor(valore, dominio)` restituisce lo sfondo, già mescolato con
+  `--surface` al 42% così il testo `ink` resta leggibile.
+- Dominio:
+  - `relativeDomain(valori)` quando la scala non ha un centro con significato
+    (es. punteggi 0–3 che stanno tutti tra 1,7 e 2,5): rosso = il peggiore
+    dei valori mostrati, verde = il migliore, per colonna. La legenda deve dire
+    «rispetto ai modelli mostrati, non in assoluto».
+  - `centredDomain(centro, ampiezza)` quando un valore ha un significato proprio
+    (es. 50% di vittorie = parità → giallo).
+  - `lowerIsBetter: true` per le grandezze in cui meno è meglio (lodi, errori,
+    blocchi, secondi, costi).
+- Il colore non è mai l'unico canale: il numero resta scritto nella casella e la
+  legenda spiega la scala. Le caselle incerte restano tratteggiate sopra il colore.
+
+Applicata in Ricerca → Classifica: «Griglia di valutazione» (relativa per colonna)
+e «Forza per strumento» (centrata sul 50%).
+
 ---
 
 ## 3. Tipografia
