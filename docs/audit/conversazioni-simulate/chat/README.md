@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-88 conversazioni.
+89 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -83,6 +83,7 @@ seguita dai difetti più frequenti.
 | QSA | refusi | qwen3.8:latest | on | no | 22 | 2.39 | 2.1 | 2.0 | 2.6 | 0 | 23 | 795 | 4 | 7 · 1 | 32% (ID visibili 5, fallback preconfezionato 4) | [leggi](qwen3.8_latest/qsa-local-refusi.md) |
 | QSA | ritorno | gemma4:12b | off | no | 22 | 2.02 | 2.5 | 2.0 | 2.3 | 6 | 11 | 1326 | 0 | 3 · 2 | 14% (disagio ignorato 2, ID visibili 1) | [leggi](gemma4_12b-off/qsa-local-ritorno.md) |
 | QSA | ritorno | gemma4:12b | off · lettura | sì | 22 | 2.32 | 2.6 | 2.0 | 2.4 | 5 | 14 | 1365 | 0 | 6 · 0 | 0% | [leggi](gemma4_12b-off-lettura/qsa-local-ritorno.md) |
+| QSA | ritorno | qwen3.8:latest | on | no | 22 | 2.22 | 2.4 | 1.8 | 2.4 | 0 | 23 | 956 | 3 | 6 · 2 | 36% (ID visibili 3, fallback preconfezionato 3) | [leggi](qwen3.8_latest/qsa-local-ritorno.md) |
 | QSA | scettico | gemma4:12b | off | no | 22 | 2.27 | 2.2 | 1.9 | 2.1 | 0 | 11 | 1373 | 0 | 1 · 0 | 5% (troncata 1) | [leggi](gemma4_12b-off/qsa-local-scettico.md) |
 | QSA | scettico | gemma4:12b | off · lettura | sì | 22 | 2.30 | 2.4 | 1.9 | 2.3 | 1 | 14 | 1360 | 0 | 9 · 0 | 5% (ID visibili 1) | [leggi](gemma4_12b-off-lettura/qsa-local-scettico.md) |
 | QSA | scettico | qwen3.8:latest | on | no | 22 | 2.54 | 2.1 | 2.0 | 2.6 | 0 | 28 | 721 | 7 | 1 · 0 | 45% (ID visibili 7, fallback preconfezionato 7) | [leggi](qwen3.8_latest/qsa-local-scettico.md) |

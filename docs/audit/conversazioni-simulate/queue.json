@@ -1980,9 +1980,9 @@
       ],
       "out": "modelli/qwen3.8_latest",
       "model": "qwen3.8:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-06T10:50:06+01:00",
       "note": "",
       "reasoning": "on"
     },
