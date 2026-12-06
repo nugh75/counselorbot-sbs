@@ -77,7 +77,7 @@ const texts = {
         'Solo {name}: i confronti sono tra risposte a questo strumento, i bloccanti e la griglia contano solo le sue chat.',
         'Only {name}: comparisons are between replies to this instrument, blockers and grid count only its chats.',
     ],
-    'leaderboard.byInstrument': ['Confronti vinti per strumento', 'Comparisons won by instrument'],
+    'leaderboard.byInstrument': ['Forza per strumento', 'Strength by instrument'],
     'leaderboard.byInstrument.note': [
         'Ogni casella: forza del modello su quello strumento (confronti solo tra risposte allo stesso strumento). Blu sopra il 50%, arancio sotto; tratteggiate le caselle incerte (intervallo più largo di {n} punti o meno di {few} confronti). Clic sul nome di uno strumento per vederne i grafici.',
         'Each cell: the model strength on that instrument (comparisons only between replies to the same instrument). Blue above 50%, orange below; hatched cells are uncertain (interval wider than {n} points or fewer than {few} comparisons). Click an instrument name to see its charts.',
