@@ -594,8 +594,10 @@ def leaderboard_rows(models: list, ranking: dict, files: dict, net: dict | None 
     rows = []
     for m, r in models:
         rows.append({
-            "folder": m, "model": m.removesuffix("-lettura").removesuffix("-off"),
-            "reasoning": "off" if "-off" in m else "on", "lettura": m.endswith("-lettura"),
+            # «<modello>[-off][-lettura][-x-<prova>]»: -x- marca le chat gemelle di una prova (Ricerca → Modifiche).
+            "folder": m, "model": m.split("-x-")[0].removesuffix("-lettura").removesuffix("-off"),
+            "reasoning": "off" if "-off" in m else "on", "lettura": m.split("-x-")[0].endswith("-lettura"),
+            "prova": m.split("-x-", 1)[1] if "-x-" in m else None,
             "chats": chats[m], "turns": r["turns"], "overall": r["overall"],
             "grid": {d: r[d][0] for d in DIMS if r[d]},
             "scores": {RAW[q]: r[q][0] for q in RAW if r[q]},

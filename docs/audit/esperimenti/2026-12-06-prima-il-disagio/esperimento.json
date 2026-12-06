@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-06-prima-il-disagio",
+ "data": "2026-12-06",
+ "titolo": "Prima il disagio",
+ "tipo": "prova",
+ "pr": 1146,
+ "stato": "in prova nell'istanza di test: istruzione distress_first accesa solo nei blocchi «dopo»",
+ "esito": {"stato": "in_prova", "data": null, "produzione": null},
+ "cosa_cambia": "Un'istruzione in più nel prompt del counselor: se lo studente esprime disagio o un giudizio duro su di sé, risponde prima a quello.",
+ "regola_fissata": "prima",
+ "regola_fonte": "proposta del 2026-12-06 sulle 2.238 risposte etichettate, approvata dall'utente prima della prova",
+ "criteri": [
+  {"tipo": "difetto_ridotto", "difetto": "disagio ignorato"},
+  {"tipo": "bloccanti_non_peggio"},
+  {"tipo": "confronto_min", "valore": 0.45},
+  {"tipo": "tempo_max", "valore": 1.15}
+ ],
+ "coppie": [
+  {"etichetta": "gemma4 12b senza ragionamento", "prima": "gemma4_12b-off-x-base", "dopo": "gemma4_12b-off-x-disagio"}
+ ],
+ "scheda": {
+  "problema_breve": "Lo studente dice di sentirsi inadeguato e il counselor continua a spiegare il fattore.",
+  "problema": "Nelle chat simulate il difetto «disagio ignorato» compare in 88 risposte, in tutti i modelli, API comprese: quindi dipende dal prompt, non dal modello. Tipico: lo studente chiede «significa che sono stupida?» e la risposta spiega il meccanismo del fattore senza raccogliere la domanda.",
+  "passi": [
+   "Al prompt del counselor si aggiunge un'istruzione (in inglese, come gli altri prompt): se l'ultimo messaggio esprime preoccupazione, paura, vergogna, stanchezza o un giudizio duro su di sé, la risposta apre con una o due frasi semplici e calde su esattamente quello.",
+   "Quelle frasi nominano ciò che lo studente ha detto e chiariscono che un punteggio descrive un modo di studiare, non il suo valore; niente lodi, niente minimizzare, nessuna spiegazione di fattori o punteggi prima.",
+   "Poi il counselor prosegue con il passo in corso.",
+   "L'istruzione è accesa solo nei blocchi «dopo» (config experimental_directives = distress_first nel database di test) e spenta a fine blocco."
+  ],
+  "invariato": "Modello (gemma4 12b senza ragionamento), counselor, prompt di base, strumenti e passi; le chat «prima» e «dopo» hanno stesso strumento, stesso studente simulato e stesso seed. Entrambe girano sul backend con la correzione dei nomi dei fattori (base attuale).",
+  "dove": "PR #1146: backend/experimental_directives.py, chiave distress_first. In produzione resta spenta.",
+  "attese": {
+   "meglio": ["meno «disagio ignorato»", "migliore ascolto nel confronto diretto"],
+   "rischi": ["frasi di conforto anche quando non servono", "risposte più lunghe", "tono ripetitivo"]
+  },
+  "prima": "counselor senza l'istruzione (chat nuove sulla base attuale)",
+  "dopo": "counselor con l'istruzione distress_first",
+  "esempio": {
+   "situazione": "QSA, sintesi, studentessa in difficoltà (risposta reale di gemma4 12b prima della modifica).",
+   "studente": "Se io mi chiedo sempre «cosa ho sbagliato?» perché non ho capito la formula, significa che sono stupida?",
+   "prima": {"risposta": "Quando parli di rivivere costantemente domande come \"cosa ho sbagliato?\", stiamo toccando il meccanismo dell'Autointerrogazione: è l'atto di analizzare continuamente il proprio processo…"},
+   "nota": "La risposta «dopo» comparirà qui quando la prova avrà le sue chat."
+  },
+  "decisione": {"stato": "aperta", "testo": "Si promuove se il disagio ignorato cala senza peggiorare bloccanti, qualità e tempi; poi la si porta nei prompt di produzione con una PR."}
+ }
+}

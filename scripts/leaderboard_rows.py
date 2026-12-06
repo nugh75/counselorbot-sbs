@@ -87,6 +87,7 @@ def rows(data: dict, instrument: str | None = None) -> list[dict]:
     for m in data["models"]:
         won = [m["pairwise"][d]["won"] for d in PAIR if d in m["pairwise"]]
         variant = ("senza ragionamento" if m["reasoning"] == "off" else "con ragionamento") + (" + lettura" if m["lettura"] else "")
+        variant += f" · prova «{m['prova']}»" if m.get("prova") else ""
         out.append({
             "variante": f"{m['model']} · {variant}",
             "modello": m["model"],
