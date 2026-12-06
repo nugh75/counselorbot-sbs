@@ -6,6 +6,14 @@ export interface EvaluationAction {
     label: string;
 }
 
+// Voto su una scala (es. 1–5) per ogni criterio: ascolto, chiarezza, autonomia, complessivo.
+export interface EvaluationScale {
+    key: string;
+    points: number;
+    labels: string[];
+    criteria: { key: string; label: string; help: string }[];
+}
+
 export interface EvaluationCase {
     id: string;
     meta: Record<string, string | number | boolean | null>;
@@ -22,16 +30,16 @@ export interface EvaluationTaskSummary {
     done: number;
 }
 
-// Payload salvato: le chiavi delle azioni della prova (es. `drop`, `best`),
+// Payload salvato: le chiavi delle azioni della prova (es. `drop`, `best`, `voti`),
 // più `note` e `done`.
-export type EvaluationAnswer = Record<string, string[] | string | boolean | null | undefined>;
+export type EvaluationAnswer = Record<string, string[] | string | boolean | Record<string, number> | null | undefined>;
 
 export interface EvaluationTask {
     id: string;
     title: string;
     description: string;
     cases: EvaluationCase[];
-    actions: { multi: EvaluationAction | null; single: EvaluationAction | null };
+    actions: { multi: EvaluationAction | null; single: EvaluationAction | null; scale?: EvaluationScale | null };
     note: boolean;
     answers: Record<string, EvaluationAnswer>;
 }
@@ -89,4 +97,27 @@ export function nextCaseIndex(task: EvaluationTask, current: number): number {
 export function firstOpenCase(task: EvaluationTask): number {
     const index = task.cases.findIndex((item) => caseState(task.answers[item.id]) !== 'done');
     return index < 0 ? 0 : index;
+}
+
+export function scaleVotes(answer: EvaluationAnswer | undefined, scale: EvaluationScale | null | undefined): Record<string, number> {
+    const value = scale ? answer?.[scale.key] : undefined;
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+}
+
+// Un clic sul voto già dato lo toglie; voti fuori scala o criteri sconosciuti non cambiano nulla.
+export function setVote(task: EvaluationTask, answer: EvaluationAnswer | undefined, criterion: string, vote: number): EvaluationAnswer {
+    const scale = task.actions.scale;
+    if (!scale || !scale.criteria.some((c) => c.key === criterion) || vote < 1 || vote > scale.points) return { ...answer };
+    const votes = { ...scaleVotes(answer, scale) };
+    if (votes[criterion] === vote) delete votes[criterion];
+    else votes[criterion] = vote;
+    return { ...answer, [scale.key]: votes };
+}
+
+// Un caso con la scala si segna solo quando ha tutti i voti (il backend fa lo stesso controllo).
+export function canMark(task: EvaluationTask, answer: EvaluationAnswer | undefined): boolean {
+    const scale = task.actions.scale;
+    if (!scale) return true;
+    const votes = scaleVotes(answer, scale);
+    return scale.criteria.every((c) => typeof votes[c.key] === 'number');
 }

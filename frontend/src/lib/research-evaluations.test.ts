@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
-import { caseState, firstOpenCase, nextCaseIndex, toggleMulti, toggleSingle, type EvaluationTask } from './research-evaluations.ts';
+import { canMark, caseState, firstOpenCase, nextCaseIndex, scaleVotes, setVote, toggleMulti, toggleSingle, type EvaluationTask } from './research-evaluations.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { headerNavigation } from './header-navigation.ts';
 import type { ResearchAccess } from './research-access';
@@ -47,4 +47,21 @@ test('the research group appears only with the evaluations section', () => {
     assert.ok(!keys(undefined).includes('research-evaluations'));
     assert.ok(!keys(null).includes('research-evaluations'));
     assert.ok(keys({ sections: ['evaluations'] }).includes('research-evaluations'));
+});
+
+test('votes toggle, stay on the scale and gate the mark', () => {
+    const rating: EvaluationTask = {
+        ...task(),
+        actions: { multi: null, single: null, scale: { key: 'voti', points: 5, labels: [], criteria: [{ key: 'ascolto', label: 'Ascolto', help: '' }, { key: 'complessivo', label: 'Complessivo', help: '' }] } },
+    };
+    let answer = setVote(rating, undefined, 'ascolto', 4);
+    assert.deepEqual(scaleVotes(answer, rating.actions.scale), { ascolto: 4 });
+    assert.equal(canMark(rating, answer), false);
+    answer = setVote(rating, answer, 'complessivo', 2);
+    assert.equal(canMark(rating, answer), true);
+    answer = setVote(rating, answer, 'complessivo', 2);
+    assert.deepEqual(scaleVotes(answer, rating.actions.scale), { ascolto: 4 });
+    assert.deepEqual(setVote(rating, answer, 'ascolto', 6), answer);
+    assert.deepEqual(setVote(rating, answer, 'altro', 3), answer);
+    assert.equal(canMark(task(), undefined), true);
 });

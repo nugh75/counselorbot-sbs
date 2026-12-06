@@ -206,3 +206,56 @@ def test_export_is_anonymous_and_stable(api):
     assert all(set(a) == {"case_id", "evaluator", "payload", "created_at", "updated_at"} for a in exported["answers"])
     with pytest.raises(ValueError):
         evaluations.export_answers(db, "domande-laterali", "")
+
+
+RATING = {
+    "id": "voto-risposte",
+    "title": "Valuta le risposte",
+    "cases": [{"id": "r01", "meta": {}, "blocks": [{"label": "Counselor", "text": "Risposta", "markdown": True}]}],
+    "actions": {"scale": {
+        "key": "voti", "points": 5, "labels": ["pessima", "scarsa", "sufficiente", "buona", "ottima"],
+        "criteria": [{"key": "ascolto", "label": "Ascolto", "help": "Coglie cosa dice lo studente"},
+                     {"key": "complessivo", "label": "Complessivo"}],
+    }},
+    "note": True,
+}
+
+
+def test_scale_task_saves_votes_and_needs_all_of_them_to_be_done(api):
+    client, db, _identity, root, _mp = api
+    write_task(root, "2026-12-voto", RATING)
+    detail = client.get("/research/evaluations/voto-risposte").json()
+    assert detail["cases"][0]["items"] == []
+    assert detail["actions"]["scale"]["criteria"][1] == {"key": "complessivo", "label": "Complessivo", "help": ""}
+    url = "/research/evaluations/voto-risposte/r01"
+    draft = client.put(url, json={"voti": {"ascolto": 4, "complessivo": None}})
+    assert draft.status_code == 200, draft.text
+    assert draft.json()["payload"]["voti"] == {"ascolto": 4}
+    assert client.put(url, json={"voti": {"ascolto": 4}, "done": True}).status_code == 422
+    done = client.put(url, json={"voti": {"ascolto": 4, "complessivo": 2}, "note": "rigida", "done": True})
+    assert done.json()["payload"] == {"voti": {"ascolto": 4, "complessivo": 2}, "note": "rigida", "done": True}
+    assert db.query(models.EvaluationAnswer).count() == 1
+
+
+@pytest.mark.parametrize("body", [
+    {"voti": {"ascolto": 6}},
+    {"voti": {"ascolto": 0}},
+    {"voti": {"ascolto": 3.5}},
+    {"voti": {"ascolto": True}},
+    {"voti": {"altro": 3}},
+    {"voti": [3]},
+])
+def test_invalid_votes_are_rejected(api, body):
+    client, _db, _identity, root, _mp = api
+    write_task(root, "2026-12-voto", RATING)
+    assert client.put("/research/evaluations/voto-risposte/r01", json=body).status_code == 422
+
+
+def test_parse_task_checks_the_scale():
+    scale = RATING["actions"]["scale"]
+    for broken in ({**scale, "points": 1}, {**scale, "labels": ["a", "b"]}, {**scale, "criteria": []},
+                   {**scale, "criteria": [{"key": "a", "label": "A"}, {"key": "a", "label": "B"}]}, {**scale, "key": "note"}):
+        with pytest.raises(evaluations.InvalidTask):
+            evaluations.parse_task({**RATING, "actions": {"scale": broken}})
+    with pytest.raises(evaluations.InvalidTask):  # items still required when a task picks among them
+        evaluations.parse_task({**RATING, "actions": {"multi": {"key": "drop", "label": "Togli"}}})

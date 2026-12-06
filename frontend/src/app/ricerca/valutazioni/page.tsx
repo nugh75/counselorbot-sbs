@@ -12,14 +12,18 @@ import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import {
+    canMark,
     caseState,
     firstOpenCase,
     multiChoice,
     nextCaseIndex,
+    scaleVotes,
+    setVote,
     singleChoice,
     toggleMulti,
     toggleSingle,
     type EvaluationAnswer,
+    type EvaluationScale,
     type EvaluationTask,
     type EvaluationTaskSummary,
 } from '@/lib/research-evaluations';
@@ -143,7 +147,7 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
 
     const current = task.cases[index];
     const answer = task.answers[current.id];
-    const { multi, single } = task.actions;
+    const { multi, single, scale } = task.actions;
     const done = task.cases.filter((item) => caseState(task.answers[item.id]) === 'done').length;
 
     const persist = useCallback((caseId: string, payload: EvaluationAnswer) => {
@@ -214,6 +218,7 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
     const best = singleChoice(answer, single);
     const note = typeof answer?.note === 'string' ? answer.note : '';
     const allDone = done === task.cases.length;
+    const markable = canMark(task, answer);
 
     return (
         <div className="space-y-4">
@@ -276,8 +281,12 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
                     ))}
                 </article>
 
-                <section aria-label={text('evaluations.items')} className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card lg:col-span-5">
-                    <ul className="space-y-2">
+                <section aria-label={text(scale ? 'evaluations.rate' : 'evaluations.items')} className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card lg:col-span-5">
+                    {scale && (
+                        <ScaleQuestions scale={scale} votes={scaleVotes(answer, scale)} text={text}
+                            onVote={(criterion, vote) => update(setVote(task, answer, criterion, vote))} />
+                    )}
+                    {current.items.length > 0 && <ul className="space-y-2">
                         {current.items.map((item) => {
                             const isDropped = dropped.includes(item);
                             const isBest = best === item;
@@ -304,7 +313,7 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
                                 </li>
                             );
                         })}
-                    </ul>
+                    </ul>}
                     {task.note && (
                         <label className="block space-y-1">
                             <span className="text-sm font-semibold text-ink">{text('evaluations.note')}</span>
@@ -318,7 +327,7 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
                         </label>
                     )}
                     <div className="flex flex-wrap items-center gap-2">
-                        <Button variant="accent" onClick={markAndNext}>
+                        <Button variant="accent" onClick={markAndNext} disabled={!markable}>
                             <Check className="h-4 w-4" aria-hidden="true" />
                             {text('evaluations.markNext')}
                         </Button>
@@ -327,9 +336,56 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
                             {save === 'saved' && text('evaluations.saved')}
                             {save === 'error' && text('evaluations.saveError')}
                         </span>
+                        {!markable && <p className="w-full text-xs text-ink-muted">{text('evaluations.needVotes')}</p>}
                     </div>
                 </section>
             </div>
+        </div>
+    );
+}
+
+// Un voto per criterio, da 1 a `points`: gruppo di pulsanti radio con le etichette della scala.
+function ScaleQuestions({ scale, votes, onVote, text }: {
+    scale: EvaluationScale;
+    votes: Record<string, number>;
+    onVote: (criterion: string, vote: number) => void;
+    text: Text;
+}) {
+    const points = Array.from({ length: scale.points }, (_, n) => n + 1);
+    return (
+        <div className="space-y-4">
+            {scale.labels.length === scale.points && (
+                <p className="text-xs text-ink-muted">{points.map((n) => `${n} = ${scale.labels[n - 1]}`).join(' · ')}</p>
+            )}
+            {scale.criteria.map((criterion) => (
+                <fieldset key={criterion.key} className="space-y-1.5">
+                    <legend className="text-sm font-semibold text-ink">{criterion.label}</legend>
+                    {criterion.help && <p className="text-xs text-ink-muted">{criterion.help}</p>}
+                    <div role="radiogroup" aria-label={criterion.label} className="grid gap-1" style={{ gridTemplateColumns: `repeat(${scale.points}, minmax(0, 1fr))` }}>
+                        {points.map((n) => {
+                            const chosen = votes[criterion.key] === n;
+                            const label = scale.labels[n - 1];
+                            return (
+                                <button
+                                    key={n}
+                                    type="button"
+                                    role="radio"
+                                    aria-checked={chosen}
+                                    aria-label={text('evaluations.vote', { n, points: scale.points, label: label ?? '' })}
+                                    onClick={() => onVote(criterion.key, n)}
+                                    className={cn(
+                                        'flex min-h-control flex-col items-center justify-center rounded-control border px-1 py-1 text-sm font-semibold tabular-nums transition-colors',
+                                        chosen ? 'border-brand bg-brand text-ink-on-brand' : 'border-line bg-surface text-ink-body hover:border-line-strong',
+                                    )}
+                                >
+                                    {n}
+                                    {label && <span className={cn('hidden text-[11px] font-normal leading-tight sm:block', chosen ? 'text-ink-on-brand' : 'text-ink-muted')}>{label}</span>}
+                                </button>
+                            );
+                        })}
+                    </div>
+                </fieldset>
+            ))}
         </div>
     );
 }

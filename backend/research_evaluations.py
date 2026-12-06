@@ -7,8 +7,14 @@ Ogni prova è un file `RESEARCH_DOCS_DIR/esperimenti/<esperimento>/valutazione.j
                 "blocks": [{"label", "text", "markdown": bool}],
                 "items": ["testo", ...]}],
      "actions": {"multi": {"key": "drop", "label": "Togli"},
-                 "single": {"key": "best", "label": "Metti in alto"}},
+                 "single": {"key": "best", "label": "Metti in alto"},
+                 "scale": {"key": "voti", "points": 5, "labels": ["pessima", ...],
+                           "criteria": [{"key": "ascolto", "label": "Ascolto", "help": "..."}]}},
      "note": true}
+
+`scale` chiede un voto da 1 a `points` per ogni criterio del caso (payload
+`{"voti": {"ascolto": 4, ...}}`); una prova con la sola scala può avere casi
+senza `items`. Un caso si segna fatto solo con tutti i criteri votati.
 
 I file si rileggono a ogni richiesta: un esperimento nuovo compare senza
 riavvio. Un file non valido si salta con un avviso, senza fermare gli altri.
@@ -70,7 +76,37 @@ def _action(value: Any, field: str) -> dict | None:
     return {"key": key, "label": _text(value.get("label"), f"{field}.label")}
 
 
-def _case(value: Any, index: int) -> dict:
+def _scale(value: Any) -> dict | None:
+    if value is None:
+        return None
+    if not isinstance(value, dict):
+        raise InvalidTask("actions.scale: oggetto atteso")
+    key = _identifier(value.get("key"), "actions.scale.key")
+    if key in _RESERVED_KEYS:
+        raise InvalidTask("actions.scale.key: chiave riservata")
+    points = value.get("points")
+    if not isinstance(points, int) or isinstance(points, bool) or not 2 <= points <= 10:
+        raise InvalidTask("actions.scale.points: intero tra 2 e 10")
+    labels = value.get("labels") or []
+    if not isinstance(labels, list) or (labels and len(labels) != points) or not all(isinstance(x, str) for x in labels):
+        raise InvalidTask("actions.scale.labels: un testo per ogni posizione")
+    criteria = value.get("criteria")
+    if not isinstance(criteria, list) or not criteria:
+        raise InvalidTask("actions.scale.criteria: lista non vuota attesa")
+    parsed = [
+        {
+            "key": _identifier((c or {}).get("key") if isinstance(c, dict) else None, f"actions.scale.criteria[{n}].key"),
+            "label": _text(c.get("label"), f"actions.scale.criteria[{n}].label"),
+            "help": _text(c.get("help"), f"actions.scale.criteria[{n}].help", required=False),
+        }
+        for n, c in enumerate(criteria)
+    ]
+    if len({c["key"] for c in parsed}) != len(parsed):
+        raise InvalidTask("actions.scale.criteria: chiavi ripetute")
+    return {"key": key, "points": points, "labels": list(labels), "criteria": parsed}
+
+
+def _case(value: Any, index: int, *, items_required: bool = True) -> dict:
     field = f"cases[{index}]"
     if not isinstance(value, dict):
         raise InvalidTask(f"{field}: oggetto atteso")
@@ -82,8 +118,8 @@ def _case(value: Any, index: int) -> dict:
     blocks = value.get("blocks") or []
     if not isinstance(blocks, list):
         raise InvalidTask(f"{field}.blocks: lista attesa")
-    items = value.get("items")
-    if not isinstance(items, list) or not items or not all(isinstance(i, str) and i.strip() for i in items):
+    items = value.get("items") if items_required or value.get("items") is not None else []
+    if not isinstance(items, list) or (items_required and not items) or not all(isinstance(i, str) and i.strip() for i in items):
         raise InvalidTask(f"{field}.items: lista di testi attesa")
     if len(set(items)) != len(items):
         raise InvalidTask(f"{field}.items: voci ripetute")
@@ -109,27 +145,29 @@ def parse_task(data: Any) -> dict:
     """Valida e normalizza il contenuto di un `valutazione.json`."""
     if not isinstance(data, dict):
         raise InvalidTask("oggetto atteso")
-    cases = data.get("cases")
-    if not isinstance(cases, list) or not cases:
-        raise InvalidTask("cases: lista non vuota attesa")
-    parsed_cases = [_case(case, n) for n, case in enumerate(cases)]
-    if len({case["id"] for case in parsed_cases}) != len(parsed_cases):
-        raise InvalidTask("cases: id ripetuti")
     actions = data.get("actions")
     if not isinstance(actions, dict):
         raise InvalidTask("actions: oggetto atteso")
     multi = _action(actions.get("multi"), "actions.multi")
     single = _action(actions.get("single"), "actions.single")
-    if not multi and not single:
+    scale = _scale(actions.get("scale"))
+    if not multi and not single and not scale:
         raise InvalidTask("actions: serve almeno un'azione")
-    if multi and single and multi["key"] == single["key"]:
+    keys = [action["key"] for action in (multi, single, scale) if action]
+    if len(set(keys)) != len(keys):
         raise InvalidTask("actions: chiavi uguali")
+    cases = data.get("cases")
+    if not isinstance(cases, list) or not cases:
+        raise InvalidTask("cases: lista non vuota attesa")
+    parsed_cases = [_case(case, n, items_required=bool(multi or single)) for n, case in enumerate(cases)]
+    if len({case["id"] for case in parsed_cases}) != len(parsed_cases):
+        raise InvalidTask("cases: id ripetuti")
     return {
         "id": _identifier(data.get("id"), "id"),
         "title": _text(data.get("title"), "title"),
         "description": _text(data.get("description"), "description", required=False),
         "cases": parsed_cases,
-        "actions": {"multi": multi, "single": single},
+        "actions": {"multi": multi, "single": single, "scale": scale},
         "note": bool(data.get("note", False)),
     }
 
@@ -187,8 +225,8 @@ def clean_payload(task: dict, case: dict, payload: Any) -> dict:
     """Payload accettato per il caso: solo voci del caso e chiavi della prova."""
     if not isinstance(payload, dict):
         raise InvalidAnswer("oggetto atteso")
-    multi, single = task["actions"]["multi"], task["actions"]["single"]
-    allowed = {"note", "done"} | {action["key"] for action in (multi, single) if action}
+    multi, single, scale = task["actions"]["multi"], task["actions"]["single"], task["actions"].get("scale")
+    allowed = {"note", "done"} | {action["key"] for action in (multi, single, scale) if action}
     unknown = set(payload) - allowed
     if unknown:
         raise InvalidAnswer(f"chiavi sconosciute: {', '.join(sorted(unknown))}")
@@ -206,6 +244,14 @@ def clean_payload(task: dict, case: dict, payload: Any) -> dict:
         if multi and chosen is not None and chosen in cleaned[multi["key"]]:
             raise InvalidAnswer("la stessa voce non può avere entrambe le azioni")
         cleaned[single["key"]] = chosen
+    if scale:
+        votes = payload.get(scale["key"]) or {}
+        names = {criterion["key"] for criterion in scale["criteria"]}
+        if not isinstance(votes, dict) or set(votes) - names:
+            raise InvalidAnswer(f"{scale['key']}: criteri della prova attesi")
+        if any(v is not None and (not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= scale["points"]) for v in votes.values()):
+            raise InvalidAnswer(f"{scale['key']}: voti da 1 a {scale['points']}")
+        cleaned[scale["key"]] = {c["key"]: votes[c["key"]] for c in scale["criteria"] if votes.get(c["key"]) is not None}
     note = payload.get("note")
     if note is not None and not isinstance(note, str):
         raise InvalidAnswer("note: testo atteso")
@@ -218,6 +264,8 @@ def clean_payload(task: dict, case: dict, payload: Any) -> dict:
     done = payload.get("done", False)
     if not isinstance(done, bool):
         raise InvalidAnswer("done: vero o falso")
+    if done and scale and len(cleaned[scale["key"]]) < len(scale["criteria"]):
+        raise InvalidAnswer("per segnare il caso servono tutti i voti")
     cleaned["done"] = done
     return cleaned
 
