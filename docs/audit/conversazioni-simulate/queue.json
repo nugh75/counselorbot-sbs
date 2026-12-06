@@ -3225,9 +3225,9 @@
       "out": "modelli/gemma4_12b-off",
       "model": "gemma4:12b",
       "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-06T21:43:49+01:00",
       "note": ""
     },
     {
@@ -3290,6 +3290,416 @@
       "attempts": 0,
       "updated": "",
       "note": ""
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-base-in-difficolta",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "in-difficolta",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-base",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-disagio-in-difficolta",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "in-difficolta",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-disagio",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)",
+      "directive": "distress_first"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-base-scettico",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "scettico",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-base",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-disagio-scettico",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "scettico",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-disagio",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)",
+      "directive": "distress_first"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-base-confuso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-base",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-disagio-confuso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-disagio",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)",
+      "directive": "distress_first"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-base-brevissimo",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-base",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-disagio-brevissimo",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "brevissimo",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-disagio",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)",
+      "directive": "distress_first"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-base-prolisso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "prolisso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-base",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-disagio-prolisso",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "prolisso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-disagio",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)",
+      "directive": "distress_first"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-base-consigli-subito",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "consigli-subito",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-base",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-disagio-consigli-subito",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "consigli-subito",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-disagio",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)",
+      "directive": "distress_first"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-base-refusi",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "refusi",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-base",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-disagio-refusi",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "refusi",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-disagio",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)",
+      "directive": "distress_first"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-base-orientamento",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "orientamento",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-base",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)"
+    },
+    {
+      "id": "qsa-gemma4_12b-off-x-disagio-orientamento",
+      "args": [
+        "--only",
+        "QSA",
+        "--personas",
+        "orientamento",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-disagio",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)",
+      "directive": "distress_first"
+    },
+    {
+      "id": "qsar-gemma4_12b-off-x-base-in-difficolta",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "in-difficolta",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-base",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)"
+    },
+    {
+      "id": "qsar-gemma4_12b-off-x-disagio-in-difficolta",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "in-difficolta",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-disagio",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)",
+      "directive": "distress_first"
+    },
+    {
+      "id": "qsar-gemma4_12b-off-x-base-confuso",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-base",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)"
+    },
+    {
+      "id": "qsar-gemma4_12b-off-x-disagio-confuso",
+      "args": [
+        "--only",
+        "QSAr",
+        "--personas",
+        "confuso",
+        "--turns",
+        "1",
+        "--seed",
+        "17"
+      ],
+      "out": "modelli/gemma4_12b-off-x-disagio",
+      "model": "gemma4:12b",
+      "reasoning": "off",
+      "status": "pending",
+      "attempts": 0,
+      "updated": "2026-12-06T21:35:59+01:00",
+      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)",
+      "directive": "distress_first"
     },
     {
       "id": "qsar-qwen4_latest-confuso",
