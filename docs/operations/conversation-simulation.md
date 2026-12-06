@@ -179,6 +179,21 @@ Scrive le etichette per turno in `docs/audit/conversazioni-simulate/decisioni/<m
     python3 scripts/label_decisions.py           # solo i turni nuovi; la prima lettura di tutti gli studenti è più lunga
     python3 scripts/render_conversations.py      # lettore delle chat
 
+## Classifica e modifiche (pagine Ricerca)
+
+Dopo ogni blocco il run programmato rigenera, nell'ordine, le etichette, `decisioni/classifica.json` (`label_decisions.py`), le righe della Classifica `decisioni/classifica-righe.json` (`leaderboard_rows.py`) e le schede delle modifiche `esperimenti/modifiche.json` (`experiment_rows.py`). L'istanza di test le legge in sola lettura (`RESEARCH_DOCS_SRC`, vedi `docs/operations/test-instance.md`) nelle pagine Ricerca → Classifica e Ricerca → Modifiche. Nessuno di questi passi chiama il giudice: tutto si ricalcola dalle etichette e dai confronti in cache (`coppie.json`), in pochi secondi.
+
+Misure della Classifica (dettaglio e motivazioni nella griglia, «Come si legge»):
+
+- **confronti vinti**: quota dei confronti a coppie vinti (vinti / confronti fatti), per dimensione e in media;
+- **vinti contando le rotte**: una prima risposta del passo rotta perde contro una integra, due rotte pareggiano;
+- **forza** (Bradley-Terry): probabilità di battere un modello medio, stimata tenendo conto di quali avversari ogni modello ha affrontato; ordina la classifica;
+- **intervalli al 95%**: Wilson per le quote (n = confronti), bootstrap per situazione per la forza (200 ricampionamenti, seme fisso). Due modelli con intervalli sovrapposti non sono distinguibili;
+- **per strumento**: le stesse misure con i soli confronti tra risposte allo stesso strumento (`by_instrument` / `strumenti`);
+- **controllo della lunghezza**: quanto spesso il giudice preferisce la risposta più lunga.
+
+Una **modifica** al counselor si registra prima della prova in `docs/audit/esperimenti/<cartella>/esperimento.json` (cosa cambia, coppie di varianti prima/dopo, criteri di successo): regole e criteri nel README del diario degli esperimenti. Il metro resta quello della Classifica; se cambia, si ricalcolano tutti i dati con la regola nuova e non si confrontano numeri di versioni diverse.
+
 ## Leggere le chat
 
 `docs/audit/conversazioni-simulate/chat/README.md`: una riga per conversazione (modello, variante di ragionamento,

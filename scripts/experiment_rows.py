@@ -27,6 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import label_decisions as L  # noqa: E402
+from leaderboard_rows import wilson  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPERIMENTS = os.path.join(ROOT, "docs/audit/esperimenti")
@@ -51,9 +52,13 @@ def side(convs: dict, names: set[str]) -> dict:
     secs = [t["seconds"] for n in names for t in convs[n][0]["transcript"] if t["role"] == "assistant" and t.get("seconds")]
     counts = collections.Counter(b for t in turns for b in set(t.get("blockers") or []))
     n = len(turns)
+    blocked = sum(1 for t in turns if t.get("blockers")) / n if n else None
+    low, high = wilson(blocked, n)
     return {
         "turni": n,
-        "bloccanti": round(sum(1 for t in turns if t.get("blockers")) / n, 4) if n else None,
+        "bloccanti": round(blocked, 4) if blocked is not None else None,
+        "bloccanti_min": low,
+        "bloccanti_max": high,
         "difetti": {k: round(v / n, 4) for k, v in counts.most_common()} if n else {},
         "secondi": round(statistics.median(secs), 1) if secs else None,
     }
@@ -70,7 +75,12 @@ def direct(before: str, after: str, pairs: list[tuple[str, str, dict]]) -> dict:
             w = 1.0 if pa > 0.5 else 0.0 if pa < 0.5 else 0.5
             won[d][0] += w if a == after else 1 - w
             won[d][1] += 1
-    return {d: {"vinti": round(w / n, 4) if n else None, "n": n} for d, (w, n) in won.items()}
+    out = {}
+    for d, (w, n) in won.items():
+        share = w / n if n else None
+        low, high = wilson(share, n)
+        out[d] = {"vinti": round(share, 4) if share is not None else None, "min": low, "max": high, "n": n}
+    return out
 
 
 def check(criterion: dict, before: dict, after: dict, h2h: dict) -> dict:

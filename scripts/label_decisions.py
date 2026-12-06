@@ -30,7 +30,9 @@ import glob
 import hashlib
 import itertools
 import json
+import math
 import os
+import random
 import re
 import sys
 import statistics
@@ -324,6 +326,79 @@ def cached_pairs(model: str, instrument: str | None = None) -> list[tuple[str, s
     return out
 
 
+def net_outcomes(model: str, instrument: str | None = None) -> list[tuple[tuple, str, str, float]]:
+    """One outcome per comparison, broken replies counted as losses: (situation, a, b, score of a), the score
+    being the mean over the three dimensions (0, 0.5 or 1 each). Judge answers from the coppie.json cache."""
+    cache = json.load(open(PAIRS)) if os.path.exists(PAIRS) else {}
+    sit, first = situations(), first_replies()
+    out = []
+    for s, flags in first.items():
+        if instrument is not None and s[0] != instrument:
+            continue
+        for a, b in itertools.combinations(sorted(flags), 2):
+            p = None
+            if not flags[a] and not flags[b]:
+                if a not in sit.get(s, {}) or b not in sit[s]:
+                    continue
+                p = cache.get(key(model, "p", *sit[s][a], *sit[s][b]))
+                if not p:
+                    continue
+            ws = [net_win(flags[a], flags[b], p[d] if p else None) for d in PAIR_Q]
+            out.append((s, a, b, sum(ws) / len(ws)))
+    return out
+
+
+def bradley_terry(outcomes: list[tuple[tuple, str, str, float]], iterations: int = 200) -> dict[str, float]:
+    """Bradley-Terry strengths by the MM algorithm (Hunter 2004), a tie counting half a win to each side.
+    Every model also gets one virtual tie against an average opponent (strength 1), so a model that never
+    loses or never wins keeps a finite strength. Returns P(beating an average model) = s / (s + 1),
+    with the strengths scaled to a geometric mean of 1."""
+    models = sorted({m for _, a, b, _ in outcomes for m in (a, b)})
+    if not models:
+        return {}
+    wins = collections.Counter()
+    games = collections.Counter()
+    for _, a, b, score in outcomes:
+        wins[a] += score
+        wins[b] += 1 - score
+        games[(a, b)] += 1
+    strength = {m: 1.0 for m in models}
+    for _ in range(iterations):
+        new = {}
+        for m in models:
+            denom = 1 / (strength[m] + 1.0)  # the virtual opponent: one game, half a win
+            for (a, b), n in games.items():
+                if m in (a, b):
+                    other = b if m == a else a
+                    denom += n / (strength[m] + strength[other])
+            new[m] = (wins[m] + 0.5) / denom
+        g = math.exp(sum(math.log(v) for v in new.values()) / len(new))
+        strength = {m: v / g for m, v in new.items()}
+    return {m: v / (v + 1) for m, v in strength.items()}
+
+
+def bt_interval(outcomes: list[tuple[tuple, str, str, float]], rounds: int = 200, seed: int = 17) -> dict[str, tuple[float, float, float]]:
+    """{model: (strength, low, high)}: strength on all outcomes, 95% interval by bootstrap over situations
+    (a situation's comparisons are resampled together, since they share the same student message)."""
+    point = bradley_terry(outcomes)
+    by_situation = collections.defaultdict(list)
+    for o in outcomes:
+        by_situation[o[0]].append(o)
+    keys = sorted(by_situation, key=str)
+    rng = random.Random(seed)
+    samples = collections.defaultdict(list)
+    for _ in range(rounds if keys else 0):
+        drawn = [o for _ in keys for o in by_situation[keys[rng.randrange(len(keys))]]]
+        for m, v in bradley_terry(drawn, iterations=100).items():
+            samples[m].append(v)
+    out = {}
+    for m, v in point.items():
+        xs = sorted(samples[m])
+        lo, hi = (xs[int(0.025 * (len(xs) - 1))], xs[int(0.975 * (len(xs) - 1))]) if xs else (v, v)
+        out[m] = (round(v, 4), round(lo, 4), round(hi, 4))
+    return out
+
+
 def net_rank(model: str, instrument: str | None = None) -> tuple[dict, dict]:
     """Comparisons counting a broken reply as a loss ({dim: {model: (share won, n)}}) and the length check
     (how often the longer of two intact replies wins, by length gap). Judge answers come from the coppie.json
@@ -491,7 +566,7 @@ def shown(m: str) -> str:
     return f"{m} (lettura: DM in generazione)" if m.endswith("-lettura") else m
 
 
-def leaderboard_rows(models: list, ranking: dict, files: dict, net: dict | None = None) -> list[dict]:
+def leaderboard_rows(models: list, ranking: dict, files: dict, net: dict | None = None, bt: dict | None = None) -> list[dict]:
     """One row per model folder (all instruments, or the subset of `files` given)."""
     chats, secs = collections.Counter(), collections.defaultdict(list)
     for src in files:
@@ -511,6 +586,7 @@ def leaderboard_rows(models: list, ranking: dict, files: dict, net: dict | None 
             "seconds_median": statistics.median(secs[m]) if secs[m] else None,
             "pairwise": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (ranking or {}).items() if m in v},
             "pairwise_net": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (net or {}).items() if m in v},
+            "strength": dict(zip(("p", "low", "high"), bt[m])) if bt and m in bt else None,
         })
     return rows
 
@@ -519,14 +595,15 @@ def write_leaderboard(models: list, ranking: dict, files: dict, net: dict | None
                       judge: str | None = None) -> None:
     """decisioni/classifica.json: one row per model folder, read by the leaderboard page; `by_instrument` repeats
     the rows per instrument (comparisons only between replies to the same instrument)."""
-    rows = leaderboard_rows(models, ranking, files, net)
+    rows = leaderboard_rows(models, ranking, files, net, bt_interval(net_outcomes(judge)) if judge else None)
     by_instrument = {}
     if judge:
         for ins in sorted({doc.get("instrument") for doc in files.values() if doc.get("instrument")}):
             sub = {src: doc for src, doc in files.items() if doc.get("instrument") == ins}
             models_i, _ = summarize(sub)
             net_i, _ = net_rank(judge, ins)
-            by_instrument[ins] = leaderboard_rows(models_i, rank(cached_pairs(judge, ins)), sub, net_i)
+            by_instrument[ins] = leaderboard_rows(models_i, rank(cached_pairs(judge, ins)), sub, net_i,
+                                                  bt_interval(net_outcomes(judge, ins)))
     with open(os.path.join(OUT, "classifica.json"), "w") as f:
         json.dump({"version": VERSION, "generated": time.strftime("%Y-%m-%dT%H:%M"), "models": rows, "length_check": length,
                    "by_instrument": by_instrument}, f, ensure_ascii=False, indent=1)
@@ -627,6 +704,10 @@ def self_test() -> None:
     assert blockers({}, "Ti va?") == [] and blockers({}, "«Va bene.»") == []
     assert [net_win(True, True, None), net_win(True, False, 0.9), net_win(False, True, 0.1)] == [0.5, 0.0, 1.0]
     assert [net_win(False, False, 0.7), net_win(False, False, 0.5), net_win(False, False, None)] == [1.0, 0.5, None]
+    games = [(("x", i), "A", "B", 1.0) for i in range(6)] + [(("x", i), "A", "B", 0.0) for i in range(2)]
+    bt = bradley_terry(games + [(("y", 0), "B", "C", 0.5)])
+    assert bt["A"] > bt["B"] and 0 < bt["C"] < 1, bt
+    assert bradley_terry([(("x", 0), "A", "B", 1.0)])["A"] < 1  # the virtual tie keeps it finite
     assert minimal("Boh, non so.") and minimal("ok") and not minimal("") and not minimal("Non so cosa vuol dire autoregolazione")
     assert shown("gemma4_12b-off-lettura") == "gemma4_12b-off-lettura (lettura: DM in generazione)" and shown("gemma4_12b-off") == "gemma4_12b-off"
     print("self-test ok")

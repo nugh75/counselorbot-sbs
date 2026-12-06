@@ -15,9 +15,22 @@ PAIR = ("listen", "clarity", "autonomy")
 UNRELIABLE = 0.20  # share of bot turns with a blocking defect above which a model is flagged
 
 
+def wilson(p: float | None, n: int, z: float = 1.96) -> tuple[float | None, float | None]:
+    """95% Wilson interval of a share p observed on n comparisons."""
+    if p is None or not n:
+        return None, None
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / (1 + z * z / n)
+    return round(max(0.0, centre - half), 4), round(min(1.0, centre + half), 4)
+
+
 def net(m: dict) -> float | None:
     won = [m["pairwise_net"][d]["won"] for d in PAIR if d in m.get("pairwise_net", {})]
     return round(sum(won) / len(won), 4) if won else None
+
+
+def pairs(m: dict, field: str) -> int:
+    return min((v["n"] for d, v in (m.get(field) or {}).items() if d in PAIR), default=0)
 
 
 def rows(data: dict) -> list[dict]:
@@ -33,6 +46,15 @@ def rows(data: dict) -> list[dict]:
             "chat": m["chats"],
             "turni_bot": m["turns"],
             "vince_media": round(sum(won) / len(won), 4) if won else None,
+            # 95% intervals (Wilson; n = comparisons, the three dimensions of one comparison are not independent).
+            "vince_media_min": wilson(sum(won) / len(won) if won else None, pairs(m, "pairwise"))[0],
+            "vince_media_max": wilson(sum(won) / len(won) if won else None, pairs(m, "pairwise"))[1],
+            "vince_netto_min": wilson(net(m), pairs(m, "pairwise_net"))[0],
+            "vince_netto_max": wilson(net(m), pairs(m, "pairwise_net"))[1],
+            # Bradley-Terry: P(beating an average model), opponents taken into account; bootstrap interval.
+            "forza": (m.get("strength") or {}).get("p"),
+            "forza_min": (m.get("strength") or {}).get("low"),
+            "forza_max": (m.get("strength") or {}).get("high"),
             # Same comparisons, but a broken first reply counts as a loss (both broken: tie).
             "vince_netto": net(m),
             "vince_ascolto": round(m["pairwise"].get("listen", {}).get("won", 0), 4) if "listen" in m["pairwise"] else None,
@@ -48,7 +70,7 @@ def rows(data: dict) -> list[dict]:
             "affidabile": "no" if m["blocked"] > UNRELIABLE else "sì",
             "secondi_risposta": round(m["seconds_median"], 1) if m["seconds_median"] else None,
         })
-    return sorted(out, key=lambda r: -(r["vince_media"] or 0))
+    return sorted(out, key=lambda r: -(r["forza"] if r["forza"] is not None else r["vince_media"] or 0))
 
 
 def main() -> int:

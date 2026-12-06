@@ -149,6 +149,16 @@ Gli avversari non sono gli stessi per tutti: un modello simulato solo su QSA si 
 
 I qwen scendono (qwen3.8 da 60% a 53%), i gemma salgono. qwen3.5 9b resta primo: i suoi difetti cadono soprattutto fuori dalla prima risposta del passo (aperture, turni successivi), che il confronto non guarda; per questo i bloccanti su tutti i turni restano la seconda misura da leggere accanto.
 
+### Forza e intervalli (dal 2026-12-06)
+
+**Perché.** Le percentuali di vittoria sono già normalizzate (vinti diviso confronti fatti), ma restano due problemi. (1) Pochi confronti danno una percentuale incerta: il 67% su 53 confronti può valere tra il 54% e il 78%, il 60% su 604 tra il 56% e il 64%; mostrarle uguali inganna. (2) Gli avversari non sono gli stessi: chi ha affrontato soprattutto modelli deboli vince di più senza essere più forte (i qwen girano su tutti gli strumenti contro pochi avversari, i gemma solo su QSA contro tutti).
+
+**Intervalli** (`wilson` in `scripts/leaderboard_rows.py`). Ogni quota ha l'intervallo di Wilson al 95%, con n = numero di confronti (le tre dimensioni di un confronto giudicano le stesse due risposte e non sono indipendenti, quindi non si contano tre volte). Vale anche per le risposte bloccate (n = turni del bot) e per i confronti diretti della pagina Modifiche. Due modelli con intervalli sovrapposti non sono distinguibili.
+
+**Forza** (`bradley_terry` e `bt_interval` in `scripts/label_decisions.py`). Modello di Bradley-Terry, lo stesso principio dell'Elo: ogni modello ha una forza s e A batte B con probabilità s_A / (s_A + s_B). Le forze si stimano con l'algoritmo MM (Hunter 2004) su tutti i confronti contando le rotte come sconfitte (punteggio del confronto = media delle tre dimensioni, il pari vale mezza vittoria a testa). Ogni modello ha anche un pareggio virtuale contro un avversario medio, così chi non perde mai resta con una forza finita. Si riporta la **probabilità di battere un modello medio** (forze scalate a media geometrica 1: forza / (forza + 1)), con l'intervallo al 95% per bootstrap: si ricampionano 200 volte le situazioni (tutti i confronti di una situazione insieme, perché condividono lo stesso messaggio dello studente), con seme fisso. La Classifica si ordina per forza.
+
+**Primo calcolo (2026-12-06).** qwen3.5 9b 60% (53-67), gemma4 e4b con ragionamento 57% (48-64), gemma4 12b senza ragionamento 56% (49-62), qwen3.8 56% (50-62), ... DeepSeek V4.1 Flash 43% (35-51), gemma4 12b con ragionamento 38% (31-46), Gemini 3.5 Flash-Lite 35% (26-42). I primi sette hanno intervalli sovrapposti: con i dati di oggi non si distinguono. Si separano solo gli ultimi tre.
+
 ### Controllo della lunghezza (dal 2026-12-06)
 
 **Perché.** I modelli con ragionamento scrivono risposte più lunghe; se il giudice preferisse una risposta solo perché è più lunga, la percentuale di vittorie misurerebbe «scrive di più» e non «risponde meglio». Per uno studente la lunghezza è un difetto (G4 Misura).
