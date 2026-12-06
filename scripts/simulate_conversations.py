@@ -36,6 +36,7 @@ OLLAMA = os.environ.get("CONVSIM_OLLAMA", "http://host.docker.internal:11434")  
 STUDENT_MODEL = os.environ.get("CONVSIM_STUDENT_MODEL", "qwen3.5:9b")
 COUNSELOR = 27  # Luz, LOCAL channel (preset 17 in the test DB)
 LOCAL_MODEL = os.environ.get("CONVSIM_LOCAL_MODEL", "qwen4:latest")  # model of preset 17 in the test DB
+PROVIDER = os.environ.get("CONVSIM_PROVIDER", "ollama")  # provider of preset 17 in the test DB; API ones run on the big channel
 REASONING = os.environ.get("CONVSIM_REASONING", "on")  # on|off = preset 17 disable_thinking false|true (test DB)
 # "lettura": backend of the local-message-reading worktree with the decision model IN GENERATION
 # (message reading + strategy ranking); the models are set by convsim-scheduled.sh
@@ -318,7 +319,7 @@ def guided_payload(instrument, step, mode, session, lang, counselor, message="",
 
 
 def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) -> dict:
-    channel = "local"
+    channel = "local" if PROVIDER in ("ollama", "llamacpp") else "api"
     done = outdir / f"{instrument.lower()}-{channel}-{persona}.json"
     if done.exists():  # ponytail: resume after a crash/restart; delete the .json to rerun one conversation
         return apply_checks(json.loads(done.read_text(encoding="utf-8")))  # checks may have been refined since
@@ -383,7 +384,8 @@ def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) ->
                  "attempts": (r.get("details") or {}).get("model_attempts"),
                  **{k: (r.get("details") or {}).get(k) for k in ("message_reading", "strategy_selection", "certified_strategy_ids")}}
                 for r in logs]}
-    conv["expected"], conv["student_model"], conv["reasoning"] = ("ollama", LOCAL_MODEL), STUDENT_MODEL, REASONING
+    conv["expected"], conv["student_model"], conv["reasoning"] = (PROVIDER, LOCAL_MODEL), STUDENT_MODEL, REASONING
+    conv["cost_usd"] = round(sum(r.get("cost_usd") or 0 for r in logs), 6)
     if VARIANT:
         conv["variant"], conv["dm_generation"] = VARIANT, DM_GENERATION
     apply_checks(conv)

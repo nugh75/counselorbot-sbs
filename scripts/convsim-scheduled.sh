@@ -12,6 +12,8 @@
 #      a block with "variant": "lettura" runs the backend of the local-message-reading worktree and turns
 #      on, in the TEST DB only, the decision model IN GENERATION (message reading + strategy ranking,
 #      $DM_MODEL); restored on exit;
+#      a block with "provider" (e.g. openrouter) sets the preset's provider too: an API model, big channel;
+#      API blocks stop being picked once the test DB's API spend reaches $CONVSIM_API_BUDGET (default 10 USD);
 #   6. runs the block with a 45-minute timeout (the simulator resumes what is already saved);
 #   7. early discard, per model + reasoning variant: from its GATE_MIN_BLOCKS-th finished block on,
 #      if its aggregated checks break a threshold below, its remaining blocks become "skipped";
@@ -38,6 +40,8 @@ DM_MODEL=tev1:4b-q4_K_M  # decision model in generation for the "lettura" varian
 # ponytail: student, counselor and DM_MODEL swap on the GPU every turn, so the DM reloads cold (~10 s) and the
 # production timeout (2 s) would drop every reading; latency is still logged per turn (latency_ms).
 DM_TIMEOUT=20
+# API blocks ("provider" other than ollama): spend cap in USD over all API calls of the test DB since the start date
+API_BUDGET="${CONVSIM_API_BUDGET:-10}" API_SINCE=2026-12-06
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 AUDIT="$ROOT/docs/audit/conversazioni-simulate"
 Q="$AUDIT/queue.json"
@@ -65,8 +69,12 @@ busy=$(psql_q counselorbot "SELECT count(*) FROM logs WHERE action = 'chat_messa
   || { log "skip: cannot read production activity (docker/postgres down?)"; exit 0; }
 [ "$busy" = 0 ] || { log "skip: production used Ollama $busy times in the last 10 minutes"; exit 0; }
 
+spent=$(psql_q counselorbot_convsim_test "SELECT coalesce(sum(cost_usd), 0) FROM logs WHERE provider NOT IN ('ollama', 'llamacpp') AND timestamp >= '$API_SINCE'") || spent=999
+api_ok=$(awk -v s="$spent" -v b="$API_BUDGET" 'BEGIN { print (s < b) ? "true" : "false" }')
+[ "$api_ok" = true ] || log "API budget reached (spent $spent USD of $API_BUDGET): API blocks are left pending"
 # The lock is ours, so a block left "running" was cut short (reboot, kill): it is pending again.
-id=${CONVSIM_BLOCK:-$(jq -r '[.blocks[] | select((.status == "pending" or .status == "running") and .attempts < 3)][0].id // empty' "$Q")}  # CONVSIM_BLOCK: run that one
+id=${CONVSIM_BLOCK:-$(jq -r --argjson api "$api_ok" '[.blocks[] | select((.status == "pending" or .status == "running") and .attempts < 3)
+  | select($api or ((.provider // "ollama") == "ollama"))][0].id // empty' "$Q")}  # CONVSIM_BLOCK: run that one
 [ -n "$id" ] || { log "queue empty"; exit 0; }
 block=$(jq -c --arg id "$id" '.blocks[] | select(.id == $id)' "$Q")
 set_status() {
@@ -76,7 +84,7 @@ set_status() {
     "$Q" >"$tmp" && mv "$tmp" "$Q"
 }
 
-started=0 model=$(jq -r '.model // empty' <<<"$block") reasoning=$(jq -r '.reasoning // "on"' <<<"$block") variant=$(jq -r '.variant // ""' <<<"$block")
+started=0 provider=$(jq -r '.provider // "ollama"' <<<"$block") model=$(jq -r '.model // empty' <<<"$block") reasoning=$(jq -r '.reasoning // "on"' <<<"$block") variant=$(jq -r '.variant // ""' <<<"$block")
 [ -n "$block" ] || { log "block $id not in the queue"; exit 1; }
 src="$ROOT"; [ "$variant" = lettura ] && src="$LETTURA_SRC"
 dm_set() {  # decision model in generation, test DB only (rows seeded by the lettura backend at startup)
@@ -85,7 +93,7 @@ dm_set() {  # decision model in generation, test DB only (rows seeded by the let
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value" >/dev/null
 }
 cleanup() {
-  [ -n "$model" ] && psql_q "$TESTDB" "UPDATE model_presets SET model = '$ORIGINAL_MODEL', disable_thinking = false WHERE id = $PRESET" >/dev/null
+  [ -n "$model" ] && psql_q "$TESTDB" "UPDATE model_presets SET provider = 'ollama', model = '$ORIGINAL_MODEL', disable_thinking = false WHERE id = $PRESET" >/dev/null
   [ "$variant" = lettura ] && dm_set false d1 2
   [ "$started" = 1 ] && docker stop "$CONTAINER" >/dev/null && log "dev backend stopped"
 }
@@ -105,8 +113,8 @@ else
 fi
 
 if [ -n "$model" ]; then
-  psql_q "$TESTDB" "UPDATE model_presets SET model = '$model', disable_thinking = $([ "$reasoning" = off ] && echo true || echo false) WHERE id = $PRESET" >/dev/null
-  export CONVSIM_LOCAL_MODEL="$model" CONVSIM_REASONING="$reasoning"
+  psql_q "$TESTDB" "UPDATE model_presets SET provider = '$provider', model = '$model', disable_thinking = $([ "$reasoning" = off ] && echo true || echo false) WHERE id = $PRESET" >/dev/null
+  export CONVSIM_LOCAL_MODEL="$model" CONVSIM_REASONING="$reasoning" CONVSIM_PROVIDER="$provider"
 fi
 if [ "$variant" = lettura ]; then
   dm_set true "$DM_MODEL" "$DM_TIMEOUT"
@@ -115,7 +123,7 @@ fi
 mapfile -t args < <(jq -r '.args[]' <<<"$block")
 out="$AUDIT/$(jq -r .out <<<"$block")"
 set_status running ""
-log "block $id (reasoning $reasoning${variant:+, variant $variant}): ${args[*]} -> $out"
+log "block $id ($provider, reasoning $reasoning${variant:+, variant $variant}): ${args[*]} -> $out"
 timeout 45m python3 -u "$ROOT/scripts/simulate_conversations.py" "${args[@]}" --out "$out" >/dev/null
 rc=$?
 attempts=$(jq -r --arg id "$id" '.blocks[] | select(.id == $id) | .attempts' "$Q")

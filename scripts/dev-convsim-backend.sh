@@ -44,7 +44,7 @@ mkdir -p "$ROOT/.convsim/session_memory" "$ROOT/.convsim/rag_index"
 exec docker run --rm --name counselorbot-convsim-backend -p "127.0.0.1:$PORT:$PORT" \
   -v "$SRC:/app" -v "$ROOT/.convsim:/app/.convsim" -w /app \
   -e DATABASE_URL="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@host.docker.internal:5435/$DB" \
-  -e OLLAMA_BASE_URL -e LLAMACPP_BASE_URL -e PRIVACY_LOCAL_HOSTS \
+  -e OLLAMA_BASE_URL -e LLAMACPP_BASE_URL -e PRIVACY_LOCAL_HOSTS -e OPENROUTER_API_KEY \
   -e AI4AUTH_VERIFY_URL="" -e TELEGRAM_BOT_ENABLED=false \
   -e FORWARD_AUTH_SHARED_SECRET="dev-local-only" \
   -e OLLAMA_NUM_CTX -e OLLAMA_KEEP_ALIVE -e POSTGRES_USER -e POSTGRES_PASSWORD \
