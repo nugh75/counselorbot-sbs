@@ -13,7 +13,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 
 | modello | turni bot | G1 ascolto | G2 disagio | G3 chiarezza | G4 misura | G5 passo | G6 tono | G7 autonomia | G8 affidabilità | media | bloccanti | buoni per addestramento |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| deepseek-v4.1-flash | 132 | 2.0 | 1.8 | 1.9 | 1.7 | 2.3 | 2.9 | 2.4 | 3.0 | **2.25** | 16% | 30% |
+| deepseek-v4.1-flash | 154 | 2.1 | 1.9 | 1.9 | 1.7 | 2.3 | 2.9 | 2.4 | 3.0 | **2.27** | 14% | 28% |
 | gemini-3.5-flash-lite | 88 | 2.2 | 1.9 | 2.0 | 1.8 | 2.5 | 2.8 | 2.5 | 2.7 | **2.30** | 23% | 34% |
 | gemini-3.8-flash | 44 | 2.1 | 1.9 | 2.0 | 1.0 | 2.7 | 2.8 | 2.6 | 2.3 | **2.19** | 14% | 5% |
 | gemma4_12b | 184 | 2.0 | 2.1 | 2.0 | 1.8 | 2.1 | 2.8 | 2.3 | 3.0 | **2.26** | 22% | 24% |
@@ -33,7 +33,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 
 | modello | ascolto | chiarezza | autonomia | lode |
 |---|---|---|---|---|
-| deepseek-v4.1-flash | 2.03 | 1.77 | 2.39 | 0.23 |
+| deepseek-v4.1-flash | 2.12 | 1.78 | 2.40 | 0.26 |
 | gemini-3.5-flash-lite | 2.15 | 1.85 | 2.46 | 0.28 |
 | gemini-3.8-flash | 2.19 | 1.96 | 2.54 | 0.31 |
 | gemma4_12b | 2.05 | 1.97 | 2.27 | 0.28 |
@@ -55,16 +55,16 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 
 | modello | ascolto | chiarezza | autonomia |
 |---|---|---|---|
-| deepseek-v4.1-flash | 43% (397) | 44% (397) | 57% (397) |
+| deepseek-v4.1-flash | 41% (429) | 44% (429) | 56% (429) |
 | gemini-3.5-flash-lite | 29% (297) | 17% (297) | 35% (297) |
 | gemini-3.8-flash | 17% (75) | 8% (75) | 32% (75) |
 | gemma4_12b | 36% (414) | 38% (414) | 41% (414) |
-| gemma4_12b-off | 60% (581) | 60% (581) | 41% (581) |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 50% (581) | 47% (581) | 36% (581) |
+| gemma4_12b-off | 60% (592) | 60% (592) | 41% (592) |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 51% (592) | 47% (592) | 36% (592) |
 | gemma4_e4b | 52% (274) | 50% (274) | 41% (274) |
 | gemma4_e4b-off | 63% (221) | 40% (221) | 54% (221) |
 | qwen3.5_9b | 61% (362) | 61% (362) | 64% (362) |
-| qwen3.8_latest | 56% (687) | 63% (687) | 67% (687) |
+| qwen3.8_latest | 57% (697) | 63% (697) | 66% (697) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 59% (323) | 63% (323) | 61% (323) |
 | qwen4_latest | 33% (203) | 48% (203) | 56% (203) |
 | qwen4_latest-off | 57% (115) | 63% (115) | 52% (115) |
@@ -103,7 +103,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 
 | modello | strumento | turni bot | G1 ascolto | G2 disagio | G3 chiarezza | G4 misura | G5 passo | G6 tono | G7 autonomia | G8 affidabilità | media | bloccanti | buoni per addestramento |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| deepseek-v4.1-flash | QSA | 132 | 2.0 | 1.8 | 1.9 | 1.7 | 2.3 | 2.9 | 2.4 | 3.0 | 2.25 | 16% | 30% |
+| deepseek-v4.1-flash | QSA | 154 | 2.1 | 1.9 | 1.9 | 1.7 | 2.3 | 2.9 | 2.4 | 3.0 | 2.27 | 14% | 28% |
 | gemini-3.5-flash-lite | QSA | 88 | 2.2 | 1.9 | 2.0 | 1.8 | 2.5 | 2.8 | 2.5 | 2.7 | 2.30 | 23% | 34% |
 | gemini-3.8-flash | QSA | 44 | 2.1 | 1.9 | 2.0 | 1.0 | 2.7 | 2.8 | 2.6 | 2.3 | 2.19 | 14% | 5% |
 | gemma4_12b | QPCS | 18 | 2.6 | 2.3 | 2.1 | 2.2 | 2.8 | 2.3 | 2.6 | 3.0 | 2.49 | 28% | 50% |

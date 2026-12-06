@@ -3001,9 +3001,9 @@
       "out": "modelli/deepseek-v4.1-flash",
       "model": "deepseek/deepseek-v4.1-flash-1017",
       "provider": "openrouter",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-06T18:46:41+01:00",
       "note": "",
       "reasoning": "on"
     },
