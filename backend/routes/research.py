@@ -1,4 +1,4 @@
-"""Pagine di ricerca per docenti, ricercatori e admin (#1140).
+"""Pagine di ricerca per docenti, ricercatori e admin (#1140, #1141).
 
 Tutto il router passa da `require_research_pages`: con `RESEARCH_PAGES`
 spento o un ruolo non ammesso ogni rotta risponde 404. Ognuno legge e scrive
@@ -10,6 +10,7 @@ from fastapi import APIRouter, Body, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from .. import research_evaluations as evaluations
+from .. import research_library as library
 from ..database import get_db
 from ..research_pages import RESEARCH_SECTIONS, require_research_pages
 
@@ -57,3 +58,22 @@ def save_evaluation_answer(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     row = evaluations.save_answer(db, task_id, case_id, identity["username"], cleaned)
     return {"case_id": row.case_id, "payload": row.payload, "updated_at": row.updated_at.isoformat()}
+
+
+@router.get("/leaderboard")
+def get_leaderboard():
+    """Classifica dei modelli (#1141); `available: false` se il file manca."""
+    return library.leaderboard()
+
+
+@router.get("/docs")
+def list_documents():
+    return library.documents_index()
+
+
+@router.get("/docs/file")
+def get_document(path: str):
+    try:
+        return library.read_document(path)
+    except library.DocumentNotFound as exc:
+        raise HTTPException(status_code=404, detail="Documento non trovato") from exc

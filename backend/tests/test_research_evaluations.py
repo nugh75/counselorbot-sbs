@@ -101,7 +101,7 @@ def test_teachers_researchers_and_admins_see_the_sections(api, user):
     as_user(identity, user)
     response = client.get("/research")
     assert response.status_code == 200
-    assert response.json() == {"sections": ["evaluations"]}
+    assert response.json() == {"sections": ["evaluations", "leaderboard", "docs"]}
 
 
 def test_list_shows_tasks_with_my_progress(api):
