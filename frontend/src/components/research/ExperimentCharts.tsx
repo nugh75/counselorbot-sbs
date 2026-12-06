@@ -168,7 +168,8 @@ export function StackedDefects({ bars, max, expanded, ariaLabel }: { bars: Defec
     );
 }
 
-export interface DirectRow { id: string; label: string; values: { name: string; value: number | null; n: number }[] }
+// low/high: intervallo al 95% della quota vinta (0–1), disegnato come baffo.
+export interface DirectRow { id: string; label: string; values: { name: string; value: number | null; low?: number | null; high?: number | null; n: number }[] }
 
 // Confronto diretto dopo contro prima: una barra per dimensione, soglia `limit`.
 export function DirectBars({ rows, limit, limitLabel, countLabel, expanded, ariaLabel }: {
@@ -216,7 +217,14 @@ export function DirectBars({ rows, limit, limitLabel, countLabel, expanded, aria
                                                 <rect x={m.left} y={by} width={Math.max(2, sx(v.value * 100) - m.left)} height={barH} rx={3}
                                                     fill={ok ? 'var(--success)' : 'var(--danger)'} />
                                             )}
-                                            <text x={sx((v.value ?? 0) * 100) + 6} y={by + barH / 2} dy="0.32em" fontSize={fontSize} fill="var(--ink-body)" className="tabular-nums">
+                                            {typeof v.low === 'number' && typeof v.high === 'number' && (
+                                                <g stroke="var(--ink-body)" strokeWidth={1.25}>
+                                                    <line x1={sx(v.low * 100)} x2={sx(v.high * 100)} y1={by + barH / 2} y2={by + barH / 2} />
+                                                    <line x1={sx(v.low * 100)} x2={sx(v.low * 100)} y1={by + 2} y2={by + barH - 2} />
+                                                    <line x1={sx(v.high * 100)} x2={sx(v.high * 100)} y1={by + 2} y2={by + barH - 2} />
+                                                </g>
+                                            )}
+                                            <text x={sx(Math.max(v.value ?? 0, v.high ?? 0) * 100) + 6} y={by + barH / 2} dy="0.32em" fontSize={fontSize} fill="var(--ink-body)" className="tabular-nums">
                                                 {`${v.value === null ? '–' : `${(v.value * 100).toFixed(0)}%`} · ${countLabel(v.n)}`}
                                             </text>
                                         </g>

@@ -11,6 +11,15 @@ export interface LeaderboardRow {
     turni_bot?: number | null;
     vince_media?: number | null;
     vince_netto?: number | null;
+    // Intervalli al 95% (Wilson, n = confronti).
+    vince_media_min?: number | null;
+    vince_media_max?: number | null;
+    vince_netto_min?: number | null;
+    vince_netto_max?: number | null;
+    // Bradley-Terry: probabilità di battere un modello medio, avversari considerati; intervallo bootstrap.
+    forza?: number | null;
+    forza_min?: number | null;
+    forza_max?: number | null;
     vince_ascolto?: number | null;
     vince_chiarezza?: number | null;
     vince_autonomia?: number | null;
@@ -57,9 +66,22 @@ export function filterRows(rows: LeaderboardRow[], channel: ChannelFilter): Lead
     return channel === 'all' ? rows : rows.filter((row) => row.canale === channel);
 }
 
-const wins = (row: LeaderboardRow) => (typeof row.vince_media === 'number' ? row.vince_media : -1);
+// Misura che ordina: la forza (Bradley-Terry) quando c'è, altrimenti i confronti vinti.
+export function score(row: LeaderboardRow): number | null {
+    if (typeof row.forza === 'number') return row.forza;
+    return typeof row.vince_media === 'number' ? row.vince_media : null;
+}
 
-// Ordine della classifica: confronti vinti, dal più alto; senza dato in fondo.
+export function scoreInterval(row: LeaderboardRow): [number, number] | null {
+    if (typeof row.forza === 'number') {
+        return typeof row.forza_min === 'number' && typeof row.forza_max === 'number' ? [row.forza_min, row.forza_max] : null;
+    }
+    return typeof row.vince_media_min === 'number' && typeof row.vince_media_max === 'number' ? [row.vince_media_min, row.vince_media_max] : null;
+}
+
+const wins = (row: LeaderboardRow) => score(row) ?? -1;
+
+// Ordine della classifica: forza (o confronti vinti), dalla più alta; senza dato in fondo.
 export function sortRows(rows: LeaderboardRow[]): LeaderboardRow[] {
     return [...rows].sort((a, b) => wins(b) - wins(a));
 }
@@ -67,7 +89,7 @@ export function sortRows(rows: LeaderboardRow[]): LeaderboardRow[] {
 // Frase in testa: il primo tra gli affidabili e il più forte nei confronti
 // (con i suoi bloccanti), se diverso.
 export function headline(rows: LeaderboardRow[]): { bestReliable: LeaderboardRow | null; strongest: LeaderboardRow | null } {
-    const ranked = sortRows(rows).filter((row) => typeof row.vince_media === 'number');
+    const ranked = sortRows(rows).filter((row) => score(row) !== null);
     const bestReliable = ranked.find(isReliable) ?? null;
     const strongest = ranked[0] ?? null;
     return { bestReliable, strongest: strongest === bestReliable ? null : strongest };
@@ -103,3 +125,5 @@ export function winShare(row: LeaderboardRow | undefined): number | null {
 
 // Sotto questa soglia di confronti una casella della mappa è poco affidabile.
 export const FEW_PAIRS = 20;
+// Intervallo più largo di così (30 punti): la casella è tratteggiata, il dato è incerto.
+export const WIDE_INTERVAL = 0.3;

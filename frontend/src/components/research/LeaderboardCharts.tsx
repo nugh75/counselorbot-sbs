@@ -121,6 +121,9 @@ export interface ScatterPoint {
     label: string;
     x: number;
     y: number;
+    // Intervallo al 95% del valore sull'asse verticale, disegnato come baffo.
+    yLow?: number;
+    yHigh?: number;
     reliable: boolean;
     tooltip: string[];
 }
@@ -183,6 +186,13 @@ export function LabeledScatter({ points, xMax, xStep, yMax = 100, yStep = 25, xU
                             {refLabel && <text x={sx(refX)} y={m.top - 8} textAnchor="middle" fontSize={FONT} fill="var(--ink-muted)">{refLabel}</text>}
                         </g>
                     )}
+                    {points.map((p) => p.yLow !== undefined && p.yHigh !== undefined && (
+                        <g key={`w${p.id}`} stroke="var(--ink-muted)" strokeWidth={1.25} opacity={0.7}>
+                            <line x1={sx(p.x)} x2={sx(p.x)} y1={sy(p.yLow)} y2={sy(p.yHigh)} />
+                            <line x1={sx(p.x) - 4} x2={sx(p.x) + 4} y1={sy(p.yLow)} y2={sy(p.yLow)} />
+                            <line x1={sx(p.x) - 4} x2={sx(p.x) + 4} y1={sy(p.yHigh)} y2={sy(p.yHigh)} />
+                        </g>
+                    ))}
                     {labels.map((label, i) => label.leader && (
                         <line key={`l${label.id}`} x1={sx(points[i].x)} y1={sy(points[i].y)} x2={label.anchorX} y2={label.anchorY} stroke="var(--ink-muted)" strokeWidth={1} />
                     ))}
@@ -209,7 +219,8 @@ export function LabeledScatter({ points, xMax, xStep, yMax = 100, yStep = 25, xU
     );
 }
 
-export interface BarDatum { id: string; label: string; value: number; reliable: boolean; tooltip: string[] }
+// low/high: intervallo al 95% (stessa scala di value), disegnato come baffo sulla barra.
+export interface BarDatum { id: string; label: string; value: number; low?: number; high?: number; reliable: boolean; tooltip: string[] }
 
 // Barre orizzontali: nome breve a sinistra, valore a destra della barra.
 export function WinBars({ bars, expanded, ariaLabel }: { bars: BarDatum[]; expanded: boolean; ariaLabel: string }) {
@@ -244,7 +255,14 @@ export function WinBars({ bars, expanded, ariaLabel }: { bars: BarDatum[]; expan
                                 <text x={m.left - 8} y={y + rowH / 2} dy="0.32em" textAnchor="end" fontSize={fontSize} fill="var(--ink-body)">{b.label}</text>
                                 <path d={`M${m.left} ${y + 5} H${m.left + w - 4} Q${m.left + w} ${y + 5} ${m.left + w} ${y + 9} V${y + 5 + barH - 4} Q${m.left + w} ${y + 5 + barH} ${m.left + w - 4} ${y + 5 + barH} H${m.left} Z`}
                                     fill={b.reliable ? 'var(--success)' : 'var(--danger)'} />
-                                <text x={m.left + w + 6} y={y + rowH / 2} dy="0.32em" fontSize={fontSize} fill="var(--ink-body)" className="tabular-nums">{b.value.toFixed(1)}%</text>
+                                {b.low !== undefined && b.high !== undefined && (
+                                    <g stroke="var(--ink-strong, var(--ink-body))" strokeWidth={1.25}>
+                                        <line x1={sx(b.low)} x2={sx(b.high)} y1={y + rowH / 2} y2={y + rowH / 2} />
+                                        <line x1={sx(b.low)} x2={sx(b.low)} y1={y + rowH / 2 - 4} y2={y + rowH / 2 + 4} />
+                                        <line x1={sx(b.high)} x2={sx(b.high)} y1={y + rowH / 2 - 4} y2={y + rowH / 2 + 4} />
+                                    </g>
+                                )}
+                                <text x={Math.max(m.left + w, b.high !== undefined ? sx(b.high) : 0) + 6} y={y + rowH / 2} dy="0.32em" fontSize={fontSize} fill="var(--ink-body)" className="tabular-nums">{b.value.toFixed(1)}%</text>
                             </g>
                         );
                     })}
@@ -350,12 +368,13 @@ export function GridHeatmap({ rows, columns, praiseLabel, modelLabel, expanded }
     );
 }
 
-export interface WinCell { value: number | null; pairs: number }
+// uncertain: intervallo troppo largo per leggere la casella (vince sulla soglia dei confronti).
+export interface WinCell { value: number | null; pairs: number; uncertain?: boolean }
 export interface WinHeatRow { id: string; label: string; cells: Record<string, WinCell | undefined> }
 
 // Mappa modelli × strumenti: quota di confronti vinti, divergente intorno al 50%
-// (blu sopra, arancio sotto, grigio alla parità). Le caselle con pochi confronti
-// sono tratteggiate; il nome dello strumento apre i suoi grafici.
+// (blu sopra, arancio sotto, grigio alla parità). Le caselle incerte (intervallo
+// largo o pochi confronti) sono tratteggiate; il nome dello strumento apre i suoi grafici.
 export function WinHeatmap({ rows, columns, few, modelLabel, pairsLabel, onPick, expanded }: {
     rows: WinHeatRow[];
     columns: string[];
@@ -390,7 +409,7 @@ export function WinHeatmap({ rows, columns, few, modelLabel, pairsLabel, onPick,
                             {columns.map((c) => {
                                 const cell = r.cells[c];
                                 if (!cell || cell.value === null) return <td key={c} className="rounded-control bg-surface-sunken px-2 py-1.5 text-center text-ink-muted">–</td>;
-                                const few_ = cell.pairs < few;
+                                const few_ = cell.uncertain ?? cell.pairs < few;
                                 return (
                                     <td key={c} title={`${r.label} · ${c}: ${cell.value.toFixed(1)}% · ${pairsLabel(cell.pairs)}`}
                                         className={cn('rounded-control px-2 py-1.5 text-center tabular-nums', few_ ? 'text-ink-muted' : 'text-ink')}

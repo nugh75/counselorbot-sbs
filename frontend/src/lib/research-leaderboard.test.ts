@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
-import { filterRows, headline, instrumentNames, isReliable, percent, sortRows, winShare, type LeaderboardRow } from './research-leaderboard.ts';
+import { filterRows, headline, instrumentNames, isReliable, percent, score, scoreInterval, sortRows, winShare, type LeaderboardRow } from './research-leaderboard.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { headerNavigation } from './header-navigation.ts';
 import type { ResearchSection } from './research-access';
@@ -57,4 +57,15 @@ test('the win share prefers the count with broken replies as losses', () => {
     assert.equal(winShare({ ...base, vince_media: 0.6, vince_netto: 0.5 }), 0.5);
     assert.equal(winShare({ ...base, vince_media: 0.6 }), 0.6);
     assert.equal(winShare(undefined), null);
+});
+
+test('strength orders the leaderboard when present, with its interval', () => {
+    const base = { variante: 'x', modello: 'x', canale: null } as LeaderboardRow;
+    const strong = { ...base, variante: 'a', vince_media: 0.4, forza: 0.7, forza_min: 0.6, forza_max: 0.8 };
+    const weak = { ...base, variante: 'b', vince_media: 0.9, forza: 0.3 };
+    assert.deepEqual(sortRows([weak, strong]).map((r: LeaderboardRow) => r.variante), ['a', 'b']);
+    assert.equal(score(weak), 0.3);
+    assert.deepEqual(scoreInterval(strong), [0.6, 0.8]);
+    assert.equal(scoreInterval(weak), null);
+    assert.equal(score({ ...base, vince_media: 0.5 }), 0.5);
 });

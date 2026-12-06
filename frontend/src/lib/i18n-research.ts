@@ -53,12 +53,12 @@ const texts = {
     'leaderboard.filter.api': ['API', 'API'],
     'leaderboard.noRows': ['Nessun modello in questo gruppo.', 'No model in this group.'],
     'leaderboard.headline.best': [
-        'Primo tra gli affidabili: {name}, che vince il {wins} dei confronti con il {blocked} di risposte bloccanti.',
-        'Best reliable model: {name}, winning {wins} of the comparisons with {blocked} blocking replies.',
+        'Primo tra gli affidabili: {name}, forza {wins} (probabilità di battere un modello medio) con il {blocked} di risposte bloccanti.',
+        'Best reliable model: {name}, strength {wins} (probability of beating an average model) with {blocked} blocking replies.',
     ],
     'leaderboard.headline.strongest': [
-        'Il più forte nei confronti è {name} ({wins}), ma con il {blocked} di risposte bloccanti.',
-        'The strongest in the comparisons is {name} ({wins}), but with {blocked} blocking replies.',
+        'Il più forte è {name} ({wins}), ma con il {blocked} di risposte bloccanti.',
+        'The strongest is {name} ({wins}), but with {blocked} blocking replies.',
     ],
     'leaderboard.headline.none': [
         'Nessun modello affidabile: tutti superano il {limit} di risposte bloccanti.',
@@ -66,8 +66,8 @@ const texts = {
     ],
     'leaderboard.scatter': ['Qualità contro affidabilità', 'Quality against reliability'],
     'leaderboard.scatter.note': [
-        'In alto i modelli che vincono più confronti, a sinistra quelli con meno risposte bloccanti. A destra della linea al {limit} il modello non è affidabile.',
-        'Higher up, the models that win more comparisons; further left, those with fewer blocking replies. Right of the {limit} line a model is not reliable.',
+        'In alto i modelli più forti (baffo = intervallo al 95%), a sinistra quelli con meno risposte bloccanti. A destra della linea al {limit} il modello non è affidabile.',
+        'Higher up the stronger models (whisker = 95% interval), further left those with fewer blocking replies. Right of the {limit} line a model is not reliable.',
     ],
     'leaderboard.axis.blocked': ['Risposte bloccanti', 'Blocking replies'],
     'leaderboard.expand': ['Schermo intero', 'Full screen'],
@@ -79,14 +79,17 @@ const texts = {
     ],
     'leaderboard.byInstrument': ['Confronti vinti per strumento', 'Comparisons won by instrument'],
     'leaderboard.byInstrument.note': [
-        'Ogni casella: confronti vinti contando le rotte, solo tra risposte allo stesso strumento. Blu sopra il 50%, arancio sotto; tratteggiate le caselle con meno di {n} confronti. Clic sul nome di uno strumento per vederne i grafici.',
-        'Each cell: comparisons won counting broken replies, only between replies to the same instrument. Blue above 50%, orange below; hatched cells have fewer than {n} comparisons. Click an instrument name to see its charts.',
+        'Ogni casella: forza del modello su quello strumento (confronti solo tra risposte allo stesso strumento). Blu sopra il 50%, arancio sotto; tratteggiate le caselle incerte (intervallo più largo di {n} punti o meno di {few} confronti). Clic sul nome di uno strumento per vederne i grafici.',
+        'Each cell: the model strength on that instrument (comparisons only between replies to the same instrument). Blue above 50%, orange below; hatched cells are uncertain (interval wider than {n} points or fewer than {few} comparisons). Click an instrument name to see its charts.',
     ],
     'leaderboard.byInstrument.pairs': ['{n} confronti', '{n} comparisons'],
     'leaderboard.close': ['Chiudi', 'Close'],
     'leaderboard.legend.reliable': ['Affidabile', 'Reliable'],
     'leaderboard.legend.unreliable': ['Non affidabile (oltre {limit} di risposte bloccanti)', 'Not reliable (over {limit} blocking replies)'],
-    'leaderboard.bars.note': ['Quota dei confronti a coppie vinti; la linea al 50% è la parità.', 'Share of pairwise comparisons won; the 50% line is parity.'],
+    'leaderboard.bars.note': [
+        'Probabilità di battere un modello medio, tenendo conto degli avversari incontrati (Bradley-Terry, contando le rotte come sconfitte). Il baffo è l\u2019intervallo al 95%: se due baffi si sovrappongono i modelli non si distinguono.',
+        'Probability of beating an average model, taking into account the opponents met (Bradley-Terry, broken replies counted as losses). The whisker is the 95% interval: if two whiskers overlap the models cannot be told apart.',
+    ],
     'leaderboard.speed': ['Velocità contro qualità', 'Speed against quality'],
     'leaderboard.speed.note': [
         'In alto i modelli che vincono più confronti, a sinistra i più rapidi (secondi per risposta, mediana).',
@@ -106,7 +109,9 @@ const texts = {
     'leaderboard.grid.mean': ['Media', 'Mean'],
     'leaderboard.grid.praise': ['Lodi', 'Praise'],
     'leaderboard.axis.wins': ['Confronti vinti', 'Comparisons won'],
-    'leaderboard.bars': ['Confronti vinti', 'Comparisons won'],
+    'leaderboard.bars': ['Forza dei modelli', 'Model strength'],
+    'leaderboard.col.strength': ['Forza (95%)', 'Strength (95%)'],
+    'leaderboard.axis.strength': ['Forza', 'Strength'],
     'leaderboard.table': ['Tutti i numeri', 'All the figures'],
     'leaderboard.col.variant': ['Modello e variante', 'Model and variant'],
     'leaderboard.col.channel': ['Canale', 'Channel'],
@@ -143,6 +148,14 @@ const texts = {
     'leaderboard.howTo.net': [
         'Vinti contando le rotte: gli stessi confronti, ma una risposta rotta (vuota, troncata, con un difetto bloccante) perde contro una integra e due rotte pareggiano. Nei confronti normali le risposte rotte non entrano o possono vincere lo stesso: chi rompe di più ne esce favorito.',
         'Won counting broken replies: the same comparisons, but a broken reply (empty, truncated, with a blocking defect) loses to an intact one and two broken ones tie. In the plain comparisons broken replies are left out or can still win: models that break more are favoured.',
+    ],
+    'leaderboard.howTo.strength': [
+        'Forza: probabilità di battere un modello medio, stimata con Bradley-Terry (come l\u2019Elo) su tutti i confronti contando le rotte. Tiene conto di chi ha affrontato chi, quindi un modello provato solo contro avversari deboli non sale per questo. Ordina la classifica.',
+        'Strength: probability of beating an average model, estimated with Bradley-Terry (like Elo) on all comparisons counting broken replies. It accounts for who met whom, so a model tried only against weak opponents does not rise for that. It orders the leaderboard.',
+    ],
+    'leaderboard.howTo.intervals': [
+        'Intervalli al 95%: Wilson per le percentuali (n = confronti), bootstrap per situazione per la forza. Con pochi confronti l\u2019intervallo è largo; due modelli con intervalli sovrapposti non sono distinguibili.',
+        '95% intervals: Wilson for the shares (n = comparisons), situation bootstrap for strength. With few comparisons the interval is wide; two models with overlapping intervals cannot be told apart.',
     ],
     'leaderboard.howTo.length': [
         'Lunghezza: il giudice non premia le risposte lunghe. Tra due risposte integre la più lunga vince il 40% delle volte, il 14% quando è lunga più del doppio.',
@@ -186,7 +199,7 @@ const texts = {
     'experiments.defects.note': ['Per ogni variante, quota di risposte con ciascun difetto (una risposta può averne più d\u2019uno).', 'For each variant, share of replies with each defect (a reply can have more than one).'],
     'experiments.defects.other': ['altri', 'others'],
     'experiments.direct': ['Confronto diretto: dopo contro prima', 'Direct comparison: after against before'],
-    'experiments.direct.note': ['Nelle stesse situazioni, quota di confronti in cui la risposta «dopo» è giudicata migliore di quella «prima»; la linea è la soglia della regola.', 'In the same situations, share of comparisons where the «after» reply is judged better than the «before» one; the line is the rule threshold.'],
+    'experiments.direct.note': ['Nelle stesse situazioni, quota di confronti in cui la risposta «dopo» è giudicata migliore di quella «prima»; la linea è la soglia della regola. Il baffo è l\u2019intervallo al 95%: se attraversa la soglia, il risultato non è ancora deciso.', 'In the same situations, share of comparisons where the «after» reply is judged better than the «before» one; the line is the rule threshold. The whisker is the 95% interval: if it crosses the threshold, the result is not settled yet.'],
     'experiments.time': ['Secondi per risposta, prima → dopo', 'Seconds per reply, before → after'],
     'experiments.time.note': ['Mediana dei secondi per risposta del bot.', 'Median seconds per bot reply.'],
     'experiments.dim.listen': ['Ascolto', 'Listening'],

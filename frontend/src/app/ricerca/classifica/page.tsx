@@ -12,17 +12,19 @@ import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import {
     FEW_PAIRS,
     UNRELIABLE_SHARE,
+    WIDE_INTERVAL,
     filterRows,
     headline,
     instrumentNames,
     isReliable,
     percent,
+    score,
+    scoreInterval,
     shortName,
     sortRows,
     type ChannelFilter,
     type Leaderboard,
     type LeaderboardRow,
-    winShare,
 } from '@/lib/research-leaderboard';
 import { cn } from '@/lib/utils';
 import {
@@ -34,6 +36,7 @@ import {
     StatusLegend,
     WinBars,
     WinHeatmap,
+    type BarDatum,
     type ScatterPoint,
     type WinHeatRow,
 } from '@/components/research/LeaderboardCharts';
@@ -186,12 +189,15 @@ function InstrumentChart({ rows, instruments, byInstrument, onPick, text }: {
         label: shortName(row),
         cells: Object.fromEntries(instruments.map((name) => {
             const match = byInstrument[name]?.find((other) => other.variante === row.variante);
-            const value = winShare(match);
-            return [name, match && value !== null ? { value: value * 100, pairs: match.confronti ?? 0 } : undefined];
+            const value = match ? score(match) : null;
+            const range = match ? scoreInterval(match) : null;
+            // Con una sola situazione il bootstrap dà un intervallo nullo: contano anche i confronti.
+            const uncertain = (range !== null && range[1] - range[0] > WIDE_INTERVAL) || (match?.confronti ?? 0) < FEW_PAIRS;
+            return [name, match && value !== null ? { value: value * 100, pairs: match.confronti ?? 0, uncertain } : undefined];
         })),
     }));
     return (
-        <ChartCard title={text('leaderboard.byInstrument')} note={text('leaderboard.byInstrument.note', { n: FEW_PAIRS })} {...cardProps(text)}>
+        <ChartCard title={text('leaderboard.byInstrument')} note={text('leaderboard.byInstrument.note', { n: Math.round(WIDE_INTERVAL * 100), few: FEW_PAIRS })} {...cardProps(text)}>
             {(expanded) => (
                 <WinHeatmap
                     rows={heat} columns={instruments} few={FEW_PAIRS} expanded={expanded} onPick={onPick}
@@ -204,7 +210,7 @@ function InstrumentChart({ rows, instruments, byInstrument, onPick, text }: {
 
 function Headline({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
     const { bestReliable, strongest } = headline(rows);
-    const values = (row: LeaderboardRow) => ({ name: row.variante, wins: percent(row.vince_media), blocked: percent(row.bloccanti) });
+    const values = (row: LeaderboardRow) => ({ name: row.variante, wins: percent(score(row)), blocked: percent(row.bloccanti) });
     return (
         <Callout variant={bestReliable ? 'success' : 'warning'}>
             <p>{bestReliable ? text('leaderboard.headline.best', values(bestReliable)) : text('leaderboard.headline.none', { limit: LIMIT })}</p>
@@ -232,10 +238,36 @@ function statusLegend(text: Text) {
 
 const pct = (value: number | null | undefined) => Math.round((value ?? 0) * 1000) / 10;
 
+function interval(low: number | null | undefined, high: number | null | undefined): [number, number] | null {
+    return typeof low === 'number' && typeof high === 'number' ? [low, high] : null;
+}
+
+function withInterval(value: number | null | undefined, range: [number, number] | null): string {
+    const main = percent(value, 1);
+    return range ? `${main} (${percent(range[0])}–${percent(range[1])})` : main;
+}
+
+// Punto sull'asse della forza con il suo intervallo al 95%.
+function strengthY(row: LeaderboardRow): Pick<ScatterPoint, 'y' | 'yLow' | 'yHigh'> {
+    const range = scoreInterval(row);
+    return { y: pct(score(row)), yLow: range ? pct(range[0]) : undefined, yHigh: range ? pct(range[1]) : undefined };
+}
+
+function ValueRange({ value, range, strong }: { value: number | null | undefined; range: [number, number] | null; strong?: boolean }) {
+    const main = percent(value, 1);
+    return (
+        <span className="whitespace-nowrap">
+            {strong ? <strong>{main}</strong> : main}
+            {range && <span className="ml-1 text-xs text-ink-muted">({percent(range[0])}–{percent(range[1])})</span>}
+        </span>
+    );
+}
+
 function tooltipLines(row: LeaderboardRow, text: Text): string[] {
     return [
         row.variante,
-        `${text('leaderboard.axis.wins')}: ${percent(row.vince_media, 1)}`,
+        `${text('leaderboard.axis.strength')}: ${withInterval(score(row), scoreInterval(row))}`,
+        `${text('leaderboard.axis.wins')}: ${withInterval(row.vince_media, interval(row.vince_media_min, row.vince_media_max))}`,
         `${text('leaderboard.axis.blocked')}: ${percent(row.bloccanti, 1)}`,
         `${text('leaderboard.axis.seconds')}: ${typeof row.secondi_risposta === 'number' ? row.secondi_risposta.toFixed(1) : '–'}`,
         `${text('leaderboard.col.chats')}: ${row.chat ?? '–'}`,
@@ -244,15 +276,15 @@ function tooltipLines(row: LeaderboardRow, text: Text): string[] {
 
 function QualityReliability({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
     const points: ScatterPoint[] = rows
-        .filter((row) => typeof row.vince_media === 'number' && typeof row.bloccanti === 'number')
-        .map((row) => ({ id: row.variante, label: shortName(row), x: pct(row.bloccanti), y: pct(row.vince_media), reliable: isReliable(row), tooltip: tooltipLines(row, text) }));
+        .filter((row) => score(row) !== null && typeof row.bloccanti === 'number')
+        .map((row) => ({ id: row.variante, label: shortName(row), x: pct(row.bloccanti), ...strengthY(row), reliable: isReliable(row), tooltip: tooltipLines(row, text) }));
     const xMax = Math.max(40, ...points.map((point) => Math.ceil(point.x / 10) * 10));
     return (
         <ChartCard title={text('leaderboard.scatter')} note={text('leaderboard.scatter.note', { limit: LIMIT })} legend={statusLegend(text)} {...cardProps(text)}>
             {(expanded) => (
                 <LabeledScatter
                     points={points} xMax={xMax} xStep={10} xUnit="%" expanded={expanded} ariaLabel={text('leaderboard.scatter')}
-                    xLabel={text('leaderboard.axis.blocked')} yLabel={text('leaderboard.axis.wins')}
+                    xLabel={text('leaderboard.axis.blocked')} yLabel={text('leaderboard.axis.strength')}
                     refX={UNRELIABLE_SHARE * 100} refLabel={LIMIT}
                 />
             )}
@@ -262,8 +294,8 @@ function QualityReliability({ rows, text }: { rows: LeaderboardRow[]; text: Text
 
 function SpeedQuality({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
     const points: ScatterPoint[] = rows
-        .filter((row) => typeof row.vince_media === 'number' && typeof row.secondi_risposta === 'number')
-        .map((row) => ({ id: row.variante, label: shortName(row), x: row.secondi_risposta ?? 0, y: pct(row.vince_media), reliable: isReliable(row), tooltip: tooltipLines(row, text) }));
+        .filter((row) => score(row) !== null && typeof row.secondi_risposta === 'number')
+        .map((row) => ({ id: row.variante, label: shortName(row), x: row.secondi_risposta ?? 0, ...strengthY(row), reliable: isReliable(row), tooltip: tooltipLines(row, text) }));
     const top = Math.max(10, ...points.map((point) => point.x));
     const step = top > 60 ? 20 : top > 30 ? 10 : 5;
     const xMax = Math.ceil(top / step) * step;
@@ -272,7 +304,7 @@ function SpeedQuality({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
             {(expanded) => (
                 <LabeledScatter
                     points={points} xMax={xMax} xStep={step} xUnit=" s" expanded={expanded} ariaLabel={text('leaderboard.speed')}
-                    xLabel={text('leaderboard.axis.seconds')} yLabel={text('leaderboard.axis.wins')}
+                    xLabel={text('leaderboard.axis.seconds')} yLabel={text('leaderboard.axis.strength')}
                 />
             )}
         </ChartCard>
@@ -280,9 +312,16 @@ function SpeedQuality({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
 }
 
 function WinsChart({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
-    const bars = rows
-        .filter((row) => typeof row.vince_media === 'number')
-        .map((row) => ({ id: row.variante, label: shortName(row), value: pct(row.vince_media), reliable: isReliable(row), tooltip: tooltipLines(row, text) }));
+    const bars: BarDatum[] = rows
+        .filter((row) => score(row) !== null)
+        .map((row) => {
+            const range = scoreInterval(row);
+            return {
+                id: row.variante, label: shortName(row), value: pct(score(row)),
+                low: range ? pct(range[0]) : undefined, high: range ? pct(range[1]) : undefined,
+                reliable: isReliable(row), tooltip: tooltipLines(row, text),
+            };
+        });
     return (
         <ChartCard title={text('leaderboard.bars')} note={text('leaderboard.bars.note')} legend={statusLegend(text)} {...cardProps(text)}>
             {(expanded) => <WinBars bars={bars} expanded={expanded} ariaLabel={text('leaderboard.bars')} />}
@@ -324,8 +363,9 @@ const number = (value: number | null | undefined, digits = 0) => (typeof value =
 function LeaderboardTable({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
     const columns: { key: ResearchTextKey; cell: (row: LeaderboardRow) => React.ReactNode }[] = [
         { key: 'leaderboard.col.channel', cell: (row) => text(`leaderboard.channel.${row.canale ?? 'unknown'}` as ResearchTextKey) },
-        { key: 'leaderboard.col.wins', cell: (row) => <strong>{percent(row.vince_media, 1)}</strong> },
-        { key: 'leaderboard.col.winsNet', cell: (row) => percent(row.vince_netto, 1) },
+        { key: 'leaderboard.col.strength', cell: (row) => <ValueRange value={score(row)} range={scoreInterval(row)} strong /> },
+        { key: 'leaderboard.col.wins', cell: (row) => <ValueRange value={row.vince_media} range={interval(row.vince_media_min, row.vince_media_max)} /> },
+        { key: 'leaderboard.col.winsNet', cell: (row) => <ValueRange value={row.vince_netto} range={interval(row.vince_netto_min, row.vince_netto_max)} /> },
         { key: 'leaderboard.col.listen', cell: (row) => percent(row.vince_ascolto) },
         { key: 'leaderboard.col.clarity', cell: (row) => percent(row.vince_chiarezza) },
         { key: 'leaderboard.col.autonomy', cell: (row) => percent(row.vince_autonomia) },
@@ -371,6 +411,8 @@ function HowToRead({ data, text }: { data: Leaderboard; text: Text }) {
     return (
         <Card title={text('leaderboard.howTo')}>
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-body">
+                <li>{text('leaderboard.howTo.strength')}</li>
+                <li>{text('leaderboard.howTo.intervals')}</li>
                 <li>{text('leaderboard.howTo.wins')}</li>
                 <li>{text('leaderboard.howTo.blocked', { limit: LIMIT })}</li>
                 <li>{text('leaderboard.howTo.net')}</li>

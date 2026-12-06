@@ -16,6 +16,9 @@ export interface Criterion {
 export interface Side {
     turni: number;
     bloccanti: number | null;
+    // Intervallo di Wilson al 95% sulla quota di bloccanti.
+    bloccanti_min?: number | null;
+    bloccanti_max?: number | null;
     difetti: Record<string, number>;
     secondi: number | null;
 }
@@ -31,7 +34,7 @@ export interface ChangePair {
     strumenti: string[];
     valori_prima: Side;
     valori_dopo: Side;
-    confronto: Record<Dimension, { vinti: number | null; n: number }>;
+    confronto: Record<Dimension, { vinti: number | null; min?: number | null; max?: number | null; n: number }>;
     criteri: Criterion[];
     superata: boolean | null;
 }

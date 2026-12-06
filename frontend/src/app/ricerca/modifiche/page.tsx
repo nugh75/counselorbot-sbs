@@ -21,6 +21,7 @@ import {
     type Criterion,
     type Dimension,
     type Experiments,
+    type Side,
     type Verdict,
 } from '@/lib/research-experiments';
 import { cn } from '@/lib/utils';
@@ -139,6 +140,15 @@ function ChangeList({ changes, selected, onSelect, text }: { changes: Change[]; 
     );
 }
 
+// «Prima: 18% (12–26%)»: quota di bloccanti con il suo intervallo al 95%.
+function blockedRange(label: string, side: Side): string {
+    const share = (v: number) => `${Math.round(v * 100)}%`;
+    if (side.bloccanti === null) return `${label}: –`;
+    const range = typeof side.bloccanti_min === 'number' && typeof side.bloccanti_max === 'number'
+        ? ` (${share(side.bloccanti_min)}–${share(side.bloccanti_max)})` : '';
+    return `${label}: ${share(side.bloccanti)}${range}`;
+}
+
 function criterionLabel(criterion: Criterion, text: Text): string {
     const value = criterion.valore;
     const shown = typeof value === 'number' ? (criterion.tipo === 'tempo_max' ? value.toFixed(2) : `${Math.round(value * 100)}%`) : '';
@@ -202,7 +212,7 @@ function ChangeDetail({ change, judge, version, text }: { change: Change; judge:
                             rows={change.coppie.map((pair) => ({
                                 id: pair.dopo, label: pair.etichetta,
                                 before: pct(pair.valori_prima.bloccanti), after: pct(pair.valori_dopo.bloccanti),
-                                tooltip: [pair.etichetta, `${pair.prima} → ${pair.dopo}`, text('experiments.chats', { n: pair.chat, instruments: pair.strumenti.join(', ') })],
+                                tooltip: [pair.etichetta, `${pair.prima} → ${pair.dopo}`, blockedRange(text('experiments.before'), pair.valori_prima), blockedRange(text('experiments.after'), pair.valori_dopo), text('experiments.chats', { n: pair.chat, instruments: pair.strumenti.join(', ') })],
                             }))}
                             max={blockedMax} step={10} unit="%" format={(v) => `${v.toFixed(0)}%`}
                             limit={BLOCKED_LIMIT * 100} limitLabel="20%" expanded={expanded} ariaLabel={text('experiments.blocked')}
@@ -214,7 +224,7 @@ function ChangeDetail({ change, judge, version, text }: { change: Change; judge:
                         <DirectBars
                             rows={change.coppie.map((pair) => ({
                                 id: pair.dopo, label: pair.etichetta,
-                                values: DIMENSIONS.map((d) => ({ name: text(`experiments.dim.${d}` as ResearchTextKey), value: pair.confronto[d]?.vinti ?? null, n: pair.confronto[d]?.n ?? 0 })),
+                                values: DIMENSIONS.map((d) => ({ name: text(`experiments.dim.${d}` as ResearchTextKey), value: pair.confronto[d]?.vinti ?? null, low: pair.confronto[d]?.min, high: pair.confronto[d]?.max, n: pair.confronto[d]?.n ?? 0 })),
                             }))}
                             limit={directLimit} limitLabel={`${Math.round(directLimit * 100)}%`} countLabel={(n) => text('leaderboard.byInstrument.pairs', { n })}
                             expanded={expanded} ariaLabel={text('experiments.direct')}
