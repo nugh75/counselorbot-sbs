@@ -4,6 +4,7 @@
   parentesi e il render sostituisce il codice → nome ripetuto (27% delle risposte).
 - QPCS/QPCC/QAP: sigle come «S1» o «AD3» restavano a vista (nessun render).
 """
+from backend.ai_service import AIError, failure_kind
 from backend.chat_logic import (
     _annotate_qsa_factor_codes,
     _render_qsa_factor_labels,
@@ -60,3 +61,30 @@ def test_fallback_names_the_step_without_ordinal_or_double_dot():
     assert "su Elaborazione e Org." in text
     assert "3." not in text and ".." not in text
     assert reflective_empty_fallback("0. Patto di collaborazione", "it", is_entry=True).startswith("Benvenuto/a.")
+
+
+class ReadTimeout(Exception):
+    pass
+
+
+class Upstream(Exception):
+    status_code = 502
+
+
+def test_failure_kind_is_a_fixed_category():
+    assert failure_kind(AIError("Il modello ha restituito una risposta vuota")) == "empty"
+    assert failure_kind(AIError("The model reached its output token limit before completing the response.")) == "output_limit"
+    try:
+        try:
+            raise ReadTimeout("contenuto riservato")
+        except ReadTimeout as exc:
+            raise AIError("Errore AI (ollama/x): ReadTimeout") from exc
+    except AIError as wrapped:
+        assert failure_kind(wrapped) == "timeout"
+    try:
+        try:
+            raise Upstream("dati")
+        except Upstream as exc:
+            raise AIError("x") from exc
+    except AIError as wrapped:
+        assert failure_kind(wrapped) == "http_502"

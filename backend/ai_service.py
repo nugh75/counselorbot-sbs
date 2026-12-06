@@ -4,6 +4,7 @@ import os
 import re
 from datetime import UTC, datetime
 from functools import partial
+from typing import Optional
 
 import anthropic
 import httpx
@@ -51,6 +52,35 @@ def _json_kwargs(provider: str, json_mode: bool) -> dict:
     ricevono soltanto le istruzioni del prompt.
     """
     return {"json_mode": True} if json_mode and provider in ("ollama", "deepseek") else {}
+
+
+def failure_kind(exc: BaseException) -> str:
+    """Categoria del fallimento per i log, senza testo del provider (puo' contenere dati).
+
+    Solo stringhe fisse decise qui: vuota, limite di uscita, timeout, http_<codice>,
+    connessione, configurazione, altrimenti il nome della classe.
+    """
+    message = str(exc) if isinstance(exc, AIError) else ""
+    if message.startswith(("Il modello ha restituito una risposta vuota", "Il modello ha terminato senza contenuto")):
+        return "empty"
+    if "output token limit" in message:
+        return "output_limit"
+    if "non configurata" in message or message.startswith(("Seleziona un modello", "Provider sconosciuto")):
+        return "config"
+    seen: set[int] = set()
+    current: Optional[BaseException] = exc
+    while current is not None and id(current) not in seen:
+        seen.add(id(current))
+        name = type(current).__name__.lower()
+        if "timeout" in name or "timedout" in name:
+            return "timeout"
+        status = getattr(current, "status_code", None) or getattr(getattr(current, "response", None), "status_code", None)
+        if isinstance(status, int):
+            return f"http_{status}"
+        if "connect" in name:
+            return "connection"
+        current = current.__cause__ or current.__context__
+    return type(exc).__name__
 
 
 class AIError(Exception):
@@ -975,8 +1005,10 @@ class AIService:
                 last_error = exc
                 # Log classifications only; upstream errors can contain request data.
                 attempt["error_type"] = type(exc).__name__
+                attempt["error_kind"] = failure_kind(exc)
                 self._attempt_report(attempt)
-                logger.warning("AI attempt %s/%s failed (%s)", selected_provider, selected_model, type(exc).__name__)
+                logger.warning("AI attempt %s/%s failed (%s: %s)", selected_provider, selected_model,
+                               type(exc).__name__, attempt["error_kind"])
         if self.chatgpt_model and isinstance(last_error, AIError):
             raise last_error
         if self.personal_target:
@@ -1018,10 +1050,12 @@ class AIService:
             return prepared.restore(result)
         except AIError as exc:
             attempt["error_type"] = type(exc).__name__
+            attempt["error_kind"] = failure_kind(exc)
             self._attempt_report(attempt)
             raise
         except Exception as e:
             attempt["error_type"] = type(e).__name__
+            attempt["error_kind"] = failure_kind(e)
             self._attempt_report(attempt)
             logger.error("Errore call_model (%s/%s): %s", provider, model, type(e).__name__)
             if self.personal_target:
@@ -1399,7 +1433,10 @@ class AIService:
             except Exception as exc:
                 last_error = exc
                 attempt["error_type"] = type(exc).__name__
+                attempt["error_kind"] = failure_kind(exc)
                 self._attempt_report(attempt)
+                logger.warning("AI stream attempt %s/%s failed (%s: %s)", selected_provider, selected_model,
+                               type(exc).__name__, attempt["error_kind"])
                 if self.personal_target:
                     raise self._personal_failure(exc) from None
                 if self.chatgpt_model and isinstance(exc, AIError):
