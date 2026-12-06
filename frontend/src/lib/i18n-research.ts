@@ -71,6 +71,18 @@ const texts = {
     ],
     'leaderboard.axis.blocked': ['Risposte bloccanti', 'Blocking replies'],
     'leaderboard.expand': ['Schermo intero', 'Full screen'],
+    'leaderboard.instrument': ['Strumento', 'Instrument'],
+    'leaderboard.instrument.all': ['Tutti gli strumenti', 'All instruments'],
+    'leaderboard.instrument.only': [
+        'Solo {name}: i confronti sono tra risposte a questo strumento, i bloccanti e la griglia contano solo le sue chat.',
+        'Only {name}: comparisons are between replies to this instrument, blockers and grid count only its chats.',
+    ],
+    'leaderboard.byInstrument': ['Confronti vinti per strumento', 'Comparisons won by instrument'],
+    'leaderboard.byInstrument.note': [
+        'Ogni casella: confronti vinti contando le rotte, solo tra risposte allo stesso strumento. Blu sopra il 50%, arancio sotto; tratteggiate le caselle con meno di {n} confronti. Clic sul nome di uno strumento per vederne i grafici.',
+        'Each cell: comparisons won counting broken replies, only between replies to the same instrument. Blue above 50%, orange below; hatched cells have fewer than {n} comparisons. Click an instrument name to see its charts.',
+    ],
+    'leaderboard.byInstrument.pairs': ['{n} confronti', '{n} comparisons'],
     'leaderboard.close': ['Chiudi', 'Close'],
     'leaderboard.legend.reliable': ['Affidabile', 'Reliable'],
     'leaderboard.legend.unreliable': ['Non affidabile (oltre {limit} di risposte bloccanti)', 'Not reliable (over {limit} blocking replies)'],

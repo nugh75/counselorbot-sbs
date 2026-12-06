@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
-import { filterRows, headline, isReliable, percent, sortRows, type LeaderboardRow } from './research-leaderboard.ts';
+import { filterRows, headline, instrumentNames, isReliable, percent, sortRows, winShare, type LeaderboardRow } from './research-leaderboard.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { headerNavigation } from './header-navigation.ts';
 import type { ResearchSection } from './research-access';
@@ -44,4 +44,17 @@ test('the research group lists every section the backend opens', () => {
         .links.filter((link: { group: string }) => link.group === 'research').map((link: { key: string }) => link.key);
     assert.deepEqual(keys(['evaluations', 'leaderboard', 'docs']), ['research-evaluations', 'research-leaderboard', 'research-docs']);
     assert.deepEqual(keys(['leaderboard']), ['research-leaderboard']);
+});
+
+test('instruments follow the app order, unknown ones last', () => {
+    const data = { available: true, rows: [], meta: [], instruments: { LIBERA: [], ZTPI: [], ALTRO: [], QSA: [] } };
+    assert.deepEqual(instrumentNames(data), ['QSA', 'ZTPI', 'LIBERA', 'ALTRO']);
+    assert.deepEqual(instrumentNames(null), []);
+});
+
+test('the win share prefers the count with broken replies as losses', () => {
+    const base = { variante: 'x', modello: 'x', canale: null } as LeaderboardRow;
+    assert.equal(winShare({ ...base, vince_media: 0.6, vince_netto: 0.5 }), 0.5);
+    assert.equal(winShare({ ...base, vince_media: 0.6 }), 0.6);
+    assert.equal(winShare(undefined), null);
 });

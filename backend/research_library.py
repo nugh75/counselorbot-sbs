@@ -81,10 +81,11 @@ def _row_channel(root: Path, row: dict) -> str | None:
 
 
 def leaderboard() -> dict:
-    """`{available, rows, meta}`; `available: false` se il file manca o non è valido."""
+    """`{available, rows, instruments, meta}`; `instruments` ripete le righe per strumento (confronti solo tra
+    risposte allo stesso strumento); `available: false` se il file manca o non è valido."""
     root = _root()
     path = root / LEADERBOARD_FILE
-    empty = {"available": False, "rows": [], "meta": []}
+    empty = {"available": False, "rows": [], "instruments": {}, "meta": []}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
@@ -98,8 +99,12 @@ def leaderboard() -> dict:
         return empty
     meta = data.get("meta")
     meta = [item for item in meta if isinstance(item, dict)] if isinstance(meta, list) else []
-    clean_rows = [{**row, "canale": _row_channel(root, row)} for row in rows if isinstance(row, dict)]
-    return {"available": True, "rows": clean_rows, "meta": meta}
+    clean = lambda items: [{**row, "canale": _row_channel(root, row)} for row in items if isinstance(row, dict)]
+    by_instrument = data.get("strumenti")
+    instruments = {
+        str(name): clean(items) for name, items in by_instrument.items() if isinstance(items, list)
+    } if isinstance(by_instrument, dict) else {}
+    return {"available": True, "rows": clean(rows), "instruments": instruments, "meta": meta}
 
 
 # --- Documentazione ---------------------------------------------------------

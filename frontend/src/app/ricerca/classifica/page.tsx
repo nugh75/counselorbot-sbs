@@ -10,9 +10,11 @@ import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import {
+    FEW_PAIRS,
     UNRELIABLE_SHARE,
     filterRows,
     headline,
+    instrumentNames,
     isReliable,
     percent,
     shortName,
@@ -20,6 +22,7 @@ import {
     type ChannelFilter,
     type Leaderboard,
     type LeaderboardRow,
+    winShare,
 } from '@/lib/research-leaderboard';
 import { cn } from '@/lib/utils';
 import {
@@ -30,7 +33,9 @@ import {
     SeriesLegend,
     StatusLegend,
     WinBars,
+    WinHeatmap,
     type ScatterPoint,
+    type WinHeatRow,
 } from '@/components/research/LeaderboardCharts';
 
 type Load = 'loading' | 'ready' | 'unavailable' | 'error';
@@ -48,6 +53,7 @@ export default function ResearchLeaderboardPage() {
     const [load, setLoad] = useState<Load>('loading');
     const [data, setData] = useState<Leaderboard | null>(null);
     const [channel, setChannel] = useState<ChannelFilter>('all');
+    const [instrument, setInstrument] = useState<string>('all');
 
     const fetchLeaderboard = useCallback(async () => {
         setLoad('loading');
@@ -67,7 +73,13 @@ export default function ResearchLeaderboardPage() {
         void fetchLeaderboard();
     }, [fetchLeaderboard]);
 
-    const rows = useMemo(() => sortRows(filterRows(data?.rows ?? [], channel)), [data, channel]);
+    const instruments = useMemo(() => instrumentNames(data), [data]);
+    const source = instrument === 'all' ? data?.rows : data?.instruments?.[instrument];
+    const rows = useMemo(() => sortRows(filterRows(source ?? [], channel)), [source, channel]);
+    const pickInstrument = useCallback((name: string) => {
+        setInstrument(name);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, []);
 
     return (
         <div className="min-h-screen bg-surface-sunken">
@@ -86,12 +98,21 @@ export default function ResearchLeaderboardPage() {
                 {load === 'ready' && data && !data.available && <Callout>{text('leaderboard.missing')}</Callout>}
                 {load === 'ready' && data?.available && (
                     <>
-                        <ChannelSwitch channel={channel} onChange={setChannel} text={text} />
+                        <div className="flex flex-wrap items-center gap-3">
+                            <ChannelSwitch channel={channel} onChange={setChannel} text={text} />
+                            {instruments.length > 0 && (
+                                <InstrumentSwitch instrument={instrument} names={instruments} onChange={setInstrument} text={text} />
+                            )}
+                        </div>
+                        {instrument !== 'all' && <Callout>{text('leaderboard.instrument.only', { name: instrument })}</Callout>}
                         {rows.length === 0 ? (
                             <Callout>{text('leaderboard.noRows')}</Callout>
                         ) : (
                             <>
                                 <Headline rows={rows} text={text} />
+                                {instrument === 'all' && instruments.length > 0 && data.instruments && (
+                                    <InstrumentChart rows={rows} instruments={instruments} byInstrument={data.instruments} onPick={pickInstrument} text={text} />
+                                )}
                                 <div className="grid gap-4 xl:grid-cols-2">
                                     <QualityReliability rows={rows} text={text} />
                                     <WinsChart rows={rows} text={text} />
@@ -128,6 +149,56 @@ function ChannelSwitch({ channel, onChange, text }: { channel: ChannelFilter; on
                 </button>
             ))}
         </div>
+    );
+}
+
+function InstrumentSwitch({ instrument, names, onChange, text }: { instrument: string; names: string[]; onChange: (value: string) => void; text: Text }) {
+    const options = ['all', ...names];
+    return (
+        <div role="group" aria-label={text('leaderboard.instrument')} className="flex max-w-full flex-wrap gap-1 rounded-control border border-line bg-surface p-1">
+            {options.map((value) => (
+                <button
+                    key={value}
+                    type="button"
+                    aria-pressed={instrument === value}
+                    onClick={() => onChange(value)}
+                    className={cn(
+                        'min-h-8 rounded-control px-3 text-sm',
+                        instrument === value ? 'bg-brand text-ink-on-brand' : 'text-ink-body hover:bg-surface-sunken',
+                    )}
+                >
+                    {value === 'all' ? text('leaderboard.instrument.all') : value}
+                </button>
+            ))}
+        </div>
+    );
+}
+
+function InstrumentChart({ rows, instruments, byInstrument, onPick, text }: {
+    rows: LeaderboardRow[];
+    instruments: string[];
+    byInstrument: Record<string, LeaderboardRow[]>;
+    onPick: (name: string) => void;
+    text: Text;
+}) {
+    const heat: WinHeatRow[] = rows.map((row) => ({
+        id: row.variante,
+        label: shortName(row),
+        cells: Object.fromEntries(instruments.map((name) => {
+            const match = byInstrument[name]?.find((other) => other.variante === row.variante);
+            const value = winShare(match);
+            return [name, match && value !== null ? { value: value * 100, pairs: match.confronti ?? 0 } : undefined];
+        })),
+    }));
+    return (
+        <ChartCard title={text('leaderboard.byInstrument')} note={text('leaderboard.byInstrument.note', { n: FEW_PAIRS })} {...cardProps(text)}>
+            {(expanded) => (
+                <WinHeatmap
+                    rows={heat} columns={instruments} few={FEW_PAIRS} expanded={expanded} onPick={onPick}
+                    modelLabel={text('leaderboard.col.variant')} pairsLabel={(n) => text('leaderboard.byInstrument.pairs', { n })}
+                />
+            )}
+        </ChartCard>
     );
 }
 

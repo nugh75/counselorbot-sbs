@@ -349,3 +349,61 @@ export function GridHeatmap({ rows, columns, praiseLabel, modelLabel, expanded }
         </div>
     );
 }
+
+export interface WinCell { value: number | null; pairs: number }
+export interface WinHeatRow { id: string; label: string; cells: Record<string, WinCell | undefined> }
+
+// Mappa modelli × strumenti: quota di confronti vinti, divergente intorno al 50%
+// (blu sopra, arancio sotto, grigio alla parità). Le caselle con pochi confronti
+// sono tratteggiate; il nome dello strumento apre i suoi grafici.
+export function WinHeatmap({ rows, columns, few, modelLabel, pairsLabel, onPick, expanded }: {
+    rows: WinHeatRow[];
+    columns: string[];
+    few: number;
+    modelLabel: string;
+    pairsLabel: (n: number) => string;
+    onPick: (column: string) => void;
+    expanded: boolean;
+}) {
+    const fill = (v: number) => {
+        const share = Math.round(Math.min(1, Math.abs(v - 50) / 30) * 60);
+        return `color-mix(in oklab, ${v >= 50 ? 'var(--lb-s1)' : 'var(--lb-s2)'} ${share}%, var(--surface-sunken))`;
+    };
+    const hatch = 'repeating-linear-gradient(45deg, transparent 0 4px, color-mix(in oklab, var(--ink-muted) 22%, transparent) 4px 5px)';
+    return (
+        <div className="overflow-x-auto" tabIndex={0}>
+            <table className={cn('w-full border-separate border-spacing-[2px] text-ink-body', expanded ? 'text-base' : 'text-sm')}>
+                <thead>
+                    <tr>
+                        <th scope="col" className="px-2 py-1 text-left text-xs font-semibold text-ink-muted">{modelLabel}</th>
+                        {columns.map((c) => (
+                            <th key={c} scope="col" className="px-1 py-1 text-center text-xs font-semibold">
+                                <button type="button" onClick={() => onPick(c)} className="rounded-control px-1 text-link underline-offset-2 hover:underline">{c}</button>
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {rows.map((r) => (
+                        <tr key={r.id}>
+                            <th scope="row" className="whitespace-nowrap px-2 py-1 text-left font-medium text-ink">{r.label}</th>
+                            {columns.map((c) => {
+                                const cell = r.cells[c];
+                                if (!cell || cell.value === null) return <td key={c} className="rounded-control bg-surface-sunken px-2 py-1.5 text-center text-ink-muted">–</td>;
+                                const few_ = cell.pairs < few;
+                                return (
+                                    <td key={c} title={`${r.label} · ${c}: ${cell.value.toFixed(1)}% · ${pairsLabel(cell.pairs)}`}
+                                        className={cn('rounded-control px-2 py-1.5 text-center tabular-nums', few_ ? 'text-ink-muted' : 'text-ink')}
+                                        style={{ background: few_ ? `${hatch}, ${fill(cell.value)}` : fill(cell.value) }}>
+                                        {Math.round(cell.value)}%
+                                        {expanded && <span className="block text-xs text-ink-muted">{pairsLabel(cell.pairs)}</span>}
+                                    </td>
+                                );
+                            })}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    );
+}

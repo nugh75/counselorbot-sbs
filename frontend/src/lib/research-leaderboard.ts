@@ -37,6 +37,8 @@ export interface LeaderboardMeta {
 export interface Leaderboard {
     available: boolean;
     rows: LeaderboardRow[];
+    // Stesse righe per strumento: confronti solo tra risposte allo stesso strumento.
+    instruments?: Record<string, LeaderboardRow[]>;
     meta: LeaderboardMeta[];
 }
 
@@ -82,3 +84,22 @@ export function shortName(row: LeaderboardRow): string {
     const reading = row.lettura === 'sì' || row.lettura === 'si' || row.lettura === 'yes' ? '+ lettura' : '';
     return [model, [reasoning, reading].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
 }
+
+// Ordine degli strumenti nei filtri e nella mappa: quello dell'app, poi gli altri.
+const INSTRUMENT_ORDER = ['QSA', 'QSAr', 'ZTPI', 'QAP', 'QPCS', 'QPCC', 'SAVICKAS', 'RIASEC', 'FILO', 'LIBERA'];
+
+export function instrumentNames(data: Leaderboard | null | undefined): string[] {
+    const names = Object.keys(data?.instruments ?? {});
+    const rank = (name: string) => (INSTRUMENT_ORDER.includes(name) ? INSTRUMENT_ORDER.indexOf(name) : INSTRUMENT_ORDER.length);
+    return names.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+}
+
+// Confronti vinti di una riga: contando le rotte quando c'è, altrimenti i confronti semplici.
+export function winShare(row: LeaderboardRow | undefined): number | null {
+    if (!row) return null;
+    if (typeof row.vince_netto === 'number') return row.vince_netto;
+    return typeof row.vince_media === 'number' ? row.vince_media : null;
+}
+
+// Sotto questa soglia di confronti una casella della mappa è poco affidabile.
+export const FEW_PAIRS = 20;
