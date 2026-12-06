@@ -3280,6 +3280,29 @@ Ognuno vede solo le proprie risposte. Le prove sono file `valutazione.json` del 
 degli esperimenti, non dati della piattaforma; le risposte finiscono su GitHub solo in forma
 anonima, con un identificativo del valutatore che non contiene nomi né email.
 
+### Ricerca: Classifica e Documentazione (#1141, dicembre 2026)
+
+Stesso accesso delle Valutazioni: due nuove voci del menu **Ricerca**.
+
+**Classifica** (`/ricerca/classifica`) mostra come vanno i modelli provati nelle chat
+simulate, una riga per modello e variante (con o senza ragionamento, con o senza lettura
+del messaggio). In testa una frase: il primo tra i modelli affidabili, cioè con al massimo
+il 20% di risposte con un difetto bloccante, e, se diverso, il più forte nei confronti a
+coppie con i suoi bloccanti. Sotto un grafico qualità (confronti vinti) contro affidabilità
+(risposte bloccanti) con la linea al 20%, le barre dei confronti vinti, la tabella con tutti
+i numeri e un filtro Tutti / Locali / API. La nota «Come si legge e limiti» spiega i numeri
+(studenti simulati, giudizi di modelli di decisione tarati su un campione umano, avversari
+diversi tra le varianti) e mostra da quale file e con quale script sono calcolati. Se la
+classifica non è ancora stata generata, la pagina lo dice.
+
+**Documentazione** (`/ricerca/documentazione`) raccoglie i resoconti dei test: indice a
+sinistra (Diario esperimenti, Resoconti, Griglia di valutazione, Decisioni per modello,
+Chat simulate; le cartelle per modello si aprono a richiesta), documento a destra con
+tabelle e blocchi apribili. I link tra documenti aprono il documento nella stessa pagina e
+l’indirizzo cambia, così un documento si può condividere e il tasto indietro funziona. Si
+vedono solo i file Markdown e JSON della cartella dei test dell’istanza: niente al di fuori.
+Pagine in italiano e in inglese.
+
 ## Esportazioni e limiti
 
 Sono disponibili report di sessione e Libretti in PDF, risultati salvati e sintesi
