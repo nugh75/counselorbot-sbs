@@ -2858,9 +2858,9 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-06T16:34:03+01:00",
       "note": "",
       "reasoning": "on"
     },
