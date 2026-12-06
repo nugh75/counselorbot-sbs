@@ -15,7 +15,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | gemma4_12b | 100 | 2.0 | 2.1 | 2.0 | 1.6 | 1.9 | 2.9 | 2.3 | 3.0 | **2.23** | 22% | 18% |
 | gemma4_12b-off | 220 | 2.4 | 2.7 | 2.1 | 1.1 | 1.9 | 2.6 | 2.3 | 3.0 | **2.24** | 5% | 10% |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 132 | 2.3 | 2.8 | 2.0 | 1.3 | 1.9 | 2.5 | 2.3 | 3.0 | **2.27** | 3% | 14% |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 154 | 2.4 | 2.8 | 2.0 | 1.2 | 1.9 | 2.5 | 2.4 | 3.0 | **2.27** | 3% | 13% |
 | gemma4_e4b | 84 | 2.0 | 2.7 | 2.0 | 1.2 | 2.0 | 2.7 | 2.1 | 2.9 | **2.19** | 5% | 8% |
 | gemma4_e4b-off | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.16** | 9% | 16% |
 | qwen3.5_9b | 286 | 1.9 | 2.5 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.35** | 26% | 28% |
@@ -30,7 +30,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 |---|---|---|---|---|
 | gemma4_12b | 2.03 | 1.96 | 2.29 | 0.26 |
 | gemma4_12b-off | 2.35 | 1.99 | 2.27 | 0.51 |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 2.26 | 1.92 | 2.30 | 0.52 |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 2.30 | 1.94 | 2.32 | 0.54 |
 | gemma4_e4b | 2.04 | 1.95 | 2.07 | 0.42 |
 | gemma4_e4b-off | 2.20 | 1.91 | 2.34 | 0.23 |
 | qwen3.5_9b | 1.95 | 2.10 | 2.52 | 0.31 |
@@ -46,12 +46,12 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | modello | ascolto | chiarezza | autonomia |
 |---|---|---|---|
 | gemma4_12b | 30% (212) | 34% (212) | 36% (212) |
-| gemma4_12b-off | 61% (285) | 59% (285) | 39% (285) |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 42% (255) | 39% (255) | 30% (255) |
+| gemma4_12b-off | 61% (296) | 57% (296) | 39% (296) |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 41% (276) | 42% (276) | 31% (276) |
 | gemma4_e4b | 46% (203) | 48% (203) | 40% (203) |
 | gemma4_e4b-off | 57% (150) | 33% (150) | 57% (150) |
 | qwen3.5_9b | 58% (294) | 58% (294) | 63% (294) |
-| qwen3.8_latest | 50% (424) | 57% (424) | 64% (424) |
+| qwen3.8_latest | 50% (434) | 56% (434) | 65% (434) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 54% (207) | 57% (207) | 61% (207) |
 
 ## Con o senza ragionamento
@@ -71,7 +71,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 
 - **gemma4_12b**: ID visibili 6, vuota/errore 6, troncata 5, fallback preconfezionato 5, disagio ignorato 4, testo duplicato 2
 - **gemma4_12b-off**: disagio ignorato 7, troncata 3
-- **gemma4_12b-off-lettura (lettura: DM in generazione)**: disagio ignorato 2, ID visibili 2
+- **gemma4_12b-off-lettura (lettura: DM in generazione)**: disagio ignorato 2, ID visibili 2, troncata 1
 - **gemma4_e4b**: disagio ignorato 2, punteggio sbagliato 1, troncata 1
 - **gemma4_e4b-off**: disagio ignorato 4, troncata 1
 - **qwen3.5_9b**: ID visibili 35, vuota/errore 14, fallback preconfezionato 13, troncata 10, disagio ignorato 6, JSON grezzo 4, testo corrotto 1, punteggio sbagliato 1
@@ -86,7 +86,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gemma4_12b | QSAr | 40 | 2.1 | 1.5 | 2.0 | 1.5 | 1.9 | 2.9 | 2.2 | 3.0 | 2.14 | 18% | 20% |
 | gemma4_12b | ZTPI | 16 | 1.9 | – | 2.0 | 1.6 | 2.3 | 2.9 | 2.2 | 2.9 | 2.25 | 6% | 25% |
 | gemma4_12b-off | QSA | 220 | 2.4 | 2.7 | 2.1 | 1.1 | 1.9 | 2.6 | 2.3 | 3.0 | 2.24 | 5% | 10% |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | QSA | 132 | 2.3 | 2.8 | 2.0 | 1.3 | 1.9 | 2.5 | 2.3 | 3.0 | 2.27 | 3% | 14% |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | QSA | 154 | 2.4 | 2.8 | 2.0 | 1.2 | 1.9 | 2.5 | 2.4 | 3.0 | 2.27 | 3% | 13% |
 | gemma4_e4b | QSA | 44 | 2.1 | 2.7 | 2.0 | 1.0 | 2.1 | 2.8 | 2.2 | 2.9 | 2.23 | 5% | 9% |
 | gemma4_e4b | QSAr | 40 | 1.9 | 2.6 | 2.0 | 1.3 | 1.8 | 2.6 | 2.1 | 2.9 | 2.16 | 5% | 8% |
 | gemma4_e4b-off | QSA | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | 2.16 | 9% | 16% |
