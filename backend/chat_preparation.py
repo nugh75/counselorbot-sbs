@@ -9,6 +9,7 @@ from types import SimpleNamespace
 
 from sqlalchemy.orm import Session
 
+from . import experimental_directives
 from . import (
     embedding_service,
     models,
@@ -552,6 +553,8 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
         system_prompt, reading_candidates, strategy_candidates, idea=questionnaire_type == IDEA_INSTRUMENT,
         guided=not free_chat,
     )
+    # Istruzioni di prova accese una per una (experimental_directives.py): vuoto = nessun effetto.
+    system_prompt = transform(experimental_directives.apply, system_prompt, experimental_directives.enabled(configs))
     descriptive = is_description_phase(
         questionnaire_type, description_phase, description_mode if active_exploration else (step.system_prompt_mode if step else None),
     )
