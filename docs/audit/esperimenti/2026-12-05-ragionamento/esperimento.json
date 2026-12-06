@@ -3,16 +3,67 @@
  "data": "2026-12-05",
  "titolo": "Ragionamento spento",
  "cosa_cambia": "Lo stesso modello locale risponde senza ragionamento (preset con disable_thinking). Il prompt e il counselor non cambiano.",
+ "scheda": {
+  "problema_breve": "Il ragionamento rallenta i modelli locali e rompe molte risposte.",
+  "problema": "I modelli locali «ragionano» prima di rispondere: scrivono una bozza nascosta e poi la risposta. Su gemma4 12b questa fase costava tempo e spazio: 38 secondi per risposta e il 32% di risposte rotte (codici interni visibili, testo di ripiego del sistema, risposte troncate).",
+  "passi": [
+   "Si usa lo stesso modello locale, con lo stesso counselor e lo stesso prompt.",
+   "Nel preset del modello si accende «disable_thinking»: il modello salta la fase di ragionamento.",
+   "Il modello scrive subito la risposta, con tutto lo spazio a disposizione."
+  ],
+  "invariato": "Counselor, prompt, strumenti, studente simulato e giudice.",
+  "dove": "Un'impostazione del preset nel database, nessuna modifica al codice. Per ora solo nelle chat di prova.",
+  "attese": {
+   "meglio": [
+    "risposte più rapide",
+    "meno risposte rotte o di ripiego"
+   ],
+   "rischi": [
+    "risposte meno meditate: ascolto e chiarezza potrebbero peggiorare"
+   ]
+  },
+  "prima": "ragionamento acceso (com'è oggi)",
+  "dopo": "ragionamento spento",
+  "esempio": {
+   "situazione": "QSA, studente che risponde a monosillabi (persona «brevissimo»), passo «Fattori affettivi».",
+   "prima": {
+    "studente": "non ho punti",
+    "risposta": "Siamo al passaggio su 2. Fattori Affettivi. Possiamo iniziare osservando come vivi questo aspetto nella tua esperienza: c'è un punto o una situazione da cui vorresti partire?"
+   },
+   "dopo": {
+    "studente": "non capisco nulla",
+    "risposta": "Passiamo ora a esplorare i fattori affettivi, che descrivono il «clima emotivo» che si crea intorno ai tuoi studi e come questo influenzi la tua energia. Il fattore Ansietà di base, con un punteggio di 8, è un'Area di crescita…"
+   },
+   "nota": "Con il ragionamento il modello non ha prodotto la risposta e il sistema ha mostrato il suo testo di ripiego, uguale per tutti; senza ragionamento la risposta entra nel merito del profilo. Lo studente simulato reagisce a ciò che ha letto prima, per questo il suo messaggio non è identico."
+  },
+  "decisione": {
+   "stato": "aperta",
+   "testo": "Da approvare: spegnere il ragionamento sul preset di gemma4 12b. Su gemma4 e4b nessun effetto chiaro: dal 2026-12-06 sono in coda blocchi gemelli (stesse situazioni con e senza ragionamento) per avere più dati."
+  }
+ },
  "pr": null,
  "stato": "da approvare: cambio dei preset deciso dall'utente",
  "regola_fissata": "prima",
  "regola_fonte": "griglia-valutazione-conversazioni.md, «Con o senza ragionamento» (2026-12-05)",
  "criteri": [
-  {"tipo": "confronto_min", "valore": 0.45},
-  {"tipo": "bloccanti_non_peggio"}
+  {
+   "tipo": "confronto_min",
+   "valore": 0.45
+  },
+  {
+   "tipo": "bloccanti_non_peggio"
+  }
  ],
  "coppie": [
-  {"etichetta": "gemma4 12b", "prima": "gemma4_12b", "dopo": "gemma4_12b-off"},
-  {"etichetta": "gemma4 e4b", "prima": "gemma4_e4b", "dopo": "gemma4_e4b-off"}
+  {
+   "etichetta": "gemma4 12b",
+   "prima": "gemma4_12b",
+   "dopo": "gemma4_12b-off"
+  },
+  {
+   "etichetta": "gemma4 e4b",
+   "prima": "gemma4_e4b",
+   "dopo": "gemma4_e4b-off"
+  }
  ]
 }

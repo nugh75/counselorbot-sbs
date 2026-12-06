@@ -9,6 +9,10 @@ script measures every pair with the same ruler as the leaderboard (labelled bloc
 coppie.json, decision-model question version), only on the conversations both folders have (same instrument
 and persona), and writes esperimenti/modifiche.json. No model is called.
 
+Each esperimento.json also carries a `scheda`, the plain-words card shown above the numbers: problema_breve,
+problema, passi, invariato, dove, attese {meglio, rischi}, prima, dopo, esempio, decisione. A change whose card
+misses one of SCHEDA_REQUIRED is still measured, but gets `avvisi` and a warning on stderr.
+
 Criteria types:
   bloccanti_max        dopo: share of bot turns with a blocker <= valore
   bloccanti_non_peggio dopo blocked share <= prima blocked share
@@ -34,6 +38,7 @@ EXPERIMENTS = os.path.join(ROOT, "docs/audit/esperimenti")
 JUDGE = "d1"
 DIMS = ("listen", "clarity", "autonomy")
 FEW_CHATS, FEW_PAIRS = 5, 20  # below either, a verdict is shown as «pochi dati»
+SCHEDA_REQUIRED = ("problema_breve", "problema", "passi", "attese", "prima", "dopo")
 
 
 def conversations(folder: str) -> dict[str, tuple[dict, dict]]:
@@ -104,6 +109,12 @@ def check(criterion: dict, before: dict, after: dict, h2h: dict) -> dict:
     return {**criterion, "superato": ok, "valore_misurato": detail}
 
 
+def card_warnings(spec: dict) -> list[str]:
+    """Missing fields of the plain-words card: without them nobody remembers, days later, what was changed."""
+    card = spec.get("scheda") if isinstance(spec.get("scheda"), dict) else {}
+    return [f"scheda senza «{key}»" for key in SCHEDA_REQUIRED if not card.get(key)]
+
+
 def measure(spec: dict, pairs: list) -> dict:
     rows = []
     for pair in spec["coppie"]:
@@ -116,7 +127,10 @@ def measure(spec: dict, pairs: list) -> dict:
         few = len(common) < FEW_CHATS or min(h2h[d]["n"] for d in DIMS) < FEW_PAIRS
         rows.append({**pair, "chat": len(common), "pochi_dati": few, "strumenti": sorted({n.split("-")[0].upper() for n in common}),
                      "valori_prima": b, "valori_dopo": a, "confronto": h2h, "criteri": checks, "superata": verdict})
-    return {**{k: v for k, v in spec.items() if k != "coppie"}, "coppie": rows}
+    warnings = card_warnings(spec)
+    for warning in warnings:
+        print(f"{spec.get('id')}: {warning}", file=sys.stderr)
+    return {**{k: v for k, v in spec.items() if k != "coppie"}, "coppie": rows, "avvisi": warnings}
 
 
 def main() -> int:

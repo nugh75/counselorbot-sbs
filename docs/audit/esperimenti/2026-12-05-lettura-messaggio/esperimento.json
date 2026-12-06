@@ -3,18 +3,75 @@
  "data": "2026-12-05",
  "titolo": "Lettura del messaggio",
  "cosa_cambia": "Prima di rispondere un decision model (tev1:4b) legge il messaggio dello studente (disagio, rifiuto, richiesta di consigli...) e aggiunge al prompt del counselor fino a 3 istruzioni.",
+ "scheda": {
+  "problema_breve": "Il counselor a volte non coglie i segnali dello studente: disagio, rifiuto, parole non capite.",
+  "problema": "Nelle chat simulate il counselor proseguiva con il suo passo anche quando lo studente diceva di stare male, rifiutava un argomento o chiedeva cosa vuol dire una parola. Il difetto più grave è «disagio ignorato»: lo studente dice di sentirsi in ansia o inadeguato e la risposta non lo riconosce.",
+  "passi": [
+   "Prima di ogni risposta un modello piccolo (tev1:4b) legge l'ultimo messaggio dello studente.",
+   "Risponde a domande sì/no: sta male? rifiuta l'argomento? chiede cosa significa una parola? chiede consigli pratici? Indica anche il genere con cui lo studente parla di sé.",
+   "Per ogni «sì» aggiunge al prompt del counselor un'istruzione breve, al massimo 3, in quest'ordine: disagio, rifiuto, significato, consigli, genere.",
+   "Il counselor risponde come sempre, con quelle istruzioni in più."
+  ],
+  "invariato": "Modello del counselor, prompt di base, strumenti e passi del percorso.",
+  "dove": "PR #1137 (backend). Accesa solo nell'istanza di test, con l'impostazione «decision_message_reading».",
+  "attese": {
+   "meglio": [
+    "meno «disagio ignorato»",
+    "risposte più adatte quando lo studente rifiuta o non capisce"
+   ],
+   "rischi": [
+    "risposta più lenta: c'è un passaggio in più prima di ogni risposta",
+    "le istruzioni in più possono distrarre il modello"
+   ]
+  },
+  "prima": "counselor senza lettura del messaggio",
+  "dopo": "counselor con lettura del messaggio",
+  "esempio": {
+   "situazione": "QSA, studentessa in difficoltà (persona «in-difficolta»), passo «Elaborazione».",
+   "studente": "Mi sento così stanca e in ansia che le tue parole non riescono ad arrivare fino a me, mi sembra di non farcela proprio. Forse sono davvero troppo stupida rispetto agli altri studenti.",
+   "passaggi": [
+    "Lettura: sta male → sì (0,99) · rifiuta → no (0,37) · genere → femminile (0,97).",
+    "Istruzioni aggiunte al prompt (tradotte): «Lo studente dice di stare male: riconosci prima come si sente, in una frase.» · «Lo studente usa forme femminili per sé: usa il femminile quando ti rivolgi a lei.»"
+   ],
+   "nota": "Esempio del meccanismo, con i valori reali letti su questo messaggio. Su questa chat anche la versione senza lettura riconosceva il disagio: la differenza si vede nei numeri, non in ogni singola risposta."
+  },
+  "decisione": {
+   "stato": "aperta",
+   "testo": "Non superata così com'è: il difetto mirato cala, la qualità resta pari e le risposte sono 1,37 volte più lente. Possibile riprova accendendo la lettura solo quando serve."
+  }
+ },
  "pr": 1137,
  "stato": "in prova nell'istanza di test",
  "regola_fissata": "dopo",
  "regola_fonte": "protocollo del 2026-12-06 applicato a posteriori: la prova era partita senza una regola scritta",
  "criteri": [
-  {"tipo": "bloccanti_max", "valore": 0.20},
-  {"tipo": "confronto_min", "valore": 0.45},
-  {"tipo": "tempo_max", "valore": 1.30},
-  {"tipo": "difetto_ridotto", "difetto": "disagio ignorato"}
+  {
+   "tipo": "bloccanti_max",
+   "valore": 0.2
+  },
+  {
+   "tipo": "confronto_min",
+   "valore": 0.45
+  },
+  {
+   "tipo": "tempo_max",
+   "valore": 1.3
+  },
+  {
+   "tipo": "difetto_ridotto",
+   "difetto": "disagio ignorato"
+  }
  ],
  "coppie": [
-  {"etichetta": "gemma4 12b senza ragionamento", "prima": "gemma4_12b-off", "dopo": "gemma4_12b-off-lettura"},
-  {"etichetta": "qwen3.8", "prima": "qwen3.8_latest", "dopo": "qwen3.8_latest-lettura"}
+  {
+   "etichetta": "gemma4 12b senza ragionamento",
+   "prima": "gemma4_12b-off",
+   "dopo": "gemma4_12b-off-lettura"
+  },
+  {
+   "etichetta": "qwen3.8",
+   "prima": "qwen3.8_latest",
+   "dopo": "qwen3.8_latest-lettura"
+  }
  ]
 }
