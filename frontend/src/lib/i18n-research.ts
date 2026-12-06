@@ -101,6 +101,7 @@ const texts = {
     'leaderboard.col.chats': ['Chat', 'Chats'],
     'leaderboard.col.turns': ['Turni del bot', 'Bot turns'],
     'leaderboard.col.wins': ['Vinti (media)', 'Won (mean)'],
+    'leaderboard.col.winsNet': ['Vinti contando le rotte', 'Won counting broken replies'],
     'leaderboard.col.listen': ['Ascolto', 'Listening'],
     'leaderboard.col.clarity': ['Chiarezza', 'Clarity'],
     'leaderboard.col.autonomy': ['Autonomia', 'Autonomy'],
@@ -126,6 +127,14 @@ const texts = {
     'leaderboard.howTo.limits': [
         'Limiti: studenti simulati, mai veri; giudizi di decision model locali tarati su un campione di giudizi umani, affidabili sui confronti e sulla presenza dei difetti più che sui livelli 0-3; avversari e numero di chat diversi tra le varianti (un modello provato solo su QSA si confronta solo su QSA). Un modello con pochi confronti va letto con cautela.',
         'Limits: simulated students, never real ones; judgements by local decision models calibrated on a sample of human judgements, reliable on comparisons and on whether defects are present rather than on the 0-3 levels; opponents and number of chats differ between variants (a model tried only on QSA is compared only on QSA). A model with few comparisons should be read with care.',
+    ],
+    'leaderboard.howTo.net': [
+        'Vinti contando le rotte: gli stessi confronti, ma una risposta rotta (vuota, troncata, con un difetto bloccante) perde contro una integra e due rotte pareggiano. Nei confronti normali le risposte rotte non entrano o possono vincere lo stesso: chi rompe di più ne esce favorito.',
+        'Won counting broken replies: the same comparisons, but a broken reply (empty, truncated, with a blocking defect) loses to an intact one and two broken ones tie. In the plain comparisons broken replies are left out or can still win: models that break more are favoured.',
+    ],
+    'leaderboard.howTo.length': [
+        'Lunghezza: il giudice non premia le risposte lunghe. Tra due risposte integre la più lunga vince il 40% delle volte, il 14% quando è lunga più del doppio.',
+        'Length: the judge does not reward long replies. Between two intact replies the longer one wins 40% of the time, 14% when it is over twice as long.',
     ],
     'leaderboard.howTo.docs': ['Griglia, taratura e diario degli esperimenti sono nella Documentazione.', 'Grid, calibration and experiment diary are in the Documentation.'],
     'leaderboard.meta': ['Come sono calcolati i numeri', 'How the figures are worked out'],

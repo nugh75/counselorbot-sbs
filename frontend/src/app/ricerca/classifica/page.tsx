@@ -254,6 +254,7 @@ function LeaderboardTable({ rows, text }: { rows: LeaderboardRow[]; text: Text }
     const columns: { key: ResearchTextKey; cell: (row: LeaderboardRow) => React.ReactNode }[] = [
         { key: 'leaderboard.col.channel', cell: (row) => text(`leaderboard.channel.${row.canale ?? 'unknown'}` as ResearchTextKey) },
         { key: 'leaderboard.col.wins', cell: (row) => <strong>{percent(row.vince_media, 1)}</strong> },
+        { key: 'leaderboard.col.winsNet', cell: (row) => percent(row.vince_netto, 1) },
         { key: 'leaderboard.col.listen', cell: (row) => percent(row.vince_ascolto) },
         { key: 'leaderboard.col.clarity', cell: (row) => percent(row.vince_chiarezza) },
         { key: 'leaderboard.col.autonomy', cell: (row) => percent(row.vince_autonomia) },
@@ -301,6 +302,8 @@ function HowToRead({ data, text }: { data: Leaderboard; text: Text }) {
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-body">
                 <li>{text('leaderboard.howTo.wins')}</li>
                 <li>{text('leaderboard.howTo.blocked', { limit: LIMIT })}</li>
+                <li>{text('leaderboard.howTo.net')}</li>
+                <li>{text('leaderboard.howTo.length')}</li>
                 <li>{text('leaderboard.howTo.limits')}</li>
                 <li>
                     <Link href="/ricerca/documentazione" className="font-semibold text-link underline underline-offset-2 hover:text-ink">

@@ -10,6 +10,7 @@ export interface LeaderboardRow {
     chat?: number | null;
     turni_bot?: number | null;
     vince_media?: number | null;
+    vince_netto?: number | null;
     vince_ascolto?: number | null;
     vince_chiarezza?: number | null;
     vince_autonomia?: number | null;
