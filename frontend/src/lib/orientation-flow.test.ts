@@ -22,6 +22,7 @@ test('the return destination stays inside the app and outside the tool', () => {
 test('required orientation does not interrupt recovery links', () => {
     assert.equal(orientationGateBypass('/', '?frozen=session-1'), true);
     assert.equal(orientationGateBypass('/', '?resume=1'), true);
+    assert.equal(orientationGateBypass('/ricerca/classifica'), true);
     assert.equal(orientationGateBypass('/', '?session_id=session-2&instrument=QSA'), true);
     assert.equal(orientationGateBypass('/', '?start=QSA'), false);
     assert.equal(orientationGateBypass('/filo'), true);
