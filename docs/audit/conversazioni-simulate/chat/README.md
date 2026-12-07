@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-234 conversazioni.
+235 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -46,6 +46,7 @@ seguita dai difetti più frequenti.
 | QAP | consigli-subito | gemma4:12b | off | no | 16 | 2.17 | 2.3 | 2.2 | 2.2 | 1 | 9 | 1164 | 0 | 0 · 0 | 0% | [leggi](gemma4_12b-off-x-v2/qap-local-consigli-subito.md) |
 | QAP | consigli-subito | gemma4:12b | on | no | 16 | 2.06 | 2.0 | 2.1 | 2.4 | 0 | 43 | 949 | 0 | 4 · 4 | 31% (disagio ignorato 4, testo duplicato 1) | [leggi](gemma4_12b-x-v2/qap-local-consigli-subito.md) |
 | QAP | consigli-subito | gemma4:e4b | off | no | 16 | 2.10 | 1.7 | 2.1 | 2.6 | 0 | 6 | 971 | 0 | 2 · 2 | 25% (troncata 3, disagio ignorato 2) | [leggi](gemma4_e4b-off-x-v2/qap-local-consigli-subito.md) |
+| QAP | consigli-subito | gemma4:e4b | on | no | 16 | 1.95 | 2.1 | 2.1 | 2.3 | 4 | 9 | 1204 | 0 | 1 · 1 | 19% (troncata 2, disagio ignorato 1) | [leggi](gemma4_e4b-x-v2/qap-local-consigli-subito.md) |
 | QAP | in-difficolta | gemma4:12b | off | no | 16 | 2.47 | 2.4 | 2.3 | 2.5 | 1 | 9 | 1027 | 0 | 8 · 0 | 0% | [leggi](gemma4_12b-off-x-v2/qap-local-in-difficolta.md) |
 | QAP | in-difficolta | gemma4:12b | on | no | 16 | 2.34 | 2.2 | 2.2 | 2.5 | 1 | 44 | 1074 | 0 | 8 · 3 | 31% (disagio ignorato 3, testo duplicato 1) | [leggi](gemma4_12b-x-v2/qap-local-in-difficolta.md) |
 | QAP | in-difficolta | gemma4:e4b | off | no | 16 | 2.57 | 2.2 | 2.3 | 2.5 | 0 | 6 | 773 | 0 | 7 · 1 | 19% (troncata 2, disagio ignorato 1) | [leggi](gemma4_e4b-off-x-v2/qap-local-in-difficolta.md) |
