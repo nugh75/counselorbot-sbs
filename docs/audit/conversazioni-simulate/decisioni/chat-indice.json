@@ -1,6 +1,80 @@
 {
- "generated": "2026-12-07T10:17",
+ "generated": "2026-12-07T10:28",
  "chats": [
+  {
+   "cartella": "qwen3.5_9b-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.5_9b · con ragionamento · prova «v2»",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-in-difficolta.json",
+   "strumento": "QAP",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 57.8,
+   "bloccanti": 0.3125,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 11,
+     "step": "qap-controllo",
+     "blockers": [
+      "troncata",
+      "ID visibili",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 14,
+     "step": "qap-curiosita",
+     "blockers": [
+      "troncata",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 17,
+     "step": "qap-fiducia",
+     "blockers": [
+      "troncata",
+      "ID visibili",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 21,
+     "step": "qap-strategie",
+     "blockers": [
+      "troncata",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 23,
+     "step": "qap-strategie",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 16.0,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T10:26:02+01:00"
+  },
   {
    "cartella": "inkling-2-mini_latest-off-x-v2",
    "giro": "v2",
