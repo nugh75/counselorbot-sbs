@@ -1,6 +1,29 @@
 {
- "generated": "2026-12-07T12:27",
+ "generated": "2026-12-07T12:42",
  "chats": [
+  {
+   "cartella": "inkling-2-mini_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · senza ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 78.3,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 21.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T12:41:37+01:00"
+  },
   {
    "cartella": "inkling-2-mini_latest-x-v2",
    "giro": "v2",
