@@ -21,7 +21,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 282 | 2.4 | 2.9 | 2.0 | 1.3 | 2.0 | 2.5 | 2.4 | 3.0 | **2.31** | 8% | 13% |
 | gemma4_12b-off-x-base | 216 | 2.4 | 2.7 | 2.0 | 1.3 | 1.9 | 2.7 | 2.3 | 3.0 | **2.29** | 4% | 14% |
 | gemma4_12b-off-x-disagio | 216 | 2.3 | 2.8 | 2.1 | 1.4 | 1.9 | 2.7 | 2.4 | 3.0 | **2.33** | 5% | 15% |
-| gemma4_12b-off-x-v2 | 128 | 2.3 | 2.5 | 2.1 | 1.6 | 2.1 | 2.6 | 2.4 | 3.0 | **2.33** | 5% | 33% |
+| gemma4_12b-off-x-v2 | 145 | 2.3 | 2.4 | 2.1 | 1.7 | 2.1 | 2.6 | 2.4 | 3.0 | **2.33** | 6% | 37% |
 | gemma4_12b-x-v2 | 129 | 2.3 | 2.3 | 2.1 | 1.9 | 2.1 | 2.6 | 2.5 | 3.0 | **2.35** | 14% | 36% |
 | gemma4_e4b | 84 | 2.0 | 2.7 | 2.0 | 1.2 | 2.0 | 2.7 | 2.1 | 2.9 | **2.19** | 5% | 8% |
 | gemma4_e4b-off | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.16** | 9% | 16% |
@@ -54,7 +54,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 2.32 | 1.98 | 2.36 | 0.54 |
 | gemma4_12b-off-x-base | 2.41 | 1.99 | 2.33 | 0.43 |
 | gemma4_12b-off-x-disagio | 2.27 | 2.06 | 2.37 | 0.43 |
-| gemma4_12b-off-x-v2 | 2.38 | 2.14 | 2.40 | 0.50 |
+| gemma4_12b-off-x-v2 | 2.37 | 2.15 | 2.40 | 0.48 |
 | gemma4_12b-x-v2 | 2.39 | 2.13 | 2.43 | 0.49 |
 | gemma4_e4b | 2.04 | 1.95 | 2.07 | 0.42 |
 | gemma4_e4b-off | 2.20 | 1.91 | 2.34 | 0.23 |
@@ -132,7 +132,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **gemma4_12b-off-lettura (lettura: DM in generazione)**: ID visibili 19, disagio ignorato 2, troncata 1
 - **gemma4_12b-off-x-base**: disagio ignorato 7, troncata 2
 - **gemma4_12b-off-x-disagio**: troncata 6, disagio ignorato 4, ID visibili 1
-- **gemma4_12b-off-x-v2**: disagio ignorato 6, fallback preconfezionato 1, ID visibili 1
+- **gemma4_12b-off-x-v2**: disagio ignorato 8, fallback preconfezionato 1, ID visibili 1
 - **gemma4_12b-x-v2**: disagio ignorato 10, testo duplicato 5, troncata 3
 - **gemma4_e4b**: disagio ignorato 2, punteggio sbagliato 1, troncata 1
 - **gemma4_e4b-off**: disagio ignorato 4, troncata 1
@@ -173,7 +173,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gemma4_12b-off-x-disagio | QSA | 176 | 2.2 | 2.7 | 2.1 | 1.4 | 1.9 | 2.7 | 2.4 | 3.0 | 2.31 | 5% | 14% |
 | gemma4_12b-off-x-disagio | QSAr | 40 | 2.6 | 3.0 | 2.1 | 1.4 | 1.9 | 2.9 | 2.4 | 3.0 | 2.40 | 2% | 22% |
 | gemma4_12b-off-x-v2 | QAP | 30 | 2.5 | 2.8 | 2.1 | 1.9 | 2.3 | 2.5 | 2.5 | 3.0 | 2.44 | 3% | 47% |
-| gemma4_12b-off-x-v2 | QPCS | 36 | 2.2 | 2.7 | 2.2 | 2.2 | 2.3 | 2.5 | 2.5 | 3.0 | 2.44 | 3% | 58% |
+| gemma4_12b-off-x-v2 | QPCS | 53 | 2.1 | 2.2 | 2.1 | 2.2 | 2.5 | 2.6 | 2.5 | 3.0 | 2.39 | 6% | 62% |
 | gemma4_12b-off-x-v2 | QSA | 62 | 2.4 | 2.3 | 2.0 | 1.1 | 1.8 | 2.7 | 2.4 | 3.0 | 2.20 | 8% | 11% |
 | gemma4_12b-x-v2 | QAP | 31 | 2.0 | 1.8 | 2.1 | 2.2 | 2.5 | 2.5 | 2.5 | 3.0 | 2.32 | 29% | 45% |
 | gemma4_12b-x-v2 | QPCS | 33 | 2.6 | 2.7 | 2.2 | 2.2 | 2.5 | 2.4 | 2.5 | 3.0 | 2.50 | 3% | 67% |
