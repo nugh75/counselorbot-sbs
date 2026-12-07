@@ -1,6 +1,29 @@
 {
- "generated": "2026-12-07T19:41",
+ "generated": "2026-12-07T20:01",
  "chats": [
+  {
+   "cartella": "gemma4_12b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · con ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-consigli-subito.json",
+   "strumento": "QPCS",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 17,
+   "assoluto": 80.8,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 39.5,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T19:58:46+01:00"
+  },
   {
    "cartella": "gemma4_12b-off-x-v2",
    "giro": "v2",
