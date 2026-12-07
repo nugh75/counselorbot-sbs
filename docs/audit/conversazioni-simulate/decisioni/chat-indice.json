@@ -1,6 +1,48 @@
 {
- "generated": "2026-12-07T11:54",
+ "generated": "2026-12-07T12:07",
  "chats": [
+  {
+   "cartella": "qwen3.8_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 70.1,
+   "bloccanti": 0.0909,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 8.9,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T12:04:33+01:00"
+  },
   {
    "cartella": "qwen3.8_latest-x-v2",
    "giro": "v2",
