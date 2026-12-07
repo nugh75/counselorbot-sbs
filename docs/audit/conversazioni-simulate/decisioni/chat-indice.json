@@ -1,6 +1,98 @@
 {
- "generated": "2026-12-07T17:41",
+ "generated": "2026-12-07T17:52",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-consigli-subito.json",
+   "strumento": "QSA",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 46.5,
+   "bloccanti": 0.381,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "troncata",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 27,
+     "step": "sl-synthesis",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 4.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T17:49:08+01:00"
+  },
   {
    "cartella": "gemma4_12b-x-v2",
    "giro": "v2",
