@@ -1,6 +1,57 @@
 {
- "generated": "2026-12-07T18:53",
+ "generated": "2026-12-07T19:05",
  "chats": [
+  {
+   "cartella": "inkling-2-mini_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · senza ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-consigli-subito.json",
+   "strumento": "QSA",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 64.1,
+   "bloccanti": 0.15,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "punteggio sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 18.9,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T19:04:34+01:00"
+  },
   {
    "cartella": "inkling-2-mini_latest-x-v2",
    "giro": "v2",
