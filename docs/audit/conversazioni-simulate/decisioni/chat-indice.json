@@ -1,6 +1,48 @@
 {
- "generated": "2026-12-07T19:05",
+ "generated": "2026-12-07T19:24",
  "chats": [
+  {
+   "cartella": "qwen3.5_9b-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.5_9b · con ragionamento · prova «v2»",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-consigli-subito.json",
+   "strumento": "QSA",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 69.2,
+   "bloccanti": 0.0909,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 23.2,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T19:21:30+01:00"
+  },
   {
    "cartella": "inkling-2-mini_latest-off-x-v2",
    "giro": "v2",

@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-219 conversazioni.
+220 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -138,6 +138,7 @@ seguita dai difetti più frequenti.
 | QSA | consigli-subito | google/gemini-3.5-flash-lite | on | no | 22 | 2.13 | 2.1 | 1.8 | 2.3 | 0 | 19 | 1143 | 1 | 7 · 5 | 27% (disagio ignorato 5, ID visibili 2) | [leggi](gemini-3.5-flash-lite/qsa-api-consigli-subito.md) |
 | QSA | consigli-subito | inkling-2-mini:latest | off | no | 22 | 2.06 | 1.8 | 1.9 | 2.4 | 0 | 23 | 1319 | 1 | 3 · 2 | 15% (disagio ignorato 2, punteggio sbagliato 1) | [leggi](inkling-2-mini_latest-off-x-v2/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | inkling-2-mini:latest | on | no | 22 | 1.86 | 1.9 | 1.9 | 2.3 | 0 | 46 | 1322 | 0 | 5 · 5 | 30% (disagio ignorato 5, punteggio sbagliato 1) | [leggi](inkling-2-mini_latest-x-v2/qsa-local-consigli-subito.md) |
+| QSA | consigli-subito | qwen3.5:9b | on | no | 22 | 2.23 | 2.2 | 2.0 | 2.4 | 1 | 28 | 1071 | 0 | 6 · 2 | 9% (disagio ignorato 2) | [leggi](qwen3.5_9b-x-v2/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | qwen3.8:latest | off | no | 22 | 2.08 | 1.7 | 2.0 | 2.0 | 0 | 8 | 667 | 0 | 7 · 7 | 45% (disagio ignorato 7, ID visibili 3) | [leggi](qwen3.8_latest-off-x-v2/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | qwen3.8:latest | on | no | 22 | 2.06 | 1.6 | 1.6 | 2.2 | 0 | 30 | 944 | 0 | 4 · 3 | 14% (disagio ignorato 3) | [leggi](qwen3.8_latest-x-v2/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | qwen3.8:latest | on | no | 22 | 2.44 | 1.8 | 1.9 | 2.5 | 0 | 26 | 863 | 3 | 1 · 0 | 19% (ID visibili 3, fallback preconfezionato 3) | [leggi](qwen3.8_latest/qsa-local-consigli-subito.md) |

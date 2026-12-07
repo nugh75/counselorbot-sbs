@@ -31,7 +31,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | inkling-2-mini_latest-off-x-v2 | 129 | 2.2 | 2.8 | 2.0 | 1.6 | 2.2 | 2.9 | 2.7 | 2.9 | **2.41** | 7% | 35% |
 | inkling-2-mini_latest-x-v2 | 128 | 2.1 | 2.5 | 2.0 | 1.6 | 2.1 | 2.9 | 2.6 | 2.9 | **2.35** | 10% | 34% |
 | qwen3.5_9b | 274 | 1.9 | 2.5 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.35** | 22% | 29% |
-| qwen3.5_9b-x-v2 | 112 | 2.2 | 2.1 | 2.1 | 1.9 | 2.1 | 2.7 | 2.6 | 3.0 | **2.34** | 12% | 37% |
+| qwen3.5_9b-x-v2 | 134 | 2.2 | 2.1 | 2.1 | 1.9 | 2.0 | 2.7 | 2.6 | 3.0 | **2.32** | 12% | 35% |
 | qwen3.8_latest | 475 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.38** | 27% | 26% |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | **2.32** | 30% | 30% |
 | qwen3.8_latest-off-x-v2 | 134 | 2.2 | 2.2 | 2.1 | 2.4 | 2.3 | 2.8 | 2.4 | 3.0 | **2.42** | 11% | 56% |
@@ -64,7 +64,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | inkling-2-mini_latest-off-x-v2 | 2.30 | 2.06 | 2.55 | 0.23 |
 | inkling-2-mini_latest-x-v2 | 2.24 | 2.08 | 2.51 | 0.24 |
 | qwen3.5_9b | 1.95 | 2.10 | 2.52 | 0.31 |
-| qwen3.5_9b-x-v2 | 2.33 | 2.14 | 2.54 | 0.37 |
+| qwen3.5_9b-x-v2 | 2.31 | 2.12 | 2.52 | 0.38 |
 | qwen3.8_latest | 2.05 | 1.98 | 2.52 | 0.27 |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 2.13 | 1.92 | 2.45 | 0.23 |
 | qwen3.8_latest-off-x-v2 | 2.31 | 2.08 | 2.38 | 0.28 |
@@ -81,29 +81,29 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 
 | modello | ascolto | chiarezza | autonomia |
 |---|---|---|---|
-| deepseek-v4.1-flash | 41% (864) | 45% (864) | 58% (864) |
-| gemini-3.5-flash-lite | 26% (589) | 19% (589) | 35% (589) |
+| deepseek-v4.1-flash | 40% (874) | 45% (874) | 58% (874) |
+| gemini-3.5-flash-lite | 26% (600) | 19% (600) | 35% (600) |
 | gemini-3.8-flash | 17% (199) | 9% (199) | 30% (199) |
-| gemma4_12b | 36% (1170) | 40% (1170) | 39% (1170) |
-| gemma4_12b-off | 57% (1350) | 57% (1350) | 39% (1350) |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 51% (1193) | 48% (1193) | 40% (1193) |
-| gemma4_12b-off-x-base | 56% (1063) | 53% (1063) | 40% (1063) |
-| gemma4_12b-off-x-disagio | 58% (1063) | 69% (1063) | 51% (1063) |
-| gemma4_12b-off-x-v2 | 47% (877) | 48% (877) | 39% (877) |
-| gemma4_12b-x-v2 | 36% (844) | 45% (844) | 39% (844) |
+| gemma4_12b | 36% (1180) | 40% (1180) | 38% (1180) |
+| gemma4_12b-off | 57% (1361) | 57% (1361) | 38% (1361) |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 50% (1204) | 47% (1204) | 39% (1204) |
+| gemma4_12b-off-x-base | 56% (1074) | 52% (1074) | 40% (1074) |
+| gemma4_12b-off-x-disagio | 57% (1074) | 69% (1074) | 50% (1074) |
+| gemma4_12b-off-x-v2 | 46% (888) | 48% (888) | 38% (888) |
+| gemma4_12b-x-v2 | 36% (853) | 45% (853) | 39% (853) |
 | gemma4_e4b | 50% (483) | 48% (483) | 44% (483) |
 | gemma4_e4b-off | 63% (383) | 38% (383) | 56% (383) |
-| gemma4_e4b-off-x-v2 | 47% (876) | 48% (876) | 61% (876) |
-| gemma4_e4b-x-v2 | 53% (910) | 38% (910) | 45% (910) |
+| gemma4_e4b-off-x-v2 | 47% (886) | 48% (886) | 60% (886) |
+| gemma4_e4b-x-v2 | 52% (921) | 38% (921) | 44% (921) |
 | gpt-6-luna | 29% (263) | 27% (263) | 51% (263) |
-| inkling-2-mini_latest-off-x-v2 | 58% (877) | 45% (877) | 70% (877) |
-| inkling-2-mini_latest-x-v2 | 63% (882) | 55% (882) | 70% (882) |
+| inkling-2-mini_latest-off-x-v2 | 58% (887) | 45% (887) | 71% (887) |
+| inkling-2-mini_latest-x-v2 | 63% (892) | 54% (892) | 70% (892) |
 | qwen3.5_9b | 67% (747) | 63% (747) | 66% (747) |
-| qwen3.5_9b-x-v2 | 44% (743) | 53% (743) | 53% (743) |
-| qwen3.8_latest | 58% (1488) | 65% (1488) | 67% (1488) |
-| qwen3.8_latest-lettura (lettura: DM in generazione) | 55% (603) | 63% (603) | 61% (603) |
-| qwen3.8_latest-off-x-v2 | 29% (910) | 38% (910) | 34% (910) |
-| qwen3.8_latest-x-v2 | 63% (910) | 63% (910) | 57% (910) |
+| qwen3.5_9b-x-v2 | 50% (921) | 56% (921) | 58% (921) |
+| qwen3.8_latest | 58% (1498) | 65% (1498) | 67% (1498) |
+| qwen3.8_latest-lettura (lettura: DM in generazione) | 55% (613) | 63% (613) | 61% (613) |
+| qwen3.8_latest-off-x-v2 | 29% (921) | 38% (921) | 34% (921) |
+| qwen3.8_latest-x-v2 | 63% (921) | 63% (921) | 57% (921) |
 | qwen4_latest | 27% (452) | 39% (452) | 53% (452) |
 | qwen4_latest-off | 61% (426) | 58% (426) | 49% (426) |
 | qwen4_latest-off-x-v2 | 58% (743) | 51% (743) | 46% (743) |
@@ -142,7 +142,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **inkling-2-mini_latest-off-x-v2**: punteggio sbagliato 5, disagio ignorato 3, troncata 1
 - **inkling-2-mini_latest-x-v2**: disagio ignorato 8, ID visibili 3, punteggio sbagliato 2
 - **qwen3.5_9b**: ID visibili 35, fallback preconfezionato 13, troncata 10, disagio ignorato 6, JSON grezzo 4, testo corrotto 1, punteggio sbagliato 1
-- **qwen3.5_9b-x-v2**: disagio ignorato 11, ID visibili 5, troncata 4, fallback preconfezionato 2, JSON grezzo 1
+- **qwen3.5_9b-x-v2**: disagio ignorato 13, ID visibili 5, troncata 4, fallback preconfezionato 2, JSON grezzo 1
 - **qwen3.8_latest**: ID visibili 89, fallback preconfezionato 60, troncata 13, disagio ignorato 13, punteggio sbagliato 1
 - **qwen3.8_latest-lettura (lettura: DM in generazione)**: fallback preconfezionato 15, ID visibili 10, disagio ignorato 5, troncata 4
 - **qwen3.8_latest-off-x-v2**: disagio ignorato 12, ID visibili 3
@@ -206,7 +206,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | qwen3.5_9b | ZTPI | 31 | 1.9 | 1.0 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | 2.19 | 13% | 32% |
 | qwen3.5_9b-x-v2 | QAP | 32 | 2.2 | 2.1 | 2.2 | 1.9 | 2.3 | 2.7 | 2.8 | 3.0 | 2.40 | 19% | 44% |
 | qwen3.5_9b-x-v2 | QPCS | 36 | 2.1 | 2.2 | 2.1 | 2.0 | 2.1 | 2.6 | 2.5 | 3.0 | 2.34 | 8% | 36% |
-| qwen3.5_9b-x-v2 | QSA | 44 | 2.3 | 2.1 | 2.1 | 1.8 | 1.9 | 2.9 | 2.5 | 3.0 | 2.31 | 11% | 32% |
+| qwen3.5_9b-x-v2 | QSA | 66 | 2.2 | 2.0 | 2.0 | 1.8 | 1.8 | 2.8 | 2.5 | 3.0 | 2.28 | 11% | 30% |
 | qwen3.8_latest | FILO | 8 | 2.3 | – | 2.0 | 1.8 | – | 3.0 | 2.4 | 2.8 | 2.37 | 12% | 38% |
 | qwen3.8_latest | LIBERA | 6 | 2.2 | – | 2.0 | 1.7 | – | 2.7 | 2.2 | 3.0 | 2.28 | 0% | 50% |
 | qwen3.8_latest | QAP | 31 | 2.1 | – | 2.1 | 1.9 | 2.1 | 2.8 | 2.8 | 3.0 | 2.40 | 13% | 35% |
