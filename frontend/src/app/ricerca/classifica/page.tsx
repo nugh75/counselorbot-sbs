@@ -11,12 +11,18 @@ import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import {
     ABSOLUTE_DOMAIN,
+    ALL_GIRI,
     FEW_CHATS,
     FEW_PAIRS,
     UNRELIABLE_SHARE,
     WIDE_INTERVAL,
     absoluteRows,
+    bestAbsolute,
+    defaultGiro,
     filterRows,
+    giroProgress,
+    giroRows,
+    settingMatrix,
     headline,
     instrumentNames,
     isReliable,
@@ -26,8 +32,10 @@ import {
     shortName,
     sortRows,
     type ChannelFilter,
+    type Giro,
     type Leaderboard,
     type LeaderboardRow,
+    type Setting,
 } from '@/lib/research-leaderboard';
 import { cn } from '@/lib/utils';
 import { valueColor } from '@/lib/value-scale';
@@ -61,6 +69,7 @@ export default function ResearchLeaderboardPage() {
     const [data, setData] = useState<Leaderboard | null>(null);
     const [channel, setChannel] = useState<ChannelFilter>('all');
     const [instrument, setInstrument] = useState<string>('all');
+    const [giro, setGiro] = useState<string | null>(null);
 
     const fetchLeaderboard = useCallback(async () => {
         setLoad('loading');
@@ -82,7 +91,10 @@ export default function ResearchLeaderboardPage() {
 
     const instruments = useMemo(() => instrumentNames(data), [data]);
     const source = instrument === 'all' ? data?.rows : data?.instruments?.[instrument];
-    const rows = useMemo(() => sortRows(filterRows(source ?? [], channel)), [source, channel]);
+    // Giro scelto; all'apertura il più recente con chat (v2 dopo le correzioni delle risposte rotte).
+    const shownGiro = giro ?? defaultGiro(data);
+    const giroInfo = data?.giri?.find((item) => item.id === shownGiro);
+    const rows = useMemo(() => sortRows(filterRows(giroRows(source ?? [], shownGiro), channel)), [source, channel, shownGiro]);
     const pickInstrument = useCallback((name: string) => {
         setInstrument(name);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -106,30 +118,45 @@ export default function ResearchLeaderboardPage() {
                 {load === 'ready' && data?.available && (
                     <>
                         <div className="flex flex-wrap items-center gap-3">
+                            {(data.giri?.length ?? 0) > 0 && <GiroSwitch giro={shownGiro} giri={data.giri ?? []} onChange={setGiro} text={text} />}
                             <ChannelSwitch channel={channel} onChange={setChannel} text={text} />
                             {instruments.length > 0 && (
                                 <InstrumentSwitch instrument={instrument} names={instruments} onChange={setInstrument} text={text} />
                             )}
                         </div>
+                        {giroInfo && <GiroSummary giro={giroInfo} text={text} />}
                         {instrument !== 'all' && <Callout>{text('leaderboard.instrument.only', { name: instrument })}</Callout>}
+                        {giroInfo && <ModelSettingMatrix rows={rows} giro={instrument === 'all' && channel !== 'api' ? giroInfo : undefined} text={text} />}
                         {rows.length === 0 ? (
-                            <Callout>{text('leaderboard.noRows')}</Callout>
+                            !giroInfo && <Callout>{text('leaderboard.noRows')}</Callout>
                         ) : (
                             <>
-                                <Headline rows={rows} text={text} />
-                                <AbsoluteRanking rows={rows} text={text} />
-                                {instrument === 'all' && instruments.length > 0 && data.instruments && (
-                                    <InstrumentChart rows={rows} instruments={instruments} byInstrument={data.instruments} onPick={pickInstrument} text={text} />
-                                )}
+                                {!giroInfo && <ModelSettingMatrix rows={rows} text={text} />}
+                                <GiroHeadline rows={rows} text={text} />
                                 <div className="grid gap-4 xl:grid-cols-2">
-                                    <QualityReliability rows={rows} text={text} />
-                                    <WinsChart rows={rows} text={text} />
-                                    <DimensionsChart rows={rows} text={text} />
-                                    <SpeedQuality rows={rows} text={text} />
+                                    <SeverityTable rows={rows} text={text} />
+                                    <SpeedAbsolute rows={rows} text={text} />
                                 </div>
-                                <GridChart rows={rows} text={text} />
-                                <CostTable rows={rows} lang={lang} text={text} />
-                                <LeaderboardTable rows={rows} text={text} />
+                                <details className="group rounded-card border border-line bg-surface p-4 shadow-card">
+                                    <summary className="cursor-pointer text-base font-semibold text-ink">{text('leaderboard.details')}</summary>
+                                    <p className="mt-1 text-sm text-ink-muted">{text('leaderboard.details.note')}</p>
+                                    <div className="mt-4 space-y-6">
+                                        <Headline rows={rows} text={text} />
+                                        <AbsoluteRanking rows={rows} text={text} />
+                                        {instrument === 'all' && instruments.length > 0 && data.instruments && (
+                                            <InstrumentChart rows={rows} instruments={instruments} byInstrument={data.instruments} onPick={pickInstrument} text={text} />
+                                        )}
+                                        <div className="grid gap-4 xl:grid-cols-2">
+                                            <QualityReliability rows={rows} text={text} />
+                                            <WinsChart rows={rows} text={text} />
+                                            <DimensionsChart rows={rows} text={text} />
+                                            <SpeedQuality rows={rows} text={text} />
+                                        </div>
+                                        <GridChart rows={rows} text={text} />
+                                        <CostTable rows={rows} lang={lang} text={text} />
+                                        <LeaderboardTable rows={rows} text={text} />
+                                    </div>
+                                </details>
                             </>
                         )}
                         <HowToRead data={data} text={text} />
@@ -137,6 +164,205 @@ export default function ResearchLeaderboardPage() {
                 )}
             </section>
         </div>
+    );
+}
+
+function GiroSwitch({ giro, giri, onChange, text }: { giro: string; giri: Giro[]; onChange: (value: string) => void; text: Text }) {
+    const options = [...giri.map((item) => ({ id: item.id, label: item.titolo })), { id: ALL_GIRI, label: text('leaderboard.giro.all') }];
+    return (
+        <div role="group" aria-label={text('leaderboard.giro')} className="inline-flex flex-wrap rounded-control border border-line bg-surface p-1">
+            {options.map((option) => (
+                <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={giro === option.id}
+                    onClick={() => onChange(option.id)}
+                    className={cn(
+                        'min-h-8 rounded-control px-4 text-sm',
+                        giro === option.id ? 'bg-brand text-ink-on-brand' : 'text-ink-body hover:bg-surface-sunken',
+                    )}
+                >
+                    {option.label}
+                </button>
+            ))}
+        </div>
+    );
+}
+
+// Testa del giro: cosa cambia rispetto al precedente e quante chat sono già fatte.
+function GiroSummary({ giro, text }: { giro: Giro; text: Text }) {
+    const { done, planned } = giroProgress(giro);
+    const share = planned ? Math.round((done / planned) * 100) : 0;
+    return (
+        <Card title={giro.data ? `${giro.titolo} · ${giro.data}` : giro.titolo}>
+            {giro.descrizione && <p className="text-sm text-ink-body">{giro.descrizione}</p>}
+            {planned > 0 && (
+                <div className="flex items-center gap-3 text-sm">
+                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-surface-sunken" role="progressbar" aria-label={text('leaderboard.giro.progress')}
+                        aria-valuemin={0} aria-valuemax={planned} aria-valuenow={done}>
+                        <div className="h-full rounded-full bg-brand" style={{ width: `${share}%` }} />
+                    </div>
+                    <span className="shrink-0 tabular-nums text-ink-body">{text('leaderboard.giro.done', { done, planned })}</span>
+                </div>
+            )}
+        </Card>
+    );
+}
+
+// Frase in testa al giro: la variante migliore per punteggio assoluto, tra quelle affidabili con abbastanza chat.
+function GiroHeadline({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
+    const best = bestAbsolute(rows);
+    return (
+        <Callout variant={best ? 'success' : 'warning'}>
+            <p>{best
+                ? text('leaderboard.giro.best', { name: best.variante, score: (best.assoluto ?? 0).toFixed(1), grave: percent(best.rotte_grave, 1), blocked: percent(best.bloccanti, 1) })
+                : text('leaderboard.giro.none', { n: FEW_CHATS, limit: LIMIT })}</p>
+        </Callout>
+    );
+}
+
+const SETTING_KEYS: Record<Setting, ResearchTextKey> = {
+    off: 'leaderboard.setting.off',
+    on: 'leaderboard.setting.on',
+    'off-lettura': 'leaderboard.setting.offReading',
+    'on-lettura': 'leaderboard.setting.onReading',
+};
+
+// Matrice modello × impostazione: punteggio assoluto di ogni variante, con le chat fatte nel giro.
+function ModelSettingMatrix({ rows, giro, text }: { rows: LeaderboardRow[]; giro?: Giro; text: Text }) {
+    const matrix = settingMatrix(rows, giro);
+    if (matrix.rows.length === 0) return null;
+    const model = (name: string) => name.replace(/_latest$/, '').replace(/_/g, ' ');
+    return (
+        <Card title={text('leaderboard.matrix')}>
+            <p className="text-sm text-ink-muted">{text('leaderboard.matrix.note', { n: FEW_CHATS })}</p>
+            <div className="overflow-x-auto" tabIndex={0}>
+                <table className="w-full border-separate border-spacing-0 text-sm text-ink-body">
+                    <thead className="bg-surface-sunken">
+                        <tr>
+                            <th scope="col" className="border-b border-line px-3 py-2 text-left text-xs font-semibold text-ink-muted">{text('leaderboard.matrix.model')}</th>
+                            {matrix.settings.map((setting) => (
+                                <th key={setting} scope="col" className="border-b border-line px-3 py-2 text-left text-xs font-semibold text-ink-muted">{text(SETTING_KEYS[setting])}</th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {matrix.rows.map((entry) => (
+                            <tr key={entry.id}>
+                                <th scope="row" className="border-b border-line px-3 py-2 text-left font-semibold text-ink">
+                                    {model(entry.modello)}
+                                    {entry.prova && <span className="block text-xs font-normal text-ink-muted">{text('leaderboard.matrix.prova', { name: entry.prova })}</span>}
+                                </th>
+                                {matrix.settings.map((setting) => {
+                                    const cell = entry.cells[setting];
+                                    const row = cell?.row;
+                                    const value = typeof row?.assoluto === 'number' ? row.assoluto : null;
+                                    const few = (row?.chat ?? 0) < FEW_CHATS;
+                                    return (
+                                        <td key={setting} className="min-w-40 border-b border-line px-3 py-2 align-top">
+                                            {value !== null ? (
+                                                <div className={cn('space-y-1', few && 'opacity-70')}>
+                                                    <div className="flex items-baseline gap-2">
+                                                        <strong className="tabular-nums text-ink">{value.toFixed(1)}</strong>
+                                                        {typeof row?.assoluto_min === 'number' && typeof row?.assoluto_max === 'number' && (
+                                                            <span className="text-xs tabular-nums text-ink-muted">({Math.round(row.assoluto_min)}–{Math.round(row.assoluto_max)})</span>
+                                                        )}
+                                                    </div>
+                                                    <div className="h-2 overflow-hidden rounded-full bg-surface-sunken" aria-hidden="true">
+                                                        <div className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, value))}%`, background: valueColor(value, ABSOLUTE_DOMAIN) }} />
+                                                    </div>
+                                                </div>
+                                            ) : (
+                                                <span className="text-ink-muted">{cell?.progress ? text('leaderboard.matrix.waiting') : '–'}</span>
+                                            )}
+                                            <span className="mt-1 block text-xs tabular-nums text-ink-muted">
+                                                {cell?.progress
+                                                    ? text('leaderboard.matrix.progress', { done: cell.progress.fatti, planned: cell.progress.previsti })
+                                                    : row ? text('leaderboard.matrix.chats', { n: row.chat ?? 0 }) : ''}
+                                            </span>
+                                        </td>
+                                    );
+                                })}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </Card>
+    );
+}
+
+// Soglie fisse delle rotture (meno è meglio): verde a 0, rosso dal valore indicato in su.
+const SEVERITY_DOMAINS = {
+    rotte_grave: { min: 0, max: 0.05, lowerIsBetter: true },
+    rotte_media: { min: 0, max: 0.15, lowerIsBetter: true },
+    rotte_lieve: { min: 0, max: 0.1, lowerIsBetter: true },
+    bloccanti: { min: 0, max: UNRELIABLE_SHARE, lowerIsBetter: true },
+} as const;
+
+function SeverityTable({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
+    const columns: { key: keyof typeof SEVERITY_DOMAINS; label: ResearchTextKey }[] = [
+        { key: 'rotte_grave', label: 'leaderboard.severity.grave' },
+        { key: 'rotte_media', label: 'leaderboard.severity.media' },
+        { key: 'rotte_lieve', label: 'leaderboard.severity.lieve' },
+        { key: 'bloccanti', label: 'leaderboard.severity.total' },
+    ];
+    const ordered = [...rows].sort((a, b) => (a.rotte_grave ?? a.bloccanti ?? 1) - (b.rotte_grave ?? b.bloccanti ?? 1) || (a.bloccanti ?? 1) - (b.bloccanti ?? 1));
+    const head = 'border-b border-line px-3 py-2 text-right text-xs font-semibold text-ink-muted';
+    return (
+        <Card title={text('leaderboard.severity')}>
+            <p className="text-sm text-ink-muted">{text('leaderboard.severity.note')}</p>
+            <div className="overflow-x-auto" tabIndex={0}>
+                <table className="w-full border-separate border-spacing-0 text-sm text-ink-body">
+                    <thead className="bg-surface-sunken">
+                        <tr>
+                            <th scope="col" className={cn(head, 'text-left')}>{text('leaderboard.col.variant')}</th>
+                            {columns.map((column) => <th key={column.key} scope="col" className={head}>{text(column.label)}</th>)}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {ordered.map((row) => (
+                            <tr key={row.variante}>
+                                <th scope="row" className="border-b border-line px-3 py-2 text-left font-semibold text-ink">{shortName(row)}</th>
+                                {columns.map((column) => {
+                                    const value = row[column.key];
+                                    return (
+                                        <td key={column.key} className="border-b border-line px-3 py-2 text-right tabular-nums"
+                                            style={typeof value === 'number' ? { background: valueColor(value, SEVERITY_DOMAINS[column.key]) } : undefined}>
+                                            {percent(value, 1)}
+                                        </td>
+                                    );
+                                })}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </Card>
+    );
+}
+
+// Velocità contro punteggio assoluto: in alto a sinistra le varianti buone e rapide.
+function SpeedAbsolute({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
+    const points: ScatterPoint[] = rows
+        .filter((row) => typeof row.assoluto === 'number' && typeof row.secondi_risposta === 'number')
+        .map((row) => ({
+            id: row.variante, label: shortName(row), x: row.secondi_risposta ?? 0, y: row.assoluto ?? 0,
+            yLow: row.assoluto_min ?? undefined, yHigh: row.assoluto_max ?? undefined, reliable: isReliable(row),
+            tooltip: [row.variante, `${text('leaderboard.col.absolute')}: ${absoluteText(row)}`, `${text('leaderboard.axis.seconds')}: ${(row.secondi_risposta ?? 0).toFixed(1)}`,
+                `${text('leaderboard.axis.blocked')}: ${percent(row.bloccanti, 1)}`, `${text('leaderboard.col.chats')}: ${row.chat ?? '–'}`],
+        }));
+    const top = Math.max(10, ...points.map((point) => point.x));
+    const step = top > 60 ? 20 : top > 30 ? 10 : 5;
+    return (
+        <ChartCard title={text('leaderboard.speedAbsolute')} note={text('leaderboard.speedAbsolute.note')} legend={statusLegend(text)} {...cardProps(text)}>
+            {(expanded) => (
+                <LabeledScatter
+                    points={points} xMax={Math.ceil(top / step) * step} xStep={step} xUnit=" s" yUnit="" expanded={expanded} ariaLabel={text('leaderboard.speedAbsolute')}
+                    xLabel={text('leaderboard.axis.seconds')} yLabel={text('leaderboard.col.absolute')}
+                />
+            )}
+        </ChartCard>
     );
 }
 

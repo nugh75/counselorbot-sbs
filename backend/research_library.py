@@ -82,11 +82,12 @@ def _row_channel(root: Path, row: dict) -> str | None:
 
 
 def leaderboard() -> dict:
-    """`{available, rows, instruments, meta}`; `instruments` ripete le righe per strumento (confronti solo tra
-    risposte allo stesso strumento); `available: false` se il file manca o non è valido."""
+    """`{available, rows, instruments, meta, giri}`; `instruments` ripete le righe per strumento (confronti solo tra
+    risposte allo stesso strumento); `giri` descrive i giri di prova con il loro avanzamento; `available: false`
+    se il file manca o non è valido."""
     root = _root()
     path = root / LEADERBOARD_FILE
-    empty = {"available": False, "rows": [], "instruments": {}, "meta": []}
+    empty = {"available": False, "rows": [], "instruments": {}, "meta": [], "giri": []}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
@@ -105,7 +106,9 @@ def leaderboard() -> dict:
     instruments = {
         str(name): clean(items) for name, items in by_instrument.items() if isinstance(items, list)
     } if isinstance(by_instrument, dict) else {}
-    return {"available": True, "rows": clean(rows), "instruments": instruments, "meta": meta}
+    giri = data.get("giri")
+    giri = [item for item in giri if isinstance(item, dict) and item.get("id")] if isinstance(giri, list) else []
+    return {"available": True, "rows": clean(rows), "instruments": instruments, "meta": meta, "giri": giri}
 
 
 # --- Documentazione ---------------------------------------------------------

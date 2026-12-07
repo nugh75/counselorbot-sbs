@@ -5,6 +5,10 @@
 export interface LeaderboardRow {
     variante: string;
     modello: string;
+    // Cartella delle chat («<modello>[-off][-lettura][-x-<giro o prova>]») e giro a cui appartiene:
+    // null per le chat gemelle di una prova (Ricerca → Modifiche).
+    cartella?: string | null;
+    giro?: string | null;
     ragionamento?: string | null;
     lettura?: string | null;
     chat?: number | null;
@@ -35,6 +39,10 @@ export interface LeaderboardRow {
     autonomia?: number | null;
     lode?: number | null;
     bloccanti?: number | null;
+    // Quota di risposte per il difetto più grave che hanno (sommano a «bloccanti»).
+    rotte_grave?: number | null;
+    rotte_media?: number | null;
+    rotte_lieve?: number | null;
     affidabile?: string | null;
     secondi_risposta?: number | null;
     // Costi per risposta del counselor (scripts/leaderboard_rows.py, dai log delle chat simulate).
@@ -62,6 +70,17 @@ export interface Leaderboard {
     // Stesse righe per strumento: confronti solo tra risposte allo stesso strumento.
     instruments?: Record<string, LeaderboardRow[]>;
     meta: LeaderboardMeta[];
+    giri?: Giro[];
+}
+
+// Giro: una versione di codice e prompt provata da ogni variante sulle stesse situazioni.
+export interface Giro {
+    id: string;
+    titolo: string;
+    data?: string;
+    descrizione?: string;
+    // Per cartella: blocchi della coda fatti e previsti (una chat per blocco).
+    avanzamento?: Record<string, { fatti: number; previsti: number }>;
 }
 
 export type ChannelFilter = 'all' | 'local' | 'api';
@@ -149,4 +168,89 @@ export const FEW_CHATS = 5;
 
 export function absoluteRows(rows: LeaderboardRow[]): LeaderboardRow[] {
     return rows.filter((row) => typeof row.assoluto === 'number').sort((a, b) => (b.assoluto ?? 0) - (a.assoluto ?? 0));
+}
+
+// --- Giri ------------------------------------------------------------------
+
+export const ALL_GIRI = 'all';
+
+// Giro mostrato all'apertura: il più recente che ha righe o chat in coda.
+export function defaultGiro(data: Leaderboard | null | undefined): string {
+    const giri = data?.giri ?? [];
+    const used = giri.find((giro) => data?.rows.some((row) => row.giro === giro.id) || Object.keys(giro.avanzamento ?? {}).length > 0);
+    return used?.id ?? ALL_GIRI;
+}
+
+export function giroRows(rows: LeaderboardRow[], giro: string): LeaderboardRow[] {
+    return giro === ALL_GIRI ? rows : rows.filter((row) => row.giro === giro);
+}
+
+export function giroProgress(giro: Giro | undefined): { done: number; planned: number } {
+    const cells = Object.values(giro?.avanzamento ?? {});
+    return { done: cells.reduce((sum, cell) => sum + cell.fatti, 0), planned: cells.reduce((sum, cell) => sum + cell.previsti, 0) };
+}
+
+// Impostazione di una variante: ragionamento e lettura (decision model in generazione).
+export type Setting = 'off' | 'on' | 'off-lettura' | 'on-lettura';
+export const SETTINGS: Setting[] = ['off', 'on', 'off-lettura', 'on-lettura'];
+
+const isYes = (value: string | null | undefined) => value === 'sì' || value === 'si' || value === 'yes';
+
+export function settingOf(row: Pick<LeaderboardRow, 'ragionamento' | 'lettura'>): Setting {
+    return `${row.ragionamento === 'off' ? 'off' : 'on'}${isYes(row.lettura) ? '-lettura' : ''}` as Setting;
+}
+
+// Cartella → modello, impostazione e prova, come label_decisions.leaderboard_rows.
+export function parseFolder(folder: string): { modello: string; setting: Setting; prova: string | null } {
+    const [base, prova = null] = folder.split('-x-');
+    const lettura = base.endsWith('-lettura');
+    const plain = base.replace(/-lettura$/, '');
+    const off = plain.endsWith('-off');
+    return { modello: plain.replace(/-off$/, ''), setting: `${off ? 'off' : 'on'}${lettura ? '-lettura' : ''}` as Setting, prova };
+}
+
+export interface MatrixCell {
+    row?: LeaderboardRow;
+    progress?: { fatti: number; previsti: number };
+}
+
+export interface MatrixRow {
+    id: string;
+    modello: string;
+    prova: string | null;
+    cells: Partial<Record<Setting, MatrixCell>>;
+    best: number | null;
+}
+
+// Matrice modello × impostazione: una casella per variante, con le righe della classifica e
+// l'avanzamento del giro (le varianti ancora senza chat compaiono vuote). Modelli dal migliore.
+export function settingMatrix(rows: LeaderboardRow[], giro?: Giro): { settings: Setting[]; rows: MatrixRow[] } {
+    const byId = new Map<string, MatrixRow>();
+    const slot = (modello: string, prova: string | null) => {
+        const id = prova ? `${modello}-x-${prova}` : modello;
+        if (!byId.has(id)) byId.set(id, { id, modello, prova, cells: {}, best: null });
+        return byId.get(id)!;
+    };
+    const giroId = giro?.id ?? null;
+    for (const row of rows) {
+        const parsed = row.cartella ? parseFolder(row.cartella) : null;
+        const prova = parsed?.prova && parsed.prova !== giroId ? parsed.prova : null;
+        const setting = settingOf(row);
+        const entry = slot(row.modello, prova);
+        entry.cells[setting] = { ...entry.cells[setting], row };
+        if (typeof row.assoluto === 'number') entry.best = Math.max(entry.best ?? -1, row.assoluto);
+    }
+    for (const [folder, progress] of Object.entries(giro?.avanzamento ?? {})) {
+        const parsed = parseFolder(folder);
+        const entry = slot(parsed.modello, null);
+        entry.cells[parsed.setting] = { ...entry.cells[parsed.setting], progress };
+    }
+    const used = SETTINGS.filter((setting) => [...byId.values()].some((entry) => entry.cells[setting]));
+    const sorted = [...byId.values()].sort((a, b) => (b.best ?? -1) - (a.best ?? -1) || a.id.localeCompare(b.id));
+    return { settings: used, rows: sorted };
+}
+
+// Migliore del giro: punteggio assoluto più alto tra le varianti affidabili con abbastanza chat.
+export function bestAbsolute(rows: LeaderboardRow[]): LeaderboardRow | null {
+    return absoluteRows(rows).find((row) => isReliable(row) && (row.chat ?? 0) >= FEW_CHATS) ?? null;
 }

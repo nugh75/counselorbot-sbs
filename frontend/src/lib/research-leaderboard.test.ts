@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
-import { absoluteRows, filterRows, headline, instrumentNames, isReliable, percent, score, scoreInterval, sortRows, winShare, type LeaderboardRow } from './research-leaderboard.ts';
+import { ALL_GIRI, absoluteRows, bestAbsolute, defaultGiro, filterRows, giroProgress, giroRows, parseFolder, settingMatrix, headline, instrumentNames, isReliable, percent, score, scoreInterval, sortRows, winShare, type LeaderboardRow } from './research-leaderboard.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { headerNavigation } from './header-navigation.ts';
 import type { ResearchSection } from './research-access';
@@ -74,4 +74,42 @@ test('absolute ranking sorts by the 0-100 score and drops rows without it', () =
     const base = { variante: 'x', modello: 'x', canale: null } as LeaderboardRow;
     const rows = [{ ...base, variante: 'a', assoluto: 61.2, forza: 0.9 }, { ...base, variante: 'b', assoluto: 70.4, forza: 0.2 }, { ...base, variante: 'c' }];
     assert.deepEqual(absoluteRows(rows).map((r: LeaderboardRow) => r.variante), ['b', 'a']);
+});
+
+test('a folder name gives model, setting and round or experiment', () => {
+    assert.deepEqual(parseFolder('gemma4_12b-off-x-v2'), { modello: 'gemma4_12b', setting: 'off', prova: 'v2' });
+    assert.deepEqual(parseFolder('qwen3.8_latest-lettura'), { modello: 'qwen3.8_latest', setting: 'on-lettura', prova: null });
+    assert.deepEqual(parseFolder('gemma4_12b-off-lettura'), { modello: 'gemma4_12b', setting: 'off-lettura', prova: null });
+});
+
+test('rounds: default is the first with rows or planned chats, rows are filtered by round', () => {
+    const base = { modello: 'g', canale: 'local' } as LeaderboardRow;
+    const rows = [{ ...base, variante: 'a', giro: 'v1' }, { ...base, variante: 'b', giro: 'v2' }, { ...base, variante: 'c', giro: null }];
+    const giri = [{ id: 'v2', titolo: 'Giro v2', avanzamento: { 'g-x-v2': { fatti: 3, previsti: 18 }, 'g-off-x-v2': { fatti: 0, previsti: 18 } } }, { id: 'v1', titolo: 'Giro v1' }];
+    assert.equal(defaultGiro({ available: true, rows: [], meta: [], giri }), 'v2');
+    assert.equal(defaultGiro({ available: true, rows, meta: [] }), ALL_GIRI);
+    assert.deepEqual(giroRows(rows, 'v2').map((r: LeaderboardRow) => r.variante), ['b']);
+    assert.equal(giroRows(rows, ALL_GIRI).length, 3);
+    assert.deepEqual(giroProgress(giri[0]), { done: 3, planned: 36 });
+});
+
+test('setting matrix puts each variant in its model row, with empty planned cells, best model first', () => {
+    const r = (cartella: string, ragionamento: string, assoluto: number): LeaderboardRow =>
+        ({ variante: cartella, modello: parseFolder(cartella).modello, cartella, ragionamento, lettura: 'no', assoluto, canale: 'local', giro: 'v2' });
+    const rows = [r('gemma_e4b-x-v2', 'on', 60), r('gemma_12b-off-x-v2', 'off', 80), r('gemma_12b-x-v2', 'on', 70)];
+    const giro = { id: 'v2', titolo: 'v2', avanzamento: { 'gemma_e4b-off-x-v2': { fatti: 0, previsti: 18 }, 'gemma_12b-x-v2': { fatti: 5, previsti: 18 } } };
+    const m = settingMatrix(rows, giro);
+    assert.deepEqual(m.settings, ['off', 'on']);
+    assert.deepEqual(m.rows.map((x) => x.id), ['gemma_12b', 'gemma_e4b']);
+    assert.equal(m.rows[0].cells.on?.row?.assoluto, 70);
+    assert.deepEqual(m.rows[0].cells.on?.progress, { fatti: 5, previsti: 18 });
+    assert.equal(m.rows[1].cells.off?.row, undefined);
+    assert.equal(m.rows[1].cells.off?.progress?.previsti, 18);
+});
+
+test('best of a round needs enough chats and few blocking replies', () => {
+    const base = { modello: 'x', canale: 'local', bloccanti: 0.05 } as LeaderboardRow;
+    const rows = [{ ...base, variante: 'few', assoluto: 90, chat: 2 }, { ...base, variante: 'broken', assoluto: 85, chat: 10, bloccanti: 0.3 },
+        { ...base, variante: 'ok', assoluto: 75, chat: 10 }];
+    assert.equal(bestAbsolute(rows)?.variante, 'ok');
 });

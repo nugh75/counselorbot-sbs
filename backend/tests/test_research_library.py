@@ -38,7 +38,8 @@ def api(tmp_path, monkeypatch):
     monkeypatch.setenv("RESEARCH_PAGES", "true")
     monkeypatch.setenv("RESEARCH_DOCS_DIR", str(root))
     write(root, library.LEADERBOARD_FILE, json.dumps({"rows": ROWS, "strumenti": {"QSA": ROWS[:2], "rotto": "x"},
-                                                      "meta": [{"label": "Generato", "value": "2026-12-06"}]}))
+                                                      "meta": [{"label": "Generato", "value": "2026-12-06"}],
+                                                      "giri": [{"id": "v2", "titolo": "Giro v2", "avanzamento": {}}, "rotto", {"titolo": "senza id"}]}))
     write(root, "conversazioni-simulate/chat/gemma4_12b-off/qsa-local-brevissimo.md", "# QSA chat\n[indice](../README.md)")
     write(root, "conversazioni-simulate/chat/README.md", "# Chat di prova\n")
     write(root, "conversazioni-simulate/modelli/deepseek/qsa-api-brevissimo.json", "{}")
@@ -85,12 +86,13 @@ def test_leaderboard_rows_get_their_channel(api):
     assert body["rows"][0]["vince_media"] == 0.49
     assert list(body["instruments"]) == ["QSA"]
     assert [row["canale"] for row in body["instruments"]["QSA"]] == ["local", "api"]
+    assert body["giri"] == [{"id": "v2", "titolo": "Giro v2", "avanzamento": {}}]
 
 
 def test_missing_or_broken_leaderboard_is_reported_not_raised(api):
     client, _identity, root, *_ = api
     (root / library.LEADERBOARD_FILE).unlink()
-    assert client.get("/research/leaderboard").json() == {"available": False, "rows": [], "instruments": {}, "meta": []}
+    assert client.get("/research/leaderboard").json() == {"available": False, "rows": [], "instruments": {}, "meta": [], "giri": []}
     write(root, library.LEADERBOARD_FILE, "{not json")
     assert client.get("/research/leaderboard").json()["available"] is False
     write(root, library.LEADERBOARD_FILE, json.dumps({"meta": []}))
