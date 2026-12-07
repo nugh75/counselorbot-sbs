@@ -256,6 +256,7 @@ docker stop counselorbot-convsim-backend
   (Riprendi il filo) e chat libera fanno 3 turni per `--turns`. Un blocco della coda è una conversazione.
 - Di default lo studente simulato scrive un messaggio per passo (`--turns 1`, `--step-advance fixed`); con `--step-advance signal` il simulatore segue il segnale `[[AVANZA_STEP]]` fino a `--max-step-turns` turni per passo.
 - Opzioni di simulazione in `simulate_conversations.py`: `--profile {default,invertiti_bassi,equilibrato,by-persona}` varia gli archetipi di profilo (con `polarity_errors` per i fattori invertiti e controllo `uncertified_strategy` sul turno `opening` di `strategies`); `--stream` usa `/chat/stream` e registra `first_token_seconds` (TTFT).
+- Le prove di valutazione umane (`docs/audit/esperimenti/*/valutazione.json`) vengono arricchite da `scripts/enrich_evaluation_tasks.py` con il turno precedente del counselor non troncato e con il sidecar cieco `contesto.json` (taccuino iniziale dello studente, profilo punteggi e storico dei turni precedenti `0 .. turno − 2`, senza esporre modello o cartella).
 - I controlli sono liste e regole: segnalano dove guardare, la lettura delle trascrizioni resta necessaria.
 - Il modello del counselor nei blocchi di modello cambia solo nel DB di test; i ripieghi (`fallback`) contano le chiamate servite da un altro modello.
 - Con `reasoning: on` il ragionamento effettivo varia per chiamata (spento nelle presentazioni, riserva ridotta o spenta

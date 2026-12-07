@@ -24,7 +24,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import label_decisions as L  # noqa: E402
-from rating_task import CONTEXT_CHARS, STEP_LABELS, shorten  # noqa: E402
+from rating_task import STEP_LABELS  # noqa: E402
 from simulate_conversations import FACTORS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -136,7 +136,7 @@ def write_task(folder: str, task_id: str, title: str, description: str, criteria
         case_id = f"{prefix}{n:02d}"
         blocks = [{"label": f"Profilo dello studente simulato ({item['instrument']})", "text": profile_text(item["instrument"]), "markdown": True}]
         if item["previous"]:
-            blocks.append({"label": "Counselor, turno precedente (contesto)", "text": shorten(item["previous"], CONTEXT_CHARS), "markdown": True})
+            blocks.append({"label": "Counselor, turno precedente (contesto)", "text": item["previous"], "markdown": True})
         blocks.append({"label": "Studente", "text": item["student"], "markdown": False})
         blocks.append({"label": "Risposta da valutare", "text": item["reply"], "markdown": True})
         meta = {"Questionario": item["instrument"], "Momento del percorso": STEP_LABELS.get(item["step"], item["step"])}

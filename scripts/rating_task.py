@@ -171,7 +171,7 @@ def main() -> int:
         case_id = f"r{n:02d}"
         blocks = []
         if item["previous"]:
-            blocks.append({"label": "Counselor, turno precedente (contesto)", "text": shorten(item["previous"], CONTEXT_CHARS), "markdown": True})
+            blocks.append({"label": "Counselor, turno precedente (contesto)", "text": item["previous"], "markdown": True})
         blocks.append({"label": "Studente", "text": item["student"], "markdown": False})
         blocks.append({"label": "Risposta da valutare", "text": item["reply"] or "(risposta vuota)", "markdown": True})
         cases.append({"id": case_id, "meta": case_meta(item), "blocks": blocks})

@@ -23,7 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import label_decisions as L  # noqa: E402
-from rating_task import CONTEXT_CHARS, case_meta, shorten  # noqa: E402
+from rating_task import case_meta  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLDER = "2026-12-07-verifica-disagio"
@@ -92,7 +92,7 @@ def main() -> int:
         case_id = f"d{n:02d}"
         blocks = []
         if item["previous"]:
-            blocks.append({"label": "Counselor, turno precedente (contesto)", "text": shorten(item["previous"], CONTEXT_CHARS), "markdown": True})
+            blocks.append({"label": "Counselor, turno precedente (contesto)", "text": item["previous"], "markdown": True})
         blocks.append({"label": "Studente", "text": item["student"], "markdown": False})
         blocks.append({"label": "Risposta del counselor", "text": item["reply"], "markdown": True})
         # Il personaggio simulato non si mostra: «vuole subito consigli» suggerirebbe la risposta sul disagio.
