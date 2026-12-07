@@ -41,6 +41,7 @@ const SECTIONS: { href: string; icon: LucideIcon; title: ResearchTextKey; body: 
 export default function ResearchHomePage() {
     const { lang } = useI18n();
     const text = useCallback<Text>((key, values) => researchText(lang, key, values), [lang]);
+    const [source, setSource] = useState<'simulated' | 'user'>('simulated');
     const [loading, setLoading] = useState(true);
     const [unavailable, setUnavailable] = useState(false);
     const [lb, setLb] = useState<Leaderboard | null>(null);
@@ -82,21 +83,31 @@ export default function ResearchHomePage() {
     const expSummary = useMemo(() => (exp?.changes ? baseline(exp.changes) : null), [exp]);
     const evalTotals = useMemo(() => {
         if (!evals) return null;
+        const matching = evals.filter((item) => (item.source ?? 'simulated') === source);
         return {
-            tasks: evals.length,
-            done: evals.reduce((acc, item) => acc + item.done, 0),
-            total: evals.reduce((acc, item) => acc + item.total, 0),
-            nextTask: evals.find((item) => item.done < item.total) ?? null,
+            tasks: matching.length,
+            done: matching.reduce((acc, item) => acc + item.done, 0),
+            total: matching.reduce((acc, item) => acc + item.total, 0),
+            nextTask: matching.find((item) => item.done < item.total) ?? null,
         };
-    }, [evals]);
+    }, [evals, source]);
 
     return (
         <div className="min-h-screen bg-surface-sunken">
             <section className="page-wide space-y-6 px-4 py-8">
                 <PageHeader title={text('home.title')} subtitle={text('home.subtitle')} />
+                <fieldset className="flex flex-wrap gap-4 rounded-card border border-line bg-surface px-4 py-3 text-sm text-ink">
+                    <legend className="px-1 text-sm font-semibold">{text('source.legend')}</legend>
+                    {(['simulated', 'user'] as const).map((value) => (
+                        <label key={value} className="flex cursor-pointer items-center gap-2">
+                            <input type="radio" name="research-chat-source" checked={source === value} onChange={() => setSource(value)} />
+                            {text(value === 'simulated' ? 'source.simulated' : 'source.user')}
+                        </label>
+                    ))}
+                </fieldset>
                 {loading && <SkeletonEntryList rows={2} />}
                 {unavailable && <Callout>{text('evaluations.unavailable')}</Callout>}
-                {!loading && !unavailable && (
+                {!loading && !unavailable && source === 'simulated' && (
                     <div className="grid gap-4 md:grid-cols-2">
                         <article className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4 shadow-card">
                             <h2 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{text('home.dash.queue')}</h2>
@@ -228,7 +239,21 @@ export default function ResearchHomePage() {
                     </div>
                 )}
 
-                <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+                {!loading && !unavailable && source === 'user' && (
+                    <article className="space-y-3 rounded-card border border-line bg-surface p-4 shadow-card">
+                        <h2 className="text-lg font-semibold text-ink">{text('source.user')}</h2>
+                        <p className="text-sm text-ink-body">
+                            {evalTotals?.tasks
+                                ? text('home.dash.evalProgress', { done: evalTotals.done, total: evalTotals.total, tasks: evalTotals.tasks })
+                                : text('source.noUserCases')}
+                        </p>
+                        <div className="flex flex-wrap gap-4 text-sm font-semibold text-link">
+                            <Link href="/ricerca/valutazioni#chat-utenti" className="hover:underline">{text('evaluations.title')} →</Link>
+                            <Link href="/ricerca/classifica/utenti" className="hover:underline">{text('leaderboard.title')} →</Link>
+                        </div>
+                    </article>
+                )}
+                {source === 'simulated' && <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
                     {SECTIONS.map(({ href, icon: Icon, title, body }) => (
                         <li key={href}>
                             <Link href={href} className="flex h-full flex-col gap-2 rounded-card border border-line bg-surface p-4 shadow-card transition-colors hover:border-brand">
@@ -239,7 +264,7 @@ export default function ResearchHomePage() {
                             </Link>
                         </li>
                     ))}
-                </ul>
+                </ul>}
             </section>
         </div>
     );

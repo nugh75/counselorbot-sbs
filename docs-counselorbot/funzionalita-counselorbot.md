@@ -3288,7 +3288,18 @@ cliccabili (nessun dato personale esposto, e il confronto resta nascosto finché
 
 ### Ricerca: Classifica e Documentazione (#1141, dicembre 2026)
 
-Stesso accesso delle Valutazioni: il menu **Ricerca** comprende ora **Ricerca** (`/ricerca`, dashboard operativa con stato del runner/coda in corso, giro corrente, miglior configurazione, stato delle modifiche rispetto alla baseline e avanzamento delle prove umane), **Classifica** (`/ricerca/classifica`), **Modifiche** (`/ricerca/modifiche`), **Chat** (`/ricerca/chat`), **Valutazioni** (`/ricerca/valutazioni`) e **Documentazione** (`/ricerca/documentazione`).
+Stesso accesso delle Valutazioni: il menu **Ricerca** comprende ora **Ricerca** (`/ricerca`, dashboard operativa con stato del runner/coda in corso, giro corrente, miglior configurazione, stato delle modifiche rispetto alla baseline e avanzamento delle prove umane), **Classifica** (`/ricerca/classifica`), Nella home di Ricerca il selettore **Origine delle chat** passa da **Chat simulate** a
+**Chat utenti anonimizzate**. Anche in **Valutazioni** le due origini occupano sezioni
+distinte. Gli estratti degli utenti hanno solo testo anonimizzato e contesto selezionato,
+con i giudizi umani di ascolto, fedeltà, riflessione, percorso, consigli e forma.
+La **Classifica delle chat utenti** (`/ricerca/classifica/utenti`)
+mostra una media per criterio su scala 0–100 e il numero di estratti valutati.
+Entrano solo i giudizi completati, con pari peso per estratto e senza le astensioni.
+L’archivio privato e gli aggregati sono disponibili nell’istanza dedicata alla ricerca.
+Per preparazione, controllo delle informazioni identificative e pubblicazione degli estratti
+si veda [Valutare le chat degli utenti](../docs/operations/research-user-chats.md).
+
+**Modifiche** (`/ricerca/modifiche`), **Chat** (`/ricerca/chat`), **Valutazioni** (`/ricerca/valutazioni`) e **Documentazione** (`/ricerca/documentazione`).
 
 **Classifica** (`/ricerca/classifica`) mostra come vanno i modelli provati nelle chat
 simulate, per **giro**: un giro è una versione del codice e dei prompt provata da ogni
@@ -3303,8 +3314,9 @@ risposte rotte, con rilevazione di parità statistiche sugli intervalli di confi
 avviso di classifica provvisoria sotto le 5 chat ed elenco delle varianti scartate dal gate;
 una tabella modello × impostazione (adattata a schede su schermi stretti) con il punteggio e
 l’avanzamento di ogni variante; il pannello delta tra giri (`v2 − v1` sulle chat comuni con IC);
-il riquadro qualità v3 a 6 aree (stato di taratura finché il giudice v3 non è calibrato, mai voti
-LLM finti); le risposte rotte divise per gravità (grave, media, lieve) e per singola causa,
+il riquadro qualità v3 a 6 aree. Durante la taratura presenta, per i filtri corrispondenti,
+la lettura provvisoria di Codex con fonte, scenario, risposte lette e conteggi per area.
+La griglia tarata usa i punteggi ufficiali del giudice; le risposte rotte divise per gravità (grave, media, lieve) e per singola causa,
 con collegamenti cliccabili che aprono direttamente `/ricerca/chat` filtrato su quel difetto e
 variante; un grafico qualità contro velocità. Il resto (forza nei confronti a coppie, mappa per
 strumento, griglia, costi, tabella con tutti i numeri) è nella sezione chiusa «Dettagli».

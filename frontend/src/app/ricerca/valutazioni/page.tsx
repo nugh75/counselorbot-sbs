@@ -87,6 +87,12 @@ export default function ResearchEvaluationsPage() {
         void loadTasks();
     };
 
+    useEffect(() => {
+        if (load === 'ready' && !task && window.location.hash === '#chat-utenti') {
+            document.getElementById('chat-utenti')?.scrollIntoView();
+        }
+    }, [load, task]);
+
     return (
         <div className="min-h-screen bg-surface-sunken">
             <section className="page-wide space-y-6 px-4 py-8">
@@ -106,7 +112,18 @@ export default function ResearchEvaluationsPage() {
                         </Button>
                     </Callout>
                 )}
-                {load === 'ready' && !task && <TaskList tasks={tasks} text={text} onOpen={openTask} />}
+                {load === 'ready' && !task && (
+                    <div className="space-y-6">
+                        <section className="space-y-3">
+                            <h2 className="text-xl font-semibold text-ink">{text('source.simulated')}</h2>
+                            <TaskList tasks={tasks.filter((item) => item.source !== 'user')} text={text} onOpen={openTask} />
+                        </section>
+                        <section id="chat-utenti" className="space-y-3">
+                            <h2 className="text-xl font-semibold text-ink">{text('source.user')}</h2>
+                            <TaskList tasks={tasks.filter((item) => item.source === 'user')} text={text} onOpen={openTask} empty="source.noUserCases" />
+                        </section>
+                    </div>
+                )}
                 {load === 'ready' && task && (
                     <TaskRunner key={task.id} task={task} setTask={setTask} index={index} setIndex={setIndex} text={text} lang={lang} />
                 )}
@@ -117,13 +134,18 @@ export default function ResearchEvaluationsPage() {
 
 type Text = (key: ResearchTextKey, values?: Record<string, string | number>) => string;
 
-function TaskList({ tasks, text, onOpen }: { tasks: EvaluationTaskSummary[]; text: Text; onOpen: (id: string) => void }) {
-    if (tasks.length === 0) return <Callout>{text('evaluations.empty')}</Callout>;
+function TaskList({ tasks, text, onOpen, empty = 'evaluations.empty' }: {
+    tasks: EvaluationTaskSummary[];
+    text: Text;
+    onOpen: (id: string) => void;
+    empty?: ResearchTextKey;
+}) {
+    if (tasks.length === 0) return <Callout>{text(empty)}</Callout>;
     return (
         <ul className="grid gap-4 md:grid-cols-2">
             {tasks.map((item) => (
                 <li key={item.id} className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4 shadow-card">
-                    <h2 className="text-lg font-semibold text-ink">{item.title}</h2>
+                    <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
                     {item.description && <p className="text-sm text-ink-muted">{item.description}</p>}
                     <div className="mt-auto flex items-center gap-4 pt-2">
                         <span className="text-sm text-ink-muted">{text('evaluations.progress', { done: item.done, total: item.total })}</span>
@@ -237,7 +259,7 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
     const [calibration, setCalibration] = useState<CalibrationSummary | null>(null);
 
     useEffect(() => {
-        if (!allDone || !task.actions.scale) {
+        if (!allDone || !task.actions.scale || task.source === 'user') {
             // eslint-disable-next-line react-hooks/set-state-in-effect -- clear calibration when task incomplete
             setCalibration(null);
             return;
@@ -249,7 +271,7 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
             })
             .catch(() => {});
         return () => { alive = false; };
-    }, [allDone, task.actions.scale, task.id]);
+    }, [allDone, task.actions.scale, task.id, task.source]);
 
     return (
         <div className="space-y-4">
@@ -294,7 +316,7 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
             </nav>
 
             {allDone && <Callout variant="success">{text('evaluations.allDone')}</Callout>}
-            {!allDone && scale && (
+            {!allDone && scale && task.source !== 'user' && (
                 <p className="text-xs text-ink-muted">{text('evaluations.calibration.locked', { done, total: task.cases.length })}</p>
             )}
             {allDone && calibration?.available && (

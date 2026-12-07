@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from .. import research_evaluations as evaluations
 from .. import research_library as library
+from .. import research_user_evaluations as user_evaluations
 from ..database import get_db
 from ..research_pages import RESEARCH_SECTIONS, require_research_pages, research_only_enabled
 
@@ -66,7 +67,19 @@ def save_evaluation_answer(
 @router.get("/evaluations/{task_id}/calibration")
 def get_evaluation_calibration(task_id: str, identity: dict = Depends(require_research_pages), db: Session = Depends(get_db)):
     """Accordo anonimo umani <-> giudice, sbloccato solo dopo aver completato la prova."""
-    return evaluations.calibration_summary(db, _task_or_404(task_id), identity["username"])
+    task = _task_or_404(task_id)
+    if task.get("source") == "user":
+        raise HTTPException(status_code=404, detail="Taratura non prevista")
+    return evaluations.calibration_summary(db, task, identity["username"])
+
+
+@router.get("/user-chat-scores")
+def get_user_chat_scores(db: Session = Depends(get_db)):
+    """Giudizi umani aggregati sui soli estratti di chat utenti pubblicati."""
+    if user_evaluations.private_dir() is None:
+        raise HTTPException(status_code=404, detail="Not Found")
+    tasks = [task for task in evaluations.load_tasks() if task.get("source") == "user"]
+    return user_evaluations.scores(db, tasks)
 
 
 @router.get("/leaderboard")

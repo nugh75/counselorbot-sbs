@@ -438,3 +438,69 @@ def test_task_detail_includes_blinded_notebook_profile_and_prior_history(api):
     fc = fb["cases"][0]
     assert fc["blocks"][0]["text"] == "Turno precedente completo senza alcun taglio!"
     assert [h["text"] for h in fc["history"]] == ["Ciao iniziale.", "Eccomi."]
+
+
+def test_only_reviewed_user_excerpts_enter_their_own_evaluations_and_scores(api, tmp_path):
+    from backend import research_user_evaluations as users
+
+    client, db, identity, docs, monkeypatch = api
+    memory = tmp_path.parent / f"{tmp_path.name}-memory"
+    monkeypatch.setenv("SESSION_MEMORY_DIR", str(memory))
+    monkeypatch.setenv("RESEARCH_ONLY", "true")
+    task = users.prepare([{
+        "transcript": [
+            {"role": "user", "content": "Sono Ada Ortica di Città-XYZ, email ada@example.test."},
+            {"role": "assistant", "content": "Come studi chimica, Ada?"},
+            {"role": "user", "content": "Mi perdo al secondo esercizio."},
+            {"role": "assistant", "content": "Rileggiamo insieme il secondo esercizio."},
+            {"role": "user", "content": "Turno futuro."},
+        ],
+        "identifiers": ["Ada Ortica", "Ada", "Città-XYZ"],
+        "context": "Ada preferisce disegnare schemi.",
+        "turn": 3,
+        "session_id": "id-interno-da-non-esporre",
+    }])
+    task_id = task["id"]
+    case_id = task["cases"][0]["id"]
+    root = users.private_dir()
+    assert root is not None and not root.is_relative_to(docs)
+    root.mkdir(parents=True)
+    file = root / f"{task_id}.json"
+    file.write_text(json.dumps({"reviewed": False, "task": task}))
+    assert client.get(f"/research/evaluations/{task_id}").status_code == 404
+    file.write_text(json.dumps({"reviewed": True, "task": task}))
+    result = client.get(f"/research/evaluations/{task_id}")
+    assert result.status_code == 200
+    assert result.json()["source"] == "user"
+    assert result.json()["note"] is False
+    assert result.json()["cases"][0]["blocks"][-2]["text"] == "Mi perdo al secondo esercizio."
+    assert len(result.json()["cases"][0]["history"]) == 1
+    assert all(term not in result.text for term in
+               ["Ada", "Città-XYZ", "@example.test", "id-interno-da-non-esporre", "Turno futuro"])
+    assert [item.get("source") for item in client.get("/research/evaluations").json()] == [None, "user"]
+    assert client.get(f"/research/evaluations/{task_id}/calibration").status_code == 404
+    assert client.get(f"/research/docs/file?path={file}").status_code == 404
+    with pytest.raises(ValueError):
+        evaluations.export_answers(db, task_id, "a-salt")
+
+    endpoint = f"/research/evaluations/{task_id}/{case_id}"
+    votes = {item["key"]: 3 for item in users.CRITERIA}
+    votes["consigli"] = 0
+    assert client.put(endpoint, json={"voti": votes, "done": False}).status_code == 200
+    assert client.get("/research/user-chat-scores").json()["criteria"][0]["score"] is None
+    assert client.put(endpoint, json={"voti": votes, "done": True}).status_code == 200
+    as_user(identity, RESEARCHER)
+    assert client.put(endpoint, json={"skipped": True, "done": True}).status_code == 200
+    body = client.get("/research/user-chat-scores").json()
+    assert body["cases"] == 1
+    assert body["criteria"][0]["score"] == 100
+    assert body["criteria"][0]["cases"] == 1
+    assert next(item for item in body["criteria"] if item["key"] == "consigli")["score"] is None
+    assert "username" not in json.dumps(body)
+    as_user(identity, STUDENT)
+    assert client.get("/research/user-chat-scores").status_code == 404
+    assert client.get(f"/research/evaluations/{task_id}").status_code == 404
+    as_user(identity, TEACHER)
+    monkeypatch.setenv("RESEARCH_ONLY", "false")
+    assert client.get(f"/research/evaluations/{task_id}").status_code == 404
+    assert client.get("/research/user-chat-scores").status_code == 404

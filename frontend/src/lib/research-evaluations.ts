@@ -66,6 +66,7 @@ export function partitionCaseBlocks(blocks: EvaluationCase['blocks']): {
 }
 
 export interface EvaluationTaskSummary {
+    source?: 'simulated' | 'user';
     id: string;
     title: string;
     description: string;
@@ -79,6 +80,7 @@ export interface EvaluationTaskSummary {
 export type EvaluationAnswer = Record<string, string[] | string | boolean | Record<string, number> | null | undefined>;
 
 export interface EvaluationTask {
+    source?: 'simulated' | 'user';
     id: string;
     title: string;
     description: string;

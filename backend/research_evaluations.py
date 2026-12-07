@@ -33,7 +33,7 @@ from typing import Any
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from . import models
+from . import models, research_user_evaluations as user_evaluations
 from .research_pages import research_docs_dir
 
 logger = logging.getLogger(__name__)
@@ -189,10 +189,21 @@ def _load_tasks_with_dirs() -> list[tuple[dict, Any]]:
         except (OSError, ValueError) as exc:
             logger.warning("Prova di valutazione ignorata %s: %s", path, exc)
             continue
+        if user_evaluations.USER_TASK_ID.fullmatch(task["id"]):
+            logger.warning("Prova con id riservato ignorata nel diario degli esperimenti")
+            continue
         if task["id"] in tasks:
             logger.warning("Prova di valutazione con id ripetuto ignorata: %s", path)
             continue
         tasks[task["id"]] = (task, path.parent)
+    for raw in user_evaluations.approved_tasks():
+        try:
+            task = user_evaluations.clean_reviewed(raw)
+        except (AttributeError, KeyError, TypeError, ValueError):
+            logger.warning("Prova privata di valutazione ignorata")
+            continue
+        if task["id"] not in tasks:
+            tasks[task["id"]] = ({**task, "source": "user"}, None)
     return list(tasks.values())
 
 
@@ -221,6 +232,7 @@ def task_summaries(db: Session, username: str) -> list[dict]:
             "id": task["id"],
             "title": task["title"],
             "description": task["description"],
+            **({"source": "user"} if task.get("source") == "user" else {}),
             "total": len(case_ids),
             "started": len(answers),
             "done": sum(1 for row in answers if (row.payload or {}).get("done")),
@@ -337,9 +349,12 @@ def _load_task_context(task_id: str) -> dict[str, dict]:
 
 
 def task_detail(db: Session, task: dict, username: str) -> dict:
-    ctx_map = _load_task_context(task["id"])
+    ctx_map = {} if task.get("source") == "user" else _load_task_context(task["id"])
     cases = []
     for case in task["cases"]:
+        if task.get("source") == "user":
+            cases.append({**case, **_sanitize_context_entry({"history": case["history"]})})
+            continue
         ctx = ctx_map.get(case["id"])
         if not ctx:
             cases.append(case)
@@ -449,6 +464,8 @@ def _iso(value) -> str | None:
 
 def export_answers(db: Session, task_id: str, salt: str) -> dict:
     """Tutte le risposte della prova, senza nomi né email dei valutatori."""
+    if user_evaluations.USER_TASK_ID.fullmatch(task_id):
+        raise ValueError("le valutazioni delle chat utenti restano nell’istanza di ricerca")
     if not salt:
         raise ValueError("serve un sale non vuoto")
     rows = db.query(models.EvaluationAnswer).filter(models.EvaluationAnswer.task_id == task_id).all()
