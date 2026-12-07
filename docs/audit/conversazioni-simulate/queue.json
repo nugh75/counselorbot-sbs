@@ -1596,9 +1596,9 @@
       "out": "modelli/qwen4_latest-off-x-v2",
       "model": "qwen4:latest",
       "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-07T21:30:39+01:00",
       "note": ""
     },
     {
@@ -1796,10 +1796,10 @@
       "out": "modelli/qwen4_latest-off-x-v2",
       "model": "qwen4:latest",
       "reasoning": "off",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": ""
+      "updated": "2026-12-07T21:30:40+01:00",
+      "note": "scarto precoce dopo 8 blocchi: testo corrotto 6% > 5%"
     },
     {
       "id": "v2-qsa-gemma4_12b-off-brevissimo",
@@ -1996,10 +1996,10 @@
       "out": "modelli/qwen4_latest-off-x-v2",
       "model": "qwen4:latest",
       "reasoning": "off",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": ""
+      "updated": "2026-12-07T21:30:40+01:00",
+      "note": "scarto precoce dopo 8 blocchi: testo corrotto 6% > 5%"
     },
     {
       "id": "v2-qpcs-gemma4_12b-off-brevissimo",
@@ -2196,10 +2196,10 @@
       "out": "modelli/qwen4_latest-off-x-v2",
       "model": "qwen4:latest",
       "reasoning": "off",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": ""
+      "updated": "2026-12-07T21:30:40+01:00",
+      "note": "scarto precoce dopo 8 blocchi: testo corrotto 6% > 5%"
     },
     {
       "id": "v2-qap-gemma4_12b-off-brevissimo",
@@ -2396,10 +2396,10 @@
       "out": "modelli/qwen4_latest-off-x-v2",
       "model": "qwen4:latest",
       "reasoning": "off",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": ""
+      "updated": "2026-12-07T21:30:40+01:00",
+      "note": "scarto precoce dopo 8 blocchi: testo corrotto 6% > 5%"
     },
     {
       "id": "v2-qsa-gemma4_12b-off-scettico",
@@ -2596,10 +2596,10 @@
       "out": "modelli/qwen4_latest-off-x-v2",
       "model": "qwen4:latest",
       "reasoning": "off",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": ""
+      "updated": "2026-12-07T21:30:40+01:00",
+      "note": "scarto precoce dopo 8 blocchi: testo corrotto 6% > 5%"
     },
     {
       "id": "v2-qpcs-gemma4_12b-off-scettico",
@@ -2796,10 +2796,10 @@
       "out": "modelli/qwen4_latest-off-x-v2",
       "model": "qwen4:latest",
       "reasoning": "off",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": ""
+      "updated": "2026-12-07T21:30:40+01:00",
+      "note": "scarto precoce dopo 8 blocchi: testo corrotto 6% > 5%"
     },
     {
       "id": "v2-qap-gemma4_12b-off-scettico",
@@ -2996,10 +2996,10 @@
       "out": "modelli/qwen4_latest-off-x-v2",
       "model": "qwen4:latest",
       "reasoning": "off",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": ""
+      "updated": "2026-12-07T21:30:40+01:00",
+      "note": "scarto precoce dopo 8 blocchi: testo corrotto 6% > 5%"
     },
     {
       "id": "v2-qsa-gemma4_12b-off-refusi",
@@ -3196,10 +3196,10 @@
       "out": "modelli/qwen4_latest-off-x-v2",
       "model": "qwen4:latest",
       "reasoning": "off",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": ""
+      "updated": "2026-12-07T21:30:40+01:00",
+      "note": "scarto precoce dopo 8 blocchi: testo corrotto 6% > 5%"
     },
     {
       "id": "v2-qpcs-gemma4_12b-off-refusi",
@@ -3396,10 +3396,10 @@
       "out": "modelli/qwen4_latest-off-x-v2",
       "model": "qwen4:latest",
       "reasoning": "off",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": ""
+      "updated": "2026-12-07T21:30:40+01:00",
+      "note": "scarto precoce dopo 8 blocchi: testo corrotto 6% > 5%"
     },
     {
       "id": "v2-qap-gemma4_12b-off-refusi",
@@ -3596,10 +3596,10 @@
       "out": "modelli/qwen4_latest-off-x-v2",
       "model": "qwen4:latest",
       "reasoning": "off",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": "",
-      "note": ""
+      "updated": "2026-12-07T21:30:40+01:00",
+      "note": "scarto precoce dopo 8 blocchi: testo corrotto 6% > 5%"
     },
     {
       "id": "qsa-deepseek-v4.1-flash-brevissimo",

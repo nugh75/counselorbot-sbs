@@ -1,6 +1,89 @@
 {
- "generated": "2026-12-07T21:21",
+ "generated": "2026-12-07T21:31",
  "chats": [
+  {
+   "cartella": "qwen4_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen4_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen4_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-consigli-subito.json",
+   "strumento": "QPCS",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 47.8,
+   "bloccanti": 0.3889,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "testo corrotto"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 9,
+     "step": "qpcs-comunicazione",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 11,
+     "step": "qpcs-comunicazione",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 15,
+     "step": "qpcs-apprendimento",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 24,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 15.2,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T21:30:34+01:00"
+  },
   {
    "cartella": "qwen3.5_9b-x-v2",
    "giro": "v2",
