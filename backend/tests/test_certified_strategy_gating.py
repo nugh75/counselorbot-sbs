@@ -35,7 +35,7 @@ _admin_url = urlunsplit((_prod.scheme, _prod.netloc, "/postgres", _prod.query, _
 # Fattori degli strumenti che avevano un solo consiglio ciascuno: e' la copertura
 # che questo modulo sorveglia perche' non torni a scendere.
 THIN_INSTRUMENT_FACTORS = {
-    "QPCS": ["S1", "S2", "S3", "S4", "S5"],
+    "QPCS": ["F1", "F2", "F3", "F4", "F5", "F6"],
     "QPCC": ["A1", "A2", "V1", "C1"],
     "QAP": ["AD1", "AD2", "AD3", "AD4"],
     "ZTPI": ["T1", "T2", "T3", "T4", "T5"],

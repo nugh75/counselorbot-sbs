@@ -276,6 +276,16 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
     free_chat = request.mode == FREE_CHAT_MODE and step is None
     questionnaire_type = step.questionnaire_type if step else (request.questionnaire_type or "")
     request = request.copy(update={"questionnaire_type": questionnaire_type})
+    if questionnaire_type.upper() == 'QPCS':
+        from fastapi import HTTPException
+        from . import qpcs
+        try:
+            incoming_scores = request.scores_context
+            saved_scores = session_memory.get_scores(session_id, touch=False) if not incoming_scores and include_history else ""
+            clean_scores = qpcs.score_context(incoming_scores or saved_scores, request.language)
+        except ValueError:
+            raise HTTPException(409, qpcs.LEGACY_DETAIL) from None
+        request = request.copy(update={'scores_context': clean_scores})
     if questionnaire_type.upper() == 'QPCC':
         from .qpcc import score_context
         if re.search(r'\bK[1-5]\b', request.scores_context):
@@ -752,6 +762,11 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
         compact_swaps.append((contract, components["turn_contract_compact"]))
     if not descriptive and contract and "[TURN CONTRACT]" not in system_prompt_final and contract.strip() not in system_prompt_final:
         system_prompt_final += "\n\n" + contract
+    if questionnaire_type.upper() == 'QPCS':
+        from .qpcs import directive
+        qpcs_dir = directive(description_phase if descriptive else request.phase)
+        if qpcs_dir not in system_prompt_final:
+            system_prompt_final += '\n\n' + qpcs_dir
     if questionnaire_type.upper() == 'QPCC':
         from .qpcc import directive
         qpcc_dir = directive(description_phase if descriptive else request.phase)

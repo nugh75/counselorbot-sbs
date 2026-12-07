@@ -1,3 +1,4 @@
+import qpcsFactors from './qpcs-schema.json' with { type: 'json' };
 import qpccFactors from './qpcc-schema.json' with { type: 'json' };
 // Questionnaire Configuration
 // This file defines all available questionnaires and their configurations
@@ -80,13 +81,10 @@ const QSAR_FACTOR_DEFINITIONS: FactorDefinition[] = [
 ];
 
 // QPCS factor definitions — aree di competenza strategica (scala 1-9, dirette)
-const QPCS_FACTOR_DEFINITIONS: FactorDefinition[] = [
-    { code: 'S1', name: 'Gestione delle emozioni', description: 'Gestire ansia e tensione nello studio', lowLabel: 'Area di crescita', midLabel: 'Adeguato', highLabel: 'Forza' },
-    { code: 'S2', name: 'Competenza comunicativa', description: 'Comunicare e relazionarsi con gli altri', lowLabel: 'Area di crescita', midLabel: 'Adeguato', highLabel: 'Forza' },
-    { code: 'S3', name: 'Volontà e perseveranza', description: 'Portare a termine con impegno', lowLabel: 'Area di crescita', midLabel: 'Adeguato', highLabel: 'Forza' },
-    { code: 'S4', name: 'Strategie e collaborazione', description: 'Strategie di apprendimento e lavoro con altri', lowLabel: 'Area di crescita', midLabel: 'Adeguato', highLabel: 'Forza' },
-    { code: 'S5', name: 'Fiducia e progetto di vita', description: 'Fiducia nelle competenze e senso di progetto', lowLabel: 'Area di crescita', midLabel: 'Adeguato', highLabel: 'Forza' },
-];
+const QPCS_FACTOR_DEFINITIONS: FactorDefinition[] = qpcsFactors.map(factor => ({
+    code: factor.code, name: factor.labels.it, description: factor.labels.it,
+    lowLabel: 'Area di crescita', midLabel: 'Adeguato', highLabel: 'Forza',
+}));
 
 // QPCC codes overlap QSA: all translations are instrument-scoped.
 const QPCC_FACTOR_DEFINITIONS: FactorDefinition[] = qpccFactors.map(factor => ({
@@ -150,9 +148,9 @@ export const QUESTIONNAIRES: Record<QuestionnaireType, QuestionnaireConfig> = {
     QPCS: {
         id: 'QPCS',
         name: 'QPCS',
-        fullName: 'Questionario sulla Percezione delle proprie Competenze Strategiche',
+        fullName: 'Questionario di Percezione delle proprie Competenze Strategiche',
         description: 'Inserisci i valori dei fattori e ottieni un’analisi guidata delle competenze strategiche',
-        factorPrefix: ['S'],
+        factorPrefix: ['F'],
         factors: QPCS_FACTOR_DEFINITIONS,
         invertedFactors: [],
         color: 'bg-chart-2',
@@ -372,11 +370,14 @@ export function supportsProfileUpload(id: QuestionnaireType): boolean {
 }
 
 export function factorTranslationKey(questionnaireId: string, code: string, field = 'name'): string {
-    return `factor.${questionnaireId === 'QPCC' && !code.startsWith('K') ? 'QPCC.' : ''}${code}.${field}`;
+    const scoped = (questionnaireId === 'QPCC' && !code.startsWith('K'))
+        || (questionnaireId === 'QPCS' && code.startsWith('F'));
+    return `factor.${scoped ? questionnaireId + '.' : ''}${code}.${field}`;
 }
 
 export function isReusableProfile(questionnaireId: string, scores: Record<string, number> | null | undefined): boolean {
-    if (questionnaireId !== 'QPCC') return true;
-    return !!scores && Object.keys(scores).length === 10 && qpccFactors.every(f =>
+    const factors = questionnaireId === 'QPCS' ? qpcsFactors : questionnaireId === 'QPCC' ? qpccFactors : null;
+    if (!factors) return true;
+    return !!scores && Object.keys(scores).length === factors.length && factors.every(f =>
         Number.isInteger(scores[f.code]) && scores[f.code] >= 1 && scores[f.code] <= 9);
 }

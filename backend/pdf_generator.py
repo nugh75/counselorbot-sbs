@@ -990,6 +990,9 @@ def generate_questionnaire_pdf(
     lang = _normalize_lang(language)
     ui = UI_TEXT[lang]
     trans = FACTOR_TRANS[lang]
+    if questionnaire_type.upper() == 'QPCS':
+        from .qpcs import names
+        trans = {**trans, **{code: (label, label) for code, label in names(lang).items()}}
     if questionnaire_type.upper() == 'QPCC':
         from .qpcc import names
         trans = {code: (label, label) for code, label in names(lang).items()}

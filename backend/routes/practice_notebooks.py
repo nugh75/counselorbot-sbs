@@ -244,8 +244,9 @@ async def update_practice_result(
     ).first()
     if result is None:
         raise HTTPException(status_code=404, detail="Practice result not found")
-    if result.questionnaire_type == "QPCC":
-        from ..qpcc import validate_scores
+    if result.questionnaire_type in ("QPCS", "QPCC"):
+        from .. import qpcs, qpcc
+        validate_scores = (qpcs if result.questionnaire_type == "QPCS" else qpcc).validate_scores
 
         try:
             validate_scores(payload.scores)

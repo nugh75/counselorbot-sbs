@@ -1105,9 +1105,10 @@ def _phase_factor_codes(db, phase: Optional[str]) -> set[str]:
     step = db.query(models.GuidedStep).filter(models.GuidedStep.id == phase).first()
     if not step or not step.prompt:
         return set()
-    if step.questionnaire_type == 'QPCC':
-        from .qpcc import CODES, STEP_CODES
-        return set(STEP_CODES.get(phase, CODES))
+    if step.questionnaire_type in ('QPCS', 'QPCC'):
+        from . import qpcs, qpcc
+        instrument = qpcs if step.questionnaire_type == 'QPCS' else qpcc
+        return set(instrument.STEP_CODES.get(phase, instrument.CODES))
     return _extract_factor_codes(step.prompt)
 
 
@@ -1203,7 +1204,7 @@ def _scope_scores_to_codes(scores: str, codes: set[str]) -> str:
         return scores
     out = []
     for line in scores.splitlines():
-        m = re.match(r"\s*-\s*([CAVM]\d{1,2}r?|T[1-5])\b", line, re.IGNORECASE)
+        m = re.match(r"\s*-\s*([CAVM]\d{1,2}r?|T[1-5]|F[1-6])\b", line, re.IGNORECASE)
         if m:
             if m.group(1).upper() in codes:
                 out.append(line)
@@ -1775,11 +1776,6 @@ def _apply_ztpi_step_profile_directive(
 _COMPETENCE_INSTRUMENTS = {"QPCS", "QPCC", "QAP"}
 
 _COMPETENCE_IT_FACTOR_NAMES: dict[str, dict[str, str]] = {
-    "QPCS": {
-        "S1": "Gestione delle emozioni", "S2": "Competenza comunicativa",
-        "S3": "Volontà e perseveranza", "S4": "Strategie e collaborazione",
-        "S5": "Fiducia e progetto di vita",
-    },
     "QAP": {
         "AD1": "Orientamento al futuro", "AD2": "Controllo e autonomia",
         "AD3": "Curiosità ed esplorazione", "AD4": "Fiducia e problem solving",
@@ -1798,7 +1794,7 @@ _COMPETENCE_BAND_LABELS: dict[str, dict[str, str]] = {
 }
 
 _COMPETENCE_SCORE_RE = re.compile(
-    r"\b(S[1-5]|K[1-5]|AD[1-4]|A[1-3]|V[1-2]|C[1-2]|M[1-3])\b[^\n\r0-9]{0,80}?([1-9])\s*/\s*9\b", re.IGNORECASE
+    r"\b(F[1-6]|K[1-5]|AD[1-4]|A[1-3]|V[1-2]|C[1-2]|M[1-3])\b[^\n\r0-9]{0,80}?([1-9])\s*/\s*9\b", re.IGNORECASE
 )
 
 
@@ -1816,6 +1812,9 @@ def competence_factor_names(db, questionnaire_type: str, language: Optional[str]
     code = (questionnaire_type or "").upper()
     if code not in _COMPETENCE_INSTRUMENTS:
         return {}
+    if code == 'QPCS':
+        from .qpcs import names
+        return names(language)
     if code == 'QPCC':
         from .qpcc import names
         return names(language)

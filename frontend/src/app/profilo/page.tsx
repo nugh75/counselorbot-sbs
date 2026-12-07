@@ -695,8 +695,8 @@ export default function ProfilePage() {
                                     </div>
                                 )}
 
-                                {selectedSession.questionnaire_type === 'QPCC' && !isReusableProfile('QPCC', selectedSession.scores) && (
-                                    <p className="text-sm text-ink-muted">{t('q.QPCC.legacyProfile')}</p>
+                                {!isReusableProfile(selectedSession.questionnaire_type, selectedSession.scores) && (
+                                    <p className="text-sm text-ink-muted">{t(`q.${selectedSession.questionnaire_type}.legacyProfile`)}</p>
                                 )}
                                 {/* Detailed Grid of Factors */}
                                 {chartData.length > 0 && selectedSession.scores ? (

@@ -23,6 +23,7 @@ from .i18n_fields import localized
 # scritta a mano: era quella a far sollevare ScoringError per francese e tedesco
 # prima ancora che si potesse porre la domanda sui contenuti.
 SUPPORTED_LOCALES = APP_LOCALES
+IMPORT_ONLY_INSTRUMENTS = frozenset({"QPCS", "QPCC"})
 
 # Copy di banda/interpretazione (portata da test-scoring.ts TEXT). Testo generico,
 # non dato per-strumento: resta qui per rendere il backend autosufficiente.
@@ -160,7 +161,7 @@ class LocaleUnavailable(ScoringError):
 
 def _assert_locale_available(db: Session, instrument_code: str, locale: str) -> str:
     """Rifiuta una lingua sconosciuta o non ancora somministrabile. Ritorna lo stato."""
-    if instrument_code.upper() == 'QPCC':
+    if instrument_code.upper() in IMPORT_ONLY_INSTRUMENTS:
         raise LocaleUnavailable(instrument_code, locale, 'draft', [])
     if locale not in APP_LOCALES:
         raise ScoringError(f"Locale non supportato: {locale}")
@@ -224,6 +225,9 @@ def compute_profile(
 
     answers: {item_number: valore}. Ritorna dict con metadati + lista risultati per fattore.
     """
+    if instrument_code.upper() == 'QPCS':
+        from .qpcs import SCORING_UNAVAILABLE
+        raise ScoringError(SCORING_UNAVAILABLE)
     if instrument_code.upper() == 'QPCC':
         from .qpcc import SCORING_UNAVAILABLE
         raise ScoringError(SCORING_UNAVAILABLE)

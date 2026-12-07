@@ -49,9 +49,9 @@ def existing_binding(db, step, username, result=None):
         query = query.filter_by(result_id=result.id)
     for binding in query.order_by(models.ClassPathDeepDiveSession.id.desc()):
         bound = db.get(models.QuestionnaireResult, binding.result_id)
-        # Obsolete QPCC profiles remain historical records; a new canonical
+        # Obsolete QPCS and QPCC profiles remain historical records; a new canonical
         # compilation can start its own analysis without replacing that history.
-        if bound and bound.questionnaire_type == "QPCC" and not valid_scores(db, "QPCC", bound.scores):
+        if bound and bound.questionnaire_type in ("QPCS", "QPCC") and not valid_scores(db, bound.questionnaire_type, bound.scores):
             continue
         return binding
     return None
@@ -89,7 +89,7 @@ def deep_dive_options(db, identity, path_id, step_id):
     legacy_profile = False
     for previous in db.query(models.ClassPathDeepDiveSession).filter_by(step_id=step.id, username=username):
         previous_result = db.get(models.QuestionnaireResult, previous.result_id)
-        if previous_result and previous_result.questionnaire_type == "QPCC" and not valid_scores(db, "QPCC", previous_result.scores):
+        if previous_result and previous_result.questionnaire_type in ("QPCS", "QPCC") and not valid_scores(db, previous_result.questionnaire_type, previous_result.scores):
             legacy_profile = True
             break
     return {

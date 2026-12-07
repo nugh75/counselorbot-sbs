@@ -107,7 +107,7 @@ export function ResultsDeepDiveFlow({ pathId, stepId, registerSave, onExit, onCo
         if (active && owner.current === (await getIdentity())?.username) {
           setOptions(next); setSnapshot(frozen); setSession(selected);
         }
-      } catch (error) { if (active) setFailure(error instanceof FrozenSessionAccessError && error.detail === 'qpcc_legacy_profile' ? 'legacy' : 'error'); }
+      } catch (error) { if (active) setFailure(error instanceof FrozenSessionAccessError && ['qpcs_legacy_profile', 'qpcc_legacy_profile'].includes(error.detail) ? 'legacy' : 'error'); }
       finally { if (active) setLoading(false); }
     })();
     return () => { active = false; };
@@ -137,7 +137,7 @@ export function ResultsDeepDiveFlow({ pathId, stepId, registerSave, onExit, onCo
         sessionStorage.removeItem(key); attemptId.current = null;
       }
     } catch (error) {
-      setFailure(error instanceof FrozenSessionAccessError && error.detail === 'qpcc_legacy_profile' ? 'legacy'
+      setFailure(error instanceof FrozenSessionAccessError && ['qpcs_legacy_profile', 'qpcc_legacy_profile'].includes(error.detail) ? 'legacy'
         : error instanceof ResultsDeepDiveError ? error.reason : 'error');
     } finally { pending.current = false; setBusy(false); }
   };
@@ -170,7 +170,7 @@ export function ResultsDeepDiveFlow({ pathId, stepId, registerSave, onExit, onCo
     {!embedded && <><Link href="/profilo/piani-operativi">{l('back')}</Link><h1 className="text-2xl font-semibold">{l('deepDive')}</h1></>}
     {loading && <p role="status">{r('loading')}</p>}
     {failure === 'incomplete' && <Callout variant="warning">{r('missingPlan')}</Callout>}
-    {(failure === 'legacy' || options?.legacy_profile) && <Callout variant="warning">{t('q.QPCC.legacyProfile')}</Callout>}
+    {(failure === 'legacy' || options?.legacy_profile) && <Callout variant="warning">{t(options?.attempts.some(attempt => attempt.result.questionnaire_type === 'QPCS') ? 'q.QPCS.legacyProfile' : 'q.QPCC.legacyProfile')}</Callout>}
     {(failure === 'legacy' || options?.legacy_profile) && options && <Link
       className="inline-flex min-h-control items-center font-semibold text-link underline" href={options.source_href}>
       {r('reenterData')}

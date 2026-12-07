@@ -4,6 +4,7 @@ from typing import Dict, List
 
 from .obiettivo_layout import step_labels as obiettivo_step_labels
 from .qpcc import directive as qpcc_directive
+from .qpcs import FACTORS as QPCS_FACTORS, directive as qpcs_directive
 
 # I testi dei prompt stanno in `backend/prompts/`, un file per prompt: una
 # modifica si legge come diff di testo invece che come stringa dentro una
@@ -377,15 +378,9 @@ DEFAULT_GUIDED_TEXT_OBBDOCENZA_CONCLUSION = (
 _FACTOR_TABLE_RULES = _text("factor_table_rules")
 
 # QPCS — Perception of one's own Strategic Competences (Pellerey)
-DEFAULT_SYSTEM_PROMPT_QPCS_FACTOR = (
-    "Analyse the Questionnaire on the Perception of one's own Strategic Competences "
-    "(QPCS) profile by strategic-competence areas: "
-    "S1 Managing emotions, S2 Communication competence, S3 Will and perseverance, "
-    "S4 Strategies and collaboration, S5 Confidence and life project. "
-    + _FACTOR_TABLE_RULES
-)
+DEFAULT_SYSTEM_PROMPT_QPCS_FACTOR = qpcs_directive("qpcs-profilo") + "\n" + _FACTOR_TABLE_RULES
 
-# QPCS — guided analysis of self-assessment results (7-step guided path)
+# QPCS — guided analysis of imported self-assessment results
 DEFAULT_SYSTEM_PROMPT_QPCS_ANALYSIS = _text("default_system_prompt_qpcs_analysis")
 
 DEFAULT_SYSTEM_PROMPT_QPCS_SUMMARY = _text("default_system_prompt_qpcs_summary")
@@ -2385,7 +2380,7 @@ DEFAULT_OBIETTIVO_STUDIO_GUIDED_STEPS: List[Dict] = _obiettivo_guided_steps("OBI
 DEFAULT_OBIETTIVO_DOCENZA_GUIDED_STEPS: List[Dict] = _obiettivo_guided_steps("OBIETTIVO_DOCENZA")
 
 
-# --- Default QPCS guided steps (guided analysis of self-assessment results, 5 areas + summary) ---
+# --- Default QPCS guided steps (guided analysis of the six official scales plus a summary) ---
 
 DEFAULT_IDEA_GUIDED_STEPS: List[Dict] = [
     {
@@ -2508,7 +2503,7 @@ DEFAULT_QPCS_GUIDED_STEPS: List[Dict] = [
         "sort_order": 1,
         "label": "1. Lettura del Profilo",
         "prompt": (
-            "Read my whole QPCS profile before we explore the areas one by one: S1 (Managing emotions), S2 (Communication competence), S3 (Will and perseverance), S4 (Strategies and collaboration), S5 (Confidence and life project). "
+            "Read my whole QPCS profile before we explore the areas one by one: show the six official scales F1–F6 in order. "
             "For each of them give my score, its interpretation label and, in one or two "
             "sentences, what the area measures and how to interpret the supplied score. "
             "Treat every score as my own self-assessment, a reference point for reflection "
@@ -2547,116 +2542,39 @@ DEFAULT_QPCS_GUIDED_STEPS: List[Dict] = [
         "color_theme": "cyan",
         "questionnaire_type": "QPCS",
     },
-    {
-        "id": "qpcs-emozioni",
-        "sort_order": 2,
-        "label": "2. Gestione delle Emozioni",
-        "prompt": (
-            "You are now starting Area 1/5 - Managing emotions and anxiety. If a previous topic "
-            "was still open, close it in ONE short sentence, then focus fully on this area. "
-            "Explain the area in one or two simple sentences: how you recognise and handle "
-            "anxiety, fear of making mistakes and tension when facing difficult or demanding "
-            "tasks. Refer to the student's self-assessment result for this area as their own "
-            "self-perception, not a diagnosis. Then open the reflection with exactly ONE open question "
-            "on a single aspect: what they actually do when tension rises in a demanding task, never a "
-            "list of questions. Explore other aspects in later turns only if needed. If they reject a "
-            "reading or strategy, do not offer it again."
-        ),
-        "system_prompt_mode": "qpcs-analysis",
-        "color_theme": "blue",
-        "questionnaire_type": "QPCS",
-    },
-    {
-        "id": "qpcs-comunicazione",
-        "sort_order": 3,
-        "label": "3. Competenza Comunicativa",
-        "prompt": (
-            "You are now starting Area 2/5 - Communicative and relational competence. If the "
-            "previous area's conversation was still open, wrap it up in ONE short sentence (you "
-            "may briefly connect it to this area), then focus fully on this area and do NOT keep "
-            "discussing the previous topic. Explain the area in one or two simple sentences: how "
-            "you express your ideas, make sure you are understood and that you have understood "
-            "others, and how you feel when talking with new or important people. Refer to the "
-            "student's self-assessment result for this area as self-perception, not a "
-            "judgement or diagnosis. Then open the reflection with exactly ONE open question on a "
-            "single aspect: what they actually do when they need to share ideas in study or group "
-            "work, never a list of questions. Explore other aspects in later turns only if needed. "
-            "If they reject a reading or strategy, do not offer it again."
-        ),
-        "system_prompt_mode": "qpcs-analysis",
-        "color_theme": "indigo",
-        "questionnaire_type": "QPCS",
-    },
-    {
-        "id": "qpcs-volizione",
-        "sort_order": 4,
-        "label": "4. Volontà e Perseveranza",
-        "prompt": (
-            "You are now starting Area 3/5 - Will, perseverance and commitment. If the previous "
-            "area's conversation was still open, wrap it up in ONE short sentence (you may briefly "
-            "connect it to this area), then focus fully on this area and do NOT keep discussing "
-            "the previous topic. Explain the area in one or two simple sentences: how you keep "
-            "going and finish what you start, even when a task is boring or tiring, and how you "
-            "stay focused. Refer to the student's self-assessment result for this area as "
-            "self-perception, not a judgement or diagnosis. Then open the reflection with exactly "
-            "ONE open question on a single aspect: what they actually do when study becomes tedious "
-            "or difficult, never a list of questions. Explore other aspects in later turns only if "
-            "needed. If they reject a reading or strategy, do not offer it again."
-        ),
-        "system_prompt_mode": "qpcs-analysis",
-        "color_theme": "amber",
-        "questionnaire_type": "QPCS",
-    },
-    {
-        "id": "qpcs-apprendimento",
-        "sort_order": 5,
-        "label": "5. Strategie e Collaborazione",
-        "prompt": (
-            "You are now starting Area 4/5 - Learning and collaboration strategies. If the "
-            "previous area's conversation was still open, wrap it up in ONE short sentence (you "
-            "may briefly connect it to this area), then focus fully on this area and do NOT keep "
-            "discussing the previous topic. Explain the area in one or two simple sentences: how "
-            "you study and learn - connecting new things to what you already know, spotting the "
-            "important information and applying it to real life - and how you work together with "
-            "others. Refer to the student's self-assessment result for this area as "
-            "self-perception, not a judgement or diagnosis. Then open the reflection with exactly "
-            "ONE open question on a single aspect: what strategies they actually use when studying "
-            "new material, never a list of questions. Explore other aspects in later turns only if "
-            "needed. If they reject a reading or strategy, do not offer it again."
-        ),
-        "system_prompt_mode": "qpcs-analysis",
-        "color_theme": "teal",
-        "questionnaire_type": "QPCS",
-    },
-    {
-        "id": "qpcs-fiducia",
-        "sort_order": 6,
-        "label": "6. Fiducia e Progetto di Vita",
-        "prompt": (
-            "You are now starting Area 5/5 - Confidence in one's own competences and sense/project "
-            "of life. If the previous area's conversation was still open, wrap it up in ONE short "
-            "sentence (you may briefly connect it to this area), then focus fully on this area and "
-            "do NOT keep discussing the previous topic. Explain the area in one or two simple "
-            "sentences: how capable you feel of succeeding in your activities and whether you have "
-            "a sense of what matters to you and an idea of a life or career project. Refer to the "
-            "student's self-assessment result for this area as self-perception, not a "
-            "judgement or diagnosis. Then open the reflection with exactly ONE open question on a "
-            "single aspect: how their confidence shapes choices about study or future plans, never "
-            "a list of questions. Explore other aspects in later turns only if needed. If they "
-            "reject a reading or strategy, do not offer it again."
-        ),
-        "system_prompt_mode": "qpcs-analysis",
-        "color_theme": "rose",
-        "questionnaire_type": "QPCS",
-    },
+    *[
+        {
+            "id": step_id,
+            "sort_order": order,
+            "label": factor["labels"]["it"],
+            "label_i18n": factor["labels"],
+            "prompt": (
+                f"Explore {factor['code']} ({factor['labels']['en']}) using the person's own stanine as a starting point. "
+                f"Use an example from learning or work. {focus} Ask exactly one open question and wait for the answer. "
+                "Explore further only as needed. Accept corrections and follow the person's choice to move on. "
+                "Save practical advice for the Strategies and advice step."
+            ),
+            "system_prompt_mode": "qpcs-analysis",
+            "color_theme": theme,
+            "questionnaire_type": "QPCS",
+        }
+        for order, (factor, (step_id, theme, focus)) in enumerate(zip(QPCS_FACTORS, (
+            ("qpcs-comunicazione", "indigo", "Ask about a recent occasion of learning or working together."),
+            ("qpcs-emozioni", "blue", "Ask what they did when anxiety rose during a demanding task."),
+            ("qpcs-volizione", "amber", "Ask how they planned, monitored or kept going on a difficult task."),
+            ("qpcs-apprendimento", "teal", "Ask how they checked understanding or revised a strategy after a setback."),
+            ("qpcs-prospettiva", "purple", "Ask what made a recent learning or work experience meaningful."),
+            ("qpcs-fiducia", "rose", "Ask about an occasion that helped them judge what they could do."),
+        )), start=2)
+    ],
     {
         "id": "qpcs-sintesi",
-        "sort_order": 7,
-        "label": "7. Sintesi e Piano d'Azione",
+        "sort_order": 8,
+        "label": "8. Sintesi e Piano d'Azione",
         "prompt": (
             "You are now producing the final summary of the QPCS results analysis. If the "
             "previous area's conversation was still open, close it in ONE short sentence, then "
-            "move to the summary. FIRST, briefly recall the five areas so "
+            "move to the summary. FIRST, briefly recall the six scales so "
             "the student sees the whole picture. THEN integrate their self-assessment results "
             "into an overall reading (perceived strengths and areas they feel less sure about, "
             "treating the scores as reference points, not judgements), with recurring resources, "

@@ -6,6 +6,7 @@ Vedi docs/validazione/progetto-validazione-qsa-qsar-sv-en.md.
 """
 
 from .qpcc import FACTORS as QPCC_FACTORS
+from .qpcs import FACTORS as QPCS_FACTORS
 from .riasec import INSTRUMENT_SPEC as RIASEC_INSTRUMENT
 
 INSTRUMENT_CATALOG_DEFAULTS = {
@@ -277,40 +278,12 @@ INSTRUMENT_CATALOG_DEFAULTS = {
         "response_scale_min": 1,
         "response_scale_max": 4,
         "report_scale_type": "stanine",
-        "factors": [
-            {"code": "S1", "dimension": "managing_emotions", "orientation": "resource", "label_en": "Managing emotions", "label_sv": "Hantera känslor"},
-            {"code": "S2", "dimension": "communicative_competence", "orientation": "resource", "label_en": "Communicative competence", "label_sv": "Kommunikativ kompetens"},
-            {"code": "S3", "dimension": "will_perseverance", "orientation": "resource", "label_en": "Will & perseverance", "label_sv": "Vilja & uthållighet"},
-            {"code": "S4", "dimension": "strategies_collaboration", "orientation": "resource", "label_en": "Strategies & collaboration", "label_sv": "Strategier & samarbete"},
-            {"code": "S5", "dimension": "confidence_life_project", "orientation": "resource", "label_en": "Confidence & life project", "label_sv": "Tilltro & livsprojekt"},
-        ],
-        "items": [
-            {"item_number": 1, "factor_code": "S1", "reverse_scoring": False, "text_en": "I feel calm and relaxed when I sit down to study.", "text_sv": "Jag känner mig lugn och avslappnad när jag studerar."},
-            {"item_number": 2, "factor_code": "S1", "reverse_scoring": False, "text_en": "I know how to handle my anxiety before an exam.", "text_sv": "Jag vet hur jag hanterar min oro inför ett prov."},
-            {"item_number": 3, "factor_code": "S1", "reverse_scoring": False, "text_en": "When I feel tense about schoolwork, I have ways to relax.", "text_sv": "När jag känner mig spänd över skolarbete har jag sätt att koppla av."},
-            {"item_number": 4, "factor_code": "S1", "reverse_scoring": False, "text_en": "Worrying about tests rarely interferes with my performance.", "text_sv": "Oro inför prov påverkar sällan mina prestationer."},
-            {"item_number": 5, "factor_code": "S1", "reverse_scoring": False, "text_en": "I can stay calm even when the workload is heavy.", "text_sv": "Jag kan hålla mig lugn även när arbetsbelastningen är tung."},
-            {"item_number": 6, "factor_code": "S2", "reverse_scoring": False, "text_en": "I express my ideas clearly when working in a group.", "text_sv": "Jag uttrycker mina idéer tydligt när jag arbetar i grupp."},
-            {"item_number": 7, "factor_code": "S2", "reverse_scoring": False, "text_en": "I find it easy to ask for help when I need it.", "text_sv": "Jag har lätt för att be om hjälp när jag behöver det."},
-            {"item_number": 8, "factor_code": "S2", "reverse_scoring": False, "text_en": "I feel comfortable explaining things to my classmates.", "text_sv": "Jag känner mig bekväm med att förklara saker för mina klasskamrater."},
-            {"item_number": 9, "factor_code": "S2", "reverse_scoring": False, "text_en": "I listen carefully to others' opinions during discussions.", "text_sv": "Jag lyssnar noga på andras åsikter under diskussioner."},
-            {"item_number": 10, "factor_code": "S2", "reverse_scoring": False, "text_en": "I can adapt my communication style to different people.", "text_sv": "Jag kan anpassa mitt sätt att kommunicera till olika personer."},
-            {"item_number": 11, "factor_code": "S3", "reverse_scoring": False, "text_en": "When I decide to do something, I see it through to the end.", "text_sv": "När jag bestämmer mig för att göra något fullföljer jag det."},
-            {"item_number": 12, "factor_code": "S3", "reverse_scoring": False, "text_en": "I keep working on a task even when it becomes difficult.", "text_sv": "Jag fortsätter arbeta med en uppgift även när den blir svår."},
-            {"item_number": 13, "factor_code": "S3", "reverse_scoring": False, "text_en": "I do not give up easily on challenging assignments.", "text_sv": "Jag ger inte lätt upp vid utmanande uppgifter."},
-            {"item_number": 14, "factor_code": "S3", "reverse_scoring": False, "text_en": "I manage my time well and meet deadlines.", "text_sv": "Jag planerar min tid väl och håller deadline."},
-            {"item_number": 15, "factor_code": "S3", "reverse_scoring": False, "text_en": "I push myself to finish my work even when I feel tired.", "text_sv": "Jag pressar mig själv att slutföra mitt arbete även när jag är trött."},
-            {"item_number": 16, "factor_code": "S4", "reverse_scoring": False, "text_en": "I organise my study material in a way that helps me learn.", "text_sv": "Jag organiserar mitt studiematerial på ett sätt som hjälper mig att lära."},
-            {"item_number": 17, "factor_code": "S4", "reverse_scoring": False, "text_en": "I use different learning strategies depending on the subject.", "text_sv": "Jag använder olika inlärningsstrategier beroende på ämne."},
-            {"item_number": 18, "factor_code": "S4", "reverse_scoring": False, "text_en": "I review my notes regularly to reinforce my understanding.", "text_sv": "Jag går igenom mina anteckningar regelbundet för att befästa min förståelse."},
-            {"item_number": 19, "factor_code": "S4", "reverse_scoring": False, "text_en": "I find it helpful to study together with classmates.", "text_sv": "Jag tycker att det är hjälpsamt att studera tillsammans med klasskamrater."},
-            {"item_number": 20, "factor_code": "S4", "reverse_scoring": False, "text_en": "I contribute actively when working in a team.", "text_sv": "Jag bidrar aktivt när jag arbetar i team."},
-            {"item_number": 21, "factor_code": "S5", "reverse_scoring": False, "text_en": "I believe I have the ability to succeed in my studies.", "text_sv": "Jag tror att jag har förmågan att lyckas i mina studier."},
-            {"item_number": 22, "factor_code": "S5", "reverse_scoring": False, "text_en": "I feel confident about making decisions for my future.", "text_sv": "Jag känner mig trygg med att fatta beslut om min framtid."},
-            {"item_number": 23, "factor_code": "S5", "reverse_scoring": False, "text_en": "I can identify my strengths and areas for improvement.", "text_sv": "Jag kan identifiera mina styrkor och områden att förbättra."},
-            {"item_number": 24, "factor_code": "S5", "reverse_scoring": False, "text_en": "I have a clear sense of direction for my career path.", "text_sv": "Jag har en tydlig riktning för min karriärväg."},
-            {"item_number": 25, "factor_code": "S5", "reverse_scoring": False, "text_en": "I trust that my efforts will lead to good outcomes.", "text_sv": "Jag litar på att mina ansträngningar leder till goda resultat."},
-        ],
+        "factors": [dict(code=f["code"], dimension=f["dimension"], orientation=f["orientation"],
+                         label_en=f["labels"]["en"], label_sv=f["labels"]["sv"],
+                         label_it=f["labels"]["it"], label_es=f["labels"]["es"], label_i18n=f["labels"])
+                    for f in QPCS_FACTORS],
+        # The historical 25 replacement items cannot produce official QPCS stanines.
+        "items": [],
     },
     "QPCC": {
         "name_en": "Perceived Competences and Beliefs Questionnaire",
