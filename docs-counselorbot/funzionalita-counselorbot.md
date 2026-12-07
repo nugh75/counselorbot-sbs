@@ -3278,26 +3278,45 @@ l’inglese.
 
 Ognuno vede solo le proprie risposte. Le prove sono file `valutazione.json` del diario
 degli esperimenti, non dati della piattaforma; le risposte finiscono su GitHub solo in forma
-anonima, con un identificativo del valutatore che non contiene nomi né email.
+anonima, con un identificativo del valutatore che non contiene nomi né email. Solo dopo che
+il valutatore ha completato tutti i casi di un task si sblocca il riepilogo di calibrazione
+anonimo (`GET /research/evaluations/{task_id}/calibration`): mostra il numero di valutatori
+anonimi, l’accordo tra valutatori umani e l’accordo Umano ↔ Giudice con i casi di disaccordo
+cliccabili (nessun dato personale esposto, e il confronto resta nascosto finché la prova non
+è finita per preservare la cecità del giudizio).
 
 ### Ricerca: Classifica e Documentazione (#1141, dicembre 2026)
 
-Stesso accesso delle Valutazioni: due nuove voci del menu **Ricerca**.
+Stesso accesso delle Valutazioni: il menu **Ricerca** comprende ora **Ricerca** (`/ricerca`, dashboard operativa con stato del runner/coda in corso, giro corrente, miglior configurazione, stato delle modifiche rispetto alla baseline e avanzamento delle prove umane), **Classifica** (`/ricerca/classifica`), **Modifiche** (`/ricerca/modifiche`), **Chat** (`/ricerca/chat`), **Valutazioni** (`/ricerca/valutazioni`) e **Documentazione** (`/ricerca/documentazione`).
 
 **Classifica** (`/ricerca/classifica`) mostra come vanno i modelli provati nelle chat
 simulate, per **giro**: un giro è una versione del codice e dei prompt provata da ogni
 variante del modello (con o senza ragionamento, con o senza lettura del messaggio) sulle
-stesse situazioni. La pagina apre sul giro più recente (v2, dopo le correzioni delle risposte
-rotte, solo modelli locali); un selettore passa al giro precedente o a tutte le chat, prove
-comprese. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
+stesse situazioni. La pagina apre sul giro più recente; un selettore passa al giro precedente
+(segnalando con un avviso se un giro come v1 non è direttamente confrontabile) o a tutte le chat,
+prove comprese. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
 punteggio assoluto (0-100) tra quelle affidabili, cioè con almeno 5 chat e al massimo il 20% di
-risposte rotte; una tabella modello × impostazione con il punteggio di ogni variante e le chat
-fatte; le risposte rotte divise per gravità (grave, media, lieve); un grafico qualità contro
-velocità. Il resto (forza nei confronti a coppie, mappa per strumento, griglia, costi, tabella
-con tutti i numeri) è nella sezione chiusa «Dettagli». Restano i filtri Tutti / Locali / API e
-per strumento. La nota «Come si legge e limiti» spiega i numeri (studenti simulati, giudizi di
-modelli di decisione tarati su un campione umano) e mostra da quale file e con quale script sono
-calcolati. Se la classifica non è ancora stata generata, la pagina lo dice.
+risposte rotte, con rilevazione di parità statistiche sugli intervalli di confidenza (`tiedLeaders`),
+avviso di classifica provvisoria sotto le 5 chat ed elenco delle varianti scartate dal gate;
+una tabella modello × impostazione (adattata a schede su schermi stretti) con il punteggio e
+l’avanzamento di ogni variante; il pannello delta tra giri (`v2 − v1` sulle chat comuni con IC);
+il riquadro qualità v3 a 6 aree (stato di taratura finché il giudice v3 non è calibrato, mai voti
+LLM finti); le risposte rotte divise per gravità (grave, media, lieve) e per singola causa,
+con collegamenti cliccabili che aprono direttamente `/ricerca/chat` filtrato su quel difetto e
+variante; un grafico qualità contro velocità. Il resto (forza nei confronti a coppie, mappa per
+strumento, griglia, costi, tabella con tutti i numeri) è nella sezione chiusa «Dettagli».
+Restano i filtri Tutti / Locali / API e per strumento. La nota «Come si legge e limiti» spiega
+i numeri e mostra da quale file e con quale script sono calcolati. Se la classifica non è ancora
+stata generata, la pagina lo dice.
+
+**Modifiche** (`/ricerca/modifiche`) affianca alle schede per coppia di test gemelle il grafico a
+gradini della storia dei giri (`v1 → v2`, punteggio assoluto `0–100` e `rotte_grave`) e i link
+«Confronta le chat gemelle →» che aprono le due trascrizioni affiancate in `/ricerca/chat`.
+
+**Chat** (`/ricerca/chat`) è il lettore interattivo delle chat simulate (`GET /research/chats` e
+`GET /research/chats/detail`): permette di filtrare per modello, giro, strumento, gravità o singola
+causa di difetto, saltare direttamente al turno rotto, ispezionare il profilo sintetico con i fattori
+invertiti e aprire il confronto affiancato tra chat gemelle tramite parametro `compare`.
 
 **Documentazione** (`/ricerca/documentazione`) raccoglie i resoconti dei test: indice a
 sinistra (Diario esperimenti, Resoconti, Griglia di valutazione, Decisioni per modello,
