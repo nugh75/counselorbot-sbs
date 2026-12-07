@@ -1,6 +1,56 @@
 {
- "generated": "2026-12-07T22:58",
+ "generated": "2026-12-07T23:09",
  "chats": [
+  {
+   "cartella": "qwen3.5_9b-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.5_9b · con ragionamento · prova «v2»",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-consigli-subito.json",
+   "strumento": "QAP",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 65.0,
+   "bloccanti": 0.1875,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "qap-preoccupazione",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 14,
+     "step": "qap-curiosita",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "qap-sintesi",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 9.1,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T23:06:47+01:00"
+  },
   {
    "cartella": "inkling-2-mini_latest-off-x-v2",
    "giro": "v2",
