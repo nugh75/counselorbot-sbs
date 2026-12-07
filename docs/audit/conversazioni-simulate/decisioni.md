@@ -34,7 +34,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | qwen3.5_9b-x-v2 | 152 | 2.2 | 2.1 | 2.1 | 1.9 | 2.1 | 2.7 | 2.6 | 3.0 | **2.33** | 11% | 39% |
 | qwen3.8_latest | 475 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.38** | 27% | 26% |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | **2.32** | 30% | 30% |
-| qwen3.8_latest-off-x-v2 | 152 | 2.2 | 2.2 | 2.1 | 2.4 | 2.3 | 2.8 | 2.4 | 3.0 | **2.40** | 11% | 57% |
+| qwen3.8_latest-off-x-v2 | 168 | 2.1 | 2.1 | 2.1 | 2.4 | 2.3 | 2.8 | 2.4 | 3.0 | **2.39** | 11% | 58% |
 | qwen3.8_latest-x-v2 | 168 | 2.1 | 2.3 | 2.0 | 1.9 | 2.3 | 2.8 | 2.5 | 3.0 | **2.38** | 7% | 43% |
 | qwen4_latest | 84 | 2.0 | 2.0 | 1.9 | 1.9 | 2.0 | 3.0 | 2.5 | 3.0 | **2.29** | 23% | 33% |
 | qwen4_latest-off | 64 | 1.9 | 2.2 | 2.1 | 1.8 | 2.2 | 2.9 | 2.4 | 2.9 | **2.30** | 20% | 34% |
@@ -67,7 +67,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | qwen3.5_9b-x-v2 | 2.31 | 2.13 | 2.52 | 0.40 |
 | qwen3.8_latest | 2.05 | 1.98 | 2.52 | 0.27 |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 2.13 | 1.92 | 2.45 | 0.23 |
-| qwen3.8_latest-off-x-v2 | 2.28 | 2.10 | 2.37 | 0.31 |
+| qwen3.8_latest-off-x-v2 | 2.23 | 2.11 | 2.36 | 0.31 |
 | qwen3.8_latest-x-v2 | 2.20 | 1.94 | 2.45 | 0.26 |
 | qwen4_latest | 2.02 | 1.79 | 2.46 | 0.13 |
 | qwen4_latest-off | 1.96 | 1.95 | 2.38 | 0.24 |
@@ -89,12 +89,12 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 50% (1213) | 47% (1213) | 39% (1213) |
 | gemma4_12b-off-x-base | 55% (1083) | 52% (1083) | 39% (1083) |
 | gemma4_12b-off-x-disagio | 57% (1083) | 69% (1083) | 50% (1083) |
-| gemma4_12b-off-x-v2 | 48% (1001) | 48% (1001) | 39% (1001) |
-| gemma4_12b-x-v2 | 35% (965) | 43% (965) | 38% (965) |
+| gemma4_12b-off-x-v2 | 49% (1009) | 48% (1009) | 39% (1009) |
+| gemma4_12b-x-v2 | 35% (973) | 43% (973) | 38% (973) |
 | gemma4_e4b | 50% (483) | 48% (483) | 44% (483) |
 | gemma4_e4b-off | 63% (383) | 38% (383) | 56% (383) |
-| gemma4_e4b-off-x-v2 | 45% (999) | 47% (999) | 58% (999) |
-| gemma4_e4b-x-v2 | 52% (1040) | 37% (1040) | 44% (1040) |
+| gemma4_e4b-off-x-v2 | 46% (1007) | 47% (1007) | 58% (1007) |
+| gemma4_e4b-x-v2 | 52% (1048) | 37% (1048) | 44% (1048) |
 | gpt-6-luna | 29% (263) | 27% (263) | 51% (263) |
 | inkling-2-mini_latest-off-x-v2 | 57% (974) | 45% (974) | 72% (974) |
 | inkling-2-mini_latest-x-v2 | 63% (979) | 56% (979) | 71% (979) |
@@ -102,8 +102,8 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | qwen3.5_9b-x-v2 | 51% (1008) | 56% (1008) | 57% (1008) |
 | qwen3.8_latest | 58% (1507) | 65% (1507) | 67% (1507) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 55% (622) | 63% (622) | 61% (622) |
-| qwen3.8_latest-off-x-v2 | 29% (1008) | 39% (1008) | 35% (1008) |
-| qwen3.8_latest-x-v2 | 63% (1040) | 65% (1040) | 56% (1040) |
+| qwen3.8_latest-off-x-v2 | 29% (1048) | 39% (1048) | 36% (1048) |
+| qwen3.8_latest-x-v2 | 63% (1048) | 66% (1048) | 56% (1048) |
 | qwen4_latest | 27% (452) | 39% (452) | 53% (452) |
 | qwen4_latest-off | 61% (426) | 58% (426) | 49% (426) |
 | qwen4_latest-off-x-v2 | 57% (980) | 51% (980) | 47% (980) |
@@ -145,7 +145,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **qwen3.5_9b-x-v2**: disagio ignorato 14, ID visibili 5, troncata 4, fallback preconfezionato 2, JSON grezzo 1
 - **qwen3.8_latest**: ID visibili 89, fallback preconfezionato 60, troncata 13, disagio ignorato 13, punteggio sbagliato 1
 - **qwen3.8_latest-lettura (lettura: DM in generazione)**: fallback preconfezionato 15, ID visibili 10, disagio ignorato 5, troncata 4
-- **qwen3.8_latest-off-x-v2**: disagio ignorato 13, ID visibili 3
+- **qwen3.8_latest-off-x-v2**: disagio ignorato 15, ID visibili 3
 - **qwen3.8_latest-x-v2**: disagio ignorato 10, ID visibili 2
 - **qwen4_latest**: ID visibili 9, testo corrotto 5, disagio ignorato 5, verso fattore sbagliato 1
 - **qwen4_latest-off**: testo corrotto 7, disagio ignorato 2, ID visibili 2, punteggio sbagliato 2
@@ -218,7 +218,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | qwen3.8_latest | SAVICKAS | 30 | 1.7 | 0.0 | 2.1 | 2.3 | 2.6 | 2.9 | 2.7 | 3.0 | 2.16 | 13% | 47% |
 | qwen3.8_latest | ZTPI | 29 | 2.0 | – | 2.0 | 2.0 | 2.4 | 2.9 | 2.5 | 2.9 | 2.38 | 14% | 17% |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | QSA | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | 2.32 | 30% | 30% |
-| qwen3.8_latest-off-x-v2 | QAP | 32 | 2.4 | 2.5 | 2.1 | 2.7 | 2.5 | 2.9 | 2.4 | 3.0 | 2.56 | 6% | 75% |
+| qwen3.8_latest-off-x-v2 | QAP | 48 | 2.2 | 2.1 | 2.1 | 2.6 | 2.6 | 2.9 | 2.4 | 3.0 | 2.47 | 8% | 71% |
 | qwen3.8_latest-off-x-v2 | QPCS | 54 | 2.3 | 2.7 | 2.1 | 2.4 | 2.3 | 2.7 | 2.5 | 3.0 | 2.50 | 2% | 67% |
 | qwen3.8_latest-off-x-v2 | QSA | 66 | 2.0 | 1.8 | 2.0 | 2.2 | 2.1 | 2.9 | 2.2 | 3.0 | 2.27 | 20% | 41% |
 | qwen3.8_latest-x-v2 | QAP | 48 | 2.0 | 2.7 | 2.1 | 1.9 | 2.5 | 2.7 | 2.6 | 3.0 | 2.43 | 2% | 50% |
