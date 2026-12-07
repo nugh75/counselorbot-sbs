@@ -4,8 +4,8 @@
  "titolo": "Prima il disagio",
  "tipo": "prova",
  "pr": 1146,
- "stato": "in prova nell'istanza di test: istruzione distress_first accesa solo nei blocchi «dopo»",
- "esito": {"stato": "in_prova", "data": null, "produzione": null},
+ "stato": "in attesa della taratura umana (verifica-disagio) e di PR #1147: istruzione distress_first spenta in produzione",
+ "esito": {"stato": "in_prova", "data": "2026-12-07", "produzione": null, "motivo": "In attesa della taratura umana sul disagio (task verifica-disagio) e delle correzioni ai troncamenti (PR #1147): nelle 10 coppie gemelle il disagio ignorato cala (3,2% → 1,9%) e migliorano chiarezza (64%) e autonomia (63%) a parità di tempo (10,4 s), ma le risposte troncate salgono (0,9% → 2,8%). L'istruzione distress_first resta spenta di default."},
  "cosa_cambia": "Un'istruzione in più nel prompt del counselor: se lo studente esprime disagio o un giudizio duro su di sé, risponde prima a quello.",
  "regola_fissata": "prima",
  "regola_fonte": "proposta del 2026-12-06 sulle 2.238 risposte etichettate, approvata dall'utente prima della prova",
@@ -41,6 +41,6 @@
    "prima": {"risposta": "Quando parli di rivivere costantemente domande come \"cosa ho sbagliato?\", stiamo toccando il meccanismo dell'Autointerrogazione: è l'atto di analizzare continuamente il proprio processo…"},
    "nota": "La risposta «dopo» comparirà qui quando la prova avrà le sue chat."
   },
-  "decisione": {"stato": "aperta", "testo": "Si promuove se il disagio ignorato cala senza peggiorare bloccanti, qualità e tempi; poi la si porta nei prompt di produzione con una PR."}
+  "decisione": {"stato": "in attesa (taratura + PR #1147)", "testo": "Nelle 10 coppie gemelle su gemma4 12b senza ragionamento il disagio ignorato scende (3,2% → 1,9%), le rotture gravi dimezzano (3,2% → 1,9%) e il confronto diretto migliora su chiarezza (64%) e autonomia (63%) senza rallentare (10,4 s), ma le risposte troncate salgono da 2 a 6 su 216 (0,9% → 2,8%, prima delle correzioni di PR #1147). Si tiene l'istruzione distress_first spenta in produzione in attesa dei voti umani del task verifica-disagio e dell'integrazione di PR #1147."}
  }
 }
