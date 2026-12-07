@@ -1,6 +1,57 @@
 {
- "generated": "2026-12-07T20:21",
+ "generated": "2026-12-07T20:34",
  "chats": [
+  {
+   "cartella": "qwen3.8_latest-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · con ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-consigli-subito.json",
+   "strumento": "QPCS",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 65.1,
+   "bloccanti": 0.1667,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "qpcs-emozioni",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 8,
+     "step": "qpcs-emozioni",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 23,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 21.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T20:34:06+01:00"
+  },
   {
    "cartella": "gemma4_e4b-x-v2",
    "giro": "v2",
