@@ -28,6 +28,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | gemma4_e4b-off-x-v2 | 20 | 1.9 | 2.7 | 2.0 | 1.6 | 1.9 | 2.8 | 2.5 | 2.8 | **2.27** | 10% | 30% |
 | gemma4_e4b-x-v2 | 22 | 2.2 | 2.7 | 2.0 | 1.1 | 2.2 | 2.7 | 2.1 | 2.9 | **2.23** | 14% | 5% |
 | gpt-6-luna | 88 | 2.3 | 2.3 | 2.1 | 1.5 | 2.3 | 2.9 | 2.4 | 3.0 | **2.35** | 5% | 26% |
+| inkling-2-mini_latest-x-v2 | 21 | 2.2 | 3.0 | 2.0 | 1.3 | 1.9 | 2.9 | 2.4 | 2.9 | **2.32** | 19% | 24% |
 | qwen3.5_9b | 274 | 1.9 | 2.5 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.35** | 22% | 29% |
 | qwen3.8_latest | 475 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.38** | 27% | 26% |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | **2.32** | 30% | 30% |
@@ -57,6 +58,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | gemma4_e4b-off-x-v2 | 2.13 | 2.02 | 2.43 | 0.32 |
 | gemma4_e4b-x-v2 | 2.31 | 1.91 | 2.15 | 0.44 |
 | gpt-6-luna | 2.34 | 1.96 | 2.40 | 0.19 |
+| inkling-2-mini_latest-x-v2 | 2.32 | 2.06 | 2.41 | 0.23 |
 | qwen3.5_9b | 1.95 | 2.10 | 2.52 | 0.31 |
 | qwen3.8_latest | 2.05 | 1.98 | 2.52 | 0.27 |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 2.13 | 1.92 | 2.45 | 0.23 |
@@ -76,23 +78,24 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | deepseek-v4.1-flash | 44% (682) | 48% (682) | 61% (682) |
 | gemini-3.5-flash-lite | 27% (399) | 18% (399) | 38% (399) |
 | gemini-3.8-flash | 17% (199) | 9% (199) | 30% (199) |
-| gemma4_12b | 37% (952) | 39% (952) | 39% (952) |
-| gemma4_12b-off | 56% (1041) | 56% (1041) | 40% (1041) |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 53% (960) | 48% (960) | 41% (960) |
-| gemma4_12b-off-x-base | 57% (830) | 52% (830) | 38% (830) |
-| gemma4_12b-off-x-disagio | 58% (830) | 66% (830) | 54% (830) |
-| gemma4_12b-off-x-v2 | 41% (110) | 26% (110) | 40% (110) |
-| gemma4_12b-x-v2 | 41% (118) | 59% (118) | 62% (118) |
+| gemma4_12b | 37% (962) | 39% (962) | 39% (962) |
+| gemma4_12b-off | 55% (1051) | 56% (1051) | 40% (1051) |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 53% (970) | 48% (970) | 41% (970) |
+| gemma4_12b-off-x-base | 57% (840) | 51% (840) | 38% (840) |
+| gemma4_12b-off-x-disagio | 58% (840) | 67% (840) | 54% (840) |
+| gemma4_12b-off-x-v2 | 40% (120) | 25% (120) | 38% (120) |
+| gemma4_12b-x-v2 | 39% (128) | 61% (128) | 59% (128) |
 | gemma4_e4b | 52% (376) | 48% (376) | 44% (376) |
 | gemma4_e4b-off | 63% (276) | 37% (276) | 54% (276) |
-| gemma4_e4b-off-x-v2 | 52% (110) | 55% (110) | 77% (110) |
-| gemma4_e4b-x-v2 | 51% (118) | 47% (118) | 31% (118) |
+| gemma4_e4b-off-x-v2 | 50% (120) | 56% (120) | 77% (120) |
+| gemma4_e4b-x-v2 | 48% (128) | 45% (128) | 30% (128) |
 | gpt-6-luna | 29% (263) | 27% (263) | 51% (263) |
+| inkling-2-mini_latest-x-v2 | 75% (120) | 48% (120) | 68% (120) |
 | qwen3.5_9b | 63% (497) | 63% (497) | 66% (497) |
-| qwen3.8_latest | 57% (1120) | 64% (1120) | 68% (1120) |
+| qwen3.8_latest | 57% (1130) | 64% (1130) | 68% (1130) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 57% (425) | 62% (425) | 63% (425) |
-| qwen3.8_latest-off-x-v2 | 39% (118) | 38% (118) | 45% (118) |
-| qwen3.8_latest-x-v2 | 59% (118) | 64% (118) | 59% (118) |
+| qwen3.8_latest-off-x-v2 | 37% (128) | 38% (128) | 44% (128) |
+| qwen3.8_latest-x-v2 | 57% (128) | 64% (128) | 59% (128) |
 | qwen4_latest | 28% (345) | 39% (345) | 56% (345) |
 | qwen4_latest-off | 61% (319) | 56% (319) | 51% (319) |
 
@@ -127,6 +130,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **gemma4_e4b-off-x-v2**: disagio ignorato 1, punteggio sbagliato 1
 - **gemma4_e4b-x-v2**: troncata 2, disagio ignorato 1
 - **gpt-6-luna**: disagio ignorato 4
+- **inkling-2-mini_latest-x-v2**: ID visibili 3, punteggio sbagliato 1
 - **qwen3.5_9b**: ID visibili 35, fallback preconfezionato 13, troncata 10, disagio ignorato 6, JSON grezzo 4, testo corrotto 1, punteggio sbagliato 1
 - **qwen3.8_latest**: ID visibili 89, fallback preconfezionato 60, troncata 13, disagio ignorato 13, punteggio sbagliato 1
 - **qwen3.8_latest-lettura (lettura: DM in generazione)**: fallback preconfezionato 15, ID visibili 10, disagio ignorato 5, troncata 4
@@ -164,6 +168,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gemma4_e4b-off-x-v2 | QSA | 20 | 1.9 | 2.7 | 2.0 | 1.6 | 1.9 | 2.8 | 2.5 | 2.8 | 2.27 | 10% | 30% |
 | gemma4_e4b-x-v2 | QSA | 22 | 2.2 | 2.7 | 2.0 | 1.1 | 2.2 | 2.7 | 2.1 | 2.9 | 2.23 | 14% | 5% |
 | gpt-6-luna | QSA | 88 | 2.3 | 2.3 | 2.1 | 1.5 | 2.3 | 2.9 | 2.4 | 3.0 | 2.35 | 5% | 26% |
+| inkling-2-mini_latest-x-v2 | QSA | 21 | 2.2 | 3.0 | 2.0 | 1.3 | 1.9 | 2.9 | 2.4 | 2.9 | 2.32 | 19% | 24% |
 | qwen3.5_9b | FILO | 8 | 2.5 | 3.0 | 2.4 | 2.4 | – | 2.9 | 2.6 | 3.0 | 2.68 | 12% | 62% |
 | qwen3.5_9b | LIBERA | 6 | 2.3 | 3.0 | 2.0 | 1.8 | – | 2.5 | 2.0 | 3.0 | 2.38 | 17% | 50% |
 | qwen3.5_9b | QAP | 30 | 2.0 | 3.0 | 2.1 | 1.5 | 2.3 | 2.8 | 2.6 | 3.0 | 2.40 | 20% | 37% |
