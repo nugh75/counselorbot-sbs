@@ -34,7 +34,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | qwen3.5_9b-x-v2 | 22 | 2.1 | 2.7 | 2.1 | 1.8 | 2.0 | 2.9 | 2.4 | 3.0 | **2.38** | 5% | 36% |
 | qwen3.8_latest | 475 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.38** | 27% | 26% |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | **2.32** | 30% | 30% |
-| qwen3.8_latest-off-x-v2 | 22 | 2.2 | 2.7 | 2.0 | 2.2 | 2.1 | 2.8 | 2.3 | 3.0 | **2.42** | 5% | 55% |
+| qwen3.8_latest-off-x-v2 | 40 | 2.2 | 2.8 | 2.0 | 2.4 | 2.3 | 2.8 | 2.4 | 3.0 | **2.49** | 2% | 65% |
 | qwen3.8_latest-x-v2 | 40 | 2.2 | 2.5 | 2.1 | 2.1 | 2.5 | 2.9 | 2.6 | 3.0 | **2.49** | 8% | 65% |
 | qwen4_latest | 84 | 2.0 | 2.0 | 1.9 | 1.9 | 2.0 | 3.0 | 2.5 | 3.0 | **2.29** | 21% | 33% |
 | qwen4_latest-off | 64 | 1.9 | 2.2 | 2.1 | 1.8 | 2.2 | 2.9 | 2.4 | 2.9 | **2.30** | 20% | 34% |
@@ -67,7 +67,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | qwen3.5_9b-x-v2 | 2.25 | 2.00 | 2.40 | 0.32 |
 | qwen3.8_latest | 2.05 | 1.98 | 2.52 | 0.27 |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 2.13 | 1.92 | 2.45 | 0.23 |
-| qwen3.8_latest-off-x-v2 | 2.40 | 1.88 | 2.46 | 0.30 |
+| qwen3.8_latest-off-x-v2 | 2.38 | 2.04 | 2.49 | 0.34 |
 | qwen3.8_latest-x-v2 | 2.39 | 2.06 | 2.53 | 0.27 |
 | qwen4_latest | 2.02 | 1.79 | 2.46 | 0.13 |
 | qwen4_latest-off | 1.96 | 1.95 | 2.38 | 0.24 |
@@ -89,11 +89,11 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 53% (1003) | 48% (1003) | 41% (1003) |
 | gemma4_12b-off-x-base | 56% (873) | 51% (873) | 37% (873) |
 | gemma4_12b-off-x-disagio | 59% (873) | 67% (873) | 54% (873) |
-| gemma4_12b-off-x-v2 | 39% (176) | 30% (176) | 38% (176) |
-| gemma4_12b-x-v2 | 39% (185) | 57% (185) | 51% (185) |
+| gemma4_12b-off-x-v2 | 39% (185) | 30% (185) | 39% (185) |
+| gemma4_12b-x-v2 | 41% (193) | 56% (193) | 50% (193) |
 | gemma4_e4b | 52% (376) | 48% (376) | 44% (376) |
 | gemma4_e4b-off | 63% (276) | 37% (276) | 54% (276) |
-| gemma4_e4b-off-x-v2 | 51% (176) | 56% (176) | 75% (176) |
+| gemma4_e4b-off-x-v2 | 52% (185) | 57% (185) | 75% (185) |
 | gemma4_e4b-x-v2 | 49% (161) | 45% (161) | 30% (161) |
 | gpt-6-luna | 29% (263) | 27% (263) | 51% (263) |
 | inkling-2-mini_latest-off-x-v2 | 60% (161) | 35% (161) | 66% (161) |
@@ -102,8 +102,8 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | qwen3.5_9b-x-v2 | 40% (161) | 61% (161) | 43% (161) |
 | qwen3.8_latest | 57% (1160) | 64% (1160) | 68% (1160) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 57% (425) | 62% (425) | 63% (425) |
-| qwen3.8_latest-off-x-v2 | 38% (161) | 38% (161) | 43% (161) |
-| qwen3.8_latest-x-v2 | 61% (187) | 64% (187) | 59% (187) |
+| qwen3.8_latest-off-x-v2 | 35% (196) | 39% (196) | 42% (196) |
+| qwen3.8_latest-x-v2 | 63% (196) | 64% (196) | 61% (196) |
 | qwen4_latest | 28% (345) | 39% (345) | 56% (345) |
 | qwen4_latest-off | 61% (319) | 56% (319) | 51% (319) |
 | qwen4_latest-off-x-v2 | 47% (161) | 56% (161) | 57% (161) |
@@ -207,6 +207,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | qwen3.8_latest | SAVICKAS | 30 | 1.7 | 0.0 | 2.1 | 2.3 | 2.6 | 2.9 | 2.7 | 3.0 | 2.16 | 13% | 47% |
 | qwen3.8_latest | ZTPI | 29 | 2.0 | – | 2.0 | 2.0 | 2.4 | 2.9 | 2.5 | 2.9 | 2.38 | 14% | 17% |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | QSA | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | 2.32 | 30% | 30% |
+| qwen3.8_latest-off-x-v2 | QPCS | 18 | 2.2 | 3.0 | 2.1 | 2.6 | 2.5 | 2.7 | 2.6 | 3.0 | 2.58 | 0% | 78% |
 | qwen3.8_latest-off-x-v2 | QSA | 22 | 2.2 | 2.7 | 2.0 | 2.2 | 2.1 | 2.8 | 2.3 | 3.0 | 2.42 | 5% | 55% |
 | qwen3.8_latest-x-v2 | QPCS | 18 | 2.1 | 2.1 | 2.1 | 2.1 | 2.4 | 2.7 | 2.6 | 3.0 | 2.39 | 11% | 61% |
 | qwen3.8_latest-x-v2 | QSA | 22 | 2.4 | 2.7 | 2.1 | 2.1 | 2.5 | 3.0 | 2.6 | 3.0 | 2.56 | 5% | 68% |
