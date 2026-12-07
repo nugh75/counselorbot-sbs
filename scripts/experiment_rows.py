@@ -18,9 +18,11 @@ Verdict (`verdetto`, what the page shows first) per pair and per change:
   non_funziona    at least one criterion failed with enough data
   in_misura       not enough data yet; `avanzamento` says how many blocks are done, pending and when they end
   fermata         the queue will not bring more data (the variant was discarded or skipped): `motivo` says why
+  parziale        some planned pairs work and the rest stopped (`fermata`), without failing
 A change is non_funziona if one complete pair fails, funziona if every pair works, fermata if every pair
-stopped, otherwise in_misura. `esito` in esperimento.json (promossa | archiviata | in_prova) is the decision
-taken on the verdict: promoted changes form the «base attuale» the next changes are measured against.
+stopped, parziale if some pairs work and the rest stopped, otherwise in_misura. `esito` in esperimento.json
+(promossa | archiviata | in_prova) is the decision taken on the verdict: promoted changes form the «base
+attuale» the next changes are measured against.
 
 Fixes (`"tipo": "correzione"`): a deterministic defect, measured directly on the simulated replies instead of
 twin chats. `metriche`: [{"nome", "difetto": one of DEFECTS, "strumenti": [...], "attivo_dal": ISO time the fixed
@@ -30,7 +32,7 @@ the target on at least MIN_FIX_REPLIES replies.
 
 Criteria types:
   bloccanti_max        dopo: share of bot turns with a blocker <= valore
-  bloccanti_non_peggio dopo blocked share <= prima blocked share
+  bloccanti_non_peggio dopo total and serious (`rotte_grave`) shares stay within prima's 95% Wilson upper bound
   confronto_min        dopo wins >= valore of the direct comparisons with prima, on every dimension
   tempo_max            dopo median seconds per reply <= valore x prima
   difetto_ridotto      the named blocker is rarer after than before (share of bot turns)
@@ -128,7 +130,16 @@ def check(criterion: dict, before: dict, after: dict, h2h: dict) -> dict:
     if kind == "bloccanti_max" and after["bloccanti"] is not None:
         ok, detail = after["bloccanti"] <= value, f"{after['bloccanti']:.0%}"
     elif kind == "bloccanti_non_peggio" and None not in (after["bloccanti"], before["bloccanti"]):
-        ok, detail = after["bloccanti"] <= before["bloccanti"], f"{before['bloccanti']:.0%} → {after['bloccanti']:.0%}"
+        b_cap = before["bloccanti_max"] if before.get("bloccanti_max") is not None else before["bloccanti"]
+        gb, ga = before.get("rotte_grave"), after.get("rotte_grave")
+        if gb is not None and ga is not None:
+            gb_cap = wilson(gb, before["turni"])[1] if before.get("turni") else gb
+            grave_ok = ga <= (gb_cap if gb_cap is not None else gb)
+            ok = after["bloccanti"] <= b_cap and grave_ok
+            detail = f"{before['bloccanti']:.1%} → {after['bloccanti']:.1%} (gravi {gb:.1%} → {ga:.1%})"
+        else:
+            ok = after["bloccanti"] <= b_cap
+            detail = f"{before['bloccanti']:.1%} → {after['bloccanti']:.1%}"
     elif kind == "confronto_min":
         shares = [h2h[d]["vinti"] for d in DIMS]
         if None not in shares:
@@ -139,7 +150,7 @@ def check(criterion: dict, before: dict, after: dict, h2h: dict) -> dict:
     elif kind == "difetto_ridotto":
         name = criterion["difetto"]
         b, a = before["difetti"].get(name, 0.0), after["difetti"].get(name, 0.0)
-        ok, detail = a < b or (a == b == 0), f"{b:.0%} → {a:.0%}"
+        ok, detail = a < b or (a == b == 0), f"{b:.1%} → {a:.1%}"
     return {**criterion, "superato": ok, "valore_misurato": detail}
 
 
@@ -200,10 +211,10 @@ def change_verdict(states: list[str]) -> str:
         return "non_funziona"
     if states and all(s == "funziona" for s in states):
         return "funziona"
-    if states and all(s in ("fermata", "funziona") for s in states) and "funziona" not in states:
+    if states and all(s == "fermata" for s in states):
         return "fermata"
     if states and all(s in ("fermata", "funziona") for s in states):
-        return "funziona"
+        return "parziale"
     return "in_misura"
 
 
@@ -400,6 +411,16 @@ def self_test() -> int:
         convs = {"a.json": ({"transcript": [{"role": "assistant", "seconds": 5.0}]}, {"turns": [{"role": "assistant", "grid": {"G1": 3}, "blockers": ["ID visibili"]}]})}
         s = side(convs, {"a.json"})
         assert s["assoluto"] == 0.0 and s["rotte_lieve"] == 1.0 and s["rotte_grave"] == 0.0, s
+        b_side = {"turni": 216, "bloccanti": 0.0417, "bloccanti_max": wilson(9 / 216, 216)[1], "rotte_grave": 0.0324, "difetti": {}, "secondi": 10.0}
+        a_noise = {"turni": 216, "bloccanti": 0.0463, "rotte_grave": 0.0185, "difetti": {}, "secondi": 10.0}
+        a_total_spike = {"turni": 216, "bloccanti": 0.12, "rotte_grave": 0.0185, "difetti": {}, "secondi": 10.0}
+        a_grave_spike = {"turni": 216, "bloccanti": 0.075, "rotte_grave": 0.075, "difetti": {}, "secondi": 10.0}
+        assert check({"tipo": "bloccanti_non_peggio"}, b_side, a_noise, {})["superato"] is True
+        assert check({"tipo": "bloccanti_non_peggio"}, b_side, a_total_spike, {})["superato"] is False
+        assert check({"tipo": "bloccanti_non_peggio"}, b_side, a_grave_spike, {})["superato"] is False
+        assert change_verdict(["funziona", "fermata"]) == "parziale"
+        assert change_verdict(["fermata", "fermata"]) == "fermata"
+        assert change_verdict(["funziona", "funziona"]) == "funziona"
     print("self-test ok")
     return 0
 
