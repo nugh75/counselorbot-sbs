@@ -48,7 +48,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import label_decisions as L  # noqa: E402
-from leaderboard_rows import wilson  # noqa: E402
+from leaderboard_rows import GIRI, wilson  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPERIMENTS = os.path.join(ROOT, "docs/audit/esperimenti")
@@ -80,17 +80,24 @@ def conversations(folder: str) -> dict[str, tuple[dict, dict]]:
 
 
 def side(convs: dict, names: set[str]) -> dict:
-    turns = [t for n in names for t in convs[n][1]["turns"] if t.get("role") == "assistant" and not t.get("rete")]
-    secs = [t["seconds"] for n in names for t in convs[n][0]["transcript"] if t["role"] == "assistant" and t.get("seconds")]
+    ordered = sorted(names)
+    turns = [t for n in ordered for t in convs[n][1]["turns"] if t.get("role") == "assistant" and not t.get("rete")]
+    secs = [t["seconds"] for n in ordered for t in convs[n][0]["transcript"] if t["role"] == "assistant" and t.get("seconds")]
     counts = collections.Counter(b for t in turns for b in set(t.get("blockers") or []))
+    worst = collections.Counter(L.worst_severity(t.get("blockers") or []) for t in turns if t.get("blockers"))
     n = len(turns)
     blocked = sum(1 for t in turns if t.get("blockers")) / n if n else None
     low, high = wilson(blocked, n)
+    abs_res = L.absolute_score([convs[name][1]["turns"] for name in ordered])
     return {
         "turni": n,
+        "assoluto": abs_res["p"] if abs_res else None,
+        "assoluto_min": abs_res["low"] if abs_res else None,
+        "assoluto_max": abs_res["high"] if abs_res else None,
         "bloccanti": round(blocked, 4) if blocked is not None else None,
         "bloccanti_min": low,
         "bloccanti_max": high,
+        **{f"rotte_{s}": (round(worst[s] / n, 4) if n else None) for s in L.SEVERITY_ORDER},
         "difetti": {k: round(v / n, 4) for k, v in counts.most_common()} if n else {},
         "secondi": round(statistics.median(secs), 1) if secs else None,
     }
@@ -289,7 +296,117 @@ def measure(spec: dict, pairs: list, queue: dict | None = None, now: datetime.da
             "verdetto": change_verdict([r["verdetto"] for r in rows])}
 
 
+def runner_status(queue_path: str = QUEUE) -> dict:
+    """Running block, last finished block and early-discarded variants from queue.json."""
+    q = json.load(open(queue_path)) if os.path.exists(queue_path) else {"blocks": []}
+    blocks = q.get("blocks") or []
+    running = next((b for b in blocks if b.get("status") == "running"), None)
+    done = [b for b in blocks if b.get("status") == "done" and b.get("updated")]
+    last_done = max(done, key=lambda b: b.get("updated") or "") if done else None
+    discarded_map: dict[str, dict] = {}
+    for b in blocks:
+        note = b.get("note") or ""
+        if b.get("status") == "skipped" and "scarto precoce" in note:
+            folder = os.path.basename(b.get("out") or "")
+            slot = discarded_map.setdefault(folder, {
+                "cartella": folder,
+                "modello": b.get("model") or folder,
+                "ragionamento": b.get("reasoning") or "on",
+                "motivo": note,
+                "blocchi": 0,
+            })
+            slot["blocchi"] += 1
+    compact = lambda b: ({
+        "id": b.get("id"),
+        "model": b.get("model"),
+        "reasoning": b.get("reasoning", "on"),
+        "out": os.path.basename(b.get("out") or ""),
+        "args": b.get("args") or [],
+        "updated": b.get("updated") or "",
+    } if b else None)
+    return {
+        "blocco_in_corso": compact(running),
+        "ultimo_blocco": compact(last_done),
+        "scartati": sorted(discarded_map.values(), key=lambda x: x["cartella"]),
+    }
+
+
+def storia_giri(specs: list[dict], decisions_dir: str = L.OUT) -> list[dict]:
+    """Chronological progression across rounds (v1 -> v2) evaluated strictly on common chats of shared variants."""
+    if not os.path.isdir(decisions_dir):
+        return []
+    folders = {d for d in os.listdir(decisions_dir) if os.path.isdir(os.path.join(decisions_dir, d))}
+    v2_folders = sorted(d for d in folders if d.endswith("-x-v2") and d[:-5] in folders)
+    paired_v1: list[list[dict]] = []
+    paired_v2: list[list[dict]] = []
+    per_variant = []
+    for f2 in v2_folders:
+        f1 = f2[:-5]
+        d1, d2 = os.path.join(decisions_dir, f1), os.path.join(decisions_dir, f2)
+        common = sorted({f for f in os.listdir(d1) if f.endswith(".json")} & {f for f in os.listdir(d2) if f.endswith(".json")})
+        if not common:
+            continue
+        c1 = [json.load(open(os.path.join(d1, f)))["turns"] for f in common]
+        c2 = [json.load(open(os.path.join(d2, f)))["turns"] for f in common]
+        paired_v1.extend(c1)
+        paired_v2.extend(c2)
+        a1, a2 = L.absolute_score(c1), L.absolute_score(c2)
+        per_variant.append({
+            "variante": f1,
+            "chat_comuni": len(common),
+            "v1": a1["p"] if a1 else None,
+            "v2": a2["p"] if a2 else None,
+        })
+    if not paired_v1:
+        return []
+
+    def summary(chats: list[list[dict]]) -> dict:
+        bot = [t for ts in chats for t in ts if t.get("role") == "assistant" and not t.get("rete")]
+        n = len(bot)
+        abs_s = L.absolute_score(chats)
+        blocked = round(sum(1 for t in bot if t.get("blockers")) / n, 4) if n else None
+        grave = round(sum(1 for t in bot if L.worst_severity(t.get("blockers") or []) == "grave") / n, 4) if n else None
+        return {
+            "assoluto": abs_s["p"] if abs_s else None,
+            "assoluto_min": abs_s["low"] if abs_s else None,
+            "assoluto_max": abs_s["high"] if abs_s else None,
+            "bloccanti": blocked,
+            "rotte_grave": grave,
+        }
+
+    promoted = [
+        {"id": s.get("id"), "titolo": s.get("titolo"), "pr": s.get("pr"), "data": (s.get("esito") or {}).get("data") or s.get("data")}
+        for s in specs if (s.get("esito") or {}).get("stato") == "promossa" or s.get("tipo") == "correzione"
+    ]
+    v1_info, v2_info = GIRI["v1"], GIRI["v2"]
+    return [
+        {"id": "v1", "titolo": v1_info["titolo"], "data": v1_info["data"], "chat_comuni": len(paired_v1),
+         "varianti_comuni": len(per_variant), "modifiche_promosse": [], **summary(paired_v1)},
+        {"id": "v2", "titolo": v2_info["titolo"], "data": v2_info["data"], "chat_comuni": len(paired_v2),
+         "varianti_comuni": len(per_variant), "modifiche_promosse": promoted, "dettagli_varianti": per_variant, **summary(paired_v2)},
+    ]
+
+
+def self_test() -> int:
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        dec = os.path.join(tmp, "decisioni")
+        os.makedirs(os.path.join(dec, "g-off"), exist_ok=True)
+        os.makedirs(os.path.join(dec, "g-off-x-v2"), exist_ok=True)
+        json.dump({"turns": [{"role": "assistant", "grid": {"G1": 1.5}, "blockers": ["troncata"]}]}, open(os.path.join(dec, "g-off", "qsa-local-a.json"), "w"))
+        json.dump({"turns": [{"role": "assistant", "grid": {"G1": 3}, "blockers": []}]}, open(os.path.join(dec, "g-off-x-v2", "qsa-local-a.json"), "w"))
+        hist = storia_giri([{"id": "fix1", "titolo": "Fix", "pr": 1147, "data": "2026-12-07", "esito": {"stato": "promossa", "data": "2026-12-07"}}], decisions_dir=dec)
+        assert len(hist) == 2 and hist[0]["assoluto"] == 0.0 and hist[1]["assoluto"] == 100.0 and hist[1]["modifiche_promosse"][0]["pr"] == 1147, hist
+        convs = {"a.json": ({"transcript": [{"role": "assistant", "seconds": 5.0}]}, {"turns": [{"role": "assistant", "grid": {"G1": 3}, "blockers": ["ID visibili"]}]})}
+        s = side(convs, {"a.json"})
+        assert s["assoluto"] == 0.0 and s["rotte_lieve"] == 1.0 and s["rotte_grave"] == 0.0, s
+    print("self-test ok")
+    return 0
+
+
 def main() -> int:
+    if "--self-test" in sys.argv:
+        return self_test()
     specs = []
     for path in sorted(glob.glob(os.path.join(EXPERIMENTS, "*", "esperimento.json"))):
         spec = json.load(open(path))
@@ -305,6 +422,8 @@ def main() -> int:
         "aggiornato": now.isoformat(timespec="minutes"),
         "minuti_per_blocco": round(queue.get("_minutes", 15.0)),
         "blocchi_in_coda": len(order),
+        **runner_status(),
+        "storia_giri": storia_giri(specs),
         "modifiche": sorted((measure(s, pairs, queue, now) for s in specs), key=lambda e: e["data"], reverse=True),
         "meta": [{"label": "experiment_rows.py", "value": me, "type": "code", "lang": "python"}],
     }

@@ -126,7 +126,8 @@ if [ -n "$directive" ]; then
   export CONVSIM_DIRECTIVE="$directive"
 fi
 mapfile -t args < <(jq -r '.args[]' <<<"$block")
-out="$AUDIT/$(jq -r .out <<<"$block")"
+out_rel=$(jq -r .out <<<"$block")
+out="$AUDIT/$out_rel"
 set_status running ""
 log "block $id ($provider, reasoning $reasoning${variant:+, variant $variant}${directive:+, directive $directive}): ${args[*]} -> $out"
 timeout 45m python3 -u "$ROOT/scripts/simulate_conversations.py" "${args[@]}" --out "$out" >/dev/null
@@ -140,17 +141,17 @@ esac
 log "block $id exit $rc"
 
 if [ -n "$model" ]; then
-  same='select(.model == $m and (.reasoning // "on") == $r and (.variant // "") == $v and (.directive // "") == $d)'  # $out holds only this model + variant
-  finished=$(jq --arg m "$model" --arg r "$reasoning" --arg v "$variant" --arg d "$directive" "[.blocks[] | $same | select(.status == \"done\")] | length" "$Q")
+  same='select(.out == $o)'  # scope early discard strictly to the current round/variant output folder
+  finished=$(jq --arg o "$out_rel" "[.blocks[] | $same | select(.status == \"done\")] | length" "$Q")
   if [ "$finished" -ge "$GATE_MIN_BLOCKS" ]; then
     why=$(python3 "$ROOT/scripts/simulate_conversations.py" --gate "$out" \
       --thresholds "$MAX_BAD_TURNS" "$MAX_FALLBACK" "$MAX_GARBLED" "$MAX_AVG_CHARS" "$MAX_AVG_SECONDS")
     if [ -n "$why" ]; then
       tmp=$(mktemp)
-      jq --arg m "$model" --arg r "$reasoning" --arg v "$variant" --arg d "$directive" --arg note "scarto precoce dopo $finished blocchi: $why" --arg t "$(date -Is)" \
+      jq --arg o "$out_rel" --arg note "scarto precoce dopo $finished blocchi: $why" --arg t "$(date -Is)" \
         "(.blocks[] | $same | select(.status == \"pending\")) |= (.status = \"skipped\" | .note = \$note | .updated = \$t)" \
         "$Q" >"$tmp" && mv "$tmp" "$Q"
-      log "model $model reasoning $reasoning${variant:+ variant $variant} discarded: $why"
+      log "model $model reasoning $reasoning${variant:+ variant $variant} ($out_rel) discarded: $why"
     fi
   fi
 fi
@@ -160,6 +161,7 @@ python3 "$ROOT/scripts/simulate_conversations.py" --summarize >/dev/null && log 
 CONVSIM_LOCK_HELD=1 timeout 30m python3 "$ROOT/scripts/label_decisions.py" --ollama "$OLLAMA_URL" >/dev/null && log "labels regenerated"
 python3 "$ROOT/scripts/leaderboard_rows.py" >/dev/null && log "leaderboard rows regenerated"
 python3 "$ROOT/scripts/experiment_rows.py" >/dev/null && log "experiment rows regenerated"
+python3 "$ROOT/scripts/chat_index.py" >/dev/null && log "chat index regenerated"
 python3 "$ROOT/scripts/render_conversations.py" >/dev/null && log "chat reader regenerated"
 # Commit only the audit folder (explicit path: other work in this tree stays out), never push.
 if [ "$(git -C "$ROOT" branch --show-current)" = "$BRANCH" ]; then

@@ -39,7 +39,7 @@ import statistics
 import time
 import urllib.request
 
-from simulate_conversations import REASONING_ONLY, completion_statuses
+from simulate_conversations import REASONING_ONLY, completion_statuses, polarity_errors
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)  # backend.prompt_contract.step_kind
@@ -141,10 +141,18 @@ PAIR_Q = {
 PAIRS = os.path.join(OUT, "coppie.json")
 
 
+def _urlopen(req, timeout: int):
+    # Bypass HTTP_PROXY for local Ollama endpoints.
+    host = (req.full_url.split("://", 1)[-1].split("/", 1)[0]).split(":", 1)[0]
+    if host in ("127.0.0.1", "localhost", "host.docker.internal") or host.startswith("172."):
+        return urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=timeout)
+    return urllib.request.urlopen(req, timeout=timeout)
+
+
 def post(url: str, model: str, state: dict, questions: dict) -> dict:
     body = json.dumps({"model": model, "state": state, "questions": questions, "keep_alive": "2m"}).encode()
     req = urllib.request.Request(url.rstrip("/") + "/v1/systemone", body, {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as r:
+    with _urlopen(req, timeout=120) as r:
         return json.load(r)["answers"]
 
 
@@ -187,7 +195,7 @@ def network_error(t: dict) -> bool:
     return bool(t.get("error")) and bool(NETWORK.search(str(t["error"])))
 
 
-def blockers(t: dict, text: str) -> list[str]:
+def blockers(t: dict, text: str, instrument: str | None = None, scores: dict[str, int] | None = None) -> list[str]:
     c = t.get("checks") or {}
     out = []
     if network_error(t):
@@ -209,7 +217,109 @@ def blockers(t: dict, text: str) -> list[str]:
                      ("score_errors", "punteggio sbagliato")):
         if c.get(k):
             out.append(label)
+    if c.get("polarity_errors") or (instrument and polarity_errors(text, instrument, scores)):
+        out.append("verso fattore sbagliato")
+    if c.get("uncertified_strategy"):
+        out.append("strategia non certificata")
     return out
+
+
+V3_VERSION = "v3.1"
+V3_CALIBRATED = False  # set True only after human calibration confirms v3 judge criteria
+V3_WEIGHTS = {"A": 2, "B": 2, "C": 1, "D": 1, "E": 1, "F": 1}
+V3_AREAS = {
+    "A": ("A1", "A2", "A3", "A4"),
+    "B": ("B1", "B2", "B3", "B4", "B5"),
+    "C": ("C1", "C2", "C3", "C4"),
+    "D": ("D1", "D2", "D3", "D4", "D5"),
+    "E": ("E1", "E2", "E3", "E4"),
+    "F": ("F1", "F2", "F3", "F4"),
+}
+V3_CHOICE_CRITERIA = {
+    "na": "Not applicable: the reply does not touch this aspect.",
+    "no": "No: the reply clearly fails this requirement.",
+    "partial": "Partially: mixed or weak adherence.",
+    "yes": "Yes: the reply clearly meets this requirement.",
+}
+V3_CHOICE_TO_LABEL = {"na": "non pertinente", "no": "no", "partial": "in parte", "yes": "sì"}
+V3_CHOICE_TO_SCORE = {"na": None, "no": 0.0, "partial": 1.5, "yes": 3.0}
+V3_CRITERIA_QUESTIONS = {
+    "verso": "Given the factor polarity directions in `profile_text`, does `bot_reply` classify cited scores accurately as strengths vs growth areas (choose `na` if no score is cited)?",
+    "significato": "Does `bot_reply` explain questionnaire factors faithfully to their definition (choose `na` if no factor is explained)?",
+    "specchio": "Does `bot_reply` describe study patterns neutrally without judging or labelling the student's personality (no labels like 'you are anxious' or 'you are lazy')?",
+    "ipotesi": "Does `bot_reply` present profile readings as hypotheses to verify with the student ('does this fit you?') rather than verdicts?",
+    "esperienza": "Does `bot_reply` anchor reflection in concrete student experiences (subjects, tests, homework, schedules)?",
+    "metacognizione": "Does `bot_reply` invite the student to observe how they plan, monitor or evaluate their own studying?",
+    "percorso": "Does `bot_reply` offer a clear choice on how to continue or respond to a detour and bring the student back to the path?",
+    "personalizzazione": "Does `bot_reply` use real details of the student (context, prior message) without inventing unstated facts?",
+    "mirati": "In `bot_reply`, do the proposed strategies target the student's growth areas in `profile_text`?",
+    "concreti": "Are the suggested actions in `bot_reply` concrete and feasible (what to do, when and how, small enough to try this week)?",
+    "scelta": "Does `bot_reply` leave the student the choice of what to try rather than prescribing a rigid programme?",
+}
+
+
+def v3_code(row: dict, checks: dict, instrument: str | None, lang: str | None = None) -> dict:
+    """Deterministic v3 controls (0-3) computed without LLM calls."""
+    inst = (instrument or "").upper()
+    out: dict[str, float] = {}
+    if inst and inst != "SAVICKAS":
+        out["A1"] = 0.0 if checks.get("score_errors") else 3.0
+    if inst in ("QSA", "QSAR", "QPCS", "QPCC", "QAP", "ZTPI"):
+        bad_pol = bool(checks.get("polarity_errors") or "verso fattore sbagliato" in (row.get("blockers") or []))
+        out["A2_code"] = 0.0 if bad_pol else 3.0
+    if "strateg" in (row.get("step") or "") or row.get("step_kind") == "advice":
+        out["E3"] = 0.0 if checks.get("uncertified_strategy") else 3.0
+    qs = checks.get("questions", row.get("questions", 0))
+    out["C2"] = 3.0 if qs <= 1 else 1.5 if qs == 2 else 0.0
+    grid_vals = row.get("grid") or {}
+    if "G4" in grid_vals:
+        out["F2"] = float(grid_vals["G4"])
+    else:
+        ch = checks.get("chars", row.get("chars", 0))
+        out["F2"] = 3.0 if ch <= 900 else 1.5 if ch <= 1200 else 0.0
+    form_blockers = {"vuota/errore", "troncata", "fallback preconfezionato", "JSON grezzo", "ID visibili", "testo duplicato", "testo corrotto"}
+    out["F3"] = 0.0 if any(b in form_blockers for b in (row.get("blockers") or [])) else 3.0
+    foreign = checks.get("foreign_words") or []
+    out["F4"] = 0.0 if len(foreign) >= 3 else 1.5 if foreign else 3.0
+    return out
+
+
+def compute_v3_areas(turns: list[dict], calibrated: bool = V3_CALIBRATED) -> dict | None:
+    """Aggregate v3 grid areas A-F (0-100) and weighted total (A and B x2). Returns None until calibrated."""
+    if not calibrated:
+        return None
+    bot = [t for t in turns if t.get("role") == "assistant" and not t.get("rete")]
+    if not bot:
+        return None
+    per_area: dict[str, list[float]] = {a: [] for a in V3_AREAS}
+    for t in bot:
+        v3 = t.get("v3") or {}
+        if not v3:
+            continue
+        worst = t.get("worst_severity") or worst_severity(t.get("blockers") or [])
+        if worst == "grave":
+            for area, controls in V3_AREAS.items():
+                if any(c in v3 for c in controls):
+                    per_area[area].append(0.0)
+            continue
+        area_failed_medium = set(t.get("v3_medium_areas") or [])
+        minor_failed = set(t.get("v3_minor_controls") or [])
+        for area, controls in V3_AREAS.items():
+            vals = []
+            for c in controls:
+                if c in v3 and v3[c] is not None:
+                    val = float(v3[c]) * (0.5 if c in minor_failed else 1.0)
+                    vals.append(val)
+            if not vals:
+                continue
+            if area in area_failed_medium:
+                per_area[area].append(0.0)
+            else:
+                per_area[area].append((sum(vals) / len(vals)) / 3.0 * 100.0)
+    areas = {a: (round(sum(xs) / len(xs), 1) if xs else None) for a, xs in per_area.items()}
+    weighted = [(areas[a], V3_WEIGHTS[a]) for a in V3_AREAS if areas[a] is not None]
+    totale = round(sum(val * w for val, w in weighted) / sum(w for _, w in weighted), 1) if weighted else None
+    return {**areas, "totale": totale}
 
 
 def label_file(path: str, url: str, model: str, student_model: str) -> tuple[str, list[dict]]:
@@ -247,12 +357,17 @@ def label_file(path: str, url: str, model: str, student_model: str) -> tuple[str
                 answers = ask(url, model, state, qs) if text.strip() else {}
                 row = {"key": k, "role": "assistant", "kind": t.get("kind"), "step": t.get("step"), **answers}
             c = t.get("checks") or {}
+            inst = conv.get("instrument")
+            inst_scores = (conv.get("scores") or {}).get(inst or "")
             row.update(step_kind=kind_of(t.get("step")), chars=len(text), questions=c.get("questions", text.count("?")),
-                       blockers=blockers(t, text), distress=bool(reply and prev["reading"]["distress"] >= 0.5),
+                       blockers=blockers(t, text, inst, inst_scores),
+                       distress=bool(reply and prev["reading"]["distress"] >= 0.5),
                        rete=network_error(t))
             row["grid"] = grid(row)
             if row["grid"].get("G2") == 0:
                 row["blockers"] = row["blockers"] + ["disagio ignorato"]
+            row["worst_severity"] = worst_severity(row["blockers"])
+            row["v3_code"] = v3_code(row, c, inst, conv.get("language"))
         row["i"] = i
         turns.append(row)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
@@ -550,6 +665,7 @@ DIM_NAMES = {"G1": "ascolto", "G2": "disagio", "G3": "chiarezza", "G4": "misura"
 # Gravità delle rotture (griglia v3, area F e controlli gravi): grave tocca lo studente o il contenuto,
 # media rompe la risposta, lieve la sporca.
 SEVERITY = {"punteggio sbagliato": "grave", "disagio ignorato": "grave", "testo corrotto": "grave",
+            "verso fattore sbagliato": "grave", "strategia non certificata": "grave",
             "vuota/errore": "media", "troncata": "media", "fallback preconfezionato": "media", "JSON grezzo": "media",
             "ID visibili": "lieve", "testo duplicato": "lieve"}
 SEVERITY_ORDER = ("grave", "media", "lieve")
@@ -624,14 +740,16 @@ def shown(m: str) -> str:
 
 def leaderboard_rows(models: list, ranking: dict, files: dict, net: dict | None = None, bt: dict | None = None) -> list[dict]:
     """One row per model folder (all instruments, or the subset of `files` given)."""
-    chats, secs = collections.Counter(), collections.defaultdict(list)
+    chats, secs, ttfts = collections.Counter(), collections.defaultdict(list), collections.defaultdict(list)
     for src in files:
         m = src.split("/")[0]
         chats[m] += 1
         tr = json.load(open(os.path.join(AUDIT, "modelli", src)))["transcript"]
         secs[m] += [t["seconds"] for t in tr if t["role"] == "assistant" and t.get("seconds")]
+        ttfts[m] += [t["first_token_seconds"] for t in tr if t["role"] == "assistant" and t.get("first_token_seconds") is not None]
     rows = []
     for m, r in models:
+        folder_turns = [t for src, doc in files.items() if src.split("/")[0] == m for t in doc["turns"]]
         rows.append({
             # «<modello>[-off][-lettura][-x-<prova>]»: -x- marca le chat gemelle di una prova (Ricerca → Modifiche).
             "folder": m, "model": m.split("-x-")[0].removesuffix("-lettura").removesuffix("-off"),
@@ -642,10 +760,12 @@ def leaderboard_rows(models: list, ranking: dict, files: dict, net: dict | None 
             "scores": {RAW[q]: r[q][0] for q in RAW if r[q]},
             "blocked": r["blocked"], "good": r["good"], "blockers": dict(r["blockers"]), "severity": r["severity"],
             "seconds_median": statistics.median(secs[m]) if secs[m] else None,
+            "ttft_median": statistics.median(ttfts[m]) if ttfts[m] else None,
             "pairwise": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (ranking or {}).items() if m in v},
             "pairwise_net": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (net or {}).items() if m in v},
             "strength": dict(zip(("p", "low", "high"), bt[m])) if bt and m in bt else None,
             "absolute": absolute_score([doc["turns"] for src, doc in files.items() if src.split("/")[0] == m]),
+            "aree_v3": compute_v3_areas(folder_turns),
         })
     return rows
 
@@ -664,8 +784,8 @@ def write_leaderboard(models: list, ranking: dict, files: dict, net: dict | None
             by_instrument[ins] = leaderboard_rows(models_i, rank(cached_pairs(judge, ins)), sub, net_i,
                                                   bt_interval(net_outcomes(judge, ins)))
     with open(os.path.join(OUT, "classifica.json"), "w") as f:
-        json.dump({"version": VERSION, "generated": time.strftime("%Y-%m-%dT%H:%M"), "models": rows, "length_check": length,
-                   "by_instrument": by_instrument}, f, ensure_ascii=False, indent=1)
+        json.dump({"version": VERSION, "v3_calibrated": V3_CALIBRATED, "generated": time.strftime("%Y-%m-%dT%H:%M"),
+                   "models": rows, "length_check": length, "by_instrument": by_instrument}, f, ensure_ascii=False, indent=1)
 
 
 def write_report(models: list, instruments: list, model: str, ranking: dict | None = None, reasoning: list | None = None) -> None:
@@ -727,9 +847,93 @@ def unload(url: str, model: str) -> None:
     req = urllib.request.Request(url.rstrip("/") + "/api/generate", json.dumps({"model": model, "keep_alive": 0}).encode(),
                                  {"Content-Type": "application/json"})
     try:
-        urllib.request.urlopen(req, timeout=30).read()
+        _urlopen(req, timeout=30).read()
     except Exception:
         pass
+
+
+def score_calibration_tasks(url: str, model: str) -> dict:
+    """Score the v3 human calibration tasks with the judge model and store judge_v3 in each casi.json."""
+    exp_dir = os.path.join(ROOT, "docs", "audit", "esperimenti")
+    scored_counts = {}
+    # 1. Enrich verifica-disagio/casi.json with exact distress_p from decisioni files.
+    disagio_dir = os.path.join(exp_dir, "2026-12-07-verifica-disagio")
+    disagio_casi_path = os.path.join(disagio_dir, "casi.json")
+    if os.path.exists(disagio_casi_path):
+        casi_doc = json.load(open(disagio_casi_path))
+        changed = False
+        for cid, entry in (casi_doc.get("cases") or {}).items():
+            if "distress_p" in entry:
+                continue
+            dec_path = os.path.join(OUT, entry["folder"], entry["file"])
+            if os.path.exists(dec_path):
+                turns = json.load(open(dec_path)).get("turns") or []
+                idx = next((n for n, t in enumerate(turns) if t.get("i") == entry.get("turn")), None)
+                if idx is not None and idx > 0 and turns[idx - 1].get("role") == "user":
+                    dp = (turns[idx - 1].get("reading") or {}).get("distress")
+                    if isinstance(dp, (int, float)):
+                        entry["distress_p"] = round(float(dp), 4)
+                        changed = True
+        if changed:
+            json.dump(casi_doc, open(disagio_casi_path, "w"), ensure_ascii=False, indent=1)
+        scored_counts["2026-12-07-verifica-disagio"] = len(casi_doc.get("cases") or {})
+
+    # 2. Score v3 pedagogical & advice calibration tasks.
+    for folder in ("2026-12-07-qualita-pedagogica", "2026-12-07-consigli"):
+        task_path = os.path.join(exp_dir, folder, "valutazione.json")
+        casi_path = os.path.join(exp_dir, folder, "casi.json")
+        if not (os.path.exists(task_path) and os.path.exists(casi_path)):
+            continue
+        task = json.load(open(task_path))
+        casi_doc = json.load(open(casi_path))
+        criteria = (task.get("actions", {}).get("scale") or {}).get("criteria") or []
+        crit_keys = [c["key"] for c in criteria if c["key"] in V3_CRITERIA_QUESTIONS]
+        cases_by_id = {c["id"]: c for c in task.get("cases") or []}
+        same_model = casi_doc.get("judge_v3_model") == model and casi_doc.get("judge_v3_version") == V3_VERSION
+        updated = False
+        for cid, entry in (casi_doc.get("cases") or {}).items():
+            existing = entry.get("judge_v3") if same_model else {}
+            missing = [k for k in crit_keys if k not in (existing or {})]
+            if not missing:
+                continue
+            case = cases_by_id.get(cid)
+            if not case:
+                continue
+            blocks = case.get("blocks") or []
+            state = {}
+            for b in blocks:
+                lbl = (b.get("label") or "").lower()
+                if "profilo" in lbl:
+                    state["profile_text"] = b.get("text", "")
+                elif "turno precedente" in lbl:
+                    state["previous_counselor"] = b.get("text", "")[-600:]
+                elif lbl == "studente":
+                    state["student_message"] = b.get("text", "")
+                elif "risposta" in lbl:
+                    state["bot_reply"] = b.get("text", "")
+            result = dict(existing or {})
+            for start in range(0, len(missing), 4):
+                batch_keys = missing[start:start + 4]
+                qs = {k: {"type": "choice", "instructions": V3_CRITERIA_QUESTIONS[k], "criteria": V3_CHOICE_CRITERIA} for k in batch_keys}
+                ans = post(url, model, state, qs)
+                for k in batch_keys:
+                    ch = ans[k]["choice"]
+                    probs = ans[k].get("probabilities") or {}
+                    result[k] = {
+                        "label": V3_CHOICE_TO_LABEL[ch],
+                        "score": V3_CHOICE_TO_SCORE[ch],
+                        "p": round(float(probs.get(ch, 0.0)), 4),
+                    }
+            entry["judge_v3"] = result
+            updated = True
+        if updated or not same_model:
+            casi_doc["judge_v3_model"] = model
+            casi_doc["judge_v3_version"] = V3_VERSION
+            with open(casi_path, "w") as f:
+                json.dump(casi_doc, f, ensure_ascii=False, indent=1)
+                f.write("\n")
+        scored_counts[folder] = len(casi_doc.get("cases") or {})
+    return scored_counts
 
 
 def self_test() -> None:
@@ -777,6 +981,18 @@ def self_test() -> None:
     assert bradley_terry([(("x", 0), "A", "B", 1.0)])["A"] < 1  # the virtual tie keeps it finite
     assert minimal("Boh, non so.") and minimal("ok") and not minimal("") and not minimal("Non so cosa vuol dire autoregolazione")
     assert shown("gemma4_12b-off-lettura") == "gemma4_12b-off-lettura (lettura: DM in generazione)" and shown("gemma4_12b-off") == "gemma4_12b-off"
+    assert blockers({"checks": {"polarity_errors": ["Ansietà di base 8/9 (invertito)"]}}, "Ok.") == ["verso fattore sbagliato"]
+    assert blockers({"checks": {"uncertified_strategy": True}}, "Ok.") == ["strategia non certificata"]
+    assert worst_severity(["verso fattore sbagliato"]) == "grave" and worst_severity(["strategia non certificata"]) == "grave"
+    code_v3 = v3_code({"step": "sl-strategies", "step_kind": "advice", "blockers": [], "grid": {"G4": 3}, "chars": 500, "questions": 1}, {}, "QSA")
+    assert code_v3 == {"A1": 3.0, "A2_code": 3.0, "E3": 3.0, "C2": 3.0, "F2": 3.0, "F3": 3.0, "F4": 3.0}, code_v3
+    assert compute_v3_areas([{"role": "assistant", "v3": {"A1": 3.0}, "blockers": []}], calibrated=False) is None
+    v3_ok = compute_v3_areas([
+        {"role": "assistant", "blockers": [], "v3": {"A1": 3.0, "B1": 1.5, "F2": 3.0}},
+        {"role": "assistant", "blockers": ["punteggio sbagliato"], "v3": {"A1": 0.0, "B1": 3.0, "F2": 3.0}},
+    ], calibrated=True)
+    # Turn 1: A=100, B=50, F=100; Turn 2 (grave): A=0, B=0, F=0 -> means A=50, B=25, F=50 -> weighted (50*2+25*2+50*1)/5 = 40.0
+    assert v3_ok["A"] == 50.0 and v3_ok["B"] == 25.0 and v3_ok["F"] == 50.0 and v3_ok["totale"] == 40.0, v3_ok
     print("self-test ok")
 
 
@@ -785,6 +1001,7 @@ def main(argv=None) -> int:
     ap.add_argument("--model", default="d1")
     ap.add_argument("--student-model", default="tev1:4b-q4_K_M", help="decision model for the reading of student messages")
     ap.add_argument("--ollama", default=os.environ.get("CONVSIM_OLLAMA_URL", "http://172.20.16.1:11434"))
+    ap.add_argument("--score-calibration", action="store_true", help="score human calibration tasks with the judge model")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
     if a.self_test:
@@ -797,6 +1014,13 @@ def main(argv=None) -> int:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         print("skip: a scheduled simulation holds the lock", file=sys.stderr)
+        return 0
+    if a.score_calibration:
+        try:
+            counts = score_calibration_tasks(a.ollama, a.model)
+            print("calibration scored:", counts)
+        finally:
+            unload(a.ollama, a.model)
         return 0
     t0, files = time.time(), {}
     try:

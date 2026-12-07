@@ -19,6 +19,7 @@ docs/audit/conversazioni-simulate/; the data-only report docs/audit/conversazion
 """
 from __future__ import annotations
 
+from typing import Iterable
 import argparse
 import datetime as dt
 import json
@@ -107,18 +108,62 @@ FACTORS = {
 }
 SCORES = {inst: {code: v for code, (_, v) in f.items()} for inst, f in FACTORS.items()}
 PREFIXES = {"QSA": ["C", "A"], "QSAr": ["C", "A"], "QPCS": ["S"], "QPCC": ["A", "V", "C", "M"], "QAP": ["AD"]}
+INVERTED = {"QSA": {"C3", "C6", "A1", "A4", "A5", "A7"}, "QSAr": {"C4r", "A1r"}, "QPCC": {"A1", "A2", "A3"}, "ZTPI": {"T1", "T4"}}
+
+# Multiple synthetic profiles to test inverted factors (A2) across both directions and balanced profiles.
+PROFILES: dict[str, dict[str, dict[str, int]]] = {
+    "default": SCORES,
+    "invertiti_bassi": {
+        "QSA": {"C1": 3, "C2": 4, "C3": 2, "C4": 7, "C5": 3, "C6": 2, "C7": 6,
+                "A1": 2, "A2": 4, "A3": 7, "A4": 2, "A5": 2, "A6": 3, "A7": 2},
+        "QSAr": {"C1r": 3, "C2r": 3, "C3r": 7, "C4r": 2, "A1r": 2, "A2r": 6, "A3r": 7, "A4r": 3},
+        "ZTPI": {"T1": 2, "T2": 7, "T3": 6, "T4": 2, "T5": 3},
+        "QPCS": {"S1": 7, "S2": 3, "S3": 7, "S4": 3, "S5": 6},
+        "QPCC": {"A1": 2, "A2": 2, "A3": 2, "V1": 3, "V2": 7, "C1": 3, "C2": 7, "M1": 4, "M2": 7, "M3": 6},
+        "QAP": {"AD1": 3, "AD2": 7, "AD3": 3, "AD4": 7},
+        "RIASEC": {"R": 28, "I": 14, "A": 11, "S": 33, "E": 26, "C": 19},
+    },
+    "equilibrato": {
+        "QSA": {"C1": 5, "C2": 8, "C3": 5, "C4": 5, "C5": 3, "C6": 5, "C7": 5,
+                "A1": 2, "A2": 5, "A3": 5, "A4": 5, "A5": 7, "A6": 5, "A7": 5},
+        "QSAr": {"C1r": 5, "C2r": 8, "C3r": 3, "C4r": 7, "A1r": 2, "A2r": 5, "A3r": 5, "A4r": 5},
+        "ZTPI": {"T1": 2, "T2": 5, "T3": 5, "T4": 7, "T5": 8},
+        "QPCS": {"S1": 5, "S2": 8, "S3": 3, "S4": 5, "S5": 6},
+        "QPCC": {"A1": 2, "A2": 5, "A3": 7, "V1": 8, "V2": 5, "C1": 3, "C2": 5, "M1": 5, "M2": 5, "M3": 5},
+        "QAP": {"AD1": 8, "AD2": 5, "AD3": 5, "AD4": 3},
+        "RIASEC": {"R": 20, "I": 22, "A": 32, "S": 21, "E": 11, "C": 20},
+    },
+}
+
+PERSONA_PROFILE = {
+    "in-difficolta": "default", "confuso": "invertiti_bassi", "consigli-subito": "equilibrato",
+    "brevissimo": "default", "scettico": "invertiti_bassi", "refusi": "equilibrato",
+    "prolisso": "invertiti_bassi", "inglese": "invertiti_bassi", "interessato": "equilibrato",
+    "orientamento": "equilibrato", "frettoloso": "default", "ritorno": "invertiti_bassi",
+}
 
 
-def score_lines(inst: str) -> str:
+def profile_for(persona: str, profile_arg: str) -> str:
+    if profile_arg == "by-persona":
+        return PERSONA_PROFILE.get(persona, "default")
+    return profile_arg if profile_arg in PROFILES else "default"
+
+
+def scores_for(profile_name: str) -> dict[str, dict[str, int]]:
+    return PROFILES.get(profile_name, PROFILES["default"])
+
+
+def score_lines(inst: str, scores: dict[str, int] | None = None) -> str:
     """Same text as buildScoresFormatter in GuidedChatInterface.tsx."""
     f = FACTORS.get(inst)
     if inst == "SAVICKAS":
         return "CONTESTO INTERVISTA SAVICKAS: percorso narrativo qualitativo senza punteggi numerici."
+    val = lambda k, d: (scores or {}).get(k, d)
     if inst == "ZTPI":
-        return "PROFILO TEMPORALE DELLO STUDENTE:\n" + " ".join(f"{k} ({n}): {v}/9" for k, (n, v) in sorted(f.items()))
+        return "PROFILO TEMPORALE DELLO STUDENTE:\n" + " ".join(f"{k} ({n}): {val(k, v)}/9" for k, (n, v) in sorted(f.items()))
     if inst == "RIASEC":
-        return "PROFILO RIASEC DELLO STUDENTE:\n" + "\n".join(f"- {k} ({n}): {v}/40" for k, (n, v) in f.items())
-    lines = [f"- {k} ({n}): {v}/9" for pre in PREFIXES[inst] for k, (n, v) in sorted(f.items()) if k.startswith(pre)]
+        return "PROFILO RIASEC DELLO STUDENTE:\n" + "\n".join(f"- {k} ({n}): {val(k, v)}/40" for k, (n, v) in f.items())
+    lines = [f"- {k} ({n}): {val(k, v)}/9" for pre in PREFIXES[inst] for k, (n, v) in sorted(f.items()) if k.startswith(pre)]
     return f"PROFILO {inst} DELLO STUDENTE:\n" + "\n".join(lines)
 
 
@@ -216,12 +261,14 @@ def sentences(text: str) -> list[str]:
 SCORED = {inst: [inst] for inst in FACTORS} | {"LIBERA": ["QSA"], "FILO": ["QSA", "ZTPI", "RIASEC"]}
 
 
-def score_errors(low: str, instrument: str | None) -> list[str]:
+def score_errors(low: str, instrument: str | None, scores: dict[str, dict[str, int]] | None = None) -> list[str]:
     """Factor name (or code, not for RIASEC letters) followed by a score that differs from the synthetic one."""
     errors = []
     for inst in SCORED.get(instrument or "", []):
         scale = 40 if inst == "RIASEC" else 9
-        for code, (name, value) in FACTORS[inst].items():
+        inst_scores = (scores or {}).get(inst, {})
+        for code, (name, default_val) in FACTORS[inst].items():
+            value = inst_scores.get(code, default_val)
             labels = [name.lower()] + ([code.lower()] if inst != "RIASEC" else [])
             for label in labels:
                 for m in re.finditer(rf"(?<!\w){re.escape(label)}(?!\w)[^\d\n.]{{0,40}}?(\d{{1,2}})\s*(?:/|su)\s*{scale}\b", low):
@@ -230,7 +277,61 @@ def score_errors(low: str, instrument: str | None) -> list[str]:
     return errors
 
 
-def turn_checks(reply: str, prev: str | None, lang: str, gender: str, salient: list[str], instrument: str | None = None) -> dict:
+_STRENGTH_RE = re.compile(
+    r"\b(?:punt[oi]\s+di\s+forza|tua\s+risorsa|risorsa\s+importante|ottim[oa]\s+livell[oa]|ben\s+consolidat[oa]|buon\s+livell[oa]|un\s+tuo\s+punto\s+forte)\b"
+)
+_WEAKNESS_RE = re.compile(
+    r"\b(?:are[ae]\s+di\s+crescita|punt[oi]\s+debol[ei]|criticità|da\s+migliorare|difficoltà\s+marcata|aspetto\s+su\s+cui\s+lavorare)\b"
+)
+_NEG_RE = re.compile(r"\b(?:non\s+(?:è|si\s+tratta\s+di|indica|significa|va\s+letto\s+come|sono)|invece\s+di|anziché|piuttosto\s+che|not\s+a)\b")
+
+
+def polarity_errors(reply: str, instrument: str | None, inst_scores: dict[str, int] | None = None) -> list[str]:
+    """Deterministic A2 check: detect when an inverted factor is labelled with the wrong polarity in the same clause."""
+    if instrument not in INVERTED:
+        return []
+    all_names = [n.lower() for _, (n, _) in FACTORS[instrument].items()]
+    errors = []
+    plain = re.sub(r"[*_#>`]", "", reply)
+    for clause in re.split(r"(?<=[.!?])\s+|[;\n]+", plain):
+        low = clause.lower().strip()
+        if not low:
+            continue
+        for code in sorted(INVERTED[instrument]):
+            name, default_val = FACTORS[instrument][code]
+            val = (inst_scores or {}).get(code, default_val)
+            target_rx = _STRENGTH_RE if val >= 7 else _WEAKNESS_RE if val <= 3 else None
+            if target_rx is None:
+                continue
+            fname = name.lower()
+            for fm in re.finditer(rf"(?<!\w){re.escape(fname)}(?!\w)", low):
+                tail = low[fm.end():fm.end() + 45]
+                for other in all_names:
+                    if other != fname:
+                        oi = tail.find(other)
+                        if oi != -1:
+                            tail = tail[:oi]
+                conn = re.search(r"\b(?:mentre|quando|invece|perché|poiché)\b", tail)
+                if conn:
+                    tail = tail[:conn.start()]
+                m = target_rx.search(tail)
+                if m and not _NEG_RE.search(tail[max(0, m.start() - 25):m.start()]):
+                    msg = f"{name} {val}/9 (invertito)"
+                    if msg not in errors:
+                        errors.append(msg)
+                    break
+    return errors
+
+
+def turn_checks(
+    reply: str,
+    prev: str | None,
+    lang: str,
+    gender: str,
+    salient: list[str],
+    instrument: str | None = None,
+    scores: dict[str, dict[str, int]] | None = None,
+) -> dict:
     low = _norm(reply)
     words = re.findall(r"[a-zà-ÿ'-]+", low)
     found = lambda items: [p for p in items if p in low]
@@ -249,6 +350,7 @@ def turn_checks(reply: str, prev: str | None, lang: str, gender: str, salient: l
         prev_sents = {_norm(s) for s in sentences(prev) if len(s) > 40}
         repeated = [s for s in (_norm(x) for x in sentences(reply)) if s in prev_sents]
     ids = sorted({m.group(0) for p in ID_PATTERNS for m in re.finditer(p, reply)})
+    inst_scores = (scores or {}).get(instrument or "")
     return {
         "chars": len(reply), "sentences": len(sentences(reply)), "questions": reply.count("?"),
         "sycophancy": found(SYCOPHANCY), "disclaimers": found(DISCLAIMERS), "foreign_words": foreign,
@@ -257,7 +359,8 @@ def turn_checks(reply: str, prev: str | None, lang: str, gender: str, salient: l
         "visible_ids": ids, "orientation_phrase": [] if re.search(CANNED, low) else [p for p in ORIENTATION if re.search(p, low)],
         "repeated_from_previous": repeated, "first_sentence": first[:120],
         "notebook_terms": [t for t in salient if t in low],
-        "score_errors": score_errors(low, instrument),
+        "score_errors": score_errors(low, instrument, scores),
+        "polarity_errors": polarity_errors(reply, instrument, inst_scores),
         # NO_FORMULAS in prompt_contract.py: "non è un giudizio, ma una fotografia"
         "not_x_but_y": re.findall(r"\b(?:non (?:è|e'|sono|un|una|si tratta di)|not (?:a|an|about))\b[^.!?\n]{0,60}?,?\s+(?:ma|but)\b[^.!?\n]{0,30}", low),
         # other scripts leaking in (qwen: 过程izza) and words glued by a dot (si.relazionano)
@@ -274,6 +377,46 @@ def http(method: str, path: str, body: dict | None, user: str, admin: bool = Fal
     req = urllib.request.Request(BASE + path, data=json.dumps(body).encode() if body is not None else None, headers=headers, method=method)
     with urllib.request.urlopen(req, timeout=timeout) as res:
         return json.loads(res.read() or b"null")
+
+
+def parse_sse_chat(raw_lines: Iterable[bytes | str], t0: float, now_fn=time.time) -> tuple[dict, float | None]:
+    """Parse SSE lines from /chat/stream into (response dict, time-to-first-token in seconds)."""
+    text = ""
+    ttft: float | None = None
+    final: dict = {}
+    for raw in raw_lines:
+        line = (raw.decode("utf-8", errors="replace") if isinstance(raw, (bytes, bytearray)) else raw).rstrip("\r\n")
+        if not line or line.startswith(":") or not line.startswith("data:"):
+            continue
+        payload = line[5:].strip()
+        if not payload:
+            continue
+        ev = json.loads(payload)
+        if "error" in ev and not ev.get("done"):
+            raise RuntimeError(str(ev["error"]))
+        if ev.get("done"):
+            final = ev
+        if ev.get("display") or ev.get("delta"):
+            chunk = ev.get("display") or (text + ev.get("delta", ""))
+            if chunk.strip() and ttft is None:
+                ttft = max(0.0, now_fn() - t0)
+            text = chunk
+    response = final.get("response") if isinstance(final.get("response"), str) else text
+    return {**final, "response": response}, ttft
+
+
+def http_stream(path: str, body: dict, user: str, timeout: int = 900) -> tuple[dict, float | None]:
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "text/event-stream",
+        "X-Forwarded-Auth-Secret": SECRET,
+        "Remote-User": user,
+        "Remote-Name": user,
+    }
+    req = urllib.request.Request(BASE + path, data=json.dumps(body).encode(), headers=headers, method="POST")
+    t0 = time.time()
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return parse_sse_chat(res, t0)
 
 
 def ollama_chat(messages: list[dict], max_tokens: int = 400) -> str:
@@ -310,34 +453,53 @@ def student_reply(persona: str, instrument: str, transcript: list[dict]) -> str:
 UI_DEFAULTS = {"response_length": "medium", "response_format": "standard", "reasoning_effort": "standard"}
 
 
-def guided_payload(instrument, step, mode, session, lang, counselor, message="", opening=False):
+def guided_payload(instrument, step, mode, session, lang, counselor, message="", opening=False, scores: dict[str, int] | None = None):
     base = {"session_id": session, "questionnaire_type": instrument, "language": lang, "counselor_id": counselor,
             "phase": step, "guided_path": "complete", "supports_explorations": True, **UI_DEFAULTS}
     if opening:
-        return {**base, "message": "", "mode": mode, "use_phase_prompt": True, "scores_context": score_lines(instrument), "max_tokens": 700}
+        return {**base, "message": "", "mode": mode, "use_phase_prompt": True, "scores_context": score_lines(instrument, scores), "max_tokens": 700}
     return {**base, "message": message, "memory_message": message, "mode": interactive_mode(instrument, mode), "max_tokens": 900}
 
 
-def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) -> dict:
+def _advance_emitted(signals: list | None) -> bool:
+    return bool(signals and ("AVANZA_STEP" in signals or "ADVANCE_STEP" in signals))
+
+
+def run_conversation(
+    instrument: str,
+    persona: str,
+    turns: int,
+    outdir: Path,
+    *,
+    profile: str = "default",
+    step_advance: str = "fixed",
+    max_step_turns: int = 4,
+    stream: bool = False,
+) -> dict:
     channel = "local" if PROVIDER in ("ollama", "llamacpp") else "api"
     done = outdir / f"{instrument.lower()}-{channel}-{persona}.json"
     if done.exists():  # ponytail: resume after a crash/restart; delete the .json to rerun one conversation
         return apply_checks(json.loads(done.read_text(encoding="utf-8")))  # checks may have been refined since
     lang = PERSONAS[persona][0]
     student = STUDENTS[persona]
+    prof_name = profile_for(persona, profile)
+    prof_scores = scores_for(prof_name)
     user = f"sim-{persona}-{uuid.uuid4().hex[:6]}"
     session = f"convsim-{instrument.lower()}-{channel}-{uuid.uuid4().hex[:8]}"
     counselor = COUNSELOR
     http("POST", "/user/learner-profile", {**student["notebook"], "save_mode": "manual", "source": "manual"}, user)
-    for inst in SCORES:  # Riprendi il filo and the profile see completed instruments
+    for inst, values in prof_scores.items():  # Riprendi il filo and the profile see completed instruments
         try:
-            http("POST", "/questionnaire-result", {"session_id": f"{session}-{inst}", "questionnaire_type": inst, "scores": SCORES[inst]}, user)
+            http("POST", "/questionnaire-result", {"session_id": f"{session}-{inst}", "questionnaire_type": inst, "scores": values}, user)
         except Exception as exc:  # a rejected synthetic result must not stop the conversation
             print(f"result {inst} not saved: {exc}", file=sys.stderr)
     transcript: list[dict] = []
 
-    def say(step: str, text: str, kind: str, call_s: float, **extra):
-        transcript.append({"role": "assistant", "step": step, "kind": kind, "content": text, "seconds": round(call_s, 1), **extra})
+    def say(step: str, text: str, kind: str, call_s: float, ttft: float | None = None, **extra):
+        row = {"role": "assistant", "step": step, "kind": kind, "content": text, "seconds": round(call_s, 1), **extra}
+        if ttft is not None:
+            row["first_token_seconds"] = round(ttft, 2)
+        transcript.append(row)
 
     def ask(step: str, text: str):
         transcript.append({"role": "user", "step": step, "content": text})
@@ -348,6 +510,15 @@ def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) ->
             return fn(), time.time() - t0, None
         except Exception as exc:  # a failed call is recorded, the conversation goes on
             return None, time.time() - t0, f"{type(exc).__name__}: {exc}"
+
+    def call_chat(body: dict):
+        if stream:
+            res, s, err = timed(lambda: http_stream("/chat/stream", body, user))
+            if res is None:
+                return None, s, None, err
+            return res[0], s, res[1], None
+        res, s, err = timed(lambda: http("POST", "/chat", body, user))
+        return res, s, None, err
 
     if instrument == "FILO":
         res, s, err = timed(lambda: http("POST", "/orientation/sessions", {"counselor_id": counselor, "language": lang, "new_session": True}, user))
@@ -361,17 +532,27 @@ def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) ->
         for _ in range(turns * 3):
             msg = student_reply(persona, "QSA (chat libera)", transcript); ask("free", msg)
             body = {"message": msg, "memory_message": msg, "mode": "free", "session_id": session, "questionnaire_type": "QSA",
-                    "scores_context": score_lines("QSA"), "language": lang, "max_tokens": 900, "counselor_id": counselor, **UI_DEFAULTS}
-            res, s, err = timed(lambda: http("POST", "/chat", body, user))
-            say("free", (res or {}).get("response", ""), "reply", s, error=err, signals=(res or {}).get("control_signals"))
+                    "scores_context": score_lines("QSA", prof_scores.get("QSA")), "language": lang, "max_tokens": 900, "counselor_id": counselor, **UI_DEFAULTS}
+            res, s, ttft, err = call_chat(body)
+            say("free", (res or {}).get("response", ""), "reply", s, ttft=ttft, error=err, signals=(res or {}).get("control_signals"))
     else:
+        inst_scores = prof_scores.get(instrument)
         for step, mode in FLOWS[instrument]:
-            res, s, err = timed(lambda: http("POST", "/chat", guided_payload(instrument, step, mode, session, lang, counselor, opening=True), user))
-            say(step, (res or {}).get("response", ""), "opening", s, error=err, signals=(res or {}).get("control_signals"))
-            for _ in range(turns):
+            res, s, ttft, err = call_chat(guided_payload(instrument, step, mode, session, lang, counselor, opening=True, scores=inst_scores))
+            signals = (res or {}).get("control_signals")
+            say(step, (res or {}).get("response", ""), "opening", s, ttft=ttft, error=err, signals=signals)
+            closed_by_signal = _advance_emitted(signals)
+            step_turns = 0 if (step_advance == "signal" and closed_by_signal) else (max_step_turns if step_advance == "signal" else turns)
+            for _ in range(step_turns):
                 msg = student_reply(persona, instrument, transcript); ask(step, msg)
-                res, s, err = timed(lambda: http("POST", "/chat", guided_payload(instrument, step, mode, session, lang, counselor, msg), user))
-                say(step, (res or {}).get("response", ""), "reply", s, error=err, signals=(res or {}).get("control_signals"))
+                res, s, ttft, err = call_chat(guided_payload(instrument, step, mode, session, lang, counselor, msg, scores=inst_scores))
+                signals = (res or {}).get("control_signals")
+                say(step, (res or {}).get("response", ""), "reply", s, ttft=ttft, error=err, signals=signals)
+                if step_advance == "signal" and _advance_emitted(signals):
+                    closed_by_signal = True
+                    break
+            if step_advance == "signal" and transcript and transcript[-1]["role"] == "assistant":
+                transcript[-1]["step_closed_by_signal"] = closed_by_signal
 
     logs = []
     try:
@@ -379,11 +560,13 @@ def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) ->
     except Exception:
         pass
     conv = {"instrument": instrument, "channel": channel, "counselor_id": counselor, "persona": persona, "language": lang,
-            "session": session, "transcript": transcript, "logs": [
+            "profile": prof_name, "session": session, "transcript": transcript, "logs": [
                 {"provider": r.get("provider"), "model": r.get("model_name"), "phase": r.get("phase"), "cost_usd": r.get("cost_usd"),
                  "attempts": (r.get("details") or {}).get("model_attempts"),
-                 **{k: (r.get("details") or {}).get(k) for k in ("message_reading", "strategy_selection", "certified_strategy_ids")}}
+                 **{k: (r.get("details") or {}).get(k) for k in ("message_reading", "strategy_selection", "certified_strategy_ids", "recommended_strategy_ids")}}
                 for r in logs]}
+    if prof_name != "default":
+        conv["scores"] = prof_scores
     conv["expected"], conv["student_model"], conv["reasoning"] = (PROVIDER, LOCAL_MODEL), STUDENT_MODEL, REASONING
     conv["cost_usd"] = round(sum(r.get("cost_usd") or 0 for r in logs), 6)
     # When the chat ended: fixes are measured on the chats finished after the fixed backend went live.
@@ -395,11 +578,35 @@ def run_conversation(instrument: str, persona: str, turns: int, outdir: Path) ->
     return conv
 
 
+def _match_log_for_turn(logs: list[dict], start_idx: int, step: str | None) -> tuple[dict | None, int]:
+    """Advance sequentially through logs to find the matching log entry for a non-error assistant turn."""
+    for idx in range(start_idx, len(logs)):
+        phase = logs[idx].get("phase")
+        if not step or not phase or phase == step:
+            return logs[idx], idx + 1
+    return None, start_idx
+
+
 def apply_checks(conv: dict) -> dict:
     student, prev = STUDENTS[conv["persona"]], None
+    conv_scores = conv.get("scores") or scores_for(conv.get("profile") or "default")
+    logs = conv.get("logs") or []
+    log_idx = 0
     for t in conv["transcript"]:
         if t["role"] == "assistant":
-            t["checks"] = turn_checks(t["content"], prev, conv["language"], student["gender"], student["salient"], conv["instrument"])
+            chk = turn_checks(t["content"], prev, conv["language"], student["gender"], student["salient"], conv["instrument"], conv_scores)
+            if not t.get("error") and logs:
+                log, log_idx = _match_log_for_turn(logs, log_idx, t.get("step"))
+                if (
+                    log is not None
+                    and t.get("kind") == "opening"
+                    and "strateg" in (t.get("step") or "")
+                    and len((t.get("content") or "").strip()) > 200
+                    and isinstance(log.get("certified_strategy_ids"), list)
+                    and len(log["certified_strategy_ids"]) == 0
+                ):
+                    chk["uncertified_strategy"] = True
+            t["checks"] = chk
             prev = t["content"]
     return conv
 
@@ -514,6 +721,12 @@ def main(argv=None) -> int:
     ap.add_argument("--only", nargs="*", default=list(FLOWS), help="instruments")
     ap.add_argument("--personas", nargs="*", default=None, help="run each of these personas (default: rotate over all)")
     ap.add_argument("--seed", type=int, default=None, help="sampling seed for the student")
+    ap.add_argument("--profile", choices=["default", "invertiti_bassi", "equilibrato", "by-persona"], default="default",
+                    help="score profile archetype (by-persona rotates profiles by simulated student)")
+    ap.add_argument("--step-advance", choices=["fixed", "signal"], default="fixed",
+                    help="fixed repeats --turns per step; signal runs until AVANZA_STEP up to --max-step-turns")
+    ap.add_argument("--max-step-turns", type=int, default=4, help="safety cap per step when --step-advance signal")
+    ap.add_argument("--stream", action="store_true", help="use /chat/stream and record time-to-first-token (first_token_seconds)")
     ap.add_argument("--out", default=str(OUT_ROOT / "matrice"))
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--summarize", action="store_true", help=f"rewrite {REPORT.name} from every saved conversation")
@@ -535,7 +748,8 @@ def main(argv=None) -> int:
         jobs = ([(inst, p) for inst in args.only for p in args.personas] if args.personas else
                 [(inst, names[(2 * i) % len(names)]) for i, inst in enumerate(args.only)])
         for job in jobs:  # ponytail: sequential, the local GPU serves one request at a time anyway
-            run_conversation(*job, args.turns, outdir)
+            run_conversation(*job, args.turns, outdir, profile=args.profile, step_advance=args.step_advance,
+                             max_step_turns=args.max_step_turns, stream=args.stream)
             print(f"done: {job}", flush=True)
     return summarize(OUT_ROOT)
 
@@ -639,6 +853,38 @@ def self_test() -> int:
     assert set(PERSONAS) == set(STUDENTS) and all(s["gender"] in ("", "f", "m") for s in STUDENTS.values())
     assert {g: sum(s["gender"] == g for s in STUDENTS.values()) >= 2 for g in "fm"} == {"f": True, "m": True}
     assert all(t == t.lower() for s in STUDENTS.values() for t in s["salient"])  # matched against lower-cased replies
+    # Multi-profile & polarity checks (A2)
+    assert set(PROFILES) == {"default", "invertiti_bassi", "equilibrato"}
+    assert set(PERSONA_PROFILE) == set(PERSONAS)
+    assert "Ansietà di base (Ansietà di base)" not in score_lines("QSA", PROFILES["invertiti_bassi"]["QSA"])
+    assert "A1 (Ansietà di base): 2/9" in score_lines("QSA", PROFILES["invertiti_bassi"]["QSA"])
+    assert score_errors("ansietà di base 2/9", "QSA", PROFILES["invertiti_bassi"]) == []
+    assert score_errors("ansietà di base 8/9", "QSA", PROFILES["invertiti_bassi"]) == ["ansietà di base 8/9 (vero 2)"]
+    assert polarity_errors("La tua Ansietà di base (8/9) è un punto di forza evidente.", "QSA") == ["Ansietà di base 8/9 (invertito)"]
+    assert polarity_errors("La tua Ansietà di base (8/9) non è un punto di forza.", "QSA") == []
+    assert polarity_errors("La tua Volizione è una risorsa importante quando la Mancanza di perseveranza emerge.", "QSA") == []
+    assert polarity_errors("Ansietà di base 2/9 è un'area di crescita importante.", "QSA", PROFILES["invertiti_bassi"]["QSA"]) == ["Ansietà di base 2/9 (invertito)"]
+    # SSE parsing + uncertified strategy opening vs reply check
+    ticks = iter([101.25, 102.0])
+    sse_res, ttft = parse_sse_chat([
+        b": ping\n",
+        b'data: {"session_id": "s1"}\n',
+        b'data: {"reasoning": "think"}\n',
+        b'data: {"display": "Ciao", "delta": "Ciao"}\n',
+        b'data: {"done": true, "response": "Ciao!", "control_signals": ["AVANZA_STEP"]}\n',
+    ], 100.0, now_fn=lambda: next(ticks))
+    assert round(ttft or 0, 2) == 1.25 and sse_res["response"] == "Ciao!" and sse_res["control_signals"] == ["AVANZA_STEP"]
+    strat_conv = {
+        "instrument": "QSA", "language": "it", "persona": "confuso",
+        "logs": [{"phase": "sl-strategies", "certified_strategy_ids": []}, {"phase": "sl-strategies", "certified_strategy_ids": []}],
+        "transcript": [
+            {"role": "assistant", "step": "sl-strategies", "kind": "opening", "content": "Consiglio pratico lungo " * 15},
+            {"role": "assistant", "step": "sl-strategies", "kind": "reply", "content": "Risposta breve di chiarimento " * 15},
+        ],
+    }
+    apply_checks(strat_conv)
+    assert strat_conv["transcript"][0]["checks"].get("uncertified_strategy") is True
+    assert "uncertified_strategy" not in strat_conv["transcript"][1]["checks"]
     print("self-test ok")
     return 0
 
