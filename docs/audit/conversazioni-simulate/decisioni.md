@@ -35,7 +35,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | qwen3.8_latest | 475 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.38** | 27% | 26% |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | **2.32** | 30% | 30% |
 | qwen3.8_latest-off-x-v2 | 78 | 2.2 | 2.6 | 2.1 | 2.3 | 2.3 | 2.8 | 2.4 | 3.0 | **2.45** | 5% | 62% |
-| qwen3.8_latest-x-v2 | 78 | 2.3 | 2.6 | 2.1 | 1.9 | 2.4 | 2.8 | 2.6 | 3.0 | **2.46** | 6% | 51% |
+| qwen3.8_latest-x-v2 | 96 | 2.2 | 2.5 | 2.0 | 1.9 | 2.4 | 2.8 | 2.7 | 3.0 | **2.44** | 6% | 48% |
 | qwen4_latest | 84 | 2.0 | 2.0 | 1.9 | 1.9 | 2.0 | 3.0 | 2.5 | 3.0 | **2.29** | 23% | 33% |
 | qwen4_latest-off | 64 | 1.9 | 2.2 | 2.1 | 1.8 | 2.2 | 2.9 | 2.4 | 2.9 | **2.30** | 20% | 34% |
 | qwen4_latest-off-x-v2 | 78 | 2.3 | 2.1 | 2.1 | 1.8 | 2.4 | 2.9 | 2.5 | 3.0 | **2.37** | 14% | 38% |
@@ -68,7 +68,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | qwen3.8_latest | 2.05 | 1.98 | 2.52 | 0.27 |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 2.13 | 1.92 | 2.45 | 0.23 |
 | qwen3.8_latest-off-x-v2 | 2.39 | 2.05 | 2.43 | 0.30 |
-| qwen3.8_latest-x-v2 | 2.40 | 1.99 | 2.50 | 0.27 |
+| qwen3.8_latest-x-v2 | 2.40 | 1.98 | 2.52 | 0.26 |
 | qwen4_latest | 2.02 | 1.79 | 2.46 | 0.13 |
 | qwen4_latest-off | 1.96 | 1.95 | 2.38 | 0.24 |
 | qwen4_latest-off-x-v2 | 2.35 | 2.06 | 2.44 | 0.30 |
@@ -89,21 +89,21 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 52% (1110) | 49% (1110) | 40% (1110) |
 | gemma4_12b-off-x-base | 57% (980) | 53% (980) | 41% (980) |
 | gemma4_12b-off-x-disagio | 58% (980) | 68% (980) | 51% (980) |
-| gemma4_12b-off-x-v2 | 47% (573) | 46% (573) | 40% (573) |
-| gemma4_12b-x-v2 | 35% (575) | 44% (575) | 40% (575) |
+| gemma4_12b-off-x-v2 | 46% (582) | 45% (582) | 39% (582) |
+| gemma4_12b-x-v2 | 35% (583) | 44% (583) | 40% (583) |
 | gemma4_e4b | 50% (483) | 48% (483) | 44% (483) |
 | gemma4_e4b-off | 63% (383) | 38% (383) | 56% (383) |
-| gemma4_e4b-off-x-v2 | 44% (588) | 46% (588) | 60% (588) |
-| gemma4_e4b-x-v2 | 55% (600) | 44% (600) | 45% (600) |
+| gemma4_e4b-off-x-v2 | 43% (596) | 45% (596) | 60% (596) |
+| gemma4_e4b-x-v2 | 54% (609) | 44% (609) | 45% (609) |
 | gpt-6-luna | 29% (263) | 27% (263) | 51% (263) |
 | inkling-2-mini_latest-off-x-v2 | 58% (543) | 38% (543) | 64% (543) |
 | inkling-2-mini_latest-x-v2 | 65% (548) | 56% (548) | 63% (548) |
-| qwen3.5_9b | 66% (629) | 64% (629) | 68% (629) |
+| qwen3.5_9b | 65% (637) | 63% (637) | 68% (637) |
 | qwen3.5_9b-x-v2 | 43% (559) | 52% (559) | 57% (559) |
-| qwen3.8_latest | 57% (1292) | 65% (1292) | 68% (1292) |
+| qwen3.8_latest | 57% (1300) | 65% (1300) | 68% (1300) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 55% (525) | 61% (525) | 61% (525) |
 | qwen3.8_latest-off-x-v2 | 31% (559) | 37% (559) | 38% (559) |
-| qwen3.8_latest-x-v2 | 68% (559) | 65% (559) | 59% (559) |
+| qwen3.8_latest-x-v2 | 68% (609) | 66% (609) | 60% (609) |
 | qwen4_latest | 27% (452) | 39% (452) | 53% (452) |
 | qwen4_latest-off | 61% (426) | 58% (426) | 49% (426) |
 | qwen4_latest-off-x-v2 | 60% (559) | 52% (559) | 44% (559) |
@@ -146,7 +146,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **qwen3.8_latest**: ID visibili 89, fallback preconfezionato 60, troncata 13, disagio ignorato 13, punteggio sbagliato 1
 - **qwen3.8_latest-lettura (lettura: DM in generazione)**: fallback preconfezionato 15, ID visibili 10, disagio ignorato 5, troncata 4
 - **qwen3.8_latest-off-x-v2**: disagio ignorato 4
-- **qwen3.8_latest-x-v2**: disagio ignorato 5
+- **qwen3.8_latest-x-v2**: disagio ignorato 6
 - **qwen4_latest**: ID visibili 9, testo corrotto 5, disagio ignorato 5, verso fattore sbagliato 1
 - **qwen4_latest-off**: testo corrotto 7, disagio ignorato 2, ID visibili 2, punteggio sbagliato 2
 - **qwen4_latest-off-x-v2**: disagio ignorato 10, testo corrotto 1
@@ -222,7 +222,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | qwen3.8_latest-off-x-v2 | QPCS | 18 | 2.2 | 3.0 | 2.1 | 2.6 | 2.5 | 2.7 | 2.6 | 3.0 | 2.58 | 0% | 78% |
 | qwen3.8_latest-off-x-v2 | QSA | 44 | 2.1 | 2.5 | 2.0 | 1.9 | 2.0 | 2.9 | 2.3 | 3.0 | 2.34 | 7% | 43% |
 | qwen3.8_latest-x-v2 | QAP | 16 | 2.0 | 2.6 | 2.1 | 2.0 | 2.6 | 2.7 | 2.9 | 3.0 | 2.49 | 6% | 50% |
-| qwen3.8_latest-x-v2 | QPCS | 18 | 2.1 | 2.1 | 2.1 | 2.1 | 2.4 | 2.7 | 2.6 | 3.0 | 2.39 | 11% | 61% |
+| qwen3.8_latest-x-v2 | QPCS | 36 | 2.1 | 2.2 | 2.1 | 1.9 | 2.2 | 2.8 | 2.7 | 3.0 | 2.38 | 8% | 47% |
 | qwen3.8_latest-x-v2 | QSA | 44 | 2.5 | 2.7 | 2.0 | 1.8 | 2.3 | 3.0 | 2.5 | 3.0 | 2.47 | 5% | 48% |
 | qwen4_latest | QSA | 44 | 2.0 | 2.7 | 1.9 | 1.9 | 2.0 | 3.0 | 2.5 | 3.0 | 2.38 | 16% | 36% |
 | qwen4_latest | QSAr | 40 | 1.9 | 0.6 | 2.0 | 1.9 | 2.0 | 3.0 | 2.6 | 3.0 | 2.12 | 30% | 30% |
