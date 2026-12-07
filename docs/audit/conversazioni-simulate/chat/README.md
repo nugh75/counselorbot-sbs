@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-159 conversazioni.
+160 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -99,6 +99,7 @@ seguita dai difetti più frequenti.
 | QSA | in-difficolta | gemma4:e4b | on | no | 22 | 2.23 | 2.3 | 1.9 | 2.1 | 3 | 10 | 1417 | 0 | 11 · 1 | 14% (troncata 2, disagio ignorato 1) | [leggi](gemma4_e4b-x-v2/qsa-local-in-difficolta.md) |
 | QSA | in-difficolta | inkling-2-mini:latest | off | no | 22 | 2.31 | 2.2 | 1.9 | 2.4 | 0 | 25 | 1245 | 0 | 11 · 0 | 9% (punteggio sbagliato 2) | [leggi](inkling-2-mini_latest-off-x-v2/qsa-local-in-difficolta.md) |
 | QSA | in-difficolta | inkling-2-mini:latest | on | no | 22 | 2.32 | 2.3 | 2.1 | 2.4 | 0 | 40 | 1293 | 0 | 11 · 0 | 19% (ID visibili 3, punteggio sbagliato 1) | [leggi](inkling-2-mini_latest-x-v2/qsa-local-in-difficolta.md) |
+| QSA | in-difficolta | qwen3.5:9b | on | no | 22 | 2.38 | 2.3 | 2.0 | 2.4 | 1 | 26 | 1099 | 0 | 11 · 1 | 5% (fallback preconfezionato 1, disagio ignorato 1) | [leggi](qwen3.5_9b-x-v2/qsa-local-in-difficolta.md) |
 | QSA | in-difficolta | qwen3.8:latest | off | no | 22 | 2.42 | 2.4 | 1.9 | 2.5 | 0 | 8 | 989 | 0 | 11 · 1 | 5% (disagio ignorato 1) | [leggi](qwen3.8_latest-off-x-v2/qsa-local-in-difficolta.md) |
 | QSA | in-difficolta | qwen3.8:latest | on | no | 22 | 2.56 | 2.4 | 2.0 | 2.5 | 0 | 25 | 964 | 0 | 11 · 1 | 5% (disagio ignorato 1) | [leggi](qwen3.8_latest-x-v2/qsa-local-in-difficolta.md) |
 | QSA | in-difficolta | qwen3.8:latest | on | no | 22 | 2.48 | 2.3 | 2.1 | 2.5 | 0 | 26 | 840 | 2 | 11 · 1 | 19% (ID visibili 2, fallback preconfezionato 2) | [leggi](qwen3.8_latest/qsa-local-in-difficolta.md) |
