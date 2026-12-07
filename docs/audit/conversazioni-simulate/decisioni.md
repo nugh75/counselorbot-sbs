@@ -38,7 +38,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | qwen3.8_latest-x-v2 | 112 | 2.2 | 2.5 | 2.0 | 1.8 | 2.4 | 2.8 | 2.7 | 3.0 | **2.44** | 5% | 48% |
 | qwen4_latest | 84 | 2.0 | 2.0 | 1.9 | 1.9 | 2.0 | 3.0 | 2.5 | 3.0 | **2.29** | 23% | 33% |
 | qwen4_latest-off | 64 | 1.9 | 2.2 | 2.1 | 1.8 | 2.2 | 2.9 | 2.4 | 2.9 | **2.30** | 20% | 34% |
-| qwen4_latest-off-x-v2 | 96 | 2.3 | 2.2 | 2.1 | 1.8 | 2.4 | 2.8 | 2.5 | 3.0 | **2.38** | 11% | 42% |
+| qwen4_latest-off-x-v2 | 112 | 2.3 | 2.0 | 2.1 | 1.8 | 2.4 | 2.8 | 2.5 | 3.0 | **2.36** | 18% | 38% |
 
 ### Punteggi continui
 
@@ -71,7 +71,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | qwen3.8_latest-x-v2 | 2.40 | 1.98 | 2.53 | 0.25 |
 | qwen4_latest | 2.02 | 1.79 | 2.46 | 0.13 |
 | qwen4_latest-off | 1.96 | 1.95 | 2.38 | 0.24 |
-| qwen4_latest-off-x-v2 | 2.37 | 2.08 | 2.43 | 0.33 |
+| qwen4_latest-off-x-v2 | 2.39 | 2.10 | 2.44 | 0.35 |
 
 ## Classifica a coppie
 
@@ -85,28 +85,28 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | gemini-3.5-flash-lite | 27% (506) | 20% (506) | 36% (506) |
 | gemini-3.8-flash | 17% (199) | 9% (199) | 30% (199) |
 | gemma4_12b | 36% (1095) | 40% (1095) | 39% (1095) |
-| gemma4_12b-off | 56% (1259) | 56% (1259) | 40% (1259) |
+| gemma4_12b-off | 56% (1267) | 56% (1267) | 40% (1267) |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 52% (1110) | 49% (1110) | 40% (1110) |
 | gemma4_12b-off-x-base | 57% (980) | 53% (980) | 41% (980) |
 | gemma4_12b-off-x-disagio | 58% (980) | 68% (980) | 51% (980) |
-| gemma4_12b-off-x-v2 | 42% (703) | 42% (703) | 36% (703) |
-| gemma4_12b-x-v2 | 32% (700) | 43% (700) | 37% (700) |
+| gemma4_12b-off-x-v2 | 41% (710) | 41% (710) | 36% (710) |
+| gemma4_12b-x-v2 | 32% (707) | 43% (707) | 36% (707) |
 | gemma4_e4b | 50% (483) | 48% (483) | 44% (483) |
 | gemma4_e4b-off | 63% (383) | 38% (383) | 56% (383) |
-| gemma4_e4b-off-x-v2 | 44% (713) | 48% (713) | 61% (713) |
-| gemma4_e4b-x-v2 | 54% (735) | 42% (735) | 47% (735) |
+| gemma4_e4b-off-x-v2 | 44% (720) | 48% (720) | 60% (720) |
+| gemma4_e4b-x-v2 | 53% (743) | 42% (743) | 47% (743) |
 | gpt-6-luna | 29% (263) | 27% (263) | 51% (263) |
-| inkling-2-mini_latest-off-x-v2 | 58% (714) | 44% (714) | 65% (714) |
-| inkling-2-mini_latest-x-v2 | 64% (718) | 56% (718) | 68% (718) |
-| qwen3.5_9b | 67% (740) | 63% (740) | 67% (740) |
-| qwen3.5_9b-x-v2 | 44% (735) | 53% (735) | 53% (735) |
-| qwen3.8_latest | 59% (1403) | 65% (1403) | 67% (1403) |
+| inkling-2-mini_latest-off-x-v2 | 58% (721) | 44% (721) | 65% (721) |
+| inkling-2-mini_latest-x-v2 | 64% (726) | 55% (726) | 68% (726) |
+| qwen3.5_9b | 67% (747) | 63% (747) | 66% (747) |
+| qwen3.5_9b-x-v2 | 44% (743) | 53% (743) | 53% (743) |
+| qwen3.8_latest | 59% (1410) | 65% (1410) | 67% (1410) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 55% (525) | 61% (525) | 61% (525) |
-| qwen3.8_latest-off-x-v2 | 32% (735) | 37% (735) | 36% (735) |
-| qwen3.8_latest-x-v2 | 68% (735) | 66% (735) | 60% (735) |
+| qwen3.8_latest-off-x-v2 | 32% (743) | 37% (743) | 36% (743) |
+| qwen3.8_latest-x-v2 | 68% (743) | 66% (743) | 59% (743) |
 | qwen4_latest | 27% (452) | 39% (452) | 53% (452) |
 | qwen4_latest-off | 61% (426) | 58% (426) | 49% (426) |
-| qwen4_latest-off-x-v2 | 58% (653) | 49% (653) | 43% (653) |
+| qwen4_latest-off-x-v2 | 58% (743) | 51% (743) | 46% (743) |
 
 ## Con o senza ragionamento
 
@@ -149,7 +149,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **qwen3.8_latest-x-v2**: disagio ignorato 6
 - **qwen4_latest**: ID visibili 9, testo corrotto 5, disagio ignorato 5, verso fattore sbagliato 1
 - **qwen4_latest-off**: testo corrotto 7, disagio ignorato 2, ID visibili 2, punteggio sbagliato 2
-- **qwen4_latest-off-x-v2**: disagio ignorato 10, testo corrotto 1
+- **qwen4_latest-off-x-v2**: disagio ignorato 14, testo corrotto 5, punteggio sbagliato 1
 
 ## Per modello e strumento
 
@@ -228,6 +228,6 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | qwen4_latest | QSAr | 40 | 1.9 | 0.6 | 2.0 | 1.9 | 2.0 | 3.0 | 2.6 | 3.0 | 2.12 | 30% | 30% |
 | qwen4_latest-off | QSA | 44 | 2.0 | 2.1 | 2.1 | 1.7 | 2.2 | 2.9 | 2.4 | 2.9 | 2.27 | 23% | 30% |
 | qwen4_latest-off | QSAr | 20 | 1.9 | 3.0 | 2.0 | 1.9 | 2.1 | 2.9 | 2.5 | 3.0 | 2.43 | 15% | 45% |
-| qwen4_latest-off-x-v2 | QAP | 16 | 2.2 | 2.6 | 2.0 | 2.1 | 2.7 | 2.9 | 2.8 | 3.0 | 2.53 | 6% | 69% |
+| qwen4_latest-off-x-v2 | QAP | 32 | 2.4 | 1.6 | 2.0 | 1.9 | 2.6 | 2.8 | 2.6 | 2.9 | 2.36 | 31% | 44% |
 | qwen4_latest-off-x-v2 | QPCS | 36 | 2.3 | 2.8 | 2.1 | 2.2 | 2.4 | 2.7 | 2.5 | 3.0 | 2.49 | 3% | 58% |
 | qwen4_latest-off-x-v2 | QSA | 44 | 2.3 | 1.7 | 2.0 | 1.4 | 2.3 | 2.9 | 2.4 | 3.0 | 2.25 | 20% | 18% |
