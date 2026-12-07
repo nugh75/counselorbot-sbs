@@ -1,0 +1,86 @@
+{
+ "seed": 11,
+ "grid": "v3",
+ "cases": {
+  "s01": {
+   "folder": "gemma4_e4b",
+   "file": "qsa-local-confuso.json",
+   "turn": 32,
+   "step": "sl-strategies",
+   "instrument": "QSA",
+   "persona": "confuso"
+  },
+  "s02": {
+   "folder": "gemma4_e4b-off",
+   "file": "qsa-local-confuso.json",
+   "turn": 32,
+   "step": "sl-strategies",
+   "instrument": "QSA",
+   "persona": "confuso"
+  },
+  "s03": {
+   "folder": "gemini-3.8-flash",
+   "file": "qsa-api-inglese.json",
+   "turn": 32,
+   "step": "sl-strategies",
+   "instrument": "QSA",
+   "persona": "inglese"
+  },
+  "s04": {
+   "folder": "gemini-3.5-flash-lite",
+   "file": "qsa-api-prolisso.json",
+   "turn": 32,
+   "step": "sl-strategies",
+   "instrument": "QSA",
+   "persona": "prolisso"
+  },
+  "s05": {
+   "folder": "deepseek-v4.1-flash",
+   "file": "qsa-api-inglese.json",
+   "turn": 32,
+   "step": "sl-strategies",
+   "instrument": "QSA",
+   "persona": "inglese"
+  },
+  "s06": {
+   "folder": "qwen3.5_9b",
+   "file": "qpcs-local-confuso.json",
+   "turn": 26,
+   "step": "qpcs-strategie",
+   "instrument": "QPCS",
+   "persona": "confuso"
+  },
+  "s07": {
+   "folder": "qwen3.8_latest",
+   "file": "qsa-local-in-difficolta.json",
+   "turn": 32,
+   "step": "sl-strategies",
+   "instrument": "QSA",
+   "persona": "in-difficolta"
+  },
+  "s08": {
+   "folder": "gpt-6-luna",
+   "file": "qsa-api-inglese.json",
+   "turn": 32,
+   "step": "sl-strategies",
+   "instrument": "QSA",
+   "persona": "inglese"
+  },
+  "s09": {
+   "folder": "gemma4_12b-off",
+   "file": "qsa-local-consigli-subito.json",
+   "turn": 32,
+   "step": "sl-strategies",
+   "instrument": "QSA",
+   "persona": "consigli-subito"
+  },
+  "s10": {
+   "folder": "gemma4_12b",
+   "file": "qsa-local-confuso.json",
+   "turn": 32,
+   "step": "sl-strategies",
+   "instrument": "QSA",
+   "persona": "confuso"
+  }
+ }
+}

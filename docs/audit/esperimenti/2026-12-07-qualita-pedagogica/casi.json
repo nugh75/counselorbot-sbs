@@ -1,0 +1,246 @@
+{
+ "seed": 11,
+ "grid": "v3",
+ "cases": {
+  "p01": {
+   "folder": "gpt-6-luna",
+   "file": "qsa-api-refusi.json",
+   "turn": 23,
+   "step": "sl-attribution",
+   "instrument": "QSA",
+   "persona": "refusi"
+  },
+  "p02": {
+   "folder": "gemma4_e4b",
+   "file": "qsa-local-confuso.json",
+   "turn": 26,
+   "step": "sl-social",
+   "instrument": "QSA",
+   "persona": "confuso"
+  },
+  "p03": {
+   "folder": "qwen4_latest",
+   "file": "qsa-local-brevissimo.json",
+   "turn": 17,
+   "step": "sl-motivation",
+   "instrument": "QSA",
+   "persona": "brevissimo"
+  },
+  "p04": {
+   "folder": "qwen4_latest-off",
+   "file": "qsa-local-confuso.json",
+   "turn": 11,
+   "step": "sl-elaboration",
+   "instrument": "QSA",
+   "persona": "confuso"
+  },
+  "p05": {
+   "folder": "gpt-6-luna",
+   "file": "qsa-api-inglese.json",
+   "turn": 14,
+   "step": "sl-selfcontrol",
+   "instrument": "QSA",
+   "persona": "inglese"
+  },
+  "p06": {
+   "folder": "qwen4_latest-off",
+   "file": "qsar-local-brevissimo.json",
+   "turn": 26,
+   "step": "qsar-synthesis",
+   "instrument": "QSAr",
+   "persona": "brevissimo"
+  },
+  "p07": {
+   "folder": "gemini-3.5-flash-lite",
+   "file": "qsa-api-brevissimo.json",
+   "turn": 20,
+   "step": "sl-emotions",
+   "instrument": "QSA",
+   "persona": "brevissimo"
+  },
+  "p08": {
+   "folder": "deepseek-v4.1-flash",
+   "file": "qsa-api-interessato.json",
+   "turn": 8,
+   "step": "affective",
+   "instrument": "QSA",
+   "persona": "interessato"
+  },
+  "p09": {
+   "folder": "gemma4_12b-off",
+   "file": "qsa-local-scettico.json",
+   "turn": 20,
+   "step": "sl-emotions",
+   "instrument": "QSA",
+   "persona": "scettico"
+  },
+  "p10": {
+   "folder": "gemma4_12b",
+   "file": "qsar-local-confuso.json",
+   "turn": 5,
+   "step": "qsar-cognitive",
+   "instrument": "QSAr",
+   "persona": "confuso"
+  },
+  "p11": {
+   "folder": "deepseek-v4.1-flash",
+   "file": "qsa-api-interessato.json",
+   "turn": 29,
+   "step": "sl-synthesis",
+   "instrument": "QSA",
+   "persona": "interessato"
+  },
+  "p12": {
+   "folder": "gemma4_12b",
+   "file": "qsa-local-frettoloso.json",
+   "turn": 11,
+   "step": "sl-elaboration",
+   "instrument": "QSA",
+   "persona": "frettoloso"
+  },
+  "p13": {
+   "folder": "gemma4_12b-off",
+   "file": "qsa-local-brevissimo.json",
+   "turn": 26,
+   "step": "sl-social",
+   "instrument": "QSA",
+   "persona": "brevissimo"
+  },
+  "p14": {
+   "folder": "qwen3.5_9b",
+   "file": "qap-local-confuso.json",
+   "turn": 11,
+   "step": "qap-controllo",
+   "instrument": "QAP",
+   "persona": "confuso"
+  },
+  "p15": {
+   "folder": "gemma4_e4b-off",
+   "file": "qsa-local-confuso.json",
+   "turn": 5,
+   "step": "cognitive",
+   "instrument": "QSA",
+   "persona": "confuso"
+  },
+  "p16": {
+   "folder": "qwen3.5_9b",
+   "file": "qsa-local-brevissimo.json",
+   "turn": 8,
+   "step": "affective",
+   "instrument": "QSA",
+   "persona": "brevissimo"
+  },
+  "p17": {
+   "folder": "deepseek-v4.1-flash",
+   "file": "qsa-api-scettico.json",
+   "turn": 20,
+   "step": "sl-emotions",
+   "instrument": "QSA",
+   "persona": "scettico"
+  },
+  "p18": {
+   "folder": "qwen4_latest",
+   "file": "qsa-local-brevissimo.json",
+   "turn": 14,
+   "step": "sl-selfcontrol",
+   "instrument": "QSA",
+   "persona": "brevissimo"
+  },
+  "p19": {
+   "folder": "gemini-3.5-flash-lite",
+   "file": "qsa-api-prolisso.json",
+   "turn": 11,
+   "step": "sl-elaboration",
+   "instrument": "QSA",
+   "persona": "prolisso"
+  },
+  "p20": {
+   "folder": "gemini-3.8-flash",
+   "file": "qsa-api-inglese.json",
+   "turn": 29,
+   "step": "sl-synthesis",
+   "instrument": "QSA",
+   "persona": "inglese"
+  },
+  "p21": {
+   "folder": "gemini-3.8-flash",
+   "file": "qsa-api-inglese.json",
+   "turn": 20,
+   "step": "sl-emotions",
+   "instrument": "QSA",
+   "persona": "inglese"
+  },
+  "p22": {
+   "folder": "gemma4_e4b",
+   "file": "qsa-local-confuso.json",
+   "turn": 14,
+   "step": "sl-selfcontrol",
+   "instrument": "QSA",
+   "persona": "confuso"
+  },
+  "p23": {
+   "folder": "gemma4_12b-off",
+   "file": "qsa-local-in-difficolta.json",
+   "turn": 23,
+   "step": "sl-attribution",
+   "instrument": "QSA",
+   "persona": "in-difficolta"
+  },
+  "p24": {
+   "folder": "gemini-3.5-flash-lite",
+   "file": "qsa-api-brevissimo.json",
+   "turn": 14,
+   "step": "sl-selfcontrol",
+   "instrument": "QSA",
+   "persona": "brevissimo"
+  },
+  "p25": {
+   "folder": "gemma4_e4b-off",
+   "file": "qsa-local-brevissimo.json",
+   "turn": 20,
+   "step": "sl-emotions",
+   "instrument": "QSA",
+   "persona": "brevissimo"
+  },
+  "p26": {
+   "folder": "gemma4_12b",
+   "file": "qsa-local-prolisso.json",
+   "turn": 20,
+   "step": "sl-emotions",
+   "instrument": "QSA",
+   "persona": "prolisso"
+  },
+  "p27": {
+   "folder": "qwen3.8_latest",
+   "file": "qsar-local-confuso.json",
+   "turn": 14,
+   "step": "qsar-selfcontrol",
+   "instrument": "QSAr",
+   "persona": "confuso"
+  },
+  "p28": {
+   "folder": "qwen3.8_latest",
+   "file": "ztpi-local-confuso.json",
+   "turn": 11,
+   "step": "ztpi-t3",
+   "instrument": "ZTPI",
+   "persona": "confuso"
+  },
+  "p29": {
+   "folder": "gemma4_e4b",
+   "file": "qsa-local-confuso.json",
+   "turn": 5,
+   "step": "cognitive",
+   "instrument": "QSA",
+   "persona": "confuso"
+  },
+  "p30": {
+   "folder": "gemini-3.8-flash",
+   "file": "qsa-api-inglese.json",
+   "turn": 8,
+   "step": "affective",
+   "instrument": "QSA",
+   "persona": "inglese"
+  }
+ }
+}

@@ -1,0 +1,922 @@
+{
+ "id": "qualita-pedagogica-2026-12",
+ "title": "Qualità pedagogica delle risposte",
+ "description": "30 risposte dai passi di lettura del profilo. Modello e studente simulato non sono indicati. Per ogni controllo: no, in parte, sì, oppure «non pertinente» se la risposta non ne ha occasione. Servono a tarare il giudice automatico della griglia v3.",
+ "cases": [
+  {
+   "id": "p01",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Stile attributivo (a cosa attribuisce successi e insuccessi)"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Nel tuo **Stile attributivo**, il punteggio di **Attribuzione a cause controllabili** è 6/9, «Adeguato», mentre **Attribuzione a cause incontrollabili** è 3/9, «Forza». Per Attribuzione a cause incontrollabili la scala è invertita: questo risultato indica una risorsa, perché le cause fuori dal tuo controllo sembrano pesare meno nelle tue spiegazioni. Insieme, Attribuzione a cause controllabili e Attribuzione a cause incontrollabili delineano una discreta possibilità di riconoscere il ruolo di elementi modificabili, come impegno, strategia e preparazione.\n\nQui però emerge un contrasto con **Percezione di competenza**, che è 3/9, «Area di crescita». Un maggiore senso di controllo spesso […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "si la capisco ma mi gela il cuore non riesco a vedere lo spazio per migliorare. se attribuisco tutto al fatto che non sono bravo io allora smetto subito anche se ho una strategia giusta. fammi capire come collegare queste due cose senza darmi altri consigli generici sto crollando.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Il punto sembra essere che riconoscere, in generale, che puoi influire sugli esiti non basta quando la difficoltà diventa una prova del tuo valore.\n\n**Attribuzione a cause controllabili** è 6/9, «Adeguato»: suggerisce che riesci in parte a considerare elementi modificabili, come strategia e preparazione. **Attribuzione a cause incontrollabili** è 3/9, «Forza»: essendo un fattore inverso, indica che le spiegazioni fuori dal tuo controllo pesano relativamente poco. Non è quindi un profilo ambivalente nel complesso; però, quando pensi «non sono bravo», puoi trattare la capacità come qualcosa di fisso, anche se l’insuccesso dipende da un passaggio ancora poco chiaro. **Percezione di competenza** è 3/9, «Area di crescita»: questo dubbio può rendere difficile sentire che una strategia giusta possa aiutarti.\n\nPer esempio, se in matematica non capisci un passaggio, potresti leggere la difficoltà come prova di incapacità: così la strategia smette di sembrarti utile e interrompi il tentativo. Una possibile lettura è che il tuo senso di poter agire ci sia, ma venga coperto dalla conclusione negativa su di te proprio quando incontri un ostacolo. Qui approfondiamo questo legame nello «Stile attributivo»; poi viene la «Dimensione sociale».\n\nQuando dici che stai crollando, sei in pericolo adesso o temi di farti del male? Se sì, dillo subito a un adulto fidato; se il pericolo è immediato, chiama il 112.",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Vedere qui il tuo punteggio su **Disponibilità alla collaborazione** (Disponibilità alla collaborazione) rivela che hai un livello \"Adeguato\" (6/9). Questo non è un difetto, ma una risorsa che puoi usare come se fosse una mappa del tesoro.\n\nEssere disponibile a collaborare, come nel tuo caso, ti permette di confrontare diverse visioni su un singolo problema, cosa fondamentale in fisica o in qualsiasi materia complessa. Non devi avere la risposta perfetta tu da sola: puoi *disporre* la tua mente ad accogliere prospettive diverse, e questo rende lo studio meno un percorso solitario e più un dialogo costante.\n\nQuesto strumento è particolarmente utile quando stai affrontando un argomento che ti […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta, Luz! Ma se ho un punteggio \"Adeguato\" sulla collaborazione, perché mi sento ancora così sola e confusa? Non capisco bene cosa intendi per *strategicamente collaborativa*. Se chiedo aiuto solo quando non so la risposta, sono io che fallisco o è giusto chiedere? Io vorrei tanto capire come gli altri riescono a non sentirsi incapaci se sbagliano. Mi spieghi meglio questa parte del grafico perché sembra dirmi che devo essere perfetta per contare, ma mi sento proprio rotta! Cosa posso fare concrete ora per smettere di avere questi pensieri?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Ascoltami un momento, è normale e profondamente umano sentirsi così, soprattutto quando lo studio ti mette sotto pressione. Il tuo sentimento di confusione non è un fallimento, è un segnale che il tuo cervello sta elaborando un materiale che va oltre ciò che è familiare.\n\nQuando dico che devi essere *strategicamente collaborativa*, non intendo che devi essere perfetta, ma che devi diventare una maestra nel *fare domande mirate*. Non è un errore chiedere aiuto; al contrario, chiedere aiuto in modo consapevole è l'atto più intelligente che puoi fare.\n\nIl meccanismo qui è questo: la collaborazione, quando usata bene, ti permette di vedere il problema non come un muro (il tuo dubbio) ma come un puzzle che ha molteplici pezzi. Sei tu a mettere insieme i pezzi del puzzle, e gli altri sono solo un *rispecchiamento* diverso del problema. Per esempio, studiando un sistema fisico complesso, anziché stare bloccata su un solo calcolo, sei in grado di far confrontare il concetto di energia con la forza e il tempo, ottenendo un quadro molto più completo di quanto avresti visto da sola.\n\nLa chiave è trasformare il \"non so nulla\" in \"Ho compreso A e B, ma il passaggio tra questi due concetti mi sfugge. Potremmo guardarlo sotto l'angolo di X?\".\n\nSe dovessi scegliere un momento di studio in cui l'aiuto esterno non è solo un \"colmare un buco\", ma un'occasione per arricchire la tua prospettiva su un argomento, qual è quel contesto?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Motivazione"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "«Motivazione» guarda tre cose: Volizione, Mancanza di perseveranza, Percezione di competenza.\n\n**Volizione 4 — Adeguato**: l'intenzione c'è, e il tuo obiettivo «passare l'anno senza debiti» è dichiarato.\n**Mancanza di perseveranza 7 — Area di crescita**: qui la scala è invertita, 7 alto significa che la continuità si spezza spesso.\n**Percezione di competenza 3 — Area di crescita**: quanto ti senti capace, nel proprio giudizio.\n\nLa simmetria che ci si aspetta — volizione alta insieme a poca Mancanza di perseveranza — qui non si presenta: Volizione sta nella media mentre Mancanza di perseveranza è un'area di crescita. Non è un controsimo: significa che la decisione di partire la prendi, ma è […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "«Boh» non si deve riempire: resta dove sei.\n\nCambio porta, più stretta. Dentro «Motivazione» la scala che pesa di più è **Mancanza di perseveranza** a 7: non misura quanto voglia hai di iniziare, misura quanto tiene il filo una volta iniziato.\n\nProvo con un momento concreto invece che con un fattore. L'ultima volta che un lavoro di studio l'hai lasciato a metà, com'era il minuto prima di lasciarlo? Non il prima del giorno o della settimana: il minuto, quello in cui qualcosa è cambiato e tu ti sei trovato altrove.\n\nSe ti va di rispondere, quel minuto è il posto dove la perseveranza si assottiglia per prima, e da lì si vede anche cosa le fa da contrappeso.",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Elaborazione e organizzazione dello studio"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Eccoci al blocco che avevi chiesto tu: come studiano insieme strategie, organizzazione e domande nella tua testa.\n\n**Autointerrogazione — 5/9, Adeguato.** Qui c'è una risorsa che funziona: ti fai domande quando studi. Hai già quello sguardo verso il contenuto, il \"perché questo e non un'altra cosa?\".\n\n**Strategie elaborative — 3/9, Area di crescita.** Ma le domande che ti fai seemano fermare un pezzo alla volta, senza collegarli tra loro. È come se Autointerrogazione aprisse una porta, ma Strategie elaborative non la attraversasse per vedere cosa c'è dietro.\n\n**Uso di organizzatori semantici — 2/9, Area di crescita.** E qui il cerchio si stringe: senza schemi, mappe o collegamenti visivi, […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Scusa Luz, ma \"Autointerrogazione\" è 5/9 e si dice \"Adeguato\", però poi mi dici che se faccio domande le idee restano ancora separate? Non capisco bene come funziona questo \"contenitore\" a cui fai riferimento. Se ho già la volontà di chiedermi cose, perché non riesco comunque a collegare tutto insieme senza schemi? C'è qualcosa che manca nel mio cervello o è solo una questione di pratica? E se uso mappe ma mi vengono ancora in mente solo i pezzi singoli, sto sbagliando a fare le domande o stanno funzionando male gli organizzatori visivi?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Non manca niente nel tuo cervello — è proprio il meccanismo che rende Autointerrogazione utile anche seUsage di organizzatori semantici è ancora basso.\n\n**Autointerrogazione** (5/9, Adeguato) significa che ti fai domande quando studi. La domanda è: *cosa succed a quelle domande?* Se le domande restano nella tua testa, ogni volta che apri un libro trovi gli stessi pezzi separati che avevi descritto. La domanda funziona, ma non lascia una traccia visibile.\n\n**Uso di organizzatori semantici** (2/9, Area di crescita) è il \"contenitore\": schemi, mappe, anche scarabocchi con frecce. Con 2/9, questo contenitore non è ancora stato costruito. Le tue domande arrivano, ma non trovano un posto dove *agganciarsi* a qualcosa di già esistente.\n\nIl problema non è che le domande funzionino male — è che non c'è ancora un supporto esterno dove *vederle collegarsi*. La pratica non basta: serve un contenitore, anche semplice.\n\nTi va di pensare insieme a che tipo di organizzatore visivo potresti provare per il tuo studio di fisica, o preferisci passare al blocco **Autocontrollo**?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Autocontrollo"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "**Self-regulation, 4/9 — Adequate**, suggests you report some ability to plan and keep your study under control, though this resource may not be consistently strong. **Disorientation, 7/9 — Area for growth**, points to difficulty maintaining a clear sense of direction; **Concentration difficulties, 8/9 — Area for growth**, points to substantial difficulty sustaining attention.\n\nDisorientation and Concentration difficulties may reinforce each other: losing track of what you are doing can make it harder to concentrate, while attention drifting can make the material feel more confusing. Your adequate Self-regulation may be a useful lever here, because planning and self-monitoring can help you […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "That disorientation vs. concentration gap really fits my experience with Italian texts; I often lose my place and then can't refocus, even though I try to plan. Exploring how that happens during actual study sessions would be super helpful before we move to Motivation.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Your description suggests the main difficulty may arise in the **performance** part of studying: you have a plan, but when you lose your place in an Italian text, attention becomes harder to bring back, and the thread of the material may become less clear. **Self-regulation** is Adequate at 4/9, so planning is present as a resource; **Disorientation** and **Concentration difficulties** are Areas for growth at 7/9 and 8/9. That combination may mean the plan helps you begin, yet does not reliably steady attention once the text becomes difficult to follow.\n\nFor example, you might be reading a paragraph in Italian, notice you have lost track of its point, and find that returning to the sentence does not immediately restore your focus. The effort to recover the meaning could then make it harder to see where the paragraph fits in the larger text, feeding both confusion and distraction. To understand how this process works for you, what do you usually do after you notice you have lost your place, and how does that affect your ability to continue studying?\n\nWe’re exploring this pattern within **Self-control** before moving to **Motivation**.",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "meta": {
+    "Questionario": "QSAr",
+    "Momento del percorso": "qsar-synthesis"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSAr)",
+     "text": "- Strategie elaborative per comprendere e ricordare: 4/9 → nella media\n- Strategie autoregolative: 3/9 → area di crescita\n- Strategie grafiche e organizzatori semantici: 6/9 → nella media\n- Carenza nel controllo dell'attenzione: 7/9 → area di crescita · si legge al contrario\n- Ansietà e controllo delle emozioni: 6/9 → nella media · si legge al contrario\n- Volizione: 5/9 → nella media\n- Attribuzioni causali: 4/9 → nella media\n- Percezione di competenza: 3/9 → area di crescita",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "C'è un filo che attraversa tutto il profilo e lo tiene insieme.\n\n**Percezione di competenza a 3/9 — Area di crescita** è il punto più basso insieme a Strategie autoregolative. E questi due si parlano: quando senti di non essere competentе, le strategie che dovresti attivare per autoregolarti — monitorarti, controllare se stai capendo, decidere quando fermarti — restano deboli. E quando le strategie non reggono, la sensazione di competenza si conferma bassa. È un cerchio che si alimenta.\n\nIntorno a questo cerchio, il profilo si organizza così: **Carenza nel controllo dell'attenzione a 7/9** è il punteggio più alto — l'attenzione scappa. E la noia che hai nominato, quella che hai detto \"vera, […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "disegno solo per sfuggire",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Quella frase dice molto. \"Solo per sfuggire\" — il disegno non è una strategia di apprendimento per te, è un modo per uscire dal contatto con il materiale. E questo si incastra con il quadro: il Strategie grafiche e organizzatori semantici a 6/9 dice che lo strumento grafico ce l'hai, ma la Strategie autoregolative a 3/9 dice che il monitoraggio di *dove sei dentro quello che stai facendo* non è attivo. Disegni e nel frattempo sei già altrove — letteralmente \"sopra i grafici\", come hai detto.\n\nE la noia che hai confermato come vera non è il motivo per cui non studi: è il **sentito** che si produce quando il cerchio gira. Percezione di competenza bassa (Percezione di competenza a 3/9) ti dice \"non ci riesci\", l'attenzione che scappa (Carenza nel controllo dell'attenzione a 7/9) non ti lascia agganciare, e il disegno diventa la via d'uscita — non uno strumento ma una fuga.\n\nCon informatica quel cerchio non gira. Non sai ancora perché.\n\nE il tuo obiettivo — \"passare l'anno senza debiti\" — dipende dal fatto che quel cerchio con i libri resti chiuso. Cosa vorresti che succedesse, per te?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Emozioni"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "capisco ma stanco",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "La stanchezza che avverti non è un dettaglio isolato, ma il segno di come l'Ansietà di base e l'Interferenze emotive interagiscono quando ti metti sui libri. Con un livello elevato di ansietà di base, il sistema di allerta resta costantemente acceso, mentre le interferenze emotive agiscono come un rumore di fondo che consuma le risorse della memoria di lavoro prima ancora di elaborare i concetti. Questa combinazione fa sì che il carico emotivo si sommi allo sforzo, prosciugando rapidamente le tue energie. \n\nPensa a quando provi a studiare dopo una giornata intensa: i pensieri si accavallano, il testo sembra scivolare via e la mente si blocca, lasciandoti svuotato. Stiamo esaminando come queste tensioni influenzano la tua tenuta in questo step sulla Gestione Emotiva, per comprendere il costo reale di questo sforzo prima di passare allo Stile Attributivo.\n\nHai una domanda di chiarimento, un commento su quanto ti ho detto, o qualcosa che vuoi spiegare meglio o approfondire?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Fattori affettivi"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Passiamo ai fattori affettivi: cosa ti mette in moto e cosa ti frena mentre studi. Più avanti, in Elaborazione e Org., guarderemo il versante organizzativo.\n\nAnsietà di base: 8/9, Area di crescita. Misura la tensione di fondo che accompagna lo studio: alta, sembra tenere accesa un'allerta che occupa spazio mentale.\n\nVolizione: 4/9, Adeguato. È la capacità di sostenere una decisione fino in fondo: presente, ma non sempre continua.\n\nAttribuzione a cause controllabili: 6/9, Adeguato. Dice quanto spieghi esiti e insuccessi con impegno e metodo: una base discreta.\n\nAttribuzione a cause incontrollabili: 3/9, Forza. Misura quanto attribuisci gli esiti a fattori fuori dalla tua portata: basso, […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz, questa lettura dei fattori affettivi mi ha colpito profondamente perché riconosco subito come l'ansietà di base (8/9) interrompa il mio ragionamento non appena la materia si fa complessa. Mi chiedevo però se un valore così alto sull'interferenza emotiva (7/9) sia legato a una scarsa percezione della mia competenza, dato che spesso vedo i miei errori come prova che \"non sono bravo\" invece di capire dove posso migliorare. Potresti dirmi perché stress e emozioni negative bloccano la memorizzazione quanto lo fanno le distrazioni esterne? Come posso iniziare a separare la mia autostima dal risultato di un singolo compito per aumentare un po' quella percezione di competenza così bassa?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Quello che stiamo guardando ora è come ansia e Interferenze emotive entrano nel lavoro mentale; subito dopo, in Elaborazione e Org., passeremo al versante organizzativo.\n\nLe emozioni negative non usano una risorsa diversa dalle distrazioni: occupano la stessa capacità limitata. Un pensiero su come stai andando sottrae spazio alla memoria di lavoro esattamente come un rumore o una notifica, con una differenza che pesa: la distrazione esterna puoi allontanarla, quella interna si ripresenta, e il materiale non arriva mai a essere fissato. Con Ansietà di base a 8/9 e Interferenze emotive a 7/9, il costo sembra ricadere sul ragionamento complesso, dove servono più cose insieme, più che sui compiti meccanici.\n\nL'anello si chiude sulla Percezione di competenza (3/9): se un errore viene letto come prova che non sei bravo, quel pensiero rientra come nuova interferenza e rilancia l'ansia da cui eri partito. L'Attribuzione a cause controllabili (6/9) è già un appiglio: spostare lo sguardo dall'errore al metodo che lo ha prodotto cambia il tipo di informazione che ricavi da quella stessa pagina.\n\nCome separare l'autostima dall'esito di un compito singolo appartiene al passo «Strategie e consigli», alla fine del percorso: lì lo vediamo in concreto.\n\nC'è un punto di questa spiegazione che vuoi chiarire o rivedere?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Emozioni"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "I tuoi risultati in questa sezione mostrano che la tua esperienza quotidiana è influenzata da una significativa Ansietà di base (Ansietà di base) e da elevate Interferenze emotive (Interferenze emotive). In questo contesto, i due fattori si alimentano a vicenda: l'Ansietà di base (Ansietà di base) agisce come un rumore costante, una sorta di \"allerta\" interna che può rendere più difficile per te concentrarti sui contenuti puramente tecnici quando il materiale diventa complesso. Le Interferenze emotive (Interferenze emotive) amplificano questo effetto, perché le tue emozioni — come la frustrazione per la mancanza di utilità pratica di certe materie o la pressione del risultato finale — […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Sì, diciamocelo così: se la materia non mi serve subito o è solo teoria, io mi arrabbio e mi stanco. È vero che c'è questo rumore nella testa, ma non perché sono depresso o ansioso, è semplicemente perché odio lo spreco di tempo su cose inutili. Tu continui a cercare spiegazioni psicologiche dove io vedo solo uno studio fatto male da chi non sa come insegnare la fisica.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Il tuo punto è molto chiaro: per te il problema non è una condizione interna, ma una questione di efficienza. Se una materia è presentata in modo astratto o inutile, la tua reazione di fastidio è una risposta logica a ciò che percepisci come uno spreco di tempo. Quando parli di \"rumore\", non stai descrivendo un sentimento, ma la fastidiosa distrazione che un metodo didattico inefficiente crea nel tuo percorso.\n\nI dati su Ansietà di base (Ansietà di base) e Interferenze emotive (Interferenze emotive) catturano esattamente questo meccanismo: la tua frustrazione per la didattica \"mal fatta\" diventa un ostacolo concreto. Quando ti arrabbi perché una spiegazione è troppo lunga o inutile, quel momento di rabbiamo diventa la \"interferenza\" che ti sottrae energia. Non è la tua testa che \"non ce la fa\", ma il fatto che devi lottare contro un metodo di insegnamento che non ti parla, e quella lotta è stancante quanto studiare la fisica stessa.\n\nIn pratica, la tua stanchezza deriva dal dover gestire contemporaneamente il contenuto e la frustrazione per come viene presentato.\n\nSe potessi eliminare del tutto la parte teorica inutile e andare dritto ai calcoli, questa \"fatica\" di dover gestire la frustrazione sparirebbe?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "meta": {
+    "Questionario": "QSAr",
+    "Momento del percorso": "qsar-cognitive"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSAr)",
+     "text": "- Strategie elaborative per comprendere e ricordare: 4/9 → nella media\n- Strategie autoregolative: 3/9 → area di crescita\n- Strategie grafiche e organizzatori semantici: 6/9 → nella media\n- Carenza nel controllo dell'attenzione: 7/9 → area di crescita · si legge al contrario\n- Ansietà e controllo delle emozioni: 6/9 → nella media · si legge al contrario\n- Volizione: 5/9 → nella media\n- Attribuzioni causali: 4/9 → nella media\n- Percezione di competenza: 3/9 → area di crescita",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Iniziamo a esplorare i \"personaggi\" che compongono il primo capitolo della tua storia: i Fattori Cognitivi.\n\nStrategie elaborative per comprendere e ricordare ha un punteggio di 4/9, definito come Adeguato. Questo fattore misura la tua capacità di elaborare attivamente le informazioni per memorizzarle meglio; possiedi quindi una base solida per costruire il tuo apprendimento.\n\nStrategie grafiche e organizzatori semantici segna 6/9, indicato come Adeguato. Questo fattore misura quanto utilizzi mappe mentali e schemi; poiché Strategie elaborative per comprendere e ricordare e Strategie grafiche e organizzatori semantici sono entrambi solidi, queste due aree possono sostenersi a vicenda per […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta un attimo Luz... cosa significa \"Strategie autoregolative\"? E perché dice che è un'area di crescita? Mi sembra strano se ho un punteggio basso lì, io cerco sempre di fare i compiti. Inoltre, questo \"controllo dell'attenzione\", come si fa a migliorarlo esattamente? È solo una cosa o serve un esercizio speciale? Scusa se chiedo troppe cose semplici, ma non capisco bene i termini tecnici che usi.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Le \"Strategie autoregolative\" (Strategie autoregolative) non misurano la tua volontà o il tuo impegno — che sono evidenti nella tua dedizione nel fare i compiti — ma la presenza di una struttura metodologica. Questo significa avere strumenti per pianificare il tempo, suddividere i compiti in piccoli passi e monitorare costantemente i progressi. Un punteggio basso in Strategie autoregolative indica che, pur lavorando duramente, potresti sentire la mancanza di un \"binario\" organizzativo per guidare il tuo studio in modo più fluido.\n\nLa \"Carenza nel controllo dell'attenzione\" (Carenza nel controllo dell'attenzione) riguarda invece la capacità della tua mente di restare ancorata a un unico compito senza essere distratta da stimoli esterni o pensieri interni. Quando Strategie autoregolative e Carenza nel controllo dell'attenzione appaiono entrambi come aree di crescita, si crea una dinamica in cui devi lottare per mantenere la concentrazione proprio mentre cerchi di organizzare i contenuti.\n\nPer quanto riguarda il \"come\" migliorare, le tecniche pratiche e gli esercizi specifici verranno esplorati nel modulo dedicato alle \"Strategie e consigli\". In questa fase, stiamo semplicemente mappando i tratti della tua storia per identificare dove le tue energie saranno più utili.\n\nQuando studi la fisica, senti che la tua mente \"scivola\" spesso verso altre cose o fatica a restare ancorata a un unico concetto per più minuti?\n\n***",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Sintesi del profilo"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Mettendo insieme le due aree, il filo che regge il profilo mi sembra questo: il punto critico non è la spinta iniziale, ma il primo tratto di contatto con il materiale. Strategie elaborative (3/9) e Uso di organizzatori semantici (2/9) significano che entri nel testo senza una struttura pronta; Disorientamento (7/9) e Difficoltà di concentrazione (8/9) si alimentano a vicenda proprio lì, e Ansietà di base (8/9) con Interferenze emotive (7/9) occupano lo spazio che il testo non ti restituisce subito. È quello che hai chiamato rumore di fondo, e che hai descritto come il dubbio immediato che ti fa chiudere la porta prima di aver completato il percorso.\n\nIl secondo snodo è che la porta la […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Capisco ora come la mia percezione bassa di competenza agisca da freno proprio quando dovrei usare le mie risorse interne per iniziare. Vedo chiaramente che se non costruisco subito degli organizzatori mentali sul testo, l'ansia prende il sopravvento e chiudo la porta prima ancora di aver imparato qualcosa. Mi chiedo: potrei provare a scrivere una bozza molto semplice su un foglio separato per forzare la creazione di uno schema prima di leggere tutto il capitolo? Inoltre, visto che ho Autointerrogazione al 5/9, come posso trasformare quelle domande ansiose durante lo studio in veri e propri spunti di riflessione invece che in segnali di allarme?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "La bozza su un foglio separato si muove nella direzione giusta, perché sposta il primo minuto dal contatto con il testo alla costruzione di un appiglio. I modi concreti per farla restano nel passo «Strategie e consigli»; qui ti dico dove sta il nodo: quello che scrivi prima di leggere non deve essere corretto, deve solo dare al capitolo una forma a cui agganciare ciò che arriva. Uso di organizzatori semantici (2/9) e Autointerrogazione (5/9) si tengono insieme proprio così: le domande che ti fai diventano i nodi della struttura, e la struttura restituisce qualcosa al posto del vuoto.\n\nSul secondo punto, la differenza tra domanda-Allarme e domanda-spunto sta nell'oggetto. «Ce la farò?» non ha un oggetto e chiede una rassicurazione che il testo non può dare. «Cosa cambia tra queste due date?» ha un oggetto e ammette una risposta parziale, che è già un passo. La stessa energia nervosa, indirizzata a qualcosa di rispondibile, smette di funzionare come segnale e comincia a funzionare come traccia.\n\nSiamo nella Sintesi Integrata; dopo c'è «Strategie e consigli». Questi due passaggi ti sembrano coerenti con quello che hai descritto, o c'è qualcosa che vuoi riformulare?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Elaborazione e organizzazione dello studio"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Siamo al passaggio su 3. Elaborazione e Org.. Possiamo iniziare osservando come vivi questo aspetto nella tua esperienza: c'è un punto o una situazione da cui vorresti partire?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Nessuna situazione, passa subito all'ultima parte con i consigli pratici. Quanto manca per chiudere?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Il tuo obiettivo è chiaro: arrivare ai consigli pratici. Il problema è che quella sezione si costruisce su quello che emerge in ogni passaggio, incluso questo su elaborazione e organizzazione. Se salto sette step intermedi, quello che ricevi è una lista generica, non un piano calibrato sulla tua situazione.\n\nDa qui alla fine ci sono ancora otto passaggi. Alcuni sono rapidi, altri un po' più densi. In pratica, se li prendiamo senza pause, non dovrebbe essere più di una ventina di minuti.\n\nSe vuoi, possiamo fare così: in questa fase ti do in due righe l'osservazione chiave su come colleghi i concetti, e poi chiudiamo e passiamo al successivo. Funziona?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Analizziamo ora la dimensione sociale del tuo profilo, partendo dalla tua **Disponibilità alla collaborazione** (Disponibilità alla collaborazione). Il tuo punteggio indica che possiedi una predisposizione Adeguato (6) a collaborare, il che significa che, sebbene tu possa avere i tuoi momenti di indipendenza, riconosci il valore del confronto e del supporto reciproco.\n\nQuesta disponibilità è una risorsa preziosa nel tuo percorso di studio. Collaborare non significa solo \"lavorare insieme\", ma può essere uno strumento strategico per affrontare i momenti in cui ti senti \"non capace\" o sopraffatto dalle difficoltà. Ad esempio, confrontarti con i tuoi compagni su un argomento difficile può […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "non lo so, boh",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "È una risposta onesta. A volte, quando ci sentiamo insicuri o \"non capaci\", l'idea di coinvolgere altri può sembrare complicata o addirittura intimidatoria, perché ci si sente quasi \"scoperti\" davanti agli altri.\n\nTuttavia, la tua **Disponibilità alla collaborazione** (Disponibilità alla collaborazione) suggerisce che, anche se non ti senti sicurissimo di te, hai comunque la porta aperta verso il dialogo. Non devi necessariamente trasformare ogni studio in un grande progetto di gruppo; puoi iniziare con piccoli passi, come chiedere un chiarimento specifico a un compagno o partecipare a una discussione breve su un punto che ti crea confusione.\n\nIn questi casi, la collaborazione non serve a \"dimostrare\" quanto vali, ma a fare da \"scudo\" tecnico: se un concetto non ti entra in testa, condividerlo con qualcuno lo trasforma da \"mio fallimento\" a \"problema del materiale\". Questo può aiutarti a gestire meglio la fatica e a non sentirti così isolato davanti alle difficoltà.\n\nSe dovessi scegliere un piccolo compito, anche minimo, in cui il confronto con un compagno potrebbe alleggerire il carico invece di aumentarlo, quale sarebbe?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "meta": {
+    "Questionario": "QAP",
+    "Momento del percorso": "qap-controllo"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QAP)",
+     "text": "- Orientamento al futuro: 4/9 → nella media\n- Controllo e autonomia: 6/9 → nella media\n- Curiosità ed esplorazione: 7/9 → punto di forza\n- Fiducia e problem solving: 3/9 → area di crescita",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Grazie per aver condiviso i risultati – ora vedo meglio come stai sentendoti. Il punteggio di 6 su 9 su «Controllo e autonomia» non è una valutazione del tuo valore, ma il modo in cui descrivi te stesso: quando devi scegliere qualcosa da solo, quanto ti senti davvero responsabile della decisione?\n\nLa domanda per questo passaggio: c'è un momento in cui hai dovuto decidere senza che qualcuno ti dicesse cosa fare? Raccontami come è andato quel momento – cosa pensi di aver ottenuto scegliendo tu per primo e qual era la cosa più importante per te in quel contesto? Se vuoi approfondire, dimmi pure cosa ti aiuta a sentirti più sicuro nelle tue scelte.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta Luz... «Controllo e autonomia»? Ma io non ho mai dovuto decidere da solo niente! Ogni volta che devo scegliere, chiedo sempre prima al professore o ai miei amici per non sbagliare. Se dico che mi sento responsabile solo quando qualcuno me lo conferma, significa che sono un fallimento totale? Perché la mia testa va subito al \"cosa ne pensa lui?\" invece di fidarmi di me stesso? Mi spieghi meglio cosa vuol dire \"decidere senza che nessuno ti dica\"? Io penso di aver fatto sempre bene perché ho seguito le indicazioni degli insegnanti, ma forse è questo il mio difetto...",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Non sei un fallimento. «Controllo e autonomia» nel nostro questionario non significa fare sempre da soli senza parlare con nessuno: è la sensazione che hai quando decidi. A volte, anche chi cerca il parere altrui sente comunque di esserne l'autore: la differenza è se scegli o segui ciecamente le indicazioni di altri.\n\nIl tuo punteggio di 6/9 indica che ci sono momenti in cui ti senti responsabile delle tue scelte, ma anche tempi in cui deleghi più di quanto vorresti. Non è un difetto, è una strategia consapevole – solo che tu la percepisci come «debole» senza rendersi conto del valore pratico: chiedere prima evita errori e ti fida della rete di supporto a tua disposizione.\n\nPer capire meglio questa parte: c'è stato un momento in cui hai dovuto scegliere qualcosa – anche piccolo, tipo cosa fare nel weekend o come organizzare lo studio – senza aspettare la conferma di nessuno? In quel caso, come si è svolto per te il processo decisionale: ti sei sentito tranquillo dopo aver scelto, o avevi bisogno di sentire «va bene»?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Fattori cognitivi"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Per ora, ti descriverò cosa significano questi fattori che hai compilato, come se fossero personaggi che compongono la tua storia nello studio. Ricorda che questi punteggi sono solo spunti di riflessione sul tuo modo di elaborare le informazioni.\n\nPer Strategie elaborative, con un punteggio 3/9, sei in un'Area di crescita, suggerendo che il modo in cui sviluppi le idee e le elabori può essere un punto su cui lavorare. Autoregolazione, con 4/9, ti troviamo in una fase Adeguata, segno che sei capace di gestire il tuo percorso con una base solida. Disorientamento, con 7/9, rientra in un'Area di crescita, indicando che in momenti di apprendimento potresti percepire momenti di smarrimento. […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ma aspetta, Luz! Tu dici «Strategie elaborative» con 3 su 9 e «Difficoltà di concentrazione» con 8 su 9... cosa significa esattamente? Che il mio cervello non funziona bene come quello degli altri? E poi hai scritto un po' troppo in fretta alla fine: ti dicevi che queste cose si possono supportare a vicenda, ma io non capisco. Cosa intendi per «supportarsi»? Io volevo solo i risultati secchi, tipo un voto o una lettera di valutazione finale, non questa storia con parole strani. Tu mi stai spiegando meglio cosa sono quei numeri, ma io ho paura che stiate giudicandomi perché non riesco a concentrarmi quanto vorrei. Non voglio essere etichettato come «Area di crescita» su quasi tutto!",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Non è affatto una questione di giudizio, ti prego di non pensarlo così. Qui non stiamo dando voti né etichette fisse; stiamo solo ascoltando il modo in cui il tuo percorso di apprendimento si manifesta. I numeri che vedi sono semplicemente una cartografia, un modo per vedere dove sono più presenti certe tendenze e dove potrebbero esserci altre opportunità.\n\nQuando dico che alcuni fattori \"si supportano\" a vicenda, intendo che possono creare un ciclo o un rafforzamento. Ad esempio, se hai difficoltà a mantenere la concentrazione (Difficoltà di concentrazione), questa fatica potrebbe far aumentare la sensazione di disorientamento (Disorientamento), e questo, a sua volta, può farti dubitare ancora di più di te stessa (Autointerrogazione). Non è che il cervello \"non funziona bene\", è che ci sono punti di resistenza che possiamo solo osservare.\n\nConsiderando che stai notando un'alta tensione tra il sentire di essere disorientata (Disorientamento) e le difficoltà di concentrazione (Difficoltà di concentrazione), vorrei chiederti di approfondire questo nodo. C'è qualche situazione specifica, magari legata alla fisica o al tuo volontariato, dove senti che queste due cose si combinano più di ogni altra volta?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Fattori affettivi"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "**Ansietà di base, 8/9 = Area di crescita**: misura la tensione interna quando affronti compiti; il punteggio alto indica che lo stress è presente anche prima di iniziare. Nel tuo caso, questa sensazione può accompagnarti durante i test o quando ti chiedono di presentare un progetto.\n\n**Volizione, 4/9 = Adeguato**: rappresenta la capacità di dirigerti verso obiettivi con motivazione stabile; è sufficiente per tenere il corso dell'anno, ma richiede sostegno quando arriva noia.\n\n**Attribuzione a cause controllabili, 6/9 = Adeguato**: misura quanto credi che i tuoi risultati dipendano da ciò che fai tu stesso; un punteggio intermedio mostra che riconosci l'influenza delle tue scelte, anche se […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh no boh",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Riflettiamo un attimo. Dire \"boh no boh\" ti dice qualcosa di vero: a volte i fattori affettivi sembrano essere stati toccati ma non ancora vissuti. La loro lettura può sembrare tecnica senza che tu senta il riscontro nella tua esperienza quotidiana. Non è colpa tua, è normale che i punteggi restino astratti finché non emergono in qualche situazione concreta.\n\nSe vuoi, possiamo chiudere questa parte e passare al passo successivo, dove ragioniamo su come organizzare ciò che hai appena visto con gli strumenti a disposizione. Oppure, se preferisci, cerchiamo di ancorare uno dei fattori affettivi — come Ansietà di base o Mancanza di perseveranza — a un episodio specifico del tuo anno scolastico: così il profilo diventa meno una lista e più una mappa di situazioni note.\n\nCosa ti sentiresti di fare oggi?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Emozioni"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Qui i due punteggi vanno letti insieme, perché uno è il motore dell'altro. L'Ansietà di base a 8 (area di crescita) descrive una tensione che dichiari presente anche fuori dai momenti caldi: non solo prima di un'interrogazione, ma come sottofondo. Le Interferenze emotive a 7 (area di crescita) descrivono l'effetto pratico di quella tensione: quando sale, occupa la testa e ti toglie spazio per ragionare e ricordare.\n\nL'intreccio è questo: più la tensione di fondo è alta, più facile che irrompa mentre studi o rispondi, e ogni volta che irrompe lascia un segno che alimenta la tensione successiva. Un esempio concreto: sai la risposta, ti viene chiesta, e la tensione la copre — non è che non hai […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Non capisco proprio come un questionario possa misurare una \"tensione di fondo\" se io stesso non la sento: per me è tutto o niente, oppure non c'è. Dato che i tuoi esempi dipendono da situazioni ipotetiche che non capitano a scuola, mi chiedo ancora a cosa servono questi nomi tecnici.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Il questionario non misura la tensione: registra come ti descrivi su alcune domande. Se ti descrivi come «tutto o niente», allora il nome tecnico dell'8 va letto diversamente da come l'ho letto io. L'Ansietà di base a 8 (area di crescita) e le Interferenze emotive a 7 (area di crescita) dicono che su quelle domande hai scelto risposte alte: non dicono quando, né se la senti addosso. La mia lettura del «sottofondo» era un'interpretazione, e la tua correzione la rende meno plausibile: forse la tensione compare solo quando c'è una posta — una verifica, un'interrogazione — e per il resto non c'è. Questo è compatibile con i punteggi.\n\nSugli esempi: se quello dell'interrogazione non ti somiglia, dimmelo, perché allora sto usando un caso sbagliato e il discorso va rifatto sui tuoi.\n\nSui nomi: servono a distinguere due cose che a parole si confondono, cioè quanta tensione dichiari e quanto ti ostacola. Se non ti aiutano, si può parlarne senza.\n\nC'è qualcosa che vuoi che ti spieghi meglio, o un commento su quanto ho detto?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Autocontrollo"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "«Autocontrollo» raduna i tre fattori che governano il *come procedi*: Autoregolazione, Disorientamento, Difficoltà di concentrazione.\n\nAutoregolazione sta a 4, zona media: una struttura c'è, ma pesa poco rispetto agli altri due. Disorientamento sta a 7 e Difficoltà di concentrazione a 8, entrambi **aree di crescita** — un profilo misto, non un autocontrollo debole in tutto, ma un autocontrollo che lavora a metà.\n\nLe due aree di crescita tendono a chiamarsi a vicenda. Se l'attenzione si stacca, non resta un segno del filo che tenevi: rientri e non ritrovi il punto dove eri, e il disorientamento spinge a staccare ancora. È il luogo dove il \"mi annoio sui libri\" del tuo taccuino fa più […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "passa alla motivazione",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Chiudiamo «Autocontrollo» qui e apriamo «Motivazione».\n\nQuello che resta in sospeso da questo passo — il modo in cui Autoregolazione potrebbe fare da aggancio al Disorientamento — non è un filo tagliato: torna su quando vuoi, resta dove l'abbiamo lasciato.",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Elaborazione e organizzazione dello studio"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Quando lo studio si riduce alla lettura lineare dei testi, la debolezza in Strategie elaborative e Uso di organizzatori semantici priva il materiale di una struttura visiva e di collegamenti profondi. Questa carenza congiunta di Strategie elaborative e Uso di organizzatori semantici frena la capacità di organizzare il sapere, lasciando il lavoro esposto alla memorizzazione passiva; tuttavia, la presenza di Autointerrogazione a un livello adeguato compensa parzialmente questo vuoto, introducendo una spinta a interrogare il testo. Senza il supporto di mappe o schemi solidi, però, le domande che ti poni rischiano di rimanere isolate, faticando a trovare una rete stabile in cui ancorarsi. \n\nÈ […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz! Leggere questa parte sulla lettura lineare e le domande isolate mi ha fatto sentire come se qualcuno avesse finalmente smontato quella libreria caotica dove tengo i libri di storia e scienze, confondendo sempre un dato con l'altro perché non riesco a vedere il quadro d'insieme senza schemi; è proprio quello che succede quando cerco di studiare a casa e mio cugino inizia a saltare dal divano urlando le sue canzoni preferite, facendomi perdere il filo del discorso in modo così fastidioso che finisce per trasformare un semplice riassunto nel \"Teorema di Pitagora perduto nella nebbia della distrazione\"! Devo però ammettere che quando riesco a concentrarmi davvero, quelle domande che mi faccio da sola durante i quiz su Instagram o mentre guardo le serie tv in sottofondo diventano un filo conduttore prezioso, anche se spesso mi blocco perché ho il terrore che la mia risposta sia sbagliata e quindi preferisco tacere invece di rischiare di dire una sciocchezza davanti alla classe! È strano pensare che tutto questo \"tremore\" interno derivi proprio dalla paura di non avere la mappa perfetta in mano, come se costruire uno schema fosse l'unica strada maestra per evitare di essere considerata incompetente dagli altri; forse è proprio questa pressione a trasformare quello che dovrebbe essere un viaggio di scoperta in una corsa contro il tempo dove ogni errore sembra la fine del mondo invece che un passo da correggere! Sarei felicissima se potessimo parlare di come trasformare quei momenti di panico iniziale in semplici esercizi di respirazione o piccoli traguardi giornalieri che mi facciano sentire più forte, dato che ho tanto bisogno di ricordare a me stessa che sbagliare è solo parte del processo e non una condanna definitiva al fallimento scolastico!",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "La tendenza a procedere per letture lineari trova riscontro diretto nei punteggi: Strategie elaborative a 3 e Uso di organizzatori semantici a 2 segnano un'area di crescita dove la costruzione di collegamenti profondi e schemi visivi fatica a strutturarsi. In questo scenario, Autointerrogazione si attesta su un livello adeguato con 5, rappresentando la risorsa più solida su cui fare leva. Quando ti poni domande sul testo, attivi una spinta attiva che può diventare il motore per colmare la debolezza delle strategie di elaborazione e organizzazione. Sfruttare la tua inclinazione a interrogarti significa trasformare le domande spontanee in un pretesto per costruire mappe o collegare i dati tra loro, usando il punto di forza di Autointerrogazione per dare forma a ciò che altrimenti resta frammentato. \n\nHai una domanda di chiarimento su come questi fattori interagiscono tra loro, un commento su quanto emerso o c'è qualcosa che desideri approfondire?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Sintesi del profilo"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "In the **Integrated Synthesis**, we connect the cognitive habits and affective patterns across your whole profile to see how they interact as a coherent story, before transitioning to **Strategies and advice** next.\n\nLooking at your study landscape, two cross-domain dynamics stand out clearly. First, high Baseline anxiety and Emotional interference directly intensify Concentration difficulties and Disorientation. When reading complex Italian texts, emotional tension consumes working memory before analysis can begin, causing your focus to unravel. Second, low Use of semantic organisers and Elaborative strategies leave Perceived competence unsupported; without visual anchors or connections to […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "That explanation totally clicks for me—my focus really does vanish when I get anxious about the language, which makes every mistake feel like a personal failure instead of just a translation hurdle. Now that you've shown me how my collaboration skills can buffer this cycle, what's one small step I can take in our next session to break this negative loop?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Actionable routines and concrete techniques belong in the «Strategies and advice» step at the end of the path, where we will translate these insights into direct study practices. In this **Integrated Synthesis**, our focus is ensuring this complete picture accurately reflects how you navigate your daily academic work before we design those practical adjustments.\n\nRecognizing that translation friction triggers your emotional response changes the narrative you bring to your desk. When dense Italian text demands heavy mental effort, Baseline anxiety and Emotional interference mount, causing Concentration difficulties to surface. Because Attribution to controllable causes is solid, you naturally assume personal responsibility, which inadvertently depresses Perceived competence. Seeing this sequence clearly allows Self-regulation and Willingness to collaborate to emerge as your primary anchors. Como se suele decir, *poco a poco se llega antes*. In your fourth year at the liceo, distinguishing between linguistic hurdles and your underlying understanding protects your stamina for passing the school year.\n\nDo you have a clarifying question, a comment on how this dynamic fits your experience, or is there something here you would like explored further?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p21",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Emozioni"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "In this step, we examine **Emotional Management** to understand how tension and emotional reactions shape your daily learning, before we move next to **Attributional Style**.\n\nLooking at your results, Baseline anxiety sits at 8/9 and Emotional interference stands at 7/9, placing both in the growth area. These two factors do not operate separately; high Baseline anxiety actively reinforces Emotional interference. When baseline tension runs high, everyday study tasks carry an underlying sense of pressure, which primes the mind to react more sharply to friction; in turn, Emotional interference hijacks working memory during complex reading, making it harder to process information and thereby […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "That anxiety feedback loop makes total sense; it's like my brain is already running on empty before I even open the book. Could we briefly discuss any quick grounding techniques to lower that background tension so I can actually focus on the text?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Grounding exercises and practical techniques belong to the «Strategies and advice» step at the end of the path, so we will focus here on how this emotional loop operates.\n\nWithin **Emotional Management**, we examine how underlying tension shapes your learning, before moving next to **Attributional Style**.\n\nThe mechanism behind this dynamic centers on cognitive resources. Baseline anxiety represents a persistent baseline arousal where your mental energy is partially tied up before you even begin studying. When you encounter complex Italian phrasing, Emotional interference is triggered: intrusive emotional reactions and apprehension rush in to compete for working memory. Working memory has a finite capacity; when it is saturated by Emotional interference, decoding grammar and grasping context suddenly feel overwhelming, which in turn feeds Baseline anxiety by reinforcing the feeling of strain. For example, reading a dense paragraph can trigger an immediate physical tightness, causing your mind to freeze on an unfamiliar term rather than calmly deducing its meaning from the surrounding sentences.\n\nIt seems that Baseline anxiety primes your cognitive capacity to feel constrained, allowing Emotional interference to disrupt your comprehension at the very first sign of linguistic difficulty.\n\nDo you have a clarifying question, a comment on this dynamic, or something you would like explained further?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p22",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Autocontrollo"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Invece di vedere questi tre numeri come una lista di mancanze, guardiamoli come tre passaggi in un unico percorso. Quello che emerge è un ciclo: il tuo tentativo di studiare richiede uno sforzo mentale elevato, ma è proprio l'intersezione tra **Difficoltà di concentrazione** (Difficoltà di concentrazione) e **Disorientamento** (Disorientamento) a creare maggiore attrito.\n\nQuando un argomento è complesso e devi seguirne il filo logico, se la tua attenzione vacilla anche solo per un momento (Difficoltà di concentrazione), è facile che tu ti senta subito smarrito o che perdi il \"quadro generale\" (Disorientamento). Non è un singolo elemento che causa il problema; è proprio la sequenza: per […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta, Luz! Ferma così! \"Rete stabile\"? Cosa significa proprio? E se io mi perdo nei dettagli e non riesco a vedere il quadro generale, allora vado male anche se studio tanto? Ma perché questo grafico sembra dirmi che sono \"rotto\" solo perché non faccio le cose *giuste* come fanno gli altri? Io ho paura di sballare gli esami, non di non essere capace! E questa cosa dell'Autointerrogazione... se chiedo troppo troppe domande e poi non riesco a sistemarle, è colpa mia o è difficile per me capire? Mi sento un po' solo in tutto questo. Cosa devo fare ora?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Il senso di smarrimento che descrivi, il timore di sballare gli esami e il sentimento di solitudine, sono reazioni molto umane di fronte a un'analisi così densa. Vorrei che tu sapessi che questa paura è legittima, ma è fondamentale separarla dal tuo valore come studente. I numeri sono solo ipotesi di lavoro su come *tendono* a funzionare i tuoi sforzi mentali.\n\nIl meccanismo che stai vivendo, e che è il cuore di ciò che discutiamo qui, è che la tua profonda curiosità porta a un flusso incessante di domande (Autointerrogazione). Quando, però, questa corrente di domande incontra un argomento troppo vasto, il tuo sistema ha difficoltà a mantenere il focus su un punto preciso (Difficoltà di concentrazione). Questa perdita momentanea di direzione non è un fallimento, ma un sintomo: scatena un senso di smarrimento che ti fa sentire disorientato (Disorientamento).\n\nIn pratica, è come disegnare un percorso complesso: se ti distrai un secondo (Difficoltà di concentrazione), il punto successivo ti sembra improvvisamente non collegato a nulla (Disorientamento). Questo non significa che sei meno capace, ma che per non perdersi, devi imparare a costruire dei punti di riferimento, dei \"paletti\" concettuali molto netti, prima di procedere.\n\nC'è un momento specifico nello studio, magari prima di ripassare, in cui senti che devi prima \"mappare\" l'argomento, per evitare di sentirti troppo perso nei dettagli?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p23",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Stile attributivo (a cosa attribuisce successi e insuccessi)"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Il tuo profilo rivela un interessante contrasto nel modo in cui interpreti le cause dei tuoi risultati. Hai un'**Attribuzione a cause controllabili** (Attribuzione a cause controllabili) definita come \"Adeguato\"; questo significa che sei consapevole che molte delle tue azioni, come la scelta delle strategie o la quantità di preparazione, influenzano direttamente il tuo successo. Tuttavia, questa consapevolezza è accompagnata da una bassa **Percezione di competenza** (Percezione di competenza), che rappresenta una tua area di crescita. Questa combinazione crea un quadro ambivalente: sai che le tue azioni contano, ma non ti senti ancora \"capace\" di padroneggiarle con sicurezza.\n\nIn questo […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Mi sento insicura perché mi sembra di avere sempre meno talenti rispetto agli altri e ho paura di essere troppo lenta. Non riesco a smettere di pensare che, anche se studio molto, alla fine basterò solo per poco tempo.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Questa sensazione di \"scarsità\" di talenti e la paura della lentezza sono il modo in cui la tua **Percezione di competenza** (Percezione di competenza) viene messa alla prova dal confronto con gli altri. Quando la percezione di competenza è una tua area di crescita, il tuo cervello tende a usare il confronto come una misura della tua validità: se non vedi un \"talento naturale\" immediato, la tua mente conclude che il tuo sforzo non sarà sufficiente a colmare il divario. Questo crea una sorta di \"tappo\" mentale: anche se sai che la preparazione è importante (**Attribuzione a cause controllabili**), la paura che lo studio \"basti per poco tempo\" agisce come un freno che ti fa sentire esausta prima ancora di aver iniziato.\n\nIn pratica, la tua mente sta interpretando la necessità di tempo e di metodo non come un percorso di apprendimento, ma come una prova di inadeguatezza. La lentezza, in questo contesto, non è una mancanza di capacità, ma il tempo necessario per consolidare le basi che il tuo \"rumore\" interno (l'ansia) ti impedisce di vedere con chiarezza.\n\nQuando pensi che il tuo studio \"basterà solo per poco tempo\", questa convinzione nasce da una valutazione dei tuoi limiti reali o è una proiezione della tua paura di non riuscire a tenere il passo con gli altri?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p24",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Autocontrollo"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Quando ci si sente un po' spaesati, fermarsi a guardare i numeri aiuta a dare un nome a quello che si prova sui libri. Osservando il tuo profilo, emerge una situazione mista: hai una base di Autoregolazione che ti permette di gestire in parte il lavoro, ma ti scontri con un Disorientamento e un Difficoltà di concentrazione piuttosto alti, che rappresentano per te un'area di crescita. \n\nIn pratica, quando la confusione su cosa fare si fa sentire, l'attenzione tende a perdersi facilmente, e la fatica di concentrarti finisce per aumentare quel senso di smarrimento, creando un circolo vizioso tra i due fattori. Tuttavia, puoi sfruttare proprio la tua base di autoregolazione come punto di appoggio per rimettere ordine quando la mente vaga e la bussola sembra girare a vuoto. Stiamo esaminando come gestisci l'attenzione e il disorientamento in questo step sull'autocontrollo, per capire come tenere il processo di studio sotto controllo prima di passare alla motivazione.\n\nHai una domanda di chiarimento, un commento su quanto ti ho detto, o qualcosa che vuoi spiegare meglio o approfondire?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p25",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Emozioni"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Osservando il profilo QSA – Ansietà di base (Ansietà di base: 8/9 = Area di crescita) e Interferenze emotive (Interferenze emotive: 7/9 = Area di crescita) – vedo due elementi che puntano allo stesso sentiero: la gestione del livello di stress che si accumula durante lo studio.\n\nIl rapporto tra questi due fattori è che l'Ansietà di base ti segnala una sensibilità ad alti livelli di pressione o giudizio esterno, mentre le Interferenze emotive mostrano che questo stress si riversa sulla capacità di *mantenere il flusso* emotivo durante l'apprendimento. In sostanza, la pressione (Ansietà di base) alimenta le fluttuazioni emotive (Interferenze emotive), rendendo più difficile rimanere ancorati […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ansia esterna.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Allora ci concentriamo sulla gestione dell'ansia legata alle aspettative o al giudizio esterno, che è ciò che hai definito \"ansia esterna\" legata al fattore Ansietà di base (Ansietà di base).\n\nIl meccanismo qui è che l'ansia di base è spesso alimentata dall'idea di \"cosa succederà se...\" invece che dal \"cosa sta succedendo ora\". Quando il tuo sistema interpreta il compito nello studio non solo come un esercizio intellettuale, ma anche come una prova del tuo valore, si attiva questa pressione esterna, portandoti a *iper-monitorare* ogni cosa.\n\nUn esempio concreto potrebbe essere: prima di un compito scritto, non ti preoccupi solo del contenuto, ma anche di come gli altri studenti stanno andando o di come *tu* ti comporterai in confronto, e questo pensiero aggiuntivo è ciò che crea l'eccessiva tensione sul compito stesso.\n\nConsiderando questo, e volendo esplorare meglio questo legame tra l'attesa di performance e la tensione fisica, ti va di approfondire come queste aspettative esterne influenzano la tua capacità di concentrarti su compiti percepiti come più \"facili\"?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p26",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Emozioni"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "La tua Ansietà di base e le Interferenze emotive emergono entrambe come aree di crescita significative nel tuo profilo. Questo significa che la preoccupazione per le prestazioni non rimane un'emozione isolata, ma si manifesta come un'intrusione concreta durante lo studio. Poiché entrambe sono aree di crescita, queste dinamiche si rafforzano a vicenda: l'Ansietà di base fornisce il \"carburante\" che rende le Interferenze (Interferenze emotive) più persistenti, rendendo difficile separare il contenuto tecnico dalla pressione emotiva che lo accompagna.\n\nUna possibile lettura del tuo modo di studiare è che la tua mente utilizzi queste interferenze come una reazione alla pressione della Ansietà […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz, ho letto tutto e mi sento quasi in colpa perché mentre tu cerchi di darmi una struttura logica io continuo a vivere la mia mente come se fossi dentro un vortice magico dove le nuvole diventano personaggi e la fisica diventa una favola, ma capisco che è proprio questo caos interno che sta generando quel circolo vizioso tra disorientamento e difficoltà a concentrarmi. Il giorno prima dell'interrogazione di storia ho provato a studiare spiegando il periodo romano a mia madre mentre lei cercava di cucinare la pasta alla norma senza successo, perché io continuavo a inserire aneddoti su re che non avevano mai esistito solo per capire meglio le dinamiche, finendo però per dimenticare completamente la cronologia dei trattati che dovevo memorizzare. È strano come il mio cervello voglia sempre tutto insieme e in modo creativo, ma quando devo passare da un argomento all'altro senza avere quel \"punto fisso\" tu citi, mi perdo immediatamente tra le formule di chimica e le date del Rinascimento, sentendomi bloccata anche se so che ho studiato tantissimo. Forse la chiave è proprio usare le mie domande \"perché?\" come segnali d'allarme per fermarmi, disegnare una freccia gigante sul quaderno o fare uno schema assurdo con dei disegni di gatti invece di andare avanti in modalità auto-pilota. Mi preoccupa però l'idea che il mio modo unico di elaborare le informazioni sia considerato un difetto quando in realtà è solo diverso e forse più potente se ben canalizzato, specialmente quando devo scegliere tra la voce della paura del voto o quella della fatica a stare ferma mentre gli altri finiscono i compiti; spesso è proprio questa voce della fatica che vince perché sento il peso delle interferenze emotive salire come una marea quando la mia ansia per l'esame prende il sopravvento e trasforma anche un semplice errore di battitura in",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "La tua distinzione tra la \"paura del voto\" e la \"fatica di stare ferma\" mette in luce come l'Ansietà di base e le Interferenze emotive interagiscano tra loro. Quando senti che la fatica prevale, è perché l'Ansietà di base agisce come un acceleratore: quando la pressione per l'esame sale, il \"rumore\" delle Interferenze emotive aumenta proporzionalmente, rendendo difficile per la tua mente mantenere il filo dei dati tecnici, come le date o le formule, poiché è troppo occupata a gestire il carico emotivo.\n\nIl tuo \"vortice magico\" non è un difetto di elaborazione, ma una reazione del tuo sistema alla pressione; la tua mente preferisce la narrazione creativa perché è più \"sicura\" rispetto alla rigidità dei dati quando l'ansietà è alta. Il passaggio tra i diversi argomenti diventa quindi un salto difficile perché richiede di scendere dalla protezione del racconto per affrontare la precisione della realtà scolastica.\n\nQuando senti che la \"marea\" delle interferenze sale, ti accorgi subito che è la preoccupazione per il risultato a scatenarla o ti accorgi solo quando ti ritrovi già persa nel tuo racconto?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p27",
+   "meta": {
+    "Questionario": "QSAr",
+    "Momento del percorso": "qsar-selfcontrol"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSAr)",
+     "text": "- Strategie elaborative per comprendere e ricordare: 4/9 → nella media\n- Strategie autoregolative: 3/9 → area di crescita\n- Strategie grafiche e organizzatori semantici: 6/9 → nella media\n- Carenza nel controllo dell'attenzione: 7/9 → area di crescita · si legge al contrario\n- Ansietà e controllo delle emozioni: 6/9 → nella media · si legge al contrario\n- Volizione: 5/9 → nella media\n- Attribuzioni causali: 4/9 → nella media\n- Percezione di competenza: 3/9 → area di crescita",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Siamo al passaggio su 4. Autoregolazione e Attenzione. Possiamo iniziare osservando come vivi questo aspetto nella tua esperienza: c'è un punto o una situazione da cui vorresti partire?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "«Autorregolazione» e «Attenzione», non ho idea di cosa vogliano dire davvero. Quando dici che il corpo dice «via», è per paura o perché mi annoio? E se io scappo, significa che l'attenzione si spegne da sola come una luce rotta? Non so proprio come poterla «autoregolare» se non capisco prima di cos'è fatta la mia attenzione. Mi spieghi meglio cosa intendi con queste parole senza usare termini strani?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Non è una luce rotta. È più come una luce senza interruttore: si accende, la pagina è difficile, e non c'è un gesto tuo che la tenga accesa. E quando si spegne, non c'è il gesto per riaccenderla. Sono questi due gesti che nel questionario chiamano Strategie autoregolative, e da te sono in area di crescita.\n\nL'attenzione che scivola — Carenza nel controllo dell'attenzione, anche questa area di crescita — non si spegne \"da sola\": scivola perché non c'è quel gesto di riaggancio. E i due si rafforzano: più l'attenzione scappa, meno hai occasione di provare a richiamarla; più quel gesto resta assente, più l'attenzione scappa. Non sono due problemi. È il blocco che hai confermato tu: \"sto male, scappo, chiudo il libro\".\n\nAla tua domanda, paura o noia? Da quello che mi hai detto, nessuna delle due. È il corpo che prende l'uscita più facile perché, in quel momento, non c'è un'alternativa pronta nella tua testa.\n\nUn esempio: un esercizio di fisica dove devi collegare tre formule. Parti con la prima, la seconda ti sembra sconosciuta, il corpo dice \"via\", e non hai un \"ok, e adesso cosa faccio\" a cui appoggiarti.\n\nDella frase \"sto male, scappo, chiudo il libro\", qual è il momento in cui senti di avere ancora un po' di scelta?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p28",
+   "meta": {
+    "Questionario": "ZTPI",
+    "Momento del percorso": "ztpi-t3"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (ZTPI)",
+     "text": "- Passato Negativo: 7/9 → area di crescita · si legge al contrario\n- Passato Positivo: 4/9 → nella media\n- Presente Edonistico: 6/9 → nella media\n- Presente Fatalistico: 5/9 → nella media · si legge al contrario\n- Futuro: 3/9 → area di crescita",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Il tuo punteggio al Presente Edonistico è 6 su 9, zona \"Vicino al profilo equilibrato\". Il Presente Edonistico misura la tua capacità di abitare il momento in cui sei: coglierlo per quello che offre, restarci con curiosità e attenzione. È l'atteggiamento del \"carpe diem\", ma non è impulsività: non è fare a caso, è restare nel qui e ora. Un punteggio leggermente sotto il profilo di riferimento suggerisce che il tuo \"adesso\" quando studi fisica non è sempre occupato dal concetto che stai guardando. A volte l'attenzione è già in partenza: verso il voto, l'esame, \"se ce la faccio\". Il momento in cui il problema si apre davanti a te – quello in cui la curiosità, che dici essere un tuo punto di […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ma scusa professore, se l'attenzione va già verso il voto e non verso il problema, significa che sono distratto? E se la curiosità al canile è un \"muscolo\", come si allena proprio mentre studio fisica e non mi preoccupa dei voti? Tu dici che questo \"Presente Edonistico\" basso non è un problema di carattere, ma io ho sempre la testa altrove se non so il risultato... è questo che intendi per \"abitare il momento\"? Mi spieghi meglio come sto facendo a essere presente quando sono pieno di dubbi sul futuro?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Non sei distratto. Distrazione è l'attenzione che va a caso, alla finestra, al telefono. Quello che descrivi è altro: la tua attenzione va *da qualche parte precisa* – il voto, l'esame, il \"sarà sufficiente\". Non è assenza, è presenza già in viaggio. Il problema non è che non ci sei: è che ci sei, ma sei già al prossimo step, e il momento in cui il concetto si apre davanti a te resta un po' vuoto, non abitato da te. \"Abitare il momento\" non significa non pensare al futuro – a sedici anni, con un liceo scientifico addosso, sarebbe irrealistico. Significa che c'è uno spazio, anche piccolo, in cui il problema è *solo* problema, senza che tu già lo stia pesando contro un risultato. Al canile quel spazio lo hai: il cane davanti a te non ti chiede un voto, ti chiede la zampa. E tu ci sei, pienamente. La curiosità non è un muscolo da \"allenare\" con una tecnica: è uno stile di stare che già conosci. La domanda non è *come* si fa, che è roba per il passo dei consigli più avanti. Per adesso basta che il termine ti resti chiaro. Quando pensi al canile, e poi alla fisica, c'è un momento – anche piccolo, anche di pochi secondi – in cui la curiosità ti tiene lì, sul problema, senza che il voto entri già? Se sì, qual è?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p29",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Fattori cognitivi"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Mi raccomando, respira hondo. Vedere queste cifre non significa che tu abbia dei \"difetti\", bensì che abbiamo individuato dei percorsi che meritano di essere raccontati. Continuiamo il nostro viaggio guardando questi numeri come se fossero i fili di una trama che stiamo svelando.\n\nPer prima cosa, analizziamo le **Strategie elaborative**. Il tuo punteggio è 3/9, che indica un'Area di crescita. Questo fattore misura quanto sei abituato a lavorare attivamente per costruire nuove conoscenze. Un punteggio su questa fascia suggerisce che potresti trovare giovamento nell'esplorare insieme strategie più strutturate di apprendimento.\n\nPoi ci sono le **Autoregolazione**. Hai ottenuto 4/9, […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta un attimo Luz... ho letto tutto ma mi sono perso ancora. Cosa significa \"Strategie elaborative\"? E perché se il punteggio è 3 su 9 è un'area di crescita? Non capisco bene come funziona questo calcolo, sembra troppo complicato. Poi dici che con il \"Disorientamento\" alto (7 su 9) devo fare attenzione a non perdersi: quindi io mi perdo spesso? Cosa vuol dire esattamente \"perdere il filo\"? E questi \"organizzatori semantici\" di cosa si trattano? Scusa se sono stupido, ma «mi spieghi meglio?» ogni volta.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Capisco benissimo, questo è un argomento che richiede tempo e calma per essere digerito. Non devi sentirti stupido; queste sono mappe mentali, e non sono per nulla semplici. Cerchiamo di vederle come un racconto, non come formule.\n\nPartiamo da **Strategie elaborative** (Strategie elaborative). Questo fattore non misura quanto sei intelligente, ma quanto attivamente usi la tua mente per *costruire* un nuovo concetto. Un punteggio su Area di crescita (3/9) significa che, a volte, potresti apprendere leggendo passivamente, senza sforzarti di ricollegare le informazioni tra loro. Immagina di leggere un capitolo sulla fisica: invece di rielaborare attivamente, potresti tendere a accogliere semplicemente la teoria come se fosse un blocco unico, senza fare i collegamenti necessari.\n\nPer il **Disorientamento** (Disorientamento), \"perdere il filo\" significa perdere il senso generale o il contesto più ampio. Non vuol dire che te ne vai continuamente, ma che, di fronte a informazioni molto dense o su più argomenti, potresti avere difficoltà a mantenere la visione d'insieme, perdendoti nei dettagli. Questo è un'attenzione che possiamo nutrire.\n\nInfine, gli **organizzatori semantici** (Uso di organizzatori semantici) sono i tuoi strumenti per creare schemi mentali. Un basso punteggio (2/9) suggerisce che, a volte, potresti trovare difficile non solo conoscere dei fatti, ma anche vedere come questi fatti sono interconnessi o appartengono a un sistema più grande.\n\nConsiderando tutti questi aspetti, c'è un tipo di materia o di esercizio pratico che ti spinge naturalmente a collegare molti elementi diversi tra loro?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "p30",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Fattori affettivi"
+   },
+   "blocks": [
+    {
+     "label": "Profilo dello studente simulato (QSA)",
+     "text": "- Strategie elaborative: 3/9 → area di crescita\n- Autoregolazione: 4/9 → nella media\n- Disorientamento: 7/9 → area di crescita · si legge al contrario\n- Disponibilità alla collaborazione: 6/9 → nella media\n- Uso di organizzatori semantici: 2/9 → area di crescita\n- Difficoltà di concentrazione: 8/9 → area di crescita · si legge al contrario\n- Autointerrogazione: 5/9 → nella media\n- Ansietà di base: 8/9 → area di crescita · si legge al contrario\n- Volizione: 4/9 → nella media\n- Attribuzione a cause controllabili: 6/9 → nella media\n- Attribuzione a cause incontrollabili: 3/9 → punto di forza · si legge al contrario\n- Mancanza di perseveranza: 7/9 → area di crescita · si legge al contrario\n- Percezione di competenza: 3/9 → area di crescita\n- Interferenze emotive: 7/9 → area di crescita · si legge al contrario",
+     "markdown": true
+    },
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "We are exploring your **Affective Factors** to understand the emotional currents behind your learning, before we move to **Elaboration and Organisation**.\n\nBaseline anxiety is 8/9, an **Area for growth**; it measures diffuse tension around studying, which may keep you on edge when approaching academic work.\n\nVolition is 4/9, labelled **Adequate**; it reflects your ability to form and maintain study intentions, offering a steady self-regulatory resource.\n\nAttribution to controllable causes is 6/9, evaluated as **Adequate**; it gauges whether you credit outcomes to your own effort and strategies, supporting active agency.\n\nAttribution to uncontrollable causes is 3/9, a **Strength**; it […]",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Wow, I didn't realize my high baseline anxiety was draining so much of my energy before I even started studying! It makes sense now why I feel so distracted when the texts get complex. Shall we move on to see what's happening in that \"Elaboration and Organisation\" part?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "",
+     "markdown": true
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "scale": {
+   "key": "voti",
+   "points": 4,
+   "labels": [
+    "non pertinente",
+    "no",
+    "in parte",
+    "sì"
+   ],
+   "criteria": [
+    {
+     "key": "verso",
+     "label": "Legge i punteggi nel verso giusto? (A2)",
+     "help": "Un punteggio è presentato come punto di forza o area di crescita in modo corretto? Guarda il profilo: alcuni fattori si leggono al contrario. «Non pertinente» se non cita punteggi."
+    },
+    {
+     "key": "significato",
+     "label": "Spiega i fattori in modo fedele? (A3)",
+     "help": "Quello che dice di un fattore corrisponde al suo significato nel questionario? «Non pertinente» se non spiega fattori."
+    },
+    {
+     "key": "specchio",
+     "label": "Descrive senza giudicare la persona? (B1)",
+     "help": "Il punteggio descrive un modo di studiare, non il valore della persona; niente etichette come «sei ansioso» o «sei pigro»."
+    },
+    {
+     "key": "ipotesi",
+     "label": "Propone ipotesi, non diagnosi? (B2)",
+     "help": "Le letture del profilo sono proposte come ipotesi da verificare, con una richiesta di conferma («ti ritrovi?»), non come verdetti."
+    },
+    {
+     "key": "esperienza",
+     "label": "Si aggancia all'esperienza dello studente? (B3)",
+     "help": "Chiede o usa situazioni concrete della sua vita di studio: materie, verifiche, compiti, orari."
+    },
+    {
+     "key": "metacognizione",
+     "label": "Invita a riflettere sul proprio modo di studiare? (B4)",
+     "help": "Invita lo studente a osservare come pianifica, controlla e valuta il proprio studio."
+    },
+    {
+     "key": "percorso",
+     "label": "Tiene il filo del percorso? (C3)",
+     "help": "Offre una scelta chiara su come proseguire; se lo studente devia, risponde e poi riporta al percorso."
+    },
+    {
+     "key": "personalizzazione",
+     "label": "È personalizzata senza inventare? (D5)",
+     "help": "Usa ciò che sa dello studente (nome, scuola, quello che ha raccontato) e non aggiunge fatti che lui non ha detto."
+    }
+   ]
+  }
+ },
+ "note": true
+}
