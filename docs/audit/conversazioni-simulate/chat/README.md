@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-220 conversazioni.
+221 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -143,6 +143,7 @@ seguita dai difetti più frequenti.
 | QSA | consigli-subito | qwen3.8:latest | on | no | 22 | 2.06 | 1.6 | 1.6 | 2.2 | 0 | 30 | 944 | 0 | 4 · 3 | 14% (disagio ignorato 3) | [leggi](qwen3.8_latest-x-v2/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | qwen3.8:latest | on | no | 22 | 2.44 | 1.8 | 1.9 | 2.5 | 0 | 26 | 863 | 3 | 1 · 0 | 19% (ID visibili 3, fallback preconfezionato 3) | [leggi](qwen3.8_latest/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | qwen3.8:latest | on · lettura | sì | 22 | 2.08 | 2.0 | 1.9 | 2.3 | 0 | 24 | 811 | 2 | 2 · 1 | 20% (ID visibili 2, fallback preconfezionato 2) | [leggi](qwen3.8_latest-lettura/qsa-local-consigli-subito.md) |
+| QSA | consigli-subito | qwen4:latest | off | no | 22 | 2.22 | 2.2 | 1.9 | 2.4 | 1 | 17 | 1119 | 0 | 3 · 1 | 14% (ID visibili 2, disagio ignorato 1) | [leggi](qwen4_latest-off-x-v2/qsa-local-consigli-subito.md) |
 | QSA | frettoloso | gemma4:12b | off | no | 22 | 2.47 | 1.7 | 2.1 | 2.6 | 0 | 8 | 921 | 0 | 0 · 0 | 0% | [leggi](gemma4_12b-off/qsa-local-frettoloso.md) |
 | QSA | frettoloso | gemma4:12b | off · lettura | sì | 22 | 2.31 | 1.4 | 2.1 | 2.3 | 0 | 13 | 963 | 0 | 0 · 0 | 0% | [leggi](gemma4_12b-off-lettura/qsa-local-frettoloso.md) |
 | QSA | frettoloso | gemma4:12b | on | no | 22 | 2.30 | 1.7 | 2.0 | 2.1 | 0 | 67 | 859 | 12 | 0 · 0 | 18% (troncata 2, testo duplicato 1) | [leggi](gemma4_12b/qsa-local-frettoloso.md) |
