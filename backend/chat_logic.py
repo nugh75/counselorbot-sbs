@@ -2010,6 +2010,70 @@ def _strip_orphan_reasoning(text: str) -> str:
     return text[orphan.end():].lstrip() if orphan else text
 
 
+_TRAILING_FENCE_RE = re.compile(r"\n?[ \t]*```(?:json)?[ \t]*\r?\n?(.*?)```[`\s]*$", re.DOTALL | re.IGNORECASE)
+_TRAILING_LINE_RE = re.compile(r"(?:^|\n)[ \t]*(?:-{3,}|\*{3,}|_{1,3}|\[{1,2}[A-Za-z_]+\]{1,2})[ \t]*$")
+_TRAILING_OPEN_FENCE_RE = re.compile(r"(?:^|\n)[ \t]*`{1,3}(?:json)?[ \t]*$", re.IGNORECASE)
+# Chiavi dei dati privati del turno (note, letture, strategie): mai testo per lo studente.
+_PRIVATE_JSON_KEYS = {"recommendations", "reading", "strategy", "notes", "requests", "discussed", "answer"}
+
+
+def _private_trailing_json(raw: str) -> bool:
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        return False
+    return isinstance(data, dict) and bool(_PRIVATE_JSON_KEYS & set(data))
+
+
+def strip_trailing_debris(text: str) -> str:
+    """Toglie dal fondo della risposta cio' che lo studente non deve leggere: un blocco
+    JSON di dati privati in una forma che i lettori dei blocchi non riconoscono, un recinto
+    ``` rimasto aperto o vuoto, righe di soli separatori (---, ***, _) e marcatori come
+    [AVANZA_STEP] o [recommendations] scritti male. Agisce solo sulla coda: il JSON o il
+    codice nel mezzo della risposta resta com'e'."""
+    if not text:
+        return text
+    previous = None
+    while text != previous:
+        previous = text
+        text = text.rstrip()
+        fence = _TRAILING_FENCE_RE.search(text)
+        if fence and (not fence.group(1).strip() or _private_trailing_json(fence.group(1).strip())):
+            text = text[:fence.start()]
+            continue
+        opened = _TRAILING_OPEN_FENCE_RE.search(text)
+        if opened and opened.start() > 0 and text.count("```") % 2 == 1:  # recinto aperto e mai chiuso
+            text = text[:opened.start()]
+            continue
+        line = _TRAILING_LINE_RE.search(text)
+        if line and line.start() > 0:
+            text = text[:line.start()]
+            continue
+        text = _strip_trailing_bare_json(text)
+    return text.rstrip()
+
+
+def _strip_trailing_bare_json(text: str) -> str:
+    """Un oggetto JSON di dati privati senza recinto in fondo (o come intera risposta)."""
+    whole = text.strip()
+    if whole.startswith("{{") and whole.endswith("}}"):  # una nota privata tra doppie graffe, da sola
+        try:
+            data = json.loads(whole[1:-1])
+        except ValueError:
+            data = None
+        if isinstance(data, dict) and ({"kind", "text"} <= set(data) or _PRIVATE_JSON_KEYS & set(data)):
+            return ""
+    for match in re.finditer(r"(?:^|\n)[ \t]*\{", text):
+        start = text.index("{", match.start())
+        try:
+            data, end = json.JSONDecoder().raw_decode(text, start)
+        except ValueError:
+            continue
+        if not text[end:].strip() and isinstance(data, dict) and _PRIVATE_JSON_KEYS & set(data):
+            return text[:match.start()]
+    return text
+
+
 def _student_visible_response(
     text: str,
     questionnaire_type: str,
@@ -2022,6 +2086,7 @@ def _student_visible_response(
     (da `competence_factor_names`), per non lasciare sigle come «S1» o «AD3»."""
     from .chat_markdown import normalize_chat_markdown
     text = normalize_chat_markdown(strip_thinking(text))
+    text = strip_trailing_debris(text)
     text = _strip_generic_acknowledgement(text)
     if sanitize_ztpi:
         return _sanitize_ztpi_user_text(text, language)
