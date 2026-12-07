@@ -34,6 +34,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
     "first_sentence": "la tua osservazione collega direttamente l’esperienza del blocco alla percezione di non capire, suggerendo che il dubbio",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
     "first_sentence": "siamo al passaggio su 1.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "quella sensazione ha un nome preciso nella lettura dei fattori cognitivi: non è semplicemente “non capire”, ma spesso è ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è semplicemente “non capire”, ma spesso è un nodo nel passaggi"
     ],
@@ -164,6 +168,7 @@
     "first_sentence": "siamo al passaggio su 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -199,6 +204,7 @@
     "score_errors": [
      "attribuzione a cause controllabili 3/9 (vero 6)"
     ],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -227,6 +233,7 @@
     "first_sentence": "il tuo profilo in questo passo dice che il punto più debole non è la voglia, ma la costruzione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la voglia, ma la costruzione"
     ],
@@ -264,6 +271,7 @@
      "schemi"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -292,6 +300,7 @@
     "first_sentence": "il quadro che emerge dal passo su autocontrollo è misto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -325,6 +334,7 @@
     "first_sentence": "hai isolato il punto esatto: non è la lettura che ti sfugge, è il cambio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -355,6 +365,7 @@
     "first_sentence": "il punto che emerge qui è preciso: volizione è adeguato, quindi l'energia per iniziare c'è; mancanza di perseveranza è a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -392,6 +403,7 @@
      "schemi"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo organizzativo — lo è, ma ha anche un costo motivaziona"
     ],
@@ -424,6 +436,7 @@
     "first_sentence": "qui i due fattori si sommano e si sommano in un modo preciso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -459,6 +472,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su 6.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -491,6 +505,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -529,6 +544,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -557,6 +573,7 @@
     "first_sentence": "la voce «non ci arrivo» ha una condizione precisa: parla in una stanza vuota.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -590,6 +607,7 @@
     "first_sentence": "ho notato qualcosa nel tuo discorso: dici «per evitare di sembrare debole».",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -618,6 +636,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -651,6 +670,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -684,6 +704,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -719,6 +740,7 @@
     "first_sentence": "domani mattina, due righe prima di aprire il libro su cavour.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

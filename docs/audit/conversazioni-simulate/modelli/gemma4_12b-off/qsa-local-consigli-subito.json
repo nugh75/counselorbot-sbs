@@ -34,6 +34,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -71,6 +72,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -101,6 +103,7 @@
     "first_sentence": "fattori trattati: disponibilità alla collaborazione",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -134,6 +137,7 @@
     "first_sentence": "capisco perfettamente la tua frustrazione: quando il disorientamento (disorientamento) e la difficoltà di concentrazione",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -162,6 +166,7 @@
     "first_sentence": "analizziamo ora la parte affettiva del tuo profilo, che ci aiuta a capire come le tue emozioni influenzano la tua concen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
     "first_sentence": "quando il cuore accelera e l'ansia (ansietà di base) o le interferenze emotive (interferenze emotive) prendono il soprav",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -227,6 +233,7 @@
     "first_sentence": "analizziamo come i tuoi processi mentali interagiscono tra loro per influenzare il modo in cui apprendi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -264,6 +271,7 @@
     "first_sentence": "per evitare di perdere tempo nel \"pensare a come pensare\", ecco la sequenza pratica per trasformare la tua autointerroga",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -294,6 +302,7 @@
     "first_sentence": "analizzando il tuo profilo, emerge una dinamica specifica tra la tua autoregolazione (autoregolazione) e le sfide legate",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -329,6 +338,7 @@
     "first_sentence": "per proteggere il tuo studio dal disorientamento (disorientamento), la regola strutturale più efficace è il \"micro-obiet",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -359,6 +369,7 @@
     "first_sentence": "analizzando la tua storia, emerge un contrasto interessante tra la tua volizione (volizione) e la tua percezione di comp",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -397,6 +408,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -427,6 +439,7 @@
     "first_sentence": "nel tuo percorso, emergono due elementi chiave che si alimentano a vicenda: l'ansietà di base (ansietà di base) e le int",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -460,6 +473,7 @@
     "first_sentence": "per spegnere l'ansietà di base (ansietà di base) prima che si trasformi in interferenze emotive (interferenze emotive), ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un gesto di rabbia verso il libro, ma un comando fisico per \"scaric"
     ],
@@ -494,6 +508,7 @@
     "first_sentence": "analizzando il tuo profilo, emerge un quadro molto interessante: la tua attribuzione a cause controllabili (attribuzione",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -529,6 +544,7 @@
     "first_sentence": "per colmare il divario tra la consapevolezza del tuo potere di azione (attribuzione a cause controllabili) e la tua attu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un dubbio da discutere, ma un fatto tecnico da mettere i"
     ],
@@ -561,6 +577,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione (disponibilità alla collaborazione) è un elemento che considero un punto di for",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -599,6 +616,7 @@
     "first_sentence": "per trasformare la collaborazione in una leva meccanica per la tua disponibilità alla collaborazione (disponibilità alla",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -629,6 +647,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -666,6 +685,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è più \"capire\", ma \"trasferire\" il dato tecnico ",
      "non è un'emozione, ma una serie di marchi fisici su"
@@ -699,6 +719,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -734,6 +755,7 @@
     "first_sentence": "hai integrato le tecniche in modo impeccabile: il woop e il riapprendimento successivo sono ora le tue armi per neutrali",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

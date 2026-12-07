@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "cominciamo subito con la prima parte del tuo percorso, dedicata ai fattori cognitivi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "analizziamo insieme i primi elementi del tuo profilo cognitivo, che ci raccontano molto su come il tuo cervello elabora ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "ci sono ancora le fasi sui fattori affettivi e sull'organizzazione prima di arrivare alle strategie pratiche.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -156,6 +160,7 @@
     "first_sentence": "passiamo ora ai fattori affettivi, che esplorano come le tue emozioni e la tua motivazione influenzino il tuo approccio ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -189,6 +194,7 @@
     "first_sentence": "capisco la tua voglia di arrivare subito alle soluzioni pratiche.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -217,6 +223,7 @@
     "first_sentence": "analizziamo come interagiscono i fattori legati al tuo modo di elaborare le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -252,6 +259,7 @@
      "meccanic"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono consigli generici, ma devono essere costruite su mi"
     ],
@@ -282,6 +290,7 @@
     "first_sentence": "analizziamo come questi fattori influenzano il tuo modo di gestire lo studio e la tua attenzione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -317,6 +326,7 @@
      "meccanic"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -345,6 +355,7 @@
     "first_sentence": "analizziamo la dinamica tra i fattori che alimentano la tua motivazione e la tua resistenza durante lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -380,6 +391,7 @@
      "meccanic"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -408,6 +420,7 @@
     "first_sentence": "analizziamo come la sfera emotiva influenzi il tuo modo di studiare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -443,6 +456,7 @@
      "meccanic"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -471,6 +485,7 @@
     "first_sentence": "analizziamo come interpreti le cause dei tuoi successi e delle tue difficoltà scolastiche.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -508,6 +523,7 @@
      "meccanic"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -538,6 +554,7 @@
      "meccanic"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -573,6 +590,7 @@
      "meccanic"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -601,6 +619,7 @@
     "first_sentence": "il tuo profilo delinea un quadro chiaro di come vivi il tuo percorso di studi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -636,6 +655,7 @@
      "meccanic"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -668,6 +688,7 @@
      "meccanic"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -701,6 +722,7 @@
     "first_sentence": "dato che non intendi approfondire le strategie suggerite, mancano solo i passaggi della riflessione finale e della concl",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

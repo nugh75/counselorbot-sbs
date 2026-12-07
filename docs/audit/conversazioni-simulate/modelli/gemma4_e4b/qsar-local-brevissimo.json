@@ -34,6 +34,7 @@
     "first_sentence": "ciao, benvenuto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non un elenco di punti, ma la traccia di un percorso che"
     ],
@@ -71,6 +72,7 @@
     "first_sentence": "ottimo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
     "first_sentence": "il qsar che stiamo analizzando ora ci permette di dipingere un ritratto delle risorse che utilizzi quando devi apprender",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -135,6 +138,7 @@
     "first_sentence": "a volte, confrontarsi con un quadro così dettagliato delle proprie abitudini può risultare pesante o semplicemente sfast",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -163,6 +167,7 @@
     "first_sentence": "quindi, stiamo osservando i fattori affettivi, ovvero come le tue emozioni e la tua energia interna entrano in gioco qua",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -198,6 +203,7 @@
     "first_sentence": "è perfettamente normale sentirsi così.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -231,6 +237,7 @@
     "first_sentence": "analizzare questi due fattori insieme ci permette di raccontare un momento preciso dello studio: quello della strutturaz",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -264,6 +271,7 @@
     "first_sentence": "a volte, i processi di analisi sono proprio come cercare di mettere in ordine un ricordo sfocato: ti fai male alla testa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -292,6 +300,7 @@
     "first_sentence": "quindi, abbiamo davanti due ritratti che si guardano le spalle a vicenda, in un modo che si rinforza a vicenda.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è aumentare la forza bruta, ma fare delle pause *regolamenta"
     ],
@@ -327,6 +336,7 @@
     "first_sentence": "un \"boh\" è un sentimento molto eloquente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -355,6 +365,7 @@
     "first_sentence": "quindi, stiamo ripassando la mappa di questo percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -391,6 +402,7 @@
     "first_sentence": "il senso di stanchezza è la risposta più onesta che si possa dare a un'analisi così densa.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -421,6 +433,7 @@
     "first_sentence": "questo profilo ci restituisce la bussola, che è la gestione emotiva.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un difetto da correggere, ma una risorsa"
     ],
@@ -456,6 +469,7 @@
     "first_sentence": "è sufficiente saperlo, e non devi scusarti per la stanchezza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -484,6 +498,7 @@
     "first_sentence": "hai tracciato un bel quadro e riusciamo a vedere il quadro completo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -521,6 +536,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -549,6 +565,7 @@
     "first_sentence": "guarda, ecco il quadro completo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -582,6 +599,7 @@
     "first_sentence": "è sufficiente saperlo, e non devi scusarti per questa sensazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -612,6 +630,7 @@
     "first_sentence": "questo quadro, che hai riportato ancora, è la mappa che abbiamo costruito insieme.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -647,6 +666,7 @@
     "first_sentence": "va bene.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che le aree di crescita siano sparite, ma sono semplicemente in attesa "
     ],

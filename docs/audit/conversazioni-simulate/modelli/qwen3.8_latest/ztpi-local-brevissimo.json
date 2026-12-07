@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di etichette né di giudizi, ma di una riflessione sulla tua "
     ],
@@ -71,6 +72,7 @@
     "first_sentence": "il tuo “boh” suggerisce che forse la struttura della spiegazione risulta ancora un po’ generica, e questo va bene perché",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un voto, ma una sorta di mappa che mostra"
     ],
@@ -105,6 +107,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è correggere il passato, ma capire quanto quel ricordo en"
     ],
@@ -142,6 +145,7 @@
     "first_sentence": "partiamo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -177,6 +181,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -217,6 +222,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di forzare l'entusiasmo, ma di notare quando quel segnale"
     ],
@@ -250,6 +256,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -285,6 +292,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -313,6 +321,7 @@
     "first_sentence": "siamo al passaggio su 4.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -346,6 +355,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su 4.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -376,6 +386,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -409,6 +420,7 @@
     "first_sentence": "questa distinzione è importante: un traguardo verso cui muoverti e una linea sotto la quale non vuoi cadere attivano il ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è assente, ma funziona più come un confine "
     ],
@@ -439,6 +451,7 @@
     "first_sentence": "qui leggiamo i cinque aspetti del tuo profilo contro il profilo bilanciato, quello in cui nessuna dimensione domina e tu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -472,6 +485,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -506,6 +520,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -544,6 +559,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

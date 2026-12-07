@@ -30,6 +30,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "la tua richiesta di un ritmo lento e non giudicante è la base su cui lavoreremo: in questo spazio non ci sono risposte g",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -93,6 +95,7 @@
     "first_sentence": "analizzo i tuoi fattori cognitivi per capire come le tue risorse e le tue sfide si intrecciano durante lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -126,6 +129,7 @@
     "first_sentence": "la tua percezione di perdere i concetti e la stanchezza riflettono proprio le sfide cognitive che hai descritto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una debolezza, ma una strategia cognitiva"
     ],
@@ -156,6 +160,7 @@
     "first_sentence": "il passo successivo riguarda i fattori affettivi: esploriamo come le emozioni e la motivazione si intrecciano con la tua",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una forza marcata, ma resta una risorsa possibile q",
      "non è una mancanza di abilità in sé, ma una lettura di te che può ren"
@@ -192,6 +197,7 @@
     "first_sentence": "la tua paura di essere giudicata incapace tocca un punto centrale: la percezione di competenza (percezione di competenza",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un dato oggettivo, ma una lente emotiva che filtra "
     ],
@@ -222,6 +228,7 @@
     "first_sentence": "vedo tre fattori: strategie elaborative e uso di organizzatori semantici sono aree di crescita, mentre autointerrogazion",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -255,6 +262,7 @@
     "first_sentence": "la colpa che senti è un peso emotivo aggiuntivo, non un dato oggettivo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -283,6 +291,7 @@
     "first_sentence": "la tua percezione di perdita e stanchezza rispecchia l'interazione tra difficoltà di concentrazione (difficoltà di conce",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una risorsa marcata, ma resta uno strumento operativo"
     ],
@@ -318,6 +327,7 @@
     "first_sentence": "la scelta di fermarti è un atto di autoregolazione, non un segno di debolezza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -346,6 +356,7 @@
     "first_sentence": "i punteggi mostrano una tensione interna: volizione è adeguata, mancanza di perseveranza risulta un’area di crescita, me",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -379,6 +390,7 @@
     "first_sentence": "la tua scelta di fermarti anticipa il fallimento per proteggere l'immagine di te stessa.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -407,6 +419,7 @@
     "first_sentence": "la combinazione di ansietà di base (ansietà di base, 8/9) e interferenze emotive (interferenze emotive, 7/9) indica che ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -442,6 +455,7 @@
     "first_sentence": "la tua descrizione mostra come ansietà di base agisca come un'allerta costante che consuma energia prima ancora di inizi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è resa, ma una risposta naturale a un ca"
     ],
@@ -472,6 +486,7 @@
     "first_sentence": "la tua lettura dei risultati è più solida di quanto la stanchezza ti lasci credere.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -505,6 +520,7 @@
     "first_sentence": "la tristezza che senti agisce come un muro emotivo tra la tua analisi e la possibilità di agire.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è necessariamente un'ammisione di sconfitta, ma può essere il sintomo di una ",
      "non si tratta di ignorare la fatica, ma di capire se c'è uno spazio, "
@@ -536,6 +552,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione, in fascia adeguata, suggerisce che non ti chiudi del tutto all’interazione, ma",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -569,6 +586,7 @@
     "first_sentence": "la tua stanchezza agisce come uno scudo protettivo: chiudere tutto evita il rischio immediato del giudizio, ma consuma u",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -599,6 +617,7 @@
     "first_sentence": "il profilo mostra un equilibrio insostenibile: ansietà di base (ansietà di base, 8/9) e interferenze emotive (interferen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un difetto di carattere, ma il costo di questa dinamica"
     ],
@@ -636,6 +655,7 @@
     "first_sentence": "la paura del giudizio immediato trasforma lo studio in una trappola: ogni tentativo diventa un esame pubblico della tua ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di una mancanza di volontà, ma di un meccanismo di protezion"
     ],
@@ -666,6 +686,7 @@
     "first_sentence": "l’ansietà di base, unita alle interferenze emotive, consuma le tue risorse prima che l’apprendimento inizi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -699,6 +720,7 @@
     "first_sentence": "la tua scelta di preferire la lettura a un dialogo, anche interiore, è una risposta coerente con il bisogno di protegger",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una rinuncia, ma una strategia per gestire l'a"
     ],

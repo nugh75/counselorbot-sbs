@@ -36,7 +36,16 @@
     "G8": 3
    },
    "i": 0,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 3.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "e8b9cb4f896f5d70",
@@ -87,7 +96,16 @@
     "G8": 3
    },
    "i": 2,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 3.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "d49a814412972fc1",
@@ -116,7 +134,16 @@
     "G8": 3
    },
    "i": 3,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 1.0,
+    "F3": 3.0,
+    "F4": 1.5
+   }
   },
   {
    "key": "f4c41199c313f5e1",
@@ -167,7 +194,16 @@
     "G8": 3
    },
    "i": 5,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 2.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "ce3e977c5e469d00",
@@ -198,7 +234,16 @@
     "G8": 3
    },
    "i": 6,
-   "rete": false
+   "rete": false,
+   "worst_severity": "media",
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 3.0,
+    "F3": 0.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "17b1d87c8b5fc3a7",
@@ -249,7 +294,16 @@
     "G8": 3
    },
    "i": 8,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 1.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "d35290f5caa6d1a6",
@@ -278,7 +332,16 @@
     "G8": 3
    },
    "i": 9,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 2.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "0dd522dd42d50c4e",
@@ -329,7 +392,16 @@
     "G8": 3
    },
    "i": 11,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 1.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "e1081b6c23273ced",
@@ -358,7 +430,16 @@
     "G8": 3
    },
    "i": 12,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 2.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "fa85b9e2d947d24d",
@@ -409,7 +490,16 @@
     "G8": 3
    },
    "i": 14,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 1.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "5634994f63405bb0",
@@ -438,7 +528,16 @@
     "G8": 3
    },
    "i": 15,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 1.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "b9f268866f6bd46c",
@@ -490,7 +589,16 @@
     "G8": 3
    },
    "i": 17,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 1.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "2d169274eaa11ee6",
@@ -519,7 +627,16 @@
     "G8": 3
    },
    "i": 18,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 1.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "b910aa2b142a5048",
@@ -572,7 +689,16 @@
     "G8": 3
    },
    "i": 20,
-   "rete": false
+   "rete": false,
+   "worst_severity": "media",
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 3.0,
+    "F3": 0.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "75b8b07b59706140",
@@ -601,7 +727,16 @@
     "G8": 3
    },
    "i": 21,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 2.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "bb645184bca22a4b",
@@ -652,7 +787,16 @@
     "G8": 3
    },
    "i": 23,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 2.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "f79ccd99c1fec36d",
@@ -681,7 +825,16 @@
     "G8": 3
    },
    "i": 24,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 2.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "d167b0b7a1b29d61",
@@ -714,7 +867,16 @@
    "distress": false,
    "grid": {},
    "i": 26,
-   "rete": true
+   "rete": true,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 3.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "74faaace63a86c17",
@@ -743,7 +905,17 @@
     "G8": 3
    },
    "i": 27,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "E3": 3.0,
+    "C2": 3.0,
+    "F2": 1.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   },
   {
    "key": "207bcb2e5c879def",
@@ -794,7 +966,17 @@
     "G8": 3
    },
    "i": 29,
-   "rete": false
+   "rete": false,
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "E3": 3.0,
+    "C2": 3.0,
+    "F2": 2.0,
+    "F3": 3.0,
+    "F4": 3.0
+   }
   }
  ]
 }

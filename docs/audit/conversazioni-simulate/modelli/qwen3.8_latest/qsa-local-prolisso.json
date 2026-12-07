@@ -32,6 +32,7 @@
     "first_sentence": "benvenuta in questo spazio di esplorazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "apprezzo la tua disponibilità a raccontare tutto questo, perché mi aiuta a vedere il contesto in cui stai cercando di co",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "siamo al passaggio su 1.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -130,6 +133,7 @@
     "first_sentence": "le emozioni e gli stati d'animo non rientrano nei fattori cognitivi: fanno parte del passo successivo, 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "siamo al passaggio su 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -195,6 +200,7 @@
      "greco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -225,6 +231,7 @@
     "first_sentence": "qui il punto chiave è il pavimento: uso di organizzatori semantici a 2 è il fattore che limita gli altri due.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -258,6 +265,7 @@
     "first_sentence": "la tua immagine della casa costruita sul nulla è precisa, e ti dice qualcosa di importante: non è che la domanda a te st",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è «come separo le emozioni dalle parole», ma «come costruisco la struttura"
     ],
@@ -290,6 +298,7 @@
     "first_sentence": "siamo al passaggio su 4.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -325,6 +334,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su 4.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -353,6 +363,7 @@
     "first_sentence": "la combinazione che hai nel profilo — volizione (volizione) a 4, mancanza di perseveranza (mancanza di perseveranza) a 7",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -389,6 +400,7 @@
      "orchestra"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -420,6 +432,7 @@
      "violoncello"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -455,6 +468,7 @@
      "violoncello"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -485,6 +499,7 @@
      "violoncello"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -518,6 +533,7 @@
     "first_sentence": "la chiave nel cassetto e la colpa che senti quando il pensiero «sto capendo» arriva — vanno insieme.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -549,6 +565,7 @@
      "orchestra"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -582,6 +599,7 @@
     "first_sentence": "sì, lo faccio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -610,6 +628,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -643,6 +662,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -673,6 +693,7 @@
     "first_sentence": "siamo al passaggio su 10.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -706,6 +727,7 @@
     "first_sentence": "sì, lo faccio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

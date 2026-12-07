@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono dei test, ma sono pensate per aiutarti a r"
     ],
@@ -65,6 +66,7 @@
     "first_sentence": "capisco perfettamente come ti senti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "iniziamo guardando insieme il tuo profilo, leggendolo come una mappa dei tuoi punti di partenza: non sono giudizi, ma un",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono giudizi, ma una fotografia di ciò che hai"
     ],
@@ -138,6 +141,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"giudicarti\" o \"valutarti\", ma aiutarti a capire come trasfo"
     ],
@@ -168,6 +172,7 @@
     "first_sentence": "capisco che il confronto con gli altri e le aspettative verso te stessa possano essere fonti di grande pressione in ques",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -201,6 +206,7 @@
     "first_sentence": "quella sensazione di \"stringere la pancia\" è il tuo corpo che reagisce alla tensione; è un segnale molto chiaro che l'an",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di capacità, ma una reazione di difesa: la tu"
     ],
@@ -231,6 +237,7 @@
     "first_sentence": "capire come gestisci il peso delle tue emozioni è un primo passo importante per trovare più serenità, e questo si riflet",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -264,6 +271,7 @@
     "first_sentence": "la tua riflessione mette in luce un conflitto molto comune: la paura di disturbare o di sembrare inadeguata che ti sping",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -292,6 +300,7 @@
     "first_sentence": "quella cautela che senti nel comunicare è legata alla tua volontà di proteggerti, che ci porta a esplorare come gestisci",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -325,6 +334,7 @@
     "first_sentence": "il senso di \"crollo\" che descrivi è un segnale molto chiaro di quanto la tua energia mentale sia attualmente messa a dur",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è necessariamente una mancanza di forza, ma spesso è il risultato di un \""
     ],
@@ -355,6 +365,7 @@
     "first_sentence": "quella stanchezza che senti quando la tua perseveranza viene messa alla prova è strettamente legata a come organizzi e g",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -388,6 +399,7 @@
     "first_sentence": "rimanere ancorata a ciò che già conosci come \"base sicura\" è una strategia che ti dà stabilità, ma può rendere più diffi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -416,6 +428,7 @@
     "first_sentence": "la tua capacità di collaborare, pur nel timore di sentirti meno capace, riflette una base solida che si lega alla tua vi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -449,6 +462,7 @@
     "first_sentence": "questa tua percezione di trovarsi su una strada \"stretta\" ma sicura riflette bene il valore che dai alla stabilità: la s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è necessariamente una mancanza di ambizione, ma un modo per proteggerti dal t"
     ],
@@ -481,6 +495,7 @@
     "first_sentence": "abbiamo esplorato come la tua ricerca di sicurezza influenzi le tue scelte quotidiane, specialmente quando ti senti sopr",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -514,6 +529,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su sintesi e piano d'azione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -542,6 +558,7 @@
     "first_sentence": "il tuo profilo qpcs ci racconta una storia di grande consapevolezza interna, dove la tua sicurezza nelle tue capacità (f",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -577,6 +594,7 @@
     "first_sentence": "capisco perfettamente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"fare\" di più o seguire una lista di compiti, ma trovare un momento di tregua",
      "non è la produttività o il miglioramento di una competenza, ma semplicemente riposare",

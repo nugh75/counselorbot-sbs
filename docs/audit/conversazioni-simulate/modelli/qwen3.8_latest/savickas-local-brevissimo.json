@@ -32,6 +32,7 @@
     "first_sentence": "benvenuto/a.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -98,6 +100,7 @@
     "first_sentence": "benvenuto/a.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -131,6 +134,7 @@
     "first_sentence": "va bene, non c'è alcuna fretta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -159,6 +163,7 @@
     "first_sentence": "siamo al passaggio su 1.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -192,6 +197,7 @@
     "first_sentence": "va bene, \"poi\" va benissimo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -226,6 +232,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -261,6 +268,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -289,6 +297,7 @@
     "first_sentence": "capito: niente griglie, niente numeri.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -322,6 +331,7 @@
     "first_sentence": "sostanza contro coscienza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -350,6 +360,7 @@
     "first_sentence": "tre fili che hai tirato tu, e che reggono: logica e schemi come lingua nativa; la storia che ti resta è una in cui la su",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -383,6 +394,7 @@
     "first_sentence": "dopo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -411,6 +423,7 @@
     "first_sentence": "sì, è questo: un percorso narrativo, qualitativo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -444,6 +457,7 @@
     "first_sentence": "va bene, \"niente\" è una risposta onesta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -475,6 +489,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -515,6 +530,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

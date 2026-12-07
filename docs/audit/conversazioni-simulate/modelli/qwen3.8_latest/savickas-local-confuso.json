@@ -36,6 +36,7 @@
     "first_sentence": "ciao, sono luz: ti accolgo qui, nei panni di chi ha sempre ascoltato storie al mercato e nei bar del quartiere, perché o",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un test, ma uno spazio per riflettere ins"
     ],
@@ -73,6 +74,7 @@
     "first_sentence": "capisco bene il tuo dubbio: qui non si tratta di scrivere un racconto letterario, ma di rispondere a cinque domande aper",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di scrivere un racconto letterario, ma di rispondere a cinque domand"
     ],
@@ -106,6 +108,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -144,6 +147,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -174,6 +178,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -212,6 +217,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è il \"prestigio\" del nome, ma il fatto che ti sia rimasto a"
     ],
@@ -244,6 +250,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -281,6 +288,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -309,6 +317,7 @@
     "first_sentence": "una cosa che mi colpisce nelle tue ultime risposte: ogni volta che ti apro uno spazio, la prima domanda che ti fai è «ma",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -342,6 +351,7 @@
     "first_sentence": "il re leone non è banale.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -370,6 +380,7 @@
     "first_sentence": "senza punteggi, solo quello che dici: in questo senso la domanda che viene ora è la più diretta di tutte.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -403,6 +414,7 @@
     "first_sentence": "«faccio quello che mi pare» è un motto perfettamente buono.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -431,6 +443,7 @@
     "first_sentence": "finora abbiamo guardato quello che ti è vicino: le persone, la storia, la frase.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -466,6 +479,7 @@
     "first_sentence": "«prima che si fosse messo in moto il ma vale» significa prima che tu iniziassi a chiederti se era abbastanza buono.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -494,6 +508,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -527,6 +542,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

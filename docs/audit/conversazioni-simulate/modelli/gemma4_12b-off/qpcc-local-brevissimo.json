@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un colloquio o un test, ma un dialogo in cui io ti propo"
     ],
@@ -65,6 +66,7 @@
     "first_sentence": "capisco perfettamente, il tempo è una risorsa preziosa, specialmente quando si sta gestendo il percorso scolastico e gli",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -97,6 +99,7 @@
     "first_sentence": "iniziamo a dare un senso ai dati che hai condiviso, guardandoli come parti di un racconto sulla tua esperienza quotidian",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -133,6 +136,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -161,6 +165,7 @@
     "first_sentence": "iniziamo a esplorare la tua percezione riguardo alla ansia di parlare in pubblico.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -196,6 +201,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -224,6 +230,7 @@
     "first_sentence": "passiamo ora a esplorare la tua percezione del senso di insicurezza e del senso di inadeguatezza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -263,6 +270,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -293,6 +301,7 @@
     "first_sentence": "entriamo ora nel cuore della tua capacità di gestione quotidiana, analizzando l'autoregolazione e perseveranza sul lavor",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -326,6 +335,7 @@
     "first_sentence": "quando decidi di smettere sempre, stai seguendo una strategia di \"interruzione\": la tua mente sceglie di interrompere il",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -356,6 +366,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -389,6 +400,7 @@
     "first_sentence": "scegliere la procedura pratica come punto di partenza indica una preferenza per l'efficacia immediata: vuoi vedere che \"",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -421,6 +433,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -454,6 +467,7 @@
     "first_sentence": "il fatto che tu attribuisca il successo ai tuoi risultati suggerisce che la tua valutazione delle tue capacità dipenda m",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un concetto astratto, ma qualcosa di visibile"
     ],
@@ -486,6 +500,7 @@
     "first_sentence": "ecco una sintesi del percorso che abbiamo esplorato insieme, basata sulle tue auto-valutazioni e sulle tue parole.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -523,6 +538,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -553,6 +569,7 @@
     "first_sentence": "analizziamo insieme i punti che abbiamo individuato come aree su cui potresti concentrarti per rendere il tuo percorso d",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -588,6 +605,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è più il completamento di un intero capitolo, ma il completamento della sessio"
     ],

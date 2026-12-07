@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
     "first_sentence": "è una bellissima motivazione, e capisco perfettamente quanto possa essere frustrante sentirsi bloccati quando la comples",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -101,6 +103,7 @@
     "first_sentence": "analizziamo insieme i fattori cognitivi che descrivono il modo in cui elabori le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -139,6 +142,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -167,6 +171,7 @@
     "first_sentence": "ora esploreremo i fattori affettivi, che ci raccontano come le tue emozioni influenzano il tuo modo di studiare e come q",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -202,6 +207,7 @@
     "first_sentence": "è molto interessante come tu stia già cercando di connettere questi \"rumori\" emotivi alle tue esperienze pratiche, come ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una preoccupazione sul contenuto, ma è il risultato dell'ansia che",
      "non è \"spingere di più\" con la forza di volontà, ma ridurre le frizioni che causa"
@@ -233,6 +239,7 @@
     "first_sentence": "analizzando il tuo profilo nel modulo della elaborazione e organizzazione, emerge un quadro molto chiaro di come la tua ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -272,6 +279,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo uno strumento cognitivo, ma può agire come una bussola ch"
     ],
@@ -302,6 +310,7 @@
     "first_sentence": "analizzando il tuo profilo, emerge una dinamica molto specifica tra la tua autoregolazione (autoregolazione) e le sfide ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -335,6 +344,7 @@
     "first_sentence": "è molto utile che tu stia cercando di identificare quei segnali precoci; imparare a riconoscere il \"rumore\" prima che di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -365,6 +375,7 @@
     "first_sentence": "analizzando la tua storia attraverso i tuoi punteggi, emerge un quadro molto chiaro sulla tua motivazione interiore.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -398,6 +409,7 @@
     "first_sentence": "hai centrato il punto: la sensazione di \"svuotamento\" non è un segnale di incapacità, ma un segnale di esaurimento della",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un segnale di incapacità, ma un segnale di **esaurimento d"
     ],
@@ -430,6 +442,7 @@
     "first_sentence": "i tuoi risultati mostrano come la tua esperienza di studio sia influenzata da due fattori che si intrecciano profondamen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo la difficoltà dell'esercizio a pesare, ma il modo in cui il tuo sistema"
     ],
@@ -465,6 +478,7 @@
     "first_sentence": "riconoscere la differenza tra un ostacolo tecnico e una \"minaccia percepita\" è un passo fondamentale per proteggere la t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è risolvere l'equazione subito, ma decidere di affrontarla un pe"
     ],
@@ -497,6 +511,7 @@
     "first_sentence": "il tuo profilo mostra una dinamica interessante nel modo in cui interpreti i tuoi successi e le tue difficoltà.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -532,6 +547,7 @@
     "first_sentence": "trasformare l'insicurezza in curiosità significa spostare il focus dal \"chi sono io\" (un giudizio sulla tua identità) al",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la prova che non sei \"abbastanza\", ma è la prova che la strategia i"
     ],
@@ -564,6 +580,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione (disponibilità alla collaborazione) è indicata come adeguato, il che suggerisce",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -597,6 +614,7 @@
     "first_sentence": "questo cambio di approccio agisce sulla tua ansia perché riduce il \"carico cognitivo\" e il peso emotivo della responsabi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -625,6 +643,7 @@
     "first_sentence": "analizzando il tuo profilo, emerge una storia di grande potenziale che attualmente si scontra con un \"rumore\" emotivo pi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -658,6 +677,7 @@
     "first_sentence": "il cuore della tua osservazione tocca il punto cruciale della nostra analisi: la tua logica non è \"difettosa\", ma viene ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"difettosa\", ma viene periodicamente \"sequest",
      "non è una mancanza di volontà, ma il risultato di un'energia me",
@@ -690,6 +710,7 @@
     "first_sentence": "sulla base della tua storia e dei risultati del profilo qsa, abbiamo identificato diverse aree dove delle strategie mira",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -725,6 +746,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo nel \"sentirti\" meno ansioso, ma nel creare un'abitudine logic"
     ],

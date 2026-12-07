@@ -30,6 +30,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di una valutazione della tua intelligenza, ma di una mappa per capire come "
     ],
@@ -65,6 +66,7 @@
     "first_sentence": "è comprensibile che tu ti senta così in questo momento; la stanchezza e l'ansia che provi sono reali e pesanti da portar",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -93,6 +95,7 @@
     "first_sentence": "iniziamo a guardare insieme questi primi dati, che ci servono come bussola per capire come il tuo cervello elabora le in",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "è normale sentirsi spaventate quando si incontrano termini tecnici o quando le difficoltà nel restare concentrate sembra",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -156,6 +160,7 @@
     "first_sentence": "analizziamo insieme questi elementi del tuo profilo, che ci raccontano la storia del tuo stato d'animo attuale mentre af",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -189,6 +194,7 @@
     "first_sentence": "non devi sentirti in colpa per questi dubbi; la mancanza di fiducia in se stessi non è un fallimento della tua volontà, ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un fallimento della tua volontà, ma una reazione naturale a un ca"
     ],
@@ -219,6 +225,7 @@
     "first_sentence": "analizziamo come interagiscono queste due risorse per aiutarti a gestire lo studio in modo più efficace.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -252,6 +259,7 @@
     "first_sentence": "è comprensibile che l'idea di cambiare metodo possa sembrarti un peso aggiuntivo in questo momento di stanchezza; quando",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è sulla tua capacità di creare mappe, ma sul giudizio che dai a te ste",
      "non è la perfezione, ma creare una bussola che riduca"
@@ -283,6 +291,7 @@
     "first_sentence": "analizziamo come questi due elementi influenzano la tua esperienza quotidiana sui libri.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -316,6 +325,7 @@
     "first_sentence": "questa sensazione di \"svuotamento\" è la conseguenza diretta di una carenza nel controllo dell'attenzione che, unita a st",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è quindi forzare la volontà, ma imparare a riconoscere il mom"
     ],
@@ -348,6 +358,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -383,6 +394,7 @@
     "first_sentence": "è molto chiaro come il peso dei tuoi dubbi interiori consumi una gran parte della tua energia mentale, lasciandoti con m",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di convincerti di essere \"la migliore\", ma di costruire una fiducia tale"
     ],
@@ -415,6 +427,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -448,6 +461,7 @@
     "first_sentence": "è interessante notare come la tua ansietà e controllo delle emozioni reagisca in modo specifico alle sfide che percepisc",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un'emozione passeggera, ma diventa un meccanismo di dife"
     ],
@@ -478,6 +492,7 @@
     "first_sentence": "analizziamo come la tua visione delle cause delle difficoltà influisce sul tuo modo di studiare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -513,6 +528,7 @@
     "first_sentence": "questa consapevolezza è un passo fondamentale: riconoscere che il blocco nasce dalla paura di sbagliare e non dalla comp",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -541,6 +557,7 @@
     "first_sentence": "il tuo profilo qsar racconta la storia di una ragazza che ha molta voglia di fare — come mostra la tua volizione — ma ch",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -574,6 +591,7 @@
     "first_sentence": "è comprensibile che tu ti senta esausta; il tuo racconto conferma quanto sia logorante questo \"doppio sforzo\".",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un fallimento della tua volontà, ma il risultato di un carico men"
     ],
@@ -608,6 +626,7 @@
     "first_sentence": "analizziamo insieme le aree in cui potresti trovare più sollievo e qualche strumento pratico per gestire la stanchezza c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -641,6 +660,7 @@
     "first_sentence": "mi dispiace davvero tanto sentire quanto ti senti giù in questo momento.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una verità su di te, ma il riflesso di quanto sei sta"
     ],

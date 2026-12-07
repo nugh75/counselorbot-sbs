@@ -34,6 +34,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un test, ma un invito a riflettere sulla "
     ],
@@ -71,6 +72,7 @@
     "first_sentence": "capisco che il tempo sia poco e l'ansia di domani possa essere pesante.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
     "first_sentence": "iniziamo esplorando i tuoi fattori cognitivi, che ci aiutano a capire come il tuo pensiero elabora le informazioni per l",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "capisco la frustrazione: quando il tempo manca, la teoria sembra un ostacolo invece che un aiuto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "analizziamo ora la parte affettiva del tuo profilo, che ci aiuta a capire come le tue emozioni influenzano la tua esperi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -195,6 +200,7 @@
     "first_sentence": "capisco la tua urgenza: con la scadenza di domani, ogni minuto è prezioso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -225,6 +231,7 @@
     "first_sentence": "il tuo profilo mostra come la tua gestione delle informazioni sia influenzata da una carenza di uso di organizzatori sem",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -260,6 +267,7 @@
     "first_sentence": "se non riesci a collegare trafalgar e il blocco continentale in un minuto, usa la tecnica delle parole chiave (strategie",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -290,6 +298,7 @@
     "first_sentence": "dalle tue risposte emerge un quadro chiaro: la tua autoregolazione è un'arma a doppio taglio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -327,6 +336,7 @@
     "first_sentence": "non avendo accesso al tuo libro di testo o ai tuoi appunti, non posso fornirti l'elenco specifico delle date che ti manc",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -357,6 +367,7 @@
     "first_sentence": "il tuo profilo mostra un'interessante dinamica tra la tua voglia di fare e le difficoltà che incontri nel mantenere il r",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -390,6 +401,7 @@
     "first_sentence": "poiché non ho il tuo programma scolastico sotto mano, non posso estrarre le date esatte che il tuo insegnante ti ha asse",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -420,6 +432,7 @@
     "first_sentence": "le tue risposte evidenziano come l'ansietà di base e le interferenze emotive stiano influenzando profondamente il tuo mo",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -455,6 +468,7 @@
     "first_sentence": "hai scelto degli strumenti concreti e immediati per gestire la tua ansietà di base e le interferenze emotive: isolare il",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -483,6 +497,7 @@
     "first_sentence": "la tua analisi del profilo mostra una dinamica specifica tra attribuzione a cause controllabili e attribuzione a cause i",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -520,6 +535,7 @@
     "first_sentence": "hai deciso di agire sulla tua attribuzione a cause controllabili, puntando tutto su azioni meccaniche e controllabili pe",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -550,6 +566,7 @@
     "first_sentence": "la tua valutazione della disponibilità alla collaborazione si attesta su un livello adeguato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -583,6 +600,7 @@
     "first_sentence": "per procedere immediatamente con la meccanica che hai scelto, dobbiamo identificare i blocchi tecnici del programma che ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -613,6 +631,7 @@
     "first_sentence": "il tuo profilo rivela una dinamica in cui la disorientamento e la difficoltà di concentrazione creano un carico mentale ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -648,6 +667,7 @@
     "first_sentence": "poiché non ho accesso al tuo libro di testo fisico, non posso estrarre le date esatte del tuo programma, ma possiamo att",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -678,6 +698,7 @@
     "first_sentence": "il tuo profilo indica che il tuo principale ostacolo è il disorientamento e la difficoltà di concentrazione, alimentati ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -711,6 +732,7 @@
     "first_sentence": "ottimo, procediamo con l'interrogazione elaborativa.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

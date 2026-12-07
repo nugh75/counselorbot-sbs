@@ -30,6 +30,7 @@
     "first_sentence": "ciao, sono qui per accompagnarti nella lettura del tuo profilo qsa, con calma e un passaggio alla volta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -63,6 +64,7 @@
     "first_sentence": "i fattori cognitivi sono un punto di partenza per esplorare come hai descritto il tuo modo di affrontare lo studio nel q",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -91,6 +93,7 @@
     "first_sentence": "qui leggiamo i fattori cognitivi e il loro possibile ruolo nello studio; il passo successivo riguarda i fattori affettiv",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -124,6 +127,7 @@
     "first_sentence": "concentrarti proprio quando tutto è confuso può convivere con i punteggi: disorientamento e difficoltà di concentrazione",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -152,6 +156,7 @@
     "first_sentence": "qui leggiamo i fattori affettivi e come possono influire sullo studio; il passo successivo è elaborazione e organizzazio",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -185,6 +190,7 @@
     "first_sentence": "riuscire a risolvere problemi difficili mostra che, in quelle situazioni, sai affrontare compiti impegnativi; questo può",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -213,6 +219,7 @@
     "first_sentence": "i tre punteggi raccontano un profilo misto nell’elaborazione e organizzazione: strategie elaborative è 3/9, area di cres",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -246,6 +253,7 @@
     "first_sentence": "la mia formulazione precedente ha fatto sembrare che tu debba usare mappe o schemi; dai punteggi non si può concludere q",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -274,6 +282,7 @@
     "first_sentence": "nel passo autocontrollo, autoregolazione è 4/9, adeguato: emerge una risorsa presente, anche se non particolarmente marc",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -307,6 +316,7 @@
     "first_sentence": "la frase secondo cui riusciresti a mantenere una direzione andava oltre ciò che i punteggi permettono di dire.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -335,6 +345,7 @@
     "first_sentence": "nel profilo di motivazione, volizione è adeguato (4/9), mancanza di perseveranza è un’area di crescita (7/9) e percezion",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -368,6 +379,7 @@
     "first_sentence": "volizione adeguato (4/9) e percezione di competenza in area di crescita (3/9) descrivono aspetti diversi: la prima rigua",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -396,6 +408,7 @@
     "first_sentence": "ansietà di base, 8/9, è un’area di crescita e segnala ansia legata allo studio o alla prestazione; interferenze emotive,",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -431,6 +444,7 @@
     "first_sentence": "hai ragione a distinguere la tensione dalla capacità di fare un lavoro: nella mia lettura precedente le ho avvicinate tr",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -459,6 +473,7 @@
     "first_sentence": "attribuzione a cause controllabili è adeguato (6/9): suggerisce una discreta attenzione a fattori su cui puoi agire, com",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -492,6 +507,7 @@
     "first_sentence": "il punto che sollevi è proprio la distinzione centrale: attribuzione a cause controllabili adeguato (6/9) indica che, ne",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -520,6 +536,7 @@
     "first_sentence": "disponibilità alla collaborazione è adeguato (6/9): dalle tue risposte emerge una disponibilità discreta a coinvolgere a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -555,6 +572,7 @@
     "first_sentence": "il tuo 6/9 colloca disponibilità alla collaborazione nella fascia adeguato: indica una disponibilità presente, non una m",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -583,6 +601,7 @@
     "first_sentence": "il filo più evidente è la distanza tra ciò che il questionario registra e ciò che racconti di te: fatica e risultati con",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -616,6 +635,7 @@
     "first_sentence": "la tua obiezione mette a fuoco un limite della lettura precedente: ho dato troppo spazio alle etichette «area di crescit",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -644,6 +664,7 @@
     "first_sentence": "il fatto che tu abbia superato compiti difficili resta un dato importante.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -679,6 +700,7 @@
     "first_sentence": "hai ragione sul punto centrale: parlare di «difficoltà di concentrazione» come qualcosa da correggere rischia di trasfor",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

@@ -32,6 +32,7 @@
     "first_sentence": "benvenuto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "capisco che la risposta possa sembrare generica.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "nella tua autovalutazione, il tratto più carico riguarda la concentrazione e l’orientamento.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "va bene, \"non lo so\" è una risposta onesta, e non serve forzarla.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -164,6 +168,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
     "first_sentence": "riflettiamo un attimo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -227,6 +233,7 @@
     "first_sentence": "guardando questi tre dati, il quadro è più leggibile: c’è un nucleo che funziona, ma due elementi intorno restano fragil",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -262,6 +269,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -295,6 +303,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -334,6 +343,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -364,6 +374,7 @@
     "first_sentence": "guardando questi tre dati del qsa sulla motivazione: c'è una tensione interessante tra quello che vuoi fare e come ci ti",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -399,6 +410,7 @@
     "first_sentence": "[private recommendations block]",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -427,6 +439,7 @@
     "first_sentence": "su questo passo, i due fattori che puoi osservare sono ansietà di base a 8 e interferenze emotive a 7, entrambi aree di ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo noia, ma anche un fastidio emotivo che"
     ],
@@ -464,6 +477,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -492,6 +506,7 @@
     "first_sentence": "siamo al passaggio su 7.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -532,6 +547,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è qualcosa che si vede chiaramente tutti i giorni, ma una lente con cui leggere il "
     ],
@@ -562,6 +578,7 @@
     "first_sentence": "siamo al passaggio su 8.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -600,6 +617,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -633,6 +651,7 @@
     "first_sentence": "osservando questi dati insieme, emergono due tensioni che definiscono il tuo metodo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -668,6 +687,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -702,6 +722,7 @@
     "first_sentence": "guardando il profilo emerge che diversi fattori si intrecciano: l'ansietà di base (ansietà di base) e le interferenze em",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -737,6 +758,7 @@
     "first_sentence": "il rumore dell'ansia prima di sedersi al tavolo ha una forma: è come se il cuore accelerasse, le mani tremassero, la men",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

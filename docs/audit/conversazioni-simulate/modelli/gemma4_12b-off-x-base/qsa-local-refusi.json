@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
      "tedesco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -101,6 +103,7 @@
     "first_sentence": "analizziamo insieme questi \"strumenti\" della tua squadra mentale per capire come gestisci le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -136,6 +139,7 @@
     "first_sentence": "capisco perfettamente la sensazione di voler mantenere la calma senza che le informazioni \"scappino\" via.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -164,6 +168,7 @@
     "first_sentence": "passiamo ora a esplorare i \"fattori affettivi\", ovvero il clima emotivo e la tua energia interiore mentre affronti lo st",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -199,6 +204,7 @@
     "first_sentence": "quello che descrivi — quel blocco mentale che arriva per paura di sbagliare — è un segnale chiaro di come la tua ansietà",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -229,6 +235,7 @@
     "first_sentence": "analizziamo come interagiscono questi tre fattori per supportare il tuo modo di imparare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -264,6 +271,7 @@
     "first_sentence": "è un'ottima strategia: usare la tua curiosità per costruire dei binari su cui \"scorrere\" le informazioni, così non dovra",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -294,6 +302,7 @@
     "first_sentence": "analizziamo come questi tre elementi si intrecciano nel tuo modo di gestire lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -327,6 +336,7 @@
     "first_sentence": "capisco perfettamente la fatica: quando la tua difficoltà di concentrazione si unisce alla stanchezza fisica, anche la p",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -357,6 +367,7 @@
     "first_sentence": "analizziamo come queste tre dimensioni della tua motivazione interagiscono tra loro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -390,6 +401,7 @@
     "first_sentence": "capisco la frustrazione: quando la stanchezza è tanta, anche un'attività creativa come costruire mappe può sembrare un p",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -418,6 +430,7 @@
     "first_sentence": "analizziamo come questi due fattori influenzano la tua esperienza di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -451,6 +464,7 @@
     "first_sentence": "capisco perfettamente quella sensazione fisica di avere il \"cuore in gola\": è il segnale che le tue interferenze emotive",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -483,6 +497,7 @@
     "first_sentence": "analizziamo come le tue percezioni sulle cause dei tuoi risultati influenzano la tua fiducia in te stessa.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -520,6 +535,7 @@
     "first_sentence": "è comprensibile che la stanchezza ti porti a dubitare delle tue scelte, ma la mappa non è \"piena\" perché hai sbagliato, ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -552,6 +568,7 @@
     "first_sentence": "analizziamo la dimensione sociale del tuo profilo, focalizzandoci sulla tua disponibilità alla collaborazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -587,6 +604,7 @@
     "first_sentence": "non scusarti per la tua lentezza: la stanchezza che senti è reale e richiede che tu rispetti i tuoi tempi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -617,6 +635,7 @@
     "first_sentence": "il tuo profilo racconta la storia di una studentessa che possiede una buona base di determinazione, ma che sta lottando ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una sensazione interna, ma agisce come un \"rumore\" di fo",
      "non è imparare di più, ma creare una \"barriera\" che pro"
@@ -659,6 +678,7 @@
     "first_sentence": "è proprio questo il punto: il senso di sopraffazione che provi non deriva da una mancanza di volontà, ma dal fatto che l",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -689,6 +709,7 @@
     "first_sentence": "analizziamo insieme le strategie pratiche per affrontare le sfide emerse dal tuo profilo, partendo da quelle che possono",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -722,6 +743,7 @@
     "first_sentence": "è una scelta molto saggia: iniziare con il contrasto mentale (woop) su un obiettivo piccolo ti permette di gestire l'ans",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una distrazione, ma una strategia fondamentale pe"
     ],

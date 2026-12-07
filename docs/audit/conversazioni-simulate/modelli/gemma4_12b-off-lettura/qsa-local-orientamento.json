@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "è comprensibile che la scelta tra università e un percorso its sia importante e che tu cerchi risposte concrete su come ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -93,6 +95,7 @@
     "first_sentence": "analizziamo insieme i fattori che descrivono il tuo modo di elaborare le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "la tua riflessione coglie un punto centrale: la dinamica tra la tua autoregolazione (autoregolazione) e la difficoltà di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -156,6 +160,7 @@
     "first_sentence": "entriamo ora nel cuore emotivo del tuo profilo, esplorando come le tue reazioni interiori influenzino la tua esperienza ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -191,6 +196,7 @@
     "first_sentence": "la tua analisi è molto lucida: hai individuato come l'ansietà di base (ansietà di base) e la bassa percezione di compete",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -219,6 +225,7 @@
     "first_sentence": "analizzando i tuoi risultati nel modulo qsa, emerge un quadro chiaro su come elabori e organizzi le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -254,6 +261,7 @@
     "first_sentence": "la tua intuizione coglie esattamente il punto: in un ambiente pratico come quello di un its, la tua capacità di autointe",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un disegno sulla carta, ma è l'oggetto stesso che stai c"
     ],
@@ -286,6 +294,7 @@
     "first_sentence": "analizzando il tuo profilo di autocontrollo, emerge una dinamica particolare tra le tue capacità e le sfide che affronti",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -321,6 +330,7 @@
     "first_sentence": "la tua riflessione mette in luce come la tua autoregolazione (autoregolazione) sia una risorsa preziosa che attualmente ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -351,6 +361,7 @@
     "first_sentence": "analizzando i tuoi risultati sulla motivazione, emerge un quadro molto chiaro: la tua volizione (volizione) è solida, ma",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -388,6 +399,7 @@
      "stage"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -416,6 +428,7 @@
     "first_sentence": "i tuoi risultati mostrano che la tua ansietà di base (ansietà di base) e le interferenze emotive (interferenze emotive) ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo la difficoltà del materiale a preoccuparti, ma è il carico emotivo che ne de",
      "non è solo una preferenza metodologica, ma una strategia efficace per ri"
@@ -454,6 +467,7 @@
     "first_sentence": "la tua riflessione mette in luce come la tua ansietà di base (ansietà di base) trovi un \"rifugio\" nel pensiero astratto:",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -484,6 +498,7 @@
     "first_sentence": "analizzando il tuo stile di attribuzione, emerge un profilo interessante: la tua attribuzione a cause controllabili (att",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -520,6 +535,7 @@
     "first_sentence": "la tua analisi coglie esattamente il nocciolo del problema: la tua attribuzione a cause controllabili (attribuzione a ca",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -550,6 +566,7 @@
     "first_sentence": "analizzando il profilo della tua disponibilità alla collaborazione (disponibilità alla collaborazione), che risulta come",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -585,6 +602,7 @@
     "first_sentence": "la tua intuizione tocca un punto fondamentale della dinamica sociale nello studio: la tua disponibilità alla collaborazi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una questione di \"gentilezza\", ma una vera strategia di gestion"
     ],
@@ -617,6 +635,7 @@
     "first_sentence": "il tuo profilo delinea una storia in cui la tua determinozione e capacità di riflessione (autointerrogazione, attribuzio",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un \"sentimento\", ma agisce come un rumore di fond"
     ],
@@ -654,6 +673,7 @@
     "first_sentence": "la tua analisi è molto lucida: la transizione dalla paura del fallimento alla certezza del risultato avviene proprio gra",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -682,6 +702,7 @@
     "first_sentence": "il tuo percorso è segnato da una ricerca di stabilità emotiva attraverso l'azione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -715,6 +736,7 @@
     "first_sentence": "scegliere le mappe concettuali è un passo eccellente perché agisce direttamente sulla tua difficoltà di concentrazione (",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un esercizio tecnico, ma un modo per \"domare\" la compl"
     ],

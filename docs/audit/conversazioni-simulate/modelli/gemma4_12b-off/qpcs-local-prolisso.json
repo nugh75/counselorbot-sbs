@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono interrogatori, ma inviti a riflettere su te ste"
     ],
@@ -67,6 +68,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -103,6 +105,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono giudizi, ma mappe delle tue percezioni pe"
     ],
@@ -148,6 +151,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -181,6 +185,7 @@
      "greco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -222,6 +227,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -255,6 +261,7 @@
     "first_sentence": "questa consapevolezza del tuo obiettivo finale è un ottimo punto di partenza per costruire la tua sicurezza interiore.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -290,6 +297,7 @@
      "greco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un limite intrinseco, ma è influenzata dal grado di co"
     ],
@@ -322,6 +330,7 @@
     "first_sentence": "la tua capacità di scegliere quando mostrarti e quando proteggerti è un riflesso molto chiaro di come ti senti sicura ne",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -360,6 +369,7 @@
      "greco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -392,6 +402,7 @@
     "first_sentence": "hai colto un punto fondamentale: a volte la tua volontà si mette in pausa non per mancanza di ambizione, ma come reazion",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -425,6 +436,7 @@
     "first_sentence": "è affascinante come la tua creatività sia, per te, una vera e propria ancora di salvezza: trasformare concetti astratti ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un gioco, ma una tecnica per rendere le in"
     ],
@@ -459,6 +471,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -496,6 +509,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una deviazione dal percorso, ma la tua bussola personale",
      "non è un semplice elenco di obiettivi accademici, ma un progetto di vita coerente "
@@ -535,6 +549,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -575,6 +590,7 @@
     "first_sentence": "hai ragione nel sottolineare che i numeri non sono etichette, ma solo riflessi di un momento nel tuo racconto: la tua \"p",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono etichette, ma solo riflessi di un momento n",
      "non è un difetto, ma il segnale che stai affrontan",
@@ -615,6 +631,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono giudizi, ma i tratti del tuo carattere ch"
     ],
@@ -652,6 +669,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

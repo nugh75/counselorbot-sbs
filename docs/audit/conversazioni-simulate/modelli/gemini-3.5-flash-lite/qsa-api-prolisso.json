@@ -30,6 +30,7 @@
     "first_sentence": "benvenuta!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "accogliere questa tensione senza maschere è già un modo autentico di iniziare, ben lontano da qualsiasi rigida interroga",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -93,6 +95,7 @@
     "first_sentence": "esaminiamo direttamente la tua autovalutazione cognitiva per comprendere come affronti il materiale di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -126,6 +129,7 @@
     "first_sentence": "quel tentativo di copiare tutto il testo per paura di sbagliare mostra come la mancanza di uso di organizzatori semantic",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -154,6 +158,7 @@
     "first_sentence": "passiamo ai fattori affettivi per esaminare cosa muove e cosa frena il tuo studio quotidiano.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -187,6 +192,7 @@
     "first_sentence": "la tensione tra il desiderio di perfezione e il peso delle attese si specchia nel legame tra ansietà di base e interfere",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -217,6 +223,7 @@
     "first_sentence": "quando lo studio si riduce alla lettura lineare dei testi, la debolezza in strategie elaborative e uso di organizzatori ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -252,6 +259,7 @@
     "first_sentence": "la tendenza a procedere per letture lineari trova riscontro diretto nei punteggi: strategie elaborative a 3 e uso di org",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -280,6 +288,7 @@
     "first_sentence": "il quadro che emergono dai tuoi numeri è quello di una spirale: quando la rotta non è chiara (disorientamento, disorient",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -315,6 +324,7 @@
     "first_sentence": "quando la confusione e la dispersione si incontrano, creano un circolo chiuso dove la mancanza di punti di riferimento e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -345,6 +355,7 @@
     "first_sentence": "il livello di volizione si attesta su un punteggio adeguato, ma questo dato si scontra con un profilo insolito: rompe la",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -382,6 +393,7 @@
     "first_sentence": "la rottura della simmetria tra volizione e mancanza di perseveranza mostra esattamente dove l'energia iniziale si arena:",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -412,6 +424,7 @@
     "first_sentence": "la tensione costante che avverti prima di affrontare i libri trova riscontro nei punteggi di ansietà di base, che si att",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -449,6 +462,7 @@
      "greco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -479,6 +493,7 @@
     "first_sentence": "l'analisi dei tuoi punteggi mette in luce una dinamica particolare: attribuzione a cause controllabili si attesta su un ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -514,6 +529,7 @@
     "first_sentence": "le strategie e i consigli operativi trovano il loro spazio nella fase di «strategie e consigli» alla fine del percorso, ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -542,6 +558,7 @@
     "first_sentence": "il punteggio ottenuto nel fattore disponibilità alla collaborazione si colloca a un livello adeguato, indicando una buon",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -577,6 +594,7 @@
     "first_sentence": "la tua esperienza con il teorema di pitagora mostra chiaramente come il fattore disponibilità alla collaborazione agisca",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -607,6 +625,7 @@
     "first_sentence": "l'alta ansietà di base e le interferenze emotive caricano la tua mente di un rumore di fondo che alimenta la difficoltà ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -642,6 +661,7 @@
     "first_sentence": "stiamo esaminando la sintesi integrata del tuo profilo per comprendere come i fattori cognitivi e affettivi dialoghino t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -672,6 +692,7 @@
     "first_sentence": "il carico di difficoltà di concentrazione, alimentato da ansietà di base e interferenze emotive, disperde le tue energie",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -705,6 +726,7 @@
     "first_sentence": "cominciare dal contrasto mentale (woop) risponde esattamente al bisogno di allineare i tuoi propositi serali con la stan",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

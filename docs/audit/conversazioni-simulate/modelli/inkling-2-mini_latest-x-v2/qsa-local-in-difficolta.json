@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz, ti accompagno in questa explorazione del tuo profilo qsa: un percorso a passo passo, non una valutazione",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non una valutazione, ma una conversazione per dare un"
     ],
@@ -67,6 +68,7 @@
     "first_sentence": "capisco che questa richiesta nasca da un senso di pressione: non ti chiedo di rispondere in fretta, e quella paura dei p",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -97,6 +99,7 @@
     "first_sentence": "ecco il quadro, letta con attenzione e senza giudizio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non un vincolo, ma non basta ancora da solo se l",
      "non un'incapacità, ma un punto di partenza discreto",
@@ -136,6 +139,7 @@
     "score_errors": [
      "strategie elaborative 2/9 (vero 3)"
     ],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un inciampo ma una cosa che vale la pena asc"
     ],
@@ -166,6 +170,7 @@
     "first_sentence": "ecco la lettura dei fattori affettivi, uno per uno, con i tuoi punteggi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -199,6 +204,7 @@
     "first_sentence": "quello che ti senti non è una sensazione da banalizzare: stanchezza profonda, paura di non stare al passo, voglia di sme",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -227,6 +233,7 @@
     "first_sentence": "parto dall'orientamento: ora guardiamo i tre fattori del tuo modo di elaborare lo studio — strategie elaborative, uso di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è assente, ma non è ancora un'abitudine for"
     ],
@@ -264,6 +271,7 @@
     "first_sentence": "mi hai portato in una zona che non è solo un fattore di studio, e non voglio nasconderla.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -292,6 +300,7 @@
     "first_sentence": "quello di cui avevo parlato finora non è un dettaglio: quella stanchezza e il pensiero di smettere di provare non sono v",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono quella persona, ma non mi faccio da schermo per ",
      "non è una forza, ma è il punto su cui puoi contar"
@@ -330,6 +339,7 @@
     "first_sentence": "quello che dici è pesante, e non lo riduco a una frase di confronto con gli altri.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -360,6 +370,7 @@
     "first_sentence": "il quadro è misto, e non è privo di solidità.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -397,6 +408,7 @@
     "first_sentence": "stiamo in 5.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -427,6 +439,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -464,6 +477,7 @@
     "first_sentence": "ti sento davvero, e non lo riduco a un \"si passa il tempo\": la paura di essere giudicata già prima di iniziare è una sen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -494,6 +508,7 @@
     "first_sentence": "qui entriamo in 7.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -529,6 +544,7 @@
     "first_sentence": "stiamo in 7.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -559,6 +575,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una forza schiacciante ma neanche una mancanza assoluta",
      "non è \"piacerci di lavorare con altri\" ma la disponibilità a condivider"
@@ -595,6 +612,7 @@
     "first_sentence": "il confronto si muove dentro la dimensione sociale: la tua preoccupazione — \"chiedere aiuto significa ammettere di non f",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -627,6 +645,7 @@
     "first_sentence": "qui entriamo in sintesi integrata, e il nucleo è un cerchio, non un singolo numero.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -660,6 +679,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -688,6 +708,7 @@
     "first_sentence": "azione prioritaria: prendi questi agganci, uno alla volta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -721,6 +742,7 @@
     "first_sentence": "hai già ragione, e ne va tenuta conto: ho proposto troppo, uno dopo l'altro, e quel carico ha reso più difficile ancora ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

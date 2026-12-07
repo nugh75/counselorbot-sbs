@@ -32,6 +32,7 @@
     "first_sentence": "benvenuto qui.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "benvenuto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "capisco perfettamente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è burocrazia, ma il terreno solido su cui cost"
     ],
@@ -132,6 +135,7 @@
     "first_sentence": "grazie per la tua attenzione ai dettagli.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un elenco di materie o amici, ma il senso profondo delle tue a"
     ],
@@ -164,6 +168,7 @@
     "first_sentence": "bene.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
     "first_sentence": "sì, puoi includere anche i personaggi dei cartoni o film: sono proprio loro che spesso servono da faro ai ragazzi del tu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -227,6 +233,7 @@
     "first_sentence": "siamo al secondo passo di questo nostro dialogo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -275,6 +282,7 @@
     "first_sentence": "siamo al secondo passo di questo nostro dialogo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -305,6 +313,7 @@
     "first_sentence": "ora diamo voce a una scena che ti rappresenta, perché le storie che amiamo spesso mostrano cosa conta per te più di quan",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -338,6 +347,7 @@
     "first_sentence": "sì, è tutto valido per te.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è il formato, ma come quella scena entra nella"
     ],
@@ -368,6 +378,7 @@
     "first_sentence": "finora hai portato tre figure ammirate, contenuti che scegli di seguire e una scena che ti lega a chi hai accanto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -401,6 +412,7 @@
     "first_sentence": "capisco la confusione e va benissimo chiarire prima di scrivere.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -429,6 +441,7 @@
     "first_sentence": "sto sentendo che ti si accumulano domande dentro domande e ti stanco di dover prima definire ogni parola prima di rispon",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -462,6 +475,7 @@
     "first_sentence": "non stai sbagliando niente, e non ti sto correndo dietro: il motto possiamo lasciarlo com'è, senza forzature.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -492,6 +506,7 @@
     "first_sentence": "vedo che c'è ancora confusione su dove siamo e su cosa abbiamo già condiviso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -525,6 +540,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

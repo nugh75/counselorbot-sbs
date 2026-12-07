@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
     "first_sentence": "benvenuta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -108,6 +110,7 @@
      "volontariato"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -149,6 +152,7 @@
      "volontariato"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono giudizi di valore, ma indicatori di come la veda la"
     ],
@@ -181,6 +185,7 @@
     "first_sentence": "siamo al passaggio su 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -216,6 +221,7 @@
     "first_sentence": "{{\"kind\": \"hypothesis\", \"lens\": \"a1\", \"text\": \"la lettura tentata è che il punteggio 3/9 riflette come ti senti tu adess",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -249,6 +255,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un voto scolatico ma il modo in cui tu stesso ti d"
     ],
@@ -292,6 +299,7 @@
     "score_errors": [
      "s5 3/9 (vero 7)"
     ],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -326,6 +334,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -364,6 +373,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -396,6 +406,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -433,6 +444,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -463,6 +475,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -500,6 +513,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -528,6 +542,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -561,6 +576,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -594,6 +610,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non un manuale, ma un modo per smettere di pensa"
     ],
@@ -629,6 +646,7 @@
     "first_sentence": "credo di averti spieg male le cose prima.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

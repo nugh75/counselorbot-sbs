@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -102,6 +104,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -135,6 +138,7 @@
     "first_sentence": "la tua intuizione sulla connessione tra l'uso di organizzatori semantici (uso di organizzatori semantici) e il disorient",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -163,6 +167,7 @@
     "first_sentence": "entriamo ora nel cuore del tuo profilo per esplorare i fattori affettivi, ovvero come le tue emozioni e la tua percezion",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -198,6 +203,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -228,6 +234,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -261,6 +268,7 @@
     "first_sentence": "la mancanza di una struttura visiva, riflessa nel tuo punteaggio in uso di organizzatori semantici (uso di organizzatori",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -289,6 +297,7 @@
     "first_sentence": "l'interazione tra i tuoi risultati delinea un modello di autoregolazione misto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -322,6 +331,7 @@
     "first_sentence": "l'idea di remare controcorrente descrive bene la fatica di gestire il disorientamento (disorientamento) e la difficoltà ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -350,6 +360,7 @@
     "first_sentence": "la tua volizione (volizione) è il motore che ti spinge a partire: hai una volontà sincera e una chiara intenzione di imp",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una scelta metodologica, ma un modo per fornire alla tua "
     ],
@@ -385,6 +396,7 @@
     "first_sentence": "il completamento di quelle due mappe agirebbe come una \"prova di realtà\" per la tua percezione di competenza (percezione",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -413,6 +425,7 @@
     "first_sentence": "la tua ansietà di base (ansietà di base) e le interferenze emotive (interferenze emotive) sono identificate come aree di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un ostacolo insormontabile, ma un segnale di allerta che può",
      "non è un ostacolo insormontabile, ma un segnale di allerta che può"
@@ -449,6 +462,7 @@
     "first_sentence": "quello \"scudo\" che descrivi è la rappresentazione visiva di come le interferenze emotive (interferenze emotive) agiscono",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono svaniti, ma sono coperti dal rumore che l"
     ],
@@ -479,6 +493,7 @@
     "first_sentence": "qui la lettura è che attribuzione a cause controllabili, in zona adeguato, ti dà una leva: lo sforzo, la strategia e la ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -512,6 +527,7 @@
     "first_sentence": "sentirti come un \"osservatore\" è il segno tipico di una percezione di competenza (percezione di competenza) ancora in fa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un passo nello studio, ma un dato oggettivo"
     ],
@@ -542,6 +558,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione (disponibilità alla collaborazione) indica una buona apertura verso il confront",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -579,6 +596,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -607,6 +625,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -640,6 +659,7 @@
     "first_sentence": "la percezione di una minanza nasce dalla tensione tra la tua ansietà di base (ansietà di base) e la tua percezione di co",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -678,6 +698,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -713,6 +734,7 @@
     "first_sentence": "il tuo accorgimento sull'uso di organizzatori semantici (uso di organizzatori semantici) è prezioso: riconosci che sono ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

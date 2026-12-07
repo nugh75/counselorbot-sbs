@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -101,6 +103,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -138,6 +141,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -166,6 +170,7 @@
     "first_sentence": "ora guardiamo il lato affettivo: le emozioni e le credenze che porti con te quando studi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è zero), ma la perseveranza è bassa"
     ],
@@ -201,6 +206,7 @@
     "first_sentence": "stiamo guardando il lato affettivo del tuo profilo: ansietà di base 8/9 e interferenze emotive 7/9 sono insieme il pezzo",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -229,6 +235,7 @@
     "first_sentence": "eccoci al blocco che avevi chiesto tu: come studiano insieme strategie, organizzazione e domande nella tua testa.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -264,6 +271,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -296,6 +304,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un motore fortissimo, ma funziona — e può diventare la"
     ],
@@ -333,6 +342,7 @@
     "first_sentence": "nessun labirinto — la parola \"disorientamento\" suona più drammatique di quello che significa in realtà.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non un piano pronto, ma un **filo da following** nell"
     ],
@@ -367,6 +377,7 @@
     "first_sentence": "ora guardiamo il motore dietro l'impegno: quanto vuoi davvero raggiungere un obiettivo (volizione), quanto riesci a port",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -404,6 +415,7 @@
     "score_errors": [
      "percezione di competenza 4/9 (vero 3)"
     ],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -432,6 +444,7 @@
     "first_sentence": "arriviamo alle emozioni, e qui emerge un quadro preciso: entrambi i fattori che stiamo guardando sono aree di crescita —",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -465,6 +478,7 @@
     "first_sentence": "le emozioni fisiche sono molto diverse da persona a persona — e il fatto che il tuo corpo rispondga con la pancia in gol",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": [
      "解释"
@@ -497,6 +511,7 @@
     "first_sentence": "quello che emerge da questi tre punteggi è un quadro che merita di essere guardato nel suo insieme, non in pezzi separat",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -530,6 +545,7 @@
     "first_sentence": "hai fatto tre letture rapide e due hanno una svista.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -562,6 +578,7 @@
      "volontariato"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -595,6 +612,7 @@
     "first_sentence": "fermati un attimo: stai mescolando due cose che non si dicono allo stesso modo, e la confusione che senti viene proprio ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -623,6 +641,7 @@
     "first_sentence": "guardo il quadro completo e vedo tre legami che attraversano cognitivo ed emotivo-motivazionale e che finora abbiamo toc",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -658,6 +677,7 @@
     "score_errors": [
      "attribuzione a cause controllabili 3/9 (vero 6)"
     ],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -688,6 +708,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non un complimento generico, ma un fatto specifico"
     ],
@@ -725,6 +746,7 @@
     "first_sentence": "stai facendo esattamente il movimento che il profilo chiede: guardare come interpreti invece di fidarti ciecamente dell'",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

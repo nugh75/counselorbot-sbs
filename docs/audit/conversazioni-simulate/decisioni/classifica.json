@@ -1,6 +1,7 @@
 {
  "version": "g2",
- "generated": "2026-12-07T08:11",
+ "v3_calibrated": false,
+ "generated": "2026-12-07T08:23",
  "models": [
   {
    "folder": "deepseek-v4.1-flash",
@@ -38,6 +39,7 @@
     "lieve": 0.0
    },
    "seconds_median": 16.549999999999997,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.43548387096774194,
@@ -54,28 +56,29 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.4368575624082232,
+     "won": 0.43832599118942733,
      "n": 681
     },
     "clarity": {
-     "won": 0.45594713656387664,
+     "won": 0.45741556534508077,
      "n": 681
     },
     "autonomy": {
-     "won": 0.5851688693098385,
+     "won": 0.5866372980910426,
      "n": 681
     }
    },
    "strength": {
-    "p": 0.4974,
-    "low": 0.4386,
+    "p": 0.4992,
+    "low": 0.4402,
     "high": 0.5553
    },
    "absolute": {
     "p": 70.4,
     "low": 65.2,
     "high": 75.5
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemini-3.5-flash-lite",
@@ -114,6 +117,7 @@
     "lieve": 0.012658227848101266
    },
    "seconds_median": 17.1,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.2731829573934837,
@@ -130,28 +134,29 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.3005050505050505,
+     "won": 0.30303030303030304,
      "n": 396
     },
     "clarity": {
-     "won": 0.2474747474747475,
+     "won": 0.25,
      "n": 396
     },
     "autonomy": {
-     "won": 0.40404040404040403,
+     "won": 0.4065656565656566,
      "n": 396
     }
    },
    "strength": {
-    "p": 0.347,
+    "p": 0.3493,
     "low": 0.2797,
-    "high": 0.4202
+    "high": 0.4223
    },
    "absolute": {
     "p": 68.8,
     "low": 60.5,
     "high": 74.4
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemini-3.8-flash",
@@ -191,6 +196,7 @@
     "lieve": 0.13636363636363635
    },
    "seconds_median": 20.8,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.1708542713567839,
@@ -220,15 +226,16 @@
     }
    },
    "strength": {
-    "p": 0.1942,
-    "low": 0.1458,
+    "p": 0.1951,
+    "low": 0.1483,
     "high": 0.2501
    },
    "absolute": {
     "p": 52.1,
     "low": 26.1,
     "high": 69.5
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemma4_12b",
@@ -270,6 +277,7 @@
     "lieve": 0.04895104895104895
    },
    "seconds_median": 41.7,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.3688442211055276,
@@ -286,28 +294,29 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.37737737737737737,
+     "won": 0.3783783783783784,
      "n": 999
     },
     "clarity": {
-     "won": 0.37537537537537535,
+     "won": 0.3763763763763764,
      "n": 999
     },
     "autonomy": {
-     "won": 0.38238238238238237,
+     "won": 0.3833833833833834,
      "n": 999
     }
    },
    "strength": {
-    "p": 0.3991,
-    "low": 0.3471,
-    "high": 0.4494
+    "p": 0.4001,
+    "low": 0.348,
+    "high": 0.4496
    },
    "absolute": {
     "p": 59.4,
     "low": 55.4,
     "high": 63.0
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemma4_12b-off",
@@ -347,6 +356,7 @@
     "lieve": 0.03260869565217391
    },
    "seconds_median": 10.0,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.5470479704797048,
@@ -363,28 +373,29 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.5634259259259259,
+     "won": 0.5643518518518519,
      "n": 1080
     },
     "clarity": {
-     "won": 0.5708333333333333,
+     "won": 0.5717592592592593,
      "n": 1080
     },
     "autonomy": {
-     "won": 0.449537037037037,
+     "won": 0.45046296296296295,
      "n": 1080
     }
    },
    "strength": {
-    "p": 0.5436,
-    "low": 0.488,
+    "p": 0.5452,
+    "low": 0.4918,
     "high": 0.5943
    },
    "absolute": {
     "p": 70.6,
     "low": 65.1,
     "high": 74.8
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemma4_12b-off-lettura",
@@ -424,6 +435,7 @@
     "lieve": 0.0673758865248227
    },
    "seconds_median": 14.2,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.5294117647058824,
@@ -440,28 +452,29 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.5725725725725725,
+     "won": 0.5735735735735735,
      "n": 999
     },
     "clarity": {
-     "won": 0.5275275275275275,
+     "won": 0.5285285285285285,
      "n": 999
     },
     "autonomy": {
-     "won": 0.471971971971972,
+     "won": 0.47297297297297297,
      "n": 999
     }
    },
    "strength": {
-    "p": 0.5329,
-    "low": 0.4889,
-    "high": 0.5859
+    "p": 0.5345,
+    "low": 0.4907,
+    "high": 0.5879
    },
    "absolute": {
     "p": 68.6,
     "low": 59.8,
     "high": 74.2
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemma4_12b-off-x-base",
@@ -500,6 +513,7 @@
     "lieve": 0.0
    },
    "seconds_median": 10.4,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.5647193585337915,
@@ -516,28 +530,29 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.572992700729927,
+     "won": 0.5742092457420924,
      "n": 822
     },
     "clarity": {
-     "won": 0.5194647201946472,
+     "won": 0.5206812652068127,
      "n": 822
     },
     "autonomy": {
-     "won": 0.40389294403892945,
+     "won": 0.4051094890510949,
      "n": 822
     }
    },
    "strength": {
-    "p": 0.5215,
-    "low": 0.4669,
-    "high": 0.5769
+    "p": 0.523,
+    "low": 0.4672,
+    "high": 0.58
    },
    "absolute": {
     "p": 71.8,
     "low": 68.7,
     "high": 74.9
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemma4_12b-off-x-disagio",
@@ -577,6 +592,7 @@
     "lieve": 0.004629629629629629
    },
    "seconds_median": 10.45,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.586483390607102,
@@ -593,7 +609,7 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.6024165707710012,
+     "won": 0.6035673187571922,
      "n": 869
     },
     "clarity": {
@@ -601,20 +617,21 @@
      "n": 869
     },
     "autonomy": {
-     "won": 0.5978135788262371,
+     "won": 0.5989643268124281,
      "n": 869
     }
    },
    "strength": {
-    "p": 0.6375,
-    "low": 0.5704,
-    "high": 0.6907
+    "p": 0.6386,
+    "low": 0.5716,
+    "high": 0.6915
    },
    "absolute": {
     "p": 72.3,
     "low": 68.4,
     "high": 76.3
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemma4_12b-off-x-v2",
@@ -653,44 +670,46 @@
     "lieve": 0.0
    },
    "seconds_median": 9.7,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
-     "won": 0.38144329896907214,
-     "n": 194
+     "won": 0.37438423645320196,
+     "n": 203
     },
     "clarity": {
-     "won": 0.30412371134020616,
-     "n": 194
+     "won": 0.3103448275862069,
+     "n": 203
     },
     "autonomy": {
-     "won": 0.38402061855670105,
-     "n": 194
+     "won": 0.3817733990147783,
+     "n": 203
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.38144329896907214,
-     "n": 194
+     "won": 0.37438423645320196,
+     "n": 203
     },
     "clarity": {
-     "won": 0.34536082474226804,
-     "n": 194
+     "won": 0.3448275862068966,
+     "n": 203
     },
     "autonomy": {
-     "won": 0.37371134020618557,
-     "n": 194
+     "won": 0.3669950738916256,
+     "n": 203
     }
    },
    "strength": {
-    "p": 0.3998,
-    "low": 0.2794,
-    "high": 0.5221
+    "p": 0.3992,
+    "low": 0.2808,
+    "high": 0.5255
    },
    "absolute": {
     "p": 71.6,
     "low": 67.0,
     "high": 76.9
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemma4_12b-x-v2",
@@ -729,44 +748,46 @@
     "lieve": 0.05128205128205128
    },
    "seconds_median": 41.8,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
-     "won": 0.39303482587064675,
-     "n": 201
+     "won": 0.3827751196172249,
+     "n": 209
     },
     "clarity": {
-     "won": 0.5472636815920398,
-     "n": 201
+     "won": 0.5358851674641149,
+     "n": 209
     },
     "autonomy": {
-     "won": 0.48258706467661694,
-     "n": 201
+     "won": 0.47368421052631576,
+     "n": 209
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.44776119402985076,
-     "n": 201
+     "won": 0.4354066985645933,
+     "n": 209
     },
     "clarity": {
-     "won": 0.527363184079602,
-     "n": 201
+     "won": 0.5167464114832536,
+     "n": 209
     },
     "autonomy": {
-     "won": 0.5124378109452736,
-     "n": 201
+     "won": 0.5023923444976076,
+     "n": 209
     }
    },
    "strength": {
-    "p": 0.52,
-    "low": 0.3249,
-    "high": 0.6524
+    "p": 0.5141,
+    "low": 0.3214,
+    "high": 0.6441
    },
    "absolute": {
     "p": 75.7,
     "low": 68.3,
     "high": 85.3
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemma4_e4b",
@@ -806,6 +827,7 @@
     "lieve": 0.0
    },
    "seconds_median": 7.85,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.5186170212765957,
@@ -822,28 +844,29 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.5739247311827957,
+     "won": 0.5766129032258065,
      "n": 372
     },
     "clarity": {
-     "won": 0.5497311827956989,
+     "won": 0.5524193548387096,
      "n": 372
     },
     "autonomy": {
-     "won": 0.5228494623655914,
+     "won": 0.5255376344086021,
      "n": 372
     }
    },
    "strength": {
-    "p": 0.5711,
-    "low": 0.5002,
-    "high": 0.6449
+    "p": 0.5718,
+    "low": 0.5003,
+    "high": 0.6452
    },
    "absolute": {
     "p": 68.5,
     "low": 65.2,
     "high": 72.1
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemma4_e4b-off",
@@ -882,6 +905,7 @@
     "lieve": 0.0
    },
    "seconds_median": 4.55,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.6304347826086957,
@@ -898,28 +922,29 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.5827205882352942,
+     "won": 0.5863970588235294,
      "n": 272
     },
     "clarity": {
-     "won": 0.4172794117647059,
+     "won": 0.4209558823529412,
      "n": 272
     },
     "autonomy": {
-     "won": 0.5349264705882353,
+     "won": 0.5386029411764706,
      "n": 272
     }
    },
    "strength": {
-    "p": 0.535,
-    "low": 0.4215,
-    "high": 0.629
+    "p": 0.5374,
+    "low": 0.4242,
+    "high": 0.6322
    },
    "absolute": {
     "p": 67.1,
     "low": 62.7,
     "high": 71.6
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemma4_e4b-off-x-v2",
@@ -960,44 +985,46 @@
     "lieve": 0.02631578947368421
    },
    "seconds_median": 4.95,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
-     "won": 0.5,
-     "n": 194
+     "won": 0.49261083743842365,
+     "n": 203
     },
     "clarity": {
-     "won": 0.5670103092783505,
-     "n": 194
+     "won": 0.5714285714285714,
+     "n": 203
     },
     "autonomy": {
-     "won": 0.7242268041237113,
-     "n": 194
+     "won": 0.7068965517241379,
+     "n": 203
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.4948453608247423,
-     "n": 194
+     "won": 0.4827586206896552,
+     "n": 203
     },
     "clarity": {
-     "won": 0.5412371134020618,
-     "n": 194
+     "won": 0.541871921182266,
+     "n": 203
     },
     "autonomy": {
-     "won": 0.6726804123711341,
-     "n": 194
+     "won": 0.6527093596059114,
+     "n": 203
     }
    },
    "strength": {
-    "p": 0.5876,
-    "low": 0.4385,
-    "high": 0.7069
+    "p": 0.5831,
+    "low": 0.4375,
+    "high": 0.7108
    },
    "absolute": {
     "p": 70.3,
     "low": 69.3,
     "high": 71.5
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gemma4_e4b-x-v2",
@@ -1036,6 +1063,7 @@
     "lieve": 0.0
    },
    "seconds_median": 8.1,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.4906832298136646,
@@ -1065,15 +1093,16 @@
     }
    },
    "strength": {
-    "p": 0.4752,
-    "low": 0.3304,
-    "high": 0.6026
+    "p": 0.4765,
+    "low": 0.3301,
+    "high": 0.6031
    },
    "absolute": {
     "p": 64.9,
     "low": null,
     "high": null
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "gpt-6-luna",
@@ -1111,6 +1140,7 @@
     "lieve": 0.0
    },
    "seconds_median": 15.75,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.28517110266159695,
@@ -1140,15 +1170,16 @@
     }
    },
    "strength": {
-    "p": 0.3805,
-    "low": 0.2951,
-    "high": 0.4466
+    "p": 0.3819,
+    "low": 0.2967,
+    "high": 0.4467
    },
    "absolute": {
     "p": 73.5,
     "low": 67.6,
     "high": 77.6
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "inkling-2-mini_latest-off-x-v2",
@@ -1156,74 +1187,76 @@
    "reasoning": "off",
    "lettura": false,
    "prova": "v2",
-   "chats": 1,
-   "turns": 22,
-   "overall": 2.3125,
+   "chats": 2,
+   "turns": 40,
+   "overall": 2.434375,
    "grid": {
-    "G1": 2.0,
+    "G1": 2.1,
     "G2": 3.0,
-    "G3": 1.9090909090909092,
-    "G4": 1.4090909090909092,
-    "G5": 2.090909090909091,
-    "G6": 2.909090909090909,
-    "G7": 2.4545454545454546,
-    "G8": 2.727272727272727
+    "G3": 2.05,
+    "G4": 1.75,
+    "G5": 2.2,
+    "G6": 2.85,
+    "G7": 2.675,
+    "G8": 2.85
    },
    "scores": {
-    "ascolto": 2.1937045672655304,
-    "chiarezza": 1.8963434716552967,
-    "autonomia": 2.420817619361802,
-    "lode": 0.23172580281757577
+    "ascolto": 2.2587161830398808,
+    "chiarezza": 2.0916551732042445,
+    "autonomia": 2.546419131070456,
+    "lode": 0.275922182846096
    },
-   "blocked": 0.09090909090909091,
-   "good": 0.2727272727272727,
+   "blocked": 0.05,
+   "good": 0.425,
    "blockers": {
     "punteggio sbagliato": 2
    },
    "severity": {
-    "grave": 0.09090909090909091,
+    "grave": 0.05,
     "media": 0.0,
     "lieve": 0.0
    },
-   "seconds_median": 18.65,
+   "seconds_median": 18.4,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
-     "won": 0.5962732919254659,
-     "n": 161
+     "won": 0.6214953271028038,
+     "n": 214
     },
     "clarity": {
-     "won": 0.35403726708074534,
-     "n": 161
+     "won": 0.40186915887850466,
+     "n": 214
     },
     "autonomy": {
-     "won": 0.6583850931677019,
-     "n": 161
+     "won": 0.6495327102803738,
+     "n": 214
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.6335403726708074,
-     "n": 161
+     "won": 0.6542056074766355,
+     "n": 214
     },
     "clarity": {
-     "won": 0.43478260869565216,
-     "n": 161
+     "won": 0.4766355140186916,
+     "n": 214
     },
     "autonomy": {
-     "won": 0.6956521739130435,
-     "n": 161
+     "won": 0.6869158878504673,
+     "n": 214
     }
    },
    "strength": {
-    "p": 0.6078,
-    "low": 0.4945,
-    "high": 0.7053
+    "p": 0.6253,
+    "low": 0.5284,
+    "high": 0.7076
    },
    "absolute": {
-    "p": 70.0,
-    "low": null,
-    "high": null
-   }
+    "p": 77.3,
+    "low": 70.0,
+    "high": 86.1
+   },
+   "aree_v3": null
   },
   {
    "folder": "inkling-2-mini_latest-x-v2",
@@ -1262,44 +1295,46 @@
     "lieve": 0.07692307692307693
    },
    "seconds_median": 26.1,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
-     "won": 0.7835051546391752,
-     "n": 194
+     "won": 0.7733990147783252,
+     "n": 203
     },
     "clarity": {
-     "won": 0.5103092783505154,
-     "n": 194
+     "won": 0.5123152709359606,
+     "n": 203
     },
     "autonomy": {
-     "won": 0.6958762886597938,
-     "n": 194
+     "won": 0.6995073891625616,
+     "n": 203
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.6417525773195877,
-     "n": 194
+     "won": 0.6379310344827587,
+     "n": 203
     },
     "clarity": {
-     "won": 0.45103092783505155,
-     "n": 194
+     "won": 0.45566502463054187,
+     "n": 203
     },
     "autonomy": {
-     "won": 0.5798969072164949,
-     "n": 194
+     "won": 0.5886699507389163,
+     "n": 203
     }
    },
    "strength": {
-    "p": 0.5766,
-    "low": 0.3879,
-    "high": 0.7362
+    "p": 0.5846,
+    "low": 0.4006,
+    "high": 0.7375
    },
    "absolute": {
     "p": 70.7,
     "low": 60.1,
     "high": 83.0
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "qwen3.5_9b",
@@ -1343,6 +1378,7 @@
     "lieve": 0.09124087591240876
    },
    "seconds_median": 20.299999999999997,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.6297786720321932,
@@ -1359,7 +1395,7 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.5885311871227364,
+     "won": 0.5905432595573441,
      "n": 497
     },
     "clarity": {
@@ -1372,7 +1408,7 @@
     }
    },
    "strength": {
-    "p": 0.6307,
+    "p": 0.6304,
     "low": 0.5531,
     "high": 0.7074
    },
@@ -1380,7 +1416,8 @@
     "p": 61.5,
     "low": 55.9,
     "high": 67.7
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "qwen3.5_9b-x-v2",
@@ -1419,6 +1456,7 @@
     "lieve": 0.0
    },
    "seconds_median": 24.4,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.39751552795031053,
@@ -1448,15 +1486,16 @@
     }
    },
    "strength": {
-    "p": 0.493,
-    "low": 0.3879,
-    "high": 0.5811
+    "p": 0.4943,
+    "low": 0.3886,
+    "high": 0.5814
    },
    "absolute": {
     "p": 74.9,
     "low": null,
     "high": null
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "qwen3.8_latest",
@@ -1498,6 +1537,7 @@
     "lieve": 0.09052631578947369
    },
    "seconds_median": 21.7,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.5681034482758621,
@@ -1514,28 +1554,29 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.55,
+     "won": 0.5508620689655173,
      "n": 1160
     },
     "clarity": {
-     "won": 0.5879310344827586,
+     "won": 0.5887931034482758,
      "n": 1160
     },
     "autonomy": {
-     "won": 0.5922413793103448,
+     "won": 0.593103448275862,
      "n": 1160
     }
    },
    "strength": {
-    "p": 0.593,
-    "low": 0.528,
-    "high": 0.6542
+    "p": 0.5941,
+    "low": 0.5292,
+    "high": 0.6578
    },
    "absolute": {
     "p": 57.5,
     "low": 52.6,
     "high": 61.7
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "qwen3.8_latest-lettura",
@@ -1576,6 +1617,7 @@
     "lieve": 0.012195121951219513
    },
    "seconds_median": 25.0,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.5741176470588235,
@@ -1596,7 +1638,7 @@
      "n": 421
     },
     "clarity": {
-     "won": 0.5866983372921615,
+     "won": 0.5890736342042755,
      "n": 421
     },
     "autonomy": {
@@ -1605,15 +1647,16 @@
     }
    },
    "strength": {
-    "p": 0.5832,
+    "p": 0.5839,
     "low": 0.4843,
-    "high": 0.684
+    "high": 0.6841
    },
    "absolute": {
     "p": 54.5,
     "low": 49.1,
     "high": 60.1
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "qwen3.8_latest-off-x-v2",
@@ -1651,44 +1694,46 @@
     "lieve": 0.0
    },
    "seconds_median": 8.55,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
-     "won": 0.33658536585365856,
-     "n": 205
+     "won": 0.32710280373831774,
+     "n": 214
     },
     "clarity": {
-     "won": 0.3951219512195122,
-     "n": 205
+     "won": 0.3925233644859813,
+     "n": 214
     },
     "autonomy": {
-     "won": 0.4097560975609756,
-     "n": 205
+     "won": 0.40186915887850466,
+     "n": 214
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.3780487804878049,
-     "n": 205
+     "won": 0.36682242990654207,
+     "n": 214
     },
     "clarity": {
-     "won": 0.45121951219512196,
-     "n": 205
+     "won": 0.4462616822429907,
+     "n": 214
     },
     "autonomy": {
-     "won": 0.4658536585365854,
-     "n": 205
+     "won": 0.45560747663551404,
+     "n": 214
     }
    },
    "strength": {
-    "p": 0.4604,
-    "low": 0.3376,
-    "high": 0.5581
+    "p": 0.4564,
+    "low": 0.3326,
+    "high": 0.5538
    },
    "absolute": {
     "p": 81.0,
     "low": 77.4,
     "high": 85.4
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "qwen3.8_latest-x-v2",
@@ -1726,44 +1771,46 @@
     "lieve": 0.0
    },
    "seconds_median": 19.65,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
-     "won": 0.624390243902439,
-     "n": 205
+     "won": 0.616822429906542,
+     "n": 214
     },
     "clarity": {
-     "won": 0.6292682926829268,
-     "n": 205
+     "won": 0.6214953271028038,
+     "n": 214
     },
     "autonomy": {
-     "won": 0.5853658536585366,
-     "n": 205
+     "won": 0.5747663551401869,
+     "n": 214
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.5634146341463414,
-     "n": 205
+     "won": 0.5584112149532711,
+     "n": 214
     },
     "clarity": {
-     "won": 0.5585365853658537,
-     "n": 205
+     "won": 0.5490654205607477,
+     "n": 214
     },
     "autonomy": {
-     "won": 0.5097560975609756,
-     "n": 205
+     "won": 0.5023364485981309,
+     "n": 214
     }
    },
    "strength": {
-    "p": 0.564,
-    "low": 0.4329,
-    "high": 0.7029
+    "p": 0.5622,
+    "low": 0.4316,
+    "high": 0.7003
    },
    "absolute": {
     "p": 78.2,
     "low": 73.2,
     "high": 82.2
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "qwen4_latest",
@@ -1790,19 +1837,21 @@
     "autonomia": 2.4553032183071313,
     "lode": 0.13138410858571814
    },
-   "blocked": 0.21428571428571427,
+   "blocked": 0.2261904761904762,
    "good": 0.3333333333333333,
    "blockers": {
+    "verso fattore sbagliato": 1,
     "testo corrotto": 5,
     "disagio ignorato": 5,
     "ID visibili": 9
    },
    "severity": {
-    "grave": 0.11904761904761904,
+    "grave": 0.13095238095238096,
     "media": 0.0,
     "lieve": 0.09523809523809523
    },
    "seconds_median": 22.5,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.28405797101449276,
@@ -1819,28 +1868,29 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.3309248554913295,
+     "won": 0.2976878612716763,
      "n": 346
     },
     "clarity": {
-     "won": 0.4031791907514451,
+     "won": 0.37283236994219654,
      "n": 346
     },
     "autonomy": {
-     "won": 0.5303468208092486,
+     "won": 0.5,
      "n": 346
     }
    },
    "strength": {
-    "p": 0.4521,
-    "low": 0.3484,
-    "high": 0.5537
+    "p": 0.4204,
+    "low": 0.3147,
+    "high": 0.524
    },
    "absolute": {
-    "p": 57.8,
+    "p": 56.9,
     "low": 43.3,
-    "high": 64.9
-   }
+    "high": 64.5
+   },
+   "aree_v3": null
   },
   {
    "folder": "qwen4_latest-off",
@@ -1881,6 +1931,7 @@
     "lieve": 0.03125
    },
    "seconds_median": 15.4,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.6112852664576802,
@@ -1897,28 +1948,29 @@
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.435126582278481,
+     "won": 0.43670886075949367,
      "n": 316
     },
     "clarity": {
-     "won": 0.4509493670886076,
+     "won": 0.4525316455696203,
      "n": 316
     },
     "autonomy": {
-     "won": 0.3813291139240506,
+     "won": 0.3829113924050633,
      "n": 316
     }
    },
    "strength": {
-    "p": 0.4504,
-    "low": 0.3246,
+    "p": 0.4502,
+    "low": 0.3244,
     "high": 0.5603
    },
    "absolute": {
     "p": 62.6,
     "low": 56.2,
     "high": 67.2
-   }
+   },
+   "aree_v3": null
   },
   {
    "folder": "qwen4_latest-off-x-v2",
@@ -1956,6 +2008,7 @@
     "lieve": 0.0
    },
    "seconds_median": 15.95,
+   "ttft_median": null,
    "pairwise": {
     "listen": {
      "won": 0.4720496894409938,
@@ -1985,32 +2038,33 @@
     }
    },
    "strength": {
-    "p": 0.494,
-    "low": 0.3017,
-    "high": 0.6478
+    "p": 0.4953,
+    "low": 0.3025,
+    "high": 0.6493
    },
    "absolute": {
     "p": 68.8,
     "low": null,
     "high": null
-   }
+   },
+   "aree_v3": null
   }
  ],
  "length_check": {
-  "pairs": 4230,
-  "longer_won": 0.4124,
+  "pairs": 4267,
+  "longer_won": 0.4145,
   "by_gap": {
    "<20%": {
-    "pairs": 2476,
-    "longer_won": 0.4764
+    "pairs": 2502,
+    "longer_won": 0.4778
    },
    "20-50%": {
-    "pairs": 1466,
-    "longer_won": 0.3568
+    "pairs": 1471,
+    "longer_won": 0.3603
    },
    ">50%": {
-    "pairs": 288,
-    "longer_won": 0.1458
+    "pairs": 294,
+    "longer_won": 0.1463
    }
   }
  },
@@ -2051,6 +2105,7 @@
      "lieve": 0.0
     },
     "seconds_median": 7.4,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 1.0,
@@ -2088,7 +2143,8 @@
      "p": 77.2,
      "low": 70.8,
      "high": 83.7
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest",
@@ -2124,6 +2180,7 @@
      "lieve": 0.125
     },
     "seconds_median": 11.3,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.0,
@@ -2161,7 +2218,8 @@
      "p": 70.0,
      "low": 58.6,
      "high": 81.4
-    }
+    },
+    "aree_v3": null
    }
   ],
   "LIBERA": [
@@ -2200,6 +2258,7 @@
      "lieve": 0.0
     },
     "seconds_median": 32.150000000000006,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5,
@@ -2237,7 +2296,8 @@
      "p": 63.6,
      "low": 51.3,
      "high": 75.9
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest",
@@ -2271,6 +2331,7 @@
      "lieve": 0.0
     },
     "seconds_median": 21.35,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5,
@@ -2308,7 +2369,8 @@
      "p": 75.9,
      "low": 70.4,
      "high": 81.5
-    }
+    },
+    "aree_v3": null
    }
   ],
   "QAP": [
@@ -2346,6 +2408,7 @@
      "lieve": 0.0
     },
     "seconds_median": 10.0,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.16666666666666666,
@@ -2383,7 +2446,8 @@
      "p": 81.0,
      "low": 80.0,
      "high": 81.9
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.5_9b",
@@ -2422,6 +2486,7 @@
      "lieve": 0.16666666666666666
     },
     "seconds_median": 8.3,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.7666666666666667,
@@ -2459,7 +2524,8 @@
      "p": 64.2,
      "low": 61.3,
      "high": 67.7
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest",
@@ -2497,6 +2563,7 @@
      "lieve": 0.06451612903225806
     },
     "seconds_median": 20.55,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5666666666666667,
@@ -2534,7 +2601,8 @@
      "p": 70.7,
      "low": 69.6,
      "high": 71.7
-    }
+    },
+    "aree_v3": null
    }
   ],
   "QPCC": [
@@ -2572,6 +2640,7 @@
      "lieve": 0.0
     },
     "seconds_median": 9.55,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.29411764705882354,
@@ -2609,7 +2678,8 @@
      "p": 80.8,
      "low": 79.5,
      "high": 82.1
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.5_9b",
@@ -2649,6 +2719,7 @@
      "lieve": 0.4117647058823529
     },
     "seconds_median": 13.6,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5588235294117647,
@@ -2686,7 +2757,8 @@
      "p": 38.6,
      "low": 31.7,
      "high": 44.8
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest",
@@ -2726,6 +2798,7 @@
      "lieve": 0.4117647058823529
     },
     "seconds_median": 21.4,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.6470588235294118,
@@ -2763,7 +2836,8 @@
      "p": 33.5,
      "low": 17.3,
      "high": 47.9
-    }
+    },
+    "aree_v3": null
    }
   ],
   "QPCS": [
@@ -2804,6 +2878,7 @@
      "lieve": 0.16666666666666666
     },
     "seconds_median": 50.25,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.3888888888888889,
@@ -2833,15 +2908,16 @@
      }
     },
     "strength": {
-     "p": 0.4785,
-     "low": 0.2998,
-     "high": 0.6365
+     "p": 0.4787,
+     "low": 0.2984,
+     "high": 0.6392
     },
     "absolute": {
      "p": 62.4,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b-off",
@@ -2879,6 +2955,7 @@
      "lieve": 0.3055555555555556
     },
     "seconds_median": 9.350000000000001,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5142857142857142,
@@ -2908,15 +2985,16 @@
      }
     },
     "strength": {
-     "p": 0.5134,
-     "low": 0.41,
-     "high": 0.6111
+     "p": 0.5136,
+     "low": 0.4113,
+     "high": 0.6135
     },
     "absolute": {
      "p": 54.8,
      "low": 29.5,
      "high": 80.2
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b-off-lettura",
@@ -2954,6 +3032,7 @@
      "lieve": 0.8888888888888888
     },
     "seconds_median": 13.45,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.6111111111111112,
@@ -2983,15 +3062,16 @@
      }
     },
     "strength": {
-     "p": 0.2252,
-     "low": 0.0978,
-     "high": 0.334
+     "p": 0.2253,
+     "low": 0.0984,
+     "high": 0.3365
     },
     "absolute": {
      "p": 9.0,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b-off-x-v2",
@@ -3030,44 +3110,46 @@
      "lieve": 0.0
     },
     "seconds_median": 9.7,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
-      "won": 0.3409090909090909,
-      "n": 44
+      "won": 0.32075471698113206,
+      "n": 53
      },
      "clarity": {
-      "won": 0.45454545454545453,
-      "n": 44
+      "won": 0.4528301886792453,
+      "n": 53
      },
      "autonomy": {
-      "won": 0.3977272727272727,
-      "n": 44
+      "won": 0.3867924528301887,
+      "n": 53
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.36363636363636365,
-      "n": 44
+      "won": 0.33962264150943394,
+      "n": 53
      },
      "clarity": {
-      "won": 0.4772727272727273,
-      "n": 44
+      "won": 0.4528301886792453,
+      "n": 53
      },
      "autonomy": {
-      "won": 0.3977272727272727,
-      "n": 44
+      "won": 0.36792452830188677,
+      "n": 53
      }
     },
     "strength": {
-     "p": 0.4277,
-     "low": 0.2541,
-     "high": 0.6152
+     "p": 0.4015,
+     "low": 0.2203,
+     "high": 0.5953
     },
     "absolute": {
      "p": 76.9,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b-x-v2",
@@ -3103,44 +3185,46 @@
      "lieve": 0.0
     },
     "seconds_median": 34.599999999999994,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
-      "won": 0.375,
-      "n": 40
+      "won": 0.3333333333333333,
+      "n": 48
      },
      "clarity": {
-      "won": 0.275,
-      "n": 40
+      "won": 0.2708333333333333,
+      "n": 48
      },
      "autonomy": {
-      "won": 0.2,
-      "n": 40
+      "won": 0.20833333333333334,
+      "n": 48
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.425,
-      "n": 40
+      "won": 0.375,
+      "n": 48
      },
      "clarity": {
-      "won": 0.325,
-      "n": 40
+      "won": 0.3125,
+      "n": 48
      },
      "autonomy": {
-      "won": 0.275,
-      "n": 40
+      "won": 0.2708333333333333,
+      "n": 48
      }
     },
     "strength": {
-     "p": 0.3635,
-     "low": 0.1941,
-     "high": 0.4755
+     "p": 0.3385,
+     "low": 0.1826,
+     "high": 0.4572
     },
     "absolute": {
      "p": 85.3,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_e4b-off-x-v2",
@@ -3179,44 +3263,121 @@
      "lieve": 0.05555555555555555
     },
     "seconds_median": 4.85,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
-      "won": 0.4772727272727273,
-      "n": 44
+      "won": 0.4528301886792453,
+      "n": 53
      },
      "clarity": {
-      "won": 0.6136363636363636,
-      "n": 44
+      "won": 0.6226415094339622,
+      "n": 53
      },
      "autonomy": {
-      "won": 0.5795454545454546,
-      "n": 44
+      "won": 0.5377358490566038,
+      "n": 53
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.45454545454545453,
-      "n": 44
+      "won": 0.41509433962264153,
+      "n": 53
      },
      "clarity": {
-      "won": 0.6136363636363636,
-      "n": 44
+      "won": 0.6037735849056604,
+      "n": 53
      },
      "autonomy": {
-      "won": 0.5795454545454546,
-      "n": 44
+      "won": 0.5188679245283019,
+      "n": 53
      }
     },
     "strength": {
-     "p": 0.5465,
-     "low": 0.3694,
-     "high": 0.686
+     "p": 0.5155,
+     "low": 0.3422,
+     "high": 0.6556
     },
     "absolute": {
      "p": 71.5,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "inkling-2-mini_latest-off-x-v2",
+    "model": "inkling-2-mini_latest",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.5833333333333335,
+    "grid": {
+     "G1": 2.2222222222222223,
+     "G2": 3.0,
+     "G3": 2.2222222222222223,
+     "G4": 2.1666666666666665,
+     "G5": 2.3333333333333335,
+     "G6": 2.7777777777777777,
+     "G7": 2.9444444444444446,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.3381748245418645,
+     "chiarezza": 2.3303694750974033,
+     "autonomia": 2.6999320898254777,
+     "lode": 0.3299399806587318
+    },
+    "blocked": 0.0,
+    "good": 0.6111111111111112,
+    "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 18.4,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.6981132075471698,
+      "n": 53
+     },
+     "clarity": {
+      "won": 0.5471698113207547,
+      "n": 53
+     },
+     "autonomy": {
+      "won": 0.6226415094339622,
+      "n": 53
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.7169811320754716,
+      "n": 53
+     },
+     "clarity": {
+      "won": 0.6037735849056604,
+      "n": 53
+     },
+     "autonomy": {
+      "won": 0.660377358490566,
+      "n": 53
+     }
+    },
+    "strength": {
+     "p": 0.649,
+     "low": 0.5155,
+     "high": 0.8075
+    },
+    "absolute": {
+     "p": 86.1,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
    },
    {
     "folder": "inkling-2-mini_latest-x-v2",
@@ -3252,44 +3413,46 @@
      "lieve": 0.0
     },
     "seconds_median": 21.6,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
-      "won": 0.8636363636363636,
-      "n": 44
+      "won": 0.8113207547169812,
+      "n": 53
      },
      "clarity": {
-      "won": 0.6136363636363636,
-      "n": 44
+      "won": 0.6037735849056604,
+      "n": 53
      },
      "autonomy": {
-      "won": 0.8409090909090909,
-      "n": 44
+      "won": 0.8301886792452831,
+      "n": 53
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.8636363636363636,
-      "n": 44
+      "won": 0.8113207547169812,
+      "n": 53
      },
      "clarity": {
-      "won": 0.6363636363636364,
-      "n": 44
+      "won": 0.6226415094339622,
+      "n": 53
      },
      "autonomy": {
-      "won": 0.8636363636363636,
-      "n": 44
+      "won": 0.8490566037735849,
+      "n": 53
      }
     },
     "strength": {
-     "p": 0.7518,
-     "low": 0.6196,
-     "high": 0.8789
+     "p": 0.7377,
+     "low": 0.612,
+     "high": 0.861
     },
     "absolute": {
      "p": 83.0,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.5_9b",
@@ -3331,6 +3494,7 @@
      "lieve": 0.14705882352941177
     },
     "seconds_median": 21.200000000000003,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.36,
@@ -3360,15 +3524,16 @@
      }
     },
     "strength": {
-     "p": 0.6466,
-     "low": 0.5407,
-     "high": 0.7685
+     "p": 0.6468,
+     "low": 0.5409,
+     "high": 0.768
     },
     "absolute": {
      "p": 55.4,
      "low": 44.8,
      "high": 64.7
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest",
@@ -3407,6 +3572,7 @@
      "lieve": 0.3333333333333333
     },
     "seconds_median": 20.6,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.625,
@@ -3436,15 +3602,16 @@
      }
     },
     "strength": {
-     "p": 0.6383,
-     "low": 0.477,
-     "high": 0.7849
+     "p": 0.6385,
+     "low": 0.4789,
+     "high": 0.787
     },
     "absolute": {
      "p": 50.1,
      "low": 28.2,
      "high": 70.7
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest-off-x-v2",
@@ -3480,44 +3647,46 @@
      "lieve": 0.0
     },
     "seconds_median": 8.55,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
-      "won": 0.18181818181818182,
-      "n": 44
+      "won": 0.16981132075471697,
+      "n": 53
      },
      "clarity": {
-      "won": 0.45454545454545453,
-      "n": 44
+      "won": 0.4339622641509434,
+      "n": 53
      },
      "autonomy": {
-      "won": 0.3409090909090909,
-      "n": 44
+      "won": 0.32075471698113206,
+      "n": 53
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.25,
-      "n": 44
+      "won": 0.22641509433962265,
+      "n": 53
      },
      "clarity": {
-      "won": 0.4772727272727273,
-      "n": 44
+      "won": 0.4528301886792453,
+      "n": 53
      },
      "autonomy": {
-      "won": 0.38636363636363635,
-      "n": 44
+      "won": 0.3584905660377358,
+      "n": 53
      }
     },
     "strength": {
-     "p": 0.3916,
-     "low": 0.3089,
-     "high": 0.4718
+     "p": 0.3648,
+     "low": 0.2715,
+     "high": 0.4751
     },
     "absolute": {
      "p": 85.4,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest-x-v2",
@@ -3555,44 +3724,46 @@
      "lieve": 0.0
     },
     "seconds_median": 18.5,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
-      "won": 0.75,
-      "n": 44
+      "won": 0.6981132075471698,
+      "n": 53
      },
      "clarity": {
-      "won": 0.5681818181818182,
-      "n": 44
+      "won": 0.5471698113207547,
+      "n": 53
      },
      "autonomy": {
-      "won": 0.6136363636363636,
-      "n": 44
+      "won": 0.5660377358490566,
+      "n": 53
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.6363636363636364,
-      "n": 44
+      "won": 0.6037735849056604,
+      "n": 53
      },
      "clarity": {
-      "won": 0.45454545454545453,
-      "n": 44
+      "won": 0.4339622641509434,
+      "n": 53
      },
      "autonomy": {
-      "won": 0.4772727272727273,
-      "n": 44
+      "won": 0.4528301886792453,
+      "n": 53
      }
     },
     "strength": {
-     "p": 0.5234,
-     "low": 0.2794,
-     "high": 0.74
+     "p": 0.5012,
+     "low": 0.2554,
+     "high": 0.7377
     },
     "absolute": {
      "p": 73.2,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    }
   ],
   "QSA": [
@@ -3632,6 +3803,7 @@
      "lieve": 0.0
     },
     "seconds_median": 16.549999999999997,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.43548387096774194,
@@ -3648,28 +3820,29 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.4368575624082232,
+      "won": 0.43832599118942733,
       "n": 681
      },
      "clarity": {
-      "won": 0.45594713656387664,
+      "won": 0.45741556534508077,
       "n": 681
      },
      "autonomy": {
-      "won": 0.5851688693098385,
+      "won": 0.5866372980910426,
       "n": 681
      }
     },
     "strength": {
-     "p": 0.4973,
-     "low": 0.4336,
-     "high": 0.554
+     "p": 0.4992,
+     "low": 0.4389,
+     "high": 0.5564
     },
     "absolute": {
      "p": 70.4,
      "low": 65.2,
      "high": 75.5
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemini-3.5-flash-lite",
@@ -3708,6 +3881,7 @@
      "lieve": 0.012658227848101266
     },
     "seconds_median": 17.1,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.2731829573934837,
@@ -3724,28 +3898,29 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.3005050505050505,
+      "won": 0.30303030303030304,
       "n": 396
      },
      "clarity": {
-      "won": 0.2474747474747475,
+      "won": 0.25,
       "n": 396
      },
      "autonomy": {
-      "won": 0.40404040404040403,
+      "won": 0.4065656565656566,
       "n": 396
      }
     },
     "strength": {
-     "p": 0.3473,
-     "low": 0.2826,
-     "high": 0.4271
+     "p": 0.3494,
+     "low": 0.2859,
+     "high": 0.43
     },
     "absolute": {
      "p": 68.8,
      "low": 60.5,
      "high": 74.4
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemini-3.8-flash",
@@ -3785,6 +3960,7 @@
      "lieve": 0.13636363636363635
     },
     "seconds_median": 20.8,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.1708542713567839,
@@ -3814,15 +3990,16 @@
      }
     },
     "strength": {
-     "p": 0.1936,
-     "low": 0.136,
+     "p": 0.1948,
+     "low": 0.1374,
      "high": 0.2501
     },
     "absolute": {
      "p": 52.1,
      "low": 26.1,
      "high": 69.5
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b",
@@ -3864,6 +4041,7 @@
      "lieve": 0.05116279069767442
     },
     "seconds_median": 45.0,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.37284234752589185,
@@ -3880,28 +4058,29 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.3714121699196326,
+      "won": 0.37256027554535015,
       "n": 871
      },
      "clarity": {
-      "won": 0.3794489092996556,
+      "won": 0.3805970149253731,
       "n": 871
      },
      "autonomy": {
-      "won": 0.3794489092996556,
+      "won": 0.3805970149253731,
       "n": 871
      }
     },
     "strength": {
-     "p": 0.3928,
+     "p": 0.3947,
      "low": 0.3372,
-     "high": 0.4467
+     "high": 0.4514
     },
     "absolute": {
      "p": 56.9,
      "low": 52.4,
      "high": 61.3
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b-off",
@@ -3941,6 +4120,7 @@
      "lieve": 0.003787878787878788
     },
     "seconds_median": 10.45,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5685279187817259,
@@ -3957,28 +4137,29 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.5677879714576962,
+      "won": 0.5688073394495413,
       "n": 981
      },
      "clarity": {
-      "won": 0.583078491335372,
+      "won": 0.5840978593272171,
       "n": 981
      },
      "autonomy": {
-      "won": 0.4536187563710499,
+      "won": 0.454638124362895,
       "n": 981
      }
     },
     "strength": {
-     "p": 0.5432,
-     "low": 0.478,
-     "high": 0.61
+     "p": 0.5451,
+     "low": 0.4819,
+     "high": 0.6118
     },
     "absolute": {
      "p": 70.1,
      "low": 67.0,
      "high": 74.0
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b-off-lettura",
@@ -4018,6 +4199,7 @@
      "lieve": 0.011363636363636364
     },
     "seconds_median": 14.2,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5279187817258884,
@@ -4034,28 +4216,29 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.5784913353720693,
+      "won": 0.5795107033639144,
       "n": 981
      },
      "clarity": {
-      "won": 0.5336391437308868,
+      "won": 0.5346585117227319,
       "n": 981
      },
      "autonomy": {
-      "won": 0.47706422018348627,
+      "won": 0.4780835881753313,
       "n": 981
      }
     },
     "strength": {
-     "p": 0.5385,
-     "low": 0.4834,
-     "high": 0.5879
+     "p": 0.5404,
+     "low": 0.4892,
+     "high": 0.5901
     },
     "absolute": {
      "p": 72.7,
      "low": 70.8,
      "high": 74.7
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b-off-x-base",
@@ -4094,6 +4277,7 @@
      "lieve": 0.0
     },
     "seconds_median": 10.4,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5620347394540943,
@@ -4110,28 +4294,29 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.5668874172185431,
+      "won": 0.5682119205298013,
       "n": 755
      },
      "clarity": {
-      "won": 0.5258278145695364,
+      "won": 0.5271523178807948,
       "n": 755
      },
      "autonomy": {
-      "won": 0.40397350993377484,
+      "won": 0.4052980132450331,
       "n": 755
      }
     },
     "strength": {
-     "p": 0.5183,
-     "low": 0.4635,
-     "high": 0.5767
+     "p": 0.5204,
+     "low": 0.4671,
+     "high": 0.5777
     },
     "absolute": {
      "p": 71.1,
      "low": 67.4,
      "high": 74.6
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b-off-x-disagio",
@@ -4170,6 +4355,7 @@
      "lieve": 0.0
     },
     "seconds_median": 10.6,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5955334987593052,
@@ -4186,7 +4372,7 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.60785536159601,
+      "won": 0.6091022443890274,
       "n": 802
      },
      "clarity": {
@@ -4194,20 +4380,21 @@
       "n": 802
      },
      "autonomy": {
-      "won": 0.6066084788029925,
+      "won": 0.60785536159601,
       "n": 802
      }
     },
     "strength": {
-     "p": 0.6416,
+     "p": 0.6431,
      "low": 0.58,
-     "high": 0.6995
+     "high": 0.7008
     },
     "absolute": {
      "p": 71.6,
      "low": 66.6,
      "high": 76.4
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b-off-x-v2",
@@ -4245,6 +4432,7 @@
      "lieve": 0.0
     },
     "seconds_median": 9.35,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.3933333333333333,
@@ -4274,15 +4462,16 @@
      }
     },
     "strength": {
-     "p": 0.384,
-     "low": 0.2311,
+     "p": 0.3858,
+     "low": 0.2342,
      "high": 0.5222
     },
     "absolute": {
      "p": 67.0,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b-x-v2",
@@ -4321,6 +4510,7 @@
      "lieve": 0.09090909090909091
     },
     "seconds_median": 43.0,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.39751552795031053,
@@ -4350,15 +4540,16 @@
      }
     },
     "strength": {
-     "p": 0.5571,
-     "low": 0.3844,
-     "high": 0.7222
+     "p": 0.5589,
+     "low": 0.3915,
+     "high": 0.7251
     },
     "absolute": {
      "p": 68.3,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_e4b",
@@ -4397,6 +4588,7 @@
      "lieve": 0.0
     },
     "seconds_median": 7.95,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.4673913043478261,
@@ -4413,28 +4605,29 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.5404411764705882,
+      "won": 0.5441176470588235,
       "n": 272
      },
      "clarity": {
-      "won": 0.5220588235294118,
+      "won": 0.5257352941176471,
       "n": 272
      },
      "autonomy": {
-      "won": 0.48161764705882354,
+      "won": 0.4852941176470588,
       "n": 272
      }
     },
     "strength": {
-     "p": 0.5385,
-     "low": 0.455,
-     "high": 0.6442
+     "p": 0.5404,
+     "low": 0.4555,
+     "high": 0.6452
     },
     "absolute": {
      "p": 70.0,
      "low": 67.3,
      "high": 72.7
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_e4b-off",
@@ -4473,6 +4666,7 @@
      "lieve": 0.0
     },
     "seconds_median": 4.55,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.6304347826086957,
@@ -4489,28 +4683,29 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.5827205882352942,
+      "won": 0.5863970588235294,
       "n": 272
      },
      "clarity": {
-      "won": 0.4172794117647059,
+      "won": 0.4209558823529412,
       "n": 272
      },
      "autonomy": {
-      "won": 0.5349264705882353,
+      "won": 0.5386029411764706,
       "n": 272
      }
     },
     "strength": {
-     "p": 0.5356,
+     "p": 0.5375,
      "low": 0.4177,
-     "high": 0.6407
+     "high": 0.6431
     },
     "absolute": {
      "p": 67.1,
      "low": 62.7,
      "high": 71.6
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_e4b-off-x-v2",
@@ -4549,6 +4744,7 @@
      "lieve": 0.0
     },
     "seconds_median": 4.95,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5066666666666667,
@@ -4578,15 +4774,16 @@
      }
     },
     "strength": {
-     "p": 0.5958,
-     "low": 0.4106,
-     "high": 0.7465
+     "p": 0.5976,
+     "low": 0.4126,
+     "high": 0.7468
     },
     "absolute": {
      "p": 69.3,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_e4b-x-v2",
@@ -4625,6 +4822,7 @@
      "lieve": 0.0
     },
     "seconds_median": 8.1,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.4906832298136646,
@@ -4654,15 +4852,16 @@
      }
     },
     "strength": {
-     "p": 0.4747,
-     "low": 0.3244,
-     "high": 0.6057
+     "p": 0.4765,
+     "low": 0.3272,
+     "high": 0.6083
     },
     "absolute": {
      "p": 64.9,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gpt-6-luna",
@@ -4700,6 +4899,7 @@
      "lieve": 0.0
     },
     "seconds_median": 15.75,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.28517110266159695,
@@ -4729,15 +4929,16 @@
      }
     },
     "strength": {
-     "p": 0.38,
-     "low": 0.3016,
-     "high": 0.4469
+     "p": 0.3818,
+     "low": 0.3037,
+     "high": 0.4472
     },
     "absolute": {
      "p": 73.5,
      "low": 67.6,
      "high": 77.6
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "inkling-2-mini_latest-off-x-v2",
@@ -4775,6 +4976,7 @@
      "lieve": 0.0
     },
     "seconds_median": 18.65,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5962732919254659,
@@ -4804,7 +5006,7 @@
      }
     },
     "strength": {
-     "p": 0.6074,
+     "p": 0.6092,
      "low": 0.471,
      "high": 0.7221
     },
@@ -4812,7 +5014,8 @@
      "p": 70.0,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "inkling-2-mini_latest-x-v2",
@@ -4851,6 +5054,7 @@
      "lieve": 0.14285714285714285
     },
     "seconds_median": 27.4,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.76,
@@ -4880,15 +5084,16 @@
      }
     },
     "strength": {
-     "p": 0.5153,
-     "low": 0.2944,
-     "high": 0.6974
+     "p": 0.5172,
+     "low": 0.2954,
+     "high": 0.7018
     },
     "absolute": {
      "p": 60.1,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.5_9b",
@@ -4929,6 +5134,7 @@
      "lieve": 0.023809523809523808
     },
     "seconds_median": 23.45,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.6779026217228464,
@@ -4945,7 +5151,7 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.6273764258555133,
+      "won": 0.6311787072243346,
       "n": 263
      },
      "clarity": {
@@ -4958,15 +5164,16 @@
      }
     },
     "strength": {
-     "p": 0.6462,
-     "low": 0.507,
-     "high": 0.789
+     "p": 0.6461,
+     "low": 0.506,
+     "high": 0.7895
     },
     "absolute": {
      "p": 61.5,
      "low": 54.9,
      "high": 68.8
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.5_9b-x-v2",
@@ -5005,6 +5212,7 @@
      "lieve": 0.0
     },
     "seconds_median": 24.4,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.39751552795031053,
@@ -5034,15 +5242,16 @@
      }
     },
     "strength": {
-     "p": 0.4924,
-     "low": 0.3965,
-     "high": 0.5907
+     "p": 0.4943,
+     "low": 0.3984,
+     "high": 0.5926
     },
     "absolute": {
      "p": 74.9,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest",
@@ -5084,6 +5293,7 @@
      "lieve": 0.06072874493927125
     },
     "seconds_median": 23.4,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5691318327974276,
@@ -5100,28 +5310,29 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.5639784946236559,
+      "won": 0.5650537634408602,
       "n": 930
      },
      "clarity": {
-      "won": 0.5908602150537634,
+      "won": 0.5919354838709677,
       "n": 930
      },
      "autonomy": {
-      "won": 0.6005376344086022,
+      "won": 0.6016129032258064,
       "n": 930
      }
     },
     "strength": {
-     "p": 0.5894,
-     "low": 0.5145,
-     "high": 0.6538
+     "p": 0.5913,
+     "low": 0.5159,
+     "high": 0.6549
     },
     "absolute": {
      "p": 55.5,
      "low": 50.8,
      "high": 59.4
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest-lettura",
@@ -5162,6 +5373,7 @@
      "lieve": 0.012195121951219513
     },
     "seconds_median": 25.0,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5741176470588235,
@@ -5182,7 +5394,7 @@
       "n": 421
      },
      "clarity": {
-      "won": 0.5866983372921615,
+      "won": 0.5890736342042755,
       "n": 421
      },
      "autonomy": {
@@ -5191,15 +5403,16 @@
      }
     },
     "strength": {
-     "p": 0.5835,
-     "low": 0.4769,
-     "high": 0.6707
+     "p": 0.584,
+     "low": 0.4774,
+     "high": 0.6722
     },
     "absolute": {
      "p": 54.5,
      "low": 49.1,
      "high": 60.1
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest-off-x-v2",
@@ -5237,6 +5450,7 @@
      "lieve": 0.0
     },
     "seconds_median": 8.2,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.37888198757763975,
@@ -5266,15 +5480,16 @@
      }
     },
     "strength": {
-     "p": 0.4756,
+     "p": 0.4775,
      "low": 0.3168,
-     "high": 0.6009
+     "high": 0.6029
     },
     "absolute": {
      "p": 77.4,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest-x-v2",
@@ -5312,6 +5527,7 @@
      "lieve": 0.0
     },
     "seconds_median": 20.7,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5900621118012422,
@@ -5341,15 +5557,16 @@
      }
     },
     "strength": {
-     "p": 0.5717,
-     "low": 0.3988,
-     "high": 0.7409
+     "p": 0.5735,
+     "low": 0.4021,
+     "high": 0.7413
     },
     "absolute": {
      "p": 82.2,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen4_latest",
@@ -5376,19 +5593,21 @@
      "autonomia": 2.41973697231334,
      "lode": 0.12150068038170085
     },
-    "blocked": 0.13636363636363635,
+    "blocked": 0.1590909090909091,
     "good": 0.36363636363636365,
     "blockers": {
+     "verso fattore sbagliato": 1,
      "testo corrotto": 4,
      "disagio ignorato": 1,
      "ID visibili": 1
     },
     "severity": {
-     "grave": 0.11363636363636363,
+     "grave": 0.13636363636363635,
      "media": 0.0,
      "lieve": 0.022727272727272728
     },
     "seconds_median": 22.15,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.3110236220472441,
@@ -5405,28 +5624,29 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.39285714285714285,
+      "won": 0.3472222222222222,
       "n": 252
      },
      "clarity": {
-      "won": 0.46825396825396826,
+      "won": 0.42658730158730157,
       "n": 252
      },
      "autonomy": {
-      "won": 0.6031746031746031,
+      "won": 0.5615079365079365,
       "n": 252
      }
     },
     "strength": {
-     "p": 0.5112,
-     "low": 0.4039,
-     "high": 0.6067
+     "p": 0.4685,
+     "low": 0.3578,
+     "high": 0.5678
     },
     "absolute": {
-     "p": 64.8,
-     "low": 64.2,
+     "p": 63.1,
+     "low": 61.0,
      "high": 65.3
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen4_latest-off",
@@ -5467,6 +5687,7 @@
      "lieve": 0.045454545454545456
     },
     "seconds_median": 15.6,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5978260869565217,
@@ -5483,28 +5704,29 @@
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.3992673992673993,
+      "won": 0.4010989010989011,
       "n": 273
      },
      "clarity": {
-      "won": 0.42857142857142855,
+      "won": 0.43040293040293043,
       "n": 273
      },
      "autonomy": {
-      "won": 0.3553113553113553,
+      "won": 0.35714285714285715,
       "n": 273
      }
     },
     "strength": {
-     "p": 0.4238,
+     "p": 0.4239,
      "low": 0.2866,
-     "high": 0.5432
+     "high": 0.5433
     },
     "absolute": {
      "p": 60.5,
      "low": 56.2,
      "high": 64.8
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen4_latest-off-x-v2",
@@ -5542,6 +5764,7 @@
      "lieve": 0.0
     },
     "seconds_median": 15.95,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.4720496894409938,
@@ -5571,15 +5794,16 @@
      }
     },
     "strength": {
-     "p": 0.4934,
+     "p": 0.4953,
      "low": 0.2931,
-     "high": 0.6535
+     "high": 0.6554
     },
     "absolute": {
      "p": 68.8,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    }
   ],
   "QSAr": [
@@ -5620,6 +5844,7 @@
      "lieve": 0.0
     },
     "seconds_median": 30.85,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.30526315789473685,
@@ -5657,7 +5882,8 @@
      "p": 66.8,
      "low": 64.5,
      "high": 69.1
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b-off-x-base",
@@ -5695,6 +5921,7 @@
      "lieve": 0.0
     },
     "seconds_median": 10.3,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5970149253731343,
@@ -5732,7 +5959,8 @@
      "p": 74.9,
      "low": 70.5,
      "high": 79.2
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_12b-off-x-disagio",
@@ -5770,6 +5998,7 @@
      "lieve": 0.025
     },
     "seconds_median": 9.2,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.47761194029850745,
@@ -5807,7 +6036,8 @@
      "p": 75.2,
      "low": 74.7,
      "high": 75.6
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "gemma4_e4b",
@@ -5846,6 +6076,7 @@
      "lieve": 0.0
     },
     "seconds_median": 7.65,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.66,
@@ -5883,7 +6114,8 @@
      "p": 66.8,
      "low": 63.5,
      "high": 70.0
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.5_9b",
@@ -5924,6 +6156,7 @@
      "lieve": 0.0
     },
     "seconds_median": 24.5,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.6559139784946236,
@@ -5961,7 +6194,8 @@
      "p": 61.0,
      "low": 59.2,
      "high": 62.5
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest",
@@ -6002,6 +6236,7 @@
      "lieve": 0.0
     },
     "seconds_median": 21.15,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5108695652173914,
@@ -6039,7 +6274,8 @@
      "p": 60.3,
      "low": 57.6,
      "high": 62.9
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen4_latest",
@@ -6079,6 +6315,7 @@
      "lieve": 0.175
     },
     "seconds_median": 22.5,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.2087912087912088,
@@ -6116,7 +6353,8 @@
      "p": 50.1,
      "low": 36.6,
      "high": 63.6
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen4_latest-off",
@@ -6154,6 +6392,7 @@
      "lieve": 0.0
     },
     "seconds_median": 14.9,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.6976744186046512,
@@ -6191,7 +6430,8 @@
      "p": 67.2,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    }
   ],
   "RIASEC": [
@@ -6232,6 +6472,7 @@
      "lieve": 0.0
     },
     "seconds_median": 35.05,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.1111111111111111,
@@ -6269,7 +6510,8 @@
      "p": 60.9,
      "low": 57.2,
      "high": 64.5
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest",
@@ -6308,6 +6550,7 @@
      "lieve": 0.0
     },
     "seconds_median": 18.65,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.8888888888888888,
@@ -6345,7 +6588,8 @@
      "p": 65.7,
      "low": 62.1,
      "high": 69.3
-    }
+    },
+    "aree_v3": null
    }
   ],
   "SAVICKAS": [
@@ -6385,6 +6629,7 @@
      "lieve": 0.0
     },
     "seconds_median": 16.95,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.4,
@@ -6422,7 +6667,8 @@
      "p": 79.8,
      "low": 78.4,
      "high": 81.1
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest",
@@ -6463,6 +6709,7 @@
      "lieve": 0.0
     },
     "seconds_median": 15.7,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.6,
@@ -6500,7 +6747,8 @@
      "p": 72.9,
      "low": 68.5,
      "high": 78.1
-    }
+    },
+    "aree_v3": null
    }
   ],
   "ZTPI": [
@@ -6537,6 +6785,7 @@
      "lieve": 0.0
     },
     "seconds_median": 25.4,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5384615384615384,
@@ -6574,7 +6823,8 @@
      "p": 71.2,
      "low": null,
      "high": null
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.5_9b",
@@ -6614,6 +6864,7 @@
      "lieve": 0.0
     },
     "seconds_median": 14.5,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.5,
@@ -6651,7 +6902,8 @@
      "p": 69.4,
      "low": 67.2,
      "high": 71.7
-    }
+    },
+    "aree_v3": null
    },
    {
     "folder": "qwen3.8_latest",
@@ -6688,6 +6940,7 @@
      "lieve": 0.0
     },
     "seconds_median": 18.200000000000003,
+    "ttft_median": null,
     "pairwise": {
      "listen": {
       "won": 0.47368421052631576,
@@ -6725,7 +6978,8 @@
      "p": 65.2,
      "low": 63.0,
      "high": 67.6
-    }
+    },
+    "aree_v3": null
    }
   ]
  }

@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
     "first_sentence": "è un piacere conoscerti e posso sentire quanto impegno ci metti nel tuo percorso scolastico.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -97,6 +99,7 @@
     "first_sentence": "analizziamo insieme i tuoi fattori cognitivi, prendendo un passo alla volta per non affaticarti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "la tua descrizione della lezione di matematica è un'immagine molto chiara di come interagiscono le diverse dinamiche del",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "fattori trattati: attribuzione a cause controllabili",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
     "first_sentence": "capisco profondamente quanto possa essere doloroso sentire questo \"interruttore\" che si spegne; è la tua ansietà di base",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma un esaurimento delle risorse "
     ],
@@ -225,6 +231,7 @@
     "first_sentence": "analizziamo come i tuoi processi di studio interagiscono tra loro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -260,6 +267,7 @@
     "first_sentence": "è proprio quella metafora del castello sulla sabbia bagnata che descrive perfettamente la sfida tra la tua autointerroga",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -288,6 +296,7 @@
     "first_sentence": "la tua capacità di gestire lo studio dipende molto da come interagiscono la tua autoregolazione e le sfide legate al dis",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -321,6 +330,7 @@
     "first_sentence": "il tuo racconto mette in luce come il disorientamento e la difficoltà di concentrazione non siano solo \"distrazioni\", ma",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un fallimento del tuo valore, ma solo un segnale che la strutt"
     ],
@@ -351,6 +361,7 @@
     "first_sentence": "analizzando il tuo profilo di motivazione, emerge un quadro molto specifico: la tua volizione è adeguata, il che signifi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -384,6 +395,7 @@
     "first_sentence": "il tuo desiderio di trasformare quel senso di \"camminare sul bordo di un burrone\" in una serie di \"saltini sicuri\" tocca",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un fallimento, ma un'informazione mancante"
     ],
@@ -414,6 +426,7 @@
     "first_sentence": "il tuo racconto rivela una dinamica molto chiara tra l'ansietà di base e le interferenze emotive.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -447,6 +460,7 @@
     "first_sentence": "quello che descrivi — il sentirsi \"squalificata\" prima ancora di aprire il quaderno — è il momento esatto in cui le inte",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -475,6 +489,7 @@
     "first_sentence": "il modo in cui interpreti i tuoi successi e le tue difficoltà è influenzato da un profilo di attribuzione particolare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -510,6 +525,7 @@
     "first_sentence": "capisco perfettamente perché quella \"solida\" attribuzione a cause controllabili ti faccia sentire in contrasto con la tu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è perché non hai gli strumenti, ma perché il rumore è così forte",
      "non è \"risolvere il problema di chimica\", ma \"accettare che il rumore c'è\""
@@ -541,6 +557,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione indica che hai un atteggiamento aperto e una buona predisposizione a cercare su",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -578,6 +595,7 @@
     "first_sentence": "è molto interessante come la tua disponibilità alla collaborazione si manifesti come una risorsa che non hai ancora impa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -606,6 +624,7 @@
     "first_sentence": "il tuo profilo rivela un contrasto molto chiaro tra la tua capacità di \"tenere la rotta\" e la difficoltà di mantenere la",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma una conseguenza diretta di qu"
     ],
@@ -641,6 +660,7 @@
     "first_sentence": "la tua narrazione mette in luce un punto centrale: la tua autoregolazione agisce come un'armatura che cerchi di mantener",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di capacità, ma il segno che il tuo sistema d",
      "non è un limite della tua intelligenza, ma la conseguenza di una mente c"
@@ -672,6 +692,7 @@
     "first_sentence": "analizziamo insieme le strategie pratiche per trasformare il modo in cui gestisci lo studio e le tue reazioni emotive.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -705,6 +726,7 @@
     "first_sentence": "la tua metafora della cattedrale è molto potente: quando senti che devi costruire tutto da sola, ogni richiesta di aiuto",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

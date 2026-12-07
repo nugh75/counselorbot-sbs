@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di un test a voti o di un giudizio, ma di una mappa che costruiamo i"
     ],
@@ -69,6 +70,7 @@
     "first_sentence": "potrebbe sembrare tutto un po' astratto o faticoso all'inizio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -107,6 +109,7 @@
     "first_sentence": "osserviamo insieme questo primo profilo qpcs, che mappa le tue risorse attuali senza giudicarle come note a scuola.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -140,6 +143,7 @@
     "first_sentence": "capisco che i numeri possano sembrare rigidi o non corrispondere a tutto ciò che vivi nel quotidiano.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -172,6 +176,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -205,6 +210,7 @@
     "first_sentence": "capisco bene quel senso di paura quando il blocco arriva mentre devi fare qualcosa che conta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -233,6 +239,7 @@
     "first_sentence": "la gestione emotiva che abbiamo osservato può colorare il modo in cui ci presentiamo, ma ora diamo spazio al modo in cui",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -266,6 +273,7 @@
     "first_sentence": "«boh» è una risposta molto onesta e umana.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -300,6 +308,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -335,6 +344,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -365,6 +375,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -398,6 +409,7 @@
     "first_sentence": "disegnare schizzi veloci è una strategia di ancoraggio concreta che trasforma il testo denso in immagini immediate, prop",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un limite, ma la tua lettura onesta di come"
     ],
@@ -433,6 +445,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è detto che vadano in tensione, ma vale la pena guardarle insiem"
     ],
@@ -470,6 +483,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -502,6 +516,7 @@
     "first_sentence": "il confronto sugli schizzi e la nostra lettura della tua fiducia sono un buon punto di arresto per ora.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono limiti, ma indizi precisi per concentrar"
     ],
@@ -542,6 +557,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è cambiare carattere ma usare le strategie che già ha"
     ],
@@ -574,6 +590,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -609,6 +626,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

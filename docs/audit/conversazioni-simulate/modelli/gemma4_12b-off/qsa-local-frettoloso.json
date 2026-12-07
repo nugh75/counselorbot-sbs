@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "capisco perfettamente la tua voglia di arrivare subito al cuore della questione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "iniziamo analizzando i tuoi processi mentali.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "mancano ancora nove tappe per arrivare alla conclusione del nostro percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -162,6 +166,7 @@
     "first_sentence": "entriamo ora nel cuore della tua esperienza emotiva durante lo studio, analizzando come ti senti mentre affronti i compi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -195,6 +200,7 @@
     "first_sentence": "mancano ancora otto tappe alla fine del percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -223,6 +229,7 @@
     "first_sentence": "passiamo ora ad analizzare come gestisci e organizzi le informazioni che ricevi, per capire come la tua mente mette in o",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -256,6 +263,7 @@
     "first_sentence": "mancano ancora sette tappe per arrivare alla fine del nostro percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -284,6 +292,7 @@
     "first_sentence": "entriamo ora nel cuore della tua gestione pratica dello studio, analizzando come gestisci il tempo, l'attenzione e la tu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -317,6 +326,7 @@
     "first_sentence": "mancano ancora sei tappe per arrivare alla conclusione del percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -345,6 +355,7 @@
     "first_sentence": "analizziamo ora la tua motivazione, guardando a ciò che ti spinge ad agire e a come percepisci le tue capacità.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -380,6 +391,7 @@
      "motori"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -408,6 +420,7 @@
     "first_sentence": "entriamo ora in una fase fondamentale del percorso: la gestione delle tue emozioni durante lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un sentimento passeggero, ma agisce come un rumore di fond"
     ],
@@ -443,6 +456,7 @@
     "first_sentence": "mancano ancora quattro tappe per arrivare alla fine del percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -471,6 +485,7 @@
     "first_sentence": "analizziamo ora il tuo stile di attribuzione per capire come interpreti i risultati del tuo percorso scolastico.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -504,6 +519,7 @@
     "first_sentence": "mancano ancora tre tappe per concludere il percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -534,6 +550,7 @@
     "first_sentence": "entriamo ora nella dimensione sociale per vedere come il tuo ambiente e le tue relazioni influenzano il tuo percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo \"lavorare insieme\", ma è la capacità di scambiare id"
     ],
@@ -569,6 +586,7 @@
     "first_sentence": "mancano ancora due tappe per concludere il percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -597,6 +615,7 @@
     "first_sentence": "analizziamo ora come tutti i pezzi del puzzle si uniscono per raccontare la tua storia di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -632,6 +651,7 @@
     "first_sentence": "mancano solo due tappe per concludere il percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -662,6 +682,7 @@
     "first_sentence": "analizziamo ora come trasformare queste scoperte in azioni pratiche per rendere il tuo studio più fluido e meno pesante ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -697,6 +718,7 @@
      "brescia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

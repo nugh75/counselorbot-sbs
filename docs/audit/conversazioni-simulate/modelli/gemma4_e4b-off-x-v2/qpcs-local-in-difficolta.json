@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "capisco benissimo questa sensazione di ansia, è un sentimento che molti portano con sé quando si affronta un momento di ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -93,6 +95,7 @@
     "first_sentence": "gestione delle emozioni: 3/9 = un fattore su cui lavorare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "ascoltarti dire che hai paura che questi punteggi confermino che altri sono più forti è un peso che porti qui tra noi, e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un giudizio sul tuo valore, ma solo uno spaccato di come per"
     ],
@@ -160,6 +164,7 @@
     "first_sentence": "dando atto che abbiamo approfondito l'area emotiva e hai espresso le tue preoccupazioni sulla conferma dei punteggi, chi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -195,6 +200,7 @@
     "first_sentence": "capisco che in questi momenti di richieste impegnative, la sensazione di non farcela e di non essere all'altezza sia mol",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -225,6 +231,7 @@
     "first_sentence": "la sensazione di inadeguatezza che provi nell'affrontare difficoltà emotive è quel peso che porti, e questo legame con c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -260,6 +267,7 @@
     "first_sentence": "quindi, quando ti trovi in un contesto di condivisione, la paura di apparire stupida o di deludere gli altri ti porta sp",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -288,6 +296,7 @@
     "first_sentence": "colleghiamo ora la tua difficoltà di esprimerti per paura di non essere all'altezza a come riesci a mantenere il ritmo q",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -321,6 +330,7 @@
     "first_sentence": "sembra che la sensazione di blocco e l'idea che tutto sia inutile siano i primi segnali che ti fanno perdere slancio, in",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -349,6 +359,7 @@
     "first_sentence": "il blocco che senti di fronte a un materiale difficile è ciò che potremmo trovare utile capire meglio riguardo a come co",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -382,6 +393,7 @@
     "first_sentence": "capisco che quando devi imparare qualcosa di nuovo, ti sembra di arrivare in ritardo e che i collegamenti con ciò che sa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -410,6 +422,7 @@
     "first_sentence": "dato che il modo in cui gestisci lo studio e i collegamenti difficili influenza inevitabilmente la fiducia che hai nelle",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -445,6 +458,7 @@
     "first_sentence": "è molto chiaro che percepisci che la tua autostima attuale ti impedisca di provare per progetti importanti, facendoti se",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -475,6 +489,7 @@
     "first_sentence": "resta chiuso l'argomento su come ti sei sentita di gestire momenti difficili riguardo la fiducia nelle tue capacità.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -510,6 +525,7 @@
     "first_sentence": "è naturale sentirsi in colpa quando si deve fare una scelta, specialmente quando si è già sotto tensione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -538,6 +554,7 @@
     "first_sentence": "dato che hai indicato che la gestione delle emozioni è l'area che ti spaventa di più, e che vorresti trovare un modo per",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -575,6 +592,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di performance, ma di curiosità verso te stessa"
     ],

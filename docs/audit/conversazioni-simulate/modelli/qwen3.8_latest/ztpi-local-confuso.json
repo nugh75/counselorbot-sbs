@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "il profilo temporale non è un elenco di fatti accaduti, ma la mappa di come tu percepisci il passato, vivi il presente e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un elenco di fatti accaduti, ma la mappa di come tu percepisc"
     ],
@@ -99,6 +101,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -136,6 +139,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -168,6 +172,7 @@
      "volontariato"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -206,6 +211,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -237,6 +243,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -275,6 +282,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che non ci sei: è che ci sei, ma sei già al prossimo step, e i"
     ],
@@ -305,6 +313,7 @@
     "first_sentence": "siamo al passaggio su 4.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -340,6 +349,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -368,6 +378,7 @@
     "first_sentence": "il tuo punteggio al fattore futuro è 3 su 9, zona area di crescita.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -401,6 +412,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su 5.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -429,6 +441,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -462,6 +475,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -493,6 +507,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -531,6 +546,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

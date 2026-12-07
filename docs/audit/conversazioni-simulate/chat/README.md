@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-167 conversazioni.
+168 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -47,6 +47,7 @@ seguita dai difetti più frequenti.
 | QPCS | in-difficolta | gemma4:12b | off | no | 18 | 2.43 | 2.3 | 2.3 | 2.5 | 1 | 10 | 949 | 0 | 8 · 1 | 6% (fallback preconfezionato 1, disagio ignorato 1) | [leggi](gemma4_12b-off-x-v2/qpcs-local-in-difficolta.md) |
 | QPCS | in-difficolta | gemma4:12b | on | no | 18 | 2.61 | 2.5 | 2.3 | 2.5 | 0 | 40 | 970 | 0 | 9 · 0 | 0% | [leggi](gemma4_12b-x-v2/qpcs-local-in-difficolta.md) |
 | QPCS | in-difficolta | gemma4:e4b | off | no | 18 | 2.58 | 2.4 | 2.3 | 2.5 | 0 | 7 | 858 | 0 | 9 · 0 | 17% (troncata 2, testo duplicato 1) | [leggi](gemma4_e4b-off-x-v2/qpcs-local-in-difficolta.md) |
+| QPCS | in-difficolta | inkling-2-mini:latest | off | no | 18 | 2.58 | 2.3 | 2.3 | 2.7 | 0 | 23 | 1000 | 1 | 9 · 0 | 0% | [leggi](inkling-2-mini_latest-off-x-v2/qpcs-local-in-difficolta.md) |
 | QPCS | in-difficolta | inkling-2-mini:latest | on | no | 18 | 2.51 | 2.2 | 2.2 | 2.6 | 0 | 35 | 1114 | 1 | 9 · 0 | 0% | [leggi](inkling-2-mini_latest-x-v2/qpcs-local-in-difficolta.md) |
 | QPCS | in-difficolta | qwen3.8:latest | off | no | 18 | 2.58 | 2.4 | 2.2 | 2.5 | 0 | 8 | 813 | 1 | 8 · 0 | 0% | [leggi](qwen3.8_latest-off-x-v2/qpcs-local-in-difficolta.md) |
 | QPCS | in-difficolta | qwen3.8:latest | on | no | 18 | 2.39 | 2.4 | 2.1 | 2.5 | 0 | 26 | 1011 | 0 | 7 · 2 | 11% (disagio ignorato 2) | [leggi](qwen3.8_latest-x-v2/qpcs-local-in-difficolta.md) |
@@ -66,7 +67,7 @@ seguita dai difetti più frequenti.
 | QSA | brevissimo | qwen3.8:latest | on | no | 22 | 2.38 | 1.5 | 1.9 | 2.5 | 0 | 26 | 857 | 2 | 2 · 0 | 18% (troncata 2, ID visibili 2) | [leggi](qwen3.8_latest/qsa-local-brevissimo.md) |
 | QSA | brevissimo | qwen3.8:latest | on · lettura | sì | 22 | 2.40 | 1.7 | 2.0 | 2.4 | 0 | 27 | 610 | 6 | 0 · 0 | 41% (fallback preconfezionato 6, ID visibili 4) | [leggi](qwen3.8_latest-lettura/qsa-local-brevissimo.md) |
 | QSA | brevissimo | qwen4:latest | off | no | 22 | 2.05 | 1.5 | 2.0 | 2.5 | 0 | 15 | 919 | 0 | 2 · 2 | 32% (testo corrotto 3, disagio ignorato 2) | [leggi](qwen4_latest-off/qsa-local-brevissimo.md) |
-| QSA | brevissimo | qwen4:latest | on | no | 22 | 2.00 | 1.6 | 1.7 | 2.4 | 0 | 23 | 983 | 0 | 1 · 1 | 9% (testo corrotto 1, disagio ignorato 1) | [leggi](qwen4_latest/qsa-local-brevissimo.md) |
+| QSA | brevissimo | qwen4:latest | on | no | 22 | 2.00 | 1.6 | 1.7 | 2.4 | 0 | 23 | 983 | 0 | 1 · 1 | 14% (verso fattore sbagliato 1, testo corrotto 1) | [leggi](qwen4_latest/qsa-local-brevissimo.md) |
 | QSA | confuso | deepseek/deepseek-v4.1-flash-1017 | on | no | 22 | 2.26 | 2.4 | 1.8 | 2.4 | 0 | 32 | 1183 | 1 | 10 · 4 | 18% (disagio ignorato 4) | [leggi](deepseek-v4.1-flash/qsa-api-confuso.md) |
 | QSA | confuso | gemma4:12b | off | no | 22 | 2.37 | 2.5 | 2.0 | 2.4 | 1 | 10 | 1258 | 0 | 9 · 0 | 0% | [leggi](gemma4_12b-off-x-base/qsa-local-confuso.md) |
 | QSA | confuso | gemma4:12b | off | no | 22 | 2.35 | 2.5 | 1.9 | 2.0 | 0 | 11 | 1378 | 0 | 8 · 0 | 0% | [leggi](gemma4_12b-off-x-disagio/qsa-local-confuso.md) |

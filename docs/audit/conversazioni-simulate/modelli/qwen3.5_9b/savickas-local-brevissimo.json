@@ -30,6 +30,7 @@
     "first_sentence": "benvenuto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -63,6 +64,7 @@
     "first_sentence": "capisco che \"boh\" possa sembrare un modo facile per chiudere la porta, ma spesso nasconde l'imbarazzo di dover parlare d",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è analizzare te o i tuoi errori, ma scoprire insieme come le tue "
     ],
@@ -96,6 +98,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -131,6 +134,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -161,6 +165,7 @@
     "first_sentence": "mi sembra che tu abbia voglia di capire bene cosa stiamo facendo qui.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -194,6 +199,7 @@
     "first_sentence": "capisco perfettamente quando dici che non ne parli: spesso nominare delle persone fa sembrare le cose \"importanti\" e ci ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -222,6 +228,7 @@
     "first_sentence": "perfetto, lo tengo a mente: qui non ci sono voti, solo parole, e questo toglie un peso che spesso ci mettiamo da soli.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -255,6 +262,7 @@
     "first_sentence": "programmazione, in formato video.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -283,6 +291,7 @@
     "first_sentence": "grazie per questo chiarimento: ora so che siamo in uno spazio di racconto e non di misurazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -322,6 +331,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è qualcosa da memorizzare, ma qualcosa da fare, da mettere "
     ],
@@ -352,6 +362,7 @@
     "first_sentence": "capisco perfettamente la modalità: stiamo costruendo il profilo del tuo modo di essere, non classificando o valutando nu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -387,6 +398,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -415,6 +427,7 @@
     "first_sentence": "giusto, e questo è il punto: qui non c'è un voto, non c'è una scala da compilare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -448,6 +461,7 @@
     "first_sentence": "boh.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -483,6 +497,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -524,6 +539,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

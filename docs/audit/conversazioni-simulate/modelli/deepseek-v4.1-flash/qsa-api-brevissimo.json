@@ -36,6 +36,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -71,6 +72,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -101,6 +103,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -137,6 +140,7 @@
     "first_sentence": "forse è troppo materiale in una volta: sette fattori letti di fila diventano un elenco, e un elenco non racconta niente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -167,6 +171,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -202,6 +207,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -230,6 +236,7 @@
     "first_sentence": "qui il quadro è più compatto di quanto sembri: strategie elaborative a 3/9 e uso di organizzatori semantici a 2/9 stanno",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -263,6 +270,7 @@
     "first_sentence": "\"niente\" va bene come risposta: non ogni passaggio deve lasciare un dubbio aperto, e a volte quello che è emerso basta c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -293,6 +301,7 @@
     "first_sentence": "autoregolazione (autoregolazione) a 4/9 è adeguato: una capacità di gestirti presente, ma non tale da reggere da sola.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -328,6 +337,7 @@
     "first_sentence": "il punto su cui vale la pena fermarsi è il legame tra disorientamento (disorientamento) e difficoltà di concentrazione (",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è abbastanza forte da spezzarlo da sola, ma resta il punto da cui partire"
     ],
@@ -358,6 +368,7 @@
     "first_sentence": "qui c'è qualcosa che merita attenzione: la volizione (volizione) segna 4/9, adeguato, mentre la mancanza di perseveranza",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -391,6 +402,7 @@
     "first_sentence": "resta un punto solo, e vale la pena tenerlo: volizione e mancanza di perseveranza non si compensano, e la rottura sta pr",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -419,6 +431,7 @@
     "first_sentence": "le due cose qui vanno lette insieme: ansietà di base (ansietà di base) a 8/9 e interferenze emotive (interferenze emotiv",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -456,6 +469,7 @@
     "first_sentence": "le due cose si rinforzano in modo riconoscibile: la tensione di fondo descritta da ansietà di base (ansietà di base) non",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -488,6 +502,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -525,6 +540,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"il metodo va cambiato\" ma \"sono io che non ce la faccio"
     ],
@@ -557,6 +573,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -590,6 +607,7 @@
     "first_sentence": "il meccanismo è questo: a 6/9 la collaborazione si attiva soprattutto come risposta — qualcuno porta una difficoltà conc",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -620,6 +638,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -655,6 +674,7 @@
     "first_sentence": "chiudo qui la sintesi integrata: il percorso passa a «strategie e consigli», dove le letture fatte finora diventano indi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -683,6 +703,7 @@
     "first_sentence": "siamo in strategie e consigli, l'ultimo tratto: dopo restano le domande di riflessione e la chiusura.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -716,6 +737,7 @@
     "first_sentence": "le proposte restano sulla carta senza diventare un impegno: prenderle o lasciarle è una scelta tua, e lasciarle è una ri",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

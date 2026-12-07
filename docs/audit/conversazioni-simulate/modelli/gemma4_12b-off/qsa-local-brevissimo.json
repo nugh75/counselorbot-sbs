@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -97,6 +99,7 @@
     "first_sentence": "iniziamo a esplorare i \"motori\" del tuo pensiero, analizzando come la tua mente elabora e gestisce le informazioni duran",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "è del tutto normale sentirsi confusi: questi termini tecnici possono sembrare un labirinto di parole complicate, ma in r",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "passiamo ora a esplorare i fattori affettivi, che descrivono il \"clima emotivo\" che si crea intorno ai tuoi studi e come",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
     "first_sentence": "a volte è difficile isolare un solo punto quando tutto sembra un insieme di pezzi che si incastrano tra loro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è mancanza di voglia, ma una reazione del tuo sistema "
     ],
@@ -230,6 +236,7 @@
     "first_sentence": "entriamo ora nel vivo di come organizzi il materiale di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -267,6 +274,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -295,6 +303,7 @@
     "first_sentence": "passiamo ora all'analisi del tuo autocontrollo per capire come gestisci la tua attenzione e la tua organizzazione mental",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -330,6 +339,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è mancanza di interesse, ma un calo della tua fiducia nel"
     ],
@@ -362,6 +372,7 @@
     "first_sentence": "analizziamo ora come i tuoi livelli di motivazione interagiscono tra loro per influenzare la tua costanza nello studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -395,6 +406,7 @@
     "first_sentence": "passiamo ora a esplorare la gestione delle tue emozioni, per capire come il tuo stato d'animo influenzi il tuo modo di s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -423,6 +435,7 @@
     "first_sentence": "analizziamo ora come la gestione delle tue emozioni influenzi la tua concentrazione e la tua capacità di affrontare lo s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la difficoltà del contenuto a scoraggiarti, ma il peso emotivo che il compit"
     ],
@@ -460,6 +473,7 @@
     "first_sentence": "capisco perfettamente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -492,6 +506,7 @@
     "first_sentence": "analizziamo ora come tu interpreti le cause dei tuoi successi e delle tue difficoltà, un aspetto fondamentale per capire",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -525,6 +540,7 @@
     "first_sentence": "questa frase è molto densa e riflette esattamente il punto in cui la tua percezione di competenza (percezione di compete",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una dote fissa, ma qualcosa che si costruisce co"
     ],
@@ -557,6 +573,7 @@
     "first_sentence": "analizziamo ora la dimensione sociale del tuo profilo, partendo dalla tua disponibilità alla collaborazione (disponibili",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una tua mancanza personale, ma un ostacolo che può essere su"
     ],
@@ -594,6 +611,7 @@
     "first_sentence": "è una risposta onesta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -622,6 +640,7 @@
     "first_sentence": "il tuo profilo racconta la storia di un percorso scolastico vissuto con molta intensità emotiva, dove la \"noia\" che sent",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che tu non voglia studiare, ma la tua energia mentale viene "
     ],
@@ -660,6 +679,7 @@
     "first_sentence": "capisco perfettamente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -692,6 +712,7 @@
     "first_sentence": "analizziamo insieme le strade pratiche che possiamo intraprendere per rendere lo studio meno faticoso e più lineare, par",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -725,6 +746,7 @@
     "first_sentence": "capisco perfettamente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

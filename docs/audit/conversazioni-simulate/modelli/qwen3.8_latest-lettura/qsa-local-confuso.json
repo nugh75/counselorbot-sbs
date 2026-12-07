@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "non è affatto così: non si tratta di “studiare la testa prima del cuore”, ma di partire da ciò che hai già dichiarato ne",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di “studiare la testa prima del cuore”, ma di partire da ciò che hai già"
     ],
@@ -97,6 +99,7 @@
     "first_sentence": "siamo al passaggio su 1.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -130,6 +133,7 @@
     "first_sentence": "qui non devi scrivere nulla di nuovo: il questionario l'hai già compilato, e in questo passaggio sono io a leggerti i ri",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "siamo al passaggio su 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
     "first_sentence": "niente confessione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -225,6 +231,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -260,6 +267,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -290,6 +298,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -328,6 +337,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -359,6 +369,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -398,6 +409,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -430,6 +442,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -466,6 +479,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -496,6 +510,7 @@
     "first_sentence": "qui c'è un nodo che vale la pena guardare: attribuzione a cause controllabili sei a 6, adeguato; attribuzione a cause in",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -529,6 +544,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su 7.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -557,6 +573,7 @@
     "first_sentence": "siamo al passaggio su 8.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -592,6 +609,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -620,6 +638,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -653,6 +672,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -681,6 +701,7 @@
     "first_sentence": "da quello che è uscito dal profilo e dalle tue parole, qui sotto trovi un'azione per ciascun fattore su cui conviene lav",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -716,6 +737,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

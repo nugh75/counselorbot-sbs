@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono un esame, ma un modo per dare un senso ai "
     ],
@@ -69,6 +70,7 @@
     "first_sentence": "iniziamo allora dal cuore del tuo processo di apprendimento: i fattori cognitivi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
     "first_sentence": "analizziamo insieme i fattori che influenzano il tuo modo di elaborare le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "capisco perfettamente la tua osservazione: la noia è una sensazione molto specifica che nasce quando il materiale non se",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "entriamo ora a esplorare la parte emotiva del tuo profilo, che ci racconta come ti senti mentre affronti le sfide dello ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
     "first_sentence": "la stanchezza è un segnale molto importante e, in questo contesto, può essere letta come un riflesso della tensione che ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo fisica, ma è il risultato di un \"sovracc"
     ],
@@ -223,6 +229,7 @@
     "first_sentence": "analizziamo come i fattori che hai evidenziato interagiscono tra loro per influenzare il tuo modo di apprendere.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -256,6 +263,7 @@
     "first_sentence": "questa è un'osservazione molto precisa e dà una chiave di lettura importante su come vivi il materiale.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -284,6 +292,7 @@
     "first_sentence": "l'analisi del tuo profilo rivela un'interessante dinamica tra la tua capacità di gestione e le barriere che incontri dur",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -320,6 +329,7 @@
     "first_sentence": "mi scuso se il concetto non è stato chiaro; cerco di spiegartelo in modo più semplice, partendo proprio da quello che se",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -353,6 +363,7 @@
     "first_sentence": "analizziamo come questi tre fattori interagiscono tra loro per definire la tua attuale esperienza di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -390,6 +401,7 @@
     "first_sentence": "cerchiamo di semplificare questo meccanismo guardandolo come una reazione a catena tra tre elementi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"ce la faccio\", ma \"non capisco\" o \"non sono bra"
     ],
@@ -424,6 +436,7 @@
     "first_sentence": "analizziamo come le tue dinamiche emotive influenzano il tuo modo di studiare, osservando come i fattori di ansietà di b",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -457,6 +470,7 @@
     "first_sentence": "è proprio questa frustrazione (che rientra nelle interferenze emotive) che agisce come un ostacolo immediato quando ti t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -485,6 +499,7 @@
     "first_sentence": "analizziamo ora come il modo in cui interpreti le cause dei tuoi risultati influenzi la tua percezione di efficacia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -518,6 +533,7 @@
     "first_sentence": "quando senti che il materiale è \"troppo difficile\", questa percezione alimenta il legame con la tua percezione di compet",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -549,6 +565,7 @@
     "first_sentence": "analizziamo ora come la tua disponibilità alla collaborazione possa diventare uno strumento prezioso per la tua gestione",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -584,6 +601,7 @@
     "first_sentence": "è comprensibile sentirsi spaesati quando si tratta di trasformare un tratto di personalità in un'azione pratica.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -618,6 +636,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è pigrizia, ma una reazione di difesa a una "
     ],
@@ -653,6 +672,7 @@
     "first_sentence": "quando parli di blocco cognitivo, ti riferisci a quel momento in cui, davanti a troppe informazioni o a un concetto diff",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è quindi una tua mancanza di capacità, ma il segnale che il materiale n"
     ],
@@ -683,6 +703,7 @@
     "first_sentence": "analizziamo insieme le strategie pratiche per affrontare le aree di crescita emerse dal tuo profilo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -718,6 +739,7 @@
     "first_sentence": "capisco che la parola \"antipatico\" possa riferirsi a come queste tecniche possano sembrare noiose o poco naturali se app",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

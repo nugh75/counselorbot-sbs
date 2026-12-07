@@ -30,6 +30,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -63,6 +64,7 @@
     "first_sentence": "capisco la tua perplessità, è una reazione molto lucida.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -91,6 +93,7 @@
     "first_sentence": "dato che non ti riconosci nelle categorie, le leggo come ipotesi sul tuo modo di studiare, non come etichette.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -124,6 +127,7 @@
     "first_sentence": "quel divario che segnali è il punto chiave.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -154,6 +158,7 @@
     "first_sentence": "siamo al passaggio su 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -187,6 +192,7 @@
     "first_sentence": "un punteggio non è una sentenza, e non esiste un'interpretazione unica che io possa applicare a te.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -219,6 +225,7 @@
      "conigli"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -254,6 +261,7 @@
     "first_sentence": "i punteggi non contraddicono la tua realtà.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -284,6 +292,7 @@
     "first_sentence": "siamo al passaggio su 4.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -319,6 +328,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su 4.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -349,6 +359,7 @@
     "first_sentence": "siamo al passaggio su 5.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -385,6 +396,7 @@
     "first_sentence": "la tua rabbia è legittima, e non la scambierei con uno sconto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -413,6 +425,7 @@
     "first_sentence": "due punteggi in area di crescita.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -446,6 +459,7 @@
     "first_sentence": "accetto la tua cornice.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -474,6 +488,7 @@
     "first_sentence": "stiamo al punto in cui i tuoi punteggi si toccano: attribuzione a cause controllabili è a 6/9, attribuzione a cause inco",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -507,6 +522,7 @@
     "first_sentence": "ti ho letto male.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un difetto del questionario, ma la sua mappa non coincide con"
     ],
@@ -537,6 +553,7 @@
     "first_sentence": "siamo al passaggio su 8.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -572,6 +589,7 @@
     "first_sentence": "hai ragione su una cosa: la mappa non coincide con la tua esperienza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -600,6 +618,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -633,6 +652,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -663,6 +683,7 @@
     "first_sentence": "siamo al passaggio su 10.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -698,6 +719,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su 10.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

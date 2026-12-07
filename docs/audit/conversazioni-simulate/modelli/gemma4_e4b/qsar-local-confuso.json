@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
     "first_sentence": "non ti preoccupare, è normale avere dei dubbi all'inizio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un programma qualunque, ma è un modo che abbiamo trovato"
     ],
@@ -101,6 +103,7 @@
     "first_sentence": "stiamo esaminando i fattori cognitivi, ovvero i meccanismi mentali che usi per affrontare lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -136,6 +139,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -164,6 +168,7 @@
     "first_sentence": "dopo aver visto i tuoi meccanismi di studio, passiamo ora a un ambito altrettanto importante: i fattori affettivi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -203,6 +208,7 @@
     "first_sentence": "capisco la tua frustrazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una carenza, ma un potenziale che possiamo ra"
     ],
@@ -238,6 +244,7 @@
     "first_sentence": "questi punteggi ci danno un quadro molto chiaro di come gestisci il materiale di studio: non si tratta solo di quanta me",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -271,6 +278,7 @@
     "first_sentence": "non confondersi è il primo passo, e non c'è niente di male nel sentirsi sopraffatta da tutti questi concetti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un problema di intelligenza, ma un meccanismo emotivo che si "
     ],
@@ -303,6 +311,7 @@
     "first_sentence": "guardiamo questi numeri non come dei verdetto, ma come un resoconto di come sta andando il tuo ritmo di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una questione di talento, ma di *meccanismi* di studio",
      "non è che non puoi concentrarti, ma che la mancanza di una guida "
@@ -341,6 +350,7 @@
     "first_sentence": "non deve sentirsi persa.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -374,6 +384,7 @@
     "first_sentence": "ci sono dei momenti in cui il motore è caldo, ma le gomme non sono ancora state gonfiate.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -413,6 +424,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -449,6 +461,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -486,6 +499,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che la tua ansia sia un problema, ma che la tua mente, quando sent"
     ],
@@ -518,6 +532,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -557,6 +572,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è più un errore *tuo*, ma una *discontinuità* nel saper"
     ],
@@ -587,6 +603,7 @@
     "first_sentence": "quello che emerge è un quadro di grande contrasto: una curiosità che, come hai detto tu, è la tua risorsa principale, ma",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -625,6 +642,7 @@
     "first_sentence": "capisco perfettamente: il blocco è una reazione emotiva, non solo cognitiva.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è il tuo cervello che si blocca per distrazione, ma per *sopravvivenza* psicologi"
     ],
@@ -657,6 +675,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è il materiale, ma il *modo in cui gestisci te s",
      "non è più sapere *come* studiare per fare la mappa, ma come creare una struttura che"
@@ -699,6 +718,7 @@
     "first_sentence": "questo senso di colpa che arriva alla fine, che ti fa pensare \"non ho fatto abbastanza\", è il segnale più forte che c'è.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è spegnere l'allarme, ma cambiare il rapporto che hai "
     ],

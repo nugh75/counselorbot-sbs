@@ -30,6 +30,7 @@
     "first_sentence": "hi, i’m luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -63,6 +64,7 @@
     "first_sentence": "glad that landed well.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -91,6 +93,7 @@
     "first_sentence": "the clearest tension is between elaborative strategies, 3/9 (area for growth), and use of semantic organisers, 2/9 (area",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -124,6 +127,7 @@
     "first_sentence": "the pattern that stands out is this: elaborative strategies (elaborative strategies, 3/9 — area for growth) and use of s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -156,6 +160,7 @@
     "first_sentence": "we are now focusing on 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -189,6 +194,7 @@
     "first_sentence": "the emotional picture here is intense.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -219,6 +225,7 @@
     "first_sentence": "the three factors here form a short chain that isn't quite closing.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -254,6 +261,7 @@
      "swedish"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -284,6 +292,7 @@
     "first_sentence": "here's what the three scores together suggest: your self-regulation (self-regulation, adequate) is present but working a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -317,6 +326,7 @@
     "first_sentence": "your \"stop button fires too often\" is the right instinct, and i'd add one layer: the problem isn't only the frequency, b",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -345,6 +355,7 @@
     "first_sentence": "the three scores together tell a coherent story.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -378,6 +389,7 @@
     "first_sentence": "the timing you're describing is the key detail.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -406,6 +418,7 @@
     "first_sentence": "your \"stop button\" observation already named the trigger.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -439,6 +452,7 @@
     "first_sentence": "the confirmation matters: the hum isn't waiting for a trigger.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -469,6 +483,7 @@
      "exchange"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -502,6 +517,7 @@
     "first_sentence": "you've named the mechanism precisely.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -530,6 +546,7 @@
     "first_sentence": "your willingness to collaborate sits at 6, which the scale reads as adequate.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -563,6 +580,7 @@
     "first_sentence": "what you're describing is the gate.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -591,6 +609,7 @@
     "first_sentence": "three cross-links form one circuit in your profile.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "not a will problem — volition (volition) is adequate — but the arithmetic of each attemp"
     ],
@@ -626,6 +645,7 @@
     "first_sentence": "the static you're describing is the hum arriving before the content.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -658,6 +678,7 @@
     "first_sentence": "anchoring to what you confirmed: the static before the book, the single channel, the gap as debt.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -691,6 +712,7 @@
     "first_sentence": "you're right that i sequenced it wrong.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

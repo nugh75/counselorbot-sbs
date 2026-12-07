@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz: benvenuta, ti accompagnerò nella lettura del tuo profilo qsa passo dopo passo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "il blocco davanti a testi lunghi può dipendere dall’assenza di immagini, ma anche da altri aspetti, come la lunghezza de",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "i tuoi punteggi delineano risorse e fatiche nel modo in cui elabori, organizzi e controlli ciò che studi; dopo questi fa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "il collegamento che proponi è plausibile: uso di organizzatori semantici, 2/9 — area di crescita, può rendere più diffic",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -156,6 +160,7 @@
     "first_sentence": "qui leggiamo come emozioni, perseveranza e convinzioni su di te possono influire sullo studio; il prossimo passo sarà «e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -189,6 +194,7 @@
     "first_sentence": "il questionario mostra una concomitanza, non permette di misurare quanto un fattore causi un altro punteggio o una diffi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -219,6 +225,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -254,6 +261,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -282,6 +290,7 @@
     "first_sentence": "i punteggi suggeriscono un’autoregolazione complessivamente adeguata, accanto a difficoltà marcate di orientamento e con",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -315,6 +324,7 @@
     "first_sentence": "sì: mentre usi gli schemi visivi puoi osservare se riesci a conservare il filo del compito più a lungo e a ritrovare la ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -343,6 +353,7 @@
     "first_sentence": "il profilo mostra una base adeguata di volizione, 4/9, insieme a un’area di crescita in mancanza di perseveranza, 7/9, e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -378,6 +389,7 @@
     "first_sentence": "il tuo esempio di matematica rende visibile il passaggio: quando compare «non sono bravo in questo», una difficoltà circ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -406,6 +418,7 @@
     "first_sentence": "ansietà di base, 8/9 — area di crescita, segnala una possibile tensione legata alla prestazione: il timore di non riusci",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -439,6 +452,7 @@
     "first_sentence": "con ansietà di base, 8/9 — area di crescita, la preoccupazione può essere presente già mentre ti avvicini allo studio; i",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -469,6 +483,7 @@
     "first_sentence": "nel tuo profilo, attribuzione a cause controllabili è 6/9, adeguato: riconosci in misura discreta che l’esito può dipend",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -504,6 +519,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -532,6 +548,7 @@
     "first_sentence": "disponibilità alla collaborazione è 6/9, livello adeguato: nella tua autovalutazione c’è una disponibilità presente a co",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -567,6 +584,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -597,6 +615,7 @@
     "first_sentence": "nel tuo profilo, l’ansia elevata (ansietà di base, ansietà di base, 8/9) e le interferenze emotive (interferenze emotive",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -630,6 +649,7 @@
     "first_sentence": "la tua curiosità e il disorientamento iniziale possono convivere: essere interessati a un argomento non rende automatica",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -658,6 +678,7 @@
     "first_sentence": "in questo passo conclusivo, «strategie e consigli», trasformiamo i punti che vuoi allenare in prove piccole e verificabi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -691,6 +712,7 @@
     "first_sentence": "è una preoccupazione legittima.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

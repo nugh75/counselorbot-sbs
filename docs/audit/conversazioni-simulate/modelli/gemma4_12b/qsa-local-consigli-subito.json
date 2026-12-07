@@ -34,6 +34,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -71,6 +72,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
     "first_sentence": "questi sette fattori ti mostrano dove il tuo cervello accelera e dove frena nello studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -134,6 +137,7 @@
     "first_sentence": "le tecniche pratiche per la difficoltà di concentrazione (difficoltà di concentrazione) e per l'uso di organizzatori sem",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -164,6 +168,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
     "first_sentence": "la domanda è legittima: vuoi il «come» adesso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -229,6 +235,7 @@
     "first_sentence": "i tuoi risultati rivelano un legame importante tra strategie elaborative e uso di organizzatori semantici.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -266,6 +273,7 @@
     "first_sentence": "la tua richiesta di avere strumenti pratici immediati per gestire l'ansia e la stanchezza è chiara.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -296,6 +304,7 @@
     "first_sentence": "il tuo profilo rivela un'interazione significativa tra la tua autoregolazione (autoregolazione) e le sfide legate al dis",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -333,6 +342,7 @@
      "pizzeria"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -361,6 +371,7 @@
     "first_sentence": "il contrasto tra la tua volizione (volizione), che è un valore adeguato, e la mancanza di perseveranza (mancanza di pers",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -396,6 +407,7 @@
     "first_sentence": "i due \"trucchetti\" che cerchi — il rituale di 30 secondi e l'azione fisica per reggere un'ora — sono gli strumenti speci",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -424,6 +436,7 @@
     "first_sentence": "l'ansietà di base (ansietà di base) e le interferenze emotive (interferenze emotive) si alimentano a vicenda, creando un",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -459,6 +472,7 @@
     "first_sentence": "le procedure pratiche e i gesti fisici che richiedi — per gestire l'ansietà di base (ansietà di base) e le interferenze ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -487,6 +501,7 @@
     "first_sentence": "un punto solo, perché cambia il trucco che vuoi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -522,6 +537,7 @@
     "first_sentence": "le azioni fisiche e la sequenza di movimenti che richiedi sono strumenti pratici che ti verranno forniti nella sezione «",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -553,6 +569,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -589,6 +606,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -617,6 +635,7 @@
     "first_sentence": "il tuo profilo mostra come l'ansietà di base (ansietà di base) e le interferenze emotive (interferenze emotive) creino u",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che tu non voglia studiare, ma il \"costo\" energetico per dec"
     ],
@@ -652,6 +671,7 @@
     "first_sentence": "non posso confermare la validità della tua sequenza perché, in questa fase, il mio ruolo è individuare la radice della t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -680,6 +700,7 @@
     "first_sentence": "azione prioritaria",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -715,6 +736,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

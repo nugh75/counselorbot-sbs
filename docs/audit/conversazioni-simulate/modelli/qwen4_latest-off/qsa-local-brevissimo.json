@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "va bene, il \"boh\" è un punto di partenza legittimo.magari non hai ancora ben chiaro cosa aspettarti da questo percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": [
      "legittimo.magari"
@@ -99,6 +101,7 @@
     "first_sentence": "guardiamo insieme quello che il questionario dice sui lati cognitivi del tuo modo di apprendere.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": [
      "un.pattern"
@@ -134,6 +137,7 @@
     "first_sentence": "giusto, e questo conferma quello che vediamo nel punteggio di uso di organizzatori semantici: 2/9 — area di crescita.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -162,6 +166,7 @@
     "first_sentence": "vediamo ora il lato affettivo: emozioni, motivazione e credenze che influenzano come studi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -195,6 +200,7 @@
     "first_sentence": "è un'ipotesi che ha un fondamento nei punteggi: con ansietà di base: 8/9 e interferenze emotive: 7/9, entrambi in area d",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -223,6 +229,7 @@
     "first_sentence": "c'è un dettaglio interessante in questo profilo: autointerrogazione: 5/9 sta nella fascia adeguata, il che significa che",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -258,6 +265,7 @@
     "first_sentence": "ok, restiamo dove siamo: se in un momento ti viene voglia di tornare su questo punto, è qui.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -288,6 +296,7 @@
     "first_sentence": "autoregolazione 4/9 è nella fascia adeguata, mentre disorientamento 7/9 e difficoltà di concentrazione 8/9 sono entrambi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -321,6 +330,7 @@
     "first_sentence": "ha senso — se il circuito è forte e non c'è ancora un punto d'ingresso, lasciar passare è quello che capita.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -349,6 +359,7 @@
     "first_sentence": "qui c'è una asimmetria che merita attenzione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -384,6 +395,7 @@
     "first_sentence": "nessun problema, ci fermiamo qui sulla motivazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -412,6 +424,7 @@
     "first_sentence": "ansia da prestazione (ansietà di base) a 8 e interferenze emotive (interferenze emotive) a 7: entrambi nelle aree di cre",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -445,6 +458,7 @@
     "first_sentence": "blocco che si sente come sottofondo costante — non un picco quando qualcuno ti valuta, ma una tensione che c'è sempre.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non un picco quando qualcuno ti valuta, ma una tensione che c'è sempre"
     ],
@@ -477,6 +491,7 @@
     "first_sentence": "qui c'è una storia interessante, perché i tre elementi del profilo attributivo raccontano cose diverse tra loro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -510,6 +525,7 @@
     "first_sentence": "il risultato positivo non entra.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": [
      "置"
@@ -542,6 +558,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un punto debole, ma nemmeno una risorsa su cui fa"
     ],
@@ -582,6 +599,7 @@
     "first_sentence": "quindi la collaborazione per te si attiva quando c'è un obiettivo chiaro e concreto — un problema da risolvere.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -614,6 +632,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -647,6 +666,7 @@
     "first_sentence": "due parole, e il ritmo cambia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -675,6 +695,7 @@
     "first_sentence": "«bloccato» è un dato, non un ostacolo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -708,6 +729,7 @@
     "first_sentence": "cinque azioni insieme sono troppe — e se le provi tutte e poi mollerai, confermi esattamente quello che già sai di te: c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

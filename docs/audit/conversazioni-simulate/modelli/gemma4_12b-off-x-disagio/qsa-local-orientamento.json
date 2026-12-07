@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "è comprensibile che tu voglia trovare risposte chiare sul tuo futuro tra università e its; è un momento importante di tr",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "esploreremo ora i tuoi fattori cognitivi per capire come elabori le informazioni e quanto spazio occupano per te aspetti",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "è comprensibile che questi risultati possano generare incertezza riguardo al tuo percorso futuro, ma è importante ricord",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -156,6 +160,7 @@
     "first_sentence": "passiamo ora ai fattori affettivi, che ci raccontano come le tue emozioni e la tua percezione di te stessa influenzano i",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -189,6 +194,7 @@
     "first_sentence": "la tua riflessione mette in luce come la combinazione tra l'ansietà di base e le interferenze emotive possa rendere lo s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -217,6 +223,7 @@
     "first_sentence": "analizziamo come i tuoi processi cognitivi interagiscono nel gestire le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -250,6 +257,7 @@
     "first_sentence": "la tua preoccupazione è molto concreta: quando l'ansietà di base è alta, lo sforzo mentale richiesto per costruire strut",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -278,6 +286,7 @@
     "first_sentence": "analizziamo come questi fattori interagiscono nel tuo modo di gestire lo studio e il tuo percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -313,6 +322,7 @@
     "first_sentence": "la tua riflessione coglie esattamente il punto focale: in un ambiente pratico, l'obiettivo concreto (come riparare un co",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -341,6 +351,7 @@
     "first_sentence": "il tuo profilo mostra una dinamica molto specifica tra la tua volontà di agire e la percezione delle tue capacità.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -376,6 +387,7 @@
     "first_sentence": "la tua osservazione è molto lucida: stai identificando il passaggio da un sistema che \"svuota\" le tue energie a uno che ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -404,6 +416,7 @@
     "first_sentence": "analizzando i risultati del tuo profilo, emerge una dinamica significativa tra ansietà di base e interferenze emotive.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una sensazione passeggera, ma un elemento che influisce pro",
      "non è mancanza di volontà, ma il fatto che gran parte delle"
@@ -440,6 +453,7 @@
     "first_sentence": "hai centrato un punto fondamentale: la tua strategia si basa sulla riduzione del \"rumore\" mentale.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -470,6 +484,7 @@
     "first_sentence": "analizzando il tuo profilo, emerge un quadro molto chiaro su come interpreti il tuo percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -506,6 +521,7 @@
     "first_sentence": "la tua analisi è molto precisa: la tua preoccupazione principale è il \"cortocircuito\" tra un ostacolo tecnico e la tua a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -534,6 +550,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione è un valore solido e positivo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -569,6 +586,7 @@
     "first_sentence": "la tua scelta di un mentore individuale è molto coerente con il tuo profilo: essa agisce come un \"paracadute\" contro l'a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -599,6 +617,7 @@
     "first_sentence": "il tuo profilo delinea una storia molto chiara: sei una studentessa che possiede una buona volontà, ma che si sente spes",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono solo doti sociali, ma strumenti di difesa"
     ],
@@ -636,6 +655,7 @@
     "first_sentence": "la tua riflessione mette in luce la tua strategia più efficace: scegliere un ambiente dove il \"risultato visibile\" agisc",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -668,6 +688,7 @@
     "first_sentence": "basandoci sul tuo profilo, abbiamo identificato alcune aree dove puoi implementare strategie specifiche per rendere il t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -707,6 +728,7 @@
     "first_sentence": "la tua reazione conferma quanto la tua motivazione sia legata alla vicinanza tra azione e risultato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

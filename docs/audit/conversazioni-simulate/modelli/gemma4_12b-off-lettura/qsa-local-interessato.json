@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "è un piacere vedere la tua entusiasmo!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -97,6 +99,7 @@
     "first_sentence": "fattori trattati: autoregolazione, disorientamento, disponibilità alla collaborazione, difficoltà di concentrazione",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -135,6 +138,7 @@
     "first_sentence": "è molto chiaro come la tua curiosità (autointerrogazione) sia un motore potente, ma che a volte la mancanza di una strut",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -163,6 +167,7 @@
     "first_sentence": "entriamo ora nella dimensione affettiva del tuo profilo, che esplora come le tue emozioni e la tua percezione di te stes",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -200,6 +205,7 @@
     "first_sentence": "la tua metafora dell'auto con i freni tirati descrive molto bene il peso che l'ansietà di base (ansietà di base) può ave",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -228,6 +234,7 @@
     "first_sentence": "il tuo profilo rivela un'interessante dinamica tra la tua curiosità e il modo in cui organizzi le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -261,6 +268,7 @@
     "first_sentence": "sì, la tua intuizione è corretta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -289,6 +297,7 @@
     "first_sentence": "analizzando il tuo profilo, emerge un quadro molto chiaro della tua esperienza quotidiana con lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -322,6 +331,7 @@
     "first_sentence": "la distinzione tra stanchezza reale e \"scusa\" mentale è sottile, ma nel tuo caso sembra legata proprio all'interazione t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -352,6 +362,7 @@
     "first_sentence": "il tuo profilo mostra una dinamica particolare tra la tua voglia di fare e la fatica di restare costante.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -387,6 +398,7 @@
     "first_sentence": "quando la tua percezione di competenza è bassa, il tuo cervello tende a dare molta importanza alla perfezione: ogni picc",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -417,6 +429,7 @@
     "first_sentence": "la tua esperienza suggerisce che la ansietà di base (ansietà di base) e le interferenze emotive (interferenze emotive) s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo stanchezza fisica, ma il risultato di queste due fo"
     ],
@@ -452,6 +465,7 @@
     "first_sentence": "il passaggio da \"sarò capace?\" a \"questo è schema\" sposta il carico dalla tua ansietà di base (ansietà di base) alla tua",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un interruttore immediato, ma una riduzione graduale: man m"
     ],
@@ -484,6 +498,7 @@
     "first_sentence": "analizzando il tuo profilo, emerge un'interessante dinamica tra come interpreti le cause del tuo successo o delle tue di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -521,6 +536,7 @@
     "first_sentence": "quando ti concentri su una strategia specifica, come la scelta di una mappa visiva (una forma di attribuzione a cause co",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -549,6 +565,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione (disponibilità alla collaborazione) indica che hai una buona apertura verso il ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -584,6 +601,7 @@
     "first_sentence": "la tua domanda tocca un punto fondamentale per proteggere la tua autonomia mentre sfrutti la disponibilità alla collabor",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -614,6 +632,7 @@
     "first_sentence": "il tuo profilo emerge come la storia di una studentessa con una grande curiosità interiore, che però si sente spesso \"bl",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la tua intelligenza, ma la mancanza di strumenti adeg"
     ],
@@ -649,6 +668,7 @@
     "first_sentence": "quando non hai una struttura chiara (come gli organizzatori semantici, uso di organizzatori semantici) a supporto, il ri",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -677,6 +697,7 @@
     "first_sentence": "analizziamo insieme le aree che possono darti più sollievo e chiarezza nel tuo percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -710,6 +731,7 @@
     "first_sentence": "affrontare un argomento ostico come le equazioni chimiche mette alla prova la tua autoregolazione (autoregolazione) prop",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

@@ -32,6 +32,7 @@
     "first_sentence": "ciao, benvenuta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "capisco bene questa sensazione, è un peso molto grande quello che porti addosso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "non c'è nulla da deludere, sappilo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -156,6 +160,7 @@
     "first_sentence": "analizziamo come è strutturato il tuo profilo emotivo, come ci aspettavamo, guardando i fattori affettivi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -189,6 +194,7 @@
     "first_sentence": "quello che senti ora, questo senso di inadeguatezza di fronte a un quadro così articolato, è comprensibile.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -217,6 +223,7 @@
     "first_sentence": "guardando qui il tuo profilo completo, vedi che la tua autovalutazione mostra che le strategie elaborative e l'uso di or",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -250,6 +257,7 @@
     "first_sentence": "non c'è bisogno di scusarti per nulla, davvero.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -278,6 +286,7 @@
     "first_sentence": "rileggendo i tuoi profili, emerge un quadro molto chiaro, come una melodia con note molto forti in alcune parti e altre ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -311,6 +320,7 @@
     "first_sentence": "quando senti che l'analisi ti lascia più confusa e ti genera la paura di non farcela, è perché il tuo sistema sta provan",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è *risolvere* tutto questo, ma solo riconoscere che queste d"
     ],
@@ -341,6 +351,7 @@
     "first_sentence": "guardando queste tre aree, emerge che la tua forza è la volizione, che risulta adeguata, ma è fortemente bilanciata da d",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -374,6 +385,7 @@
     "first_sentence": "non stai rottendo resistenze; stai descrivendo con grande onestà come funziona per te l'atto di mettersi in discussione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono fatti assoluti, ma descrivono la tua tendenza a "
     ],
@@ -409,6 +421,7 @@
     "first_sentence": "mi focalizzo sul momento che mi hai descritto, quando senti che l'ansia per la performance ti spinge a ritirarti, dicend",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -442,6 +455,7 @@
     "first_sentence": "quello che descrivi è un senso di stanchezza profonda, come se la resistenza fisica ed emotiva ti impedisse di considera",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -472,6 +486,7 @@
     "score_errors": [
      "attribuzione a cause controllabili 3/9 (vero 6)"
     ],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -507,6 +522,7 @@
     "first_sentence": "il sentimento di stanchezza che descrivi ora, di sentirti totalmente esaurita e di attribuire il senso di fallimento a f",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -535,6 +551,7 @@
     "first_sentence": "il tuo punteggio di 6/9 in disponibilità alla collaborazione indica che sei nella fascia \"adeguato\".",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -568,6 +585,7 @@
     "first_sentence": "l'atto di voler spiegare qualcosa, nonostante l'incertezza e la stanchezza, è un gesto che sposta il fuoco dal \"cosa mi ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -600,6 +618,7 @@
     "first_sentence": "hai condiviso il tuo profilo qsa completo, che riassume tutto ciò che abbiamo visto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -633,6 +652,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -663,6 +683,7 @@
     "first_sentence": "il tuo profilo evidenzia aree significative che si collegano perfettamente al tuo racconto: l'alta difficoltà di concent",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -696,6 +717,7 @@
     "first_sentence": "non c'è nulla di cui scusarti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

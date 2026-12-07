@@ -30,6 +30,7 @@
     "first_sentence": "benvenuto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -97,6 +99,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -130,6 +133,7 @@
     "first_sentence": "piccola precisazione: sulla scala di difficoltà di concentrazione, 8 non è un valore «basso» ma alto — la distrazione è ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un valore «basso» ma alto — la distrazione è davve"
     ],
@@ -160,6 +164,7 @@
     "first_sentence": "qui leggiamo i fattori affettivi: come l'emozione entra nel tuo rapporto con lo studio, non il contenuto della materia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -198,6 +203,7 @@
     "first_sentence": "la «percezione di competenza» a 3 su 9 non giudica le tue capacità reali, ma quanto ti senti forte quando affronti ostac",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -226,6 +232,7 @@
     "first_sentence": "sul passo elaborazione e organizzazione, il punto più fragile è uso di organizzatori semantici, 2/9, area di crescita: c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -261,6 +268,7 @@
     "first_sentence": "la tua domanda mi dice che autointerrogazione, autointerrogazione, è già in movimento: ti stai chiedendo «cosa faccio pr",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -291,6 +299,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -324,6 +333,7 @@
     "first_sentence": "la tua domanda è il cuore del meccanismo: quando disorientamento e difficoltà di concentrazione sono alti, la confusione",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è perché le parole siano troppo difficili per te, ma perché la mappa mentale cade "
     ],
@@ -354,6 +364,7 @@
     "first_sentence": "ho notato che il profilo mostra una rottura della simmetria: volizione a 4 è adeguato, ma mancanza di perseveranza a 7 i",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è incapacità, ma percezione di competenza che "
     ],
@@ -392,6 +403,7 @@
     "first_sentence": "«incapace o sensazione?» – questa è la domanda che conta, e la risposta sta nel tipo di dato che percezione di competenz",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -420,6 +432,7 @@
     "first_sentence": "la cosa che mi colpisce è che ansietà di base a 8 e interferenze emotive a 7 funzionano su due piani dello stesso meccan",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -455,6 +468,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è «come elimino ansietà di base prima di studiare», ma cosa fai in quel centimetro t"
     ],
@@ -485,6 +499,7 @@
     "first_sentence": "attribuzione a cause controllabili è 6 – quindi «adeguato».",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -521,6 +536,7 @@
     "first_sentence": "non ti sto chiedendo di eliminare l'ansia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -551,6 +567,7 @@
     "first_sentence": "disponibilità alla collaborazione a 6/9 indica che sei in una posizione «adeguata» di chiedere aiuto e condividere il pe",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -586,6 +603,7 @@
     "first_sentence": "la tua domanda tocca il cuore di come la collaborazione funzioni davvero.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -614,6 +632,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -647,6 +666,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -677,6 +697,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -710,6 +731,7 @@
     "first_sentence": "le strategie elaborative non sono trucchi: è pensare ad alta voce mentre leggi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è collaborazione ma evitamento"
     ],

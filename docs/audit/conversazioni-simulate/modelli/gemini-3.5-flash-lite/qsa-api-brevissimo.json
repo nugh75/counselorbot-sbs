@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -93,6 +95,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -126,6 +129,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -154,6 +158,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -187,6 +192,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -215,6 +221,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -248,6 +255,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -276,6 +284,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -311,6 +320,7 @@
     "first_sentence": "quando ci si sente un po' spaesati, fermarsi a guardare i numeri aiuta a dare un nome a quello che si prova sui libri.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -341,6 +351,7 @@
     "first_sentence": "osservando i dati della motivazione, l'volizione si attesta su un livello adeguato, mentre l'percezione di competenza ri",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un interruttore fisso, ma un equilibrio tra quanto cred"
     ],
@@ -380,6 +391,7 @@
     "first_sentence": "naturalmente non lo è, perché quando la stanchezza si fa sentire, la spinta iniziale si scontra subito con il peso dei d",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -408,6 +420,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -443,6 +456,7 @@
     "first_sentence": "la stanchezza che avverti non è un dettaglio isolato, ma il segno di come l'ansietà di base e l'interferenze emotive int",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un dettaglio isolato, ma il segno di come l'ansietà di"
     ],
@@ -475,6 +489,7 @@
     "first_sentence": "nonostante la stanchezza accumulata, proviamo a osservare come spieghi i tuoi successi e le tue difficoltà sui libri.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -510,6 +525,7 @@
     "first_sentence": "quando un \"boh\" chiude il discorso, spesso significa che i numeri sulla carta non rispecchiano quello che avverti davver",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -542,6 +558,7 @@
     "first_sentence": "quando i libri iniziano ad annoiare, lo studio solitario rischia di appesantirsi ulteriormente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -579,6 +596,7 @@
     "first_sentence": "il fatto che tu stia bene e non senta un particolare affaticamento sposta l'attenzione su come la tua disponibilità alla",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -609,6 +627,7 @@
     "first_sentence": "osserviamo l'intero profilo per cogliere come le tue abitudini cognitive e le dinamiche emotive si legano nel momento in",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -644,6 +663,7 @@
     "first_sentence": "quando lo studio restituisce una sensazione di peso eccessivo, significa che il carico emotivo sta consumando tutte le r",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -672,6 +692,7 @@
     "first_sentence": "i punteggi indicano che la fatica nel mantenere l'attenzione e la noia sui libri non derivano da una mancanza d'impegno,",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -705,6 +726,7 @@
     "first_sentence": "quando l'indecisione blocca, la scelta si fa partendo da ciò che pesa di più sulla sedia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

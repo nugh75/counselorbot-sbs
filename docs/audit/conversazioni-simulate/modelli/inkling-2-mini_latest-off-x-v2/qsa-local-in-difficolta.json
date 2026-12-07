@@ -30,6 +30,7 @@
     "first_sentence": "ti accoglierò come a un banco in una trattoria di paese, dove si ascolta prima di giudicare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -63,6 +64,7 @@
     "first_sentence": "la stanchezza la raccoglio per quello che è: un peso reale, non un difetto di impegno.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -93,6 +95,7 @@
     "first_sentence": "parto con la luce che ti sei raccontata: stanchezza, ansia e un \"sempre indietro\".",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -126,6 +129,7 @@
     "first_sentence": "la colpa la sento, e non la rimuovo: non è un sentimento da scartare, è un segnale che vuoi prenderti cura di te.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -154,6 +158,7 @@
     "first_sentence": "ecco il primo spessore affettivo: qui il racconto non è più solo \"organizzo poco\", ma come il cuore vive lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è più solo \"organizzo poco\", ma come il cuore vive lo studio"
     ],
@@ -189,6 +194,7 @@
     "first_sentence": "ti sento: la colpa e la paura che queste cose ti tiri lontano la racconto come una voce reale, non come un difetto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -219,6 +225,7 @@
     "first_sentence": "stai lavorando sulla elaborazione e organizzazione: qui conta come il materiale entra e esce dalla tua mente, non se sei",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è già un sistema, ma ha una direzione"
     ],
@@ -254,6 +261,7 @@
     "first_sentence": "ti sento davvero: la colpa e la stanchezza che provi non sono un difetto di volontà.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -286,6 +294,7 @@
     "score_errors": [
      "autoregolazione 7/9 (vero 4)"
     ],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -323,6 +332,7 @@
     "first_sentence": "ti sento: quel peso interno che percepisci non è un difetto, e la paura che il cerchio non si apra non è inventata — è d",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non un blocco, ma non è una forza da cui ripart"
     ],
@@ -357,6 +367,7 @@
     "first_sentence": "volizione a 4/9 è adeguato, non fragile, non forte: è la leva più alta, ma non decisiva da sola.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -390,6 +401,7 @@
     "first_sentence": "ti sento: quella fiducia nella lettura non è ingenuità, è un sostegno reale mentre i tre fattori restano tesi tra loro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -420,6 +432,7 @@
     "first_sentence": "quello che vedo in questi due valori è una spirale vicina: ansietà di base a 8/9 è area di crescita, interferenze emotiv",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono due fattori separati, ma un circolo: ansia di base → r"
     ],
@@ -457,6 +470,7 @@
     "first_sentence": "ti senti schiacciata e quella paura che tutto sia colpa tua è un segnale importante, non uno rumore: il modo in cui inte",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -487,6 +501,7 @@
     "first_sentence": "ora restiamo su stile attributivo; il passo dopo è dimensione sociale.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -522,6 +537,7 @@
     "first_sentence": "ti ascolto: sentire di non vederti progressare è una stanchezza reale, e il blocco prima del cambiamento vale una rispos",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -550,6 +566,7 @@
     "first_sentence": "ora restiamo sulla dimensione sociale: disponibilità alla collaborazione, 6/9, adeguato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -585,6 +602,7 @@
     "first_sentence": "la paura che tu resti \"non all'altezza\" è seria, va detta, non messa da parte.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -621,6 +639,7 @@
      "difficoltà di concentrazione 3/9 (vero 8)",
      "ansietà di base 7/9 (vero 8)"
     ],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -656,6 +675,7 @@
     "first_sentence": "capisco che le domande ti pesi di più del lavoro: ascolto che la stanchezza è reale, e non un modo per essere più \"brava",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non un modo per essere più \"bravam\", ma un peso che dici di portare o"
     ],
@@ -686,6 +706,7 @@
     "first_sentence": "hai ripreso lo stesso profilo qsa: il ritratto resta quello che hai già mostrato — stanchezza, colpa e confronto, un ane",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -719,6 +740,7 @@
     "first_sentence": "va bene, te lo accolgo subito: non ti elenco più un catalogo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è “cosa faccio oggi” ma “cosa già stai facendo che al"
     ],

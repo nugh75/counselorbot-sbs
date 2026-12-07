@@ -30,6 +30,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -63,6 +64,7 @@
     "first_sentence": "va bene, procediamo a un ritmo adatto a te.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "il tuo profilo, basato sulla tua autovalutazione, disegna un quadro in cui le risorse relazionali e progettuali si alter",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -130,6 +133,7 @@
     "first_sentence": "il fatto che i numeri ti facciano sentire più piccola rispetto alle altre è un'emozione concreta, e non serve che tu te ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -163,6 +167,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -198,6 +203,7 @@
     "first_sentence": "quello che mi stai dicendo ha due piani che si toccano: il corpo che si chiude — mani che tremano, respiro corto, pianto",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -226,6 +232,7 @@
     "first_sentence": "quella paura — che se non sei perfetta nessuno ti vuole più per come sei — tocca da vicino il terreno su cui ci spostiam",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -259,6 +266,7 @@
     "first_sentence": "\"non ce la faccio più\" lo sento, e non lo minimizzo: è stanchezza vera, non un'esagerazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -287,6 +295,7 @@
     "first_sentence": "quel silenzio che scegli nel gruppo è, in fondo, anche un non-portare-a-termine: ti fermi a metà di un pensiero, non lo ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -320,6 +329,7 @@
     "first_sentence": "«mi alzo di scatto» — il movimento è rapido, un arresto netto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -348,6 +358,7 @@
     "first_sentence": "quando ti alzi di scatto e chiudi il libro, quella sensazione di non capire nulla può dipendere anche da come ti avvicin",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -381,6 +392,7 @@
     "first_sentence": "la prima riga, e poi il libro si chiude.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -411,6 +423,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -446,6 +459,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -478,6 +492,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -515,6 +530,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -543,6 +559,7 @@
     "first_sentence": "nel profilo, un'area è segnalata come «un fattore su cui lavorare»: la gestione delle emozioni, 3/9.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -576,6 +593,7 @@
     "first_sentence": "il tremito non è la prova che non ce la fai.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

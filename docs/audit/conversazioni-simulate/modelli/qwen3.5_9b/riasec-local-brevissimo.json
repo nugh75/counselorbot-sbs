@@ -32,6 +32,7 @@
     "first_sentence": "ciao, bello essere qui con te.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è chiuderti in una casella, ma offrirti qualche direzione da"
     ],
@@ -69,6 +70,7 @@
     "first_sentence": "semplice e diretto, mi piace.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è tra le più alte, ma resta presente, e convenziona"
     ],
@@ -136,6 +139,7 @@
     "first_sentence": "json",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -167,6 +171,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -200,6 +205,7 @@
     "first_sentence": "codice e disegno.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -228,6 +234,7 @@
     "first_sentence": "la conferma dei tuoi punteggi è chiara: investigativo e artistico sono i filoni più alti, mentre imprenditoriale e reali",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -263,6 +270,7 @@
     "first_sentence": "{\"reading\": []}",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -293,6 +301,7 @@
     "first_sentence": "le tue due aree più alte sono investigativo e artistico.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -326,6 +335,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su 4.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

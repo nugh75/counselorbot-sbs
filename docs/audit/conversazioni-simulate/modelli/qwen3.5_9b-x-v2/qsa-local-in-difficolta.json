@@ -32,6 +32,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -68,6 +69,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -96,6 +98,7 @@
     "first_sentence": "strategie elaborative si registra al livello inferiore, identificato come area di crescita.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -131,6 +134,7 @@
     "first_sentence": "mi sento con te.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un segno di inadeguatezza, ma un indicatore di dove concent"
     ],
@@ -161,6 +165,7 @@
     "first_sentence": "ansietà di base è al livello 8, nell'area di crescita: qui misuriamo il tono generale di tensione presente anche senza s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è mancanza di forza, ma indica che la fatica ti porta"
     ],
@@ -198,6 +203,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -226,6 +232,7 @@
     "first_sentence": "vedo che leggere questi punteggi ti fa sentire \"rotta\", e capisco perché: quando l'ansia è alta, i numeri sembrano confe",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è mancanza di capacità, ma come si accende la luce quand"
     ],
@@ -263,6 +270,7 @@
     "first_sentence": "capisco che la mappa concettuale si trasformi in una prova di giudizio per te: \"se non ce la faccio, significa che sono ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -293,6 +301,7 @@
     "first_sentence": "vedo che la confusione e la dispersione si alimentano a vicenda: quando difficoltà di concentrazione è alta, arrivi a di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -328,6 +337,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una scintilla eterna, ma una leva che richiede sforzo "
     ],
@@ -358,6 +368,7 @@
     "first_sentence": "vedo questo profilo e noto una dinamica precisa: volizione risulta adeguato a 4, ma l'area di crescita nella mancanza di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -395,6 +406,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -425,6 +437,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è eliminare completamente la paura prima di iniziare, ma riconoscere quando il livello"
     ],
@@ -462,6 +475,7 @@
      "pallavolo"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che tu sia meno capace, ma che il carico emotivo sta con",
      "non è cedendo alla paura, ma proteggendo la tua energia co"
@@ -493,6 +507,7 @@
     "first_sentence": "l'attenzione è ora su come ti approcci alle difficoltà scolastiche.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che tu sia incompetente, ma che non riconosci il valore d"
     ],
@@ -528,6 +543,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su stile attributivo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -556,6 +572,7 @@
     "first_sentence": "vedo che hai bisogno di parlare del fatto sociale, l'unico aspetto della dimensione attuale.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -591,6 +608,7 @@
      "pallavolo"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è isolamento sociale, ma un modo per ricaricare la bat"
     ],
@@ -621,6 +639,7 @@
     "first_sentence": "il tuo profilo conferma un intreccio complesso: un'alta ansietà di base (ansietà di base, 8) e interferenze emotive (int",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -656,6 +675,7 @@
      "pallavolo"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -684,6 +704,7 @@
     "first_sentence": "il tuo profilo mostra un quadro chiaro: l'ansietà di base (ansietà di base, 8) e le interferenze emotive (interferenze e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -717,6 +738,7 @@
     "first_sentence": "capisco perfettamente: quando la mente è affollata dalla stanchezza e dall'ansietà, parlare a voce alta può sembrare un ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "non preoccuparti, è del tutto normale avere dubbi all'inizio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono giudizi, ma elementi della tua storia che"
     ],
@@ -99,6 +101,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -136,6 +139,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -166,6 +170,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -201,6 +206,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -231,6 +237,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -268,6 +275,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -296,6 +304,7 @@
     "first_sentence": "analizziamo come interagiscano le tue strategie autoregolative (strategie autoregolative) e la carenza nel controllo del",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma la necessità di costruire del"
     ],
@@ -333,6 +342,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono regole rigide, ma strumenti pratici, come una c"
     ],
@@ -367,6 +377,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -400,6 +411,7 @@
     "first_sentence": "la tua preoccupazione sul \"sentirti stupida\" nasce dal fatto che, con una percezione di competenza (percezione di compet",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -430,6 +442,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -463,6 +476,7 @@
     "first_sentence": "il termine \"normale\" per ansietà e controllo delle emozioni (ansietà e controllo delle emozioni) non significa che tu no",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una questione di tempo o di respirare, ma di \"cambio di prospettiva\""
     ],
@@ -497,6 +511,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -530,6 +545,7 @@
     "first_sentence": "la \"storia\" non è un film da inventare, ma il ragionamento automatico che la tua mente usa per spiegare un risultato e d",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un film da inventare, ma il ragionamento automatico ch"
     ],
@@ -560,6 +576,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -593,6 +610,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -623,6 +641,7 @@
     "first_sentence": "sulla base dei risultati, identifichiamo tre percorsi pratici per costruire le \"ancore\" che cerchi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -659,6 +678,7 @@
     "first_sentence": "la \"pratica di recupero\" non è un test sulla tua intelligenza, ma un allenamento per la tua mente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un test sulla tua intelligenza, ma un allenamento per la tua men",
      "non è una sentenza, ma una mappa delle tue abitudini"

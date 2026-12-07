@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono test, ma inviti a riflettere su di te "
     ],
@@ -65,6 +66,7 @@
     "first_sentence": "capisco perfettamente come ti senti; la stanchezza e il confronto con gli altri possono pesare molto, soprattutto in un ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è quello di metterti alla prova, ma di camminare insieme a te",
      "non è un compito da svolgere da sola, ma uno spazio protetto dove espl"
@@ -98,6 +100,7 @@
     "first_sentence": "cominciamo a dare un nome e una forma alle tue riflessioni, leggendo il tuo profilo come una mappa delle tue risorse att",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -131,6 +134,7 @@
     "first_sentence": "il contrasto che descrivi è molto profondo: da una parte hai una visione molto chiutara della tua direzione futura e una",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -159,6 +163,7 @@
     "first_sentence": "chiudiamo la panoramica generale per concentrarci ora sulla gestione delle tue emozioni e dell'ansia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -192,6 +197,7 @@
     "first_sentence": "fermarti e respirare profondamente è una reazione molto chiara: è il tuo corpo che reagisce al momento in cui la paura d",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -220,6 +226,7 @@
     "first_sentence": "la tua fatica nel gestire la paura di sbagliare è un tassello importante del tuo racconto, che ora esploreremo guardando",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -253,6 +260,7 @@
     "first_sentence": "questa reazione fisica — il cuore che si blocca — è un segnale molto chiaro di come la tua mente cerchi di proteggerti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una semplice mancanza di volontà, ma può essere interpretato come "
     ],
@@ -283,6 +291,7 @@
     "first_sentence": "questa ricerca di protezione nel comunicare è un elemento importante del tuo racconto, poiché influenza la tua energia e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -318,6 +327,7 @@
     "first_sentence": "il sentimento di \"fallimento anticipato\" che descrivi è un peso significativo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di capacità, ma la fatica di sostenere lo sfo"
     ],
@@ -348,6 +358,7 @@
     "first_sentence": "la tua sensazione di stanchezza davanti alla monotonia è strettamente legata a come gestisci le tue energie e le tue ris",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -381,6 +392,7 @@
     "first_sentence": "il senso di \"leggere senza capire\" può essere molto frustrante, perché ti porta a sentire che il tuo sforzo non stia pro",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -409,6 +421,7 @@
     "first_sentence": "il modo in cui gestisci la complessità delle informazioni che apprendi si intreccia profondamente con la tua percezione ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -442,6 +455,7 @@
     "first_sentence": "questa discrepanza tra la tua autovalutazione di 7/9 e la sensazione di \"fortuna\" suggerisce una distinzione importante:",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -472,6 +486,7 @@
     "first_sentence": "concludiamo qui l'esplorazione sulla fiducia e sulla tua visione futura.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -505,6 +520,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -533,6 +549,7 @@
     "first_sentence": "la tua storia racconta di una ragazza che possiede solide capacità, ma che spesso fatica a vederle a causa della nebbia ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -566,6 +583,7 @@
     "first_sentence": "capisco bene che, quando ci si sente fragili, guardare dentro può sembrare un gesto troppo esposto, quasi come toccare u",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

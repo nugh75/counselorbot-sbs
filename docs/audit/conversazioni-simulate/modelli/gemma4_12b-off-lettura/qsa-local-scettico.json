@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -63,6 +64,7 @@
     "first_sentence": "è comprensibile che tu possa nutrire dei dubbi su quanto un semplice questionario possa rivelare della tua personalità o",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è nel test come verità assoluta, ma nella possibilità che, osserv"
     ],
@@ -97,6 +99,7 @@
     "first_sentence": "iniziamo esplorando i tuoi fattori cognitivi, che rappresentano il modo in cui il tuo cervello elabora le informazioni e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "capisco perfettamente la tua frustrazione: quando si leggono termini come \"area di crescita\", può sembrare un modo elega",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è il mio intento giustificare i tuoi voti, ma identificare gli ostacoli pra",
      "non è una teoria da manuale, ma una dinamica concreta: quando"
@@ -165,6 +169,7 @@
     "first_sentence": "passiamo ora a esplorare i fattori affettivi, che descrivono il tuo mondo emotivo e come le tue sensazioni influenzano i",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -198,6 +203,7 @@
     "first_sentence": "capisco la tua osservazione: è frustrante quando le parole \"volizione\" o \"competenze\" sembrano non combaciare con la sen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è più una risorsa fluida, ma si scontra con una barriera e",
      "non è un concetto teorico, ma la reazione del tuo cervello "
@@ -229,6 +235,7 @@
     "first_sentence": "analizziamo come le tue abitudini mentali interagiscono tra loro per influenzare il tuo modo di studiare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -262,6 +269,7 @@
     "first_sentence": "capisco perfettamente la tua frustrazione: sembra che queste analisi restino in superficie mentre tu stai cercando di ca",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che il test ignora il tuo blocco, ma identifica che il blocco avvi"
     ],
@@ -294,6 +302,7 @@
     "first_sentence": "analizziamo come i tuoi processi interni reagiscono quando la difficoltà del materiale aumenta, per capire cosa succede ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma una risposta del cervello a u"
     ],
@@ -329,6 +338,7 @@
     "first_sentence": "capisco la tua frustrazione: quando il cervello va in panico, parlare di \"mappe\" o \"meccanismi\" può sembrare un esercizi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una tua mancanza di volontà, ma la conseguenza diretta: la tu"
     ],
@@ -359,6 +369,7 @@
     "first_sentence": "analizziamo come questi fattori interagiscono per creare la sensazione di \"blocco\" che descrivi quando la difficoltà aum",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è pigrizia, ma indica che è difficile manten",
      "non è un cedimento della tua volontà, ma il risultato di un carico di "
@@ -395,6 +406,7 @@
     "first_sentence": "capisco perfettamente il tuo punto: può sembrare contraddittorio che un test possa dire che \"vuoi\" fare le cose, se poi ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -425,6 +437,7 @@
     "first_sentence": "le tue risposte e i tuoi punteggi raccontano una storia di grande sforzo interiore.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un \"sentimento\", ma agisce come un rumore di fond"
     ],
@@ -462,6 +475,7 @@
     "first_sentence": "hai ragione a sottolineare che, nel momento in cui il blocco avviene, la distinzione tra paura e frustrazione svanisce: ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -492,6 +506,7 @@
     "first_sentence": "analizzando i tuoi risultati, emerge un contrasto molto interessante tra come percepisci le cause dei tuoi risultati e c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -525,6 +540,7 @@
     "first_sentence": "capisco perfettamente perché questa distinzione possa sembrarti artificiale; nel tuo vissuto, la consapevolezza che devi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono un giudizio sul tuo valore, ma una mappa: servono a capire c"
     ],
@@ -555,6 +571,7 @@
     "first_sentence": "analizzando il tuo profilo, la tua disponibilità alla collaborazione (disponibilità alla collaborazione) risulta adeguat",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -588,6 +605,7 @@
     "first_sentence": "è comprensibile che l'idea di \"interagire\" possa sembrarti un peso insostenibile quando senti di avere la batteria scari",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un invito a \"cambiare chi sei\", ma a scegliere uno strumento che"
     ],
@@ -620,6 +638,7 @@
     "first_sentence": "il tuo profilo racconta una storia di grande sforzo interiore in cui la tua \"batteria\" si scarica rapidamente perché dev",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono pigrizia, ma il risultato di una mente che"
     ],
@@ -657,6 +676,7 @@
     "first_sentence": "hai perfettamente ragione a sottolineare questa distinzione: quella sensazione di avere le \"gambe che non reggono\" non è",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una scelta, ma un segnale di un sistema che ",
      "non è qualcosa che crei tu, ma è il risultato di questo dopp"
@@ -690,6 +710,7 @@
     "first_sentence": "analizziamo le aree dove la tua \"batteria\" si scarica più velocemente e vediamo come possiamo proteggerla attraverso alc",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -725,6 +746,7 @@
     "first_sentence": "hai ragione a sottolineare che una mappa concettuale non può colmare il senso di vuoto o la stanchezza profonda che sent",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di capacità intellettuali, ma il peso di un carico emotivo ",
      "non sono \"trucchi\" per forzarti a studiare di più, ma tentativi di costruire una pi"

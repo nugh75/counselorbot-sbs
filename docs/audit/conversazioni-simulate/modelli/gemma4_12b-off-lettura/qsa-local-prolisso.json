@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "è del tutto comprensibile che tu ti senta un po' agitata con un esame così vicino e le aspettative della tua famiglia ch",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
     "first_sentence": "analizziamo insieme i tuoi fattori cognitivi, che ci raccontano molto su come elabori le informazioni e gestisci l'atten",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -136,6 +139,7 @@
     "first_sentence": "è molto chiaro come la tua capacità di autointerrogazione (autointerrogazione, 5/9) si manifesti in quella spinta a non ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -164,6 +168,7 @@
     "first_sentence": "analizziamo ora la parte emotiva del tuo profilo, che descrive come le tue emozioni interagiscono con il tuo percorso di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
     "first_sentence": "è molto intenso il modo in cui descrivi il castello che viene smontato: spesso, quando l'ansietà di base (ansietà di bas",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono \"nemici\", ma segnali che il tuo sistema st"
     ],
@@ -229,6 +235,7 @@
     "first_sentence": "la tua idea di collegare la struttura delle scale del violino alla chimica organica è un modo molto efficace per affront",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -264,6 +271,7 @@
     "first_sentence": "è molto forte l'immagine del castello che viene smontato per essere ricostruito più solidamente; è un modo profondo per ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -294,6 +302,7 @@
     "first_sentence": "la tua riflessione sul castello che viene smontato per essere ricostruito più solidamente è molto significativa: indica ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -329,6 +338,7 @@
     "first_sentence": "è molto comprensibile che la paura di fallire pesi così tanto; è un segnale che il tuo corpo dà per proteggerti, ma che ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -359,6 +369,7 @@
     "first_sentence": "la tua risorsa principale è la volizione (volizione), che indica una chiara volontà di agire e un desiderio autentico di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -392,6 +403,7 @@
     "first_sentence": "è molto intenso il modo in cui descrivi quel momento in cui le distrazioni esterne fanno \"scendere la tua energia come u",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma la fatica di mantenere lo sfo"
     ],
@@ -422,6 +434,7 @@
     "first_sentence": "il tuo racconto mette in luce come il rumore esterno e le pressioni interne possano trasformarsi in un carico pesante da",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una distrazione acustica, ma un'interferenza che \"toglie e"
     ],
@@ -457,6 +470,7 @@
     "first_sentence": "è molto potente l'idea di usare la musica come ponte tra la tua ansietà di base (ansietà di base) e la necessità di una ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -487,6 +501,7 @@
     "first_sentence": "il tuo profilo rivela un dinamismo molto interessante nel modo in cui interpreti le sfide scolastiche.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -520,6 +535,7 @@
     "first_sentence": "la tua riflessione sulla musica come \"base\" è molto profonda, perché tocca il cuore della tua percezione di competenza (",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una tregua dal rumore, ma un modo per stabilizzare la t"
     ],
@@ -550,6 +566,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione (disponibilità alla collaborazione) è una risorsa solida e preziosa, poiché ind",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -587,6 +604,7 @@
     "first_sentence": "è affascinante come tu abbia identificato il \"cemento\" della tua disponibilità alla collaborazione (disponibilità alla c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è necessariamente un segno di debolezza, ma un segnale che il carico che "
     ],
@@ -619,6 +637,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una scelta strategica, ma un modo fondamentale per prot"
     ],
@@ -656,6 +675,7 @@
     "first_sentence": "è molto toccante sentire come il violino sia diventato per te un rifugio sicuro: non è solo musica, ma uno strumento che",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo musica, ma uno strumento che riordina il",
      "non è una mancanza di volontà, ma una fatica mentale causata da"
@@ -694,6 +714,7 @@
     "first_sentence": "la tua storia è come una sinfonia che cerca la sua armonia: la tua volontà è il tuo battito costante, ma le interferenze",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -727,6 +748,7 @@
     "first_sentence": "è un'idea meravigliosa: unire la tua passione per il violino con la struttura degli organizzatori semantici (uso di orga",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

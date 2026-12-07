@@ -30,6 +30,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -63,6 +64,7 @@
     "first_sentence": "quella sensazione di \"tutti gli altri possono e io no\" è un punto di partenza importante, perché ci fa capire subito che",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una questione di abilità, ma è legata anche a qualcosa di "
     ],
@@ -96,6 +98,7 @@
     "first_sentence": "quella che descrivi — il blocco quando provi a concentrarti — parla direttamente di tre fattori che nel tuo profilo si t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -129,6 +132,7 @@
     "first_sentence": "quell'episodio della chimica mostra con chiarezza la catena di cui parlavamo: il disorientamento (7/9) ti ha messa davan",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -157,6 +161,7 @@
     "first_sentence": "questi sette fattori raccontano un affresco affectivo denso, dove alcune forze si bilanciano a vicenda in modi che vale ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -190,6 +195,7 @@
     "first_sentence": "quello che descrivi — la voce che arriva prima — tocca direttamente percezione di competenza: 3/9 — area di crescita.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -220,6 +226,7 @@
     "first_sentence": "il profilo cognitivo di questo passaggio racconta un paradosso che vale la pena guardare da vicino: la tua autointerroga",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -253,6 +260,7 @@
     "first_sentence": "quello che descrivi qui è esattamente il meccanismo che rende uso di organizzatori semantici (2/9) il fattore più fragil",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -283,6 +291,7 @@
     "first_sentence": "il pattern che emerge qui è quello di una persona che ha una bussola — autoregolazione 4/9, zona adeguata — ma che viagg",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -316,6 +325,7 @@
     "first_sentence": "ha senso fermarsi quando il peso diventa troppo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -346,6 +356,7 @@
     "first_sentence": "qui il profilo della volizione mostra un'asimmetria che vale la pena guardare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -379,6 +390,7 @@
     "first_sentence": "quella frase che hai appena detto — \"rispetto a tutti voi\" — contiene una credenza precisa: che il confronto con chi ti ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -407,6 +419,7 @@
     "first_sentence": "quella che stai raccontando è una storia dove due voci parlano insieme, e spesso si sovrappongono così tanto che diventa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono due problemi separati ma due velocità della stessa din"
     ],
@@ -442,6 +455,7 @@
     "first_sentence": "la frase \"gli altri non si bloccano come me\" è un'ipotesi che puoi mettere alla prova, non un dato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -472,6 +486,7 @@
     "first_sentence": "quello che emerge qui è un quadro più complesso di quanto potresti immaginare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -505,6 +520,7 @@
     "first_sentence": "quella frase — \"ogni volta che riesco mi sembra solo fortuna\" — è un dato importante: anche quando il risultato arriva, ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è convincerti adesso di qualcosa che tu non senti, ma notare *dove* si interrompe i"
     ],
@@ -535,6 +551,7 @@
     "first_sentence": "disponibilità alla collaborazione è nella fascia adequato — 6/9.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è né bassa né altissima: c'è, ma è *condizionata*"
     ],
@@ -570,6 +587,7 @@
     "first_sentence": "quello che stai descrivendo — \"è meglio non parlarne e cercare di farcela da sola\" — è esattamente la bilancia di cui pa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -598,6 +616,7 @@
     "first_sentence": "quello che emerge dall'insieme è un anello unico, non tanti problemi separati.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -635,6 +654,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -665,6 +685,7 @@
     "first_sentence": "il profilo mostra otto fattori da lavorare, ma non sono tutti indipendenti: alcuni alimentano gli altri.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -698,6 +719,7 @@
     "first_sentence": "un piano con cinque azioni insieme è troppo per qualcuno che è già esausta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

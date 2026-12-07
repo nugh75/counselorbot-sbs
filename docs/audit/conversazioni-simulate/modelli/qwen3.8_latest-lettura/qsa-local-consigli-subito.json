@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "capisco la pressione del tempo e la frustrazione di sentirti fermato sui temi di storia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "siamo al passaggio su 1.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "ti sento: la scadenza è vicina e quel blocco sui temi di storia ti toglie tempo ed energia ogni giorno.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -158,6 +162,7 @@
     "first_sentence": "siamo al passaggio su 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -191,6 +196,7 @@
     "first_sentence": "l'azione esatta non posso dartela qui: vive nel passo «strategie e consigli», più avanti nel percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -219,6 +225,7 @@
     "first_sentence": "i tuoi tre punteggi disegnano un meccanismo preciso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -252,6 +259,7 @@
     "first_sentence": "tra le due opzioni che poni, collegare è la direzione che usa quello che già hai: la tua autointerrogazione diventa il m",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -280,6 +288,7 @@
     "first_sentence": "di quelle due, la seconda è quella che si incastra con i tuoi numeri.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -313,6 +322,7 @@
     "first_sentence": "va bene, lo prendi tu.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -343,6 +353,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -376,6 +387,7 @@
     "first_sentence": "la tua lettura è giusta: volizione ti dà il via, percezione di competenza ti toglie il fiato a metà, mancanza di perseve",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -404,6 +416,7 @@
     "first_sentence": "entrambi i punteggi stanno in area di crescita, e il punto non è quanto pesano singolarmente ma come si sommano.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è quanto pesano singolarmente ma come si sommano",
      "non è il numero delle distrazioni, ma la soglia per \"qualcosa che m"
@@ -440,6 +453,7 @@
     "first_sentence": "il «come» che chiedi – cosa fare nel secondo minuto, come tagliare la sessione in blocchi che non facciano scattare quel",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -468,6 +482,7 @@
     "first_sentence": "un punto che salta agli occhi: attribuzione a cause controllabili sta a 6, attribuzione a cause incontrollabili a 3 – e ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -503,6 +518,7 @@
     "first_sentence": "ti sento, e la richiesta è chiara: non vuoi più analisi, vuoi il gesto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è «ce la farò» – che è un altro io fisso, stavolta positivo – ma un fatto di processo, qualcos"
     ],
@@ -535,6 +551,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -570,6 +587,7 @@
     "first_sentence": "la sequenza di 30 secondi, con i gesti esatti e il momento in cui si fanno, è nel passo strategies e consigli.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -598,6 +616,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -631,6 +650,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -659,6 +679,7 @@
     "first_sentence": "sequenza da eseguire ora, nel primo minuto di sessione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -694,6 +715,7 @@
     "first_sentence": "il cerchio, le due parole, il gesto sulla pagina: è la tua sequenza, e da qui in poi è tua.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

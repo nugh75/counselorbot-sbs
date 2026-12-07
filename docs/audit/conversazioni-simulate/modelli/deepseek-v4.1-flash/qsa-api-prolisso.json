@@ -36,6 +36,7 @@
      "orchestra"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -71,6 +72,7 @@
      "orchestra"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -101,6 +103,7 @@
      "orchestra"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -134,6 +137,7 @@
     "first_sentence": "la domanda che porti — se convenga prima costruire mappe o prima lavorare sull'autoregolazione — tocca una scelta di met",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -164,6 +168,7 @@
      "greco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
     "first_sentence": "la scelta tra i due mondi non la decidono questi fattori: descrivono cosa ti muove e cosa ti trattiene mentre studi, e s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -225,6 +231,7 @@
     "first_sentence": "in questa tappa — «elaborazione e org.» — i tre fattori vanno letti insieme, perché si tengono per mano.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -258,6 +265,7 @@
     "first_sentence": "le frecce ai margini sono già un piccolo organizzatore: restringono il campo, dicono «questo sta con quello», e il fogli",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -286,6 +294,7 @@
     "first_sentence": "qui i tre fattori raccontano una storia meno lineare di quanto i numeri suggeriscano.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -323,6 +332,7 @@
      "violoncello"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -355,6 +365,7 @@
      "violoncello"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -390,6 +401,7 @@
     "first_sentence": "quella domanda — «hai fatto bene?» — arriva nel punto esatto in cui la musica si ferma, e ha un bersaglio preciso: è un ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -418,6 +430,7 @@
     "first_sentence": "ansietà di base a 8 e interferenze emotive a 7 vanno letti insieme.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -451,6 +464,7 @@
     "first_sentence": "il battito veloce che riconosci presto è il punto in cui ansietà di base si fa sentire: con un livello alto la tensione ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -482,6 +496,7 @@
     "first_sentence": "il quadro che esce da questi tre punteggi ha una forma precisa: attribuzione a cause controllabili a 6 dice che sai indi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -517,6 +532,7 @@
     "first_sentence": "la pausa da trattare come strumento appartiene al passo «strategie e consigli», alla fine del percorso: lì hanno posto l",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -547,6 +563,7 @@
      "orchestra"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -582,6 +599,7 @@
      "orchestra"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -610,6 +628,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -643,6 +662,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -673,6 +693,7 @@
     "first_sentence": "le azioni prendono i due nodi emersi: la struttura che manca quando studi e la lettura dell'errore come verdetto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -706,6 +727,7 @@
     "first_sentence": "l'auto-spiegazione regge l'ipotesi che hai appena fatto: a voce, i termini dati per scontati si smascherano da soli.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

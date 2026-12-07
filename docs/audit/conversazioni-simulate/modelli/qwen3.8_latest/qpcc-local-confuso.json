@@ -35,6 +35,7 @@
      "volontariato"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -70,6 +71,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di decidere se siano “le giuste”, ma di esplorare cosa funziona pe"
     ],
@@ -116,6 +118,7 @@
      "volontariato"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -164,6 +167,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +201,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è quanto la situazione ti \"pesa\" in senso generico, ma il meccanismo pratico"
     ],
@@ -237,6 +242,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -265,6 +271,7 @@
     "first_sentence": "siamo al passaggio su 3.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -301,6 +308,7 @@
     "first_sentence": "«responsabilità» non è un punteggio a sé: è il tema di questa tappa, che raccoglie a2 (insicurezza, 5/9) e a3 (inadeguat",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -337,6 +345,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -372,6 +381,7 @@
     "first_sentence": "non significa che sei pigro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -405,6 +415,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -442,6 +453,7 @@
     "first_sentence": "«elaborare» significa una cosa molto semplice: prendi quello che leggi o senti e lo trasformi in una struttura che è tua",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -478,6 +490,7 @@
     "first_sentence": "ora entriamo in un'area dove i tuoi tre numeri — 4, 5, 6 — stanno abbastanza vicini da non avere un punto di rottura net",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -515,6 +528,7 @@
     "first_sentence": "no, non sono qui a vedere quanto sei pigro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -543,6 +557,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -576,6 +591,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -606,6 +622,7 @@
     "first_sentence": "siamo al passaggio su 8.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -645,6 +662,7 @@
     "first_sentence": "stai già risolvendo, hai ragione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

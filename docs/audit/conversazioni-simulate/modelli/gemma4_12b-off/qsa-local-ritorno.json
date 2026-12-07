@@ -36,6 +36,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -79,6 +80,7 @@
      "schemi"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -110,6 +112,7 @@
      "schemi"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -147,6 +150,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -175,6 +179,7 @@
     "first_sentence": "in questa fase, esploreremo i fattori affettivi, ovvero le emozioni e le convinzioni che influenzano il tuo modo di vive",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -210,6 +215,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -241,6 +247,7 @@
      "schemi"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -278,6 +285,7 @@
     "first_sentence": "questa tua consapevolezza è il punto di svolta: hai identificato esattamente come la tua autointerrogazione (autointerro",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -308,6 +316,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -347,6 +356,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -377,6 +387,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -414,6 +425,7 @@
     "first_sentence": "l'approccio che hai scelto di annotare nel taccuino è molto efficace perché agisce direttamente sul nesso tra la tua per",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -444,6 +456,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -483,6 +496,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -515,6 +529,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -552,6 +567,7 @@
     "first_sentence": "questa tua riflessione coglie esattamente il punto centrale: stai usando l'attribuzione a cause controllabili (attribuzi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -586,6 +602,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -621,6 +638,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è più una scommessa sulla tua capacità, ma un modo per esplorare la mate"
     ],
@@ -656,6 +674,7 @@
      "schemi"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo uno strumento di studio, ma un porto sicuro che ti permet"
     ],
@@ -697,6 +716,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un aiuto per la memoria, ma un dispositivo di gestione de"
     ],
@@ -734,6 +754,7 @@
      "storia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -769,6 +790,7 @@
     "first_sentence": "è molto gratificante sapere che la mappa concettuale ha già agito come un \"ancora\" efficace, permettendoti di navigare a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

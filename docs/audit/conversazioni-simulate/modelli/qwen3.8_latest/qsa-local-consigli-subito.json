@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "capisco la fretta: vuoi arrivare al punto e agire domani mattina.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "siamo al passaggio su 1.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "quello che descrivi — «mi blocco subito» davanti a una cosa difficile — è esattamente la combinazione che i tuoi puntegg",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -156,6 +160,7 @@
     "first_sentence": "hai detto che non vuoi analizzare le emozioni; qui le leggo come possibili ostacoli al blocco, collegati al tuo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -191,6 +196,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -221,6 +227,7 @@
     "first_sentence": "l’azione concreta per domani la metto nel passo «strategie e consigli»; qui non la aggiungo, perché trasformerebbe il pr",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -256,6 +263,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -284,6 +292,7 @@
     "first_sentence": "la struttura è questa: disorientamento a 7 e difficoltà di concentrazione a 8, entrambe area di crescita, con autoregola",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -319,6 +328,7 @@
     "first_sentence": "quello che hai in mano — la frase, il checkpoint di dieci secondi, la regola «non ricominci da zero, vai alla riga prima",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -347,6 +357,7 @@
     "first_sentence": "tre punteggi, un meccanismo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -380,6 +391,7 @@
     "first_sentence": "la disposizione degli oggetti, l'ordine in cui li apri, dove posi il telefono: quella è materia del passo strategie e co",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -410,6 +422,7 @@
      "pizzeria"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -445,6 +458,7 @@
     "first_sentence": "non ti do la lista qui, e non perché ti sto frenando: è nel passo strategie e consigli, dove la costruiamo su misura.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -473,6 +487,7 @@
     "first_sentence": "qui c'è una cosa precisa: attribuzione a cause controllabili a 6, attribuzione a cause incontrollabili a 3 — e quel 3 è ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -506,6 +521,7 @@
     "first_sentence": "la lista degli oggetti non è qui.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -537,6 +553,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -572,6 +589,7 @@
      "pizzeria"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -600,6 +618,7 @@
     "first_sentence": "siamo al passaggio su 3.7 sintesi integrata.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -633,6 +652,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -663,6 +683,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -702,6 +723,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

@@ -37,6 +37,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -72,6 +73,7 @@
     "first_sentence": "non c'è problema, prendiamoci il tempo che serve per essere chiari.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -112,6 +114,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -157,6 +160,7 @@
     "first_sentence": "capisco perfettamente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una critica sulla tua capacità di risolvere problemi, ma indica semplicemente che in c"
     ],
@@ -191,6 +195,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di fissare un destino, ma di vedere quali piccole azion"
     ],
@@ -230,6 +235,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -260,6 +266,7 @@
     "first_sentence": "ho raccolto le informazioni che mi hai inviato e confermo che siamo su questo passo specifico.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un giudizio oggettivo, ma ciò che vivi tu in questo mom"
     ],
@@ -298,6 +305,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -332,6 +340,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -365,6 +374,7 @@
     "first_sentence": "grazie: hai detto che \"apporti info\".",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -396,6 +406,7 @@
     "first_sentence": "ok, ho il quadro completo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -429,6 +440,7 @@
     "first_sentence": "\"appena chiedi aiuto, qual è la prima cosa che provi?",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -461,6 +473,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -503,6 +516,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -535,6 +549,7 @@
     "first_sentence": "due aree del profilo chiedono lavoro: fiducia e problem solving (3/9) e orientamento al futuro (4/9).",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -570,6 +585,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su 7.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

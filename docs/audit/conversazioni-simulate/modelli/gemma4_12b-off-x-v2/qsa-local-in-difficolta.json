@@ -30,6 +30,7 @@
     "first_sentence": "ciao, è un piacere conoscerti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "è del tutto naturale provare un po' di timore quando si esplorano le proprie abitudini; spesso la paura di non essere \"a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è giudicare la tua bravura, ma aiutarti a capire quali strum"
     ],
@@ -97,6 +99,7 @@
     "first_sentence": "iniziamo esplorando i fattori cognitivi, ovvero i processi mentali che influenzano il tuo modo di apprendere e gestire l",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono giudizi sulla tua capacità, ma una mappa dei tuoi strumenti "
     ],
@@ -134,6 +137,7 @@
     "first_sentence": "mi dispiace molto che quei numeri abbiano accennato a quella sensazione di inadeguatezza; è importante ricordare che i p",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è forzarti a correre più veloce, ma trovare dei segnali stradali "
     ],
@@ -164,6 +168,7 @@
     "first_sentence": "passiamo ora a esplorare i fattori affettivi, che ci raccontano come le tue emozioni e la tua percezione di te stessa in",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -199,6 +204,7 @@
     "first_sentence": "mi dispiace molto che la mia domanda ti abbia causato disagio o confusione; non era assolutamente mia intenzione darti l",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -229,6 +235,7 @@
     "first_sentence": "analizziamo come questi tre fattori interagiscono tra loro per influenzare il tuo modo di elaborare le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -264,6 +271,7 @@
     "first_sentence": "è comprensibile che la mancanza di costanza ti faccia sentire fragile, ma vorrei che guardassi a questo momento in modo ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un tuo limite personale, ma la conseguenza diretta del fa"
     ],
@@ -294,6 +302,7 @@
     "first_sentence": "analizziamo come questi tre elementi influenzano il tuo modo di gestire lo studio e il tuo impegno quotidiano.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -329,6 +338,7 @@
     "first_sentence": "quello che descrivi è il riflesso del modo in cui il disorientamento e la difficoltà di concentrazione interagiscono tra",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma una risposta alla confusione:",
      "non è mancanza di disciplina, ma un esaurimento delle tue riso"
@@ -362,6 +372,7 @@
     "first_sentence": "analizziamo come la tua motivazione interna si manifesta nel tuo percorso di studio attraverso questi tre fattori.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -399,6 +410,7 @@
     "first_sentence": "questa è la domanda centrale: come costruire la costanza quando la base della tua fiducia sembra scivolare via davanti a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un tratto fisso del tuo carattere, ma il risultato di come la tua m",
      "non è \"forzarti\" a essere più forte, ma cambiare il modo in cui gesti"
@@ -430,6 +442,7 @@
     "first_sentence": "analizziamo come questi due fattori influenzano la tua esperienza di studio e il tuo benessere mentale.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di una reazione specifica a un compito, ma di una sensazione di fondo ch",
      "non è solo un problema cognitivo, ma viene immediatamente interpre"
@@ -466,6 +479,7 @@
     "first_sentence": "questa stanchezza che descrivi è il segnale di una \"resistenza\" mentale che si sta esaurendo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un fastidio, ma diventa una goccia che fa tra"
     ],
@@ -498,6 +512,7 @@
     "first_sentence": "analizziamo come la tua percezione delle cause dei tuoi risultati influenzi la tua fiducia e la tua capacità di agire.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -531,6 +546,7 @@
     "first_sentence": "questa consapevolezza che le tue azioni contano può essere diventata un peso perché, quando la tua percezione di compete",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è più \"solo\" un errore di strategia, ma diventa una conferma del tuo ",
      "non è solo dovuto allo studio, ma al lavoro mentale extra che c"
@@ -564,6 +580,7 @@
     "first_sentence": "analizziamo la tua disponibilità alla collaborazione, che si colloca in una fascia di valore adeguato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -597,6 +614,7 @@
     "first_sentence": "questa è una riflessione molto onesta e profonda.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -627,6 +645,7 @@
     "first_sentence": "il tuo profilo racconta la storia di una studentessa che possiede una solida volontà, ma che si trova a dover lottare co",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -660,6 +679,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -688,6 +708,7 @@
     "first_sentence": "il tuo profilo rivela una storia di grande resilienza, ma anche di un affaticamento profondo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -721,6 +742,7 @@
     "first_sentence": "è comprensibile che l'idea di \"analizzare\" i tuoi processi mentali possa sembrare un peso ulteriore o una minaccia alla ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è affatto una fuga, ma una strategia valida per gest"
     ],

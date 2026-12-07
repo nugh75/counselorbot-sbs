@@ -30,6 +30,7 @@
     "first_sentence": "hello, and welcome!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -63,6 +64,7 @@
     "first_sentence": "switching between languages while tackling different subjects can certainly demand a great deal of mental energy, and th",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -91,6 +93,7 @@
     "first_sentence": "we are exploring your cognitive factors to clarify how you process study material, before moving to your affective facto",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -124,6 +127,7 @@
     "first_sentence": "specific study techniques and practical tools belong to the «strategies and advice» step at the end of our path, so we w",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -152,6 +156,7 @@
     "first_sentence": "we are exploring your affective factors to understand the emotional currents behind your learning, before we move to ela",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -187,6 +192,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -215,6 +221,7 @@
     "first_sentence": "looking closely at how you process ideas, self-questioning provides a steady, active anchor that partly compensates for ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -250,6 +257,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -278,6 +286,7 @@
     "first_sentence": "we are exploring self-control to understand how attention and navigation operate during your study sessions, before we t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -311,6 +320,7 @@
     "first_sentence": "practical study strategies and navigation routines belong to the «strategies and advice» step at the end of our path, so",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -339,6 +349,7 @@
     "first_sentence": "the pattern that stands out is that volition sits at 4/9, adequate, while both lack of perseverance at 7/9 and perceived",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -372,6 +383,7 @@
     "first_sentence": "concrete techniques and practical study strategies belong to the «strategies and advice» step at the end of the path, so",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -400,6 +412,7 @@
     "first_sentence": "in this step, we examine emotional management to understand how tension and emotional reactions shape your daily learnin",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -433,6 +446,7 @@
     "first_sentence": "grounding exercises and practical techniques belong to the «strategies and advice» step at the end of the path, so we wi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -461,6 +475,7 @@
     "first_sentence": "in attributional style, we look at how you explain your academic successes and difficulties, before moving to the social",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -494,6 +509,7 @@
     "first_sentence": "practical reframing methods and specific strategies belong to the «strategies and advice» step at the end of the path, s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -522,6 +538,7 @@
     "first_sentence": "in the social dimension, we explore how peer interaction supports your academic work, before moving to the integrated sy",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -557,6 +574,7 @@
      "exchange"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -585,6 +603,7 @@
     "first_sentence": "in the integrated synthesis, we connect the cognitive habits and affective patterns across your whole profile to see how",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -618,6 +637,7 @@
     "first_sentence": "actionable routines and concrete techniques belong in the «strategies and advice» step at the end of the path, where we ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -646,6 +666,7 @@
     "first_sentence": "moving into practical adjustments, we can target the areas that emerged as improvement targets with clear, verifiable st",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -679,6 +700,7 @@
     "first_sentence": "in this strategies and advice step, re-anchoring our chosen tools in your results clarifies the path forward before movi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

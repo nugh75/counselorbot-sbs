@@ -33,6 +33,7 @@
      "pizzeria"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono un giudizio né un voto, ma un'occasione preziosa per gua"
     ],
@@ -70,6 +71,7 @@
     "first_sentence": "il tempo che dedichiamo a osservare il quadro serve proprio a evitare di applicare metodi che non ti appartengono.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -100,6 +102,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -140,6 +143,7 @@
      "pizzeria"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -173,6 +177,7 @@
      "pizzeria"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -206,6 +211,7 @@
     "first_sentence": "le strategie pratiche e i consigli mirati arrivano nella sezione «strategie e consigli» alla fine del percorso, mentre o",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -239,6 +245,7 @@
      "pizzeria"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -276,6 +283,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -306,6 +314,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -343,6 +352,7 @@
     "first_sentence": "quando la autoregolazione incontra la disorientamento e la difficoltà di concentrazione in area di crescita, si crea un ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -375,6 +385,7 @@
      "pizzeria"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -412,6 +423,7 @@
     "first_sentence": "le strategie operative e i trucchi immediati trovano spazio nella sezione finale «strategie e consigli», mentre qui anal",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è questione di scarsa volontà di fondo, ma del fatto che il timore di no"
     ],
@@ -446,6 +458,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -483,6 +496,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un semplice sottofondo, ma diventa una costante minaccia"
     ],
@@ -513,6 +527,7 @@
     "first_sentence": "nel tuo profilo lo stile attributivo mostra una base lavorabile: attribuzione a cause controllabili si colloca su adegua",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -546,6 +561,7 @@
     "first_sentence": "le strategie operative e i trucchi immediati trovano spazio nella sezione «strategie e consigli» alla fine del percorso,",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -578,6 +594,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione, con un punteggio di 6/9, si colloca nel livello adeguato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -615,6 +632,7 @@
     "first_sentence": "le strategie operative e i trucchi immediati arrivano nella sezione «strategie e consigli» alla fine del percorso, mentr",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -643,6 +661,7 @@
     "first_sentence": "stiamo esaminando la sintesi integrata del tuo profilo per comprendere come i fattori cognitivi e affettivi si collegano",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -676,6 +695,7 @@
     "first_sentence": "le strategie operative e i piani d'azione immediati trovano spazio nella sezione «strategie e consigli» alla fine del pe",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di un difetto di carattere, ma del modo in cui ansietà di ba"
     ],
@@ -708,6 +728,7 @@
      "pizzeria"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -741,6 +762,7 @@
     "first_sentence": "per spezzare il blocco senza passare per la teoria, affrontiamo direttamente il modo in cui gestisci il panico e l'urgen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

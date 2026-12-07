@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è quella di forzarti a fare qualcosa di complicato, ma semplicemente di fare chiarez"
     ],
@@ -99,6 +101,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "capisco che in questo momento non senta il desiderio di approfondire o di analizzare queste dinamiche.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "passiamo ora a esplorare i tuoi fattori affettivi, che raccontano molto su come ti senti emotivamente durante il tuo per",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
     "first_sentence": "capisco perfettamente che queste dinamiche possano risultare pesanti da analizzare, specialmente quando si parla di come",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -221,6 +227,7 @@
     "first_sentence": "analizziamo insieme come si intrecciano questi elementi nel tuo modo di approcciare i contenuti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -254,6 +261,7 @@
     "first_sentence": "capisco che questo tipo di analisi possa risultare pesante o poco stimolante in questo momento.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -282,6 +290,7 @@
     "first_sentence": "esaminiamo ora come interagiscono la tua capacità di gestire il lavoro e le difficoltà che incontri nel mantenere l'atte",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -315,6 +324,7 @@
     "first_sentence": "capisco perfettamente, a volte è più utile semplicemente passare oltre quando un argomento non ci ispira o ci sembra tro",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -343,6 +353,7 @@
     "first_sentence": "analizziamo come si intrecciano i fattori legati alla tua motivazione per comprendere meglio le sfide che incontri.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -376,6 +387,7 @@
     "first_sentence": "a volte queste riflessioni possono sembrare troppo astratte o semplicemente non del tutto in linea con quello che senti ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -404,6 +416,7 @@
     "first_sentence": "analizziamo come le tue emozioni influenzano il tuo modo di studiare, guardando i risultati che hai condiviso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -439,6 +452,7 @@
     "first_sentence": "capisco perfettamente, a volte è più utile fermarsi quando il momento non è quello giusto per approfondire questi temi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -467,6 +481,7 @@
     "first_sentence": "analizziamo come la tua percezione delle cause del successo o del fallimento influenzi il tuo modo di affrontare lo stud",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -504,6 +519,7 @@
     "first_sentence": "capisco che il momento della riflessione possa essere stancante, specialmente quando si affrontano temi così personali c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -532,6 +548,7 @@
     "first_sentence": "analizziamo ora la dimensione sociale del tuo profilo, con particolare attenzione alla tua disponibilità alla collaboraz",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -569,6 +586,7 @@
     "first_sentence": "capisco che preferisci non approfondire questo punto specifico per il momento.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -597,6 +615,7 @@
     "first_sentence": "analizziamo ora come le diverse parti della tua esperienza di studio si intrecciano tra loro, creando un quadro coerente",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un sentimento interno, ma agisce come un \"rumore di fon",
      "non è una mancanza di capacità, ma il fatto che la tua energia v"
@@ -637,6 +656,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -667,6 +687,7 @@
     "first_sentence": "analizziamo ora le strategie pratiche che possono aiutarti a gestire le sfide emerse nel tuo profilo, cercando di render",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -700,6 +721,7 @@
     "first_sentence": "quando non si sa da dove iniziare, è spesso utile partire da ciò che può avere un impatto più immediato sulla tua barrie",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

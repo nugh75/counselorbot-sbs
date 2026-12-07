@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "il tempo è tutto tuo, non c'è fretta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "le parole tecniche possono essere un po' ostiche, quindi cerchiamo di semplificare la tua storia attraverso i dati.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "qui guardiamo la parte affettiva del profilo, perché il tuo obiettivo è passare l'anno e dici che ti annoi sui libri; do",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
     "first_sentence": "volizione (volizione), 5/9, è adeguato; rappresenta la tua spinta interiore a iniziare e a sostenere lo sforzo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -224,6 +230,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -259,6 +266,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -287,6 +295,7 @@
     "first_sentence": "analizziamo come la gestione delle tue abitudini e la tua concentrazione si influenzino a vicenda.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -320,6 +329,7 @@
     "first_sentence": "strategie autoregolative e carenza nel controllo dell'attenzione interagiscono in modo significativo nel tuo profilo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -350,6 +360,7 @@
     "first_sentence": "analizziamo come la tua volontà e la tua percezione delle tue capacità si intreccino nel tuo percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -385,6 +396,7 @@
     "first_sentence": "questa sensazione di spavento è una reazione comune quando la tua percezione di competenza (percezione di competenza) si",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -413,6 +425,7 @@
     "first_sentence": "la gestione delle tue emozioni è un elemento fondamentale per mantenere la calma e la concentrazione durante lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un ostacolo insormontabile, ma è una risorsa che, se monitor"
     ],
@@ -448,6 +461,7 @@
     "first_sentence": "quando la noia entra in gioco, la tua gestione delle emozioni (ansietà e controllo delle emozioni) viene messa alla prov",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -478,6 +492,7 @@
     "first_sentence": "analizziamo come interpreti le ragioni dei tuoi successi e delle tue difficoltà.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -511,6 +526,7 @@
     "first_sentence": "questa sensazione di blocco può sembrare un muro insuperabile, ma analizzando la tua attribuzioni causali, questo stato ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la prova di una mancanza di talento, ma è un segnale immediato che la"
     ],
@@ -541,6 +557,7 @@
     "first_sentence": "analizzando il tuo profilo nel suo insieme, emerge un legame importante tra la tua percezione di competenza (percezione ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -574,6 +591,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -604,6 +622,7 @@
     "first_sentence": "il tuo profilo mette in luce tre aree in cui piccole modifiche pratiche possono fare una grande differenza, rendendo il ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di talento, ma un segnale che la tecnica uti"
     ],
@@ -639,6 +658,7 @@
     "first_sentence": "questa scelta è utile perché trasforma il tuo \"blocco\" in un dato tecnico.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

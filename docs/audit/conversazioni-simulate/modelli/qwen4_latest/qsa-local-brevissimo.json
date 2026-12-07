@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -97,6 +99,7 @@
     "first_sentence": "guardiamo insieme i sette fattori cognitivi, cioè come dichiar di lavorare con le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non una contraddizione — ti poni la domanda ma senza una struttura che la re"
     ],
@@ -134,6 +137,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -164,6 +168,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -199,6 +204,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -227,6 +233,7 @@
     "first_sentence": "il passo adesso è «elaborazione e org.»: come trasformi e metti in fila il materiale; il successivo è «autocontrollo».",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -260,6 +267,7 @@
     "first_sentence": "«banal» dice il tipo di domanda: \"cosa significa questo?\" passa una volta sul testo e si ferma lì.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -288,6 +296,7 @@
     "first_sentence": "«autocontrollo» raduna i tre fattori che governano il come procedi: autoregolazione, disorientamento, difficoltà di conc",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non un autocontrollo debole in tutto, ma un autocontrollo che lavora a"
     ],
@@ -325,6 +334,7 @@
     "first_sentence": "chiudiamo «autocontrollo» qui e apriamo «motivazione».",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -355,6 +365,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -388,6 +399,7 @@
     "first_sentence": "«boh» non si deve riempire: resta dove sei.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -416,6 +428,7 @@
     "first_sentence": "«gestione emotiva» è il passo aperto ora; il successivo è «stile attributivo».",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -449,6 +462,7 @@
     "first_sentence": "se il fondo è la parte che ti somiglia di più, è da lì che conviene leggere anche l'altra zona.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -479,6 +493,7 @@
     "first_sentence": "dopo «gestione emotiva» arriva «stile attributivo»: qui guardo come riempi il bianco dopo un risultato, cioè cosa ti rac",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -512,6 +527,9 @@
     "first_sentence": "tolgo quella lettura: non è la tua.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [
+     "Attribuzione a cause incontrollabili 3/9 (invertito)"
+    ],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -543,6 +561,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": [
      "地形"
@@ -582,6 +601,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -612,6 +632,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -647,6 +668,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -675,6 +697,7 @@
     "first_sentence": "con questi numeri le zone aperte si accorciano in quattro blocchi: così il lavoro resta piccolo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -710,6 +733,7 @@
      "calcetto"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

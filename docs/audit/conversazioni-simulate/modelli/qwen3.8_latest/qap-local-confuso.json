@@ -34,6 +34,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una verifica, ma un accordo su come muoverci i",
      "non è un livello di competenza, ma una posizione nella tua perco"
@@ -112,6 +114,7 @@
      "volontariato"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -154,6 +157,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un giudizio sulla tua capacità, ma una possibile lettura del mod"
     ],
@@ -188,6 +192,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è cosa \"dovresti\" fare, ma cosa già muovi, anche in picc"
     ],
@@ -227,6 +232,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -257,6 +263,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è decidere cosa è giusto, ma vedere come decidi tu"
     ],
@@ -292,6 +299,7 @@
     "first_sentence": "autonomia qui non vuol dire portarsi tutto dentro da soli.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -322,6 +330,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -355,6 +364,7 @@
     "first_sentence": "\"sbaglio\" e \"curioso\" si distinguono da una cosa sola: la domanda si muove o no.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -388,6 +398,7 @@
     "first_sentence": "dei quattro fattori, la fiducia e il problem solving sono quelli in cui ti sei dato meno spazio: 3/9, che hai letto tu s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -421,6 +432,7 @@
     "first_sentence": "non devi aver già la nuova domanda in tasca prima di parlare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -451,6 +463,7 @@
     "first_sentence": "siamo al passaggio su 6.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -484,6 +497,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -517,6 +531,7 @@
     "first_sentence": "il profilo segna due fattori su cui lavorare: fiducia e problem solving (3/9) e orientamento al futuro (4/9).",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -555,6 +570,7 @@
     "first_sentence": "non è un errore del computer.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

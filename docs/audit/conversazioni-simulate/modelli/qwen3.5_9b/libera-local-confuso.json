@@ -37,6 +37,7 @@
     "first_sentence": "la tua metafora funziona meglio di quanto credi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono separabili in pratica, ma lo strumento le guarda da due"
     ],
@@ -74,6 +75,7 @@
     "first_sentence": "\"strategie cognitive\" non sono trucchi: sono le operazioni mentali che fai sulla materia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"di chi è la colpa\" ma \"a quale punto della sequenza"
     ],
@@ -113,6 +115,7 @@
     "first_sentence": "il senso di colpa nasce quando attribui il fallimento a una mancanza tua personale, mentre la sequenza che ho descritto ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

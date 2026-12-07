@@ -30,6 +30,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "capisco bene questa sensazione; è naturale sentirsi un po' esposti quando si guarda dentro ai propri processi, ma voglio",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un esame, ma una conversazione per aiutart",
      "non è confrontarti con gli altri, ma trovare la strada che funzion"
@@ -98,6 +100,7 @@
     "first_sentence": "iniziamo esplorando i tuoi fattori cognitivi, che sono le \"lenti\" attraverso cui il tuo cervello elabora le informazioni",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -135,6 +138,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono solo un disegno, ma uno strumento per dare \"ancor"
     ],
@@ -165,6 +169,7 @@
     "first_sentence": "analizziamo ora i tuoi fattori affettivi, che descrivono il clima emotivo in cui vivi il tuo percorso di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -198,6 +203,7 @@
     "first_sentence": "capisco quanto possa pesare la tua percezione di competenza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -226,6 +232,7 @@
     "first_sentence": "i tuoi risultati mostrano che l'autointerrogazione è una risorsa solida, un motore che ti spinge a indagare sui contenut",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -259,6 +266,7 @@
     "first_sentence": "questa sensazione di \"non farcela\" nasce spesso proprio dal peso di dover gestire tutto in modo disorganizzato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -287,6 +295,7 @@
     "first_sentence": "i tuoi risultati mostrano un profilo di autoregolazione misto: mentre la tua autoregolazione è adeguata, la disorientame",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -320,6 +329,7 @@
     "first_sentence": "questa sensazione di blocco spesso deriva dal fatto che, quando il disorientamento e la difficoltà di concentrazione si ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -348,6 +358,7 @@
     "first_sentence": "i tuoi risultati mostrano una dinamica di motivazione mista.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -381,6 +392,7 @@
     "first_sentence": "questo senso di fallimento non è un tuo difetto, ma il riflesso di una battaglia che combatti su due fronti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un tuo difetto, ma il riflesso di una battaglia "
     ],
@@ -411,6 +423,7 @@
     "first_sentence": "i tuoi risultati sulla gestione emotiva mostrano due dinamiche che si intrecciano profondamente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -444,6 +457,7 @@
     "first_sentence": "quel \"rumore\" che descrivi è la manifestazione di come ansietà di base e interferenze emotive interagiscano nel tuo stud",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -472,6 +486,7 @@
     "first_sentence": "la tua attribuzione a cause controllabili è adeguato e la tua attribuzione a cause incontrollabili è una forza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -507,6 +522,7 @@
     "first_sentence": "questo senso di peso e inadeguatezza nasce da un contrasto tra la tua consapevolezza e la tua percezione di competenza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -537,6 +553,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione è un elemento che consideriamo adeguato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un modo di stare insieme, ma una strategia per frammentare"
     ],
@@ -572,6 +589,7 @@
     "first_sentence": "questa sensazione di essere un \"peso\" è spesso il riflesso di quanto il tuo carico mentale sia attualmente pesante; quan",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -600,6 +618,7 @@
     "first_sentence": "guardando la tua storia, emerge un quadro chiaro: la tua volontà (volizione) si scontra ogni giorno con un \"rumore\" ment",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -635,6 +654,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è aggiungere un compito, ma creare uno strumento di \"scar"
     ],
@@ -667,6 +687,7 @@
     "first_sentence": "analizzando il tuo profilo, emergono alcune aree su cui possiamo lavorare per ridurre il carico mentale che senti ogni g",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -704,6 +725,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è creare un capolavoro estetico, ma \"scaricare\" il contenuto"
     ],

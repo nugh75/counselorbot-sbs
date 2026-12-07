@@ -35,6 +35,7 @@
      "pizzeria"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -70,6 +71,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -102,6 +104,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -140,6 +143,7 @@
     "first_sentence": "lo dico chiaro: mappe e pause durante i quiz restano nel passo «strategie e consigli», alla fine del percorso, dove arri",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -170,6 +174,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -205,6 +210,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -233,6 +239,7 @@
     "first_sentence": "tre fattori, una sola scena: strategie elaborative a 3/9 dice che raramente colleghi il nuovo a ciò che già sai; uso di ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -270,6 +277,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -298,6 +306,7 @@
     "first_sentence": "qui il quadro cambia rispetto a prima: nel passo dell'autocontrollo entrano tre fattori e vanno letti insieme, non uno p",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -331,6 +340,7 @@
     "first_sentence": "la regola ferrea e il gesto fisico da fare quando l'attenzione scivola appartengono al passo «strategie e consigli»: lì ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -359,6 +369,7 @@
     "first_sentence": "ecco dove il quadro si stringe: volizione a 4/9 è adeguata — la spinta a impegnarti c'è — ma mancanza di perseveranza a ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -394,6 +405,7 @@
     "first_sentence": "la regola ferrea da eseguire stasera arriva nel passo «strategie e consigli»; qui resto sul perché il ciclo si tiene, e ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un'informazione da usare ma una conferma, e la conferma t"
     ],
@@ -424,6 +436,7 @@
     "first_sentence": "qui i due fattori vanno letti insieme, perché si tengono per mano: ansietà di base a 8/9 e interferenze emotive a 7/9 so",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -457,6 +470,7 @@
     "first_sentence": "i tre trucchi fisici e la regola per ripartire da un nodo appartengono al passo «strategie e consigli», e lì li trovi; n",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -485,6 +499,7 @@
     "first_sentence": "qui emerge una contraddizione che vale la pena guardare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -518,6 +533,7 @@
     "first_sentence": "la tecnica fisica non arriva da qui: quando il percorso arriva a «strategie e consigli», lì trovi i modi concreti, e il ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -552,6 +568,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -590,6 +607,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non una perdita, ma solo se la collaborazione ha "
     ],
@@ -620,6 +638,7 @@
     "first_sentence": "mettendo insieme le due aree, la figura che esce è questa.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -653,6 +672,7 @@
     "first_sentence": "la regola del nodo unico e i tre gesti — respiro, mani, postura — li trovi nel passo «strategie e consigli», in fondo al",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -681,6 +701,7 @@
     "first_sentence": "azione prioritaria: quattro mosse, una per ciascun nodo che il profilo segnala.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -716,6 +737,7 @@
     "first_sentence": "sul foglio, in questo minuto, vanno tre righe tue, non mie: io i tuoi argomenti non li conosco, e se te li scrivessi io ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

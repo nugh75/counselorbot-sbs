@@ -31,6 +31,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
     "first_sentence": "non è un voto sul tuo studio, e non serve rispondere «bene» o «male»: sono due facce del come si fa, non del quanto si c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -101,6 +103,7 @@
     "first_sentence": "regolazione del lavoro non è «se studi bene», ma come gestisci i tuoi momenti di studio: ti poni domande mentre studi («",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è «se studi bene», ma come *gestisci i tuoi momenti"
     ],
@@ -139,6 +142,7 @@
     "first_sentence": "prendimi la cosa come faremmo a raccontare una storia: non si tratta di «sei bravo o no», ma di come ti muovi nel libro ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di «sei bravo o no», ma di *come* ti muovi nel libro "
     ],

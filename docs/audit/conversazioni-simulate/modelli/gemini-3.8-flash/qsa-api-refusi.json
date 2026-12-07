@@ -32,6 +32,7 @@
     "first_sentence": "benvenuto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "il questionario che hai compilato non misura la rapidità con un cronometro e non divide le persone in categorie fisse.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -93,6 +95,7 @@
     "first_sentence": "nel tuo profilo per il primo passo, i fattori cognitivi, emergono alcune linee chiare sul modo in cui elabori le informa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "le indicazioni pratiche e le strategie di metodo arriveranno nel passaggio finale dedicato a «strategie e consigli»; in ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di disegnare in astratto, ma di dare una gerarchia visiva "
     ],
@@ -158,6 +162,7 @@
     "first_sentence": "nel passaggio dedicato ai fattori affettivi, esaminiamo cosa sostiene e cosa frena la tua motivazione, prima di passare ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -191,6 +196,7 @@
     "first_sentence": "le strategie concrete e i consigli operativi per il metodo di studio arriveranno nel passo finale dedicato a «strategie ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -219,6 +225,7 @@
     "first_sentence": "in questo passaggio su elaborazione e org.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -252,6 +259,7 @@
     "first_sentence": "le strategie pratiche e i suggerimenti operativi su come procedere verranno affrontati nel passo dedicato a «strategie e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -284,6 +292,7 @@
     "first_sentence": "in questo capitolo sull'autocontrollo, osserviamo come gestisci l'attenzione e organizzi il lavoro quotidiano, un passag",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -317,6 +326,7 @@
     "first_sentence": "le strategie operative e le indicazioni pratiche per affrontare lo studio arriveranno nel passo finale dedicato a «strat",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -345,6 +355,7 @@
     "first_sentence": "in questo capitolo dedicato alla motivazione, analizziamo la spinta che sostiene l'impegno prima di affrontare il prossi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -378,6 +389,7 @@
     "first_sentence": "le strategie e i consigli pratici arriveranno nel passo «strategie e consigli» alla fine del percorso; in questa fase de",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -406,6 +418,7 @@
     "first_sentence": "in questo passaggio sulla gestione emotiva, osserviamo come le reazioni emotive impattano sul tuo studio, prima di dedic",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -441,6 +454,7 @@
      "telefono"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -469,6 +483,7 @@
     "first_sentence": "in questo passaggio sullo stile attributivo, esaminiamo come interpreti successi e difficoltà nello studio, prima di ded",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -502,6 +517,7 @@
     "first_sentence": "il questionario riflette fedelmente ciò che descrivi: non segnala un difetto dello strumento, ma fotografa un meccanismo",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -530,6 +546,7 @@
     "first_sentence": "in questo passaggio esploriamo la dimensione sociale, per comprendere come le relazioni con i compagni possano sostenere",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -563,6 +580,7 @@
     "first_sentence": "nella dimensione sociale, che analizziamo per capire come le relazioni sostengano il tuo studio prima di passare alla si",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -596,6 +614,7 @@
      "b2"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -632,6 +651,7 @@
      "b2"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -660,6 +680,7 @@
     "first_sentence": "nel passaggio a strategie e consigli, che conclude il lavoro analitico prima del bilancio finale, trasformiamo le fatich",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -695,6 +716,7 @@
      "telefono"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

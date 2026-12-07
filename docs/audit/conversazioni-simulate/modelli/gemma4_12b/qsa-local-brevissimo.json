@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
     "first_sentence": "non preoccuparti, è normale sentirsi un po' smarriti all'inizio quando ci si trova davanti a termini nuovi come \"fattori",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
     "first_sentence": "siamo al passaggio su 1.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "va bene, nessun punto di partenza è già una partenza: possiamo semplicemente guardare la mappa.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -162,6 +166,7 @@
     "first_sentence": "siamo al passaggio su 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -195,6 +200,7 @@
     "first_sentence": "se non hai un punto di partenza specifico, possiamo esplorare insieme come il tuo mondo emotivo influenzi il tuo modo di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -223,6 +229,7 @@
     "first_sentence": "analizzando i tuoi risultati sulla elaborazione e organizzazione, emerge una dinamica interessante tra la tua curiosità ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -260,6 +267,7 @@
     "first_sentence": "a volte una panoramica chiara è sufficiente per iniziare a riflettere sulle tue abitudini quotidiane e su come migliorar",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -288,6 +296,7 @@
     "first_sentence": "il tuo profilo delinea un modello di autoregolazione misto: mentre la autoregolazione risulta in un'area adeguata, la di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -321,6 +330,7 @@
     "first_sentence": "il disorientamento (disorientamento) è spesso come camminare in una città senza una mappa: ogni informazione che incontr",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -349,6 +359,7 @@
     "first_sentence": "analizzando la tua motivanza, emerge un profilo di motivazione mista: hai una volizione (volizione) definita come \"adegu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -382,6 +393,7 @@
     "first_sentence": "questa conferma mette in luce come la tua volizione (volizione) e la tua percezione di competenza (percezione di compete",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -410,6 +422,7 @@
     "first_sentence": "l'ansietà di base (ansietà di base) e le interferenze emotive (interferenze emotive) emergono come due elementi che si i",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -443,6 +456,7 @@
     "first_sentence": "il fatto che tu lo senta \"proprio ora\" conferma come l'ansietà di base (ansietà di base) e le interferenze emotive (inte",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma una reazione alla fatica che "
     ],
@@ -473,6 +487,7 @@
     "first_sentence": "osservo un intreccio preciso nel tuo profilo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -506,6 +521,7 @@
     "first_sentence": "le analisi psicologiche possono sembrare distanti dalla realtà pratica della tua scrivania.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -537,6 +553,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -572,6 +589,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -600,6 +618,7 @@
     "first_sentence": "il tuo profilo racconta una storia di grande impegno, ma anche di un carico mentale significativo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una distrazione casuale, ma un peso che consuma gran part"
     ],
@@ -635,6 +654,7 @@
     "first_sentence": "\"stanca da pensare\" descrive con precisione il cuore della tua esperienza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di interesse, ma la conseguenza di un carico c",
      "non si tratta di \"studiare di più\", ma di \"strutturare meglio\" per a"
@@ -668,6 +688,7 @@
     "first_sentence": "siamo al passaggio su 10.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -701,6 +722,7 @@
     "first_sentence": "questo senso di malessere è il segnale di un carico mentale troppo pesante, causato in gran parte dalla mancanza di stra",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

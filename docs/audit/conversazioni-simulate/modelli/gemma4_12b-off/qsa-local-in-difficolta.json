@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "capisco bene quella sensazione di stanchezza, specialmente quando il carico di studio diventa pesante e la preoccupazion",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è quello di giudicare le tue capacità, ma di ascoltare la tua storia e "
     ],
@@ -99,6 +101,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -134,6 +137,7 @@
     "first_sentence": "è comprensibile che vedere dei numeri possa spaventare, ma ricorda che questi non sono un giudizio su di te, ma solo una",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono un giudizio su di te, ma solo una mappa di come il tuo"
     ],
@@ -164,6 +168,7 @@
     "first_sentence": "passiamo ora ad analizzare i fattori affettivi, che ci raccontano come le tue emozioni e la tua percezione di te stessa ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma il risultato della stanchezza"
     ],
@@ -199,6 +204,7 @@
     "first_sentence": "questa sensazione di voler arrendersi è un segnale molto importante, ma non è un riflesso della tua reale capacità.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è smettere di provare, ma cambiare il modo in cui affro"
     ],
@@ -229,6 +235,7 @@
     "first_sentence": "analizziamo ora come tu elabori e organizzi le informazioni per costruire il tuo sapere.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -262,6 +269,7 @@
     "first_sentence": "è un peso enorme quello che senti, e vorrei che tu potessi fermarti un istante per ascoltare quello che il tuo corpo e l",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -290,6 +298,7 @@
     "first_sentence": "analizziamo insieme la dinamica tra il modo in cui gestisci le tue azioni e le sfide che incontri nel mantenere l'attenz",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -323,6 +332,7 @@
     "first_sentence": "è una consapevolezza molto profonda quella che hai appena espresso: quando il panico e la stanchezza diventano così inte",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -351,6 +361,7 @@
     "first_sentence": "analizziamo la dinamica tra la tua volontà e la fatica che provi a mantenere lo sforzo costante.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -384,6 +395,7 @@
     "first_sentence": "quello che descrivi è il riflesso di un circolo vizioso molto comune quando la percezione di competenza (percezione di c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che la voglia svanisca perché non ti importa, ma perché il tuo sistema di dife",
      "non è forzarti a ignorare la paura, ma ridurre la scala delle sfide "
@@ -415,6 +427,7 @@
     "first_sentence": "analizzando il tuo profilo, emerge come la tua ansietà di base (ansietà di base) e le interferenze emotive (interferenze",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di capacità intellettiva a frenarti, ma piuttosto un \"rumore\" emotivo",
      "non è che non sappia dove andare, ma il rumore di fondo diventa co"
@@ -451,6 +464,7 @@
     "first_sentence": "il peso costante che descrivi è proprio il riflesso di una ansietà di base (ansietà di base) elevata: non è un'interruzi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un'interruzione improvvisa, ma una presenza costante che con"
     ],
@@ -483,6 +497,7 @@
     "first_sentence": "il tuo profilo rivela un interessante contrasto nel modo in cui interpreti le cause dei tuoi risultati.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -516,6 +531,7 @@
     "first_sentence": "questa sensazione di \"scarsità\" di talenti e la paura della lentezza sono il modo in cui la tua percezione di competenza",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di capacità, ma il tempo necessario per conso"
     ],
@@ -550,6 +566,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo \"aiuto\", ma un modo per validare i tuoi p"
     ],
@@ -585,6 +602,7 @@
     "first_sentence": "questa sensazione di essere un \"peso\" per gli altri è una dinamica molto comune quando la disponibilità alla collaborazi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -615,6 +633,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -648,6 +667,7 @@
     "first_sentence": "mi dispiace sentire che la stanchezza fisica e mentale sia così pesante in questo momento.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una resa, ma un atto di tutela per le tue "
     ],
@@ -678,6 +698,7 @@
     "first_sentence": "analizzando il tuo profilo, emergono diversi punti su cui possiamo lavorare per alleggerire il carico che senti durante ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -713,6 +734,7 @@
     "first_sentence": "capisco perfettamente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

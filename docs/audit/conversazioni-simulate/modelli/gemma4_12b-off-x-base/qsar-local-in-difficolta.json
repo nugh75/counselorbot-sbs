@@ -30,6 +30,7 @@
     "first_sentence": "ciao, io sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "è comprensibile che tu ti senta stanca; la ricerca e l'autovalutazione richiedono un'energia mentale non indifferente, s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è dimostrare qualcosa a qualcuno, ma costruire una mappa più chiar"
     ],
@@ -97,6 +99,7 @@
     "first_sentence": "analizzeremo ora i tuoi fattori cognitivi per capire come la tua mente elabora le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -130,6 +133,7 @@
     "first_sentence": "quella sensazione di \"scappare\" dai pensieri quando cerchi di concentrarti è legata a carenza nel controllo dell'attenzi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma un segnale che il tuo sistema"
     ],
@@ -160,6 +164,7 @@
     "first_sentence": "analizziamo ora i tuoi fattori affettivi, che descrivono come le tue emozioni e la tua percezione di te stessa influenzi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -195,6 +200,7 @@
     "first_sentence": "questa dinamica che descrivi è un riflesso molto chiaro del legame tra la tua percezione di competenza (3/9) e la volizi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"pigrizia\" a fermarti, ma è la paura di una conferma ne"
     ],
@@ -225,6 +231,7 @@
     "first_sentence": "analizziamo come le tue abilità nel gestire le informazioni interagiscono tra loro per aiutarti a studiare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -260,6 +267,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -291,6 +299,7 @@
     "first_sentence": "analizziamo ora come la tua capacità di gestire il metodo di studio e la tua attenzione interagiscono tra loro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -324,6 +333,7 @@
     "first_sentence": "questa sensazione di \"lotta\" è causata proprio dall'interazione tra la carenza nel controllo dell'attenzione e le tue st",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che \"non ce la fai\", ma che la battaglia che combatti"
     ],
@@ -356,6 +366,7 @@
     "first_sentence": "analizziamo come la tua volizione (volizione, 5/9) e la tua percezione di competenza (percezione di competenza, 3/9) int",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -391,6 +402,7 @@
     "first_sentence": "questa sensazione di \"tremore\" nasce dal fatto che la tua percezione di competenza (percezione di competenza, 3/9) è att",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è contro te stessa, ma contro l'idea che per essere "
     ],
@@ -421,6 +433,7 @@
     "first_sentence": "analizziamo come la tua gestione delle emozioni influisce sul tuo modo di studiare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di capacità, ma un segnale che il tuo sistema"
     ],
@@ -458,6 +471,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma una reazione di difesa: il tu"
     ],
@@ -490,6 +504,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -525,6 +540,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la tua volontà, ma la **modalità** con cui la tu"
     ],
@@ -557,6 +573,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è pigrizia, ma la mancanza di strumenti per "
     ],
@@ -594,6 +611,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è verso il compito in sé, ma verso ciò che il fallimento s",
      "non è una mancanza di capacità, ma il costo energetico che paghi"
@@ -629,6 +647,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -662,6 +681,7 @@
     "first_sentence": "capisco profondamente questo senso di stanchezza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una scelta di pigrizia, ma un meccanismo di difesa: la t"
     ],

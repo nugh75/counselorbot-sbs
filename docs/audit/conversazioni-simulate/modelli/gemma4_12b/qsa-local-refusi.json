@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "capisco bene la tua curiosità.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "siamo al passaggio su fattori cognitivi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -131,6 +134,7 @@
     "first_sentence": "la tua riflessione sulla distinzione tra memoria e metodo è un ottimo punto di partenza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -159,6 +163,7 @@
     "first_sentence": "siamo al passaggio su fattori affettivi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -192,6 +197,7 @@
     "first_sentence": "la sensazione di agitazione che provi prima degli esami è legata a due aspetti rilevanti del tuo profilo: l'ansietà di b",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -220,6 +226,7 @@
     "first_sentence": "l'uso di organizzatori semantici e le strategie elaborative emergono come aree in cui puoi potenziare il tuo metodo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -253,6 +260,7 @@
     "first_sentence": "il blocco che descrivi è una reazione comune: quando l'ansietà sale, la tua mente si focalizza sulla \"minaccia\" (la data",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -281,6 +289,7 @@
     "first_sentence": "siamo al passaggio su autocontrollo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -314,6 +323,7 @@
     "first_sentence": "il blocco che senti quando guardi il calendario non è una mancanza di volontà, ma il modo in cui il disorientamento e la",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma il modo in cui il **disorient"
     ],
@@ -344,6 +354,7 @@
     "first_sentence": "siamo al passaggio su motivazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -377,6 +388,7 @@
     "first_sentence": "il senso di vuoto che provi davanti a materie poco interessanti deriva da un'interazione tra la tua volizione e la perce",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -405,6 +417,7 @@
     "first_sentence": "sia l'ansietà di base che le interferenze emotive risultano come aree di crescita.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -438,6 +451,7 @@
     "first_sentence": "il senso di \"vuoto\" e la sensazione di essere \"stretta\" sono la manifestazione di come l'ansietà di base e le interferen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -466,6 +480,7 @@
     "first_sentence": "siamo al passaggio su stile attributivo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -499,6 +514,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su stile attributivo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -527,6 +543,7 @@
     "first_sentence": "analizziamo la tua disponibilità alla collaborazione per vedere come la tua apertura verso gli altri possa diventare una",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -560,6 +577,7 @@
     "first_sentence": "prenditi un momento: siamo al passaggio su dimensione sociale.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -588,6 +606,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -621,6 +640,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -649,6 +669,7 @@
     "first_sentence": "siamo al passaggio su strategie e consigli.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -682,6 +703,7 @@
     "first_sentence": "quando senti che l'ansietà di base e le interferenze emotive creano un muro, il senso di blocco può diventare molto pesa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

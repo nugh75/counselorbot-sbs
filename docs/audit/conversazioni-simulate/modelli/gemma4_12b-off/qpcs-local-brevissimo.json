@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono test, ma inviti a riflettere e a esplo"
     ],
@@ -69,6 +70,7 @@
     "first_sentence": "non preoccuparti, è del tutto normale non sapere cosa aspettarsi all'inizio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
     "first_sentence": "iniziamo leggendo insieme la storia che raccontano i tuoi risultati.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono giudizi, ma specchi della tua autovalutaz"
     ],
@@ -134,6 +137,7 @@
     "first_sentence": "capisco perfettamente, a volte è difficile dare una risposta immediata a una domanda così aperta, specialmente quando si",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -162,6 +166,7 @@
     "first_sentence": "analizziamo ora la gestione delle tue emozioni e dell'ansia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -225,6 +231,7 @@
     "first_sentence": "questa tendenza a \"girare pagina\" è una risposta comune per gestire il carico emotivo, ma ora vorrei spostare la nostra ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -258,6 +265,7 @@
     "first_sentence": "questa scelta di \"parlare poco e finto\" potrebbe essere un modo che hai trovato per proteggerti o per gestire l'interazi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -286,6 +294,7 @@
     "first_sentence": "è interessante come la tua modalità di comunicare sia una scelta consapevole di protezione, e ora vorrei esplorare come ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -321,6 +330,7 @@
     "first_sentence": "il fatto di alzarti quando ti annoi è una reazione immediata alla mancanza di stimoli: è il tuo corpo e la tua mente che",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -349,6 +359,7 @@
     "first_sentence": "il modo in cui gestisci la noia è strettamente legato a come organizzi il tuo studio e alla collaborazione con gli altri",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -382,6 +393,7 @@
     "first_sentence": "rivolgersi direttamente al professore è una strategia efficace perché ti permette di ottenere risposte immediate e mirat",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -410,6 +422,7 @@
     "first_sentence": "rimanere in attesa di una guida esterna o cercare una soluzione immediata è un modo per gestire le incertezze che incont",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -447,6 +460,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -479,6 +493,7 @@
     "first_sentence": "abbiamo esplorato insieme come la tua fiducia personale si intrecci con la gestione delle sfide quotidiane.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -518,6 +533,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -550,6 +566,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -587,6 +604,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

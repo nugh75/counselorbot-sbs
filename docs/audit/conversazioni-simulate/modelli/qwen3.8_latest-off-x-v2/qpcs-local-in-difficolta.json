@@ -32,6 +32,7 @@
      "cagliari"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
     "first_sentence": "arrivo in ritardo e mi sento giù.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di valutare quanto vali, ma di mappare come ti muovi quan"
     ],
@@ -101,6 +103,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -136,6 +139,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è performare al massimo, ma proteggere la continuità"
     ],
@@ -166,6 +170,7 @@
     "first_sentence": "chiudiamo qui la lettura generale per entrare nel merito di come vivi la fatica emotiva.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -199,6 +204,7 @@
     "first_sentence": "l’idea di arrendersi prima di iniziare funziona come un modo per evitare il dispiacere di una potenziale sconfitta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un segno di debolezza, ma la conseguenza di portare ogn"
     ],
@@ -229,6 +235,7 @@
     "first_sentence": "lasciamo da parte per un istante la fatica emotiva per esplorare come ti muovi quando devi far passare le tue idee.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -262,6 +269,7 @@
     "first_sentence": "il silenzio diventa così uno scudo per evitare quel momento preciso in cui potresti essere giudicata.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -290,6 +298,7 @@
     "first_sentence": "il silenzio che hai descritto è un modo per proteggerti, ma ora guardiamo come ti muovi quando devi spingere te stessa a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -323,6 +332,7 @@
     "first_sentence": "l'idea di arrendersi prima di stancarsi è un tentativo di controllare la fatica, trasformandola in una scelta anziché in",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -351,6 +361,7 @@
     "first_sentence": "chiudiamo qui la riflessione sulla tua resistenza interiore e passiamo a come gestisci il processo di apprendimento.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -384,6 +395,7 @@
     "first_sentence": "la tua autovalutazione di 5/9, che definisci “buono”, descrive la tua intenzione di avere un metodo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di un tuo limite, ma di un processo che il cervell"
     ],
@@ -414,6 +426,7 @@
     "first_sentence": "dall'analisi su come impari, passiamo al motore che guida le tue scelte: la tua fiducia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -447,6 +460,7 @@
     "first_sentence": "sentirsi inadeguati rispetto agli altri può far sembrare fragile anche una percezione positiva delle proprie capacità, c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -475,6 +489,7 @@
     "first_sentence": "chiudiamo qui la riflessione sulla fiducia e sull’incertezza del percorso futuro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -510,6 +525,7 @@
     "first_sentence": "sentirti sopraffatta e temere l'errore quando provi a muoverti è un segnale che il tuo livello di energia e sicurezza è ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -538,6 +554,7 @@
     "first_sentence": "vediamo insieme come trasformare ciò che hai condiviso in passi pratici, partendo da dove senti più urgenza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -571,6 +588,7 @@
     "first_sentence": "sei al limite delle tue energie, e l'idea di provare qualcosa in più sembra un peso che non riesci più a portare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono obblighi, ma strumenti che puoi ignorare s"
     ],

@@ -34,6 +34,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -71,6 +72,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -101,6 +103,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -136,6 +139,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -166,6 +170,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -205,6 +210,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -237,6 +243,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -270,6 +277,7 @@
     "first_sentence": "hai centrato un punto fondamentale: le strategie elaborative (strategie elaborative per comprendere e ricordare) non rig",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una copia, ma diventa il modo in cui tu \"tr"
     ],
@@ -302,6 +310,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma una sfida di gestione"
     ],
@@ -337,6 +346,7 @@
     "first_sentence": "hai centrato il punto: non è una questione di pigrizia o di carattere, ma di \"muscolo\" mentale.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una questione di pigrizia o di carattere, ma di \"muscolo\" mentale"
     ],
@@ -369,6 +379,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -406,6 +417,7 @@
     "first_sentence": "la tua percezione di competenza riguarda proprio quella sensazione di \"dubbio\" che provi davanti a una formula complessa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una misura di quanto sei bravo in realtà, ma di quanto ti senti capace in ",
      "non è eliminare il dubbio del tutto subito, ma agire nonostante esso"
@@ -439,6 +451,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -476,6 +489,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è capire tutto subito, ma aver affrontato il problema",
      "non è agire senza essere sicuri, ma agire *nonostante* non si sia"
@@ -511,6 +525,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -548,6 +563,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un tuo difetto caratteriale, ma una questione di tecnica e di",
      "non è smettere di provare emozioni, ma capire da dove arriva il bloc",
@@ -582,6 +598,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che tu non sappia fare, ma è come se dovessi lottare con"
     ],
@@ -622,6 +639,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che ti manca la voglia, ma che il \"costo\" mentale per ge"
     ],
@@ -658,6 +676,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -695,6 +714,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un diario dei tuoi fallimenti, ma uno strumento tecnico: serve "
     ],

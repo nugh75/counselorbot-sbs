@@ -32,6 +32,7 @@
      "agrario"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
      "conigli"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "guardo i sette fattori come personaggi ricorrenti della tua storia di studio, ciascuno con la sua etichetta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -130,6 +133,7 @@
     "first_sentence": "il punto è questo: l'8 su difficoltà di concentrazione non è un fatto su di te, è la sintesi di ciò che hai dichiarato i",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -158,6 +162,7 @@
     "first_sentence": "questi sono i fattori affettivi: ciò che ti mette in movimento e ciò che frena.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
     "first_sentence": "l'8 su ansietà di base non dice che sei depresso, e non è una diagnosi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -223,6 +229,7 @@
     "first_sentence": "strategie elaborative a 3 e uso di organizzatori semantici a 2 vanno nella stessa direzione, mentre autointerrogazione a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -256,6 +263,7 @@
     "first_sentence": "prendo la tua correzione: «a pezzi» non è un guasto da riparare, è il tuo modo di procedere, e non c'è nulla da sistemar",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -288,6 +296,7 @@
     "first_sentence": "qui i tre fattori si tengono insieme, e vale la pena vederli in coppia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -323,6 +332,7 @@
     "first_sentence": "il «circuito» era una mia lettura, non quello che hai dichiarato, e se suona astratto è perché l'ho detto in modo astrat",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -353,6 +363,7 @@
     "first_sentence": "in questo passo conta soprattutto una sproporzione: volizione a 4 resta adeguata, mentre mancanza di perseveranza a 7 è ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -390,6 +401,7 @@
     "first_sentence": "le due cose non sono opposte perché guardano momenti diversi dello stesso percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -420,6 +432,7 @@
     "first_sentence": "qui i due punteggi vanno letti insieme, perché uno è il motore dell'altro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -455,6 +468,7 @@
     "first_sentence": "il questionario non misura la tensione: registra come ti descrivi su alcune domande.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -485,6 +499,7 @@
     "first_sentence": "qui il quadro è coerente e insieme sorprendente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -522,6 +537,7 @@
     "first_sentence": "hai ragione su un punto, e vale la pena separarlo dall'altro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -552,6 +568,7 @@
     "first_sentence": "la dimensione sociale ha un solo elemento, quindi lo leggo da solo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -587,6 +604,7 @@
     "first_sentence": "il paragone con l'azienda l'ho proposto io, e la tua correzione lo smonta: non è l'assenza di risultati visibili a rende",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono prescrizioni, ma proposte da misurare sul tuo "
     ],
@@ -619,6 +637,7 @@
     "first_sentence": "due fili si incrociano qui.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -654,6 +673,7 @@
     "first_sentence": "prendo la correzione: il circuito lo proponevo io, e tu lo togli dal discorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -682,6 +702,7 @@
     "first_sentence": "tre azioni concrete, ognuna legata a un fattore che il profilo segnala come area di lavoro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -715,6 +736,7 @@
     "first_sentence": "le azioni le hai rifiutate, e non le ripropongo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

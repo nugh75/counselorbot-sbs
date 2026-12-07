@@ -30,6 +30,7 @@
     "first_sentence": "hola!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "since you are ready to begin, we will start by exploring your cognitive factors.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "we will begin by looking at your cognitive factors, which represent the internal mechanisms you use to process and manag",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -130,6 +133,7 @@
     "first_sentence": "it makes a lot of sense that the combination of these factors feels like a heavy weight.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -158,6 +162,7 @@
     "first_sentence": "we will now explore the affective factors of your profile.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
     "first_sentence": "it sounds like a very taxing cycle to navigate.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -221,6 +227,7 @@
     "first_sentence": "the interaction between elaborative strategies (elaborative strategies) and use of semantic organisers (use of semantic ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -254,6 +261,7 @@
     "first_sentence": "that is a very honest observation of how your profile's \"characters\" interact.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "not a lack of skill, but rather the emotional \"noise\" "
     ],
@@ -284,6 +292,7 @@
     "first_sentence": "your profile shows a clear dynamic between your internal control and the external demands of the text.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -317,6 +326,7 @@
     "first_sentence": "it is a very common human instinct to retreat when the \"water\" feels too deep.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -345,6 +355,7 @@
     "first_sentence": "the interaction between your volition (volition) and your lack of perseverance (lack of perseverance) creates what we ca",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -378,6 +389,7 @@
     "first_sentence": "that gap you describe is exactly where lack of perseverance (lack of perseverance) and perceived competence (perceived c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -406,6 +418,7 @@
     "first_sentence": "the core of your experience lies in the way baseline anxiety (baseline anxiety) and emotional interference (emotional in",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -439,6 +452,7 @@
     "first_sentence": "what you're describing is a very clear interaction between baseline anxiety (baseline anxiety) and emotional interferenc",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -469,6 +483,7 @@
     "first_sentence": "the way you interpret your results is shaped by a striking contrast between attribution to controllable causes (attribut",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -504,6 +519,7 @@
     "first_sentence": "this is a very insightful observation of how your attribution to controllable causes (attribution to controllable causes",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -532,6 +548,7 @@
     "first_sentence": "your willingness to collaborate (willingness to collaborate) is a notable strength in your profile.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -565,6 +582,7 @@
     "first_sentence": "that is a very strategic way to utilize your willingness to collaborate (willingness to collaborate).",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -593,6 +611,7 @@
     "first_sentence": "looking at the whole story of your profile, a clear narrative emerges: you possess a strong \"inner flame\"—a steady volit",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -626,6 +645,7 @@
     "first_sentence": "your reflection hits on the heart of the matter: the primary challenge isn't just the complexity of the italian language",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -656,6 +676,7 @@
     "first_sentence": "based on your profile, we can identify specific areas where practical strategies can help you manage the \"noise\" and rec",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -689,6 +710,7 @@
     "first_sentence": "that is a very wise starting point.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

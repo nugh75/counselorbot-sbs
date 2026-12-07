@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "è del tutto comprensibile sentirsi sopraffatta quando le pressioni esterne e le aspettative familiari si intrecciano con",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -101,6 +103,7 @@
     "first_sentence": "iniziamo esplorando il tuo profilo, che è la mappa delle tue percezioni e delle tue risorse attuali.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -145,6 +148,7 @@
     "first_sentence": "la tua immagine della \"macchina da presa\" che si ferma in una nuvola di nebbia descrive molto bene quello che accade qua",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -175,6 +179,7 @@
     "first_sentence": "è molto prezioso quanto hai condiviso sulla distinzione tra la tua capacità di pianificare e la difficoltà di calmare il",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -210,6 +215,7 @@
     "first_sentence": "la tua descrizione è moltoespressiva: le mani che tremano e la mente che scappa sui social sono segnali tipici di come i",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -240,6 +246,7 @@
     "first_sentence": "capire come gestire le tue emozioni è il primo passo per proteggere la tua energia mentale quando la \"nebbia\" si fa trop",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -275,6 +282,7 @@
     "first_sentence": "questa tua narrazione rivela molto: il momento in cui \"scappi\" verso i social o verso il bagno è una reazione istintiva ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -305,6 +313,7 @@
     "first_sentence": "la tua capacità di riconoscere il peso del giudizio interno è un passo importante per definire come gestisci la tua dete",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -340,6 +349,7 @@
     "first_sentence": "è molto chiaro come la tua volontà e perseveranza (s3: 4/9) sia influenzata da una \"doppia battaglia\": da un lato devi l",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -370,6 +380,7 @@
     "first_sentence": "è interessante notare come la tua volontà sia così legata alla gestione della frustrazione, un elemento che influisce pr",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -405,6 +416,7 @@
     "first_sentence": "la tua descrizione rivela una dinamica molto specifica: la tua mente cerca scorciatoie visive (immagini, video animati) ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -437,6 +449,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -476,6 +489,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un capriccio passeggero, ma una parte profonda della tua "
     ],
@@ -516,6 +530,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -555,6 +570,7 @@
     "first_sentence": "il tuo racconto mette in luce la forza della tua \"bussola\": la capacità di scegliere di leggere quelle due pagine di sto",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -587,6 +603,7 @@
     "first_sentence": "il tuo profilo rivela una storia di grande determinazione, dove la tua fiducia e progetto di vita (s5: 7/9) funge da bus",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -625,6 +642,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

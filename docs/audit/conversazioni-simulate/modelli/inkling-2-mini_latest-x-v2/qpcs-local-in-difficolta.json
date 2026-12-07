@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "ti capisco: stanchezza e ansia sono vere, e non dicono che tu sia meno capace di chi sembra più bravo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -97,6 +99,7 @@
     "first_sentence": "quello che ti leggo è un profilo di autovalutazione da rileggere con attenzione, non da giudicare: ogni numero è ciò che",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "capisco cosa provi: leggere quei numeri insieme alla stanchezza che hai detto, e vedere \"3/9\" come una etichetta da port",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "ho chiuso la lettura del profilo: il quadro delle autovalutazioni ci ha mostrato dove pesano ansia e stanchezza e dove h",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
     "first_sentence": "vedo che questo momento ti pesa tanto: dire di voler piangere e di chiedermi se sei l'unica a sentirti inerte è raro e s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -227,6 +233,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo parlare, ma anche farsi ascoltare — e sen"
     ],
@@ -262,6 +269,7 @@
     "first_sentence": "continuiamo con come ti fai capire: ora ci concentriamo solo su quello che accade quando devi parlar davanti agli altri.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -290,6 +298,7 @@
     "first_sentence": "chiudo la comunicazione: abbiamo ascoltato come resti zitta davanti agli altri, e ora passiamo a come tieni duro quando ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -323,6 +332,7 @@
     "first_sentence": "capisco bene quanto possa essere pesante il peso della stanchezza unito alla paura di non essere all'altezza degli altri",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una condanna, ma la tua percezione di come ges",
      "non è una scelta di \"pigrizia\", ma un modo che il tuo corpo e la"
@@ -354,6 +364,7 @@
     "first_sentence": "chiudo la perseveranza: abbiamo ascoltato il telefono e la stanchezza che ti tratengono, ora guardiamo come impari e com",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -387,6 +398,7 @@
     "first_sentence": "continuiamo con come impari e come studi: ora restiamo su quello che ti capita davanti al testo nuovo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -419,6 +431,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -454,6 +467,7 @@
     "first_sentence": "ti capisco, e vale la pena restare su questo: quel 7 potrebbe essere davvero un modo per non ammettere quello che ti pes",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -486,6 +500,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -523,6 +538,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -553,6 +569,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -588,6 +605,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

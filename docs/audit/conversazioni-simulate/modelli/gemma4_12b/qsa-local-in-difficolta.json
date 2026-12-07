@@ -30,6 +30,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "capisco perfettamente come ti senti; la stanchezza e il confronto con gli altri possono pesare molto, specialmente in un",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -97,6 +99,7 @@
     "first_sentence": "strategie elaborative 3/9: area di crescita.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -130,6 +133,7 @@
     "first_sentence": "questi punteggi non sono un giudizio sulla tua intelligenza, ma una mappatura di quanto sforzo mentale stai compiendo pe",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono un giudizio sulla tua intelligenza, ma una mappatura di quanto sforz",
      "non sono un giudizio sulla tua intelligenza, ma una mappatura di quanto sforz"
@@ -161,6 +165,7 @@
     "first_sentence": "ansietà di base 8/9: area di crescita.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
     "first_sentence": "sentirsi piccola e incapace quando leggi quei numeri è il rumore che fa un circuito che si sta auto-alimentando, non un ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -225,6 +231,7 @@
     "first_sentence": "l'analisi del tuo profilo mostra come la mancanza di organizzatori semantici (uso di organizzatori semantici) e di strat",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -258,6 +265,7 @@
     "first_sentence": "il panico che senti adesso ha una causa concreta nel tuo profilo: strategie elaborative e uso di organizzatori semantici",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -288,6 +296,7 @@
     "first_sentence": "la tua situazione riflette un modello di autocontrollo misto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -323,6 +332,7 @@
     "first_sentence": "la sensazione di \"incapacità\" che provi non è un tuo difetto caratteriale, ma la reazione naturale del tuo corpo a un so",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un tuo difetto caratteriale, ma la reazione naturale del tuo ",
      "non è un segno di scarsa capacità, ma il costo del \"lavoro manuale\"",
@@ -358,6 +368,7 @@
     "first_sentence": "la tua volizione (volizione) mostra che hai un motore interno attivo: desideri profondamente farcela.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la mancanza di volontà a fermarti, ma il costo energetico enorme ch"
     ],
@@ -393,6 +404,7 @@
     "first_sentence": "la sensazione di vuoto e di non poter più reggere è comprensibile quando la percezione di competenza (percezione di comp",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è aggiungere pressione, ma offrire al tuo motore un trat"
     ],
@@ -423,6 +435,7 @@
     "first_sentence": "l'ansietà di base (ansietà di base) e le interferenze emotive (interferenze emotive) sono entrambe aree di crescita nel ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -456,6 +469,7 @@
     "first_sentence": "il mattino è il momento più rivelatore: non c'è ancora un compito davanti a te, eppure il rumore c'è già.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -484,6 +498,7 @@
     "first_sentence": "qui il dato preciso è questo: attribuzione a cause controllabili è adeguato, attribuzione a cause incontrollabili è forz",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -517,6 +532,7 @@
     "first_sentence": "la sensazione di essere \"ingannata\" nasce proprio dal divario tra attribuzione a cause controllabili e percezione di com",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di capacità, ma il costo di cercare di convin"
     ],
@@ -547,6 +563,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione (disponibilità alla collaborazione) è definita come \"adeguato\".",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -580,6 +597,7 @@
     "first_sentence": "questa sensazione di \"fallire prima ancora di iniziare\" riflette quanto sia pesante il carico che porti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -608,6 +626,7 @@
     "first_sentence": "la tua storia racconta di una persona che possiede le capacità per navigare nel proprio percorso, ma che in questo momen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -641,6 +660,7 @@
     "first_sentence": "la tua stanchezza non è solo dovuta al volume di studio, ma è il costo energetico di lottare costantemente contro quel \"",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo dovuta al volume di studio, ma è il costo energetico di lott"
     ],
@@ -676,6 +696,7 @@
     "first_sentence": "la tua stanchezza ha senso: è il costo di tenere a bada un \"rumore\" che parte prima ancora di aprire il libro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -709,6 +730,7 @@
     "first_sentence": "se persino guardare i titoli ti provoca panico, significa che l'ansietà di base (ansietà di base) e le interferenze emot",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

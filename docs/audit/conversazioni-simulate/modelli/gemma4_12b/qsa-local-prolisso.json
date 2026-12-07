@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "è comprensibile che l'idea di analizzare il proprio modo di apprendere possa generare un po' di timore; spesso etichetti",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "ora esploro i fattori cognitivi per vedere dove lo studio richiede supporto; dopo passeremo ai fattori affettivi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "la tua riflessione sulla difficoltà di concentrazione e sul disorientamento mette in luce un meccanismo importante: quan",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -187,6 +191,7 @@
      "orchestra"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -222,6 +227,7 @@
      "greco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è il tuo cervello che non riesce a elaborare, ma è un allarme interno troppo r"
     ],
@@ -252,6 +258,7 @@
     "first_sentence": "analizzando la tua gestione dello studio, emerge un contrasto tra la tua curiosità e la struttura delle tue connessioni ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -285,6 +292,7 @@
     "first_sentence": "la tua \"creatività caotica\" è la manifestazione della tua autointerrogazione che, essendo il tuo punto di forza, agisce ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -315,6 +323,7 @@
      "greco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -350,6 +359,7 @@
     "first_sentence": "il tuo modo di elaborare le informazioni non è un difetto, ma una modalità di pensiero ad alta associazione che, pur ess",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un difetto, ma una modalità di pensiero ad a"
     ],
@@ -380,6 +390,7 @@
     "first_sentence": "nella tua autovalutazione, volizione è adeguato: l’intenzione di sostenere l’impegno c’è, ma non è così forte da compens",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -415,6 +426,7 @@
     "first_sentence": "il tuo modo di elaborare le informazioni non è un difetto, ma una modalità di pensiero ad alta associazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un difetto, ma una modalità di pensiero ad a"
     ],
@@ -445,6 +457,7 @@
     "first_sentence": "la tua ansietà di base e le interferenze emotive emergono entrambe come aree di crescita significative nel tuo profilo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -478,6 +491,7 @@
     "first_sentence": "la tua distinzione tra la \"paura del voto\" e la \"fatica di stare ferma\" mette in luce come l'ansietà di base e le interf",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un difetto di elaborazione, ma una reazione del tuo sistema "
     ],
@@ -508,6 +522,7 @@
     "first_sentence": "siamo al passaggio su stile attributivo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -541,6 +556,7 @@
     "first_sentence": "il tuo \"vortice magico\" non è un difetto, ma una modalità di elaborazione che, senza confini chiari, può portare a disor",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un difetto, ma una modalità di elaborazione "
     ],
@@ -573,6 +589,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione indica che hai una buona apertura verso il lavoro con gli altri e verso l'accet",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -608,6 +625,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione indica un'apertura che può diventare un'ancora per la tua creatività.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -636,6 +654,7 @@
     "first_sentence": "la tua storia rivela come l'ansietà di base e le interferenze emotive agiscano come un amplificatore per la tua difficol",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -669,6 +688,7 @@
     "first_sentence": "il tuo \"vortice\" emerge come una forma di studio ad alta associazione: la tua mente cerca di costruire una narrazione pe",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -699,6 +719,7 @@
     "first_sentence": "il tuo \"vortice\" è una narrazione ricca che, per non sfocare, ha bisogno di binari più chiari.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -732,6 +753,7 @@
     "first_sentence": "trasformare le date in percorsi visivi è un modo eccellente per dare forma alla tua narrazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

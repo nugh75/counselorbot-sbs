@@ -34,6 +34,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
     "first_sentence": "non c'è fretta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
     "first_sentence": "quindi, stiamo analizzando i fattori cognitivi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "va bene, non c'è alcun obbligo di fretta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "abbiamo rivisto i fattori cognitivi e, ora, siamo tornati alla lettura dei fattori affettivi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -195,6 +200,7 @@
     "first_sentence": "capisco se l'accumulo di osservazioni è troppo da assimilare in una volta sola.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -225,6 +231,7 @@
     "first_sentence": "rileggendo qui i tre fattori che ci riguardano oggi, strategie elaborative, uso di organizzatori semantici e autointerro",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -260,6 +267,7 @@
     "first_sentence": "va bene.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -290,6 +298,7 @@
     "first_sentence": "osservando il profilo qsa – autoregolazione (autoregolazione: 4/9 = adeguato), disorientamento (disorientamento: 7/9 = a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -323,6 +332,7 @@
     "first_sentence": "questa reazione fisica e mentale, sentirsi nervosi e non capire, è la tua manifestazione di stress che ti segnala un pot",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -354,6 +364,7 @@
     "first_sentence": "mi scusi, ho notato che mi hai fornito di nuovo i punteggi del qsa per motivazione (volizione, mancanza di perseveranza,",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -392,6 +403,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -420,6 +432,7 @@
     "first_sentence": "osservando il profilo qsa – ansietà di base (ansietà di base: 8/9 = area di crescita) e interferenze emotive (interferen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -455,6 +468,7 @@
     "first_sentence": "allora ci concentriamo sulla gestione dell'ansia legata alle aspettative o al giudizio esterno, che è ciò che hai defini",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -483,6 +497,7 @@
     "first_sentence": "rivedendo i punteggi del qsa: notiamo che l'attribuzione a cause controllabili (attribuzione a cause controllabili) è ri",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -516,6 +531,7 @@
     "first_sentence": "riconoscere che non è colpa tua in una specifica situazione è un passo importante per separare il valore personale dai r",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di negare gli elementi esterni, ma di riconoscere che, *anche* q"
     ],
@@ -546,6 +562,7 @@
     "first_sentence": "ci siamo fermati sull'idea di trasformare la constatazione che qualcosa non è colpa tua in un piano di azione controllab",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -579,6 +596,7 @@
     "first_sentence": "se dici che \"non hai scelta\", è un sentimento che spesso accompagna la sensazione di essere sopraffatti da aspettative o",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una scelta attiva e libera, ma sembra diventare un *dovere* "
     ],
@@ -611,6 +629,7 @@
     "first_sentence": "vedo davanti a me il profilo completo, un mosaico che mostra bene la tensione tra il tuo forte desiderio di autonomia e ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -644,6 +663,7 @@
     "first_sentence": "quando mi chiedi cosa significa \"bloccarti\", ti sto parlando di quel momento interiore, nel mezzo di un compito compless",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un blocco fisico, ma un arresto nel processo di pe"
     ],
@@ -676,6 +696,7 @@
     "first_sentence": "mi dici il profilo completo, che è la nostra mappa, ma non cambia il fatto che stiamo parlando di come muoversi su quest",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -709,6 +730,7 @@
     "first_sentence": "se il nodo che sentiamo più urgente è l'emozione, allora dobbiamo guardare come diminuire la dipendenza dal senso di aut",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è autoingannarti, ma *registrare* prove tangibili "
     ],

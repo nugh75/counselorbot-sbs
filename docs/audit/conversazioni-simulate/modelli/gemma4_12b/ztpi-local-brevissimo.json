@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -63,6 +64,7 @@
     "first_sentence": "capisco perfettamente, a volte è difficile dare un nome o una direzione a ciò che sentiamo finché non abbiamo il tempo d",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -91,6 +93,7 @@
     "first_sentence": "il passato negativo misura quanto le esperienze passate che sono state vissute come insuccessi o errori abbiano ancora u",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -129,6 +132,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un giudizio, ma un modo per interpretare quan"
     ],
@@ -161,6 +165,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -194,6 +199,7 @@
     "first_sentence": "non preoccuparti se non ti viene spontaneo individuare un esempio specifico in questo momento; a volte le risorse che ac",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -226,6 +232,7 @@
     "first_sentence": "il presente edonistico misura la tua capacità di vivere nel momento presente e di cogliere il momento (carpe diem), ovve",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -261,6 +268,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -289,6 +297,7 @@
     "first_sentence": "analizziamo ora il presente fatalistico.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -322,6 +331,7 @@
     "first_sentence": "questo senso di fatalismo si traduce in una sensazione di scarso controllo personale e rassegnazione di fronte a sfide c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -350,6 +360,7 @@
     "first_sentence": "analizziamo ora la tua prospettiva sul futuro, che è l'ultima parte del nostro percorso insieme per comprendere come viv",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -385,6 +396,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di interesse per l'informatica, ma piuttosto il segnale che manc"
     ],
@@ -415,6 +427,7 @@
     "first_sentence": "leggiamo insieme il tuo profilo nel suo complesso, confrontandolo con la prospettiva temporale bilanciata descritta da z",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -450,6 +463,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -478,6 +492,7 @@
     "first_sentence": "passiamo a definire alcune azioni concrete per trasformare le tue scoperte in strumenti utili per il tuo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -516,6 +531,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

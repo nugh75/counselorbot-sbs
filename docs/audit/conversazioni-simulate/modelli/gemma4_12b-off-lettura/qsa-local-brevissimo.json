@@ -34,6 +34,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -71,6 +72,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -101,6 +103,7 @@
     "first_sentence": "iniziamo esplorando i tuoi fattori cognitivi per capire come elabori le informazioni e gestisci lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -134,6 +137,7 @@
     "first_sentence": "è interessante notare come la tua percezione di \"noia\" sui libri possa essere collegata a queste dinamiche.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -166,6 +170,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -199,6 +204,7 @@
     "first_sentence": "è una risposta onesta e molto comune.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -227,6 +233,7 @@
     "first_sentence": "analizzeremo ora come la tua capacità di elaborare e organizzare le informazioni influenzi la tua esperienza di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -260,6 +267,7 @@
     "first_sentence": "il fatto di preferire uno schema già pronto è un'indicazione molto chiara su come gestisci la tua energia mentale.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -292,6 +300,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -325,6 +334,7 @@
     "first_sentence": "è una sensazione frustrante e molto specifica: quando la difficoltà di concentrazione (difficoltà di concentrazione) pre",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un momento di distrazione, ma un vero e proprio \"corto circ"
     ],
@@ -359,6 +369,7 @@
      "debiti"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -394,6 +405,7 @@
     "first_sentence": "il fatto che la fatica principale risieda nel mantenere la concentrazione su un argomento difficile rivela un punto cruc",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -422,6 +434,7 @@
     "first_sentence": "analizziamo ora come la gestione delle tue emozioni influenzi il tuo percorso di studio, concentrandoci su come le tue r",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -455,6 +468,7 @@
     "first_sentence": "questa conferma mette in luce come l'ansietà di base (ansietà di base) agisca come un peso invisibile ma costante sul tu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che perdi la capacità di capire la materia, ma il tuo sistema emotivo \"prend"
     ],
@@ -489,6 +503,7 @@
     "first_sentence": "analizziamo ora come tu interpreti le cause dei tuoi successi e delle tue difficoltà, un aspetto fondamentale per capire",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -526,6 +541,7 @@
     "first_sentence": "questa sensazione di \"non vedere la soluzione\" è il punto in cui la tua percezione di competenza (percezione di competen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che non hai il potere di cambiare qualcosa, ma che la mancanza di fiducia ti"
     ],
@@ -556,6 +572,7 @@
     "first_sentence": "analizziamo ora la dimensione sociale, concentrandoci sulla tua disponibilità alla collaborazione (disponibilità alla co",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un segno di debolezza, ma una strategia consapevole per"
     ],
@@ -593,6 +610,7 @@
     "first_sentence": "questa incertezza (\"boh\") è molto comune quando una risorsa come la disponibilità alla collaborazione (disponibilità all",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -623,6 +641,7 @@
     "first_sentence": "analizziamo ora il quadro d'insieme del tuo profilo, unendo i pezzi del puzzle che abbiamo esplorato finora per capire c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un segnale di debolezza, ma una strategia tecnica per \"pu"
     ],
@@ -658,6 +677,7 @@
     "first_sentence": "questa tua riflessione \"sì forse sì\" suggerisce che la connessione tra la struttura del tuo studio e il carico emotivo c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è pigrizia, ma il segnale di un sistema sovr",
      "non è più \"impegnarti di più\" nel senso classico, ma cambiare il modo in cui il ma"
@@ -691,6 +711,7 @@
     "first_sentence": "analizziamo ora le azioni concrete che puoi mettere in pratica per trasformare queste sfide in strumenti a tuo favore, p",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -724,6 +745,7 @@
     "first_sentence": "sento quanto pesante sia questo momento per te e quanto sia difficile sentirsi sopraffatti da tutto questo carico.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"studiare di più\" o \"essere più forte\", ma semplicemente trovare un modo"
     ],

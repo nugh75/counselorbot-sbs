@@ -34,6 +34,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
     "first_sentence": "capisco benissimo la stanchezza che porti dentro, è un peso grande da portare, specie quando si è circondati da tante as",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono un giudizio su chi sei, ma un modo per illuminare i tuoi"
     ],
@@ -99,6 +101,7 @@
     "first_sentence": "iniziamo con lo sguardo ai tuoi meccanismi mentali.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "la tua paura di non essere all'altezza è un sentimento molto umano, luz te lo dico.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "ora che abbiamo guardato i meccanismi del pensiero, ci addentriamo negli aspetti affettivi, cioè in come i tuoi sentimen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
     "first_sentence": "capisco benissimo questo senso di stanchezza, come se la corrente ti portasse sempre via.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo stress, ma una tensione emotiva che cons"
     ],
@@ -223,6 +229,7 @@
     "first_sentence": "non è il punteggio che racconta la tua storia, ma il racconto che costruisci con lui.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è il punteggio che racconta la tua storia, ma il racconto che costruisci co"
     ],
@@ -260,6 +267,7 @@
     "first_sentence": "quello che stai esprimendo è la fatica di un processo che non è ancora automatico, è una stanchezza che non deriva dalla",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono solo conoscenze da acquisire, ma meccanismi complessi"
     ],
@@ -290,6 +298,7 @@
     "first_sentence": "osservando questi tre elementi, emerge un quadro molto chiaro sull'energia mentale che stai spendendo ogni giorno.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -325,6 +334,7 @@
     "first_sentence": "il senso di stanchezza e la paura di non farcela sono risposte naturali quando ci si trova di fronte a meccanismi di app",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -353,6 +363,7 @@
     "first_sentence": "guardiamo questi numeri non come voti, ma come la mappa dell'energia che ci muove.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è forzare lo studio, ma ricalibrare il senso di te st"
     ],
@@ -388,6 +399,7 @@
     "first_sentence": "è importante riconoscere che questi sentimenti di inutilità o di non starci raggiungendo il ritmo degli altri non sono u",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che la difficoltà sia nel sapere, ma nel mantenere lo sforzo quand"
     ],
@@ -418,6 +430,7 @@
     "first_sentence": "questi punteggi non sono solo numeri, sono lo specchio che riflette l'intensità con cui l'ansia e l'emozione si intersec",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -453,6 +466,7 @@
     "first_sentence": "questo racconto è un filo rosso che ci mostra esattamente dove si concentra l'energia emotiva.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la difficoltà a riassumere a causare il pianto, ma il *giudizio* che viene emess",
      "non è *perdere il riassunto*, ma perdere la *capacità di mante"
@@ -488,6 +502,7 @@
     "first_sentence": "capisco che ora guardiamo i dati, ma ricorda che questi sono solo mappe, non il territorio stesso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è al tuo sforzo (\"ho bisogno di ripassare di più\"), ma a un fattore esterno e immuta"
     ],
@@ -525,6 +540,7 @@
     "first_sentence": "il fatto che un rumore esterno, come la finestra che si apre, possa scatenare immediatamente il pensiero di \"non ce la f",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è più usata per analizzare il compito, ma per gestire la forza emotiva "
     ],
@@ -555,6 +571,7 @@
     "first_sentence": "questo profilo ci mostra che la tua disponibilità alla collaborazione (disponibilità alla collaborazione: adeguato) è un",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -588,6 +605,7 @@
     "first_sentence": "la sensazione di esporre la propria incomprensione è spossante, è un peso molto pesante da portare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -622,6 +640,7 @@
     "first_sentence": "quello che emerge dall'insieme dei dati non è una lista di difficoltà, ma un ciclo di stress emotivo che blocca lo studi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una lista di difficoltà, ma un *ciclo* di stress emotivo ",
      "non è la mancanza di un metodo, ma la paura che ti impedisce di "
@@ -660,6 +679,7 @@
     "first_sentence": "quello che descrivi è la manifestazione più evidente del \"costo energetico\" che paghi per studiare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è diretta al materiale, ma al **gestire l'ansia**",
      "non è rallentato dalla mancanza di tecnica, ma dal fatto che gran parte del "
@@ -693,6 +713,7 @@
      "disegno"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -729,6 +750,7 @@
     "first_sentence": "hai scelto bene.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

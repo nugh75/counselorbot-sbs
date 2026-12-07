@@ -30,6 +30,7 @@
     "first_sentence": "ciao, è un piacere conoscerti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -63,6 +64,7 @@
     "first_sentence": "il questionario qsa non misura capacità innate o limiti fissi, ma analizza le strategie che utilizzi abitualmente per im",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -93,6 +95,7 @@
     "first_sentence": "analizziamo insieme i fattori cognitivi, che rappresentano i \"motori\" mentali che usi per elaborare le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -126,6 +129,7 @@
     "first_sentence": "capisco bene la tua preoccupazione: la transizione verso l'università può sembrare scoraggiante quando si avverte che la",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -154,6 +158,7 @@
     "first_sentence": "entriamo ora nel cuore emotivo del tuo profilo, esplorando come senti e vivi il processo di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono tratti fissi, ma descrivono il clima interno i"
     ],
@@ -189,6 +194,7 @@
     "first_sentence": "è comprensibile che la combinazione tra ansietà di base e percezione di competenza ti faccia riflettere sull'ambiente pi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una questione di contenuti, ma di \"clima\" emotivo: un ambien"
     ],
@@ -219,6 +225,7 @@
     "first_sentence": "il tuo profilo evidenzia una dinamica interessante tra le diverse abilità di elaborazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -255,6 +262,7 @@
     "first_sentence": "è molto interessante come tu abbia identificato l'autointerrogazione come un porto sicuro: quando il \"perché\" guida il t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -285,6 +293,7 @@
     "first_sentence": "analizziamo come interagiscono le tue capacità di gestione mentale.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -320,6 +329,7 @@
     "first_sentence": "quella sensazione di \"cuore in gola\" è il segnale fisico che la difficoltà di concentrazione sta mettendo sotto pression",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -350,6 +360,7 @@
     "first_sentence": "il tuo profilo mostra una dinamica molto specifica tra i motori della tua motivazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -385,6 +396,7 @@
     "first_sentence": "la tua intuizione coglie esattamente il punto centrale del tuo profilo: il passaggio da una volizione che ti dà la spint",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -413,6 +425,7 @@
     "first_sentence": "la tua ansietà di base si manifesta come un carico costante di tensione che può rendere difficile mantenere la calma dur",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -449,6 +462,7 @@
     "first_sentence": "hai centrato il punto fondamentale: l'azione pratica non è solo un modo diverso di imparare, ma una strategia per gestir",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un modo diverso di imparare, ma una strategia per gestire il "
     ],
@@ -481,6 +495,7 @@
     "first_sentence": "la tua analisi sul valore dell'approccio pratico è supportata da un equilibrio interessante tra le tue attribuzioni caus",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -518,6 +533,7 @@
     "first_sentence": "hai colto un punto fondamentale: in un contesto pratico, l'azione non è solo \"fare\", ma diventa una protezione per la tu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo \"fare\", ma diventa una protezione per la"
     ],
@@ -550,6 +566,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione si presenta come un valore solido e affidabile.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -587,6 +604,7 @@
     "first_sentence": "la tua intuizione coglie una distinzione fondamentale tra i due percorsi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è più tuo solo, ma diventa un'ostacolo tecnico c"
     ],
@@ -619,6 +637,7 @@
     "first_sentence": "la tua narrazione emerge come un intreccio tra una forte determinazione interna e una vulnerabilità che si attiva quando",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una sensazione, ma diventa un rumore di fondo ch"
     ],
@@ -658,6 +677,7 @@
     "first_sentence": "la tua chiarezza è il risultato di aver unito i pezzi della tua storia: hai identificato come il \"fare\" pratico e la col",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -688,6 +708,7 @@
     "first_sentence": "analizziamo insieme le aree del tuo profilo che possono beneficiare di alcune strategie pratiche per rendere il tuo perc",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -725,6 +746,7 @@
     "first_sentence": "è una scelta molto efficace, poiché la tecnica della auto-spiegazione e spiegazione a un compagno agisce direttamente su",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

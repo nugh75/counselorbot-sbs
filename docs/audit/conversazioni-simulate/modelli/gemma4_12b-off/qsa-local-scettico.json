@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -63,6 +64,7 @@
     "first_sentence": "capisco bene il tuo dubbio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo \"riempire fogli\" per ottenere un risultato immediato, ma creare una mappa del tuo modo"
     ],
@@ -95,6 +97,7 @@
     "first_sentence": "fattori trattati: disponibilità alla collaborazione",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "capisco la tua frustrazione: sembra quasi una contraddizione che il test ti dia entrambi i punteggi contemporaneamente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono \"magiche\", ma indicano strumenti che hai a "
     ],
@@ -158,6 +162,7 @@
     "first_sentence": "analizzeremo ora i fattori affettivi per capire come il tuo mondo emotivo influenzi il tuo modo di studiare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -191,6 +196,7 @@
     "first_sentence": "capisco perfettamente il tuo punto di vista: se senti che il test sta \"inventando\" problemi o riflettendo qualcosa che g",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è per confermare ciò che già sai, ma per trasformare queste sensaz",
      "non è un \"numero falso\", ma un segnale che il tuo carico ",
@@ -223,6 +229,7 @@
     "first_sentence": "analizziamo ora come gestisci le informazioni che incontri durante lo studio, osservando i fattori di elaborazione e org",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -259,6 +266,7 @@
     "first_sentence": "capisco la tua frustrazione: se non riesci a collegare i concetti, può sembrare assurdo che il test riconosca una buona ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono contraddittorie, ma descrivono due fasi diverse d"
     ],
@@ -291,6 +299,7 @@
     "first_sentence": "analizziamo ora come il tuo controllo interno influenzi il modo in cui affronti lo studio, osservando l'interazione tra ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -324,6 +333,7 @@
     "first_sentence": "capisco perfettamente il tuo punto: se tu senti di studiare in pace e senza distrazioni, le parole \"rumore di fondo\" o \"",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è necessariamente una questione di rumore esterno, ma di una difficoltà interna a m"
     ],
@@ -354,6 +364,7 @@
     "first_sentence": "il tuo profilo mostra una dinamica molto specifica tra la tua volontà e la percezione delle tue capacità.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -391,6 +402,7 @@
     "first_sentence": "hai ragione a voler tornare ai fatti: se tu senti di studiare con calma e senza sensi di colpa, allora le definizioni di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono teorie sulla tua personalità, ma interpretazioni di come il tu",
      "non è un giudizio sulla tua intelligenza, ma una misura di quanto ti senti"
@@ -422,6 +434,7 @@
     "first_sentence": "i tuoi risultati in questa sezione mostrano che la tua esperienza quotidiana è influenzata da una significativa ansietà ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma un segnale che il tuo cervell"
     ],
@@ -457,6 +470,7 @@
     "first_sentence": "il tuo punto è molto chiaro: per te il problema non è una condizione interna, ma una questione di efficienza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una condizione interna, ma una questione di efficienza",
      "non è la tua testa che \"non ce la fa\", ma il fatto che devi lottare con"
@@ -488,6 +502,7 @@
     "first_sentence": "analizzando i dati del tuo profilo, emerge un contrasto interessante tra come percepisci le tue capacità e come reagisci",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -523,6 +538,7 @@
     "first_sentence": "capisco perfettamente la tua richiesta: vuoi passare all'azione pratica e ai risultati concreti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un problema di \"capacità\" nel senso astratto, ma di **efficienza del percorso*"
     ],
@@ -553,6 +569,7 @@
     "first_sentence": "analizzando la tua disponibilità nel contesto del tuo percorso, il valore di disponibilità alla collaborazione indica un",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -586,6 +603,7 @@
     "first_sentence": "hai centrato il punto: la collaborazione deve essere un mezzo, non un fine.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un cerchio di discussioni, ma una linea retta verso la solu"
     ],
@@ -616,6 +634,7 @@
     "first_sentence": "il tuo profilo delinea una storia di studio caratterizzata da una forte volontà di agire, ma ostacolata da un ambiente o",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un timore verso la fisica, ma una reazione alla inefficienz"
     ],
@@ -651,6 +670,7 @@
     "first_sentence": "capisco perfettamente la tua osservazione: la tua non è una mancanza di volontà, ma un calcolo di efficienza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di volontà, ma un calcolo di efficienza",
      "non sono i tuoi \"nervi\" a cedere, ma la tua attenzione che si spos"
@@ -684,6 +704,7 @@
     "first_sentence": "analizziamo i dati per trasformare queste criticità in strategie concrete che proteggano la tua energia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -719,6 +740,7 @@
     "first_sentence": "capisco perfettamente la tua richiesta: vuoi la \"via più breve\" verso il risultato e non hai intenzione di aggiungere pa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

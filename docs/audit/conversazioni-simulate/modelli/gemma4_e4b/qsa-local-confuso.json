@@ -34,6 +34,7 @@
     "first_sentence": "ciao, benvenutə!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
     "first_sentence": "capisco benissimo la tua esitazione, non devi sentirti in imbarazzo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un esame, ma una conversazione guidata"
     ],
@@ -101,6 +103,7 @@
     "first_sentence": "mi raccomando, respira hondo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -136,6 +139,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -164,6 +168,7 @@
     "first_sentence": "vediamo insieme questi aspetti che riguardano i tuoi sentimenti e il tuo approccio emotivo allo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -199,6 +204,7 @@
     "first_sentence": "capisco che l'analizzare possa essere emotivamente carico.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -231,6 +237,7 @@
     "first_sentence": "questi tre numeri, visti insieme, non raccontano solo tre storie separate, ma ne delineano una traccia unica: quella di ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -266,6 +273,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un problema di volontà, ma strutturale: la tua mente gen"
     ],
@@ -300,6 +308,7 @@
     "first_sentence": "invece di vedere questi tre numeri come una lista di mancanze, guardiamoli come tre passaggi in un unico percorso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -337,6 +346,7 @@
     "first_sentence": "il senso di smarrimento che descrivi, il timore di sballare gli esami e il sentimento di solitudine, sono reazioni molto",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un fallimento, ma un sintomo: scatena un senso "
     ],
@@ -371,6 +381,7 @@
     "first_sentence": "il tuo profilo ci mostra tre fili che, anziché sostenersi a vicenda, sembrano tirare in direzioni diverse.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -404,6 +415,7 @@
     "first_sentence": "non è un fallimento, e non è colpa tua se ti senti così smarrito.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la quantità di domande, ma come questa mole di interroga"
     ],
@@ -438,6 +450,7 @@
     "first_sentence": "l'elevato livello sia di ansietà di base (ansietà di base) che di interferenze emotive (interferenze emotive) non è un i",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un insieme di problemi separati, ma un pattern di interazione mol"
     ],
@@ -475,6 +488,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un semplice pensiero, ma un motore che genera le inter",
      "non è sufficiente studiare tanto, ma che è troppo difficile"
@@ -508,6 +522,7 @@
     "first_sentence": "guardando questi numeri dal punto di vista dello stile attributivo, c'è un filamento narrativo molto interessante che do",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -543,6 +558,7 @@
     "first_sentence": "non devi sentirti colpevole, e capisco che questo \"come devo farci\" ti faccia sentire persa.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -575,6 +591,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un difetto, ma una risorsa che puoi usare co"
     ],
@@ -610,6 +627,7 @@
     "first_sentence": "ascoltami un momento, è normale e profondamente umano sentirsi così, soprattutto quando lo studio ti mette sotto pressio",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un \"colmare un buco\", ma un'occasione per arricchire l"
     ],
@@ -640,6 +658,7 @@
     "first_sentence": "questo profilo non racconta di una mancanza di volontà, bensì di un meccanismo di apprendimento molto intenso, ma estrem",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -677,6 +696,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è l'obiettivo di essere perfetti, ma il terrore di *sentirsi* fall"
     ],
@@ -711,6 +731,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono solo dei punti, ma delle mappe che mostrano come",
      "non è il materiale in sé, ma come **strutturare** quello s"
@@ -749,6 +770,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

@@ -32,6 +32,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
     "first_sentence": "capisco la tua urgenza di passare subito all'azione, specialmente quando si affrontano materie come fisica o matematica,",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
     "first_sentence": "iniziamo esplorando i fattori che influenzano il tuo modo di elaborare le informazioni, analizzando come questi influenz",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "capisco perfettamente il desiderio di avere una soluzione immediata per affrontare la sfida di domani mattina.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -164,6 +168,7 @@
     "first_sentence": "analizziamo ora i fattori affettivi che influenzano il tuo stato d'animo durante lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
     "first_sentence": "capisco che la tua priorità sia trovare un'ancora immediata per gestire il blocco che provi davanti a concetti complessi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -227,6 +233,7 @@
     "first_sentence": "analizziamo come le tue abilità cognitive interagiscono per gestire il materiale di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -264,6 +271,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che \"non ricordi nulla\" senza mappe, ma senza di esse le informazioni"
     ],
@@ -296,6 +304,7 @@
     "first_sentence": "analizziamo come questi elementi influenzano la tua gestione dello studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -329,6 +338,7 @@
     "first_sentence": "capisco perfettamente la tua frustrazione: quando il materiale diventa complesso, la tua priorità è eliminare l'incertez",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono una guida didattica, ma posso dirti perché la tua ric"
     ],
@@ -363,6 +373,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -396,6 +407,7 @@
     "first_sentence": "capisco perfettamente l'urgenza: per te, avere una risposta chiara non è una questione di \"metodo\", ma un modo per prote",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una questione di \"metodo\", ma un modo per proteggere la tua",
      "non è che senza queste formule sei un fallimento, ma la tua bassa percezione di co"
@@ -427,6 +439,7 @@
     "first_sentence": "il tuo profilo mostra che la gestione delle emozioni è un punto centrale sulla tua esperienza di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -462,6 +475,7 @@
     "first_sentence": "la tua richiesta è molto chiara: hai bisogno di un'ancora pratica immediata per proteggere la tua volizione e zittire il",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una \"magia\", ma una struttura che serve a iso"
     ],
@@ -496,6 +510,7 @@
     "first_sentence": "analizzando il tuo profilo, emerge una dinamica interessante tra il modo in cui interpreti le cause dei tuoi risultati e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -531,6 +546,7 @@
     "first_sentence": "capisco perfettamente la tua necessità di avere un'ancora concreta e immediata.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -561,6 +577,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione, indicata dal punteggio disponibilità alla collaborazione, risulta adeguata.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -596,6 +613,7 @@
     "first_sentence": "sì, è esattamente così.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una \"formula magica\" mentale, ma uno strumento pratico che uti"
     ],
@@ -628,6 +646,7 @@
     "first_sentence": "il tuo profilo emerge come il racconto di una persona con una grande spinta interiore, che però si sente spesso sopraffa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono dovuti a una mancanza di volontà, ma al fatto che, senza **organiz"
     ],
@@ -665,6 +684,7 @@
     "first_sentence": "capisco perfettamente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è più \"risolvere la fisica\", ma semplicemente \"scrivere la ri"
     ],
@@ -695,6 +715,7 @@
     "first_sentence": "analizziamo insieme il tuo profilo per trasformare le aree di crescita in azioni concrete e immediate.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -734,6 +755,7 @@
      "laboratorio"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un esercizio di scrittura, ma crea un \"muro\" tra te e il pa"
     ],

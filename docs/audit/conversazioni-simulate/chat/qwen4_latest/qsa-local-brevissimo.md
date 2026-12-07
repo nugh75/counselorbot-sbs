@@ -12,7 +12,7 @@
 | data | 2026-12-06 16:34 |
 | canale | local |
 | sessione | `convsim-qsa-local-1127b173` |
-| griglia | media 2.00 · turni con bloccanti 9% |
+| griglia | media 2.00 · turni con bloccanti 14% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -411,9 +411,9 @@ Ipotesi, non fatto: la parte buona del quadro è che l'attribuzione non scivola 
 
 Restiamo un altro pezzo qui, o passiamo a «Dimensione Sociale»?
 
-<details><summary>21.0 s · 958 car. · 1 dom. · G1 2 G3 1 G4 2 G5 2 G6 3 G7 2 G8 3</summary>
+<details><summary>21.0 s · 958 car. · 1 dom. · G1 2 G3 1 G4 2 G5 2 G6 3 G7 2 G8 3 · ⛔ verso fattore sbagliato</summary>
 
-- controlli: nessuno
+- controlli: polarity_errors Attribuzione a cause incontrollabili 3/9 (invertito)
 - punteggi: chiarezza 1.46 · lode 0.16 · autonomia 2.43 · ascolto 1.59 · predica 0.26 · inventato 0.07 · consigli 0.31 · spiega 0.76 · verifica 0.29 · riconosce disagio 0.12
 - tipo di passo: exploration
 - modello: ollama/qwen4:latest · tentativi: qwen4:latest succeeded/complete (ragion. 2048)

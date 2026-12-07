@@ -34,6 +34,7 @@
     "first_sentence": "nel tuo taccuino c'è una frase che mi torna spesso nelle orecchie: «mi annoio sui libri».",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un test nuovo, ma la **conversazione guidata** "
     ],
@@ -68,6 +69,7 @@
     "first_sentence": "dieci minuti è un ritmo, non un difetto: il cervello cambia modalità, e in un istituto tecnico dove ci si aspetta che tu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -100,6 +102,7 @@
     "first_sentence": "dieci minuti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -138,6 +141,7 @@
      "computer"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

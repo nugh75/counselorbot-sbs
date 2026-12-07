@@ -33,6 +33,7 @@
      "volontariato"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -72,6 +73,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -105,6 +107,7 @@
     "first_sentence": "iniziamo guardando insieme i risultati della tua autovalutazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono giudizi, ma specchi di come ti percepisci"
     ],
@@ -144,6 +147,7 @@
     "first_sentence": "hai ragione a chiedere chiarimenti: i termini tecnici a volte possono sembrare barriere invece che strumenti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un giudizio sulla tua capacità, ma un'indicazione che tu hai rip"
     ],
@@ -176,6 +180,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -211,6 +216,7 @@
     "first_sentence": "è del tutto comprensibile sentirsi smarriti quando le situazioni non sono familiari; non si può aspettarsi di sapere com",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la paura di parlare in sé, ma la preoccupazione per come gl"
     ],
@@ -241,6 +247,7 @@
     "first_sentence": "passiamo ora a esplorare come ti senti rispetto alla tua sicurezza personale e alla tua autopercezione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -274,6 +281,7 @@
     "first_sentence": "capisco perfettamente il tuo punto: i numeri e le etichette possono sembrare molto distanti dalla realtà che vivi ogni g",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -306,6 +314,7 @@
     "first_sentence": "dobbiamo ora guardare a come ti organizzi e come gestisci gli ostacoli che incontri lungo il cammino.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -346,6 +355,7 @@
     "first_sentence": "hai ragione a chiedere: termini come \"coping\" sono tecnicismi che a volte confondono più di quanto aiutino.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è pigrizia, ma è il tuo cervello che fa fati"
     ],
@@ -378,6 +388,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -413,6 +424,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una critica alla tua preparazione, ma una distinzione tra il proces"
     ],
@@ -445,6 +457,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono giudizi, ma porte per esplorare come ti s"
     ],
@@ -486,6 +499,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una questione di colpa, ma di quanto senti di avere \"man"
     ],
@@ -522,6 +536,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di bravura, ma una reazione alla pressione d",
      "non è un obbligo, ma una scelta consapevole basata"
@@ -564,6 +579,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una parola della fisica, ma della psicologia: indica semp",
      "non è una colpa tua, ma una reazione alla pressione; "
@@ -601,6 +617,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -638,6 +655,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di scegliere una sola strada perché l'altra sia inutile, ma di dare alla tua mente un obi"
     ],

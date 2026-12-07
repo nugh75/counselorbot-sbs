@@ -32,6 +32,7 @@
      "exchange"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "since you are ready to begin, we will start by exploring the cognitive factors of your learning profile.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "we will begin by exploring your cognitive factors, which are the mental tools you use to process and organize informatio",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "it is natural to feel a bit overwhelmed when trying to untangle these threads while navigating a new language.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -156,6 +160,7 @@
     "first_sentence": "we are moving into the affective factors, which tell the story of your emotions and your internal drive as you navigate ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -191,6 +196,7 @@
     "first_sentence": "the connection you’ve identified between your confidence and your ability to focus is a central part of your story.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -221,6 +227,7 @@
      "swedish"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -254,6 +261,7 @@
     "first_sentence": "your realization captures how self-questioning functions as a lever.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -282,6 +290,7 @@
     "first_sentence": "your results show a mixed self-regulation pattern.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -315,6 +324,7 @@
     "first_sentence": "by turning those \"why\" questions into a deliberate anchor, you are essentially changing your navigation system.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -343,6 +353,7 @@
     "first_sentence": "your motivation profile shows a mixed pattern.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -376,6 +387,7 @@
     "first_sentence": "your profile shows a mixed motivation pattern.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -404,6 +416,7 @@
     "first_sentence": "your results show that both baseline anxiety and emotional interference are areas for growth.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -437,6 +450,7 @@
     "first_sentence": "your description of a \"mental wall\" highlights how baseline anxiety (baseline anxiety) and emotional interference (emoti",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -465,6 +479,7 @@
     "first_sentence": "what stands out in your attributional profile is a specific tension.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -498,6 +513,7 @@
     "first_sentence": "your profile shows a very clear internal locus of control: because your attribution to controllable causes is adequate a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -526,6 +542,7 @@
     "first_sentence": "we are exploring the social dimension, specifically your willingness to collaborate, to see how it can help you manage y",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -559,6 +576,7 @@
     "first_sentence": "your concern about feeling like a \"fraud\" when breaking rules highlights how willingness to collaborate can serve as a v",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -587,6 +605,7 @@
     "first_sentence": "looking at the full profile, two cross-area relationships do the most work.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -620,6 +639,7 @@
     "first_sentence": "treating errors as \"data points\" is a profound shift in your narrative.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -650,6 +670,7 @@
     "first_sentence": "here are five strategies anchored to your profile and what you told me:",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -683,6 +704,7 @@
     "first_sentence": "focusing on self-explanation and explaining to a peer is a powerful way to lower your \"mental wall.\" by choosing to shar",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

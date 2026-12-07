@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "quello che descrivi, il sentirsi in errore sul metodo quando il nodo è invece il concetto, è una delle prime chiavi per ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -93,6 +95,7 @@
     "first_sentence": "il nodo che metti in luce, il confondere metodo e concetto, ci porta a leggere questi fattori come un quadro, non come u",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -126,6 +129,7 @@
     "first_sentence": "la tensione che stai nominando — il tuo ragionare intuitivo, che arriva dentro la risposta, contro la sequenza lineare c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -156,6 +160,7 @@
     "first_sentence": "siamo al passaggio su 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -189,6 +194,7 @@
     "first_sentence": "quella sera in laboratorio hai attribuito l'errore a te stessa — «non avevo letto attentamente» — e questo è il modo in ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -217,6 +223,7 @@
     "first_sentence": "siamo al passaggio su 3.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -250,6 +257,7 @@
     "first_sentence": "l'immagine degli uccellini che volano via se non li ancori è precisa: quel senso che trovi subito con la lettera della z",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di soffocare l'intuizione, ma di darle un secondo in cui at"
     ],
@@ -280,6 +288,7 @@
     "first_sentence": "nel tuo profilo autoregolazione a 4, adeguato, è l'unico dei tre nella fascia funzionale: una base, ma non ancora una st",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -313,6 +322,7 @@
     "first_sentence": "quel «vai avanti!» che senti urlare nel cervello è il punto esatto in cui autoregolazione si muove.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -344,6 +354,7 @@
      "orchestra"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -379,6 +390,7 @@
      "violoncello"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -409,6 +421,7 @@
      "greco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -444,6 +457,7 @@
      "greco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -472,6 +486,7 @@
     "first_sentence": "in questo passo il nodo non è tanto cosa ti accade, ma che spiegazione gli dai.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è tanto cosa ti accade, ma che spiegazione gli dai"
     ],
@@ -509,6 +524,7 @@
     "first_sentence": "non è il cervello che punisce, è che manca un passaggio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -539,6 +555,7 @@
      "greco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una scappatoia, ma uno strumento"
     ],
@@ -579,6 +596,7 @@
     "first_sentence": "quel pomeriggio con la cugina è un momento di disponibilità alla collaborazione che non ha funzionato: la forma c'era, m",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -607,6 +625,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -640,6 +659,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -670,6 +690,7 @@
     "first_sentence": "siamo al passaggio su 10.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -705,6 +726,7 @@
     "first_sentence": "quei secondi in cui le lacrime salgono e la voce ti sembra che trema prima ancora di parlare: interferenze emotive a 7 t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

@@ -34,6 +34,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di dare un giudizio, ma di capire come funziona la tu"
     ],
@@ -71,6 +72,7 @@
     "first_sentence": "la tua osservazione è preziosa: quando ti concentri su un tema, la mente corre veloce e i passaggi intermedi si perdono;",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -101,6 +103,7 @@
     "first_sentence": "siamo al passaggio su 1.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -136,6 +139,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -166,6 +170,7 @@
     "first_sentence": "siamo al passaggio su 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -201,6 +206,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -231,6 +237,7 @@
     "first_sentence": "nella parte su come organizzi il materiale, autointerrogazione a 5 è adeguato, mentre strategie elaborative a 3 e uso di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -268,6 +275,7 @@
     "first_sentence": "la domanda che hai costruito — «quale idea precedente si collega a questo?» — è esattamente la leva che autointerrogazio",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è più in posizione di giudizio ma in attività"
     ],
@@ -300,6 +308,7 @@
     "first_sentence": "ora osserviamo come questi tre fattori si toccano nel modo in cui tieni sotto controllo lo studio: autoregolazione è 4, ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è assenza di controllo, ma controllo fragile quando il m"
     ],
@@ -339,6 +348,7 @@
     "first_sentence": "no, non lo facciamo come prova immediata: qui stiamo ancora leggendo il meccanismo, mentre una verifica ripetuta richied",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -371,6 +381,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -407,6 +418,7 @@
      "giornalino"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -437,6 +449,7 @@
     "first_sentence": "entrambi i fattori sono in area di crescita, e questo conta perché non agiscono separati.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -472,6 +485,7 @@
     "first_sentence": "quel «prima» che hai notato è la cascata ansietà di base→interferenze emotive in azione: l'ansia di base allarga il camp",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -500,6 +514,7 @@
     "first_sentence": "il quadro ha un paradosso interno.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è attributivo: conosci la leva, ma non ti credi adatta a farla s"
     ],
@@ -535,6 +550,7 @@
     "first_sentence": "il paradosso che descrivi — conoscere la leva ma non credersi adatti a farla scattare — è ben documentato nella ricerca ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -569,6 +585,7 @@
      "giornalino"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è assente nella tua pratica, non la rifiuti, ma non è il primo riflesso quand"
     ],
@@ -604,6 +621,7 @@
     "first_sentence": "un 6 in disponibilità alla collaborazione dice una cosa precisa: la capacità c'è, non è assente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -632,6 +650,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -665,6 +684,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -695,6 +715,7 @@
     "first_sentence": "siamo al passaggio su 10.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -730,6 +751,7 @@
     "first_sentence": "la matematica è il contesto giusto, e la domanda che hai costruito è già la strategia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

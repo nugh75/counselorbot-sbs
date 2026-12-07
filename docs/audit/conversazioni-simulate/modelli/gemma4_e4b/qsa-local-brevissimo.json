@@ -34,6 +34,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "prenditi tutto il tempo che ti serve.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -99,6 +101,7 @@
     "score_errors": [
      "difficoltà di concentrazione 7/9 (vero 8)"
     ],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -134,6 +137,7 @@
     "first_sentence": "è un monte di informazioni, un bel racconto da assimilare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -164,6 +168,7 @@
     "first_sentence": "sono qui per analizzare con te questi fattori affettivi, un po' come se stessimo guardando le corde emotive che ti colle",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
     "first_sentence": "comprendere questi fattori affettivi è come leggere un capitolo di un romanzo: c'è tanta profondità, tantissime sfumatur",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -225,6 +231,7 @@
     "first_sentence": "questo quadro riassume le carte che abbiamo letto finora.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -258,6 +265,7 @@
     "first_sentence": "il carico di informazioni può essere pesante, è naturale sentirsi così.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -288,6 +296,7 @@
     "first_sentence": "se guardiamo questi tre fili insieme, è come se stessimo guardando l'interno di una stanza piena di scaffali: c'è tanto ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -321,6 +330,7 @@
     "first_sentence": "non preoccuparti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -349,6 +359,7 @@
     "first_sentence": "la lettura di questi tre punteggi ci mostra tre aspetti diversi di come costruisci il tuo rapporto con lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo del materiale, ma è legata al tuo essere *tu* a"
     ],
@@ -386,6 +397,7 @@
     "first_sentence": "quando dici \"blocco tutto\", non è solo un blocco mentale, è la descrizione perfetta di come si sente un sistema che si è",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -414,6 +426,7 @@
     "first_sentence": "questi punteggi ci dipingono un quadro molto chiaro: sia l'ansietà di base (ansietà di base) che le interferenze emotive",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un passo falso, ma scatena un'onda d'ansia che r"
     ],
@@ -449,6 +462,7 @@
     "first_sentence": "quel \"blocco sempre\" che descrivi non è un interruttore che si spegne per niente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è il materiale che ti blocca, ma la *reazione* che il tuo corp",
      "non è solo la sintassi che ti blocca, ma il fatto che il piccolo error"
@@ -484,6 +498,7 @@
     "first_sentence": "quello che emerge dal tuo profilo è un contrasto interessante: hai una consapevolezza di te stesso, un buon senso per id",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -517,6 +532,7 @@
     "first_sentence": "quando dici di non ci credere, credo che non stia mettendo in dubbio i punteggi, ma la forza di quel meccanismo che ho d",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la capacità di studio in sé, ma il sentirsi inghiottiti da fa"
     ],
@@ -549,6 +565,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -586,6 +603,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è nel codice in sé, ma nella gestione del tempo tra "
     ],
@@ -618,6 +636,7 @@
     "first_sentence": "questo quadro, se lo guardiamo insieme, racconta una storia di potenziale che si scontra con una forte componente emotiv",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un problema di non saper studiare, ma di come le emozioni ti impedi",
      "non è un processo strutturato che hai sotto controllo, ma un'arena emotiva in cui il ti"
@@ -654,6 +673,7 @@
     "first_sentence": "la frustrazione e la paura sono le due emozioni che, nei momenti di studio, sembrano fungere da motore per ogni blocco.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un esercizio che risolvi con più ore o più ripassi, ma un esercizio che devi fare *p",
      "non è tanto sulla materia, ma sull'emozione che la precede,"
@@ -685,6 +705,7 @@
     "first_sentence": "guarda, questo quadro completo è solo un ritratto, non la verità assoluta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di eliminare la paura, ma di prepararsi ad essa: antici"
     ],
@@ -724,6 +745,7 @@
      "informatica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una carenza di *te*, ma solo un dato che può essere l"
     ],

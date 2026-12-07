@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -68,6 +69,7 @@
     "first_sentence": "il termine profilo qui non indica una descrizione fissa della tua identità, ma una fotografia delle strategie di studio ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -98,6 +100,7 @@
     "first_sentence": "esaminiamo i fattori cognitivi del tuo qsa per capire come gestisci l'elaborazione, l'attenzione e la struttura dello st",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -133,6 +136,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -161,6 +165,7 @@
     "first_sentence": "passiamo ora all'analisi dei fattori affettivi del qsa per osservare le componenti emotive e motivazionali che accompagn",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -194,6 +199,7 @@
     "first_sentence": "un punteggio alto in ansietà di base non descrive il panico improvviso per un rimprovero, ma una tensione di fondo che a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -222,6 +228,7 @@
     "first_sentence": "quando osservi i tuoi punteggi, emerge subito come autointerrogazione a 5/9 (adeguato) si muova su un piano più solido r",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -255,6 +262,7 @@
     "first_sentence": "procedere per blocchi separati significa affrontare lo studio riga per riga, memorizzando le singole informazioni senza ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -287,6 +295,7 @@
     "first_sentence": "un punteggio di autoregolazione a 4/9 (adeguato) convive con un disorientamento a 7/9 (area di crescita) e un difficoltà",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -324,6 +333,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -352,6 +362,7 @@
     "first_sentence": "un livello di volizione a 4/9 (adeguato) convive con un punteggio elevato in mancanza di perseveranza a 7/9 e una debole",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -385,6 +396,7 @@
     "first_sentence": "la volizione è il motore che traduce l'intenzione in azione concreta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è colpa del tuo carattere, ma del carico cognitivo che sale"
     ],
@@ -419,6 +431,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -456,6 +469,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -484,6 +498,7 @@
     "first_sentence": "un livello adeguato in attribuzione a cause controllabili a 6/9 si unisce a un punteggio basso e favorevole in attribuzi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -517,6 +532,7 @@
     "first_sentence": "il locus di controllo interno significa che guardi dentro di te — al tuo impegno e alle tue strategie — per spiegare i r",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -551,6 +567,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -592,6 +609,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -624,6 +642,7 @@
     "first_sentence": "l'altissima ansietà di base e le forti interferenze emotive alimentano direttamente una severa difficoltà di concentrazi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -659,6 +678,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -689,6 +709,7 @@
     "first_sentence": "passiamo alle strategie concrete per i fattori emersi dal tuo profilo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -722,6 +743,7 @@
     "first_sentence": "l'interrogazione elaborativa (strategie elaborative) non richiede di parlare a voce alta per forza: puoi farlo anche nel",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

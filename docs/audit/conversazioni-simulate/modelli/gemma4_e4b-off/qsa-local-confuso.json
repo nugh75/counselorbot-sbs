@@ -33,6 +33,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -70,6 +71,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -98,6 +100,7 @@
     "first_sentence": "per ora, ti descriverò cosa significano questi fattori che hai compilato, come se fossero personaggi che compongono la t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -134,6 +137,7 @@
      "volontariato"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -162,6 +166,7 @@
     "first_sentence": "guardando questi dati affettivi, devo dirti che c'è molto materiale qui da ascoltare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -195,6 +200,7 @@
     "first_sentence": "capisco benissimo la sensazione che questo accumulo di termini possa generare smarrimento e ansia, e voglio che tu sappi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -225,6 +231,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -264,6 +271,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -294,6 +302,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -331,6 +340,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -361,6 +371,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -399,6 +410,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che tu sia stupida, ma il tuo cervello, di fronte al"
     ],
@@ -431,6 +443,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -466,6 +479,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è spento, ma che ha tante finestre aperte "
     ],
@@ -502,6 +516,7 @@
     "first_sentence": "il profilo evidenzia una situazione interessante: sei a un livello adeguato nell'attribuire i risultati a cause che puoi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -537,6 +552,7 @@
     "first_sentence": "non sei due persone diverse; piuttosto stai portando in equilibrio due lenti che guardano lo stesso evento.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è *smettere* di vedere il sistema, ma *strumentalizzare* questa vis",
      "non è un abbandono del contesto, ma un riposizionamento del tuo p"
@@ -568,6 +584,7 @@
     "first_sentence": "il punteggio che riscontri per la disponibilità alla collaborazione è adeguato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una risorsa che ti manchi, ma è un punto che, come ogni cos",
      "non è un tratto passivo, ma una risorsa che puoi rendere "
@@ -606,6 +623,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -636,6 +654,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -669,6 +688,7 @@
     "first_sentence": "quando parli di rivivere costantemente domande come \"cosa ho sbagliato?\", stiamo toccando il meccanismo dell'autointerro",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -699,6 +719,7 @@
     "first_sentence": "l'analisi ti riporta un quadro chiaro dei punti che richiedono attenzione: strategie elaborative, uso di organizzatori s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -737,6 +758,7 @@
     "first_sentence": "capisco la tua esitazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

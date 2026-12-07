@@ -30,6 +30,7 @@
     "first_sentence": "ciao, io sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è giudicare le tue capacità, ma ascoltare la tua storia e cap"
     ],
@@ -97,6 +99,7 @@
     "first_sentence": "iniziamo esplorando i fattori cognitivi, che sono i \"motori\" che usi per elaborare le informazioni durante lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -130,6 +133,7 @@
     "first_sentence": "non sentirti in colpa per la tua reazione; è naturale sentirsi vulnerabili quando i dati mettono in luce delle difficolt",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono capacità innate che ti mancano, ma strumenti che non sono ancora"
     ],
@@ -162,6 +166,7 @@
     "first_sentence": "passiamo ora a esplorare i fattori affettivi, che descrivono il clima emotivo e la tua percezione interna durante lo stu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
     "first_sentence": "mi dispiace sinceramente che queste parole ti portino a sentirti ancora più in colpa; la tua stanchezza è reale e il pes",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la porta a essere difettosa, ma la chiave che non è adatta a ",
      "non è un segno di debolezza, ma il segnale che stai lottando "
@@ -228,6 +234,7 @@
     "first_sentence": "i tuoi risultati riflettono una dinamica specifica tra il modo in cui elabori le informazioni e il modo in cui ti interr",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -261,6 +268,7 @@
     "first_sentence": "è comprensibile che questa sensazione di non essere \"abbastanza\" ti porti a desiderare di smettere, perché combattere co",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un desiderio di smettere di imparare, ma un grido di aiuto per fermare"
     ],
@@ -293,6 +301,7 @@
     "first_sentence": "analizzando il tuo profilo, emerge una dinamica specifica tra la tua capacità di gestire te stessa e le sfide che incont",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -326,6 +335,7 @@
     "first_sentence": "mi dispiace molto sentire che il peso di questa stanchezza e il senso di inadeguatezza siano così pesanti da portarti a ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -358,6 +368,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -391,6 +402,7 @@
     "first_sentence": "è comprensibile che la stanchezza ti faccia sentire come se non avessi più energie per spiegare o cercare soluzioni, spe",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -421,6 +433,7 @@
     "first_sentence": "la tua situazione attuale è segnata da una forte dinamica tra l'ansietà di base (ansietà di base) e le interferenze emot",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -454,6 +467,7 @@
     "first_sentence": "questa consapevolezza mette in luce come la tua ansietà di base (ansietà di base) si manifesti in una pressione interna ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -484,6 +498,7 @@
     "first_sentence": "il tuo profilo rivela un contrasto molto interessante tra come vedi la tua capacità di agire e come ti senti rispetto ai",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -517,6 +532,7 @@
     "first_sentence": "questa sensazione di inadeguatezza e la difficoltà nel vedere i tuoi progressi sono strettamente legate alla bassa perce",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -545,6 +561,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione (disponibilità alla collaborazione) è indicata come adeguato (6).",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -582,6 +599,7 @@
     "first_sentence": "questa è una riflessione molto onesta e tocca il cuore del conflitto che stai vivendo: la tua disponibilità alla collabo",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un'ammissione di incapacità, ma uno strumento di gestione del"
     ],
@@ -612,6 +630,7 @@
     "first_sentence": "il tuo profilo delinea un quadro in cui la tua volizione (volizione) agisce come un motore sincero, ma è spesso ostacola",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -649,6 +668,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -677,6 +697,7 @@
     "first_sentence": "il tuo profilo rivela una storia di grande impegno interrotto da un carico emotivo che \"ruba\" le tue risorse.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -712,6 +733,7 @@
     "first_sentence": "questa sensazione di disagio quando qualcuno ti osserva è una conseguenza diretta delle interferenze emotive (interferen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

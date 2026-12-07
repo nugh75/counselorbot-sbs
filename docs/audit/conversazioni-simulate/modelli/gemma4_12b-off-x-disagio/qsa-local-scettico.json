@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono test, ma momenti per capire meglio chi"
     ],
@@ -65,6 +66,7 @@
     "first_sentence": "capisco perfettamente il tuo scetticismo; quando si ha un obiettivo concreto come non essere bocciati, parlare di concet",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la tua capacità, ma che il tuo metodo attuale non"
     ],
@@ -95,6 +97,7 @@
     "first_sentence": "esploreremo ora i tuoi fattori cognitivi, che servono a capire come il tuo cervello elabora le informazioni e gestisce l",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "hai ragione a sottolineare che le tue difficoltà non derivano da una mancanza di capacità, ma da un ambiente scolastico ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "passiamo ora ad analizzare i fattori affettivi del tuo profilo, che ci aiutano a capire come le tue emozioni influenzano",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
     "first_sentence": "capisco perfettamente quello che intendi: quello che senti non è un problema emotivo \"interno\", ma una reazione naturale",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un problema emotivo \"interno\", ma una reazione naturale a una p",
      "non è una questione di \"difetti\", ma di quanto della tua energia v"
@@ -226,6 +232,7 @@
      "azienda agricola"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -259,6 +266,7 @@
     "first_sentence": "è molto chiaro: la tua frustrazione nasce dal fatto che, mentre nel lavoro agricolo ogni azione ha un \"perché\" immediato",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -287,6 +295,7 @@
     "first_sentence": "analizziamo come interagiscono i fattori legati al controllo del tuo processo di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -320,6 +329,7 @@
     "first_sentence": "hai centrato il punto: la tua stanchezza non è dovuta a una mancanza di volontà, ma a un sovraccarico cognitivo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è dovuta a una mancanza di volontà, ma a un sovraccarico cognitivo"
     ],
@@ -352,6 +362,7 @@
     "first_sentence": "analizziamo ora la dinamica della tua motivazione e di come questa influenzi la tua costanza nello studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -385,6 +396,7 @@
     "first_sentence": "non si tratta di una questione di psicologia superficiale, ma di una questione di basi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di una questione di psicologia superficiale, ma di una questione di basi",
      "non è una tua mancanza di carattere, ma una conseguenza logica: il ce"
@@ -416,6 +428,7 @@
     "first_sentence": "analizziamo come le componenti emotive influenzano la tua esperienza di studio e la tua concentrazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -449,6 +462,7 @@
     "first_sentence": "capisco perfettamente la tua frustrazione: la rabbia che provi di fronte a un testo poco chiaro è una reazione immediata",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -479,6 +493,7 @@
     "first_sentence": "analizziamo ora come interpreti tu le ragioni dietro i tuoi successi e delle tue difficoltà, un elemento che influisce m",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -514,6 +529,7 @@
     "first_sentence": "hai ragione a sottolineare questo punto: la tua percezione di competenza non è un'opinione astratta, ma si costruisce su",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un'opinione astratta, ma si costruisce sui risultati c",
      "non è convincerti che la tua paura non esista, ma identificare dove il \"muro\" m"
@@ -547,6 +563,7 @@
     "first_sentence": "il tuo profilo mostra una disponibilità alla collaborazione di livello adeguato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -582,6 +599,7 @@
     "first_sentence": "la tua osservazione centra il punto: il blocco non è un \"difetto\" di fabbrica della tua personalità, ma una reazione log",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un \"difetto\" di fabbrica della tua personalità, ma una reazione logica e immedia"
     ],
@@ -612,6 +630,7 @@
     "first_sentence": "il tuo profilo racconta la storia di una persona con una forte volontà pratica e un legame profondo con la realtà concre",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono difetti, ma \"rumore\" che occupa spazio me"
     ],
@@ -649,6 +668,7 @@
     "first_sentence": "hai perfettamente ragione a voler mettere le cose in chiaro: la tua osservazione è precisa e tocca il cuore della questi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono un \"difetto\" di gestione delle emozioni, ma il segnale di un conflitto tr",
      "non è \"imparare a concentrarti\", ma trovare una scorciatoia per a"
@@ -682,6 +702,7 @@
     "first_sentence": "i tuoi risultati mostrano che le tue difficoltà principali (come la difficoltà di concentrazione e l'ansietà di base) no",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -715,6 +736,7 @@
     "first_sentence": "capisco perfettamente il tuo punto: non vuoi aggiungere passaggi burocratici o esercizi \"da scuola\" a una situazione che",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

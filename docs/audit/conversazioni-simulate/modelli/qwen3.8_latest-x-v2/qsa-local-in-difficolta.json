@@ -32,6 +32,7 @@
     "first_sentence": "sono luz, la tua guida in questo spazio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -69,6 +70,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un giudizio sulle tue qualità, ma un modo per mappare ciò che t"
     ],
@@ -99,6 +101,7 @@
     "first_sentence": "ora analizziamo come i tuoi punteggi cognitivi interagiscono con la stanchezza che mi hai raccontato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "la concentrazione, che nel profilo si aggira su 8 in difficoltà di concentrazione, suggerisce che la risorsa attentiva s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -160,6 +164,7 @@
     "first_sentence": "ora guardiamo come i fattori affettivi che hai dichiarato pesano sulla tua concentrazione e sull’organizzazione dello st",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
     "first_sentence": "quello che descrivi — l'ansia che blocca la concentrazione, il confronto che ti fa sentire inadeguata, il peso che senti",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è in area critica, ma senza percezione di competenz"
     ],
@@ -223,6 +229,7 @@
     "first_sentence": "strategie elaborative e uso di organizzatori semantici sono in area di crescita, mentre autointerrogazione è adeguato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -256,6 +263,7 @@
     "first_sentence": "la tua percezione è coerente con il profilo: autointerrogazione, a 5, ti dà un margine per porre domande, ma strategia e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un difetto di metodo, ma un filtro che impedisce a que"
     ],
@@ -286,6 +294,7 @@
     "first_sentence": "«mi sento persa quando devo organizzare lo studio» — quella frase è il punto esatto dove disorientamento, a 7, entra in ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è forte, ma esiste"
     ],
@@ -321,6 +330,7 @@
     "first_sentence": "fermarti adesso non è un passo indietro.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -351,6 +361,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -384,6 +395,7 @@
     "first_sentence": "la colpa che senti non è un difetto: è il residuo di una volontà che ti chiede di restare in gioco anche quando il corpo",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -412,6 +424,7 @@
     "first_sentence": "il dato concreto è che nella tua autovalutazione sia ansietà di base sia interferenze emotive risultano aree di crescita",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -445,6 +458,7 @@
     "first_sentence": "sentirsi ansiosa adesso non è un errore, e non devi chiedere scusa per questo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -475,6 +489,7 @@
     "first_sentence": "guardo i tre numeri insieme e emerge un pattern che non è quello che spesso ci si aspetta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -508,6 +523,7 @@
     "first_sentence": "fermarti adesso è una scelta legittima.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -538,6 +554,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -571,6 +588,7 @@
     "first_sentence": "sentirti inadeguata rispetto a quello che ti ho detto non la minimizzo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -599,6 +617,7 @@
     "first_sentence": "la lettura finale della tua autovalutazione mette in luce un circuito molto specifico.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non si tratta di una mancanza generale di capacità, ma di un meccanismo di sovraccar"
     ],
@@ -636,6 +655,7 @@
     "first_sentence": "e non ti chiedo di sorridere o di dire \"va bene così\" quando non te ne senti capace.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -664,6 +684,7 @@
     "first_sentence": "ho letto il profilo nel suo complesso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -697,6 +718,7 @@
     "first_sentence": "hai detto che sei stanca, e questo basta.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

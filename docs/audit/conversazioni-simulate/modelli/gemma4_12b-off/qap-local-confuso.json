@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono test, ma inviti a esplorare la tua sto"
     ],
@@ -71,6 +72,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -107,6 +109,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono giudizi, ma punti di riferimento per capi"
     ],
@@ -151,6 +154,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -183,6 +187,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -222,6 +227,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è prevedere il futuro con certezza, ma piuttosto quanto la tua mente"
     ],
@@ -252,6 +258,7 @@
     "first_sentence": "entrambe le tue osservazioni sono molto preziose.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -287,6 +294,7 @@
      "canile"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -320,6 +328,7 @@
     "first_sentence": "hai ragione a chiedermi chiarimenti, perché a volte le parole che usiamo possono sembrare distanti dalla realtà quotidia",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -358,6 +367,7 @@
     "first_sentence": "capisco perfettamente la tua frustrazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -393,6 +403,7 @@
     "first_sentence": "il tuo profilo mostra una combinazione molto interessante tra la tua spinta interiore e la tua percezione delle sfide es",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -433,6 +444,7 @@
     "first_sentence": "non sei affatto \"stupido\" e il tuo desiderio di capire è proprio ciò che ti rende una persona curiosa e intelligente.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -468,6 +480,7 @@
     "first_sentence": "il tuo percorso attraverso il questionario qap ha delineato un profilo molto chiaro, dove la tua forza interiore e le tu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -506,6 +519,7 @@
     "first_sentence": "la tua domanda tocca proprio il cuore del motivo per cui questi termini possono sembrare contraddittori.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono termini tecnici \"fissi\", ma modi per descrivere come tu v"
     ],
@@ -542,6 +556,7 @@
     "first_sentence": "analizziamo insieme il tuo profilo per capire come trasformare queste scoperte in passi pratici.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -579,6 +594,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"capire come superare la prova\", ma qualcosa di molto più piccolo"
     ],

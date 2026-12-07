@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "analizzeremo ora i fattori cognitivi, che riguardano le strategie pratiche che utilizzi per gestire le informazioni, com",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -93,6 +95,7 @@
     "first_sentence": "il tuo profilo mostra un punto preciso: la fatica a mantenere la concentrazione e a dare ordine ai concetti può essere p",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -126,6 +129,7 @@
     "first_sentence": "il percorso è articolato in diverse tappe fondamentali per assicurarci di costruire un piano di studio completo e adatto",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -154,6 +158,7 @@
     "first_sentence": "fattori trattati: attribuzione a cause controllabili, attribuzione a cause incontrollabili, mancanza di perseveranza, pe",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -189,6 +194,7 @@
     "first_sentence": "hai ragione di voler",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -217,6 +223,7 @@
     "first_sentence": "siamo al passaggio su 3.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -252,6 +259,7 @@
     "first_sentence": "il tuo obiettivo è chiaro: arrivare ai consigli pratici.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -284,6 +292,7 @@
     "first_sentence": "l'analisi integrata dei fattori cognitivi del tuo profilo evidenzia una dinamica comune quando disorientamento e diffico",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -319,6 +328,7 @@
     "first_sentence": "le indicazioni pratiche personalizzate sono fornite nel modulo «strategie e consigli».",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -349,6 +359,7 @@
     "first_sentence": "qui c'è un punto preciso: la tua volizione (volizione) è adeguato (4/9), la mancanza di perseveranza (mancanza di persev",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una storia di “non ti impegni”: la volontà c’è, ma non diventa continuità quando"
     ],
@@ -386,6 +397,7 @@
     "first_sentence": "mancano 6 passaggi per completare il percorso, inclusa la sezione finale \"strategie e consigli\", dove troverai le azioni",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -414,6 +426,7 @@
     "first_sentence": "la tua ansietà di base (ansietà di base) e le interferenze emotive (interferenze emotive) sono entrambe aree di crescita",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -447,6 +460,7 @@
     "first_sentence": "mancano 5 passaggi per arrivare al modulo finale \"strategie e consigli\", incluso quello sulle attribuzioni, sull'apprend",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -477,6 +491,7 @@
      "motori"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -514,6 +529,7 @@
     "first_sentence": "ti mancano 4 passaggi: la dimensione sociale, poi due blocchi intermedi, e infine il blocco strategie e consigli, dove t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -542,6 +558,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione (disponibilità alla collaborazione) è indicata come adeguato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -579,6 +596,7 @@
     "first_sentence": "dal punto in cui siamo, ti mancano due passaggi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -607,6 +625,7 @@
     "first_sentence": "il filo che lega il quadro è la tensione interna.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -642,6 +661,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -670,6 +690,7 @@
     "first_sentence": "azione prioritaria — cinque mosse, una per ciascun nodo rimasto aperto.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -705,6 +726,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

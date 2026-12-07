@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz, e mi fa piacere accoglierti qui.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "quello che cerchi è già ben orientato: capire il perché, non solo il cosa.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -93,6 +95,7 @@
     "first_sentence": "ecco la lettura dei sette fattori cognitivi: come elabori, organizzi e governi l'attenzione mentre studi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "la ripetizione mnemonica ti restituisce la data, non il senso, perché lavora sulla superficie del materiale: fissa le pa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -156,6 +160,7 @@
     "first_sentence": "passiamo ai fattori affettivi: cosa ti mette in moto e cosa ti frena mentre studi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
     "first_sentence": "quello che stiamo guardando ora è come ansia e interferenze emotive entrano nel lavoro mentale; subito dopo, in elaboraz",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -223,6 +229,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -256,6 +263,7 @@
     "first_sentence": "la domanda sul metodo è precisa, e tocca un punto reale.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -284,6 +292,7 @@
     "first_sentence": "autoregolazione a 4/9 resta nella fascia adeguata, mentre disorientamento a 7/9 e difficoltà di concentrazione a 8/9 son",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -317,6 +326,7 @@
     "first_sentence": "il punto sta nella natura di quel 4/9: adeguato, non forza.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -345,6 +355,7 @@
     "first_sentence": "la combinazione qui è mista, e vale la pena leggerla insieme.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -380,6 +391,7 @@
     "first_sentence": "la spinta a iniziare c'è; quello che varia è quanto regge mentre lavori.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -410,6 +422,7 @@
     "first_sentence": "l'ansietà di base (ansietà di base) a 8/9 descrive una tensione di fondo che accompagna lo studio ordinario, non solo i ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -446,6 +459,7 @@
     "first_sentence": "il circuito tra ansietà di base (ansietà di base) e interferenze emotive (interferenze emotive) descrive un'alimentazion",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -474,6 +488,7 @@
     "first_sentence": "il quadro dice due cose che vanno lette insieme.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -509,6 +524,7 @@
      "approfond"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -539,6 +555,7 @@
      "giornalino"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -576,6 +593,7 @@
      "giornalino"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -604,6 +622,7 @@
     "first_sentence": "mettendo insieme le due aree, il filo che regge il profilo mi sembra questo: il punto critico non è la spinta iniziale, ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la spinta iniziale, ma il primo tratto di contatto c"
     ],
@@ -641,6 +660,7 @@
     "first_sentence": "la bozza su un foglio separato si muove nella direzione giusta, perché sposta il primo minuto dal contatto con il testo ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -669,6 +689,7 @@
     "first_sentence": "passiamo alle azioni, con un gesto per ciascun nodo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -702,6 +723,7 @@
     "first_sentence": "il dubbio ha un fondo reale: se torni dopo due giorni senza appiglio, e del testo resta solo la pagina, il vuoto può sem",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

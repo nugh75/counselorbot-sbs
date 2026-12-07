@@ -32,6 +32,7 @@
     "first_sentence": "hola!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "to start our journey, we will look at the cognitive factors, which are the mental \"gears\" you use to process, organize, ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "factors discussed: self-regulation, disorientation, willingness to collaborate, concentration difficulties, self-questio",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "the fact that you feel the weight of translation is a very common experience when studying in a second language.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -156,6 +160,7 @@
     "first_sentence": "we will now look at the affective factors, which represent the emotional landscape and your internal reactions to your s",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -189,6 +194,7 @@
     "first_sentence": "it is very clear how that feeling of being drained before class begins is a direct reflection of your baseline anxiety (",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -217,6 +223,7 @@
     "first_sentence": "the fact that you feel the weight of translation is a common experience when studying in a second language.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -250,6 +257,7 @@
     "first_sentence": "drawing a mind map is a creative way to engage with your use of semantic organisers (use of semantic organisers).",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -278,6 +286,7 @@
     "first_sentence": "the way you describe the \"jumble of symbols\" in physics reflects how your self-regulation (self-regulation) currently ac",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -311,6 +320,7 @@
     "first_sentence": "because your disorientation (disorientation) is an area for growth, it means the \"mental road signs\" you need to navigat",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -339,6 +349,7 @@
     "first_sentence": "the combination of your scores reveals a very specific dynamic in how you approach your studies.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -372,6 +383,7 @@
     "first_sentence": "that feeling of not knowing where to begin is a very common experience when your perceived competence (perceived compete",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -400,6 +412,7 @@
     "first_sentence": "your results show that both your baseline anxiety (baseline anxiety) and your emotional interference (emotional interfer",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -433,6 +446,7 @@
     "first_sentence": "that \"background hum\" you described is exactly how baseline anxiety (baseline anxiety) manifests; it acts like a constan",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -461,6 +475,7 @@
     "first_sentence": "the relationship between your results reveals a very specific narrative.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -496,6 +511,7 @@
     "first_sentence": "that is a wonderful way to put it; by focusing on the battery, you are choosing to work in a \"quiet zone\" where the back",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -524,6 +540,7 @@
     "first_sentence": "your willingness to collaborate (willingness to collaborate) is a notable asset for your situation.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -557,6 +574,7 @@
     "first_sentence": "using your willingness to collaborate (willingness to collaborate) as a deliberate strategy is a very wise move.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -585,6 +603,7 @@
     "first_sentence": "the story told by your profile is one of a determined student whose \"inner engine\" is running well, but is constantly be",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -620,6 +639,7 @@
     "first_sentence": "by combining these two tactics, you are creating a powerful shield against the \"noise\" of the double-tasking.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -648,6 +668,7 @@
     "first_sentence": "based on your profile, we can identify several concrete strategies to help quiet the \"noise\" and make your study process",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -681,6 +702,7 @@
     "first_sentence": "that is a very solid way to start.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

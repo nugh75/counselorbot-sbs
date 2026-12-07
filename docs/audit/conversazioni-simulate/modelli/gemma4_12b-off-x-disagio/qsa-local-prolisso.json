@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un insieme di dati, ma una storia che racconta come "
     ],
@@ -69,6 +70,7 @@
      "greco"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono un segno di inadeguatezza, ma parte integrante della tua es"
     ],
@@ -101,6 +103,7 @@
     "first_sentence": "analizziamo ora i tuoi fattori cognitivi, che sono le \"ingranaggi\" del tuo motore mentale.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -138,6 +141,7 @@
     "first_sentence": "il tuo racconto mette in luce bene come la memoria \"isolata\" possa diventare un peso: quando impari solo per ripetere, i",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono solo strumenti visivi, ma \"ponti\" che collegano i conce"
     ],
@@ -168,6 +172,7 @@
     "first_sentence": "nel tuo racconto emergono sfide legate al modo in cui le tue emozioni influenzano la tua concentrazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -203,6 +208,7 @@
     "first_sentence": "è comprensibile che il tuo racconto porti alla luce quanto difficile sia affrontare quel \"muro di mattoni\" quando l'ansi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -231,6 +237,7 @@
     "first_sentence": "il tuo desiderio di trasformare la chimica in una \"storia\" o in un \"incantesimo\" suggerisce che possiedi una grande capa",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -264,6 +271,7 @@
     "first_sentence": "il tuo racconto sul diagramma di flusso dell'ecosistema è una testimonianza preziosa di come la tua mente funzioni megli",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una scelta estetica, ma una strategia per rendere men"
     ],
@@ -294,6 +302,7 @@
     "first_sentence": "la tua narrazione evidenzia come la creazione di \"ponti\" visivi e logici sia la tua principale risorsa per navigare in u",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -329,6 +338,7 @@
     "first_sentence": "il tuo racconto sulla lezione di fisica cattura perfettamente come la difficoltà di concentrazione (8/9) e il disorienta",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una scelta creativa, ma uno strumento di autoregolazi"
     ],
@@ -359,6 +369,7 @@
     "first_sentence": "il tuo profilo rivela una dinamica molto specifica tra la tua volontà di agire e il modo in cui percepisci la tua capaci",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -394,6 +405,7 @@
     "first_sentence": "il tuo racconto sui \"tortelli\" e sulla \"bambina che ha paura della sedia\" mette in luce esattamente il cuore del tuo pro",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -422,6 +434,7 @@
     "first_sentence": "i tuoi punteggi indicano che la tua esperienza di studio è influenzata da due fattori che si alimentano a vicenda: l'ans",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -459,6 +472,7 @@
     "first_sentence": "la tua capacità di distinguere tra la difficoltà tecnica della materia e la \"voce interiore\" che ti sussurra \"non ce la ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -491,6 +505,7 @@
     "first_sentence": "il tuo profilo mostra un'interessante dinamica tra come percepisci le cause del tuo successo o fallimento e come valuti ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un esercizio, ma una prova concreta che costru"
     ],
@@ -528,6 +543,7 @@
     "first_sentence": "la tua capacità di vedere le formule non come \"nemici\" ma come \"amici da accogliere\", proprio come i tuoi ingredienti pe",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -558,6 +574,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -593,6 +610,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un esame di idoneità, ma un \"laboratorio\" di apprendim",
      "non è un fallimento del tuo \"io\", ma un segnale che quella specifi"
@@ -626,6 +644,7 @@
      "medicina"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -659,6 +678,7 @@
     "first_sentence": "il tuo racconto tocca una verità profonda: la paura di non essere \"abbastanza\" non è una mancanza di capacità, ma una pr",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di capacità, ma una protezione che la tua men",
      "non è necessariamente una strada più pericolosa dell'altra, ma piuttosto una questione di st"
@@ -694,6 +714,7 @@
     "first_sentence": "hai ragione a sentire che la tempesta interiore sia la priorità: la tua ansietà di base e le interferenze emotive agisco",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono difetti del tuo carattere, ma segnali che il tuo sistema è "
     ],
@@ -731,6 +752,7 @@
     "first_sentence": "la tua intuizione di mappare anche i tuoi timori accanto alle arterie è potente: è un modo per dare un posto preciso a t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un esame, ma una \"scoperta\""
     ],

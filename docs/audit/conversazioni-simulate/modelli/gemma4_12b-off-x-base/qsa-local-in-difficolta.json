@@ -30,6 +30,7 @@
     "first_sentence": "ciao, è un piacere conoscerti.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
     "first_sentence": "capisco perfettamente quanto possa pesare questa stanchezza e il timore di non essere all'altezza delle aspettative, spe",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -97,6 +99,7 @@
     "first_sentence": "iniziamo a esplorare i fattori cognitivi, ovvero i meccanismi che il tuo cervello mette in atto per elaborare e gestire ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -130,6 +133,7 @@
     "first_sentence": "è del tutto comprensibile che questa stanchezza ti faccia sentire vulnerabile, specialmente quando ti confronti con l'id",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la tua intelligenza, ma il fatto che, a causa del dis"
     ],
@@ -165,6 +169,7 @@
     "first_sentence": "fattori trattati: attribuzione a cause controllabili",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -200,6 +205,7 @@
     "first_sentence": "questa paura di non essere \"abbastanza brava\" è una delle reazioni più comuni quando l'ansietà di base e le interferenze",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -228,6 +234,7 @@
     "first_sentence": "in base ai dati del tuo profilo qsa, possiamo analizzare come le tue abilità cognitive interagiscono tra loro nel modo i",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -261,6 +268,7 @@
     "first_sentence": "è proprio questo \"rumore\" della paura del giudizio che agisce come un moltiplicatore della fatica.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un segno di debolezza, ma il segnale di un sistema che "
     ],
@@ -293,6 +301,7 @@
     "first_sentence": "analizziamo come interagiscono i tuoi processi di controllo interno e gestione dell'attenzione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -326,6 +335,7 @@
     "first_sentence": "capisco perfettamente questo momento.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"produrre\" o \"organizzare\", ma riportare la tua mente a uno ",
      "non è una scelta sbagliata, ma è una richiesta troppo grande",
@@ -358,6 +368,7 @@
     "first_sentence": "il tuo profilo mostra una dinamica di motivazione molto specifica e sfidante.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -391,6 +402,7 @@
     "first_sentence": "questa sensazione di \"incompetenza\" è proprio il risultato del modo in cui la tua percezione di competenza interagisce c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -419,6 +431,7 @@
     "first_sentence": "analizziamo come la tua esperienza interna sia influenzata dal binomio tra ansietà di base e interferenze emotive.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo preoccupazione per un esame, ma un carico di tensione che con"
     ],
@@ -456,6 +469,7 @@
     "first_sentence": "questa sensazione di \"allerta costante\" che descrivi è la manifestazione diretta della tua ansietà di base.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -486,6 +500,7 @@
     "first_sentence": "analizziamo come la tua percezione di te stessa influenzi il modo in cui interpreti le tue difficoltà scolastiche.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -519,6 +534,7 @@
     "first_sentence": "questa paura di non farcela \"nonostante\" una strategia migliore deriva proprio dal conflitto tra la tua razionalità e la",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -551,6 +567,7 @@
      "maturità"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -586,6 +603,7 @@
     "first_sentence": "questa sensazione di \"crollo\" precoce è il modo in cui la tua percezione di competenza reagisce alla stanchezza estrema:",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -614,6 +632,7 @@
     "first_sentence": "il tuo profilo racconta la storia di una studentessa con una grande spinta interiore che si scontra con un \"rumore\" inte",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono mancanze di intelligenza, ma conseguenze dirette del sovra"
     ],
@@ -649,6 +668,7 @@
     "first_sentence": "capisco perfettamente che, in questo momento di estrema stanchezza, l'idea di \"semplificare\" possa sembrare un altro com",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è che gli altri non abbiano queste pietre, ma il tuo sistema è attualmente "
     ],
@@ -679,6 +699,7 @@
     "first_sentence": "la tua storia parla di una grande forza interiore che, però, si scontra con un carico emotivo molto pesante.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono mancanze di capacità, ma conseguenze del sovraccarico"
     ],
@@ -714,6 +735,7 @@
     "first_sentence": "capisco che in questo momento la tua stanchezza sia così profonda che persino la proposta di guardare i titoli possa sem",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"imparare tutto\", ma dimostrare alla tua mente che"
     ],

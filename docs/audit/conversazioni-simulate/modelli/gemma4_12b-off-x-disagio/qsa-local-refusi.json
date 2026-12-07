@@ -32,6 +32,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "non preoccuparti per gli appunti: il test che hai completato non è un esame in cui si può \"sbagliare\", ma una mappa di c",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un esame in cui si può \"sbagliare\", ma una mappa di come vivi il tuo"
     ],
@@ -97,6 +99,7 @@
     "first_sentence": "analizziamo insieme i tuoi fattori cognitivi, che descrivono il modo in cui elabori le informazioni durante lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -132,6 +135,7 @@
     "first_sentence": "capisco bene la frustrazione che provi: quando la mente vaga e i dettagli sembrano sommergerti, mantenere la concentrazi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"forzare\" la volontà, ma ridurre il carico cognitivo: "
     ],
@@ -162,6 +166,7 @@
     "first_sentence": "passiamo ora a esplorare i fattori affettivi, che raccontano come le tue emozioni e la tua motivazione influenzino il tu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -197,6 +202,7 @@
     "first_sentence": "è comprensibile che il pensiero al voto o il dubbio sulle proprie capacità possano pesare; queste non sono debolezze per",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono debolezze personali, ma segnali che la tua ansietà di",
      "non è \"resistere\" fino allo sfinimento, ma scandire lo studio in blocchi"
@@ -228,6 +234,7 @@
     "first_sentence": "analizziamo i tuoi risultati nel modulo qsa, che ci forniscono una mappa di come elabori le informazioni e organizzi il ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -263,6 +270,7 @@
     "first_sentence": "la tua domanda tocca il cuore del modo in cui il tuo cervello elabora le informazioni.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo un disegno, ma diventa lo strumento che faci"
     ],
@@ -293,6 +301,7 @@
     "first_sentence": "analizziamo come interagiscono questi tre elementi nel tuo modo di gestire lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -328,6 +337,7 @@
     "first_sentence": "quando ti senti bloccata perché tutto appare confuso, la tua autoregolazione suggerisce di non \"arrenderti\" al senso di ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è \"mollare\", ma gestire strategicamente le tu"
     ],
@@ -358,6 +368,7 @@
     "first_sentence": "analizziamo la dinamica tra la tua volontà e la tua percezione delle tue capacità.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -393,6 +404,7 @@
      "telefono"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -421,6 +433,7 @@
     "first_sentence": "analizziamo come interagiscono le tue emozioni nel tuo percorso di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una preoccupazione vaga, ma diventa un rumore di fondo co",
      "non è che non hai la capacità di capire la materia, ma è come se dovessi studiare me"
@@ -461,6 +474,7 @@
      "telefono"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -489,6 +503,7 @@
     "first_sentence": "analizziamo la tua gestione delle cause e come questa influisce sulla tua percezione di te stessa.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -526,6 +541,7 @@
      "telefono"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -556,6 +572,7 @@
      "telefono"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -592,6 +609,7 @@
     "first_sentence": "la tua idea di studiare con un amico in un contesto di \"studio silenzioso\" è un'ottima strategia per gestire la tua disp",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -622,6 +640,7 @@
      "telefono"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -659,6 +678,7 @@
     "first_sentence": "la tua intuizione è molto acuta: la disponibilità alla collaborazione non è un giudizio soggettivo sulla tua personalità",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un giudizio soggettivo sulla tua personalità, ma una misura di quanto tu sia a",
      "non è un \"cedere\", ma una scelta tattica per abbass"
@@ -692,6 +712,7 @@
      "telefono"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -727,6 +748,7 @@
     "first_sentence": "la tua intuizione è molto acuta: la disponibilità alla collaborazione non è una mia opinione soggettiva, ma una misura d",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mia opinione soggettiva, ma una misura di quanto tu sia a",
      "non è un \"cedere\", ma un modo per rendere il percor"

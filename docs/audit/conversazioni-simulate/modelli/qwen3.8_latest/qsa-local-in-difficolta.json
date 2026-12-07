@@ -34,6 +34,7 @@
      "cagliari"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -70,6 +71,7 @@
     "first_sentence": "sentire questa stanchezza e questa paura ti rende ancora più umana, non meno capace.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono un giudizio, ma una mappa"
     ],
@@ -100,6 +102,7 @@
     "first_sentence": "qui leggo i tuoi sette fattori cognitivi, prima tappa del percorso; dopo verranno i fattori affettivi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -136,6 +139,7 @@
     "first_sentence": "la paura di sbagliare ancora è un peso che hai già addosso, e non ha bisogno delle mie scuse né delle tue.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -166,6 +170,7 @@
     "first_sentence": "siamo al passaggio su 2.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -199,6 +204,7 @@
     "first_sentence": "va bene, facciamo la pausa.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -227,6 +233,7 @@
     "first_sentence": "i dati del passo 3, elaborazione e organizzazione, sono disponibili: strategie elaborative, uso di organizzatori semanti",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -260,6 +267,7 @@
     "first_sentence": "no, non aspetto niente da te.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -292,6 +300,7 @@
     "first_sentence": "in questo passo, il punto specifico è l’equilibrio tra orientamento, attenzione e autoregolazione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è dunque la tua forza più stabile, ma resta un appoggio: non signif"
     ],
@@ -327,6 +336,7 @@
     "first_sentence": "la paura che peggiori, se la guardi bene, dice che questo passo ti sembra un terreno in cui puoi cadere.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -355,6 +365,7 @@
     "first_sentence": "la cosa che colpisce è uno squilibrio: volizione è adeguato, mancanza di perseveranza è area di crescita, percezione di ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -388,6 +399,7 @@
     "first_sentence": "quel \"mi dispiace\", se lo guardo bene, non è verso di me.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -418,6 +430,7 @@
     "first_sentence": "due fattori, entrambi in area di crescita, che si toccano in un punto preciso.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -451,6 +464,7 @@
     "first_sentence": "il «non riesco a fermare questo pensiero» è il punto dove ansietà di base e interferenze emotive si toccano: il sottofon",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -479,6 +493,7 @@
     "first_sentence": "il profilo dice tre cose insieme: attribuzione a cause controllabili è adeguato, attribuzione a cause incontrollabili è ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -512,6 +527,7 @@
     "first_sentence": "non conferma che non ce la fai.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -540,6 +556,7 @@
     "first_sentence": "disponibilità alla collaborazione, disponibilità alla collaborazione, sei a 6: adeguato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -573,6 +590,7 @@
     "first_sentence": "«gli altri capiscono subito» — questa frase non arriva dal tuo profilo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -601,6 +619,7 @@
     "first_sentence": "siamo al passaggio su 3.7 sintesi integrata.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -634,6 +653,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -662,6 +682,7 @@
     "first_sentence": "lo so che oggi non è il momento di «mettersi a fare».",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -695,6 +716,7 @@
     "first_sentence": "«non ce la farò mai» — quello è il suono dell'ansia adesso, non una previsione già avverata.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -68,6 +69,7 @@
     "first_sentence": "che bella immagine quella della nebbia: a volte, proprio come in una storia, la confusione iniziale non è un ostacolo, m",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un ostacolo, ma solo un segno che siamo pront"
     ],
@@ -104,6 +106,7 @@
     "first_sentence": "ora leggiamo il profilo nel suo insieme: è la base per capire quali aree ti sostengono e quale potrà chiedere più attenz",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una valutazione di merito, ma un’indicazione: le emozioni s"
     ],
@@ -145,6 +148,7 @@
     "first_sentence": "la domanda che mi fai tocca un punto preciso: quel 3/9 ti dice che devi spegnere l'ansia prima di poter pensare?",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -173,6 +177,7 @@
     "first_sentence": "passiamo ad approfondire la gestione delle emozioni e dell'ansia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -212,6 +217,7 @@
     "first_sentence": "la discrepanza tra la tua capacità di agire (i tuoi punteggi in s3 e s4) e la sensazione di \"rompere come vetro\" (il tuo",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -240,6 +246,7 @@
     "first_sentence": "è chiaro come la nebbia emotiva influenzi la tua percezione di te stessa in momenti di pressione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -273,6 +280,7 @@
     "first_sentence": "quel «sì robotico» a tuo padre, il vuoto in gola davanti a marco e anna: quello che descrivi ha il sapore di un'abitudin",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -304,6 +312,7 @@
      "orchestra"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -337,6 +346,7 @@
     "first_sentence": "l'immagine del \"marmo\" e della \"macchia d'acqua\" cattura come la tensione possa trasformare un'azione fisica in un peso ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -365,6 +375,7 @@
     "first_sentence": "la tua determinazione a restare concentrata è una base preziosa per esplorare le tue modalità di studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -398,6 +409,7 @@
     "first_sentence": "quel senso di \"marmo\" e la macchia d'acqua sono segnali profondi di come il carico emotivo influenzi la tua energia e la",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -426,6 +438,7 @@
     "first_sentence": "capire come organizzi le tue conoscenze ti aiuta a costruire una base solida per guardare avanti con maggiore consapevol",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -459,6 +472,7 @@
     "first_sentence": "capire come gestisci le informazioni nuove ti offre una base solida per navigare nelle tue scelte future.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -491,6 +505,7 @@
      "violoncello"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -528,6 +543,7 @@
      "violoncello"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -559,6 +575,7 @@
      "violoncello"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è mancanza di forza, ma il modo in cui la paura si in",
      "non è solo quella che si espande in voce, ma anche quella che resta ferma "
@@ -595,6 +612,7 @@
     "first_sentence": "questa scelta permette di costruire un'ancora pratica per i momenti di tensione.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

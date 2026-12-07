@@ -32,6 +32,7 @@
     "first_sentence": "ciao, sono luz.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "capisco perfettamente come ti senti in questo momento; la stanchezza e l'ansia possono rendere ogni compito, anche quell",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "comprendo che affrontare questa analisi possa sembrare un peso in più, ma vediamola come un modo per dare ordine alle tu",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "mi dispiace molto che questi numeri ti stiano causando un senso di colpa; voglio rassicurarti sul fatto che questi punte",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono giudizi sulla tua capacità o sul tuo valore come persona, ma solo una fotografia del tuo m"
     ],
@@ -160,6 +164,7 @@
     "first_sentence": "analizziamo ora i fattori affettivi, che esplorano il tuo mondo interiore e come le tue emozioni influenzano il tuo modo",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -195,6 +200,7 @@
     "first_sentence": "capisco perfettamente quanto possa essere doloroso leggere termini come \"mancanza di perseveranza\" o \"percezione di comp",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è forzarti a fare di più, ma trovare il modo di rendere il"
     ],
@@ -225,6 +231,7 @@
     "first_sentence": "il profilo che hai condiviso delinea una dinamica molto chiara tra il tuo modo di elaborare le informazioni e il tuo sfo",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -258,6 +265,7 @@
     "first_sentence": "capisco profondamente la frustrazione che provi quando senti che il materiale ti appare confuso; non è una tua mancanza ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una tua mancanza di capacità, ma il risultato di un carico di "
     ],
@@ -290,6 +298,7 @@
     "first_sentence": "i tuoi risultati mostrano come la gestione del tuo studio sia influenzata da un mix tra risorse interne e ostacoli ester",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -323,6 +332,7 @@
     "first_sentence": "capisco perfettamente quanto possa essere frustrante sentire che, nonostante i tuoi sforzi per organizzarti, il senso di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono qualcosa che devi costruire da sola partendo dal nulla, ma strumenti che potremo esplora"
     ],
@@ -353,6 +363,7 @@
     "first_sentence": "l'analisi della tua motivazione rivela una dinamica complessa tra le tue risorse interne e la gestione della fatica.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -388,6 +399,7 @@
     "first_sentence": "mi dispiace molto che tu stia vivendo questo senso di inadeguatezza; è un peso enorme da portare e voglio che tu sappia ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un segno di debolezza, ma un modo necessario per proteg"
     ],
@@ -418,6 +430,7 @@
     "first_sentence": "i tuoi risultati indicano che la gestione delle emozioni gioca un ruolo centrale nel tuo modo di studiare.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è la mancanza di capacità, ma il fatto che il tuo sistema e"
     ],
@@ -453,6 +466,7 @@
     "first_sentence": "capisco quanto possa essere estenuante vivere con questo \"rumore\" costante; è una fatica invisibile ma molto reale, che ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è forzarti a lottare contro questa stanchezza, ma trovare insieme, quando ti se"
     ],
@@ -483,6 +497,7 @@
     "first_sentence": "il tuo profilo rivela una dinamica molto specifica nel modo in cui interpreti i tuoi successi e le tue difficoltà scolas",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -516,6 +531,7 @@
     "first_sentence": "mi dispiace molto che tu ti senta così piccola; questa sensazione di non avere un \"talento naturale\" può essere un peso ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -544,6 +560,7 @@
     "first_sentence": "analizzando il tuo profilo, emerge che la tua disponibilità alla collaborazione è un valore adeguato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -579,6 +596,7 @@
     "first_sentence": "è comprensibile che tu ti senta così fragile in questo momento; la paura di deludere le aspettative altrui è un peso sig",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -607,6 +625,7 @@
     "first_sentence": "il tuo profilo racconta una storia di grande impegno, ma anche di un carico mentale molto pesante.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -642,6 +661,7 @@
     "first_sentence": "è comprensibile che il timore di non essere \"abbastanza brava\" ti pesi così tanto; questa sensazione di inadeguatezza ri",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una mancanza di talento, ma la pressione che ti auto-impo"
     ],
@@ -672,6 +692,7 @@
     "first_sentence": "analizzando il tuo profilo, emerge che il carico che porti è legato a diversi fattori che pesano sulla tua energia.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -707,6 +728,7 @@
     "first_sentence": "è del tutto comprensibile che tu ti senta così esausta e spaventata in questo momento; il timore di non essere all'altez",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è un giudizio sulle tue capacità reali, ma il segnale che la tua **perce",
      "non è \"provare\" o \"fare\", ma concederti il permesso di fer"

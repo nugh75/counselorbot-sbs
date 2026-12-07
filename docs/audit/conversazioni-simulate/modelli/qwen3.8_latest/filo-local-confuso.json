@@ -31,6 +31,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -67,6 +68,7 @@
      "fisica"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non una lista di consigli, ma *un* piccolo passo concreto d"
     ],
@@ -103,6 +105,7 @@
     "first_sentence": "la fascia da 1 a 9 non è un voto alla testa: è semplicemente la posizione in cui tu ti collochi, con le tue parole, quan",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -135,6 +138,7 @@
     "first_sentence": "non stai inventando nulla: quando dico «cosa succede alla tua attenzione», intendo esattamente quello che hai appena rac",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

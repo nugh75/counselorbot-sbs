@@ -32,6 +32,7 @@
     "first_sentence": "ciao, mi chiamo luz e lavoro come counsellor qui a madrid: sono cresciuto ascoltando le storie della gente dei mercati e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "ecco la lettura dei sette fattori cognitivi del tuo qsa, così come risultano dai punteggi registrati.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -130,6 +133,7 @@
      "telefono"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -158,6 +162,7 @@
     "first_sentence": "passiamo ai fattori affettivi: descrivono cosa ti mette in movimento e cosa ti trattiene, e servono a leggere insieme la",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -193,6 +198,7 @@
      "telefono"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -221,6 +227,7 @@
     "first_sentence": "guardo questi tre insieme, perché si tengono per mano.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -256,6 +263,7 @@
      "telefono"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -286,6 +294,7 @@
      "telefono"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -319,6 +328,7 @@
     "first_sentence": "la richiesta di come gestire collegamenti e mappe cade sulle strategie pratiche, che stanno nel passo «strategie e consi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -347,6 +357,7 @@
     "first_sentence": "volizione a 4/9 è adeguata, percezione di competenza a 3/9 è area di crescita, mancanza di perseveranza a 7/9 è area di ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -382,6 +393,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -410,6 +422,7 @@
     "first_sentence": "ansietà di base (ansietà di base) a 8/9 e interferenze emotive (interferenze emotive) a 7/9 sono entrambe aree di cresci",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -445,6 +458,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -475,6 +489,7 @@
     "first_sentence": "qui c'è un pattern che vale la pena guardare da vicino.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -510,6 +525,7 @@
     "first_sentence": "",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -538,6 +554,7 @@
     "first_sentence": "disponibilità alla collaborazione a 6/9 è adeguata: la porta verso gli altri è aperta, chiedere una mano o spiegare qual",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -571,6 +588,7 @@
     "first_sentence": "\"usarla come abitudine e non solo quando serve\" coglie il punto: il meccanismo per cui disponibilità alla collaborazione",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -599,6 +617,7 @@
     "first_sentence": "le tre relazioni che tengono insieme il profilo.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -634,6 +653,7 @@
     "first_sentence": "l'ansia che blocca prima che le leve si aprano è il punto esatto: le leve esistono — attribuzione a cause controllabili,",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -662,6 +682,7 @@
     "first_sentence": "azione prioritaria: l'ansia che parte per prima.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -699,6 +720,7 @@
     "first_sentence": "hai ragione tu: woop e anteprima attiva richiedono di essere compilati quando l'allerta non è ancora partita, e oggi non",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

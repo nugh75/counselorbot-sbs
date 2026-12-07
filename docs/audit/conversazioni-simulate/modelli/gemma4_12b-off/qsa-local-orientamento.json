@@ -30,6 +30,7 @@
     "first_sentence": "ciao!",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -65,6 +66,7 @@
     "first_sentence": "capisco bene il tuo dubbio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -95,6 +97,7 @@
     "first_sentence": "analizziamo insieme i fattori che descrivono il tuo modo di elaborare le informazioni e gestire lo studio.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -128,6 +131,7 @@
     "first_sentence": "è un'osservazione molto lucida e dimostra quanto la tua capacità di auto-riflessione stia già portando valore a questo p",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una possibilità, ma una strategia per scegliere u"
     ],
@@ -160,6 +164,7 @@
     "first_sentence": "passiamo ora ad analizzare i fattori affettivi, che esplorano come le tue emozioni influenzano il tuo modo di studiare e",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -195,6 +200,7 @@
     "first_sentence": "la tua riflessione coglie perfettamente il cuore della questione: la scelta di un ambiente non è solo una decisione sul ",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una decisione sul \"cosa\" studiare, ma su \"dove\" sentirti più sicura"
     ],
@@ -225,6 +231,7 @@
     "first_sentence": "in questa fase del percorso, esploreremo come elabori e organizzi le informazioni, analizzando le strategie che utilizzi",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -260,6 +267,7 @@
     "first_sentence": "questa consapevolezza è fondamentale: hai identificato come trasformare una risorsa interna in uno strumento concreto pe",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -290,6 +298,7 @@
     "first_sentence": "la tua analisi del profilo rivela un dinamico equilibrio tra le tue risorse interne e le sfide che affronti quotidianame",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -325,6 +334,7 @@
      "economia"
     ],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -353,6 +363,7 @@
     "first_sentence": "il tuo profilo rivela una dinamica molto specifica tra la tua volontà e la tua percezione dei tuoi mezzi.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -386,6 +397,7 @@
     "first_sentence": "sebbene io non possa consigliarti un settore specifico in quanto la scelta dipende molto dai tuoi interessi personali, l",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non sono visti come muri insormontabili, ma come sfide risolvibili attrav",
      "non è astratto, ma si vede nel \"prodotto\" finale"
@@ -417,6 +429,7 @@
     "first_sentence": "l'analisi del tuo profilo mostra come due elementi, ansietà di base (ansietà di base) e interferenze emotive (interferen",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -450,6 +463,7 @@
     "first_sentence": "è un'intuizione molto potente: stai cercando di creare uno \"spazio protetto\" dove la pratica diventi il tuo rifugio cont",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è più divisa tra lo studio e l'ansia, ma si concentra interamente sul ",
      "non è solo una scelta di metodo, ma una strategia di protezione p"
@@ -481,6 +495,7 @@
     "first_sentence": "il modo in cui interpreti i tuoi successi e le tue difficoltà scolastiche è segnato da una dinamica interessante tra i t",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -514,6 +529,7 @@
     "first_sentence": "questa riflessione è fondamentale perché tocca il cuore del tuo stile di attribuzione: stai trasformando un pensiero ast",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -542,6 +558,7 @@
     "first_sentence": "la tua disponibilità alla collaborazione (disponibilità alla collaborazione) è indicata come un valore adeguato.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -575,6 +592,7 @@
     "first_sentence": "hai centrato il punto della questione: la tua scelta di un ambiente strutturato non è solo una questione di preferenza p",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è solo una questione di preferenza per il tipo di studio, ma è una strategia precisa per p",
      "non è più un \"optional\" sociale, ma diventa una funzione del meto"
@@ -606,6 +624,7 @@
     "first_sentence": "la sintesi del tuo profilo mostra una storia di grande resilienza che cerca una \"casa\" sicura.",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è una \"fuga\", ma una scelta strategica"
     ],
@@ -641,6 +660,7 @@
     "first_sentence": "la tua consapevolezza sulla \"concentrazione pura\" è il passo fondamentale per trasformare la tua analisi in un piano d'a",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [
      "non è sforzarti di più nel vuoto, ma cambiare l'ambiente in cui op"
     ],
@@ -673,6 +693,7 @@
     "first_sentence": "sulla base della tua analisi e del tuo percorso, possiamo ora definire alcune azioni concrete per trasformare le aree di",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }
@@ -706,6 +727,7 @@
     "first_sentence": "hai centrato il punto: l'anteprima attiva e ipotesi prima dello studio agisce proprio come un filtro per il \"rumore\".",
     "notebook_terms": [],
     "score_errors": [],
+    "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
    }

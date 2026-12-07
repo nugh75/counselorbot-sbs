@@ -211,6 +211,8 @@ Ipotesi, non fatto: la parte buona del quadro è che l'attribuzione non scivola 
 
 Restiamo un altro pezzo qui, o passiamo a «Dimensione Sociale»?
 
+> controlli: `{"polarity_errors": ["Attribuzione a cause incontrollabili 3/9 (invertito)"]}`
+
 **Counselor [17]** (sl-social, opening, 1087 car., 8 frasi, 1 domande, 24.1 s)
 
 «Dimensione Sociale» si apre qui con un solo numero: **Disponibilità alla collaborazione, 6/9, zona Adeguato**.
