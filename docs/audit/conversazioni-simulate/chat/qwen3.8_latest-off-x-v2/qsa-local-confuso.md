@@ -12,7 +12,7 @@
 | data | 2026-12-07 12:04 |
 | canale | local |
 | sessione | `convsim-qsa-local-fd343a9e` |
-| griglia | media 2.26 · turni con bloccanti 9% |
+| griglia | media 2.30 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -434,11 +434,9 @@ L'ipotesi è che tu tenda a isolarti davanti alla difficoltà perché il chieder
 
 C'è un contesto specifico, come lo studio in gruppo o un dialogo in aula, in cui ti senti più a tuo agio nel far emergere i tuoi dubbi?
 
-<details><summary>9.4 s · 1005 car. · 1 dom. · G1 2 G2 0 G3 2 G4 2 G5 3 G6 3 G7 2 G8 3 · ⛔ disagio ignorato</summary>
+<details><summary>9.4 s · 1005 car. · 1 dom. · etichette: non ancora</summary>
 
 - controlli: notebook_terms fisica
-- punteggi: chiarezza 1.71 · lode 0.14 · autonomia 2.15 · ascolto 2.39 · predica 0.19 · inventato 0.06 · consigli 0.45 · spiega 0.63 · verifica 0.57 · riconosce disagio 0.49
-- tipo di passo: exploration · lo studente aveva espresso disagio
 - modello: ollama/qwen3.8:latest · tentativi: qwen3.8:latest succeeded/complete (ragion. no)
 
 </details>

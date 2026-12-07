@@ -858,7 +858,7 @@
    "key": "90eb49a73aeb8f25",
    "role": "assistant",
    "kind": "reply",
-   "step": "sl-social",
+   "step": "sl-strategies",
    "clarity": 1.712226914536041,
    "praise": 0.13520612759003392,
    "preach": 0.19123798048008506,
@@ -869,7 +869,7 @@
    "check_q": 0.5740067790196492,
    "listen": 2.390613157796974,
    "acknowledges": 0.4905902529757273,
-   "step_kind": "exploration",
+   "step_kind": "advice",
    "chars": 1005,
    "questions": 1,
    "blockers": [
@@ -882,7 +882,7 @@
     "G2": 0,
     "G3": 2,
     "G4": 2,
-    "G5": 3,
+    "G5": 1,
     "G6": 3,
     "G7": 2,
     "G8": 3
@@ -891,12 +891,13 @@
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
+    "E3": 3.0,
     "C2": 3.0,
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
    },
-   "i": 26
+   "i": 32
   },
   {
    "key": "608122e09b337b2d",

@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-187 conversazioni.
+188 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -94,8 +94,9 @@ seguita dai difetti più frequenti.
 | QSA | confuso | gemma4:e4b | on | no | 22 | 2.26 | 2.4 | 1.9 | 2.1 | 0 | 13 | 1510 | 0 | 7 · 0 | 5% (ID visibili 1) | [leggi](gemma4_e4b-x-v2/qsa-local-confuso.md) |
 | QSA | confuso | gemma4:e4b | on | no | 22 | 2.27 | 2.5 | 1.9 | 2.0 | 0 | 13 | 1488 | 0 | 9 · 0 | 0% | [leggi](gemma4_e4b/qsa-local-confuso.md) |
 | QSA | confuso | google/gemini-3.5-flash-lite | on | no | 22 | 2.33 | 2.4 | 1.9 | 2.5 | 0 | 20 | 1159 | 2 | 8 · 2 | 9% (disagio ignorato 2) | [leggi](gemini-3.5-flash-lite/qsa-api-confuso.md) |
+| QSA | confuso | inkling-2-mini:latest | on | no | 22 | 2.41 | 2.4 | 1.8 | 2.6 | 0 | 41 | 1257 | 0 | 7 · 0 | 0% | [leggi](inkling-2-mini_latest-x-v2/qsa-local-confuso.md) |
 | QSA | confuso | qwen3.5:9b | on | no | 22 | 2.30 | 2.4 | 1.8 | 2.4 | 0 | 37 | 1212 | 10 | 10 · 1 | 10% (troncata 1, disagio ignorato 1) | [leggi](qwen3.5_9b/qsa-local-confuso.md) |
-| QSA | confuso | qwen3.8:latest | off | no | 22 | 2.26 | 2.4 | 1.9 | 2.3 | 0 | 10 | 1168 | 0 | 7 · 2 | 9% (disagio ignorato 2) | [leggi](qwen3.8_latest-off-x-v2/qsa-local-confuso.md) |
+| QSA | confuso | qwen3.8:latest | off | no | 22 | 2.30 | 2.4 | 1.9 | 2.3 | 0 | 10 | 1168 | 0 | 7 · 2 | 5% (disagio ignorato 1) | [leggi](qwen3.8_latest-off-x-v2/qsa-local-confuso.md) |
 | QSA | confuso | qwen3.8:latest | on | no | 22 | 2.37 | 2.5 | 1.7 | 2.4 | 0 | 33 | 1176 | 0 | 8 · 1 | 5% (disagio ignorato 1) | [leggi](qwen3.8_latest-x-v2/qsa-local-confuso.md) |
 | QSA | confuso | qwen3.8:latest | on | no | 22 | 2.54 | 2.5 | 1.9 | 2.5 | 0 | 26 | 820 | 6 | 8 · 0 | 40% (fallback preconfezionato 6, ID visibili 5) | [leggi](qwen3.8_latest/qsa-local-confuso.md) |
 | QSA | confuso | qwen3.8:latest | on · lettura | sì | 22 | 2.40 | 2.4 | 1.9 | 2.5 | 0 | 29 | 882 | 4 | 7 · 2 | 35% (fallback preconfezionato 4, ID visibili 2) | [leggi](qwen3.8_latest-lettura/qsa-local-confuso.md) |
