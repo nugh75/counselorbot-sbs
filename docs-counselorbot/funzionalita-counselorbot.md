@@ -3267,8 +3267,7 @@ prova: quali domande suggerite togliere dalla barra laterale e quale mettere in 
 L’elenco mostra le prove con l’avanzamento personale («3 segnati su 10») e il pulsante
 Apri o Riprendi, che riparte dal primo caso non segnato.
 
-Si lavora un caso alla volta. A sinistra i dati del caso (strumento, turno e simili) e i
-blocchi di testo, per esempio il messaggio dello studente e la risposta del bot; a destra le
+Si lavora un caso alla volta. A sinistra i dati del caso (strumento, turno e simili), il taccuino dello studente noto al counselor, il profilo dei punteggi con i fattori invertiti, il cassetto apribile con la conversazione precedente dall’inizio (cieca rispetto al modello e priva di turni futuri), il turno precedente completo del counselor (non più troncato) e lo scambio da valutare in evidenza; a destra le
 voci da giudicare, ognuna con i due pulsanti della prova (es. «Togli» e «Metti in alto»: una
 voce non può averli entrambi) oppure i voti sulla scala (con l’opzione **Non rispondo**, `0`,
 se non si riesce a giudicare la singola domanda), una nota facoltativa, **Segnato · avanti** e
