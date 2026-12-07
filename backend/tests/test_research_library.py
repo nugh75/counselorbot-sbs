@@ -220,3 +220,14 @@ def test_chats_index_detail_and_round_channel(api):
     write(tmp_path, "secret.json", "{}")
     assert client.get("/research/chats/detail", params={"folder": "../..", "file": "secret.json"}).status_code == 404
     assert client.get("/research/chats/detail", params={"folder": "gemma4_12b-off-x-v2", "file": "missing.json"}).status_code == 404
+
+
+def test_provisional_v3_stays_separate_from_calibrated_scores(api):
+    client, _identity, root, *_ = api
+    provisional = {"strumento": "QSA", "varianti": {"gemma4_12b-off": {"n": 2, "aree": {"A": 80}}}}
+    write(root, library.V3_PROVISIONAL_FILE, json.dumps(provisional))
+    body = client.get("/research/leaderboard").json()
+    assert body["v3_provvisoria"] == provisional
+    assert "aree_v3" not in body["rows"][0]
+    write(root, library.LEADERBOARD_FILE, json.dumps({"rows": ROWS, "v3_stato": {"tarata": True}}))
+    assert "v3_provvisoria" not in client.get("/research/leaderboard").json()

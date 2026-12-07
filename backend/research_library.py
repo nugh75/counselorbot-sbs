@@ -20,6 +20,7 @@ from .research_pages import research_docs_dir
 logger = logging.getLogger(__name__)
 
 LEADERBOARD_FILE = "conversazioni-simulate/decisioni/classifica-righe.json"
+V3_PROVISIONAL_FILE = "conversazioni-simulate/decisioni/griglia-v3-provvisoria.json"
 EXPERIMENTS_FILE = "esperimenti/modifiche.json"
 CHAT_INDEX_FILE = "conversazioni-simulate/decisioni/chat-indice.json"
 DOC_SUFFIXES = (".md", ".json")
@@ -128,6 +129,16 @@ def leaderboard() -> dict:
     giri = data.get("giri")
     giri = [item for item in giri if isinstance(item, dict) and item.get("id")] if isinstance(giri, list) else []
     v3_stato = data.get("v3_stato") if isinstance(data.get("v3_stato"), dict) else None
+    provisional = None
+    if not (v3_stato or {}).get("tarata"):
+        try:
+            candidate = json.loads((root / V3_PROVISIONAL_FILE).read_text(encoding="utf-8"))
+            if isinstance(candidate, dict) and isinstance(candidate.get("varianti"), dict):
+                provisional = candidate
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError):
+            logger.warning("Griglia v3 provvisoria non leggibile")
     return {
         "available": True,
         "rows": clean(rows),
@@ -135,6 +146,7 @@ def leaderboard() -> dict:
         "meta": meta,
         "giri": giri,
         **({"v3_stato": v3_stato} if v3_stato is not None else {}),
+        **({"v3_provvisoria": provisional} if provisional is not None else {}),
     }
 
 

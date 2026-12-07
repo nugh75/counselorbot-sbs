@@ -40,6 +40,7 @@ import {
     type Leaderboard,
     type LeaderboardRow,
     type Setting,
+    type V3Provisional,
 } from '@/lib/research-leaderboard';
 import { cn } from '@/lib/utils';
 import { centredDomain, valueColor } from '@/lib/value-scale';
@@ -111,6 +112,9 @@ export default function ResearchLeaderboardPage() {
         <div className="min-h-screen bg-surface-sunken">
             <section className="page-wide space-y-6 px-4 py-8">
                 <PageHeader title={text('leaderboard.title')} subtitle={text('leaderboard.subtitle')} />
+                <Link href="/ricerca/classifica/utenti" className="text-sm font-semibold text-link hover:underline">
+                    {text('source.user')} →
+                </Link>
                 {load === 'loading' && <SkeletonEntryList rows={3} />}
                 {load === 'unavailable' && <Callout>{text('evaluations.unavailable')}</Callout>}
                 {load === 'error' && (
@@ -181,7 +185,12 @@ export default function ResearchLeaderboardPage() {
                                 {!giroInfo && <ModelSettingMatrix rows={rows} text={text} />}
                                 {!isExperimentsView && <GiroHeadline rows={rows} text={text} />}
                                 {!isExperimentsView && <RoundDeltaPanel rows={rows} text={text} />}
-                                {!isExperimentsView && <V3QualityPanel rows={rows} v3Ready={Boolean(data.v3_stato?.tarata)} text={text} />}
+                                {!isExperimentsView && <V3QualityPanel
+                                    rows={rows}
+                                    v3Ready={Boolean(data.v3_stato?.tarata)}
+                                    provisional={instrument === 'all' || instrument === data.v3_provvisoria?.strumento ? data.v3_provvisoria : undefined}
+                                    text={text}
+                                />}
                                 <div className="grid gap-4 xl:grid-cols-2">
                                     <SeverityTable rows={rows} text={text} />
                                     <SpeedAbsolute rows={rows} text={text} />
@@ -530,16 +539,25 @@ function RoundDeltaPanel({ rows, text }: { rows: LeaderboardRow[]; text: Text })
     );
 }
 
-// Aree pedagogiche v3: mostra i numeri solo se tarata (mai numeri finti).
-function V3QualityPanel({ rows, v3Ready, text }: { rows: LeaderboardRow[]; v3Ready: boolean; text: Text }) {
-    const v3Rows = rows.filter((r) => r.aree_v3 && typeof r.aree_v3.totale === 'number');
-    if (!v3Ready || v3Rows.length === 0) {
+function V3QualityPanel({ rows, v3Ready, provisional, text }: {
+    rows: LeaderboardRow[];
+    v3Ready: boolean;
+    provisional?: V3Provisional;
+    text: Text;
+}) {
+    const v3Rows = rows.flatMap((row) => {
+        const sample = row.cartella && row.giro === provisional?.giro ? provisional?.varianti[row.cartella] : undefined;
+        const areas = v3Ready ? row.aree_v3 : sample?.aree;
+        return typeof areas?.totale === 'number' ? [{ row, areas, sample }] : [];
+    });
+    const showProvisional = !v3Ready && provisional && v3Rows.length > 0;
+    if (v3Rows.length === 0) {
         return (
             <Card title={text('leaderboard.v3.title')}>
-                <p className="text-sm text-ink-body">{text('leaderboard.v3.uncalibrated')}</p>
-                <p className="text-sm">
-                    <Link href="/ricerca/valutazioni" className="font-semibold text-link hover:underline">{text('leaderboard.v3.goEval')}</Link>
-                </p>
+                <p className="text-sm text-ink-body">{text(v3Ready ? 'leaderboard.v3.noScores' : 'leaderboard.v3.uncalibrated')}</p>
+                {!v3Ready && (
+                    <Link href="/ricerca/valutazioni" className="text-sm font-semibold text-link hover:underline">{text('leaderboard.v3.goEval')}</Link>
+                )}
             </Card>
         );
     }
@@ -555,24 +573,36 @@ function V3QualityPanel({ rows, v3Ready, text }: { rows: LeaderboardRow[]; v3Rea
     const head = 'border-b border-line px-3 py-2 text-right text-xs font-semibold text-ink-muted';
     return (
         <Card title={text('leaderboard.v3.title')}>
+            {showProvisional && (
+                <Callout title={text('leaderboard.v3.provisionalTitle', { author: provisional.autore })}>
+                    <p>{text('leaderboard.v3.provisional', { date: provisional.data, instrument: provisional.strumento, round: provisional.giro, n: provisional.risposte, total: provisional.previste })}</p>
+                    <Link href={`/ricerca/documentazione?doc=${encodeURIComponent(provisional.metodo)}`} className="text-sm font-semibold text-link hover:underline">
+                        {text('leaderboard.v3.method')} →
+                    </Link>
+                </Callout>
+            )}
             <div className="overflow-x-auto" tabIndex={0}>
                 <table className="w-full border-separate border-spacing-0 text-sm text-ink-body">
                     <thead className="bg-surface-sunken">
                         <tr>
                             <th scope="col" className={cn(head, 'text-left')}>{text('leaderboard.col.variant')}</th>
+                            {showProvisional && <th scope="col" className={head}>{text('leaderboard.v3.sample')}</th>}
                             {cols.map((col) => <th key={col.key} scope="col" className={head}>{text(col.label)}</th>)}
                         </tr>
                     </thead>
                     <tbody>
-                        {v3Rows.map((row) => (
-                            <tr key={row.variante}>
+                        {v3Rows.map(({ row, areas, sample }) => (
+                            <tr key={row.cartella ?? row.variante}>
                                 <th scope="row" className="border-b border-line px-3 py-2 text-left font-semibold text-ink">{shortName(row)}</th>
+                                {showProvisional && <td className="border-b border-line px-3 py-2 text-right tabular-nums">{sample?.n}</td>}
                                 {cols.map((col) => {
-                                    const val = row.aree_v3?.[col.key];
+                                    const val = areas[col.key];
+                                    const count = showProvisional ? sample?.n_aree[col.key] : undefined;
                                     return (
                                         <td key={col.key} className="border-b border-line px-3 py-2 text-right tabular-nums"
                                             style={typeof val === 'number' ? { background: valueColor(val, ABSOLUTE_DOMAIN) } : undefined}>
                                             {typeof val === 'number' ? val.toFixed(1) : '–'}
+                                            {!!count && <span className="ml-1 text-xs text-ink-muted">{text('leaderboard.v3.n', { n: count })}</span>}
                                         </td>
                                     );
                                 })}

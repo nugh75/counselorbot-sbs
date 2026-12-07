@@ -60,15 +60,7 @@ export interface LeaderboardRow {
         grave_prima?: number | null;
         delta_grave: number | null;
     } | null;
-    aree_v3?: {
-        A?: number | null;
-        B?: number | null;
-        C?: number | null;
-        D?: number | null;
-        E?: number | null;
-        F?: number | null;
-        totale?: number | null;
-    } | null;
+    aree_v3?: V3Areas | null;
     affidabile?: string | null;
     secondi_risposta?: number | null;
     ttft_secondi?: number | null;
@@ -91,6 +83,27 @@ export interface LeaderboardMeta {
     lang?: string;
 }
 
+export interface V3Areas {
+    A?: number | null;
+    B?: number | null;
+    C?: number | null;
+    D?: number | null;
+    E?: number | null;
+    F?: number | null;
+    totale?: number | null;
+}
+
+export interface V3Provisional {
+    autore: string;
+    data: string;
+    strumento: string;
+    giro: string;
+    risposte: number;
+    previste: number;
+    metodo: string;
+    varianti: Record<string, { n: number; aree: V3Areas; n_aree: Partial<Record<keyof V3Areas, number>> }>;
+}
+
 export interface V3Stato {
     tarata: boolean;
     pesi?: Record<string, number>;
@@ -104,6 +117,7 @@ export interface Leaderboard {
     meta: LeaderboardMeta[];
     giri?: Giro[];
     v3_stato?: V3Stato | null;
+    v3_provvisoria?: V3Provisional;
 }
 
 // Giro: una versione di codice e prompt provata da ogni variante sulle stesse situazioni.
