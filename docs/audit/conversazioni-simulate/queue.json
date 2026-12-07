@@ -196,9 +196,9 @@
       "out": "modelli/qwen4_latest-off-x-v2",
       "model": "qwen4:latest",
       "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-07T07:06:55+01:00",
       "note": ""
     },
     {
