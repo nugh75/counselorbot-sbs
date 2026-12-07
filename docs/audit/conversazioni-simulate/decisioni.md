@@ -29,7 +29,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | gemma4_e4b-x-v2 | 56 | 2.2 | 2.9 | 2.0 | 1.6 | 2.3 | 2.7 | 2.4 | 3.0 | **2.38** | 9% | 32% |
 | gpt-6-luna | 88 | 2.3 | 2.3 | 2.1 | 1.5 | 2.3 | 2.9 | 2.4 | 3.0 | **2.35** | 5% | 26% |
 | inkling-2-mini_latest-off-x-v2 | 40 | 2.1 | 3.0 | 2.0 | 1.8 | 2.2 | 2.9 | 2.7 | 2.9 | **2.43** | 5% | 42% |
-| inkling-2-mini_latest-x-v2 | 39 | 2.2 | 3.0 | 2.1 | 1.5 | 2.1 | 2.9 | 2.6 | 2.9 | **2.40** | 10% | 49% |
+| inkling-2-mini_latest-x-v2 | 55 | 2.1 | 3.0 | 2.1 | 1.7 | 2.1 | 2.9 | 2.6 | 2.9 | **2.43** | 7% | 47% |
 | qwen3.5_9b | 274 | 1.9 | 2.5 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.35** | 22% | 29% |
 | qwen3.5_9b-x-v2 | 40 | 2.1 | 2.5 | 2.1 | 1.9 | 2.0 | 2.8 | 2.5 | 3.0 | **2.36** | 10% | 35% |
 | qwen3.8_latest | 475 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.38** | 27% | 26% |
@@ -62,7 +62,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | gemma4_e4b-x-v2 | 2.36 | 2.12 | 2.37 | 0.47 |
 | gpt-6-luna | 2.34 | 1.96 | 2.40 | 0.19 |
 | inkling-2-mini_latest-off-x-v2 | 2.26 | 2.09 | 2.55 | 0.28 |
-| inkling-2-mini_latest-x-v2 | 2.27 | 2.13 | 2.52 | 0.27 |
+| inkling-2-mini_latest-x-v2 | 2.25 | 2.22 | 2.51 | 0.29 |
 | qwen3.5_9b | 1.95 | 2.10 | 2.52 | 0.31 |
 | qwen3.5_9b-x-v2 | 2.23 | 2.13 | 2.47 | 0.36 |
 | qwen3.8_latest | 2.05 | 1.98 | 2.52 | 0.27 |
@@ -89,21 +89,21 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 53% (1003) | 48% (1003) | 41% (1003) |
 | gemma4_12b-off-x-base | 56% (873) | 51% (873) | 37% (873) |
 | gemma4_12b-off-x-disagio | 59% (873) | 67% (873) | 54% (873) |
-| gemma4_12b-off-x-v2 | 40% (270) | 34% (270) | 37% (270) |
-| gemma4_12b-x-v2 | 33% (273) | 46% (273) | 43% (273) |
+| gemma4_12b-off-x-v2 | 40% (278) | 34% (278) | 38% (278) |
+| gemma4_12b-x-v2 | 32% (281) | 45% (281) | 44% (281) |
 | gemma4_e4b | 52% (376) | 48% (376) | 44% (376) |
 | gemma4_e4b-off | 63% (276) | 37% (276) | 54% (276) |
-| gemma4_e4b-off-x-v2 | 50% (270) | 58% (270) | 70% (270) |
-| gemma4_e4b-x-v2 | 47% (281) | 42% (281) | 33% (281) |
+| gemma4_e4b-off-x-v2 | 49% (278) | 58% (278) | 71% (278) |
+| gemma4_e4b-x-v2 | 46% (289) | 42% (289) | 35% (289) |
 | gpt-6-luna | 29% (263) | 27% (263) | 51% (263) |
 | inkling-2-mini_latest-off-x-v2 | 63% (241) | 41% (241) | 64% (241) |
-| inkling-2-mini_latest-x-v2 | 75% (230) | 51% (230) | 72% (230) |
+| inkling-2-mini_latest-x-v2 | 74% (278) | 55% (278) | 65% (278) |
 | qwen3.5_9b | 63% (497) | 63% (497) | 66% (497) |
 | qwen3.5_9b-x-v2 | 42% (241) | 61% (241) | 50% (241) |
 | qwen3.8_latest | 57% (1160) | 64% (1160) | 68% (1160) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 57% (425) | 62% (425) | 63% (425) |
-| qwen3.8_latest-off-x-v2 | 32% (281) | 41% (281) | 37% (281) |
-| qwen3.8_latest-x-v2 | 66% (281) | 63% (281) | 62% (281) |
+| qwen3.8_latest-off-x-v2 | 33% (289) | 41% (289) | 37% (289) |
+| qwen3.8_latest-x-v2 | 66% (289) | 62% (289) | 62% (289) |
 | qwen4_latest | 28% (345) | 39% (345) | 56% (345) |
 | qwen4_latest-off | 61% (319) | 56% (319) | 51% (319) |
 | qwen4_latest-off-x-v2 | 54% (241) | 59% (241) | 55% (241) |
@@ -190,6 +190,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gpt-6-luna | QSA | 88 | 2.3 | 2.3 | 2.1 | 1.5 | 2.3 | 2.9 | 2.4 | 3.0 | 2.35 | 5% | 26% |
 | inkling-2-mini_latest-off-x-v2 | QPCS | 18 | 2.2 | 3.0 | 2.2 | 2.2 | 2.3 | 2.8 | 2.9 | 3.0 | 2.58 | 0% | 61% |
 | inkling-2-mini_latest-off-x-v2 | QSA | 22 | 2.0 | 3.0 | 1.9 | 1.4 | 2.1 | 2.9 | 2.5 | 2.7 | 2.31 | 9% | 27% |
+| inkling-2-mini_latest-x-v2 | QAP | 16 | 2.1 | 3.0 | 2.2 | 2.0 | 2.1 | 2.8 | 2.6 | 3.0 | 2.49 | 0% | 44% |
 | inkling-2-mini_latest-x-v2 | QPCS | 18 | 2.1 | 3.0 | 2.1 | 1.8 | 2.3 | 2.8 | 2.8 | 3.0 | 2.51 | 0% | 78% |
 | inkling-2-mini_latest-x-v2 | QSA | 21 | 2.2 | 3.0 | 2.0 | 1.3 | 1.9 | 2.9 | 2.4 | 2.9 | 2.32 | 19% | 24% |
 | qwen3.5_9b | FILO | 8 | 2.5 | 3.0 | 2.4 | 2.4 | – | 2.9 | 2.6 | 3.0 | 2.68 | 12% | 62% |
