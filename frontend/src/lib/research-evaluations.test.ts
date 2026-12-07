@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
-import { ABSTAIN_VOTE, abstainCase, canMark, caseState, firstOpenCase, isSkipped, nextCaseIndex, scaleVotes, setVote, toggleMulti, toggleSingle, type EvaluationTask } from './research-evaluations.ts';
+import { ABSTAIN_VOTE, abstainCase, canMark, caseState, firstOpenCase, isSkipped, nextCaseIndex, partitionCaseBlocks, scaleVotes, setVote, toggleMulti, toggleSingle, type EvaluationTask } from './research-evaluations.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { headerNavigation } from './header-navigation.ts';
 import type { ResearchAccess } from './research-access';
@@ -84,4 +84,20 @@ test('non rispondo works per criterion (0) and for the whole case', () => {
     assert.deepEqual(scaleVotes(skipped, rating.actions.scale), {});
     assert.equal(canMark(rating, skipped), true);
     assert.equal(isSkipped(setVote(rating, skipped, 'ascolto', 2)), false);
+});
+
+test('partitionCaseBlocks separates profile, immediate context and target exchange', () => {
+    const split = partitionCaseBlocks([
+        { label: 'Profilo dello studente simulato (QSA)', text: '...', markdown: true },
+        { label: 'Counselor, turno precedente (contesto)', text: 'Domanda intera?', markdown: true },
+        { label: 'Studente', text: 'Risposta', markdown: false },
+        { label: 'Risposta da valutare', text: 'Ok', markdown: true },
+    ]);
+    assert.equal(split.profileBlocks.length, 1);
+    assert.equal(split.contextBlocks.length, 1);
+    assert.deepEqual(split.exchangeBlocks.map((b) => b.label), ['Studente', 'Risposta da valutare']);
+
+    const fallback = partitionCaseBlocks([{ label: 'Unico blocco (contesto)', text: 'Testo', markdown: false }]);
+    assert.deepEqual(fallback.contextBlocks, []);
+    assert.equal(fallback.exchangeBlocks.length, 1);
 });

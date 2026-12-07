@@ -27,6 +27,7 @@ import json
 import logging
 import re
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy.exc import IntegrityError
@@ -38,6 +39,7 @@ from .research_pages import research_docs_dir
 logger = logging.getLogger(__name__)
 
 TASK_FILE = "valutazione.json"
+CONTEXT_FILE = "contesto.json"
 NOTE_MAX_LENGTH = 4000
 ABSTAIN_VOTE = 0
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$")
@@ -226,8 +228,137 @@ def task_summaries(db: Session, username: str) -> list[dict]:
     return summaries
 
 
+def _safe_child(base: Path, *parts: str) -> Path | None:
+    if any(not p or "/" in p or "\\" in p or "\x00" in p or p in (".", "..") or p.startswith(".") for p in parts):
+        return None
+    root = base.resolve()
+    target = base.joinpath(*parts).resolve()
+    return target if target.is_relative_to(root) else None
+
+
+def _sanitize_context_entry(entry: Any) -> dict | None:
+    if not isinstance(entry, dict):
+        return None
+    notebook = [
+        {"label": str(item["label"]), "value": str(item["value"])}
+        for item in (entry.get("notebook") or [])
+        if isinstance(item, dict) and item.get("label") and item.get("value") is not None
+    ]
+    profile = [
+        {
+            "code": str(item.get("code") or ""),
+            "name": str(item["name"]),
+            "score": item.get("score"),
+            "max_score": item.get("max_score", 9),
+            "band": str(item.get("band") or ""),
+            "inverted": bool(item.get("inverted", False)),
+        }
+        for item in (entry.get("profile") or [])
+        if isinstance(item, dict) and item.get("name")
+    ]
+    history = [
+        {
+            "n": item.get("n") if isinstance(item.get("n"), int) else idx + 1,
+            "role": item["role"],
+            "step": str(item.get("step") or ""),
+            "text": str(item["text"]),
+        }
+        for idx, item in enumerate(entry.get("history") or [])
+        if isinstance(item, dict) and item.get("role") in ("assistant", "user") and isinstance(item.get("text"), str) and item["text"].strip()
+    ]
+    return {"notebook": notebook, "profile": profile, "history": history}
+
+
+def _load_task_context(task_id: str) -> dict[str, dict]:
+    """Contesto cieco del caso (taccuino, profilo, storico precedente): mai cartella, modello o persona."""
+    folder = _task_dir(task_id)
+    if folder is None:
+        return {}
+    context_path = folder / CONTEXT_FILE
+    if context_path.is_file():
+        try:
+            raw = json.loads(context_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raw = {}
+        cases = raw.get("cases") if isinstance(raw, dict) and isinstance(raw.get("cases"), dict) else {}
+        out: dict[str, dict] = {}
+        for cid, entry in cases.items():
+            cleaned = _sanitize_context_entry(entry)
+            if cleaned is not None:
+                out[str(cid)] = cleaned
+        return out
+
+    casi_path = folder / "casi.json"
+    if not casi_path.is_file():
+        return {}
+    try:
+        casi_raw = json.loads(casi_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    casi_cases = casi_raw.get("cases") if isinstance(casi_raw, dict) and isinstance(casi_raw.get("cases"), dict) else {}
+    modelli_root = research_docs_dir() / "conversazioni-simulate" / "modelli"
+    if not modelli_root.is_dir():
+        return {}
+    out = {}
+    chat_cache: dict[tuple[str, str], dict] = {}
+    for cid, info in casi_cases.items():
+        if not isinstance(info, dict):
+            continue
+        chat_folder, chat_file, turn_idx = info.get("folder"), info.get("file"), info.get("turn")
+        if not isinstance(chat_folder, str) or not isinstance(chat_file, str) or not isinstance(turn_idx, int):
+            continue
+        cache_key = (chat_folder, chat_file)
+        if cache_key not in chat_cache:
+            chat_path = _safe_child(modelli_root, chat_folder, chat_file)
+            if chat_path is None or not chat_path.is_file():
+                continue
+            try:
+                chat_cache[cache_key] = json.loads(chat_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+        transcript = chat_cache[cache_key].get("transcript") or []
+        if not 0 <= turn_idx < len(transcript):
+            continue
+        prev_bot_idx = next((j for j in range(turn_idx - 2, -1, -1) if isinstance(transcript[j], dict) and transcript[j].get("role") == "assistant"), None)
+        prev_bot_text = (transcript[prev_bot_idx].get("content") or "") if prev_bot_idx is not None else ""
+        history_end = prev_bot_idx if prev_bot_idx is not None else max(0, turn_idx - 1)
+        history = [
+            {
+                "n": idx + 1,
+                "role": t["role"],
+                "step": str(t.get("step") or ""),
+                "text": str(t.get("content") or ""),
+            }
+            for idx, t in enumerate(transcript[:history_end])
+            if isinstance(t, dict) and t.get("role") in ("assistant", "user") and (t.get("content") or "").strip()
+        ]
+        out[str(cid)] = {"notebook": [], "profile": [], "history": history, "prev_bot_text": prev_bot_text}
+    return out
+
+
 def task_detail(db: Session, task: dict, username: str) -> dict:
-    return {**task, "answers": {row.case_id: row.payload for row in _own_answers(db, task["id"], username)}}
+    ctx_map = _load_task_context(task["id"])
+    cases = []
+    for case in task["cases"]:
+        ctx = ctx_map.get(case["id"])
+        if not ctx:
+            cases.append(case)
+            continue
+        updated = dict(case)
+        prev_text = ctx.get("prev_bot_text")
+        if prev_text:
+            new_blocks = []
+            for b in case.get("blocks") or []:
+                nb = dict(b)
+                if "turno precedente" in (nb.get("label") or "").lower():
+                    nb["text"] = prev_text
+                new_blocks.append(nb)
+            updated["blocks"] = new_blocks
+        for key in ("notebook", "profile", "history"):
+            if ctx.get(key):
+                updated[key] = ctx[key]
+        cases.append(updated)
+    return {**task, "cases": cases, "answers": {row.case_id: row.payload for row in _own_answers(db, task["id"], username)}}
 
 
 def clean_payload(task: dict, case: dict, payload: Any) -> dict:

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Callout } from '@/components/ui/Callout';
 import { ChatMarkdown } from '@/components/ui/ChatMarkdown';
@@ -21,6 +21,7 @@ import {
     isSkipped,
     multiChoice,
     nextCaseIndex,
+    partitionCaseBlocks,
     scaleVotes,
     setVote,
     singleChoice,
@@ -232,6 +233,7 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
     const note = typeof answer?.note === 'string' ? answer.note : '';
     const allDone = done === task.cases.length;
     const markable = canMark(task, answer);
+    const { profileBlocks, contextBlocks, exchangeBlocks } = partitionCaseBlocks(current.blocks);
     const [calibration, setCalibration] = useState<CalibrationSummary | null>(null);
 
     useEffect(() => {
@@ -311,14 +313,99 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
                             ))}
                         </dl>
                     )}
-                    {current.blocks.map((block, n) => (
-                        <section key={n} className="space-y-1">
-                            {block.label && <h3 className="text-sm font-semibold text-ink">{block.label}</h3>}
-                            {block.markdown
-                                ? <ChatMarkdown content={block.text} locale={lang} errorMessage={text('evaluations.loadError')} />
-                                : <p className="whitespace-pre-wrap text-sm text-ink-body">{block.text}</p>}
+                    {(current.notebook?.length ?? 0) > 0 && (
+                        <section className="space-y-1.5 rounded-control border border-line bg-surface-raised p-3 text-xs">
+                            <h3 className="font-semibold text-ink">{text('evaluations.notebookTitle')}</h3>
+                            <dl className="grid gap-x-3 gap-y-1 sm:grid-cols-2">
+                                {current.notebook!.map((field) => (
+                                    <div key={field.label}>
+                                        <dt className="inline font-semibold text-ink-muted">{field.label}: </dt>
+                                        <dd className="inline text-ink-body">{field.value}</dd>
+                                    </div>
+                                ))}
+                            </dl>
                         </section>
-                    ))}
+                    )}
+                    {profileBlocks.length > 0 ? (
+                        profileBlocks.map((block, n) => (
+                            <details key={n} open className="group rounded-control border border-line bg-surface-raised p-3 text-sm">
+                                <summary className="flex cursor-pointer list-none items-center gap-1.5 font-semibold text-ink">
+                                    <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-open:rotate-90" aria-hidden="true" />
+                                    {block.label}
+                                </summary>
+                                <div className="mt-2">
+                                    {block.markdown
+                                        ? <ChatMarkdown content={block.text} locale={lang} errorMessage={text('evaluations.loadError')} />
+                                        : <p className="whitespace-pre-wrap text-sm text-ink-body">{block.text}</p>}
+                                </div>
+                            </details>
+                        ))
+                    ) : (current.profile?.length ?? 0) > 0 && (
+                        <details className="group rounded-control border border-line bg-surface-raised p-3 text-xs">
+                            <summary className="flex cursor-pointer list-none items-center gap-1.5 font-semibold text-ink">
+                                <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-open:rotate-90" aria-hidden="true" />
+                                {text('evaluations.profileTitle')}
+                            </summary>
+                            <ul className="mt-2 grid gap-x-3 gap-y-1 sm:grid-cols-2">
+                                {current.profile!.map((factor) => (
+                                    <li key={factor.code || factor.name} className="text-ink-body">
+                                        <span className="font-semibold">{factor.name}</span>: {factor.score}/{factor.max_score}
+                                        {factor.band && <span className="text-ink-muted"> · {factor.band}</span>}
+                                        {factor.inverted && <span className="text-ink-muted"> · {text('evaluations.profileInverted')}</span>}
+                                    </li>
+                                ))}
+                            </ul>
+                        </details>
+                    )}
+                    {(current.history?.length ?? 0) > 0 && (
+                        <details className="group rounded-control border border-line bg-surface-sunken p-3 text-sm">
+                            <summary className="flex cursor-pointer list-none items-center gap-1.5 text-xs font-semibold text-ink">
+                                <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-open:rotate-90" aria-hidden="true" />
+                                {text('evaluations.historyToggle', { n: current.history!.length })}
+                            </summary>
+                            <div className="mt-3 max-h-96 space-y-3 overflow-y-auto pr-1">
+                                {current.history!.map((turn) => (
+                                    <div key={turn.n} className="space-y-1 border-b border-line pb-2.5 last:border-b-0 last:pb-0">
+                                        <p className="flex flex-wrap items-center gap-2 text-xs">
+                                            <strong className="text-ink">
+                                                {turn.role === 'assistant' ? text('evaluations.historyCounselor') : text('evaluations.historyStudent')}
+                                            </strong>
+                                            {turn.step && <span className="rounded-control bg-surface px-1.5 py-0.5 text-ink-muted">{turn.step}</span>}
+                                        </p>
+                                        {turn.role === 'assistant'
+                                            ? <ChatMarkdown content={turn.text} locale={lang} errorMessage={text('evaluations.loadError')} />
+                                            : <p className="whitespace-pre-wrap text-sm text-ink-body">{turn.text}</p>}
+                                    </div>
+                                ))}
+                            </div>
+                        </details>
+                    )}
+                    {contextBlocks.length > 0 && (
+                        <div className="space-y-3 rounded-control border border-line bg-surface-sunken p-3">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{text('evaluations.immediateContext')}</p>
+                            {contextBlocks.map((block, n) => (
+                                <section key={n} className="space-y-1">
+                                    {block.label && <h3 className="text-sm font-semibold text-ink">{block.label}</h3>}
+                                    {block.markdown
+                                        ? <ChatMarkdown content={block.text} locale={lang} errorMessage={text('evaluations.loadError')} />
+                                        : <p className="whitespace-pre-wrap text-sm text-ink-body">{block.text}</p>}
+                                </section>
+                            ))}
+                        </div>
+                    )}
+                    {exchangeBlocks.length > 0 && (
+                        <div className="space-y-3 rounded-control border-2 border-brand/40 bg-surface p-3.5">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-link">{text('evaluations.targetExchange')}</p>
+                            {exchangeBlocks.map((block, n) => (
+                                <section key={n} className="space-y-1">
+                                    {block.label && <h3 className="text-sm font-semibold text-ink">{block.label}</h3>}
+                                    {block.markdown
+                                        ? <ChatMarkdown content={block.text} locale={lang} errorMessage={text('evaluations.loadError')} />
+                                        : <p className="whitespace-pre-wrap text-sm text-ink-body">{block.text}</p>}
+                                </section>
+                            ))}
+                        </div>
+                    )}
                 </article>
 
                 <section aria-label={text(scale ? 'evaluations.rate' : 'evaluations.items')} className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card lg:col-span-5">

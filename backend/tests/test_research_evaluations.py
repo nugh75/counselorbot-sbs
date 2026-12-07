@@ -372,3 +372,69 @@ def test_non_rispondo_per_criterion_and_whole_case_and_calibration(api):
     assert crit["ipotesi"]["abstained"] == 3
     assert crit["ipotesi"]["inter_rater_pairs"] == 0
     assert crit["ipotesi"]["judge_cases"] == 1 and crit["ipotesi"]["judge_agreement"] == 0.0
+
+
+def test_task_detail_includes_blinded_notebook_profile_and_prior_history(api):
+    client, _db, _identity, root, _mp = api
+    task = {
+        "id": "with-context",
+        "title": "Con contesto completo",
+        "cases": [{
+            "id": "x01",
+            "meta": {"Questionario": "QSA"},
+            "blocks": [
+                {"label": "Counselor, turno precedente (contesto)", "text": "Tagliato […]", "markdown": True},
+                {"label": "Studente", "text": "Dubbio attuale.", "markdown": False},
+                {"label": "Risposta da valutare", "text": "Risposta target.", "markdown": True},
+            ],
+        }],
+        "actions": {"scale": {"key": "voti", "points": 3, "labels": ["no", "in parte", "sì"], "criteria": [{"key": "a", "label": "A"}]}},
+        "note": True,
+    }
+    write_task(root, "2026-12-07-with-ctx", task)
+    (root / "esperimenti" / "2026-12-07-with-ctx" / "contesto.json").write_text(json.dumps({
+        "cases": {
+            "x01": {
+                "folder": "secret-model-never-expose",
+                "persona": "secret-persona-slug",
+                "notebook": [{"label": "Obiettivo", "value": "Migliorare fisica"}],
+                "profile": [{"code": "A1", "name": "Ansietà di base", "score": 8, "max_score": 9, "band": "area di crescita", "inverted": True}],
+                "history": [{"n": 1, "role": "assistant", "step": "Presentazione", "text": "Ciao!"}],
+            },
+        },
+    }), encoding="utf-8")
+
+    detail = client.get("/research/evaluations/with-context").json()
+    raw = json.dumps(detail)
+    assert "secret-model-never-expose" not in raw and "secret-persona-slug" not in raw
+    c = detail["cases"][0]
+    assert c["notebook"] == [{"label": "Obiettivo", "value": "Migliorare fisica"}]
+    assert c["profile"][0]["inverted"] is True
+    assert c["history"] == [{"n": 1, "role": "assistant", "step": "Presentazione", "text": "Ciao!"}]
+
+    # Fallback directly from casi.json + modelli/ chat when contesto.json is absent.
+    fallback_task = {**task, "id": "fallback-ctx"}
+    write_task(root, "2026-12-07-fallback", fallback_task)
+    chat_dir = root / "conversazioni-simulate" / "modelli" / "hidden-model-v2"
+    chat_dir.mkdir(parents=True, exist_ok=True)
+    (chat_dir / "qsa-local-confuso.json").write_text(json.dumps({
+        "transcript": [
+            {"role": "assistant", "step": "intro", "content": "Ciao iniziale."},
+            {"role": "user", "step": "intro", "content": "Eccomi."},
+            {"role": "assistant", "step": "cognitive", "content": "Turno precedente completo senza alcun taglio!"},
+            {"role": "user", "step": "cognitive", "content": "Dubbio attuale."},
+            {"role": "assistant", "step": "cognitive", "content": "Risposta target."},
+            {"role": "user", "step": "affective", "content": "Turno futuro segreto."},
+        ],
+    }), encoding="utf-8")
+    (root / "esperimenti" / "2026-12-07-fallback" / "casi.json").write_text(json.dumps({
+        "cases": {"x01": {"folder": "hidden-model-v2", "file": "qsa-local-confuso.json", "turn": 4, "judge_v3": {"a": {"label": "sì"}}}},
+    }), encoding="utf-8")
+
+    fb = client.get("/research/evaluations/fallback-ctx").json()
+    fb_raw = json.dumps(fb)
+    for hidden in ("hidden-model-v2", "qsa-local-confuso", "confuso", "judge_v3", "Turno futuro segreto"):
+        assert hidden not in fb_raw
+    fc = fb["cases"][0]
+    assert fc["blocks"][0]["text"] == "Turno precedente completo senza alcun taglio!"
+    assert [h["text"] for h in fc["history"]] == ["Ciao iniziale.", "Eccomi."]

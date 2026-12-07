@@ -14,11 +14,55 @@ export interface EvaluationScale {
     criteria: { key: string; label: string; help: string }[];
 }
 
+export interface EvaluationNotebookField {
+    label: string;
+    value: string;
+}
+
+export interface EvaluationProfileFactor {
+    code: string;
+    name: string;
+    score: number;
+    max_score: number;
+    band: string;
+    inverted: boolean;
+}
+
+export interface EvaluationHistoryTurn {
+    n: number;
+    role: 'assistant' | 'user';
+    step: string;
+    text: string;
+}
+
 export interface EvaluationCase {
     id: string;
     meta: Record<string, string | number | boolean | null>;
     blocks: { label: string; text: string; markdown: boolean }[];
     items: string[];
+    notebook?: EvaluationNotebookField[];
+    profile?: EvaluationProfileFactor[];
+    history?: EvaluationHistoryTurn[];
+}
+
+export function partitionCaseBlocks(blocks: EvaluationCase['blocks']): {
+    profileBlocks: EvaluationCase['blocks'];
+    contextBlocks: EvaluationCase['blocks'];
+    exchangeBlocks: EvaluationCase['blocks'];
+} {
+    const profileBlocks: EvaluationCase['blocks'] = [];
+    const contextBlocks: EvaluationCase['blocks'] = [];
+    const exchangeBlocks: EvaluationCase['blocks'] = [];
+    for (const block of blocks) {
+        const lower = (block.label || '').toLowerCase();
+        if (lower.startsWith('profilo ')) profileBlocks.push(block);
+        else if (lower.includes('turno precedente') || lower.includes('(contesto)')) contextBlocks.push(block);
+        else exchangeBlocks.push(block);
+    }
+    if (exchangeBlocks.length === 0 && contextBlocks.length > 0) {
+        return { profileBlocks, contextBlocks: [], exchangeBlocks: contextBlocks };
+    }
+    return { profileBlocks, contextBlocks, exchangeBlocks };
 }
 
 export interface EvaluationTaskSummary {
