@@ -1,6 +1,72 @@
 {
- "generated": "2026-12-07T13:35",
+ "generated": "2026-12-07T13:46",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-confuso.json",
+   "strumento": "QPCS",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 55.3,
+   "bloccanti": 0.3125,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 14,
+     "step": "qpcs-volizione",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 17,
+     "step": "qpcs-apprendimento",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 20,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 24,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 26,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 4.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T13:43:32+01:00"
+  },
   {
    "cartella": "gemma4_12b-x-v2",
    "giro": "v2",
