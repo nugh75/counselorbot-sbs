@@ -276,10 +276,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
-      "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-07T08:29:11+01:00",
+      "note": ""
     },
     {
       "id": "v2-qpcs-qwen3.8_latest-in-difficolta",
@@ -476,10 +476,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qap-qwen3.8_latest-in-difficolta",
@@ -676,10 +676,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qsa-qwen3.8_latest-confuso",
@@ -876,10 +876,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qpcs-qwen3.8_latest-confuso",
@@ -1076,10 +1076,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qap-qwen3.8_latest-confuso",
@@ -1276,10 +1276,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qsa-qwen3.8_latest-consigli-subito",
@@ -1476,10 +1476,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qpcs-qwen3.8_latest-consigli-subito",
@@ -1676,10 +1676,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qap-qwen3.8_latest-consigli-subito",
@@ -1876,10 +1876,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qsa-qwen3.8_latest-brevissimo",
@@ -2076,10 +2076,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qpcs-qwen3.8_latest-brevissimo",
@@ -2276,10 +2276,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qap-qwen3.8_latest-brevissimo",
@@ -2476,10 +2476,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qsa-qwen3.8_latest-scettico",
@@ -2676,10 +2676,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qpcs-qwen3.8_latest-scettico",
@@ -2876,10 +2876,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qap-qwen3.8_latest-scettico",
@@ -3076,10 +3076,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qsa-qwen3.8_latest-refusi",
@@ -3276,10 +3276,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qpcs-qwen3.8_latest-refusi",
@@ -3476,10 +3476,10 @@
       "out": "modelli/gemma4_e4b-x-v2",
       "model": "gemma4:e4b",
       "reasoning": "on",
-      "status": "skipped",
+      "status": "pending",
       "attempts": 0,
-      "updated": "2026-12-07T05:19:52+01:00",
-      "note": "scarto precoce dopo 5 blocchi: lunghezza media 1417 > 1400 caratteri"
+      "updated": "",
+      "note": ""
     },
     {
       "id": "v2-qap-qwen3.8_latest-refusi",
