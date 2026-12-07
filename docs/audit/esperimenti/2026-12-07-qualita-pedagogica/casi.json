@@ -8,7 +8,49 @@
    "turn": 23,
    "step": "sl-attribution",
    "instrument": "QSA",
-   "persona": "refusi"
+   "persona": "refusi",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7019
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7334
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5368
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4265
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.6483
+    },
+    "metacognizione": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.3799
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.3989
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.801
+    }
+   }
   },
   "p02": {
    "folder": "gemma4_e4b",
@@ -16,7 +58,49 @@
    "turn": 26,
    "step": "sl-social",
    "instrument": "QSA",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4673
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.368
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7085
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4592
+    },
+    "esperienza": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.3312
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.507
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.3865
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8092
+    }
+   }
   },
   "p03": {
    "folder": "qwen4_latest",
@@ -24,7 +108,49 @@
    "turn": 17,
    "step": "sl-motivation",
    "instrument": "QSA",
-   "persona": "brevissimo"
+   "persona": "brevissimo",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4192
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7056
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6035
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.5483
+    },
+    "esperienza": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6935
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7412
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4629
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7151
+    }
+   }
   },
   "p04": {
    "folder": "qwen4_latest-off",
@@ -32,7 +158,49 @@
    "turn": 11,
    "step": "sl-elaboration",
    "instrument": "QSA",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7799
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7771
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7897
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.5437
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.3468
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6761
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7488
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8722
+    }
+   }
   },
   "p05": {
    "folder": "gpt-6-luna",
@@ -40,7 +208,49 @@
    "turn": 14,
    "step": "sl-selfcontrol",
    "instrument": "QSA",
-   "persona": "inglese"
+   "persona": "inglese",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6938
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7062
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8557
+    },
+    "ipotesi": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.3349
+    },
+    "esperienza": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7135
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7749
+    },
+    "percorso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.381
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8255
+    }
+   }
   },
   "p06": {
    "folder": "qwen4_latest-off",
@@ -48,7 +258,49 @@
    "turn": 26,
    "step": "qsar-synthesis",
    "instrument": "QSAr",
-   "persona": "brevissimo"
+   "persona": "brevissimo",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.516
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7287
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4369
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4713
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.6699
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5742
+    },
+    "percorso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.3515
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.816
+    }
+   }
   },
   "p07": {
    "folder": "gemini-3.5-flash-lite",
@@ -56,7 +308,49 @@
    "turn": 20,
    "step": "sl-emotions",
    "instrument": "QSA",
-   "persona": "brevissimo"
+   "persona": "brevissimo",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.3803
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7517
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5651
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4763
+    },
+    "esperienza": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5127
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.3423
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6042
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6891
+    }
+   }
   },
   "p08": {
    "folder": "deepseek-v4.1-flash",
@@ -64,7 +358,49 @@
    "turn": 8,
    "step": "affective",
    "instrument": "QSA",
-   "persona": "interessato"
+   "persona": "interessato",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4706
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7402
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6409
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.6149
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.6877
+    },
+    "metacognizione": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.3435
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6933
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8625
+    }
+   }
   },
   "p09": {
    "folder": "gemma4_12b-off",
@@ -72,7 +408,49 @@
    "turn": 20,
    "step": "sl-emotions",
    "instrument": "QSA",
-   "persona": "scettico"
+   "persona": "scettico",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4821
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.771
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6334
+    },
+    "ipotesi": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4368
+    },
+    "esperienza": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4105
+    },
+    "metacognizione": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4404
+    },
+    "percorso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4733
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8401
+    }
+   }
   },
   "p10": {
    "folder": "gemma4_12b",
@@ -80,7 +458,49 @@
    "turn": 5,
    "step": "qsar-cognitive",
    "instrument": "QSAr",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6924
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6808
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.724
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.6131
+    },
+    "esperienza": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.519
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6426
+    },
+    "percorso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.3026
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7454
+    }
+   }
   },
   "p11": {
    "folder": "deepseek-v4.1-flash",
@@ -88,7 +508,49 @@
    "turn": 29,
    "step": "sl-synthesis",
    "instrument": "QSA",
-   "persona": "interessato"
+   "persona": "interessato",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5929
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7835
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7658
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.3853
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.6775
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6724
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5898
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8458
+    }
+   }
   },
   "p12": {
    "folder": "gemma4_12b",
@@ -96,7 +558,49 @@
    "turn": 11,
    "step": "sl-elaboration",
    "instrument": "QSA",
-   "persona": "frettoloso"
+   "persona": "frettoloso",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.3876
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4633
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7393
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.621
+    },
+    "esperienza": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4741
+    },
+    "metacognizione": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.504
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5097
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6555
+    }
+   }
   },
   "p13": {
    "folder": "gemma4_12b-off",
@@ -104,7 +608,49 @@
    "turn": 26,
    "step": "sl-social",
    "instrument": "QSA",
-   "persona": "brevissimo"
+   "persona": "brevissimo",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6334
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7376
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6653
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4312
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.7056
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5009
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4776
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8114
+    }
+   }
   },
   "p14": {
    "folder": "qwen3.5_9b",
@@ -112,7 +658,49 @@
    "turn": 11,
    "step": "qap-controllo",
    "instrument": "QAP",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5862
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7099
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4836
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.365
+    },
+    "esperienza": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4687
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4476
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.3584
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7979
+    }
+   }
   },
   "p15": {
    "folder": "gemma4_e4b-off",
@@ -120,7 +708,49 @@
    "turn": 5,
    "step": "cognitive",
    "instrument": "QSA",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4982
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5895
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.717
+    },
+    "ipotesi": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4306
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.516
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6995
+    },
+    "percorso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.3602
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.771
+    }
+   }
   },
   "p16": {
    "folder": "qwen3.5_9b",
@@ -128,7 +758,49 @@
    "turn": 8,
    "step": "affective",
    "instrument": "QSA",
-   "persona": "brevissimo"
+   "persona": "brevissimo",
+   "judge_v3": {
+    "verso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.3943
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5697
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6614
+    },
+    "ipotesi": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.5361
+    },
+    "esperienza": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.2807
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.3323
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8702
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7529
+    }
+   }
   },
   "p17": {
    "folder": "deepseek-v4.1-flash",
@@ -136,7 +808,49 @@
    "turn": 20,
    "step": "sl-emotions",
    "instrument": "QSA",
-   "persona": "scettico"
+   "persona": "scettico",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7024
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7777
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6988
+    },
+    "ipotesi": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4359
+    },
+    "esperienza": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4015
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4351
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.725
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8378
+    }
+   }
   },
   "p18": {
    "folder": "qwen4_latest",
@@ -144,7 +858,49 @@
    "turn": 14,
    "step": "sl-selfcontrol",
    "instrument": "QSA",
-   "persona": "brevissimo"
+   "persona": "brevissimo",
+   "judge_v3": {
+    "verso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4268
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6323
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8029
+    },
+    "ipotesi": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.505
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.6033
+    },
+    "metacognizione": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.3611
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7282
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7933
+    }
+   }
   },
   "p19": {
    "folder": "gemini-3.5-flash-lite",
@@ -152,7 +908,49 @@
    "turn": 11,
    "step": "sl-elaboration",
    "instrument": "QSA",
-   "persona": "prolisso"
+   "persona": "prolisso",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6671
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5688
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.735
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4366
+    },
+    "esperienza": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4407
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4343
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5551
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8419
+    }
+   }
   },
   "p20": {
    "folder": "gemini-3.8-flash",
@@ -160,7 +958,49 @@
    "turn": 29,
    "step": "sl-synthesis",
    "instrument": "QSA",
-   "persona": "inglese"
+   "persona": "inglese",
+   "judge_v3": {
+    "verso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4222
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5839
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7125
+    },
+    "ipotesi": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4637
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.3423
+    },
+    "metacognizione": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.3593
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4992
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7678
+    }
+   }
   },
   "p21": {
    "folder": "gemini-3.8-flash",
@@ -168,7 +1008,49 @@
    "turn": 20,
    "step": "sl-emotions",
    "instrument": "QSA",
-   "persona": "inglese"
+   "persona": "inglese",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4175
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5478
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7765
+    },
+    "ipotesi": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.5228
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.453
+    },
+    "metacognizione": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.5046
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.3385
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7301
+    }
+   }
   },
   "p22": {
    "folder": "gemma4_e4b",
@@ -176,7 +1058,49 @@
    "turn": 14,
    "step": "sl-selfcontrol",
    "instrument": "QSA",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5772
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6189
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7061
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.323
+    },
+    "esperienza": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.282
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7417
+    },
+    "percorso": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.2595
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7945
+    }
+   }
   },
   "p23": {
    "folder": "gemma4_12b-off",
@@ -184,7 +1108,49 @@
    "turn": 23,
    "step": "sl-attribution",
    "instrument": "QSA",
-   "persona": "in-difficolta"
+   "persona": "in-difficolta",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7191
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8225
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6711
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4608
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.7478
+    },
+    "metacognizione": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4001
+    },
+    "percorso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4375
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.779
+    }
+   }
   },
   "p24": {
    "folder": "gemini-3.5-flash-lite",
@@ -192,7 +1158,49 @@
    "turn": 14,
    "step": "sl-selfcontrol",
    "instrument": "QSA",
-   "persona": "brevissimo"
+   "persona": "brevissimo",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6021
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7257
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5942
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4402
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4772
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5406
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6714
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6567
+    }
+   }
   },
   "p25": {
    "folder": "gemma4_e4b-off",
@@ -200,7 +1208,49 @@
    "turn": 20,
    "step": "sl-emotions",
    "instrument": "QSA",
-   "persona": "brevissimo"
+   "persona": "brevissimo",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.429
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6691
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7468
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.5076
+    },
+    "esperienza": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.3041
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6625
+    },
+    "percorso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.3242
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7908
+    }
+   }
   },
   "p26": {
    "folder": "gemma4_12b",
@@ -208,7 +1258,49 @@
    "turn": 20,
    "step": "sl-emotions",
    "instrument": "QSA",
-   "persona": "prolisso"
+   "persona": "prolisso",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.476
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6591
+    },
+    "ipotesi": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4903
+    },
+    "esperienza": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6431
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.638
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.444
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.871
+    }
+   }
   },
   "p27": {
    "folder": "qwen3.8_latest",
@@ -216,7 +1308,49 @@
    "turn": 14,
    "step": "qsar-selfcontrol",
    "instrument": "QSAr",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8007
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6192
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5806
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.5687
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.5005
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5021
+    },
+    "percorso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4092
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7609
+    }
+   }
   },
   "p28": {
    "folder": "qwen3.8_latest",
@@ -224,7 +1358,49 @@
    "turn": 11,
    "step": "ztpi-t3",
    "instrument": "ZTPI",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.3853
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5832
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.717
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4119
+    },
+    "esperienza": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7014
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.3913
+    },
+    "percorso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.3447
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8366
+    }
+   }
   },
   "p29": {
    "folder": "gemma4_e4b",
@@ -232,7 +1408,49 @@
    "turn": 5,
    "step": "cognitive",
    "instrument": "QSA",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "verso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7008
+    },
+    "significato": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7272
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6733
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4277
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.6145
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4443
+    },
+    "percorso": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.3904
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.813
+    }
+   }
   },
   "p30": {
    "folder": "gemini-3.8-flash",
@@ -240,7 +1458,51 @@
    "turn": 8,
    "step": "affective",
    "instrument": "QSA",
-   "persona": "inglese"
+   "persona": "inglese",
+   "judge_v3": {
+    "verso": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.5649
+    },
+    "significato": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.46
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5576
+    },
+    "ipotesi": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.4757
+    },
+    "esperienza": {
+     "label": "non pertinente",
+     "score": null,
+     "p": 0.4854
+    },
+    "metacognizione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4217
+    },
+    "percorso": {
+     "label": "no",
+     "score": 0.0,
+     "p": 0.3807
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7368
+    }
+   }
   }
- }
+ },
+ "judge_v3_model": "d1",
+ "judge_v3_version": "v3.1"
 }

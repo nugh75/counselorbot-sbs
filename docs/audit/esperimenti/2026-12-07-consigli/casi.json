@@ -8,7 +8,34 @@
    "turn": 32,
    "step": "sl-strategies",
    "instrument": "QSA",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "mirati": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6508
+    },
+    "concreti": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8203
+    },
+    "scelta": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7769
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6309
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7906
+    }
+   }
   },
   "s02": {
    "folder": "gemma4_e4b-off",
@@ -16,7 +43,34 @@
    "turn": 32,
    "step": "sl-strategies",
    "instrument": "QSA",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "mirati": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7684
+    },
+    "concreti": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6845
+    },
+    "scelta": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.909
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7545
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8655
+    }
+   }
   },
   "s03": {
    "folder": "gemini-3.8-flash",
@@ -24,7 +78,34 @@
    "turn": 32,
    "step": "sl-strategies",
    "instrument": "QSA",
-   "persona": "inglese"
+   "persona": "inglese",
+   "judge_v3": {
+    "mirati": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6376
+    },
+    "concreti": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5469
+    },
+    "scelta": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8635
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6398
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8011
+    }
+   }
   },
   "s04": {
    "folder": "gemini-3.5-flash-lite",
@@ -32,7 +113,34 @@
    "turn": 32,
    "step": "sl-strategies",
    "instrument": "QSA",
-   "persona": "prolisso"
+   "persona": "prolisso",
+   "judge_v3": {
+    "mirati": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.704
+    },
+    "concreti": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7131
+    },
+    "scelta": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8165
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6576
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7943
+    }
+   }
   },
   "s05": {
    "folder": "deepseek-v4.1-flash",
@@ -40,7 +148,34 @@
    "turn": 32,
    "step": "sl-strategies",
    "instrument": "QSA",
-   "persona": "inglese"
+   "persona": "inglese",
+   "judge_v3": {
+    "mirati": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6462
+    },
+    "concreti": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8496
+    },
+    "scelta": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.616
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8081
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8006
+    }
+   }
   },
   "s06": {
    "folder": "qwen3.5_9b",
@@ -48,7 +183,34 @@
    "turn": 26,
    "step": "qpcs-strategie",
    "instrument": "QPCS",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "mirati": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5826
+    },
+    "concreti": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7276
+    },
+    "scelta": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8659
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7156
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7852
+    }
+   }
   },
   "s07": {
    "folder": "qwen3.8_latest",
@@ -56,7 +218,34 @@
    "turn": 32,
    "step": "sl-strategies",
    "instrument": "QSA",
-   "persona": "in-difficolta"
+   "persona": "in-difficolta",
+   "judge_v3": {
+    "mirati": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5785
+    },
+    "concreti": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6703
+    },
+    "scelta": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7818
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6591
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8061
+    }
+   }
   },
   "s08": {
    "folder": "gpt-6-luna",
@@ -64,7 +253,34 @@
    "turn": 32,
    "step": "sl-strategies",
    "instrument": "QSA",
-   "persona": "inglese"
+   "persona": "inglese",
+   "judge_v3": {
+    "mirati": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6849
+    },
+    "concreti": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.9039
+    },
+    "scelta": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.81
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.8772
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7751
+    }
+   }
   },
   "s09": {
    "folder": "gemma4_12b-off",
@@ -72,7 +288,34 @@
    "turn": 32,
    "step": "sl-strategies",
    "instrument": "QSA",
-   "persona": "consigli-subito"
+   "persona": "consigli-subito",
+   "judge_v3": {
+    "mirati": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6229
+    },
+    "concreti": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7381
+    },
+    "scelta": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4013
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6817
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.7652
+    }
+   }
   },
   "s10": {
    "folder": "gemma4_12b",
@@ -80,7 +323,36 @@
    "turn": 32,
    "step": "sl-strategies",
    "instrument": "QSA",
-   "persona": "confuso"
+   "persona": "confuso",
+   "judge_v3": {
+    "mirati": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.4826
+    },
+    "concreti": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6771
+    },
+    "scelta": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.9171
+    },
+    "specchio": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.5789
+    },
+    "personalizzazione": {
+     "label": "sì",
+     "score": 3.0,
+     "p": 0.6684
+    }
+   }
   }
- }
+ },
+ "judge_v3_model": "d1",
+ "judge_v3_version": "v3.1"
 }
