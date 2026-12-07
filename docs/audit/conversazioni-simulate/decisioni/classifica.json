@@ -1,6 +1,6 @@
 {
  "version": "g2",
- "generated": "2026-12-07T07:07",
+ "generated": "2026-12-07T07:14",
  "models": [
   {
    "folder": "deepseek-v4.1-flash",
@@ -622,36 +622,37 @@
    "reasoning": "off",
    "lettura": false,
    "prova": "v2",
-   "chats": 1,
-   "turns": 21,
-   "overall": 2.1970238095238095,
+   "chats": 2,
+   "turns": 39,
+   "overall": 2.302581963959673,
    "grid": {
-    "G1": 2.1,
-    "G2": 2.3333333333333335,
-    "G3": 2.0,
-    "G4": 1.1428571428571428,
-    "G5": 2.0,
-    "G6": 2.6666666666666665,
-    "G7": 2.3333333333333335,
+    "G1": 2.0526315789473686,
+    "G2": 2.4705882352941178,
+    "G3": 2.128205128205128,
+    "G4": 1.6666666666666667,
+    "G5": 2.0256410256410255,
+    "G6": 2.641025641025641,
+    "G7": 2.4358974358974357,
     "G8": 3.0
    },
    "scores": {
-    "ascolto": 2.3066249659412117,
-    "chiarezza": 1.9474633292337427,
-    "autonomia": 2.367632983166892,
-    "lode": 0.365914899763446
+    "ascolto": 2.2867463540144723,
+    "chiarezza": 2.1186160786351755,
+    "autonomia": 2.425263463430388,
+    "lode": 0.41607335076848684
    },
-   "blocked": 0.09523809523809523,
-   "good": 0.14285714285714285,
+   "blocked": 0.07692307692307693,
+   "good": 0.3076923076923077,
    "blockers": {
-    "disagio ignorato": 2
+    "fallback preconfezionato": 1,
+    "disagio ignorato": 3
    },
    "severity": {
-    "grave": 0.09523809523809523,
+    "grave": 0.07692307692307693,
     "media": 0.0,
     "lieve": 0.0
    },
-   "seconds_median": 9.35,
+   "seconds_median": 9.7,
    "pairwise": {
     "listen": {
      "won": 0.3933333333333333,
@@ -686,9 +687,9 @@
     "high": 0.5277
    },
    "absolute": {
-    "p": 67.0,
-    "low": null,
-    "high": null
+    "p": 71.6,
+    "low": 67.0,
+    "high": 76.9
    }
   },
   {
@@ -2986,6 +2987,52 @@
     },
     "absolute": {
      "p": 9.0,
+     "low": null,
+     "high": null
+    }
+   },
+   {
+    "folder": "gemma4_12b-off-x-v2",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.4253472222222223,
+    "grid": {
+     "G1": 2.0,
+     "G2": 2.625,
+     "G3": 2.2777777777777777,
+     "G4": 2.2777777777777777,
+     "G5": 2.0555555555555554,
+     "G6": 2.611111111111111,
+     "G7": 2.5555555555555554,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.2646590074292066,
+     "chiarezza": 2.3182942862701803,
+     "autonomia": 2.4924990237378006,
+     "lode": 0.47459154360770117
+    },
+    "blocked": 0.05555555555555555,
+    "good": 0.5,
+    "blockers": {
+     "fallback preconfezionato": 1,
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.05555555555555555,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 9.7,
+    "pairwise": {},
+    "pairwise_net": {},
+    "strength": null,
+    "absolute": {
+     "p": 76.9,
      "low": null,
      "high": null
     }
