@@ -1,6 +1,49 @@
 {
- "generated": "2026-12-07T23:38",
+ "generated": "2026-12-07T23:46",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 69.3,
+   "bloccanti": 0.0909,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "punteggio sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 3.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T23:43:28+01:00"
+  },
   {
    "cartella": "gemma4_12b-x-v2",
    "giro": "v2",
