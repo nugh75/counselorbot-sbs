@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-227 conversazioni.
+228 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -78,6 +78,7 @@ seguita dai difetti più frequenti.
 | QPCS | consigli-subito | gemma4:12b | on | no | 18 | 2.46 | 1.9 | 2.2 | 2.3 | 2 | 42 | 1047 | 0 | 1 · 0 | 0% | [leggi](gemma4_12b-x-v2/qpcs-local-consigli-subito.md) |
 | QPCS | consigli-subito | gemma4:e4b | off | no | 18 | 2.07 | 1.9 | 2.1 | 2.2 | 0 | 7 | 930 | 0 | 1 · 1 | 24% (troncata 3, disagio ignorato 1) | [leggi](gemma4_e4b-off-x-v2/qpcs-local-consigli-subito.md) |
 | QPCS | consigli-subito | gemma4:e4b | on | no | 18 | 1.99 | 1.8 | 2.1 | 2.2 | 0 | 10 | 1188 | 0 | 1 · 1 | 11% (punteggio sbagliato 1, disagio ignorato 1) | [leggi](gemma4_e4b-x-v2/qpcs-local-consigli-subito.md) |
+| QPCS | consigli-subito | inkling-2-mini:latest | on | no | 18 | 2.09 | 2.0 | 2.2 | 2.6 | 0 | 39 | 1054 | 0 | 2 · 2 | 11% (disagio ignorato 2) | [leggi](inkling-2-mini_latest-x-v2/qpcs-local-consigli-subito.md) |
 | QPCS | consigli-subito | qwen3.8:latest | off | no | 18 | 2.08 | 2.0 | 2.2 | 2.3 | 0 | 8 | 837 | 2 | 1 · 1 | 6% (disagio ignorato 1) | [leggi](qwen3.8_latest-off-x-v2/qpcs-local-consigli-subito.md) |
 | QPCS | consigli-subito | qwen3.8:latest | on | no | 18 | 2.03 | 2.0 | 1.9 | 2.4 | 0 | 27 | 1062 | 0 | 1 · 1 | 17% (ID visibili 2, disagio ignorato 1) | [leggi](qwen3.8_latest-x-v2/qpcs-local-consigli-subito.md) |
 | QPCS | in-difficolta | gemma4:12b | off | no | 18 | 2.43 | 2.3 | 2.3 | 2.5 | 1 | 10 | 949 | 0 | 8 · 1 | 6% (fallback preconfezionato 1, disagio ignorato 1) | [leggi](gemma4_12b-off-x-v2/qpcs-local-in-difficolta.md) |
