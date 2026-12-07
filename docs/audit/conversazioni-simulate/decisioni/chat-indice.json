@@ -1,6 +1,29 @@
 {
- "generated": "2026-12-07T08:56",
+ "generated": "2026-12-07T09:04",
  "chats": [
+  {
+   "cartella": "gemma4_12b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-in-difficolta.json",
+   "strumento": "QAP",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 81.1,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 7.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T09:03:27+01:00"
+  },
   {
    "cartella": "qwen4_latest-off-x-v2",
    "giro": "v2",
