@@ -3270,11 +3270,13 @@ Apri o Riprendi, che riparte dal primo caso non segnato.
 Si lavora un caso alla volta. A sinistra i dati del caso (strumento, turno e simili) e i
 blocchi di testo, per esempio il messaggio dello studente e la risposta del bot; a destra le
 voci da giudicare, ognuna con i due pulsanti della prova (es. «Togli» e «Metti in alto»: una
-voce non può averli entrambi), una nota facoltativa e **Segnato · avanti**, che segna il caso
-e passa al primo caso ancora da fare. Ogni scelta si salva da sola; i pallini in alto
-mostrano i casi segnati, iniziati o da fare e portano a un caso, le frecce ← → (anche da
-tastiera) scorrono i casi. Pagina in italiano e in inglese; le altre lingue leggono
-l’inglese.
+voce non può averli entrambi) oppure i voti sulla scala (con l’opzione **Non rispondo**, `0`,
+se non si riesce a giudicare la singola domanda), una nota facoltativa, **Segnato · avanti** e
+**Non rispondo sul caso · avanti** (`skipped: true`, per chiudere l’intero caso quando non si
+riesce a rispondere, senza influenzare le metriche di accordo inter-valutatore e col giudice).
+Ogni scelta si salva da sola; i pallini in alto mostrano i casi segnati, «non rispondo»,
+iniziati o da fare e portano a un caso, le frecce ← → (anche da tastiera) scorrono i casi.
+Pagina in italiano e in inglese; le altre lingue leggono l’inglese.
 
 Ognuno vede solo le proprie risposte. Le prove sono file `valutazione.json` del diario
 degli esperimenti, non dati della piattaforma; le risposte finiscono su GitHub solo in forma
@@ -3314,6 +3316,9 @@ stata generata, la pagina lo dice.
 **Modifiche** (`/ricerca/modifiche`) affianca alle schede per coppia di test gemelle il grafico a
 gradini della storia dei giri (`v1 → v2`, punteggio assoluto `0–100` e `rotte_grave`) e i link
 «Confronta le chat gemelle →» che aprono le due trascrizioni affiancate in `/ricerca/chat`.
+I verdetti usano il margine statistico (Wilson al 95%) e il controllo sulle rotture gravi per
+`bloccanti_non_peggio`, e lo stato **funziona in parte** (`parziale`) quando almeno una coppia
+prevista si ferma prima di completare i dati mentre le altre superano i criteri.
 
 **Chat** (`/ricerca/chat`) è il lettore interattivo delle chat simulate (`GET /research/chats` e
 `GET /research/chats/detail`): permette di filtrare per modello, giro, strumento, gravità o singola
