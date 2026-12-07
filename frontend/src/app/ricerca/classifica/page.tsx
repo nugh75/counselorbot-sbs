@@ -312,7 +312,7 @@ function ModelSettingMatrix({ rows, giro, text }: { rows: LeaderboardRow[]; giro
                             {typeof delta === 'number' && (
                                 <span className="rounded-control px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-ink"
                                     style={{ background: valueColor(delta, DELTA_DOMAIN) }}>
-                                    {delta > 0 ? `+${delta.toFixed(1)}` : delta.toFixed(1)} vs v1
+                                    {text('leaderboard.delta.vsV1', { delta: delta > 0 ? `+${delta.toFixed(1)}` : delta.toFixed(1) })}
                                 </span>
                             )}
                         </div>

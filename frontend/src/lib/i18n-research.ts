@@ -500,6 +500,15 @@ const texts = {
     'evaluations.calibration.judgeCol': ['Giudice', 'Judge'],
     'evaluations.calibration.jump': ['Vai al caso', 'Jump to case'],
     'evaluations.calibration.openChat': ['Apri in Chat →', 'Open in Chat →'],
+    'leaderboard.delta.vsV1': ['{delta} vs v1', '{delta} vs v1'],
+    'chats.filter.giroV2': ['Giro v2', 'Round v2'],
+    'chats.filter.giroV1': ['Giro v1', 'Round v1'],
+    'chats.filter.giroTwins': ['Prove gemelle', 'Twin experiments'],
+    'chats.turnSeconds': ['{s} s', '{s} s'],
+    'chats.turnTtft': ['TTFT {s} s', 'TTFT {s} s'],
+    'chats.turnGrid': ['Griglia: {items}', 'Grid: {items}'],
+    'chats.turnV3Code': ['Controlli v3: {items}', 'v3 checks: {items}'],
+    'chats.turnModel': ['Modello: {provider}/{model} · tentativi: {attempts}', 'Model: {provider}/{model} · attempts: {attempts}'],
 } as const satisfies Record<string, Localized>;
 
 export type ResearchTextKey = keyof typeof texts;

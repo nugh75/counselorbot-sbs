@@ -209,9 +209,9 @@ function ResearchChats() {
                                 <Field label={text('chats.filter.giro')}>
                                     <Select value={giro} onChange={(e) => updateParams({ giro: e.target.value, file: null, turn: null })}>
                                         <option value="all">{text('chats.filter.giroAll')}</option>
-                                        <option value="v2">Giro v2</option>
-                                        <option value="v1">Giro v1</option>
-                                        <option value="twins">Prove gemelle</option>
+                                        <option value="v2">{text('chats.filter.giroV2')}</option>
+                                        <option value="v1">{text('chats.filter.giroV1')}</option>
+                                        <option value="twins">{text('chats.filter.giroTwins')}</option>
                                     </Select>
                                 </Field>
                                 <Field label={text('chats.filter.variant')}>
@@ -435,9 +435,9 @@ function TurnBubble({ turn, highlighted = false, lang, text }: { turn: ChatTurn;
                     {isBot ? text('chats.turnBot', { n: turn.i + 1 }) : text('chats.turnStudent')}
                 </strong>
                 {turn.step && <span className="rounded-control bg-surface-sunken px-1.5 py-0.5 text-ink-muted">{turn.step}</span>}
-                {typeof turn.seconds === 'number' && <span className="tabular-nums text-ink-muted">{turn.seconds.toFixed(1)} s</span>}
+                {typeof turn.seconds === 'number' && <span className="tabular-nums text-ink-muted">{text('chats.turnSeconds', { s: turn.seconds.toFixed(1) })}</span>}
                 {typeof turn.first_token_seconds === 'number' && (
-                    <span className="tabular-nums text-ink-muted">TTFT {turn.first_token_seconds.toFixed(2)} s</span>
+                    <span className="tabular-nums text-ink-muted">{text('chats.turnTtft', { s: turn.first_token_seconds.toFixed(2) })}</span>
                 )}
                 {(turn.signals?.length ?? 0) > 0 && (
                     <span className="rounded-control bg-brand-soft px-1.5 py-0.5 font-semibold text-link">
@@ -465,13 +465,13 @@ function TurnBubble({ turn, highlighted = false, lang, text }: { turn: ChatTurn;
                     <summary className="cursor-pointer font-semibold text-ink-body">{text('chats.turnDetails')}</summary>
                     <div className="mt-1.5 space-y-1">
                         {turn.grid && Object.keys(turn.grid).length > 0 && (
-                            <p className="tabular-nums">Grid: {Object.entries(turn.grid).map(([k, v]) => `${k}=${v}`).join(' · ')}</p>
+                            <p className="tabular-nums">{text('chats.turnGrid', { items: Object.entries(turn.grid).map(([k, v]) => `${k}=${v}`).join(' · ') })}</p>
                         )}
                         {turn.v3_code && Object.keys(turn.v3_code).length > 0 && (
-                            <p className="tabular-nums">v3 code: {Object.entries(turn.v3_code).map(([k, v]) => `${k}=${v}`).join(' · ')}</p>
+                            <p className="tabular-nums">{text('chats.turnV3Code', { items: Object.entries(turn.v3_code).map(([k, v]) => `${k}=${v}`).join(' · ') })}</p>
                         )}
                         {turn.log && (
-                            <p>Model: {turn.log.provider}/{turn.log.model} · attempts: {turn.log.attempts?.length ?? 0}</p>
+                            <p>{text('chats.turnModel', { provider: turn.log.provider ?? '', model: turn.log.model ?? '', attempts: turn.log.attempts?.length ?? 0 })}</p>
                         )}
                     </div>
                 </details>
