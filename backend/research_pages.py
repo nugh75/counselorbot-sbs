@@ -16,7 +16,7 @@ from fastapi import Depends, HTTPException, Request, status
 from . import auth
 
 # Sezioni del menu «Ricerca», nell'ordine in cui il frontend le mostra.
-RESEARCH_SECTIONS = ("evaluations", "leaderboard", "experiments", "docs")
+RESEARCH_SECTIONS = ("home", "leaderboard", "experiments", "chats", "evaluations", "docs")
 
 _TRUE = {"1", "true", "yes", "on"}
 _REPO_ROOT = Path(__file__).resolve().parent.parent

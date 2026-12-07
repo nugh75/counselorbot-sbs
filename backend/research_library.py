@@ -21,9 +21,16 @@ logger = logging.getLogger(__name__)
 
 LEADERBOARD_FILE = "conversazioni-simulate/decisioni/classifica-righe.json"
 EXPERIMENTS_FILE = "esperimenti/modifiche.json"
+CHAT_INDEX_FILE = "conversazioni-simulate/decisioni/chat-indice.json"
 DOC_SUFFIXES = (".md", ".json")
 DOC_MAX_BYTES = 2_000_000
 _CHANNELS = ("api", "local")
+_INVERTED_FACTORS = {
+    "QSA": {"C3", "C6", "A1", "A4", "A5", "A7"},
+    "QSAR": {"C4r", "A1r"},
+    "QPCC": {"A1", "A2", "A3"},
+    "ZTPI": {"T1", "T4"},
+}
 
 # Sezioni dell'indice, nell'ordine della pagina. Un file va nella prima sezione
 # il cui prefisso combacia; quelli senza sezione finiscono nei resoconti.
@@ -47,11 +54,17 @@ def _root() -> Path:
 
 # --- Classifica -------------------------------------------------------------
 
+def _safe_folder(value: Any) -> str | None:
+    if not isinstance(value, str) or not value or "/" in value or "\\" in value or "\x00" in value or value.startswith("."):
+        return None
+    return value
+
+
 def _variant_folder(row: dict) -> str | None:
     """Cartella della variante, con la convenzione delle chat simulate:
     `<modello>[-off][-lettura]`."""
-    model = row.get("modello")
-    if not isinstance(model, str) or not model or "/" in model or model.startswith("."):
+    model = _safe_folder(row.get("modello"))
+    if model is None:
         return None
     folder = model
     if row.get("ragionamento") == "off":
@@ -65,26 +78,32 @@ def _row_channel(root: Path, row: dict) -> str | None:
     explicit = row.get("canale")
     if explicit in _CHANNELS:
         return explicit
-    folder = _variant_folder(row)
-    if folder is None:
+    candidates = []
+    for candidate in (_safe_folder(row.get("cartella")), _variant_folder(row)):
+        if candidate and candidate not in candidates:
+            candidates.append(candidate)
+    if not candidates:
         return None
     seen: set[str] = set()
-    for base in ("conversazioni-simulate/modelli", "conversazioni-simulate/chat"):
-        directory = root / base / folder
-        if not directory.is_dir():
-            continue
-        for path in directory.iterdir():
-            parts = path.stem.split("-")
-            if len(parts) >= 3 and parts[1] in _CHANNELS:
-                seen.add(parts[1])
+    for folder in candidates:
+        for base in ("conversazioni-simulate/modelli", "conversazioni-simulate/chat"):
+            directory = root / base / folder
+            if not directory.is_dir():
+                continue
+            for path in directory.iterdir():
+                parts = path.stem.split("-")
+                if len(parts) >= 3 and parts[1] in _CHANNELS:
+                    seen.add(parts[1])
+        if seen:
+            break
     # Una variante con trascrizioni di entrambi i canali resta senza canale.
     return seen.pop() if len(seen) == 1 else None
 
 
 def leaderboard() -> dict:
-    """`{available, rows, instruments, meta, giri}`; `instruments` ripete le righe per strumento (confronti solo tra
-    risposte allo stesso strumento); `giri` descrive i giri di prova con il loro avanzamento; `available: false`
-    se il file manca o non è valido."""
+    """`{available, rows, instruments, meta, giri, v3_stato}`; `instruments` ripete le righe per strumento
+    (confronti solo tra risposte allo stesso strumento); `giri` descrive i giri di prova con il loro
+    avanzamento; `available: false` se il file manca o non è valido."""
     root = _root()
     path = root / LEADERBOARD_FILE
     empty = {"available": False, "rows": [], "instruments": {}, "meta": [], "giri": []}
@@ -108,7 +127,15 @@ def leaderboard() -> dict:
     } if isinstance(by_instrument, dict) else {}
     giri = data.get("giri")
     giri = [item for item in giri if isinstance(item, dict) and item.get("id")] if isinstance(giri, list) else []
-    return {"available": True, "rows": clean(rows), "instruments": instruments, "meta": meta, "giri": giri}
+    v3_stato = data.get("v3_stato") if isinstance(data.get("v3_stato"), dict) else None
+    return {
+        "available": True,
+        "rows": clean(rows),
+        "instruments": instruments,
+        "meta": meta,
+        "giri": giri,
+        **({"v3_stato": v3_stato} if v3_stato is not None else {}),
+    }
 
 
 # --- Documentazione ---------------------------------------------------------
@@ -234,6 +261,8 @@ def experiments() -> dict:
         return empty
     meta = data.get("meta")
     meta = [item for item in meta if isinstance(item, dict)] if isinstance(meta, list) else []
+    storia_giri = [item for item in (data.get("storia_giri") or []) if isinstance(item, dict)]
+    discarded = [item for item in (data.get("scartati") or []) if isinstance(item, dict)]
     return {
         "available": True,
         "changes": [item for item in changes if isinstance(item, dict)],
@@ -243,5 +272,139 @@ def experiments() -> dict:
         "updated": data.get("aggiornato"),
         "minutes_per_block": data.get("minuti_per_blocco"),
         "queued_blocks": data.get("blocchi_in_coda"),
+        "running_block": data.get("blocco_in_corso") if isinstance(data.get("blocco_in_corso"), dict) else None,
+        "last_block": data.get("ultimo_blocco") if isinstance(data.get("ultimo_blocco"), dict) else None,
+        "discarded": discarded,
+        "storia_giri": storia_giri,
         "meta": meta,
+    }
+
+
+# --- Esploratore chat -------------------------------------------------------
+
+def _safe_segment(value: Any, *, suffix: str = "") -> str:
+    if not isinstance(value, str) or not value or "/" in value or "\\" in value or "\x00" in value or value in (".", "..") or value.startswith("."):
+        raise DocumentNotFound(str(value))
+    if suffix and not value.endswith(suffix):
+        raise DocumentNotFound(value)
+    return value
+
+
+def chats_index() -> dict:
+    """Indice delle chat simulate (`conversazioni-simulate/decisioni/chat-indice.json`)."""
+    path = _root() / CHAT_INDEX_FILE
+    empty = {"available": False, "chats": []}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return empty
+    except (OSError, ValueError) as exc:
+        logger.warning("Indice chat non leggibile (%s): %s", path, exc)
+        return empty
+    chats = data.get("chats") if isinstance(data, dict) else None
+    if not isinstance(chats, list):
+        return empty
+    return {
+        "available": True,
+        "generated": data.get("generated"),
+        "chats": [item for item in chats if isinstance(item, dict)],
+    }
+
+
+def _match_log(logs: list[dict], idx: int, step: str | None) -> tuple[dict | None, int]:
+    for pos in range(idx, len(logs)):
+        phase = logs[pos].get("phase")
+        if not step or not phase or phase == step:
+            return logs[pos], pos + 1
+    return None, idx
+
+
+def chat_detail(folder: str, file: str) -> dict[str, Any]:
+    """Dettaglio completo di una chat simulata con etichette del giudice e log per turno."""
+    safe_folder = _safe_folder(_safe_segment(folder))
+    if safe_folder is None:
+        raise DocumentNotFound(folder)
+    safe_file = _safe_segment(file, suffix=".json")
+    root = _root()
+    raw_path = root / "conversazioni-simulate" / "modelli" / safe_folder / safe_file
+    if not _inside(root, raw_path) or not raw_path.resolve().is_file() or raw_path.stat().st_size > DOC_MAX_BYTES:
+        raise DocumentNotFound(f"{folder}/{file}")
+    conv = json.loads(raw_path.resolve().read_text(encoding="utf-8", errors="replace"))
+    dec_path = root / "conversazioni-simulate" / "decisioni" / safe_folder / safe_file
+    dec_turns_by_i: dict[int, dict] = {}
+    if _inside(root, dec_path) and dec_path.resolve().is_file() and dec_path.stat().st_size <= DOC_MAX_BYTES:
+        try:
+            dec = json.loads(dec_path.resolve().read_text(encoding="utf-8", errors="replace"))
+            for item in dec.get("turns") or []:
+                if isinstance(item, dict) and isinstance(item.get("i"), int):
+                    dec_turns_by_i[item["i"]] = item
+        except (OSError, ValueError):
+            pass
+
+    logs = conv.get("logs") or []
+    log_idx = 0
+    merged = []
+    for i, turn in enumerate(conv.get("transcript") or []):
+        if not isinstance(turn, dict):
+            continue
+        dt = dec_turns_by_i.get(i, {})
+        entry: dict[str, Any] = {
+            "i": i,
+            "role": turn.get("role"),
+            "step": turn.get("step"),
+            "kind": turn.get("kind"),
+            "content": turn.get("content") or "",
+        }
+        if turn.get("role") == "assistant":
+            matched_log = None
+            if not turn.get("error") and logs:
+                matched_log, log_idx = _match_log(logs, log_idx, turn.get("step"))
+            entry.update({
+                "seconds": turn.get("seconds"),
+                "first_token_seconds": turn.get("first_token_seconds"),
+                "error": turn.get("error"),
+                "signals": turn.get("signals"),
+                "step_closed_by_signal": turn.get("step_closed_by_signal"),
+                "checks": turn.get("checks"),
+                "blockers": dt.get("blockers") or [],
+                "worst_severity": dt.get("worst_severity"),
+                "grid": dt.get("grid") or {},
+                "step_kind": dt.get("step_kind"),
+                "v3_code": dt.get("v3_code"),
+                "log": {
+                    "provider": matched_log.get("provider"),
+                    "model": matched_log.get("model"),
+                    "cost_usd": matched_log.get("cost_usd"),
+                    "attempts": matched_log.get("attempts"),
+                    "certified_strategy_ids": matched_log.get("certified_strategy_ids"),
+                    "recommended_strategy_ids": matched_log.get("recommended_strategy_ids"),
+                } if matched_log else None,
+            })
+        else:
+            entry.update({
+                "reading": dt.get("reading"),
+                "route": dt.get("route"),
+                "clarify": dt.get("clarify"),
+            })
+        merged.append(entry)
+
+    inst = (conv.get("instrument") or "").upper()
+    scores_all = conv.get("scores") if isinstance(conv.get("scores"), dict) else None
+    inst_scores = scores_all.get(conv.get("instrument") or "") if scores_all else None
+    return {
+        "folder": safe_folder,
+        "file": safe_file,
+        "instrument": conv.get("instrument"),
+        "persona": conv.get("persona"),
+        "language": conv.get("language"),
+        "channel": conv.get("channel"),
+        "reasoning": conv.get("reasoning", "on"),
+        "profile": conv.get("profile", "default"),
+        "scores": inst_scores,
+        "inverted_factors": sorted(_INVERTED_FACTORS.get(inst, set())),
+        "student_model": conv.get("student_model"),
+        "expected": conv.get("expected"),
+        "finished": conv.get("finished"),
+        "cost_usd": conv.get("cost_usd"),
+        "turns": merged,
     }

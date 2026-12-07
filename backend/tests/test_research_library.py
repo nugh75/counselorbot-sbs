@@ -58,7 +58,7 @@ def api(tmp_path, monkeypatch):
         yield client, identity, root, tmp_path, monkeypatch
 
 
-ROUTES = ["/research/leaderboard", "/research/experiments", "/research/docs", "/research/docs/file?path=esperimenti/README.md"]
+ROUTES = ["/research/leaderboard", "/research/experiments", "/research/chats", "/research/chats/detail?folder=deepseek&file=qsa-api-brevissimo.json", "/research/docs", "/research/docs/file?path=esperimenti/README.md"]
 
 
 @pytest.mark.parametrize("url", ROUTES)
@@ -178,3 +178,45 @@ def test_experiments_are_served_and_a_missing_file_is_reported(api):
     assert body["available"] is True and body["judge"] == "d1" and body["version"] == "v7"
     assert (body["updated"], body["minutes_per_block"], body["queued_blocks"]) == ("2026-12-06T21:03+01:00", 20, 330)
     assert body["changes"] == [{"id": "a", "coppie": []}]
+
+
+def test_chats_index_detail_and_round_channel(api):
+    client, _identity, root, tmp_path, _ = api
+    assert client.get("/research/chats").json() == {"available": False, "chats": []}
+    write(root, library.CHAT_INDEX_FILE, json.dumps({
+        "generated": "2026-12-07T08:00",
+        "chats": [{"cartella": "gemma4_12b-off-x-v2", "file": "qsa-local-confuso.json", "giro": "v2"}, "bad"],
+    }))
+    chats_body = client.get("/research/chats").json()
+    assert chats_body["available"] is True and len(chats_body["chats"]) == 1
+    write(root, "conversazioni-simulate/modelli/gemma4_12b-off-x-v2/qsa-local-confuso.json", json.dumps({
+        "instrument": "QSA", "persona": "confuso", "language": "it", "channel": "local", "reasoning": "off",
+        "profile": "invertiti_bassi", "scores": {"QSA": {"A1": 2}},
+        "transcript": [
+            {"role": "assistant", "step": "intro", "kind": "opening", "content": "Ciao", "seconds": 3.5, "first_token_seconds": 0.7},
+            {"role": "user", "step": "intro", "content": "ok"},
+        ],
+        "logs": [{"provider": "ollama", "model": "gemma4:12b", "phase": "intro", "cost_usd": None, "attempts": []}],
+    }))
+    write(root, "conversazioni-simulate/decisioni/gemma4_12b-off-x-v2/qsa-local-confuso.json", json.dumps({
+        "turns": [{"i": 0, "role": "assistant", "blockers": ["ID visibili"], "worst_severity": "lieve", "grid": {"G3": 3}},
+                  {"i": 1, "role": "user", "reading": {"distress": 0.1}}],
+    }))
+    # Folder-level channel lookup finds -x-v2 even if non-x folder does not exist.
+    write(root, library.LEADERBOARD_FILE, json.dumps({
+        "rows": [{"variante": "gemma4_12b · v2", "modello": "gemma4_12b", "cartella": "gemma4_12b-off-x-v2", "ragionamento": "off", "lettura": "no"}],
+        "v3_stato": {"tarata": False, "pesi": {"A": 2, "B": 2}},
+    }))
+    lb = client.get("/research/leaderboard").json()
+    assert lb["rows"][0]["canale"] == "local" and lb["v3_stato"] == {"tarata": False, "pesi": {"A": 2, "B": 2}}
+
+    detail = client.get("/research/chats/detail", params={"folder": "gemma4_12b-off-x-v2", "file": "qsa-local-confuso.json"}).json()
+    assert detail["profile"] == "invertiti_bassi" and detail["scores"] == {"A1": 2}
+    assert "A1" in detail["inverted_factors"]
+    assert detail["turns"][0]["blockers"] == ["ID visibili"] and detail["turns"][0]["first_token_seconds"] == 0.7
+    assert detail["turns"][1]["reading"] == {"distress": 0.1}
+
+    # Path traversal blocked.
+    write(tmp_path, "secret.json", "{}")
+    assert client.get("/research/chats/detail", params={"folder": "../..", "file": "secret.json"}).status_code == 404
+    assert client.get("/research/chats/detail", params={"folder": "gemma4_12b-off-x-v2", "file": "missing.json"}).status_code == 404

@@ -63,6 +63,12 @@ def save_evaluation_answer(
     return {"case_id": row.case_id, "payload": row.payload, "updated_at": row.updated_at.isoformat()}
 
 
+@router.get("/evaluations/{task_id}/calibration")
+def get_evaluation_calibration(task_id: str, identity: dict = Depends(require_research_pages), db: Session = Depends(get_db)):
+    """Accordo anonimo umani <-> giudice, sbloccato solo dopo aver completato la prova."""
+    return evaluations.calibration_summary(db, _task_or_404(task_id), identity["username"])
+
+
 @router.get("/leaderboard")
 def get_leaderboard():
     """Classifica dei modelli (#1141); `available: false` se il file manca."""
@@ -73,6 +79,21 @@ def get_leaderboard():
 def get_experiments():
     """Prima e dopo di ogni modifica al counselor; `available: false` se il file manca."""
     return library.experiments()
+
+
+@router.get("/chats")
+def get_chats():
+    """Indice filtrabile delle chat simulate."""
+    return library.chats_index()
+
+
+@router.get("/chats/detail")
+def get_chat_detail(folder: str, file: str):
+    """Dettaglio di una chat simulata con etichette e log per turno."""
+    try:
+        return library.chat_detail(folder, file)
+    except library.DocumentNotFound as exc:
+        raise HTTPException(status_code=404, detail="Chat non trovata") from exc
 
 
 @router.get("/docs")

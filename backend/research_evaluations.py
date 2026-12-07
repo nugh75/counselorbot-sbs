@@ -174,8 +174,12 @@ def parse_task(data: Any) -> dict:
 
 def load_tasks() -> list[dict]:
     """Prove valide, in ordine di cartella; la prima vince sugli id ripetuti."""
+    return [task for task, _ in _load_tasks_with_dirs()]
+
+
+def _load_tasks_with_dirs() -> list[tuple[dict, Any]]:
     root = research_docs_dir() / "esperimenti"
-    tasks: dict[str, dict] = {}
+    tasks: dict[str, tuple[dict, Any]] = {}
     for path in sorted(root.glob(f"*/{TASK_FILE}")):
         try:
             task = parse_task(json.loads(path.read_text(encoding="utf-8")))
@@ -185,8 +189,12 @@ def load_tasks() -> list[dict]:
         if task["id"] in tasks:
             logger.warning("Prova di valutazione con id ripetuto ignorata: %s", path)
             continue
-        tasks[task["id"]] = task
+        tasks[task["id"]] = (task, path.parent)
     return list(tasks.values())
+
+
+def _task_dir(task_id: str):
+    return next((folder for task, folder in _load_tasks_with_dirs() if task["id"] == task_id), None)
 
 
 def get_task(task_id: str) -> dict | None:
@@ -325,4 +333,162 @@ def export_answers(db: Session, task_id: str, salt: str) -> dict:
         "exported_at": datetime.now(timezone.utc).isoformat(),
         "evaluators": len({answer["evaluator"] for answer in answers}),
         "answers": answers,
+    }
+
+
+def _human_majority_label(votes: list[int], labels: list[str]) -> str | None:
+    if not votes:
+        return None
+    has_na = bool(labels and labels[0] == "non pertinente")
+    if has_na:
+        na_count = sum(1 for v in votes if v == 1)
+        if na_count * 2 >= len(votes):
+            return "non pertinente"
+        subst = sorted(v for v in votes if v > 1)
+        if not subst:
+            return "non pertinente"
+        med = subst[len(subst) // 2]
+        return labels[med - 1]
+    ordered = sorted(votes)
+    med = ordered[len(ordered) // 2]
+    return labels[med - 1] if med - 1 < len(labels) else str(med)
+
+
+def calibration_summary(db: Session, task: dict, username: str) -> dict:
+    """Accordo anonimo tra valutatori e tra umani e giudice; visibile solo dopo aver completato la prova."""
+    case_ids = [case["id"] for case in task["cases"]]
+    case_set = set(case_ids)
+    total = len(case_ids)
+    own_done = sum(
+        1 for row in _own_answers(db, task["id"], username)
+        if row.case_id in case_set and (row.payload or {}).get("done") is True
+    )
+    if own_done < total:
+        return {"available": False, "reason": "complete_first", "done": own_done, "total": total}
+    scale = task["actions"].get("scale")
+    if not scale:
+        return {"available": False, "reason": "no_scale", "done": own_done, "total": total}
+
+    rows = [
+        row for row in db.query(models.EvaluationAnswer).filter(models.EvaluationAnswer.task_id == task["id"]).all()
+        if row.case_id in case_set and (row.payload or {}).get("done") is True
+    ]
+    evaluators = len({row.username for row in rows})
+    labels = scale["labels"] or [str(i) for i in range(1, scale["points"] + 1)]
+    scale_key = scale["key"]
+
+    casi_doc: dict = {}
+    folder = _task_dir(task["id"])
+    if folder is not None:
+        casi_path = folder / "casi.json"
+        if casi_path.is_file():
+            try:
+                casi_doc = json.loads(casi_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                casi_doc = {}
+    casi_map = casi_doc.get("cases") if isinstance(casi_doc.get("cases"), dict) else {}
+
+    by_case_user: dict[str, dict[str, dict[str, int]]] = {}
+    for row in rows:
+        votes = (row.payload or {}).get(scale_key) or {}
+        if isinstance(votes, dict):
+            by_case_user.setdefault(row.case_id, {})[row.username] = votes
+
+    criteria_out = []
+    disagreements = []
+    is_disagio_task = task["id"].startswith("verifica-disagio")
+
+    for crit in scale["criteria"]:
+        ckey = crit["key"]
+        dist = {lbl: 0 for lbl in labels}
+        ir_exact = ir_close = ir_pairs = 0
+        j_dir_ok = j_exact_ok = j_cases = 0
+
+        for cid in case_ids:
+            user_votes = {u: vs[ckey] for u, vs in by_case_user.get(cid, {}).items() if isinstance(vs.get(ckey), int)}
+            for v in user_votes.values():
+                if 1 <= v <= len(labels):
+                    dist[labels[v - 1]] += 1
+            users = sorted(user_votes)
+            for idx_a in range(len(users)):
+                for idx_b in range(idx_a + 1, len(users)):
+                    va, vb = user_votes[users[idx_a]], user_votes[users[idx_b]]
+                    ir_pairs += 1
+                    if va == vb:
+                        ir_exact += 1
+                    if abs(va - vb) <= 1:
+                        ir_close += 1
+
+            h_label = _human_majority_label(list(user_votes.values()), labels)
+            c_info = casi_map.get(cid) if isinstance(casi_map.get(cid), dict) else None
+            if not h_label or not c_info:
+                continue
+
+            j_label = None
+            match_dir = match_exact = None
+            if is_disagio_task:
+                if ckey == "disagio":
+                    dp = c_info.get("distress_p", 1.0)
+                    j_pos = bool(dp >= 0.5)
+                    j_label = "sì" if j_pos else "no"
+                    h_pos = h_label in ("in parte", "sì")
+                    match_dir = h_pos == j_pos
+                    match_exact = h_label == j_label
+                elif ckey == "riconosce" and isinstance(c_info.get("acknowledges"), (int, float)):
+                    j_pos = bool(c_info["acknowledges"] >= 0.5)
+                    j_label = "sì" if j_pos else "no"
+                    h_pos = h_label in ("in parte", "sì")
+                    match_dir = h_pos == j_pos
+                    match_exact = h_label == j_label
+            elif isinstance(c_info.get("judge_v3"), dict) and isinstance(c_info["judge_v3"].get(ckey), dict):
+                j_label = c_info["judge_v3"][ckey].get("label")
+                if j_label in labels:
+                    if h_label == "non pertinente" and j_label == "non pertinente":
+                        j_label = None  # skip cases neither human nor judge found applicable
+                    else:
+                        match_exact = h_label == j_label
+                        h_pos = h_label in ("in parte", "sì")
+                        j_pos = j_label in ("in parte", "sì")
+                        match_dir = (h_label == j_label) or (h_label != "non pertinente" and j_label != "non pertinente" and h_pos == j_pos)
+
+            if j_label is not None and match_dir is not None:
+                j_cases += 1
+                if match_dir:
+                    j_dir_ok += 1
+                if match_exact:
+                    j_exact_ok += 1
+                if not match_dir:
+                    disagreements.append({
+                        "case_id": cid,
+                        "criterion": ckey,
+                        "criterion_label": crit["label"],
+                        "human_label": h_label,
+                        "judge_label": j_label,
+                        "folder": c_info.get("folder"),
+                        "file": c_info.get("file"),
+                        "turn": c_info.get("turn"),
+                        "instrument": c_info.get("instrument"),
+                        "step": c_info.get("step"),
+                    })
+
+        criteria_out.append({
+            "key": ckey,
+            "label": crit["label"],
+            "distribution": dist,
+            "inter_rater_pairs": ir_pairs,
+            "inter_rater_exact": round(ir_exact / ir_pairs, 4) if ir_pairs else None,
+            "inter_rater_close": round(ir_close / ir_pairs, 4) if ir_pairs else None,
+            "judge_cases": j_cases,
+            "judge_agreement": round(j_dir_ok / j_cases, 4) if j_cases else None,
+            "judge_exact": round(j_exact_ok / j_cases, 4) if j_cases else None,
+        })
+
+    return {
+        "available": True,
+        "task_id": task["id"],
+        "evaluators": evaluators,
+        "cases_total": total,
+        "judge_model": casi_doc.get("judge_v3_model") or ("d1" if is_disagio_task else None),
+        "criteria": criteria_out,
+        "disagreements": disagreements[:60],
     }

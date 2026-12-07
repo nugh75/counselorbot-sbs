@@ -101,7 +101,7 @@ def test_teachers_researchers_and_admins_see_the_sections(api, user):
     as_user(identity, user)
     response = client.get("/research")
     assert response.status_code == 200
-    assert response.json() == {"sections": ["evaluations", "leaderboard", "experiments", "docs"], "only": False}
+    assert response.json() == {"sections": ["home", "leaderboard", "experiments", "chats", "evaluations", "docs"], "only": False}
 
 
 def test_research_only_instance_says_so(api):
@@ -259,3 +259,54 @@ def test_parse_task_checks_the_scale():
             evaluations.parse_task({**RATING, "actions": {"scale": broken}})
     with pytest.raises(evaluations.InvalidTask):  # items still required when a task picks among them
         evaluations.parse_task({**RATING, "actions": {"multi": {"key": "drop", "label": "Togli"}}})
+
+
+def test_calibration_summary_is_blind_until_done_and_computes_agreement(api):
+    client, _db, identity, root, _mp = api
+    task = {
+        "id": "qualita-pedagogica-test",
+        "title": "Qualità",
+        "cases": [
+            {"id": "p01", "meta": {}, "blocks": [{"label": "Risposta", "text": "Ok", "markdown": True}]},
+            {"id": "p02", "meta": {}, "blocks": [{"label": "Risposta", "text": "No", "markdown": True}]},
+        ],
+        "actions": {"scale": {
+            "key": "voti", "points": 4, "labels": ["non pertinente", "no", "in parte", "sì"],
+            "criteria": [{"key": "specchio", "label": "Specchio"}, {"key": "ipotesi", "label": "Ipotesi"}],
+        }},
+        "note": True,
+    }
+    write_task(root, "2026-12-07-cal", task)
+    (root / "esperimenti" / "2026-12-07-cal" / "casi.json").write_text(json.dumps({
+        "judge_v3_model": "d1",
+        "cases": {
+            "p01": {"folder": "m1", "file": "qsa.json", "turn": 2, "instrument": "QSA", "step": "sl-emotions",
+                    "judge_v3": {"specchio": {"label": "sì"}, "ipotesi": {"label": "no"}}},
+            "p02": {"folder": "m1", "file": "qsa.json", "turn": 4, "instrument": "QSA", "step": "sl-emotions",
+                    "judge_v3": {"specchio": {"label": "no"}, "ipotesi": {"label": "sì"}}},
+        },
+    }), encoding="utf-8")
+
+    # Incomplete for teacher -> blocked behind blindness guard.
+    client.put("/research/evaluations/qualita-pedagogica-test/p01", json={"voti": {"specchio": 4, "ipotesi": 4}, "done": True})
+    locked = client.get("/research/evaluations/qualita-pedagogica-test/calibration").json()
+    assert locked == {"available": False, "reason": "complete_first", "done": 1, "total": 2}
+
+    # Complete for teacher; add researcher ratings too (p01 agrees, p02 disagrees on ipotesi).
+    client.put("/research/evaluations/qualita-pedagogica-test/p02", json={"voti": {"specchio": 2, "ipotesi": 2}, "done": True})
+    as_user(identity, RESEARCHER)
+    client.put("/research/evaluations/qualita-pedagogica-test/p01", json={"voti": {"specchio": 4, "ipotesi": 4}, "done": True})
+    client.put("/research/evaluations/qualita-pedagogica-test/p02", json={"voti": {"specchio": 2, "ipotesi": 2}, "done": True})
+    as_user(identity, TEACHER)
+
+    res = client.get("/research/evaluations/qualita-pedagogica-test/calibration")
+    assert res.status_code == 200
+    body = res.json()
+    raw = json.dumps(body)
+    for pii in ("teacher", "researcher", "t@example.org"):
+        assert pii not in raw
+    assert body["available"] is True and body["evaluators"] == 2 and body["judge_model"] == "d1"
+    crit = {c["key"]: c for c in body["criteria"]}
+    assert crit["specchio"]["inter_rater_exact"] == 1.0 and crit["specchio"]["judge_agreement"] == 1.0
+    assert crit["ipotesi"]["inter_rater_exact"] == 1.0 and crit["ipotesi"]["judge_agreement"] == 0.0
+    assert len(body["disagreements"]) == 2 and body["disagreements"][0]["criterion"] == "ipotesi"
