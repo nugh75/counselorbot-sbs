@@ -1,6 +1,59 @@
 {
- "generated": "2026-12-07T08:31",
+ "generated": "2026-12-07T08:44",
  "chats": [
+  {
+   "cartella": "qwen3.5_9b-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.5_9b · con ragionamento · prova «v2»",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-in-difficolta.json",
+   "strumento": "QPCS",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 66.9,
+   "bloccanti": 0.1667,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "JSON grezzo",
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 18,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "JSON grezzo",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 20,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 14.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T08:42:09+01:00"
+  },
   {
    "cartella": "gemma4_e4b-x-v2",
    "giro": "v2",
