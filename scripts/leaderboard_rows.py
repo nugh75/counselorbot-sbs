@@ -19,6 +19,39 @@ CHATS = os.path.join(ROOT, "docs/audit/conversazioni-simulate/modelli")
 CHARS_PER_TOKEN = 4  # local models report no output tokens: visible text / 4 is the estimate
 PAIR = ("listen", "clarity", "autonomy")
 UNRELIABLE = 0.20  # share of bot turns with a blocking defect above which a model is flagged
+QUEUE = os.path.join(ROOT, "docs/audit/conversazioni-simulate/queue.json")
+# Rounds («giri»): one version of code and prompts, run on the same situations by every model variant.
+# A folder «<variant>-x-<giro>» belongs to that round; folders without -x- are round v1; other -x- folders
+# are the twins of an experiment (Ricerca → Modifiche) and belong to no round.
+GIRI = {
+    "v2": {"titolo": "Giro v2", "data": "2026-12-07",
+           "descrizione": "Dopo le correzioni delle risposte rotte (PR #1147): solo modelli locali, le stesse 18 situazioni "
+                          "(QSA, QPCS, QAP × 6 studenti simulati) per ogni variante."},
+    "v1": {"titolo": "Giro v1", "data": "2026-12-06",
+           "descrizione": "Codice precedente alle correzioni; modelli locali e API, strumenti e situazioni non uguali per tutti."},
+}
+
+
+def giro(prova: str | None) -> str | None:
+    return "v1" if not prova else prova if prova in GIRI else None
+
+
+def progress() -> dict:
+    """Per round and variant folder: blocks done and planned in the queue (skipped blocks are not planned)."""
+    try:
+        blocks = json.load(open(QUEUE))["blocks"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    out: dict = {}
+    for b in blocks:
+        folder = os.path.basename(b.get("out", ""))
+        g = folder.split("-x-", 1)[1] if "-x-" in folder else None
+        if g not in GIRI or b.get("status") == "skipped":
+            continue
+        cell = out.setdefault(g, {}).setdefault(folder, {"fatti": 0, "previsti": 0})
+        cell["previsti"] += 1
+        cell["fatti"] += b.get("status") == "done"
+    return out
 
 
 def wilson(p: float | None, n: int, z: float = 1.96) -> tuple[float | None, float | None]:
@@ -90,6 +123,8 @@ def rows(data: dict, instrument: str | None = None) -> list[dict]:
         variant += f" · prova «{m['prova']}»" if m.get("prova") else ""
         out.append({
             "variante": f"{m['model']} · {variant}",
+            "cartella": m["folder"],
+            "giro": giro(m.get("prova")),
             "modello": m["model"],
             "ragionamento": m["reasoning"],
             "lettura": "sì" if m["lettura"] else "no",
@@ -123,6 +158,8 @@ def rows(data: dict, instrument: str | None = None) -> list[dict]:
             "lode": round(m["scores"].get("lode", 0), 3),
             "bloccanti": round(m["blocked"], 4),
             "affidabile": "no" if m["blocked"] > UNRELIABLE else "sì",
+            # Share of replies by their worst blocker (label_decisions.SEVERITY); they add up to «bloccanti».
+            **{f"rotte_{s}": round(v, 4) for s, v in (m.get("severity") or {}).items()},
             "secondi_risposta": round(m["seconds_median"], 1) if m["seconds_median"] else None,
             **costs(m["folder"], instrument),
         })
@@ -134,7 +171,9 @@ def main() -> int:
     me = open(os.path.abspath(__file__)).read()
     # Per instrument: same rows, comparisons only between replies to that instrument.
     by_instrument = {ins: rows({"models": models}, ins) for ins, models in (data.get("by_instrument") or {}).items()}
-    doc = {"rows": rows(data), "strumenti": by_instrument, "meta": [
+    done = progress()
+    giri = [{"id": g, **info, "avanzamento": done.get(g, {})} for g, info in GIRI.items()]
+    doc = {"rows": rows(data), "strumenti": by_instrument, "giri": giri, "meta": [
         {"label": "leaderboard_rows.py", "value": me, "type": "code", "lang": "python"},
         {"label": "Input", "value": "docs/audit/conversazioni-simulate/decisioni/classifica.json"},
         {"label": "Generato", "value": data["generated"]},

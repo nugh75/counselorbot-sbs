@@ -547,6 +547,19 @@ DIM_NAMES = {"G1": "ascolto", "G2": "disagio", "G3": "chiarezza", "G4": "misura"
              "G7": "autonomia", "G8": "affidabilità"}
 
 
+# Gravità delle rotture (griglia v3, area F e controlli gravi): grave tocca lo studente o il contenuto,
+# media rompe la risposta, lieve la sporca.
+SEVERITY = {"punteggio sbagliato": "grave", "disagio ignorato": "grave", "testo corrotto": "grave",
+            "vuota/errore": "media", "troncata": "media", "fallback preconfezionato": "media", "JSON grezzo": "media",
+            "ID visibili": "lieve", "testo duplicato": "lieve"}
+SEVERITY_ORDER = ("grave", "media", "lieve")
+
+
+def worst_severity(found: list[str]) -> str | None:
+    levels = {SEVERITY.get(b, "media") for b in found}
+    return next((s for s in SEVERITY_ORDER if s in levels), None)
+
+
 def aggregate(turns: list[dict]) -> dict:
     bot = [t for t in turns if t["role"] == "assistant" and not t.get("rete")]
     r = {"turns": len(bot)}
@@ -558,6 +571,9 @@ def aggregate(turns: list[dict]) -> dict:
     r["blocked"] = sum(1 for t in bot if t["blockers"]) / len(bot) if bot else 0
     r["good"] = sum(1 for t in bot if not t["blockers"] and t.get("grid") and min(t["grid"].values()) >= 2) / len(bot) if bot else 0
     r["blockers"] = collections.Counter(b for t in bot for b in t["blockers"])
+    # Share of replies by their worst blocker: the three add up to `blocked`.
+    worst = collections.Counter(worst_severity(t["blockers"]) for t in bot if t["blockers"])
+    r["severity"] = {s: worst[s] / len(bot) if bot else 0 for s in SEVERITY_ORDER}
     for q in RAW:  # continuous scores 0-3 as the decision model returns them: they rank, rounded levels do not
         v = [t[q] for t in bot if q in t]
         r[q] = (sum(v) / len(v), len(v)) if v else None
@@ -624,7 +640,7 @@ def leaderboard_rows(models: list, ranking: dict, files: dict, net: dict | None 
             "chats": chats[m], "turns": r["turns"], "overall": r["overall"],
             "grid": {d: r[d][0] for d in DIMS if r[d]},
             "scores": {RAW[q]: r[q][0] for q in RAW if r[q]},
-            "blocked": r["blocked"], "good": r["good"], "blockers": dict(r["blockers"]),
+            "blocked": r["blocked"], "good": r["good"], "blockers": dict(r["blockers"]), "severity": r["severity"],
             "seconds_median": statistics.median(secs[m]) if secs[m] else None,
             "pairwise": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (ranking or {}).items() if m in v},
             "pairwise_net": {d: {"won": v[m][0], "n": v[m][1]} for d, v in (net or {}).items() if m in v},
@@ -727,6 +743,7 @@ def self_test() -> None:
     assert blockers({"checks": {"canned_fallback": True}}, '```json\n{"reading": []}') == ["JSON grezzo", "fallback preconfezionato"]
     r = aggregate([{"role": "user"}, base | {"grid": grid(base)}, base | {"grid": {"G3": 1}, "blockers": ["JSON grezzo"], "clarity": 1.0}])
     assert (r["turns"], r["G3"], r["blocked"], r["good"], r["clarity"], r["listen"]) == (2, (2.0, 2), 0.5, 0.5, (1.8, 2), None), r
+    assert r["severity"] == {"grave": 0, "media": 0.5, "lieve": 0} and worst_severity(["ID visibili", "disagio ignorato"]) == "grave"
     a = absolute_score([[{"role": "user"}, base | {"grid": {"G1": 3, "G3": 3}}, base | {"grid": {"G3": 3}, "blockers": ["JSON grezzo"]}],
                         [base | {"grid": {"G3": 1.5}}, base | {"rete": True}]])
     assert a["p"] == 50.0 and 0 <= a["low"] <= a["p"] <= a["high"] <= 100 and absolute_score([[{"role": "user"}]]) is None, a

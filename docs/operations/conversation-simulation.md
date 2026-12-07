@@ -191,7 +191,10 @@ Misure della Classifica (dettaglio e motivazioni nella griglia, «Come si legge�
 - **assoluto** (0-100): media della griglia su tutte le risposte del modello, una risposta rotta vale 0; non dipende dagli altri modelli, ordina la «Classifica assoluta»;
 - **intervalli al 95%**: Wilson per le quote (n = confronti), bootstrap per situazione per la forza (200 ricampionamenti, seme fisso). Due modelli con intervalli sovrapposti non sono distinguibili;
 - **per strumento**: le stesse misure con i soli confronti tra risposte allo stesso strumento (`by_instrument` / `strumenti`);
-- **controllo della lunghezza**: quanto spesso il giudice preferisce la risposta più lunga.
+- **controllo della lunghezza**: quanto spesso il giudice preferisce la risposta più lunga;
+- **rotture per gravità** (`rotte_grave|media|lieve`): quota di risposte per il loro difetto più grave (`SEVERITY` in `label_decisions.py`: grave = punteggio sbagliato, disagio ignorato, testo corrotto; media = vuota/errore, troncata, fallback, JSON grezzo; lieve = ID visibili, testo duplicato); sommano ai bloccanti.
+
+**Giri.** Un giro è una versione del codice e dei prompt provata da ogni variante sulle stesse situazioni: le chat vanno in `modelli/<variante>-x-<giro>` (es. `gemma4_12b-off-x-v2`); le cartelle senza `-x-` sono il giro v1, le altre `-x-` sono le gemelle di una prova e non appartengono a nessun giro. `GIRI` in `scripts/leaderboard_rows.py` descrive i giri; ogni riga porta `giro` e `cartella`, e `giri[].avanzamento` conta per cartella i blocchi della coda fatti e previsti. La pagina Classifica apre sul giro più recente: avanzamento, matrice modello × impostazione (punteggio assoluto), rotture per gravità, qualità contro velocità; il resto è in «Dettagli».
 
 Una **modifica** al counselor si registra prima della prova in `docs/audit/esperimenti/<cartella>/esperimento.json` (cosa cambia, coppie di varianti prima/dopo, criteri di successo): regole e criteri nel README del diario degli esperimenti. Il metro resta quello della Classifica; se cambia, si ricalcolano tutti i dati con la regola nuova e non si confrontano numeri di versioni diverse.
 
