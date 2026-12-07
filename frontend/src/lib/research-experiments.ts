@@ -64,7 +64,7 @@ export interface DiscardedVariant {
 export type Dimension = 'listen' | 'clarity' | 'autonomy';
 
 // Verdetto in una parola (scripts/experiment_rows.py): quello che la pagina mostra per primo.
-export type ChangeState = 'funziona' | 'non_funziona' | 'in_misura' | 'fermata';
+export type ChangeState = 'funziona' | 'parziale' | 'non_funziona' | 'in_misura' | 'fermata';
 
 // Blocchi di una variante nella coda delle chat simulate.
 export interface Progress {
@@ -185,9 +185,9 @@ export function changeState(change: Change): ChangeState {
     if (change.verdetto) return change.verdetto;
     const states = change.tipo === 'correzione' ? (change.metriche ?? []).map((m) => m.verdetto) : change.coppie.map(pairState);
     if (states.includes('non_funziona')) return 'non_funziona';
-    if (states.length && states.every((s) => s === 'funziona' || s === 'fermata')) {
-        return states.includes('funziona') ? 'funziona' : 'fermata';
-    }
+    if (states.length && states.every((s) => s === 'funziona')) return 'funziona';
+    if (states.length && states.every((s) => s === 'fermata')) return 'fermata';
+    if (states.length && states.every((s) => s === 'funziona' || s === 'fermata')) return 'parziale';
     return 'in_misura';
 }
 

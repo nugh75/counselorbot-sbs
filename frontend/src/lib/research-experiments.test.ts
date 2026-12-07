@@ -62,10 +62,12 @@ test('pair state: verdict with enough data, stopped when the queue brings no mor
     assert.equal(pairState(minimal({ superata: true, verdetto: 'in_misura' })), 'in_misura');
 });
 
-test('change state: one failing pair fails it, stopped pairs do not block a working one', () => {
+test('change state: one failing pair fails it, stopped pairs make a working one partial', () => {
     const change = (coppie: ChangePair[]) => ({ coppie } as unknown as Change);
     assert.equal(changeState(change([minimal({ superata: false }), minimal({ superata: true })])), 'non_funziona');
-    assert.equal(changeState(change([minimal({ superata: true }), minimal({ pochi_dati: true, avanzamento: { prima: progress(1, 0, 'x'), dopo: progress(1, 0) } })])), 'funziona');
+    assert.equal(changeState(change([minimal({ superata: true }), minimal({ pochi_dati: true, avanzamento: { prima: progress(1, 0, 'x'), dopo: progress(1, 0) } })])), 'parziale');
+    assert.equal(changeState(change([minimal({ superata: true }), minimal({ superata: true })])), 'funziona');
+    assert.equal(changeState(change([minimal({ pochi_dati: true, avanzamento: { prima: progress(1, 0, 'x'), dopo: progress(1, 0) } })])), 'fermata');
     assert.equal(changeState(change([minimal({ superata: true }), minimal({ pochi_dati: true })])), 'in_misura');
     const fix = { tipo: 'correzione', coppie: [], metriche: [{ verdetto: 'funziona' }, { verdetto: 'in_misura' }] } as unknown as Change;
     assert.equal(changeState(fix), 'in_misura');

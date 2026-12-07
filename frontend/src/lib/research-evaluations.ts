@@ -44,7 +44,13 @@ export interface EvaluationTask {
     answers: Record<string, EvaluationAnswer>;
 }
 
+export const ABSTAIN_VOTE = 0;
+
 export type CaseState = 'done' | 'draft' | 'todo';
+
+export function isSkipped(answer: EvaluationAnswer | undefined): boolean {
+    return answer?.skipped === true;
+}
 
 export function caseState(answer: EvaluationAnswer | undefined): CaseState {
     if (!answer) return 'todo';
@@ -70,6 +76,7 @@ export function toggleMulti(task: EvaluationTask, answer: EvaluationAnswer | und
         ...answer,
         [multi.key]: chosen.includes(item) ? chosen.filter((value) => value !== item) : [...chosen, item],
     };
+    delete next.skipped;
     if (single && singleChoice(answer, single) === item) next[single.key] = null;
     return next;
 }
@@ -78,6 +85,7 @@ export function toggleSingle(task: EvaluationTask, answer: EvaluationAnswer | un
     const { multi, single } = task.actions;
     if (!single) return { ...answer };
     const next: EvaluationAnswer = { ...answer, [single.key]: singleChoice(answer, single) === item ? null : item };
+    delete next.skipped;
     if (multi) next[multi.key] = multiChoice(answer, multi).filter((value) => value !== item);
     return next;
 }
@@ -104,18 +112,31 @@ export function scaleVotes(answer: EvaluationAnswer | undefined, scale: Evaluati
     return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
 }
 
-// Un clic sul voto già dato lo toglie; voti fuori scala o criteri sconosciuti non cambiano nulla.
+// Un clic sul voto già dato lo toglie; 0 indica «Non rispondo»; voti fuori scala o criteri sconosciuti non cambiano nulla.
 export function setVote(task: EvaluationTask, answer: EvaluationAnswer | undefined, criterion: string, vote: number): EvaluationAnswer {
     const scale = task.actions.scale;
-    if (!scale || !scale.criteria.some((c) => c.key === criterion) || vote < 1 || vote > scale.points) return { ...answer };
+    if (!scale || !scale.criteria.some((c) => c.key === criterion) || vote < ABSTAIN_VOTE || vote > scale.points) return { ...answer };
     const votes = { ...scaleVotes(answer, scale) };
     if (votes[criterion] === vote) delete votes[criterion];
     else votes[criterion] = vote;
-    return { ...answer, [scale.key]: votes };
+    const next: EvaluationAnswer = { ...answer, [scale.key]: votes };
+    delete next.skipped;
+    return next;
 }
 
-// Un caso con la scala si segna solo quando ha tutti i voti (il backend fa lo stesso controllo).
+// Segna l'intero caso come «Non rispondo» (completato senza giudizi, escluso dal calcolo di accordo).
+export function abstainCase(task: EvaluationTask, answer: EvaluationAnswer | undefined): EvaluationAnswer {
+    const next: EvaluationAnswer = { skipped: true, done: true };
+    if (typeof answer?.note === 'string' && answer.note.trim()) next.note = answer.note;
+    if (task.actions.multi) next[task.actions.multi.key] = [];
+    if (task.actions.single) next[task.actions.single.key] = null;
+    if (task.actions.scale) next[task.actions.scale.key] = {};
+    return next;
+}
+
+// Un caso con la scala si segna quando ha tutti i voti (o 0 = non rispondo), oppure se l'intero caso è skipped.
 export function canMark(task: EvaluationTask, answer: EvaluationAnswer | undefined): boolean {
+    if (isSkipped(answer)) return true;
     const scale = task.actions.scale;
     if (!scale) return true;
     const votes = scaleVotes(answer, scale);
@@ -126,6 +147,7 @@ export interface CalibrationCriterion {
     key: string;
     label: string;
     distribution: Record<string, number>;
+    abstained?: number;
     inter_rater_pairs: number;
     inter_rater_exact: number | null;
     inter_rater_close: number | null;

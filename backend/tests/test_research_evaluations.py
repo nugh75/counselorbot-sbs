@@ -239,11 +239,12 @@ def test_scale_task_saves_votes_and_needs_all_of_them_to_be_done(api):
 
 @pytest.mark.parametrize("body", [
     {"voti": {"ascolto": 6}},
-    {"voti": {"ascolto": 0}},
+    {"voti": {"ascolto": -1}},
     {"voti": {"ascolto": 3.5}},
     {"voti": {"ascolto": True}},
     {"voti": {"altro": 3}},
     {"voti": [3]},
+    {"skipped": "yes"},
 ])
 def test_invalid_votes_are_rejected(api, body):
     client, _db, _identity, root, _mp = api
@@ -310,3 +311,64 @@ def test_calibration_summary_is_blind_until_done_and_computes_agreement(api):
     assert crit["specchio"]["inter_rater_exact"] == 1.0 and crit["specchio"]["judge_agreement"] == 1.0
     assert crit["ipotesi"]["inter_rater_exact"] == 1.0 and crit["ipotesi"]["judge_agreement"] == 0.0
     assert len(body["disagreements"]) == 2 and body["disagreements"][0]["criterion"] == "ipotesi"
+
+
+def test_non_rispondo_per_criterion_and_whole_case_and_calibration(api):
+    client, _db, identity, root, _mp = api
+    task = {
+        "id": "cal-abstain",
+        "title": "Calibrazione con astensioni",
+        "cases": [
+            {"id": "p01", "meta": {}, "blocks": [{"label": "Risposta", "text": "Ok", "markdown": True}]},
+            {"id": "p02", "meta": {}, "blocks": [{"label": "Risposta", "text": "Dubbia", "markdown": True}]},
+        ],
+        "actions": {"scale": {
+            "key": "voti", "points": 4, "labels": ["non pertinente", "no", "in parte", "sì"],
+            "criteria": [{"key": "specchio", "label": "Specchio"}, {"key": "ipotesi", "label": "Ipotesi"}],
+        }},
+        "note": True,
+    }
+    write_task(root, "2026-12-07-cal-abstain", task)
+    (root / "esperimenti" / "2026-12-07-cal-abstain" / "casi.json").write_text(json.dumps({
+        "judge_v3_model": "d1",
+        "cases": {
+            "p01": {"folder": "m1", "file": "qsa.json", "turn": 2,
+                    "judge_v3": {"specchio": {"label": "sì"}, "ipotesi": {"label": "no"}}},
+            "p02": {"folder": "m1", "file": "qsa.json", "turn": 4,
+                    "judge_v3": {"specchio": {"label": "sì"}, "ipotesi": {"label": "sì"}}},
+        },
+    }), encoding="utf-8")
+
+    # Single-criterion abstention (0) on p01 + whole-case skip on p02 + whole-case skip on non-scale TASK.
+    r1 = client.put("/research/evaluations/cal-abstain/p01", json={"voti": {"specchio": 4, "ipotesi": 0}, "done": True})
+    assert r1.status_code == 200, r1.text
+    assert r1.json()["payload"] == {"voti": {"specchio": 4, "ipotesi": 0}, "note": None, "done": True}
+
+    r2 = client.put("/research/evaluations/cal-abstain/p02", json={"voti": {}, "skipped": True, "done": True})
+    assert r2.status_code == 200, r2.text
+    assert r2.json()["payload"] == {"voti": {}, "note": None, "skipped": True, "done": True}
+
+    rt = client.put("/research/evaluations/domande-laterali/c1", json={"skipped": True, "done": True})
+    assert rt.status_code == 200, rt.text
+
+    as_user(identity, RESEARCHER)
+    assert client.put("/research/evaluations/cal-abstain/p01", json={"voti": {"specchio": 4, "ipotesi": 4}, "done": True}).status_code == 200
+    assert client.put("/research/evaluations/cal-abstain/p02", json={"voti": {}, "skipped": True, "done": True}).status_code == 200
+    as_user(identity, TEACHER)
+
+    summaries = {s["id"]: s for s in client.get("/research/evaluations").json()}
+    assert summaries["cal-abstain"]["done"] == 2
+    assert summaries["domande-laterali"]["done"] == 1
+
+    cal = client.get("/research/evaluations/cal-abstain/calibration")
+    assert cal.status_code == 200
+    body = cal.json()
+    assert body["available"] is True
+    crit = {c["key"]: c for c in body["criteria"]}
+    # Both skipped p02 (2 evaluators); teacher also abstained on ipotesi for p01 -> 3 abstained on ipotesi, 2 on specchio.
+    assert crit["specchio"]["abstained"] == 2
+    assert crit["specchio"]["inter_rater_pairs"] == 1
+    assert crit["specchio"]["judge_cases"] == 1 and crit["specchio"]["judge_agreement"] == 1.0
+    assert crit["ipotesi"]["abstained"] == 3
+    assert crit["ipotesi"]["inter_rater_pairs"] == 0
+    assert crit["ipotesi"]["judge_cases"] == 1 and crit["ipotesi"]["judge_agreement"] == 0.0

@@ -13,9 +13,12 @@ import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import {
+    ABSTAIN_VOTE,
+    abstainCase,
     canMark,
     caseState,
     firstOpenCase,
+    isSkipped,
     multiChoice,
     nextCaseIndex,
     scaleVotes,
@@ -205,6 +208,13 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
         setIndex(nextCaseIndex(next, index));
     };
 
+    const abstainAndNext = () => {
+        const skipped = abstainCase(task, answer);
+        update(skipped);
+        const next = { ...task, answers: { ...task.answers, [current.id]: skipped } };
+        setIndex(nextCaseIndex(next, index));
+    };
+
     // Frecce della tastiera fuori dai campi di testo.
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
@@ -247,20 +257,25 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
                 </Button>
                 <ol className="flex flex-wrap items-center gap-1">
                     {task.cases.map((item, n) => {
+                        const skipped = isSkipped(task.answers[item.id]);
                         const state = caseState(task.answers[item.id]);
+                        const stateLabel = skipped ? text('evaluations.state.skipped') : text(`evaluations.state.${state}`);
                         return (
                             <li key={item.id}>
                                 <button
                                     type="button"
                                     onClick={() => go(n)}
                                     aria-current={n === index ? 'step' : undefined}
-                                    aria-label={text('evaluations.caseDot', { n: n + 1, state: text(`evaluations.state.${state}`) })}
+                                    aria-label={text('evaluations.caseDot', { n: n + 1, state: stateLabel })}
                                     title={item.id}
                                     className="flex h-control w-7 items-center justify-center"
                                 >
                                     <span className={cn(
                                         'block h-3 w-3 rounded-full border-2',
-                                        state === 'done' ? 'border-indigo-600 bg-indigo-600' : state === 'draft' ? 'border-indigo-600 bg-indigo-100' : 'border-line-strong bg-surface',
+                                        skipped ? 'border-ink-muted bg-surface-sunken'
+                                            : state === 'done' ? 'border-indigo-600 bg-indigo-600'
+                                                : state === 'draft' ? 'border-indigo-600 bg-indigo-100'
+                                                    : 'border-line-strong bg-surface',
                                         n === index && 'ring-2 ring-ochre-500 ring-offset-2',
                                     )} />
                                 </button>
@@ -307,6 +322,7 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
                 </article>
 
                 <section aria-label={text(scale ? 'evaluations.rate' : 'evaluations.items')} className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card lg:col-span-5">
+                    {isSkipped(answer) && <Callout>{text('evaluations.skippedNotice')}</Callout>}
                     {scale && (
                         <ScaleQuestions scale={scale} votes={scaleVotes(answer, scale)} text={text}
                             onVote={(criterion, vote) => update(setVote(task, answer, criterion, vote))} />
@@ -355,6 +371,9 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
                         <Button variant="accent" onClick={markAndNext} disabled={!markable}>
                             <Check className="h-4 w-4" aria-hidden="true" />
                             {text('evaluations.markNext')}
+                        </Button>
+                        <Button variant="secondary" onClick={abstainAndNext}>
+                            {text('evaluations.abstainCaseNext')}
                         </Button>
                         <span role="status" className={cn('text-sm', save === 'error' ? 'text-red-700' : 'text-ink-muted')}>
                             {save === 'saving' && text('evaluations.saving')}
@@ -477,28 +496,42 @@ function ScaleQuestions({ scale, votes, onVote, text }: {
                 <fieldset key={criterion.key} className="space-y-1.5">
                     <legend className="text-sm font-semibold text-ink">{criterion.label}</legend>
                     {criterion.help && <p className="text-xs text-ink-muted">{criterion.help}</p>}
-                    <div role="radiogroup" aria-label={criterion.label} className="grid gap-1" style={{ gridTemplateColumns: `repeat(${scale.points}, minmax(0, 1fr))` }}>
-                        {points.map((n) => {
-                            const chosen = votes[criterion.key] === n;
-                            const label = scale.labels[n - 1];
-                            return (
-                                <button
-                                    key={n}
-                                    type="button"
-                                    role="radio"
-                                    aria-checked={chosen}
-                                    aria-label={text('evaluations.vote', { n, points: scale.points, label: label ?? '' })}
-                                    onClick={() => onVote(criterion.key, n)}
-                                    className={cn(
-                                        'flex min-h-control flex-col items-center justify-center rounded-control border px-1 py-1 text-sm font-semibold tabular-nums transition-colors',
-                                        chosen ? 'border-brand bg-brand text-ink-on-brand' : 'border-line bg-surface text-ink-body hover:border-line-strong',
-                                    )}
-                                >
-                                    {n}
-                                    {label && <span className={cn('hidden text-[11px] font-normal leading-tight sm:block', chosen ? 'text-ink-on-brand' : 'text-ink-muted')}>{label}</span>}
-                                </button>
-                            );
-                        })}
+                    <div role="radiogroup" aria-label={criterion.label} className="space-y-1.5">
+                        <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${scale.points}, minmax(0, 1fr))` }}>
+                            {points.map((n) => {
+                                const chosen = votes[criterion.key] === n;
+                                const label = scale.labels[n - 1];
+                                return (
+                                    <button
+                                        key={n}
+                                        type="button"
+                                        role="radio"
+                                        aria-checked={chosen}
+                                        aria-label={text('evaluations.vote', { n, points: scale.points, label: label ?? '' })}
+                                        onClick={() => onVote(criterion.key, n)}
+                                        className={cn(
+                                            'flex min-h-control flex-col items-center justify-center rounded-control border px-1 py-1 text-sm font-semibold tabular-nums transition-colors',
+                                            chosen ? 'border-brand bg-brand text-ink-on-brand' : 'border-line bg-surface text-ink-body hover:border-line-strong',
+                                        )}
+                                    >
+                                        {n}
+                                        {label && <span className={cn('hidden text-[11px] font-normal leading-tight sm:block', chosen ? 'text-ink-on-brand' : 'text-ink-muted')}>{label}</span>}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <button
+                            type="button"
+                            role="radio"
+                            aria-checked={votes[criterion.key] === ABSTAIN_VOTE}
+                            onClick={() => onVote(criterion.key, ABSTAIN_VOTE)}
+                            className={cn(
+                                'inline-flex min-h-8 items-center rounded-control border px-3 py-1 text-xs font-semibold transition-colors',
+                                votes[criterion.key] === ABSTAIN_VOTE ? 'border-line-strong bg-surface-raised text-ink' : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink-body',
+                            )}
+                        >
+                            {text('evaluations.abstain')}
+                        </button>
                     </div>
                 </fieldset>
             ))}

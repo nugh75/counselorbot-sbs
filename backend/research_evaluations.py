@@ -39,8 +39,9 @@ logger = logging.getLogger(__name__)
 
 TASK_FILE = "valutazione.json"
 NOTE_MAX_LENGTH = 4000
+ABSTAIN_VOTE = 0
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$")
-_RESERVED_KEYS = {"note", "done"}
+_RESERVED_KEYS = {"note", "done", "skipped"}
 
 
 class InvalidTask(ValueError):
@@ -234,7 +235,7 @@ def clean_payload(task: dict, case: dict, payload: Any) -> dict:
     if not isinstance(payload, dict):
         raise InvalidAnswer("oggetto atteso")
     multi, single, scale = task["actions"]["multi"], task["actions"]["single"], task["actions"].get("scale")
-    allowed = {"note", "done"} | {action["key"] for action in (multi, single, scale) if action}
+    allowed = {"note", "done", "skipped"} | {action["key"] for action in (multi, single, scale) if action}
     unknown = set(payload) - allowed
     if unknown:
         raise InvalidAnswer(f"chiavi sconosciute: {', '.join(sorted(unknown))}")
@@ -257,8 +258,8 @@ def clean_payload(task: dict, case: dict, payload: Any) -> dict:
         names = {criterion["key"] for criterion in scale["criteria"]}
         if not isinstance(votes, dict) or set(votes) - names:
             raise InvalidAnswer(f"{scale['key']}: criteri della prova attesi")
-        if any(v is not None and (not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= scale["points"]) for v in votes.values()):
-            raise InvalidAnswer(f"{scale['key']}: voti da 1 a {scale['points']}")
+        if any(v is not None and (not isinstance(v, int) or isinstance(v, bool) or not ABSTAIN_VOTE <= v <= scale["points"]) for v in votes.values()):
+            raise InvalidAnswer(f"{scale['key']}: voti da {ABSTAIN_VOTE} a {scale['points']}")
         cleaned[scale["key"]] = {c["key"]: votes[c["key"]] for c in scale["criteria"] if votes.get(c["key"]) is not None}
     note = payload.get("note")
     if note is not None and not isinstance(note, str):
@@ -272,8 +273,13 @@ def clean_payload(task: dict, case: dict, payload: Any) -> dict:
     done = payload.get("done", False)
     if not isinstance(done, bool):
         raise InvalidAnswer("done: vero o falso")
-    if done and scale and len(cleaned[scale["key"]]) < len(scale["criteria"]):
+    skipped = payload.get("skipped", False)
+    if not isinstance(skipped, bool):
+        raise InvalidAnswer("skipped: vero o falso")
+    if done and scale and not skipped and len(cleaned[scale["key"]]) < len(scale["criteria"]):
         raise InvalidAnswer("per segnare il caso servono tutti i voti")
+    if skipped:
+        cleaned["skipped"] = True
     cleaned["done"] = done
     return cleaned
 
@@ -389,8 +395,13 @@ def calibration_summary(db: Session, task: dict, username: str) -> dict:
     casi_map = casi_doc.get("cases") if isinstance(casi_doc.get("cases"), dict) else {}
 
     by_case_user: dict[str, dict[str, dict[str, int]]] = {}
+    skipped_by_case: dict[str, set[str]] = {}
     for row in rows:
-        votes = (row.payload or {}).get(scale_key) or {}
+        payload = row.payload or {}
+        if payload.get("skipped") is True:
+            skipped_by_case.setdefault(row.case_id, set()).add(row.username)
+            continue
+        votes = payload.get(scale_key) or {}
         if isinstance(votes, dict):
             by_case_user.setdefault(row.case_id, {})[row.username] = votes
 
@@ -401,11 +412,22 @@ def calibration_summary(db: Session, task: dict, username: str) -> dict:
     for crit in scale["criteria"]:
         ckey = crit["key"]
         dist = {lbl: 0 for lbl in labels}
+        abstained = 0
         ir_exact = ir_close = ir_pairs = 0
         j_dir_ok = j_exact_ok = j_cases = 0
 
         for cid in case_ids:
-            user_votes = {u: vs[ckey] for u, vs in by_case_user.get(cid, {}).items() if isinstance(vs.get(ckey), int)}
+            skipped_users = skipped_by_case.get(cid, set())
+            case_users = by_case_user.get(cid, {})
+            abstained += len(skipped_users) + sum(
+                1 for u, vs in case_users.items()
+                if u not in skipped_users and vs.get(ckey) == ABSTAIN_VOTE
+            )
+            user_votes = {
+                u: vs[ckey]
+                for u, vs in case_users.items()
+                if u not in skipped_users and isinstance(vs.get(ckey), int) and vs[ckey] >= 1
+            }
             for v in user_votes.values():
                 if 1 <= v <= len(labels):
                     dist[labels[v - 1]] += 1
@@ -475,6 +497,7 @@ def calibration_summary(db: Session, task: dict, username: str) -> dict:
             "key": ckey,
             "label": crit["label"],
             "distribution": dist,
+            "abstained": abstained,
             "inter_rater_pairs": ir_pairs,
             "inter_rater_exact": round(ir_exact / ir_pairs, 4) if ir_pairs else None,
             "inter_rater_close": round(ir_close / ir_pairs, 4) if ir_pairs else None,

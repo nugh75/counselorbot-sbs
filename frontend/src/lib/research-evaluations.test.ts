@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
-import { canMark, caseState, firstOpenCase, nextCaseIndex, scaleVotes, setVote, toggleMulti, toggleSingle, type EvaluationTask } from './research-evaluations.ts';
+import { ABSTAIN_VOTE, abstainCase, canMark, caseState, firstOpenCase, isSkipped, nextCaseIndex, scaleVotes, setVote, toggleMulti, toggleSingle, type EvaluationTask } from './research-evaluations.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { headerNavigation } from './header-navigation.ts';
 import type { ResearchAccess } from './research-access';
@@ -64,4 +64,24 @@ test('votes toggle, stay on the scale and gate the mark', () => {
     assert.deepEqual(setVote(rating, answer, 'ascolto', 6), answer);
     assert.deepEqual(setVote(rating, answer, 'altro', 3), answer);
     assert.equal(canMark(task(), undefined), true);
+});
+
+test('non rispondo works per criterion (0) and for the whole case', () => {
+    const rating: EvaluationTask = {
+        ...task(),
+        actions: { multi: null, single: null, scale: { key: 'voti', points: 4, labels: ['non pertinente', 'no', 'in parte', 'sì'], criteria: [{ key: 'ascolto', label: 'Ascolto', help: '' }, { key: 'complessivo', label: 'Complessivo', help: '' }] } },
+    };
+    let ans = setVote(rating, undefined, 'ascolto', ABSTAIN_VOTE);
+    assert.equal(scaleVotes(ans, rating.actions.scale).ascolto, 0);
+    assert.equal(canMark(rating, ans), false);
+    ans = setVote(rating, ans, 'complessivo', 3);
+    assert.equal(canMark(rating, ans), true);
+
+    const skipped = abstainCase(rating, { ...ans, note: 'caso ambiguo' });
+    assert.equal(isSkipped(skipped), true);
+    assert.equal(skipped.done, true);
+    assert.equal(skipped.note, 'caso ambiguo');
+    assert.deepEqual(scaleVotes(skipped, rating.actions.scale), {});
+    assert.equal(canMark(rating, skipped), true);
+    assert.equal(isSkipped(setVote(rating, skipped, 'ascolto', 2)), false);
 });

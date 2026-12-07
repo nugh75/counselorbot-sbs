@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { CheckCircle2, ChevronRight, CircleDashed, CirclePause, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ChevronRight, CircleDashed, CirclePause, XCircle } from 'lucide-react';
 import type { ResearchTextKey } from '@/lib/i18n-research';
 import {
     baseline,
@@ -23,8 +23,8 @@ type Text = (key: ResearchTextKey, values?: Record<string, string | number>) => 
 // prima di tutto il resto. Colori a semaforo (docs/design.md §2.9): verde funziona,
 // rosso non funziona, giallo in misura, grigio fermata.
 
-const STATE_POSITION: Record<ChangeState, number | null> = { funziona: 1, non_funziona: 0, in_misura: 0.5, fermata: null };
-const STATE_ICON = { funziona: CheckCircle2, non_funziona: XCircle, in_misura: CircleDashed, fermata: CirclePause } as const;
+const STATE_POSITION: Record<ChangeState, number | null> = { funziona: 1, parziale: 0.65, non_funziona: 0, in_misura: 0.5, fermata: null };
+const STATE_ICON = { funziona: CheckCircle2, parziale: AlertTriangle, non_funziona: XCircle, in_misura: CircleDashed, fermata: CirclePause } as const;
 
 export function StateBadge({ state, text, large = false }: { state: ChangeState; text: Text; large?: boolean }) {
     const Icon = STATE_ICON[state];
