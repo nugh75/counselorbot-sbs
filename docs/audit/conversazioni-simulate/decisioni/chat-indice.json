@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-07T21:39",
+ "generated": "2026-12-07T21:53",
  "chats": [
+  {
+   "cartella": "gemma4_12b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · con ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-consigli-subito.json",
+   "strumento": "QAP",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 55.5,
+   "bloccanti": 0.3125,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "testo duplicato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 2,
+     "step": "qap-intro",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 5,
+     "step": "qap-profilo",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 14,
+     "step": "qap-curiosita",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "qap-sintesi",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "qap-strategie",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 40.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T21:52:50+01:00"
+  },
   {
    "cartella": "gemma4_12b-off-x-v2",
    "giro": "v2",
