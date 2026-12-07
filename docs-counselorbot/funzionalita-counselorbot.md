@@ -3285,15 +3285,19 @@ anonima, con un identificativo del valutatore che non contiene nomi né email.
 Stesso accesso delle Valutazioni: due nuove voci del menu **Ricerca**.
 
 **Classifica** (`/ricerca/classifica`) mostra come vanno i modelli provati nelle chat
-simulate, una riga per modello e variante (con o senza ragionamento, con o senza lettura
-del messaggio). In testa una frase: il primo tra i modelli affidabili, cioè con al massimo
-il 20% di risposte con un difetto bloccante, e, se diverso, il più forte nei confronti a
-coppie con i suoi bloccanti. Sotto un grafico qualità (confronti vinti) contro affidabilità
-(risposte bloccanti) con la linea al 20%, le barre dei confronti vinti, la tabella con tutti
-i numeri e un filtro Tutti / Locali / API. La nota «Come si legge e limiti» spiega i numeri
-(studenti simulati, giudizi di modelli di decisione tarati su un campione umano, avversari
-diversi tra le varianti) e mostra da quale file e con quale script sono calcolati. Se la
-classifica non è ancora stata generata, la pagina lo dice.
+simulate, per **giro**: un giro è una versione del codice e dei prompt provata da ogni
+variante del modello (con o senza ragionamento, con o senza lettura del messaggio) sulle
+stesse situazioni. La pagina apre sul giro più recente (v2, dopo le correzioni delle risposte
+rotte, solo modelli locali); un selettore passa al giro precedente o a tutte le chat, prove
+comprese. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
+punteggio assoluto (0-100) tra quelle affidabili, cioè con almeno 5 chat e al massimo il 20% di
+risposte rotte; una tabella modello × impostazione con il punteggio di ogni variante e le chat
+fatte; le risposte rotte divise per gravità (grave, media, lieve); un grafico qualità contro
+velocità. Il resto (forza nei confronti a coppie, mappa per strumento, griglia, costi, tabella
+con tutti i numeri) è nella sezione chiusa «Dettagli». Restano i filtri Tutti / Locali / API e
+per strumento. La nota «Come si legge e limiti» spiega i numeri (studenti simulati, giudizi di
+modelli di decisione tarati su un campione umano) e mostra da quale file e con quale script sono
+calcolati. Se la classifica non è ancora stata generata, la pagina lo dice.
 
 **Documentazione** (`/ricerca/documentazione`) raccoglie i resoconti dei test: indice a
 sinistra (Diario esperimenti, Resoconti, Griglia di valutazione, Decisioni per modello,
