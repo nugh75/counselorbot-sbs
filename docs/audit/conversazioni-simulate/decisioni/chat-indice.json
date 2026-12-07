@@ -1,6 +1,66 @@
 {
- "generated": "2026-12-07T21:53",
+ "generated": "2026-12-07T22:00",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-consigli-subito.json",
+   "strumento": "QAP",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 61.3,
+   "bloccanti": 0.25,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "qap-preoccupazione",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 14,
+     "step": "qap-curiosita",
+     "blockers": [
+      "troncata",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "qap-sintesi",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 23,
+     "step": "qap-strategie",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 4.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T21:58:10+01:00"
+  },
   {
    "cartella": "gemma4_12b-x-v2",
    "giro": "v2",
