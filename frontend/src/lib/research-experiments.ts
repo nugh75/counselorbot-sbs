@@ -15,12 +15,50 @@ export interface Criterion {
 
 export interface Side {
     turni: number;
+    assoluto?: number | null;
+    assoluto_min?: number | null;
+    assoluto_max?: number | null;
     bloccanti: number | null;
     // Intervallo di Wilson al 95% sulla quota di bloccanti.
     bloccanti_min?: number | null;
     bloccanti_max?: number | null;
+    rotte_grave?: number | null;
+    rotte_media?: number | null;
+    rotte_lieve?: number | null;
     difetti: Record<string, number>;
     secondi: number | null;
+}
+
+export interface RoundHistoryStep {
+    id: string;
+    titolo: string;
+    data: string;
+    chat_comuni: number;
+    varianti_comuni: number;
+    assoluto: number | null;
+    assoluto_min: number | null;
+    assoluto_max: number | null;
+    bloccanti: number | null;
+    rotte_grave: number | null;
+    modifiche_promosse: { id: string; titolo: string; pr: number | null; data: string }[];
+    dettagli_varianti?: { variante: string; chat_comuni: number; v1: number | null; v2: number | null }[];
+}
+
+export interface RunnerBlock {
+    id: string;
+    model: string | null;
+    reasoning: string;
+    out: string;
+    args: string[];
+    updated: string;
+}
+
+export interface DiscardedVariant {
+    cartella: string;
+    modello: string;
+    ragionamento: string;
+    motivo: string;
+    blocchi: number;
 }
 
 export type Dimension = 'listen' | 'clarity' | 'autonomy';
@@ -128,6 +166,10 @@ export interface Experiments {
     updated?: string | null;
     minutes_per_block?: number | null;
     queued_blocks?: number | null;
+    running_block?: RunnerBlock | null;
+    last_block?: RunnerBlock | null;
+    discarded?: DiscardedVariant[];
+    storia_giri?: RoundHistoryStep[];
     meta: { label: string; value: string; type?: string }[];
 }
 

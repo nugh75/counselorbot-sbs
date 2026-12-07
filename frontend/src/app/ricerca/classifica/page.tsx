@@ -19,6 +19,7 @@ import {
     absoluteRows,
     bestAbsolute,
     defaultGiro,
+    discardedInGiro,
     filterRows,
     giroProgress,
     giroRows,
@@ -31,6 +32,7 @@ import {
     scoreInterval,
     shortName,
     sortRows,
+    tiedLeaders,
     type ChannelFilter,
     type Giro,
     type Leaderboard,
@@ -38,7 +40,7 @@ import {
     type Setting,
 } from '@/lib/research-leaderboard';
 import { cn } from '@/lib/utils';
-import { valueColor } from '@/lib/value-scale';
+import { centredDomain, valueColor } from '@/lib/value-scale';
 import {
     ChartCard,
     DimensionDots,
@@ -125,6 +127,9 @@ export default function ResearchLeaderboardPage() {
                             )}
                         </div>
                         {giroInfo && <GiroSummary giro={giroInfo} text={text} />}
+                        {giroInfo?.comparabile === false && (
+                            <Callout variant="warning">{text('leaderboard.giro.nonComparable')}</Callout>
+                        )}
                         {instrument !== 'all' && <Callout>{text('leaderboard.instrument.only', { name: instrument })}</Callout>}
                         {giroInfo && <ModelSettingMatrix rows={rows} giro={instrument === 'all' && channel !== 'api' ? giroInfo : undefined} text={text} />}
                         {rows.length === 0 ? (
@@ -133,6 +138,8 @@ export default function ResearchLeaderboardPage() {
                             <>
                                 {!giroInfo && <ModelSettingMatrix rows={rows} text={text} />}
                                 <GiroHeadline rows={rows} text={text} />
+                                <RoundDeltaPanel rows={rows} text={text} />
+                                <V3QualityPanel rows={rows} v3Ready={Boolean(data.v3_stato?.tarata)} text={text} />
                                 <div className="grid gap-4 xl:grid-cols-2">
                                     <SeverityTable rows={rows} text={text} />
                                     <SpeedAbsolute rows={rows} text={text} />
@@ -189,10 +196,11 @@ function GiroSwitch({ giro, giri, onChange, text }: { giro: string; giri: Giro[]
     );
 }
 
-// Testa del giro: cosa cambia rispetto al precedente e quante chat sono già fatte.
+// Testa del giro: cosa cambia rispetto al precedente, quante chat sono fatte ed eventuali varianti scartate.
 function GiroSummary({ giro, text }: { giro: Giro; text: Text }) {
     const { done, planned } = giroProgress(giro);
     const share = planned ? Math.round((done / planned) * 100) : 0;
+    const discarded = discardedInGiro(giro);
     return (
         <Card title={giro.data ? `${giro.titolo} · ${giro.data}` : giro.titolo}>
             {giro.descrizione && <p className="text-sm text-ink-body">{giro.descrizione}</p>}
@@ -205,18 +213,60 @@ function GiroSummary({ giro, text }: { giro: Giro; text: Text }) {
                     <span className="shrink-0 tabular-nums text-ink-body">{text('leaderboard.giro.done', { done, planned })}</span>
                 </div>
             )}
+            {discarded.length > 0 && (
+                <ul className="space-y-1 text-xs text-ink-muted">
+                    <li className="font-semibold text-ink-body">{text('leaderboard.giro.discarded')}</li>
+                    {discarded.map((item) => (
+                        <li key={item.folder} className="pl-2">
+                            <Link href={`/ricerca/chat?folder=${encodeURIComponent(item.folder)}`} className="font-semibold text-link hover:underline">
+                                {item.folder}
+                            </Link>
+                            {` — ${item.motivo}`}
+                        </li>
+                    ))}
+                </ul>
+            )}
         </Card>
     );
 }
 
-// Frase in testa al giro: la variante migliore per punteggio assoluto, tra quelle affidabili con abbastanza chat.
+// Frase in testa al giro: dichiara vincitore chiaro, pari merito statistico o classifica provvisoria.
 function GiroHeadline({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
-    const best = bestAbsolute(rows);
+    const { leaders, provisional } = tiedLeaders(rows);
+    if (leaders.length === 0) {
+        const best = bestAbsolute(rows);
+        return (
+            <Callout variant={best ? 'success' : 'warning'}>
+                <p>{best
+                    ? text('leaderboard.giro.best', { name: best.variante, score: (best.assoluto ?? 0).toFixed(1), grave: percent(best.rotte_grave, 1), blocked: percent(best.bloccanti, 1) })
+                    : text('leaderboard.giro.none', { n: FEW_CHATS, limit: LIMIT })}</p>
+            </Callout>
+        );
+    }
+    if (provisional) {
+        const top = leaders[0];
+        return (
+            <Callout variant="warning">
+                <p>{text('leaderboard.giro.provisional', {
+                    n: FEW_CHATS,
+                    name: leaders.length > 1 ? leaders.map(shortName).join(' · ') : top.variante,
+                    score: (top.assoluto ?? 0).toFixed(1),
+                    grave: percent(top.rotte_grave, 1),
+                })}</p>
+            </Callout>
+        );
+    }
+    if (leaders.length > 1) {
+        return (
+            <Callout>
+                <p>{text('leaderboard.giro.tie', { names: leaders.map((r) => `${shortName(r)} (${(r.assoluto ?? 0).toFixed(1)})`).join(' · ') })}</p>
+            </Callout>
+        );
+    }
+    const best = leaders[0];
     return (
-        <Callout variant={best ? 'success' : 'warning'}>
-            <p>{best
-                ? text('leaderboard.giro.best', { name: best.variante, score: (best.assoluto ?? 0).toFixed(1), grave: percent(best.rotte_grave, 1), blocked: percent(best.bloccanti, 1) })
-                : text('leaderboard.giro.none', { n: FEW_CHATS, limit: LIMIT })}</p>
+        <Callout variant="success">
+            <p>{text('leaderboard.giro.best', { name: best.variante, score: (best.assoluto ?? 0).toFixed(1), grave: percent(best.rotte_grave, 1), blocked: percent(best.bloccanti, 1) })}</p>
         </Callout>
     );
 }
@@ -228,15 +278,73 @@ const SETTING_KEYS: Record<Setting, ResearchTextKey> = {
     'on-lettura': 'leaderboard.setting.onReading',
 };
 
-// Matrice modello × impostazione: punteggio assoluto di ogni variante, con le chat fatte nel giro.
+const DELTA_DOMAIN = centredDomain(0, 12);
+
+// Matrice modello × impostazione: tabella desktop + card impilate su mobile senza scroll orizzontale.
 function ModelSettingMatrix({ rows, giro, text }: { rows: LeaderboardRow[]; giro?: Giro; text: Text }) {
     const matrix = settingMatrix(rows, giro);
     if (matrix.rows.length === 0) return null;
     const model = (name: string) => name.replace(/_latest$/, '').replace(/_/g, ' ');
+    const { leaders } = tiedLeaders(rows);
+    const tiedSet = new Set(leaders.length > 1 ? leaders.map((r) => r.variante) : []);
+
+    const renderCell = (setting: Setting, cell?: { row?: LeaderboardRow; progress?: { fatti: number; previsti: number; fermati?: number; motivo?: string } }) => {
+        const row = cell?.row;
+        const value = typeof row?.assoluto === 'number' ? row.assoluto : null;
+        const few = (row?.chat ?? 0) < FEW_CHATS;
+        const delta = row?.confronto_giro?.delta_assoluto;
+        const stopped = (cell?.progress?.fermati ?? 0) > 0;
+        const folder = row?.cartella ?? null;
+        return (
+            <>
+                {value !== null ? (
+                    <div className={cn('space-y-1', few && 'opacity-75')}>
+                        <div className="flex flex-wrap items-baseline gap-1.5">
+                            <strong className="tabular-nums text-ink">{value.toFixed(1)}</strong>
+                            {typeof row?.assoluto_min === 'number' && typeof row?.assoluto_max === 'number' && (
+                                <span className="text-xs tabular-nums text-ink-muted">({Math.round(row.assoluto_min)}–{Math.round(row.assoluto_max)})</span>
+                            )}
+                            {row && tiedSet.has(row.variante) && (
+                                <span className="rounded-control bg-surface-sunken px-1.5 py-0.5 text-[11px] font-semibold text-ink-body">
+                                    {text('leaderboard.giro.tieBadge')}
+                                </span>
+                            )}
+                            {typeof delta === 'number' && (
+                                <span className="rounded-control px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-ink"
+                                    style={{ background: valueColor(delta, DELTA_DOMAIN) }}>
+                                    {delta > 0 ? `+${delta.toFixed(1)}` : delta.toFixed(1)} vs v1
+                                </span>
+                            )}
+                        </div>
+                        <div className="h-2 overflow-hidden rounded-full bg-surface-sunken" aria-hidden="true">
+                            <div className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, value))}%`, background: valueColor(value, ABSOLUTE_DOMAIN) }} />
+                        </div>
+                    </div>
+                ) : (
+                    <span className="text-ink-muted">{cell?.progress ? text('leaderboard.matrix.waiting') : '–'}</span>
+                )}
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs tabular-nums text-ink-muted">
+                    <span>
+                        {stopped && cell?.progress
+                            ? text('leaderboard.matrix.discarded', { done: cell.progress.fatti, planned: cell.progress.previsti })
+                            : cell?.progress
+                                ? text('leaderboard.matrix.progress', { done: cell.progress.fatti, planned: cell.progress.previsti })
+                                : row ? text('leaderboard.matrix.chats', { n: row.chat ?? 0 }) : ''}
+                    </span>
+                    {folder && (
+                        <Link href={`/ricerca/chat?folder=${encodeURIComponent(folder)}`} className="ml-auto font-semibold text-link hover:underline">
+                            {text('leaderboard.matrix.openChats')}
+                        </Link>
+                    )}
+                </div>
+            </>
+        );
+    };
+
     return (
         <Card title={text('leaderboard.matrix')}>
             <p className="text-sm text-ink-muted">{text('leaderboard.matrix.note', { n: FEW_CHATS })}</p>
-            <div className="overflow-x-auto" tabIndex={0}>
+            <div className="hidden overflow-x-auto md:block" tabIndex={0}>
                 <table className="w-full border-separate border-spacing-0 text-sm text-ink-body">
                     <thead className="bg-surface-sunken">
                         <tr>
@@ -253,33 +361,176 @@ function ModelSettingMatrix({ rows, giro, text }: { rows: LeaderboardRow[]; giro
                                     {model(entry.modello)}
                                     {entry.prova && <span className="block text-xs font-normal text-ink-muted">{text('leaderboard.matrix.prova', { name: entry.prova })}</span>}
                                 </th>
-                                {matrix.settings.map((setting) => {
-                                    const cell = entry.cells[setting];
-                                    const row = cell?.row;
-                                    const value = typeof row?.assoluto === 'number' ? row.assoluto : null;
-                                    const few = (row?.chat ?? 0) < FEW_CHATS;
+                                {matrix.settings.map((setting) => (
+                                    <td key={setting} className="min-w-44 border-b border-line px-3 py-2 align-top">
+                                        {renderCell(setting, entry.cells[setting])}
+                                    </td>
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            <ul className="space-y-3 md:hidden">
+                {matrix.rows.map((entry) => (
+                    <li key={entry.id} className="space-y-2 rounded-control border border-line bg-surface-raised p-3">
+                        <p className="font-semibold text-ink">
+                            {model(entry.modello)}
+                            {entry.prova && <span className="ml-2 text-xs font-normal text-ink-muted">{text('leaderboard.matrix.prova', { name: entry.prova })}</span>}
+                        </p>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                            {matrix.settings.map((setting) => {
+                                const cell = entry.cells[setting];
+                                if (!cell) return null;
+                                return (
+                                    <div key={setting} className="rounded-control border border-line bg-surface p-2 text-sm">
+                                        <p className="mb-1 text-xs font-semibold text-ink-muted">{text(SETTING_KEYS[setting])}</p>
+                                        {renderCell(setting, cell)}
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </Card>
+    );
+}
+
+// Confronto tra giri (v2 - v1 sulle sole chat condivise dalla stessa variante).
+function RoundDeltaPanel({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
+    const withDelta = rows.filter((r) => r.confronto_giro && typeof r.confronto_giro.delta_assoluto === 'number');
+    if (withDelta.length === 0) return null;
+    const ordered = [...withDelta].sort((a, b) => (b.confronto_giro?.delta_assoluto ?? 0) - (a.confronto_giro?.delta_assoluto ?? 0));
+    const head = 'border-b border-line px-3 py-2 text-right text-xs font-semibold text-ink-muted';
+    return (
+        <Card title={text('leaderboard.delta.title')}>
+            <p className="text-sm text-ink-muted">{text('leaderboard.delta.note')}</p>
+            <div className="hidden overflow-x-auto md:block" tabIndex={0}>
+                <table className="w-full border-separate border-spacing-0 text-sm text-ink-body">
+                    <thead className="bg-surface-sunken">
+                        <tr>
+                            <th scope="col" className={cn(head, 'text-left')}>{text('leaderboard.col.variant')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.delta.common')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.delta.before')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.delta.now')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.delta.diff')}</th>
+                            <th scope="col" className={head}>{text('leaderboard.delta.graveDiff')}</th>
+                            <th scope="col" className={head} />
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {ordered.map((row) => {
+                            const c = row.confronto_giro!;
+                            const d = c.delta_assoluto ?? 0;
+                            const dg = c.delta_grave ?? 0;
+                            return (
+                                <tr key={row.variante}>
+                                    <th scope="row" className="border-b border-line px-3 py-2 text-left font-semibold text-ink">{shortName(row)}</th>
+                                    <td className="border-b border-line px-3 py-2 text-right tabular-nums">{c.chat_comuni}</td>
+                                    <td className="border-b border-line px-3 py-2 text-right tabular-nums">{c.assoluto_prima?.toFixed(1) ?? '–'}</td>
+                                    <td className="border-b border-line px-3 py-2 text-right tabular-nums">{c.assoluto_ora?.toFixed(1) ?? '–'}</td>
+                                    <td className="border-b border-line px-3 py-2 text-right font-semibold tabular-nums text-ink"
+                                        style={{ background: valueColor(d, DELTA_DOMAIN) }}>
+                                        {d > 0 ? `+${d.toFixed(1)}` : d.toFixed(1)}
+                                        {typeof c.delta_min === 'number' && typeof c.delta_max === 'number' && (
+                                            <span className="ml-1 text-xs font-normal text-ink-muted">({c.delta_min > 0 ? `+${Math.round(c.delta_min)}` : Math.round(c.delta_min)}..{c.delta_max > 0 ? `+${Math.round(c.delta_max)}` : Math.round(c.delta_max)})</span>
+                                        )}
+                                    </td>
+                                    <td className="border-b border-line px-3 py-2 text-right tabular-nums"
+                                        style={{ background: valueColor(dg, centredDomain(0, 0.1, true)) }}>
+                                        {dg > 0 ? `+${(dg * 100).toFixed(1)}%` : `${(dg * 100).toFixed(1)}%`}
+                                    </td>
+                                    <td className="border-b border-line px-3 py-2 text-right">
+                                        {row.cartella && (
+                                            <Link href={`/ricerca/chat?folder=${encodeURIComponent(row.cartella)}&compare=${encodeURIComponent(c.cartella_precedente)}`}
+                                                className="text-xs font-semibold text-link hover:underline">
+                                                {text('leaderboard.delta.compare')}
+                                            </Link>
+                                        )}
+                                    </td>
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                </table>
+            </div>
+            <ul className="space-y-2 md:hidden">
+                {ordered.map((row) => {
+                    const c = row.confronto_giro!;
+                    const d = c.delta_assoluto ?? 0;
+                    return (
+                        <li key={row.variante} className="space-y-1 rounded-control border border-line bg-surface-raised p-3 text-sm">
+                            <div className="flex items-center gap-2">
+                                <span className="min-w-0 flex-1 font-semibold text-ink">{shortName(row)}</span>
+                                <span className="rounded-control px-2 py-0.5 text-xs font-semibold tabular-nums text-ink"
+                                    style={{ background: valueColor(d, DELTA_DOMAIN) }}>
+                                    {d > 0 ? `+${d.toFixed(1)}` : d.toFixed(1)}
+                                </span>
+                            </div>
+                            <p className="text-xs tabular-nums text-ink-muted">
+                                {c.assoluto_prima?.toFixed(1) ?? '–'} → {c.assoluto_ora?.toFixed(1) ?? '–'} · {c.chat_comuni} {text('leaderboard.delta.common').toLowerCase()}
+                            </p>
+                            {row.cartella && (
+                                <Link href={`/ricerca/chat?folder=${encodeURIComponent(row.cartella)}&compare=${encodeURIComponent(c.cartella_precedente)}`}
+                                    className="inline-block text-xs font-semibold text-link hover:underline">
+                                    {text('leaderboard.delta.compare')}
+                                </Link>
+                            )}
+                        </li>
+                    );
+                })}
+            </ul>
+            <p className="text-xs">
+                <Link href="/ricerca/modifiche" className="font-semibold text-link hover:underline">{text('leaderboard.delta.changesLink')}</Link>
+            </p>
+        </Card>
+    );
+}
+
+// Aree pedagogiche v3: mostra i numeri solo se tarata (mai numeri finti).
+function V3QualityPanel({ rows, v3Ready, text }: { rows: LeaderboardRow[]; v3Ready: boolean; text: Text }) {
+    const v3Rows = rows.filter((r) => r.aree_v3 && typeof r.aree_v3.totale === 'number');
+    if (!v3Ready || v3Rows.length === 0) {
+        return (
+            <Card title={text('leaderboard.v3.title')}>
+                <p className="text-sm text-ink-body">{text('leaderboard.v3.uncalibrated')}</p>
+                <p className="text-sm">
+                    <Link href="/ricerca/valutazioni" className="font-semibold text-link hover:underline">{text('leaderboard.v3.goEval')}</Link>
+                </p>
+            </Card>
+        );
+    }
+    const cols: { key: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'totale'; label: ResearchTextKey }[] = [
+        { key: 'A', label: 'leaderboard.v3.A' },
+        { key: 'B', label: 'leaderboard.v3.B' },
+        { key: 'C', label: 'leaderboard.v3.C' },
+        { key: 'D', label: 'leaderboard.v3.D' },
+        { key: 'E', label: 'leaderboard.v3.E' },
+        { key: 'F', label: 'leaderboard.v3.F' },
+        { key: 'totale', label: 'leaderboard.v3.total' },
+    ];
+    const head = 'border-b border-line px-3 py-2 text-right text-xs font-semibold text-ink-muted';
+    return (
+        <Card title={text('leaderboard.v3.title')}>
+            <div className="overflow-x-auto" tabIndex={0}>
+                <table className="w-full border-separate border-spacing-0 text-sm text-ink-body">
+                    <thead className="bg-surface-sunken">
+                        <tr>
+                            <th scope="col" className={cn(head, 'text-left')}>{text('leaderboard.col.variant')}</th>
+                            {cols.map((col) => <th key={col.key} scope="col" className={head}>{text(col.label)}</th>)}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {v3Rows.map((row) => (
+                            <tr key={row.variante}>
+                                <th scope="row" className="border-b border-line px-3 py-2 text-left font-semibold text-ink">{shortName(row)}</th>
+                                {cols.map((col) => {
+                                    const val = row.aree_v3?.[col.key];
                                     return (
-                                        <td key={setting} className="min-w-40 border-b border-line px-3 py-2 align-top">
-                                            {value !== null ? (
-                                                <div className={cn('space-y-1', few && 'opacity-70')}>
-                                                    <div className="flex items-baseline gap-2">
-                                                        <strong className="tabular-nums text-ink">{value.toFixed(1)}</strong>
-                                                        {typeof row?.assoluto_min === 'number' && typeof row?.assoluto_max === 'number' && (
-                                                            <span className="text-xs tabular-nums text-ink-muted">({Math.round(row.assoluto_min)}–{Math.round(row.assoluto_max)})</span>
-                                                        )}
-                                                    </div>
-                                                    <div className="h-2 overflow-hidden rounded-full bg-surface-sunken" aria-hidden="true">
-                                                        <div className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, value))}%`, background: valueColor(value, ABSOLUTE_DOMAIN) }} />
-                                                    </div>
-                                                </div>
-                                            ) : (
-                                                <span className="text-ink-muted">{cell?.progress ? text('leaderboard.matrix.waiting') : '–'}</span>
-                                            )}
-                                            <span className="mt-1 block text-xs tabular-nums text-ink-muted">
-                                                {cell?.progress
-                                                    ? text('leaderboard.matrix.progress', { done: cell.progress.fatti, planned: cell.progress.previsti })
-                                                    : row ? text('leaderboard.matrix.chats', { n: row.chat ?? 0 }) : ''}
-                                            </span>
+                                        <td key={col.key} className="border-b border-line px-3 py-2 text-right tabular-nums"
+                                            style={typeof val === 'number' ? { background: valueColor(val, ABSOLUTE_DOMAIN) } : undefined}>
+                                            {typeof val === 'number' ? val.toFixed(1) : '–'}
                                         </td>
                                     );
                                 })}
@@ -301,18 +552,18 @@ const SEVERITY_DOMAINS = {
 } as const;
 
 function SeverityTable({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
-    const columns: { key: keyof typeof SEVERITY_DOMAINS; label: ResearchTextKey }[] = [
-        { key: 'rotte_grave', label: 'leaderboard.severity.grave' },
-        { key: 'rotte_media', label: 'leaderboard.severity.media' },
-        { key: 'rotte_lieve', label: 'leaderboard.severity.lieve' },
-        { key: 'bloccanti', label: 'leaderboard.severity.total' },
+    const columns: { key: keyof typeof SEVERITY_DOMAINS; label: ResearchTextKey; severityParam: string }[] = [
+        { key: 'rotte_grave', label: 'leaderboard.severity.grave', severityParam: 'grave' },
+        { key: 'rotte_media', label: 'leaderboard.severity.media', severityParam: 'media' },
+        { key: 'rotte_lieve', label: 'leaderboard.severity.lieve', severityParam: 'lieve' },
+        { key: 'bloccanti', label: 'leaderboard.severity.total', severityParam: 'any' },
     ];
     const ordered = [...rows].sort((a, b) => (a.rotte_grave ?? a.bloccanti ?? 1) - (b.rotte_grave ?? b.bloccanti ?? 1) || (a.bloccanti ?? 1) - (b.bloccanti ?? 1));
     const head = 'border-b border-line px-3 py-2 text-right text-xs font-semibold text-ink-muted';
     return (
         <Card title={text('leaderboard.severity')}>
             <p className="text-sm text-ink-muted">{text('leaderboard.severity.note')}</p>
-            <div className="overflow-x-auto" tabIndex={0}>
+            <div className="hidden overflow-x-auto sm:block" tabIndex={0}>
                 <table className="w-full border-separate border-spacing-0 text-sm text-ink-body">
                     <thead className="bg-surface-sunken">
                         <tr>
@@ -321,23 +572,71 @@ function SeverityTable({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
                         </tr>
                     </thead>
                     <tbody>
-                        {ordered.map((row) => (
-                            <tr key={row.variante}>
-                                <th scope="row" className="border-b border-line px-3 py-2 text-left font-semibold text-ink">{shortName(row)}</th>
-                                {columns.map((column) => {
-                                    const value = row[column.key];
-                                    return (
-                                        <td key={column.key} className="border-b border-line px-3 py-2 text-right tabular-nums"
-                                            style={typeof value === 'number' ? { background: valueColor(value, SEVERITY_DOMAINS[column.key]) } : undefined}>
-                                            {percent(value, 1)}
-                                        </td>
-                                    );
-                                })}
-                            </tr>
-                        ))}
+                        {ordered.map((row) => {
+                            const causes = Object.entries(row.difetti ?? {}).slice(0, 3);
+                            return (
+                                <tr key={row.variante}>
+                                    <th scope="row" className="border-b border-line px-3 py-2 text-left font-semibold text-ink">
+                                        {shortName(row)}
+                                        {causes.length > 0 && row.cartella && (
+                                            <div className="mt-1 flex flex-wrap gap-1 font-normal">
+                                                {causes.map(([cause, share]) => (
+                                                    <Link
+                                                        key={cause}
+                                                        href={`/ricerca/chat?folder=${encodeURIComponent(row.cartella!)}&defect=${encodeURIComponent(cause)}`}
+                                                        className="rounded-control border border-line bg-surface-sunken px-1.5 py-0.5 text-[11px] text-link hover:underline"
+                                                    >
+                                                        {cause} {percent(share, 1)}
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </th>
+                                    {columns.map((column) => {
+                                        const value = row[column.key];
+                                        const linkable = typeof value === 'number' && value > 0 && row.cartella;
+                                        return (
+                                            <td key={column.key} className="border-b border-line px-3 py-2 text-right align-top tabular-nums"
+                                                style={typeof value === 'number' ? { background: valueColor(value, SEVERITY_DOMAINS[column.key]) } : undefined}>
+                                                {linkable ? (
+                                                    <Link href={`/ricerca/chat?folder=${encodeURIComponent(row.cartella!)}&severity=${column.severityParam}`}
+                                                        className="font-semibold text-ink underline decoration-dotted underline-offset-2 hover:text-link">
+                                                        {percent(value, 1)}
+                                                    </Link>
+                                                ) : percent(value, 1)}
+                                            </td>
+                                        );
+                                    })}
+                                </tr>
+                            );
+                        })}
                     </tbody>
                 </table>
             </div>
+            <ul className="space-y-2 sm:hidden">
+                {ordered.map((row) => (
+                    <li key={row.variante} className="space-y-1.5 rounded-control border border-line bg-surface-raised p-3 text-sm">
+                        <p className="font-semibold text-ink">{shortName(row)}</p>
+                        <div className="grid grid-cols-4 gap-1.5 text-center text-xs tabular-nums">
+                            {columns.map((column) => {
+                                const value = row[column.key];
+                                return (
+                                    <div key={column.key} className="rounded-control border border-line p-1"
+                                        style={typeof value === 'number' ? { background: valueColor(value, SEVERITY_DOMAINS[column.key]) } : undefined}>
+                                        <span className="block text-[10px] text-ink-muted">{text(column.label)}</span>
+                                        {typeof value === 'number' && value > 0 && row.cartella ? (
+                                            <Link href={`/ricerca/chat?folder=${encodeURIComponent(row.cartella)}&severity=${column.severityParam}`}
+                                                className="font-semibold text-ink underline">
+                                                {percent(value, 1)}
+                                            </Link>
+                                        ) : <span>{percent(value, 1)}</span>}
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </li>
+                ))}
+            </ul>
         </Card>
     );
 }

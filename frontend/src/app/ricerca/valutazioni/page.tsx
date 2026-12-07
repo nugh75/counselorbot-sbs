@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Callout } from '@/components/ui/Callout';
@@ -22,12 +23,14 @@ import {
     singleChoice,
     toggleMulti,
     toggleSingle,
+    type CalibrationSummary,
     type EvaluationAnswer,
     type EvaluationScale,
     type EvaluationTask,
     type EvaluationTaskSummary,
 } from '@/lib/research-evaluations';
 import { cn } from '@/lib/utils';
+import { valueColor } from '@/lib/value-scale';
 
 type Load = 'loading' | 'ready' | 'unavailable' | 'error';
 type Save = 'idle' | 'saving' | 'saved' | 'error';
@@ -219,6 +222,22 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
     const note = typeof answer?.note === 'string' ? answer.note : '';
     const allDone = done === task.cases.length;
     const markable = canMark(task, answer);
+    const [calibration, setCalibration] = useState<CalibrationSummary | null>(null);
+
+    useEffect(() => {
+        if (!allDone || !task.actions.scale) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect -- clear calibration when task incomplete
+            setCalibration(null);
+            return;
+        }
+        let alive = true;
+        apiFetch(`/api/research/evaluations/${encodeURIComponent(task.id)}/calibration`)
+            .then(async (res) => {
+                if (alive && res.ok) setCalibration(await res.json());
+            })
+            .catch(() => {});
+        return () => { alive = false; };
+    }, [allDone, task.actions.scale, task.id]);
 
     return (
         <div className="space-y-4">
@@ -258,6 +277,12 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
             </nav>
 
             {allDone && <Callout variant="success">{text('evaluations.allDone')}</Callout>}
+            {!allDone && scale && (
+                <p className="text-xs text-ink-muted">{text('evaluations.calibration.locked', { done, total: task.cases.length })}</p>
+            )}
+            {allDone && calibration?.available && (
+                <CalibrationPanel calibration={calibration} task={task} onJumpCase={go} text={text} />
+            )}
 
             <div className="grid gap-4 lg:grid-cols-12">
                 <article aria-label={text('evaluations.context')} className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card lg:col-span-7">
@@ -341,6 +366,97 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
                 </section>
             </div>
         </div>
+    );
+}
+
+// Pannello di accordo umani <-> giudice e inter-rater: visibile solo quando l'utente ha completato tutti i casi.
+function CalibrationPanel({ calibration, task, onJumpCase, text }: {
+    calibration: CalibrationSummary;
+    task: EvaluationTask;
+    onJumpCase: (index: number) => void;
+    text: Text;
+}) {
+    const pct = (v: number | null) => (typeof v === 'number' ? `${Math.round(v * 100)}%` : '–');
+    const caseIndexById = new Map(task.cases.map((c, idx) => [c.id, idx]));
+    const statusFor = (agree: number | null): { labelKey: ResearchTextKey } => {
+        if (agree === null) return { labelKey: 'evaluations.calibration.pending' };
+        if (agree >= 0.8) return { labelKey: 'evaluations.calibration.ok' };
+        if (agree >= 0.65) return { labelKey: 'evaluations.calibration.border' };
+        return { labelKey: 'evaluations.calibration.rework' };
+    };
+    const criteria = calibration.criteria ?? [];
+    const disagreements = calibration.disagreements ?? [];
+    return (
+        <section className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card">
+            <div className="space-y-1">
+                <h2 className="text-base font-semibold text-ink">{text('evaluations.calibration.title')}</h2>
+                <p className="text-xs text-ink-muted">
+                    {text('evaluations.calibration.evaluators', { n: calibration.evaluators ?? 1, judge: calibration.judge_model ?? '–' })}
+                </p>
+            </div>
+            <div className="overflow-x-auto">
+                <table className="w-full border-separate border-spacing-0 text-sm text-ink-body">
+                    <thead className="bg-surface-sunken">
+                        <tr>
+                            <th scope="col" className="border-b border-line px-3 py-2 text-left text-xs font-semibold text-ink-muted">{text('evaluations.calibration.criterion')}</th>
+                            <th scope="col" className="border-b border-line px-3 py-2 text-right text-xs font-semibold text-ink-muted">{text('evaluations.calibration.interRater')}</th>
+                            <th scope="col" className="border-b border-line px-3 py-2 text-right text-xs font-semibold text-ink-muted">{text('evaluations.calibration.judge')}</th>
+                            <th scope="col" className="border-b border-line px-3 py-2 text-left text-xs font-semibold text-ink-muted">{text('evaluations.calibration.status')}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {criteria.map((c) => {
+                            const status = statusFor(c.judge_agreement);
+                            return (
+                                <tr key={c.key}>
+                                    <th scope="row" className="border-b border-line px-3 py-2 text-left font-semibold text-ink">{c.label}</th>
+                                    <td className="border-b border-line px-3 py-2 text-right tabular-nums">
+                                        {c.inter_rater_pairs > 0 ? `${pct(c.inter_rater_exact)} (${pct(c.inter_rater_close)})` : '–'}
+                                    </td>
+                                    <td className="border-b border-line px-3 py-2 text-right tabular-nums"
+                                        style={typeof c.judge_agreement === 'number' ? { background: valueColor(c.judge_agreement * 100, { min: 50, max: 90 }) } : undefined}>
+                                        {c.judge_cases > 0 ? `${pct(c.judge_agreement)} (${c.judge_cases})` : '–'}
+                                    </td>
+                                    <td className="border-b border-line px-3 py-2 text-xs font-semibold text-ink">{text(status.labelKey)}</td>
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                </table>
+            </div>
+            {disagreements.length > 0 && (
+                <details className="rounded-control border border-line bg-surface-raised p-3 text-sm">
+                    <summary className="cursor-pointer font-semibold text-ink">
+                        {text('evaluations.calibration.disagreements', { n: disagreements.length })}
+                    </summary>
+                    <ul className="mt-2 space-y-2">
+                        {disagreements.map((d, idx) => {
+                            const targetIdx = caseIndexById.get(d.case_id);
+                            return (
+                                <li key={`${d.case_id}-${d.criterion}-${idx}`} className="flex flex-wrap items-center gap-2 border-b border-line pb-2 text-xs last:border-b-0 last:pb-0">
+                                    <strong className="tabular-nums text-ink">{d.case_id}</strong>
+                                    <span className="text-ink-body">{d.criterion_label}</span>
+                                    <span className="rounded-control bg-surface px-1.5 py-0.5 text-ink-muted">
+                                        {text('evaluations.calibration.human')}: {d.human_label} · {text('evaluations.calibration.judgeCol')}: {d.judge_label}
+                                    </span>
+                                    <span className="ml-auto flex items-center gap-2">
+                                        {typeof targetIdx === 'number' && (
+                                            <Button size="sm" variant="ghost" onClick={() => onJumpCase(targetIdx)}>{text('evaluations.calibration.jump')}</Button>
+                                        )}
+                                        {d.folder && d.file && (
+                                            <Link href={`/ricerca/chat?folder=${encodeURIComponent(d.folder)}&file=${encodeURIComponent(d.file)}${typeof d.turn === 'number' ? `&turn=${d.turn}` : ''}`}
+                                                className="font-semibold text-link hover:underline">
+                                                {text('evaluations.calibration.openChat')}
+                                            </Link>
+                                        )}
+                                    </span>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </details>
+            )}
+        </section>
     );
 }
 

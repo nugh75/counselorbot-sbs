@@ -5,7 +5,7 @@ import { apiFetch } from './auth.ts';
 // backend e per docenti, ricercatori e admin. GET /research elenca le sezioni
 // visibili; un 404 (flag spento, ruolo non ammesso) le nasconde tutte. Il
 // server resta il solo guardiano: questo stato decide solo il menu.
-export type ResearchSection = 'evaluations' | 'leaderboard' | 'experiments' | 'docs';
+export type ResearchSection = 'home' | 'evaluations' | 'leaderboard' | 'experiments' | 'chats' | 'docs';
 
 export interface ResearchAccess {
     sections: ResearchSection[];

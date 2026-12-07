@@ -121,3 +121,41 @@ export function canMark(task: EvaluationTask, answer: EvaluationAnswer | undefin
     const votes = scaleVotes(answer, scale);
     return scale.criteria.every((c) => typeof votes[c.key] === 'number');
 }
+
+export interface CalibrationCriterion {
+    key: string;
+    label: string;
+    distribution: Record<string, number>;
+    inter_rater_pairs: number;
+    inter_rater_exact: number | null;
+    inter_rater_close: number | null;
+    judge_cases: number;
+    judge_agreement: number | null;
+    judge_exact: number | null;
+}
+
+export interface CalibrationDisagreement {
+    case_id: string;
+    criterion: string;
+    criterion_label: string;
+    human_label: string;
+    judge_label: string;
+    folder?: string | null;
+    file?: string | null;
+    turn?: number | null;
+    instrument?: string | null;
+    step?: string | null;
+}
+
+export interface CalibrationSummary {
+    available: boolean;
+    reason?: 'complete_first' | 'no_scale';
+    done?: number;
+    total?: number;
+    task_id?: string;
+    evaluators?: number;
+    cases_total?: number;
+    judge_model?: string | null;
+    criteria?: CalibrationCriterion[];
+    disagreements?: CalibrationDisagreement[];
+}

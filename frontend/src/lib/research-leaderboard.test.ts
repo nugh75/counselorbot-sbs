@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
-import { ALL_GIRI, absoluteRows, bestAbsolute, defaultGiro, filterRows, giroProgress, giroRows, parseFolder, settingMatrix, headline, instrumentNames, isReliable, percent, score, scoreInterval, sortRows, winShare, type LeaderboardRow } from './research-leaderboard.ts';
+import { ALL_GIRI, absoluteRows, bestAbsolute, defaultGiro, discardedInGiro, filterRows, giroProgress, giroRows, intervalsOverlap, parseFolder, settingMatrix, headline, instrumentNames, isReliable, percent, score, scoreInterval, sortRows, tiedLeaders, winShare, type LeaderboardRow } from './research-leaderboard.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { headerNavigation } from './header-navigation.ts';
 import type { ResearchSection } from './research-access';
@@ -42,7 +42,7 @@ test('the research group lists every section the backend opens', () => {
     const identity = { email: '', username: 'd', name: 'D', groups: ['docenti'], is_admin: false, authenticated: true };
     const keys = (sections: ResearchSection[]) => headerNavigation({ identity, access: null, accessLoading: false, research: { sections } })
         .links.filter((link: { group: string }) => link.group === 'research').map((link: { key: string }) => link.key);
-    assert.deepEqual(keys(['evaluations', 'leaderboard', 'docs']), ['research-evaluations', 'research-leaderboard', 'research-docs']);
+    assert.deepEqual(keys(['evaluations', 'leaderboard', 'docs']), ['research-leaderboard', 'research-evaluations', 'research-docs']);
     assert.deepEqual(keys(['leaderboard']), ['research-leaderboard']);
 });
 
@@ -112,4 +112,37 @@ test('best of a round needs enough chats and few blocking replies', () => {
     const rows = [{ ...base, variante: 'few', assoluto: 90, chat: 2 }, { ...base, variante: 'broken', assoluto: 85, chat: 10, bloccanti: 0.3 },
         { ...base, variante: 'ok', assoluto: 75, chat: 10 }];
     assert.equal(bestAbsolute(rows)?.variante, 'ok');
+});
+
+test('tiedLeaders detects overlapping 95% intervals and provisional standings', () => {
+    const base = { modello: 'x', canale: 'local', bloccanti: 0.05, chat: 10 } as LeaderboardRow;
+    const a = { ...base, variante: 'a', assoluto: 78.0, assoluto_min: 72.0, assoluto_max: 84.0 };
+    const b = { ...base, variante: 'b', assoluto: 75.0, assoluto_min: 70.0, assoluto_max: 80.0 };
+    const c = { ...base, variante: 'c', assoluto: 62.0, assoluto_min: 55.0, assoluto_max: 68.0 };
+    assert.equal(intervalsOverlap(a, b), true);
+    assert.equal(intervalsOverlap(a, c), false);
+    const res = tiedLeaders([c, b, a]);
+    assert.equal(res.provisional, false);
+    assert.deepEqual(res.leaders.map((r) => r.variante), ['a', 'b']);
+
+    const prov = tiedLeaders([{ ...base, variante: 'early', chat: 2, assoluto: 81.0 }]);
+    assert.equal(prov.provisional, true);
+    assert.deepEqual(prov.leaders.map((r) => r.variante), ['early']);
+});
+
+test('discardedInGiro extracts stopped variants and keeps round twins out of giro views', () => {
+    const giro = {
+        id: 'v2', titolo: 'Giro v2',
+        avanzamento: {
+            'g4-x-v2': { fatti: 5, previsti: 18 },
+            'e4b-x-v2': { fatti: 4, previsti: 18, fermati: 14, motivo: 'scarto precoce' },
+        },
+    };
+    assert.deepEqual(discardedInGiro(giro), [{ folder: 'e4b-x-v2', fermati: 14, motivo: 'scarto precoce' }]);
+    const rows = [
+        { variante: 'twin', modello: 'g', canale: 'local', giro: null },
+        { variante: 'v2', modello: 'g', canale: 'local', giro: 'v2' },
+    ] as LeaderboardRow[];
+    assert.deepEqual(giroRows(rows, 'v2').map((r) => r.variante), ['v2']);
+    assert.equal(giroRows(rows, ALL_GIRI).length, 2);
 });

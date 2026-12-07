@@ -43,8 +43,35 @@ export interface LeaderboardRow {
     rotte_grave?: number | null;
     rotte_media?: number | null;
     rotte_lieve?: number | null;
+    difetti?: Record<string, number>;
+    confronto_giro?: {
+        giro_precedente: string;
+        cartella_precedente: string;
+        chat_comuni: number;
+        assoluto_ora: number | null;
+        assoluto_prima: number | null;
+        delta_assoluto: number | null;
+        delta_min: number | null;
+        delta_max: number | null;
+        bloccanti_ora?: number | null;
+        bloccanti_prima?: number | null;
+        delta_bloccanti: number | null;
+        grave_ora?: number | null;
+        grave_prima?: number | null;
+        delta_grave: number | null;
+    } | null;
+    aree_v3?: {
+        A?: number | null;
+        B?: number | null;
+        C?: number | null;
+        D?: number | null;
+        E?: number | null;
+        F?: number | null;
+        totale?: number | null;
+    } | null;
     affidabile?: string | null;
     secondi_risposta?: number | null;
+    ttft_secondi?: number | null;
     // Costi per risposta del counselor (scripts/leaderboard_rows.py, dai log delle chat simulate).
     token_ingresso?: number | null;
     token_uscita?: number | null;
@@ -64,6 +91,11 @@ export interface LeaderboardMeta {
     lang?: string;
 }
 
+export interface V3Stato {
+    tarata: boolean;
+    pesi?: Record<string, number>;
+}
+
 export interface Leaderboard {
     available: boolean;
     rows: LeaderboardRow[];
@@ -71,16 +103,25 @@ export interface Leaderboard {
     instruments?: Record<string, LeaderboardRow[]>;
     meta: LeaderboardMeta[];
     giri?: Giro[];
+    v3_stato?: V3Stato | null;
 }
 
 // Giro: una versione di codice e prompt provata da ogni variante sulle stesse situazioni.
+export interface GiroProgressCell {
+    fatti: number;
+    previsti: number;
+    fermati?: number;
+    motivo?: string;
+}
+
 export interface Giro {
     id: string;
     titolo: string;
     data?: string;
+    comparabile?: boolean;
     descrizione?: string;
-    // Per cartella: blocchi della coda fatti e previsti (una chat per blocco).
-    avanzamento?: Record<string, { fatti: number; previsti: number }>;
+    // Per cartella: blocchi della coda fatti, previsti e fermati dallo scarto precoce.
+    avanzamento?: Record<string, GiroProgressCell>;
 }
 
 export type ChannelFilter = 'all' | 'local' | 'api';
@@ -211,7 +252,7 @@ export function parseFolder(folder: string): { modello: string; setting: Setting
 
 export interface MatrixCell {
     row?: LeaderboardRow;
-    progress?: { fatti: number; previsti: number };
+    progress?: GiroProgressCell;
 }
 
 export interface MatrixRow {
@@ -253,4 +294,40 @@ export function settingMatrix(rows: LeaderboardRow[], giro?: Giro): { settings: 
 // Migliore del giro: punteggio assoluto più alto tra le varianti affidabili con abbastanza chat.
 export function bestAbsolute(rows: LeaderboardRow[]): LeaderboardRow | null {
     return absoluteRows(rows).find((row) => isReliable(row) && (row.chat ?? 0) >= FEW_CHATS) ?? null;
+}
+
+// Due varianti hanno intervalli al 95% sovrapposti sul punteggio assoluto (non distinguibili).
+export function intervalsOverlap(a: LeaderboardRow, b: LeaderboardRow): boolean {
+    if (
+        typeof a.assoluto_min === 'number' && typeof a.assoluto_max === 'number'
+        && typeof b.assoluto_min === 'number' && typeof b.assoluto_max === 'number'
+    ) {
+        return a.assoluto_max >= b.assoluto_min && b.assoluto_max >= a.assoluto_min;
+    }
+    return false;
+}
+
+// Restituisce i leader statistici (tutte le varianti affidabili con intervallo sovrapposto al 1°);
+// se nessuna variante ha ancora almeno FEW_CHATS chat, restituisce la miglior provvisoria con provisional=true.
+export function tiedLeaders(rows: LeaderboardRow[]): { leaders: LeaderboardRow[]; provisional: boolean } {
+    const reliable = absoluteRows(rows).filter(isReliable);
+    const ready = reliable.filter((row) => (row.chat ?? 0) >= FEW_CHATS);
+    if (ready.length > 0) {
+        const top = ready[0];
+        const leaders = ready.filter((row) => row === top || intervalsOverlap(top, row));
+        return { leaders, provisional: false };
+    }
+    if (reliable.length > 0) {
+        const top = reliable[0];
+        const leaders = reliable.filter((row) => row === top || intervalsOverlap(top, row));
+        return { leaders, provisional: true };
+    }
+    return { leaders: [], provisional: false };
+}
+
+export function discardedInGiro(giro: Giro | undefined): { folder: string; fermati: number; motivo: string }[] {
+    return Object.entries(giro?.avanzamento ?? {})
+        .filter(([, cell]) => (cell.fermati ?? 0) > 0 && Boolean(cell.motivo))
+        .map(([folder, cell]) => ({ folder, fermati: cell.fermati ?? 0, motivo: cell.motivo ?? '' }))
+        .sort((a, b) => a.folder.localeCompare(b.folder));
 }

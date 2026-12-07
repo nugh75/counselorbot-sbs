@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Link from 'next/link';
 import { CheckCircle2, ChevronRight, CircleDashed, CirclePause, XCircle } from 'lucide-react';
 import type { ResearchTextKey } from '@/lib/i18n-research';
 import {
@@ -105,7 +106,13 @@ function PairVerdict({ pair, locale, text }: { pair: ChangePair; locale: string;
                 ))}
             </ul>
             <div className="space-y-2">
-                <p className="text-xs text-ink-muted">{text('experiments.progress.chats', { n: pair.chat })}</p>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                    <span>{text('experiments.progress.chats', { n: pair.chat })}</span>
+                    <Link href={`/ricerca/chat?folder=${encodeURIComponent(pair.dopo)}&compare=${encodeURIComponent(pair.prima)}`}
+                        className="ml-auto font-semibold text-link hover:underline">
+                        {text('experiments.compareTwins')}
+                    </Link>
+                </div>
                 <ProgressRow label={text('experiments.before')} progress={pair.avanzamento?.prima} locale={locale} text={text} />
                 <ProgressRow label={text('experiments.after')} progress={pair.avanzamento?.dopo} locale={locale} text={text} />
             </div>

@@ -23,10 +23,13 @@ import {
     type Criterion,
     type Dimension,
     type Experiments,
+    type RoundHistoryStep,
     type Side,
     type Verdict,
 } from '@/lib/research-experiments';
+import { ABSOLUTE_DOMAIN } from '@/lib/research-leaderboard';
 import { cn } from '@/lib/utils';
+import { valueColor } from '@/lib/value-scale';
 
 type Load = 'loading' | 'ready' | 'unavailable' | 'error';
 type Text = (key: ResearchTextKey, values?: Record<string, string | number>) => string;
@@ -81,6 +84,9 @@ export default function ResearchExperimentsPage() {
                 {load === 'ready' && data && (!data.available || data.changes.length === 0) && <Callout>{text('experiments.missing')}</Callout>}
                 {load === 'ready' && data?.available && data.changes.length > 0 && (
                     <>
+                        {data.storia_giri && data.storia_giri.length > 0 && (
+                            <RoundHistoryPanel steps={data.storia_giri} text={text} />
+                        )}
                         <BaselinePanel changes={data.changes} onSelect={setSelected} text={text} />
                         <ChangeList changes={data.changes} selected={selected} onSelect={setSelected} text={text} />
                         {change && <ChangeDetail change={change} judge={data.judge ?? '–'} version={data.version ?? '–'} lang={lang} text={text} />}
@@ -92,6 +98,78 @@ export default function ResearchExperimentsPage() {
                 )}
             </section>
         </div>
+    );
+}
+
+// Storia dei giri: grafico a gradini e riepilogo v1 -> v2 sulle sole chat comuni.
+function RoundHistoryPanel({ steps, text }: { steps: RoundHistoryStep[]; text: Text }) {
+    const scored = steps.filter((s) => typeof s.assoluto === 'number');
+    return (
+        <section className="space-y-3 rounded-card border border-line bg-surface p-4 shadow-card">
+            <h2 className="text-base font-semibold text-ink">{text('experiments.history.title')}</h2>
+            <p className="text-sm text-ink-muted">{text('experiments.history.note')}</p>
+            {scored.length >= 2 && (
+                <div className="overflow-x-auto">
+                    <svg viewBox={`0 0 ${Math.max(360, scored.length * 160)} 110`} className="h-28 w-full max-w-2xl" role="img" aria-label={text('experiments.history.title')}>
+                        {[50, 75, 100].map((v) => {
+                            const y = 92 - ((v - 40) / 60) * 76;
+                            return (
+                                <g key={v}>
+                                    <line x1={32} x2={scored.length * 160} y1={y} y2={y} stroke="var(--line)" strokeWidth={1} />
+                                    <text x={26} y={y} dy="0.32em" textAnchor="end" fontSize={10} fill="var(--ink-muted)">{v}</text>
+                                </g>
+                            );
+                        })}
+                        {scored.map((step, idx) => {
+                            const x = 60 + idx * 140;
+                            const val = step.assoluto ?? 0;
+                            const y = 92 - ((Math.max(40, Math.min(100, val)) - 40) / 60) * 76;
+                            const next = scored[idx + 1];
+                            const nextX = 60 + (idx + 1) * 140;
+                            const nextY = next ? 92 - ((Math.max(40, Math.min(100, next.assoluto ?? 0)) - 40) / 60) * 76 : y;
+                            return (
+                                <g key={step.id}>
+                                    {next && (
+                                        <path d={`M ${x} ${y} H ${nextX} V ${nextY}`} fill="none" stroke="var(--brand)" strokeWidth={2.5} />
+                                    )}
+                                    <circle cx={x} cy={y} r={5} fill="var(--brand)" stroke="var(--surface)" strokeWidth={1.5} />
+                                    <text x={x} y={y - 9} textAnchor="middle" fontSize={11} fontWeight="bold" fill="var(--ink)">{val.toFixed(1)}</text>
+                                    <text x={x} y={106} textAnchor="middle" fontSize={11} fill="var(--ink-muted)">{step.id}</text>
+                                </g>
+                            );
+                        })}
+                    </svg>
+                </div>
+            )}
+            <div className="grid gap-3 md:grid-cols-2">
+                {steps.map((step) => (
+                    <div key={step.id} className="space-y-1.5 rounded-control border border-line bg-surface-raised p-3 text-sm">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <strong className="text-ink">{step.titolo}</strong>
+                            <span className="text-xs text-ink-muted">{step.data}</span>
+                            {typeof step.assoluto === 'number' && (
+                                <span className="ml-auto rounded-control px-2 py-0.5 text-xs font-semibold tabular-nums text-ink"
+                                    style={{ background: valueColor(step.assoluto, ABSOLUTE_DOMAIN) }}>
+                                    {step.assoluto.toFixed(1)}
+                                    {typeof step.assoluto_min === 'number' && typeof step.assoluto_max === 'number'
+                                        ? ` (${Math.round(step.assoluto_min)}–${Math.round(step.assoluto_max)})` : ''}
+                                </span>
+                            )}
+                        </div>
+                        <p className="text-xs text-ink-muted">
+                            {text('experiments.history.step', { n: step.chat_comuni, variants: step.varianti_comuni })}
+                            {typeof step.rotte_grave === 'number' && ` · ${text('experiments.outcome.grave')}: ${(step.rotte_grave * 100).toFixed(1)}%`}
+                        </p>
+                        {step.modifiche_promosse.length > 0 && (
+                            <p className="text-xs text-ink-body">
+                                <span className="font-semibold">{text('experiments.history.promoted')} </span>
+                                {step.modifiche_promosse.map((m) => m.pr ? `${m.titolo} (#${m.pr})` : m.titolo).join(' · ')}
+                            </p>
+                        )}
+                    </div>
+                ))}
+            </div>
+        </section>
     );
 }
 

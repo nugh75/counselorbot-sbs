@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight, MessageSquareQuote } from 'lucide-react';
 import type { ResearchTextKey } from '@/lib/i18n-research';
 import { pairOutcome, type Change, type ChangeCard, type ChangePair, type ExampleReply } from '@/lib/research-experiments';
@@ -127,6 +128,16 @@ function PairStory({ pair, verdict, locale, text }: { pair: ChangePair; verdict:
                 {verdict}
             </div>
             <ul className="space-y-1 text-sm text-ink-body">
+                {typeof pair.valori_prima.assoluto === 'number' && typeof pair.valori_dopo.assoluto === 'number' && (
+                    <li>
+                        <span className="font-semibold">{text('experiments.outcome.absolute')}</span>: {pair.valori_prima.assoluto.toFixed(1)} → {pair.valori_dopo.assoluto.toFixed(1)}
+                    </li>
+                )}
+                {typeof pair.valori_prima.rotte_grave === 'number' && typeof pair.valori_dopo.rotte_grave === 'number' && (
+                    <li>
+                        <span className="font-semibold">{text('experiments.outcome.grave')}</span>: {pct(pair.valori_prima.rotte_grave)} → {pct(pair.valori_dopo.rotte_grave)}
+                    </li>
+                )}
                 <li>
                     <span className="font-semibold">{text('experiments.outcome.blocked')}</span>: {pct(out.blocked.before)} → {pct(out.blocked.after)}
                     {' — '}{text(`experiments.outcome.trend.${out.blocked.trend}` as ResearchTextKey)}
@@ -142,7 +153,13 @@ function PairStory({ pair, verdict, locale, text }: { pair: ChangePair; verdict:
                 </li>
                 <li><span className="font-semibold">{text('experiments.outcome.speed')}</span>: {speed}</li>
             </ul>
-            <p className="text-xs text-ink-muted">{text('experiments.chats', { n: pair.chat, instruments: pair.strumenti.join(', ') })}</p>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                <span>{text('experiments.chats', { n: pair.chat, instruments: pair.strumenti.join(', ') })}</span>
+                <Link href={`/ricerca/chat?folder=${encodeURIComponent(pair.dopo)}&compare=${encodeURIComponent(pair.prima)}`}
+                    className="ml-auto font-semibold text-link hover:underline">
+                    {text('experiments.compareTwins')}
+                </Link>
+            </div>
         </div>
     );
 }
