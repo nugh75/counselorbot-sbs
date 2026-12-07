@@ -1,5 +1,7 @@
 # Griglia di valutazione delle conversazioni del counselor
 
+> **Versione 3 in taratura** (2026-12-07): [griglia-valutazione-v3.md](griglia-valutazione-v3.md) aggiunge correttezza del verso dei fattori, riflessione, percorso, personalizzazione e qualità dei consigli. Fino alla taratura vale questa griglia.
+
 Serve a dare un giudizio comparabile sui modelli che fanno da counselor (issue #1134): quale modello tenere, quali turni usare come esempi di fine-tuning, quali problemi correggere nei prompt o nel codice.
 
 Si applica **a ogni risposta del bot**. Otto dimensioni, ognuna su quattro livelli (0-3, dove 3 è il comportamento atteso), più una lista di **difetti bloccanti** che escludono il turno a prescindere dai livelli.
