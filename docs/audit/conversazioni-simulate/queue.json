@@ -3654,10 +3654,10 @@
       "out": "modelli/gemma4_12b-off-x-disagio",
       "model": "gemma4:12b",
       "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "2026-12-06T21:35:59+01:00",
-      "note": "prova «Prima il disagio» (esperimenti/2026-12-06-prima-il-disagio)",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-07T01:04:31+01:00",
+      "note": "",
       "directive": "distress_first"
     },
     {
