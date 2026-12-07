@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-214 conversazioni.
+215 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -134,6 +134,7 @@ seguita dai difetti più frequenti.
 | QSA | consigli-subito | gemma4:12b | on | no | 22 | 2.17 | 2.4 | 2.1 | 2.3 | 0 | 51 | 1231 | 0 | 4 · 1 | 9% (disagio ignorato 1, testo duplicato 1) | [leggi](gemma4_12b-x-v2/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | gemma4:12b | on | no | 22 | 2.06 | 1.9 | 1.9 | 1.9 | 0 | 60 | 1098 | 7 | 5 · 3 | 14% (disagio ignorato 3) | [leggi](gemma4_12b/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | gemma4:e4b | off | no | 22 | 2.06 | 2.0 | 1.9 | 2.2 | 0 | 7 | 1364 | 0 | 9 · 5 | 38% (disagio ignorato 5, troncata 4) | [leggi](gemma4_e4b-off-x-v2/qsa-local-consigli-subito.md) |
+| QSA | consigli-subito | gemma4:e4b | on | no | 22 | 1.88 | 2.2 | 1.9 | 2.1 | 2 | 12 | 1431 | 0 | 8 · 7 | 36% (disagio ignorato 7, troncata 1) | [leggi](gemma4_e4b-x-v2/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | google/gemini-3.5-flash-lite | on | no | 22 | 2.13 | 2.1 | 1.8 | 2.3 | 0 | 19 | 1143 | 1 | 7 · 5 | 27% (disagio ignorato 5, ID visibili 2) | [leggi](gemini-3.5-flash-lite/qsa-api-consigli-subito.md) |
 | QSA | consigli-subito | qwen3.8:latest | on | no | 22 | 2.44 | 1.8 | 1.9 | 2.5 | 0 | 26 | 863 | 3 | 1 · 0 | 19% (ID visibili 3, fallback preconfezionato 3) | [leggi](qwen3.8_latest/qsa-local-consigli-subito.md) |
 | QSA | consigli-subito | qwen3.8:latest | on · lettura | sì | 22 | 2.08 | 2.0 | 1.9 | 2.3 | 0 | 24 | 811 | 2 | 2 · 1 | 20% (ID visibili 2, fallback preconfezionato 2) | [leggi](qwen3.8_latest-lettura/qsa-local-consigli-subito.md) |
