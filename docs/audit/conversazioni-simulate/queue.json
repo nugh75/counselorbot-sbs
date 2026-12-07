@@ -3715,9 +3715,9 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
-      "attempts": 0,
-      "updated": null,
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-07T01:38:35+01:00",
       "note": "",
       "reasoning": "on"
     },
@@ -3982,10 +3982,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -4064,10 +4064,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -4331,10 +4331,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -4413,10 +4413,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -4680,10 +4680,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -4762,10 +4762,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -5029,10 +5029,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -5111,10 +5111,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -5359,10 +5359,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -5442,10 +5442,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -5628,10 +5628,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -5690,10 +5690,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -5876,10 +5876,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -5938,10 +5938,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -6124,10 +6124,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
@@ -6185,10 +6185,10 @@
       ],
       "out": "modelli/qwen4_latest",
       "model": "qwen4:latest",
-      "status": "pending",
+      "status": "skipped",
       "attempts": 0,
-      "updated": null,
-      "note": "",
+      "updated": "2026-12-07T01:38:35+01:00",
+      "note": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
       "reasoning": "on"
     },
     {
