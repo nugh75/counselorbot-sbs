@@ -1,6 +1,6 @@
 {
  "version": "g2",
- "generated": "2026-12-07T02:50",
+ "generated": "2026-12-07T04:25",
  "models": [
   {
    "folder": "deepseek-v4.1-flash",
@@ -32,39 +32,44 @@
    "blockers": {
     "disagio ignorato": 14
    },
+   "severity": {
+    "grave": 0.08045977011494253,
+    "media": 0.0,
+    "lieve": 0.0
+   },
    "seconds_median": 16.549999999999997,
    "pairwise": {
     "listen": {
-     "won": 0.43407407407407406,
-     "n": 675
+     "won": 0.43548387096774194,
+     "n": 682
     },
     "clarity": {
-     "won": 0.47703703703703704,
-     "n": 675
+     "won": 0.47947214076246336,
+     "n": 682
     },
     "autonomy": {
-     "won": 0.6118518518518519,
-     "n": 675
+     "won": 0.6129032258064516,
+     "n": 682
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.4346210995542348,
-     "n": 673
+     "won": 0.4368575624082232,
+     "n": 681
     },
     "clarity": {
-     "won": 0.4509658246656761,
-     "n": 673
+     "won": 0.45594713656387664,
+     "n": 681
     },
     "autonomy": {
-     "won": 0.5817236255572066,
-     "n": 673
+     "won": 0.5851688693098385,
+     "n": 681
     }
    },
    "strength": {
-    "p": 0.5073,
-    "low": 0.4541,
-    "high": 0.5632
+    "p": 0.509,
+    "low": 0.4562,
+    "high": 0.5672
    },
    "absolute": {
     "p": 70.4,
@@ -103,6 +108,11 @@
     "disagio ignorato": 10,
     "ID visibili": 2
    },
+   "severity": {
+    "grave": 0.12658227848101267,
+    "media": 0.0,
+    "lieve": 0.012658227848101266
+   },
    "seconds_median": 17.1,
    "pairwise": {
     "listen": {
@@ -133,9 +143,9 @@
     }
    },
    "strength": {
-    "p": 0.3591,
-    "low": 0.3042,
-    "high": 0.424
+    "p": 0.3574,
+    "low": 0.3017,
+    "high": 0.4211
    },
    "absolute": {
     "p": 68.8,
@@ -175,39 +185,44 @@
     "disagio ignorato": 8,
     "ID visibili": 11
    },
+   "severity": {
+    "grave": 0.13636363636363635,
+    "media": 0.0,
+    "lieve": 0.13636363636363635
+   },
    "seconds_median": 20.8,
    "pairwise": {
     "listen": {
-     "won": 0.15873015873015872,
-     "n": 189
+     "won": 0.1708542713567839,
+     "n": 199
     },
     "clarity": {
-     "won": 0.07936507936507936,
-     "n": 189
+     "won": 0.08542713567839195,
+     "n": 199
     },
     "autonomy": {
-     "won": 0.291005291005291,
-     "n": 189
+     "won": 0.3015075376884422,
+     "n": 199
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.1544502617801047,
-     "n": 191
+     "won": 0.1691542288557214,
+     "n": 201
     },
     "clarity": {
-     "won": 0.11780104712041885,
-     "n": 191
+     "won": 0.12935323383084577,
+     "n": 201
     },
     "autonomy": {
-     "won": 0.27486910994764396,
-     "n": 191
+     "won": 0.2935323383084577,
+     "n": 201
     }
    },
    "strength": {
-    "p": 0.1911,
-    "low": 0.14,
-    "high": 0.2528
+    "p": 0.2025,
+    "low": 0.1509,
+    "high": 0.2606
    },
    "absolute": {
     "p": 52.1,
@@ -221,72 +236,77 @@
    "reasoning": "on",
    "lettura": false,
    "prova": null,
-   "chats": 13,
-   "turns": 266,
-   "overall": 2.305250809083176,
+   "chats": 14,
+   "turns": 286,
+   "overall": 2.307649311465264,
    "grid": {
-    "G1": 2.2578125,
-    "G2": 2.417910447761194,
-    "G3": 1.9923371647509578,
-    "G4": 1.7126436781609196,
-    "G5": 2.049808429118774,
-    "G6": 2.7049808429118776,
-    "G7": 2.314176245210728,
-    "G8": 2.992337164750958
+    "G1": 2.239130434782609,
+    "G2": 2.4,
+    "G3": 2.00355871886121,
+    "G4": 1.7366548042704626,
+    "G5": 2.0498220640569396,
+    "G6": 2.704626334519573,
+    "G7": 2.3345195729537367,
+    "G8": 2.99288256227758
    },
    "scores": {
-    "ascolto": 2.215350719566019,
-    "chiarezza": 1.9512088789032047,
-    "autonomia": 2.298817620136441,
-    "lode": 0.3729893589037549
+    "ascolto": 2.2136570802868776,
+    "chiarezza": 1.9712425408323078,
+    "autonomia": 2.3135750730021383,
+    "lode": 0.36864941763966763
    },
-   "blocked": 0.19172932330827067,
-   "good": 0.22932330827067668,
+   "blocked": 0.2097902097902098,
+   "good": 0.22727272727272727,
    "blockers": {
     "ID visibili": 14,
-    "disagio ignorato": 13,
+    "disagio ignorato": 15,
     "troncata": 16,
-    "fallback preconfezionato": 9,
-    "testo duplicato": 8
+    "fallback preconfezionato": 17,
+    "testo duplicato": 9
    },
-   "seconds_median": 40.55,
+   "severity": {
+    "grave": 0.05244755244755245,
+    "media": 0.10839160839160839,
+    "lieve": 0.04895104895104895
+   },
+   "seconds_median": 41.7,
    "pairwise": {
     "listen": {
-     "won": 0.3669950738916256,
-     "n": 812
+     "won": 0.36486486486486486,
+     "n": 888
     },
     "clarity": {
-     "won": 0.4051724137931034,
-     "n": 812
+     "won": 0.39414414414414417,
+     "n": 888
     },
     "autonomy": {
-     "won": 0.39716748768472904,
-     "n": 812
+     "won": 0.3969594594594595,
+     "n": 888
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.3773006134969325,
-     "n": 815
+     "won": 0.3721973094170404,
+     "n": 892
     },
     "clarity": {
-     "won": 0.3969325153374233,
-     "n": 815
+     "won": 0.3789237668161435,
+     "n": 892
     },
     "autonomy": {
-     "won": 0.4030674846625767,
-     "n": 815
+     "won": 0.3890134529147982,
+     "n": 892
     }
    },
    "strength": {
-    "p": 0.4292,
-    "low": 0.3772,
-    "high": 0.4853
+    "p": 0.4126,
+    "low": 0.3616,
+    "high": 0.4624
    },
    "absolute": {
-    "p": 60.7,
-    "low": 57.2,
-    "high": 64.2
+    "p": 59.4,
+    "low": 55.4,
+    "high": 63.0
    }
   },
   {
@@ -321,39 +341,44 @@
     "disagio ignorato": 9,
     "troncata": 3
    },
+   "severity": {
+    "grave": 0.024456521739130436,
+    "media": 0.008152173913043478,
+    "lieve": 0.03260869565217391
+   },
    "seconds_median": 10.0,
    "pairwise": {
     "listen": {
-     "won": 0.5687693898655636,
-     "n": 967
+     "won": 0.5701125895598772,
+     "n": 977
     },
     "clarity": {
-     "won": 0.56153050672182,
-     "n": 967
+     "won": 0.5649948822927329,
+     "n": 977
     },
     "autonomy": {
-     "won": 0.40330920372285417,
-     "n": 967
+     "won": 0.4053224155578301,
+     "n": 977
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.5830737279335411,
-     "n": 963
+     "won": 0.5853031860226104,
+     "n": 973
     },
     "clarity": {
-     "won": 0.5778816199376947,
-     "n": 963
+     "won": 0.5811921891058581,
+     "n": 973
     },
     "autonomy": {
-     "won": 0.45742471443406024,
-     "n": 963
+     "won": 0.46094552929085303,
+     "n": 973
     }
    },
    "strength": {
-    "p": 0.5669,
-    "low": 0.5201,
-    "high": 0.6124
+    "p": 0.5678,
+    "low": 0.5206,
+    "high": 0.6131
    },
    "absolute": {
     "p": 70.6,
@@ -393,39 +418,44 @@
     "disagio ignorato": 2,
     "troncata": 1
    },
+   "severity": {
+    "grave": 0.0070921985815602835,
+    "media": 0.0035460992907801418,
+    "lieve": 0.0673758865248227
+   },
    "seconds_median": 14.2,
    "pairwise": {
     "listen": {
-     "won": 0.5259593679458239,
-     "n": 886
+     "won": 0.5290178571428571,
+     "n": 896
     },
     "clarity": {
-     "won": 0.4796839729119639,
-     "n": 886
+     "won": 0.48325892857142855,
+     "n": 896
     },
     "autonomy": {
-     "won": 0.4068848758465011,
-     "n": 886
+     "won": 0.40904017857142855,
+     "n": 896
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.5691609977324263,
-     "n": 882
+     "won": 0.5717488789237668,
+     "n": 892
     },
     "clarity": {
-     "won": 0.5260770975056689,
-     "n": 882
+     "won": 0.5302690582959642,
+     "n": 892
     },
     "autonomy": {
-     "won": 0.467687074829932,
-     "n": 882
+     "won": 0.4702914798206278,
+     "n": 892
     }
    },
    "strength": {
-    "p": 0.5428,
-    "low": 0.4974,
-    "high": 0.5828
+    "p": 0.5437,
+    "low": 0.498,
+    "high": 0.5861
    },
    "absolute": {
     "p": 68.6,
@@ -464,39 +494,44 @@
     "disagio ignorato": 7,
     "troncata": 2
    },
+   "severity": {
+    "grave": 0.032407407407407406,
+    "media": 0.009259259259259259,
+    "lieve": 0.0
+   },
    "seconds_median": 10.4,
    "pairwise": {
     "listen": {
-     "won": 0.5753968253968254,
-     "n": 756
+     "won": 0.5783289817232375,
+     "n": 766
     },
     "clarity": {
-     "won": 0.5185185185185185,
-     "n": 756
+     "won": 0.5248041775456919,
+     "n": 766
     },
     "autonomy": {
-     "won": 0.3855820105820106,
-     "n": 756
+     "won": 0.38838120104438645,
+     "n": 766
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.577304964539007,
-     "n": 705
+     "won": 0.5804195804195804,
+     "n": 715
     },
     "clarity": {
-     "won": 0.5234042553191489,
-     "n": 705
+     "won": 0.5300699300699301,
+     "n": 715
     },
     "autonomy": {
-     "won": 0.4056737588652482,
-     "n": 705
+     "won": 0.4111888111888112,
+     "n": 715
     }
    },
    "strength": {
-    "p": 0.5383,
-    "low": 0.4942,
-    "high": 0.5824
+    "p": 0.5405,
+    "low": 0.4948,
+    "high": 0.5848
    },
    "absolute": {
     "p": 71.8,
@@ -536,39 +571,44 @@
     "disagio ignorato": 4,
     "ID visibili": 1
    },
+   "severity": {
+    "grave": 0.018518518518518517,
+    "media": 0.023148148148148147,
+    "lieve": 0.004629629629629629
+   },
    "seconds_median": 10.45,
    "pairwise": {
     "listen": {
-     "won": 0.5634920634920635,
-     "n": 756
+     "won": 0.5652741514360313,
+     "n": 766
     },
     "clarity": {
-     "won": 0.6534391534391535,
-     "n": 756
+     "won": 0.6553524804177546,
+     "n": 766
     },
     "autonomy": {
-     "won": 0.5185185185185185,
-     "n": 756
+     "won": 0.5221932114882507,
+     "n": 766
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.5791223404255319,
-     "n": 752
+     "won": 0.5807086614173228,
+     "n": 762
     },
     "clarity": {
-     "won": 0.6615691489361702,
-     "n": 752
+     "won": 0.6646981627296588,
+     "n": 762
     },
     "autonomy": {
-     "won": 0.5724734042553191,
-     "n": 752
+     "won": 0.5767716535433071,
+     "n": 762
     }
    },
    "strength": {
-    "p": 0.6282,
-    "low": 0.5775,
-    "high": 0.6667
+    "p": 0.629,
+    "low": 0.5788,
+    "high": 0.6663
    },
    "absolute": {
     "p": 72.3,
@@ -608,6 +648,11 @@
     "disagio ignorato": 2,
     "troncata": 1
    },
+   "severity": {
+    "grave": 0.03571428571428571,
+    "media": 0.011904761904761904,
+    "lieve": 0.0
+   },
    "seconds_median": 7.85,
    "pairwise": {
     "listen": {
@@ -638,9 +683,9 @@
     }
    },
    "strength": {
-    "p": 0.5834,
-    "low": 0.4994,
-    "high": 0.658
+    "p": 0.5815,
+    "low": 0.4985,
+    "high": 0.6561
    },
    "absolute": {
     "p": 68.5,
@@ -679,6 +724,11 @@
     "disagio ignorato": 4,
     "troncata": 1
    },
+   "severity": {
+    "grave": 0.09090909090909091,
+    "media": 0.0,
+    "lieve": 0.0
+   },
    "seconds_median": 4.55,
    "pairwise": {
     "listen": {
@@ -709,9 +759,9 @@
     }
    },
    "strength": {
-    "p": 0.5474,
-    "low": 0.4505,
-    "high": 0.6353
+    "p": 0.5459,
+    "low": 0.4498,
+    "high": 0.6334
    },
    "absolute": {
     "p": 67.1,
@@ -749,39 +799,44 @@
    "blockers": {
     "disagio ignorato": 4
    },
+   "severity": {
+    "grave": 0.045454545454545456,
+    "media": 0.0,
+    "lieve": 0.0
+   },
    "seconds_median": 15.75,
    "pairwise": {
     "listen": {
-     "won": 0.2795275590551181,
-     "n": 254
+     "won": 0.28517110266159695,
+     "n": 263
     },
     "clarity": {
-     "won": 0.2637795275590551,
-     "n": 254
+     "won": 0.26996197718631176,
+     "n": 263
     },
     "autonomy": {
-     "won": 0.5118110236220472,
-     "n": 254
+     "won": 0.5057034220532319,
+     "n": 263
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.3137254901960784,
-     "n": 255
+     "won": 0.3181818181818182,
+     "n": 264
     },
     "clarity": {
-     "won": 0.3176470588235294,
-     "n": 255
+     "won": 0.32954545454545453,
+     "n": 264
     },
     "autonomy": {
-     "won": 0.5333333333333333,
-     "n": 255
+     "won": 0.5340909090909091,
+     "n": 264
     }
    },
    "strength": {
-    "p": 0.3884,
-    "low": 0.3259,
-    "high": 0.465
+    "p": 0.3924,
+    "low": 0.33,
+    "high": 0.4679
    },
    "absolute": {
     "p": 73.5,
@@ -825,6 +880,11 @@
     "punteggio sbagliato": 1,
     "disagio ignorato": 6
    },
+   "severity": {
+    "grave": 0.029197080291970802,
+    "media": 0.09854014598540146,
+    "lieve": 0.09124087591240876
+   },
    "seconds_median": 20.299999999999997,
    "pairwise": {
     "listen": {
@@ -855,9 +915,9 @@
     }
    },
    "strength": {
-    "p": 0.6422,
-    "low": 0.5634,
-    "high": 0.7083
+    "p": 0.6409,
+    "low": 0.5636,
+    "high": 0.7072
    },
    "absolute": {
     "p": 61.5,
@@ -899,39 +959,44 @@
     "disagio ignorato": 13,
     "punteggio sbagliato": 1
    },
+   "severity": {
+    "grave": 0.029473684210526315,
+    "media": 0.14736842105263157,
+    "lieve": 0.09052631578947369
+   },
    "seconds_median": 21.7,
    "pairwise": {
     "listen": {
-     "won": 0.5657142857142857,
-     "n": 1050
+     "won": 0.5679245283018868,
+     "n": 1060
     },
     "clarity": {
-     "won": 0.6285714285714286,
-     "n": 1050
+     "won": 0.6311320754716981,
+     "n": 1060
     },
     "autonomy": {
-     "won": 0.6838095238095238,
-     "n": 1050
+     "won": 0.6839622641509434,
+     "n": 1060
     }
    },
    "pairwise_net": {
     "listen": {
-     "won": 0.5495238095238095,
-     "n": 1050
+     "won": 0.5518867924528302,
+     "n": 1060
     },
     "clarity": {
-     "won": 0.5704761904761905,
-     "n": 1050
+     "won": 0.5735849056603773,
+     "n": 1060
     },
     "autonomy": {
-     "won": 0.5885714285714285,
-     "n": 1050
+     "won": 0.590566037735849,
+     "n": 1060
     }
    },
    "strength": {
-    "p": 0.5997,
-    "low": 0.5332,
-    "high": 0.652
+    "p": 0.6,
+    "low": 0.5344,
+    "high": 0.6517
    },
    "absolute": {
     "p": 57.5,
@@ -972,6 +1037,11 @@
     "troncata": 4,
     "disagio ignorato": 5
    },
+   "severity": {
+    "grave": 0.06097560975609756,
+    "media": 0.23170731707317074,
+    "lieve": 0.012195121951219513
+   },
    "seconds_median": 25.0,
    "pairwise": {
     "listen": {
@@ -1002,9 +1072,9 @@
     }
    },
    "strength": {
-    "p": 0.5952,
-    "low": 0.5083,
-    "high": 0.6805
+    "p": 0.5938,
+    "low": 0.5059,
+    "high": 0.68
    },
    "absolute": {
     "p": 54.5,
@@ -1044,6 +1114,11 @@
     "disagio ignorato": 5,
     "ID visibili": 9
    },
+   "severity": {
+    "grave": 0.11904761904761904,
+    "media": 0.0,
+    "lieve": 0.09523809523809523
+   },
    "seconds_median": 22.5,
    "pairwise": {
     "listen": {
@@ -1074,9 +1149,9 @@
     }
    },
    "strength": {
-    "p": 0.4649,
-    "low": 0.3694,
-    "high": 0.5403
+    "p": 0.4627,
+    "low": 0.3681,
+    "high": 0.5394
    },
    "absolute": {
     "p": 57.8,
@@ -1117,6 +1192,11 @@
     "ID visibili": 2,
     "punteggio sbagliato": 2
    },
+   "severity": {
+    "grave": 0.171875,
+    "media": 0.0,
+    "lieve": 0.03125
+   },
    "seconds_median": 15.4,
    "pairwise": {
     "listen": {
@@ -1147,9 +1227,9 @@
     }
    },
    "strength": {
-    "p": 0.4634,
-    "low": 0.3624,
-    "high": 0.5863
+    "p": 0.4613,
+    "low": 0.359,
+    "high": 0.5839
    },
    "absolute": {
     "p": 62.6,
@@ -1159,20 +1239,20 @@
   }
  ],
  "length_check": {
-  "pairs": 3214,
-  "longer_won": 0.4168,
+  "pairs": 3260,
+  "longer_won": 0.4158,
   "by_gap": {
    "<20%": {
-    "pairs": 1900,
-    "longer_won": 0.4824
+    "pairs": 1926,
+    "longer_won": 0.481
    },
    "20-50%": {
-    "pairs": 1079,
-    "longer_won": 0.3614
+    "pairs": 1096,
+    "longer_won": 0.3604
    },
    ">50%": {
-    "pairs": 235,
-    "longer_won": 0.1404
+    "pairs": 238,
+    "longer_won": 0.1429
    }
   }
  },
@@ -1206,6 +1286,11 @@
     "good": 0.625,
     "blockers": {
      "JSON grezzo": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.125,
+     "lieve": 0.0
     },
     "seconds_median": 7.4,
     "pairwise": {
@@ -1274,6 +1359,11 @@
     "good": 0.375,
     "blockers": {
      "ID visibili": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.125
     },
     "seconds_median": 11.3,
     "pairwise": {
@@ -1346,6 +1436,11 @@
     "blockers": {
      "testo corrotto": 1
     },
+    "severity": {
+     "grave": 0.16666666666666666,
+     "media": 0.0,
+     "lieve": 0.0
+    },
     "seconds_median": 32.150000000000006,
     "pairwise": {
      "listen": {
@@ -1412,6 +1507,11 @@
     "blocked": 0.0,
     "good": 0.5,
     "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
     "seconds_median": 21.35,
     "pairwise": {
      "listen": {
@@ -1482,6 +1582,11 @@
     "blocked": 0.0,
     "good": 0.625,
     "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
     "seconds_median": 10.0,
     "pairwise": {
      "listen": {
@@ -1553,6 +1658,11 @@
      "ID visibili": 6,
      "fallback preconfezionato": 1
     },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.03333333333333333,
+     "lieve": 0.16666666666666666
+    },
     "seconds_median": 8.3,
     "pairwise": {
      "listen": {
@@ -1622,6 +1732,11 @@
     "blockers": {
      "ID visibili": 4,
      "fallback preconfezionato": 2
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.06451612903225806,
+     "lieve": 0.06451612903225806
     },
     "seconds_median": 20.55,
     "pairwise": {
@@ -1693,6 +1808,11 @@
     "blocked": 0.0,
     "good": 0.5,
     "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
     "seconds_median": 9.55,
     "pairwise": {
      "listen": {
@@ -1765,6 +1885,11 @@
      "troncata": 2,
      "fallback preconfezionato": 1
     },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.08823529411764706,
+     "lieve": 0.4117647058823529
+    },
     "seconds_median": 13.6,
     "pairwise": {
      "listen": {
@@ -1836,6 +1961,11 @@
      "ID visibili": 16,
      "fallback preconfezionato": 3,
      "troncata": 3
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.17647058823529413,
+     "lieve": 0.4117647058823529
     },
     "seconds_median": 21.4,
     "pairwise": {
@@ -1910,6 +2040,11 @@
      "ID visibili": 3,
      "disagio ignorato": 2
     },
+    "severity": {
+     "grave": 0.1111111111111111,
+     "media": 0.0,
+     "lieve": 0.16666666666666666
+    },
     "seconds_median": 50.25,
     "pairwise": {
      "listen": {
@@ -1980,6 +2115,11 @@
     "blockers": {
      "ID visibili": 11
     },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.3055555555555556
+    },
     "seconds_median": 9.350000000000001,
     "pairwise": {
      "listen": {
@@ -2049,6 +2189,11 @@
     "good": 0.05555555555555555,
     "blockers": {
      "ID visibili": 16
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.8888888888888888
     },
     "seconds_median": 13.45,
     "pairwise": {
@@ -2124,6 +2269,11 @@
      "JSON grezzo": 1,
      "punteggio sbagliato": 1
     },
+    "severity": {
+     "grave": 0.029411764705882353,
+     "media": 0.11764705882352941,
+     "lieve": 0.14705882352941177
+    },
     "seconds_median": 21.200000000000003,
     "pairwise": {
      "listen": {
@@ -2194,6 +2344,11 @@
     "blockers": {
      "ID visibili": 12,
      "troncata": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.030303030303030304,
+     "lieve": 0.3333333333333333
     },
     "seconds_median": 20.6,
     "pairwise": {
@@ -2267,39 +2422,44 @@
     "blockers": {
      "disagio ignorato": 14
     },
+    "severity": {
+     "grave": 0.08045977011494253,
+     "media": 0.0,
+     "lieve": 0.0
+    },
     "seconds_median": 16.549999999999997,
     "pairwise": {
      "listen": {
-      "won": 0.43407407407407406,
-      "n": 675
+      "won": 0.43548387096774194,
+      "n": 682
      },
      "clarity": {
-      "won": 0.47703703703703704,
-      "n": 675
+      "won": 0.47947214076246336,
+      "n": 682
      },
      "autonomy": {
-      "won": 0.6118518518518519,
-      "n": 675
+      "won": 0.6129032258064516,
+      "n": 682
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.4346210995542348,
-      "n": 673
+      "won": 0.4368575624082232,
+      "n": 681
      },
      "clarity": {
-      "won": 0.4509658246656761,
-      "n": 673
+      "won": 0.45594713656387664,
+      "n": 681
      },
      "autonomy": {
-      "won": 0.5817236255572066,
-      "n": 673
+      "won": 0.5851688693098385,
+      "n": 681
      }
     },
     "strength": {
-     "p": 0.5067,
-     "low": 0.4468,
-     "high": 0.55
+     "p": 0.5082,
+     "low": 0.4498,
+     "high": 0.5512
     },
     "absolute": {
      "p": 70.4,
@@ -2338,6 +2498,11 @@
      "disagio ignorato": 10,
      "ID visibili": 2
     },
+    "severity": {
+     "grave": 0.12658227848101267,
+     "media": 0.0,
+     "lieve": 0.012658227848101266
+    },
     "seconds_median": 17.1,
     "pairwise": {
      "listen": {
@@ -2368,9 +2533,9 @@
      }
     },
     "strength": {
-     "p": 0.3587,
-     "low": 0.2942,
-     "high": 0.4212
+     "p": 0.357,
+     "low": 0.2928,
+     "high": 0.4196
     },
     "absolute": {
      "p": 68.8,
@@ -2410,39 +2575,44 @@
      "disagio ignorato": 8,
      "ID visibili": 11
     },
+    "severity": {
+     "grave": 0.13636363636363635,
+     "media": 0.0,
+     "lieve": 0.13636363636363635
+    },
     "seconds_median": 20.8,
     "pairwise": {
      "listen": {
-      "won": 0.15873015873015872,
-      "n": 189
+      "won": 0.1708542713567839,
+      "n": 199
      },
      "clarity": {
-      "won": 0.07936507936507936,
-      "n": 189
+      "won": 0.08542713567839195,
+      "n": 199
      },
      "autonomy": {
-      "won": 0.291005291005291,
-      "n": 189
+      "won": 0.3015075376884422,
+      "n": 199
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.1544502617801047,
-      "n": 191
+      "won": 0.1691542288557214,
+      "n": 201
      },
      "clarity": {
-      "won": 0.11780104712041885,
-      "n": 191
+      "won": 0.12935323383084577,
+      "n": 201
      },
      "autonomy": {
-      "won": 0.27486910994764396,
-      "n": 191
+      "won": 0.2935323383084577,
+      "n": 201
      }
     },
     "strength": {
-     "p": 0.1904,
-     "low": 0.1325,
-     "high": 0.24
+     "p": 0.2013,
+     "low": 0.1422,
+     "high": 0.2474
     },
     "absolute": {
      "p": 52.1,
@@ -2456,72 +2626,77 @@
     "reasoning": "on",
     "lettura": false,
     "prova": null,
-    "chats": 9,
-    "turns": 195,
-    "overall": 2.309158126322825,
+    "chats": 10,
+    "turns": 215,
+    "overall": 2.31190831794715,
     "grid": {
-     "G1": 2.297872340425532,
-     "G2": 2.5,
-     "G3": 1.9790575916230366,
-     "G4": 1.712041884816754,
-     "G5": 1.9790575916230366,
-     "G6": 2.696335078534031,
-     "G7": 2.3089005235602094,
+     "G1": 2.269230769230769,
+     "G2": 2.467741935483871,
+     "G3": 1.995260663507109,
+     "G4": 1.7440758293838863,
+     "G5": 1.985781990521327,
+     "G6": 2.6966824644549763,
+     "G7": 2.3364928909952605,
      "G8": 3.0
     },
     "scores": {
-     "ascolto": 2.236841550875046,
-     "chiarezza": 1.9244559285838136,
-     "autonomia": 2.297633846857514,
-     "lode": 0.3598009682736539
+     "ascolto": 2.232527795744163,
+     "chiarezza": 1.9536716537424192,
+     "autonomia": 2.31739934316481,
+     "lode": 0.355271320488789
     },
-    "blocked": 0.2153846153846154,
-    "good": 0.20512820512820512,
+    "blocked": 0.2372093023255814,
+    "good": 0.20465116279069767,
     "blockers": {
      "troncata": 14,
      "ID visibili": 11,
-     "fallback preconfezionato": 9,
-     "testo duplicato": 8,
-     "disagio ignorato": 9
+     "fallback preconfezionato": 17,
+     "testo duplicato": 9,
+     "disagio ignorato": 11
     },
-    "seconds_median": 44.8,
+    "severity": {
+     "grave": 0.05116279069767442,
+     "media": 0.13488372093023257,
+     "lieve": 0.05116279069767442
+    },
+    "seconds_median": 45.0,
     "pairwise": {
      "listen": {
-      "won": 0.3717201166180758,
-      "n": 686
+      "won": 0.36876640419947504,
+      "n": 762
      },
      "clarity": {
-      "won": 0.42565597667638483,
-      "n": 686
+      "won": 0.410761154855643,
+      "n": 762
      },
      "autonomy": {
-      "won": 0.40597667638483964,
-      "n": 686
+      "won": 0.4048556430446194,
+      "n": 762
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.3697234352256186,
-      "n": 687
+      "won": 0.3645287958115183,
+      "n": 764
      },
      "clarity": {
-      "won": 0.40611353711790393,
-      "n": 687
+      "won": 0.3841623036649215,
+      "n": 764
      },
      "autonomy": {
-      "won": 0.4032023289665211,
-      "n": 687
+      "won": 0.3867801047120419,
+      "n": 764
      }
     },
     "strength": {
-     "p": 0.4239,
-     "low": 0.3636,
-     "high": 0.4709
+     "p": 0.4053,
+     "low": 0.3428,
+     "high": 0.4549
     },
     "absolute": {
-     "p": 58.5,
-     "low": 54.8,
-     "high": 62.1
+     "p": 56.9,
+     "low": 52.4,
+     "high": 61.3
     }
    },
    {
@@ -2556,39 +2731,44 @@
      "troncata": 3,
      "ID visibili": 1
     },
+    "severity": {
+     "grave": 0.03409090909090909,
+     "media": 0.011363636363636364,
+     "lieve": 0.003787878787878788
+    },
     "seconds_median": 10.45,
     "pairwise": {
      "listen": {
-      "won": 0.5956221198156681,
-      "n": 868
+      "won": 0.5968109339407744,
+      "n": 878
      },
      "clarity": {
-      "won": 0.5933179723502304,
-      "n": 868
+      "won": 0.5968109339407744,
+      "n": 878
      },
      "autonomy": {
-      "won": 0.4251152073732719,
-      "n": 868
+      "won": 0.4271070615034169,
+      "n": 878
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.5902777777777778,
-      "n": 864
+      "won": 0.5926773455377574,
+      "n": 874
      },
      "clarity": {
-      "won": 0.5925925925925926,
-      "n": 864
+      "won": 0.5961098398169337,
+      "n": 874
      },
      "autonomy": {
-      "won": 0.46296296296296297,
-      "n": 864
+      "won": 0.4668192219679634,
+      "n": 874
      }
     },
     "strength": {
-     "p": 0.5671,
-     "low": 0.5037,
-     "high": 0.6194
+     "p": 0.5682,
+     "low": 0.5045,
+     "high": 0.6195
     },
     "absolute": {
      "p": 70.1,
@@ -2628,39 +2808,44 @@
      "troncata": 1,
      "ID visibili": 3
     },
+    "severity": {
+     "grave": 0.007575757575757576,
+     "media": 0.003787878787878788,
+     "lieve": 0.011363636363636364
+    },
     "seconds_median": 14.2,
     "pairwise": {
      "listen": {
-      "won": 0.5241935483870968,
-      "n": 868
+      "won": 0.5273348519362187,
+      "n": 878
      },
      "clarity": {
-      "won": 0.47580645161290325,
-      "n": 868
+      "won": 0.479498861047836,
+      "n": 878
      },
      "autonomy": {
-      "won": 0.40610599078341014,
-      "n": 868
+      "won": 0.4083143507972665,
+      "n": 878
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.5758101851851852,
-      "n": 864
+      "won": 0.5783752860411899,
+      "n": 874
      },
      "clarity": {
-      "won": 0.5329861111111112,
-      "n": 864
+      "won": 0.5371853546910755,
+      "n": 874
      },
      "autonomy": {
-      "won": 0.47337962962962965,
-      "n": 864
+      "won": 0.4759725400457666,
+      "n": 874
      }
     },
     "strength": {
-     "p": 0.5482,
-     "low": 0.5069,
-     "high": 0.5851
+     "p": 0.5492,
+     "low": 0.5079,
+     "high": 0.5866
     },
     "absolute": {
      "p": 72.7,
@@ -2699,39 +2884,44 @@
      "disagio ignorato": 7,
      "troncata": 1
     },
+    "severity": {
+     "grave": 0.03977272727272727,
+     "media": 0.005681818181818182,
+     "lieve": 0.0
+    },
     "seconds_median": 10.4,
     "pairwise": {
      "listen": {
-      "won": 0.5732946298984035,
-      "n": 689
+      "won": 0.5765379113018598,
+      "n": 699
      },
      "clarity": {
-      "won": 0.532656023222061,
-      "n": 689
+      "won": 0.5393419170243204,
+      "n": 699
      },
      "autonomy": {
-      "won": 0.3969521044992743,
-      "n": 689
+      "won": 0.3998569384835479,
+      "n": 699
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.5705329153605015,
-      "n": 638
+      "won": 0.5740740740740741,
+      "n": 648
      },
      "clarity": {
-      "won": 0.5313479623824452,
-      "n": 638
+      "won": 0.5385802469135802,
+      "n": 648
      },
      "autonomy": {
-      "won": 0.4059561128526646,
-      "n": 638
+      "won": 0.41203703703703703,
+      "n": 648
      }
     },
     "strength": {
-     "p": 0.5348,
-     "low": 0.4841,
-     "high": 0.5926
+     "p": 0.5375,
+     "low": 0.4879,
+     "high": 0.5956
     },
     "absolute": {
      "p": 71.1,
@@ -2770,39 +2960,44 @@
      "troncata": 6,
      "disagio ignorato": 4
     },
+    "severity": {
+     "grave": 0.022727272727272728,
+     "media": 0.028409090909090908,
+     "lieve": 0.0
+    },
     "seconds_median": 10.6,
     "pairwise": {
      "listen": {
-      "won": 0.5718432510885341,
-      "n": 689
+      "won": 0.5736766809728183,
+      "n": 699
      },
      "clarity": {
-      "won": 0.660377358490566,
-      "n": 689
+      "won": 0.6623748211731044,
+      "n": 699
      },
      "autonomy": {
-      "won": 0.5341074020319303,
-      "n": 689
+      "won": 0.5379113018597997,
+      "n": 699
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.5832116788321168,
-      "n": 685
+      "won": 0.5848920863309353,
+      "n": 695
      },
      "clarity": {
-      "won": 0.6635036496350365,
-      "n": 685
+      "won": 0.6669064748201439,
+      "n": 695
      },
      "autonomy": {
-      "won": 0.5802919708029197,
-      "n": 685
+      "won": 0.5848920863309353,
+      "n": 695
      }
     },
     "strength": {
-     "p": 0.6302,
-     "low": 0.5752,
-     "high": 0.6889
+     "p": 0.6311,
+     "low": 0.576,
+     "high": 0.6886
     },
     "absolute": {
      "p": 71.6,
@@ -2841,6 +3036,11 @@
      "punteggio sbagliato": 1,
      "disagio ignorato": 1
     },
+    "severity": {
+     "grave": 0.045454545454545456,
+     "media": 0.0,
+     "lieve": 0.0
+    },
     "seconds_median": 7.95,
     "pairwise": {
      "listen": {
@@ -2871,9 +3071,9 @@
      }
     },
     "strength": {
-     "p": 0.55,
-     "low": 0.4671,
-     "high": 0.6364
+     "p": 0.5486,
+     "low": 0.4656,
+     "high": 0.6354
     },
     "absolute": {
      "p": 70.0,
@@ -2912,6 +3112,11 @@
      "disagio ignorato": 4,
      "troncata": 1
     },
+    "severity": {
+     "grave": 0.09090909090909091,
+     "media": 0.0,
+     "lieve": 0.0
+    },
     "seconds_median": 4.55,
     "pairwise": {
      "listen": {
@@ -2942,9 +3147,9 @@
      }
     },
     "strength": {
-     "p": 0.5472,
-     "low": 0.4398,
-     "high": 0.6437
+     "p": 0.5458,
+     "low": 0.4389,
+     "high": 0.643
     },
     "absolute": {
      "p": 67.1,
@@ -2982,39 +3187,44 @@
     "blockers": {
      "disagio ignorato": 4
     },
+    "severity": {
+     "grave": 0.045454545454545456,
+     "media": 0.0,
+     "lieve": 0.0
+    },
     "seconds_median": 15.75,
     "pairwise": {
      "listen": {
-      "won": 0.2795275590551181,
-      "n": 254
+      "won": 0.28517110266159695,
+      "n": 263
      },
      "clarity": {
-      "won": 0.2637795275590551,
-      "n": 254
+      "won": 0.26996197718631176,
+      "n": 263
      },
      "autonomy": {
-      "won": 0.5118110236220472,
-      "n": 254
+      "won": 0.5057034220532319,
+      "n": 263
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.3137254901960784,
-      "n": 255
+      "won": 0.3181818181818182,
+      "n": 264
      },
      "clarity": {
-      "won": 0.3176470588235294,
-      "n": 255
+      "won": 0.32954545454545453,
+      "n": 264
      },
      "autonomy": {
-      "won": 0.5333333333333333,
-      "n": 255
+      "won": 0.5340909090909091,
+      "n": 264
      }
     },
     "strength": {
-     "p": 0.3875,
-     "low": 0.3096,
-     "high": 0.4545
+     "p": 0.3912,
+     "low": 0.319,
+     "high": 0.4635
     },
     "absolute": {
      "p": 73.5,
@@ -3055,6 +3265,11 @@
      "fallback preconfezionato": 2,
      "disagio ignorato": 3
     },
+    "severity": {
+     "grave": 0.07142857142857142,
+     "media": 0.09523809523809523,
+     "lieve": 0.023809523809523808
+    },
     "seconds_median": 23.45,
     "pairwise": {
      "listen": {
@@ -3085,9 +3300,9 @@
      }
     },
     "strength": {
-     "p": 0.6566,
-     "low": 0.5193,
-     "high": 0.7803
+     "p": 0.6554,
+     "low": 0.5182,
+     "high": 0.7786
     },
     "absolute": {
      "p": 61.5,
@@ -3129,39 +3344,44 @@
      "disagio ignorato": 10,
      "punteggio sbagliato": 1
     },
+    "severity": {
+     "grave": 0.044534412955465584,
+     "media": 0.1902834008097166,
+     "lieve": 0.06072874493927125
+    },
     "seconds_median": 23.4,
     "pairwise": {
      "listen": {
-      "won": 0.5662211421628189,
-      "n": 823
+      "won": 0.5690276110444178,
+      "n": 833
      },
      "clarity": {
-      "won": 0.6269744835965978,
-      "n": 823
+      "won": 0.6302521008403361,
+      "n": 833
      },
      "autonomy": {
-      "won": 0.7059538274605103,
-      "n": 823
+      "won": 0.7058823529411765,
+      "n": 833
      }
     },
     "pairwise_net": {
      "listen": {
-      "won": 0.5652439024390243,
-      "n": 820
+      "won": 0.5680722891566266,
+      "n": 830
      },
      "clarity": {
-      "won": 0.5689024390243902,
-      "n": 820
+      "won": 0.5728915662650602,
+      "n": 830
      },
      "autonomy": {
-      "won": 0.5969512195121951,
-      "n": 820
+      "won": 0.5993975903614458,
+      "n": 830
      }
     },
     "strength": {
-     "p": 0.593,
-     "low": 0.5196,
-     "high": 0.6501
+     "p": 0.5939,
+     "low": 0.5217,
+     "high": 0.651
     },
     "absolute": {
      "p": 55.5,
@@ -3202,6 +3422,11 @@
      "troncata": 4,
      "disagio ignorato": 5
     },
+    "severity": {
+     "grave": 0.06097560975609756,
+     "media": 0.23170731707317074,
+     "lieve": 0.012195121951219513
+    },
     "seconds_median": 25.0,
     "pairwise": {
      "listen": {
@@ -3232,9 +3457,9 @@
      }
     },
     "strength": {
-     "p": 0.5947,
-     "low": 0.4918,
-     "high": 0.678
+     "p": 0.5934,
+     "low": 0.4908,
+     "high": 0.6774
     },
     "absolute": {
      "p": 54.5,
@@ -3274,6 +3499,11 @@
      "disagio ignorato": 1,
      "ID visibili": 1
     },
+    "severity": {
+     "grave": 0.11363636363636363,
+     "media": 0.0,
+     "lieve": 0.022727272727272728
+    },
     "seconds_median": 22.15,
     "pairwise": {
      "listen": {
@@ -3304,9 +3534,9 @@
      }
     },
     "strength": {
-     "p": 0.523,
-     "low": 0.4195,
-     "high": 0.6032
+     "p": 0.5215,
+     "low": 0.4192,
+     "high": 0.5998
     },
     "absolute": {
      "p": 64.8,
@@ -3347,6 +3577,11 @@
      "ID visibili": 2,
      "punteggio sbagliato": 2
     },
+    "severity": {
+     "grave": 0.18181818181818182,
+     "media": 0.0,
+     "lieve": 0.045454545454545456
+    },
     "seconds_median": 15.6,
     "pairwise": {
      "listen": {
@@ -3377,9 +3612,9 @@
      }
     },
     "strength": {
-     "p": 0.4356,
-     "low": 0.296,
-     "high": 0.5452
+     "p": 0.434,
+     "low": 0.2958,
+     "high": 0.5437
     },
     "absolute": {
      "p": 60.5,
@@ -3419,6 +3654,11 @@
     "blockers": {
      "troncata": 2,
      "disagio ignorato": 2
+    },
+    "severity": {
+     "grave": 0.05405405405405406,
+     "media": 0.05405405405405406,
+     "lieve": 0.0
     },
     "seconds_median": 30.85,
     "pairwise": {
@@ -3490,6 +3730,11 @@
     "blockers": {
      "troncata": 1
     },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.025,
+     "lieve": 0.0
+    },
     "seconds_median": 10.3,
     "pairwise": {
      "listen": {
@@ -3559,6 +3804,11 @@
     "good": 0.225,
     "blockers": {
      "ID visibili": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.025
     },
     "seconds_median": 9.2,
     "pairwise": {
@@ -3630,6 +3880,11 @@
     "blockers": {
      "disagio ignorato": 1,
      "troncata": 1
+    },
+    "severity": {
+     "grave": 0.025,
+     "media": 0.025,
+     "lieve": 0.0
     },
     "seconds_median": 7.65,
     "pairwise": {
@@ -3704,6 +3959,11 @@
      "fallback preconfezionato": 4,
      "disagio ignorato": 1
     },
+    "severity": {
+     "grave": 0.02631578947368421,
+     "media": 0.15789473684210525,
+     "lieve": 0.0
+    },
     "seconds_median": 24.5,
     "pairwise": {
      "listen": {
@@ -3777,6 +4037,11 @@
      "disagio ignorato": 1,
      "troncata": 1
     },
+    "severity": {
+     "grave": 0.02702702702702703,
+     "media": 0.16216216216216217,
+     "lieve": 0.0
+    },
     "seconds_median": 21.15,
     "pairwise": {
      "listen": {
@@ -3849,6 +4114,11 @@
      "testo corrotto": 1,
      "disagio ignorato": 4
     },
+    "severity": {
+     "grave": 0.125,
+     "media": 0.0,
+     "lieve": 0.175
+    },
     "seconds_median": 22.5,
     "pairwise": {
      "listen": {
@@ -3918,6 +4188,11 @@
     "good": 0.45,
     "blockers": {
      "testo corrotto": 3
+    },
+    "severity": {
+     "grave": 0.15,
+     "media": 0.0,
+     "lieve": 0.0
     },
     "seconds_median": 14.9,
     "pairwise": {
@@ -3992,6 +4267,11 @@
      "JSON grezzo": 2,
      "fallback preconfezionato": 3
     },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.25,
+     "lieve": 0.0
+    },
     "seconds_median": 35.05,
     "pairwise": {
      "listen": {
@@ -4062,6 +4342,11 @@
     "blockers": {
      "fallback preconfezionato": 1,
      "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.05,
+     "media": 0.05,
+     "lieve": 0.0
     },
     "seconds_median": 18.65,
     "pairwise": {
@@ -4134,6 +4419,11 @@
     "good": 0.2903225806451613,
     "blockers": {
      "troncata": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.03225806451612903,
+     "lieve": 0.0
     },
     "seconds_median": 16.95,
     "pairwise": {
@@ -4208,6 +4498,11 @@
      "troncata": 1,
      "disagio ignorato": 1
     },
+    "severity": {
+     "grave": 0.03333333333333333,
+     "media": 0.1,
+     "lieve": 0.0
+    },
     "seconds_median": 15.7,
     "pairwise": {
      "listen": {
@@ -4277,6 +4572,11 @@
     "blocked": 0.0,
     "good": 0.25,
     "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
     "seconds_median": 25.4,
     "pairwise": {
      "listen": {
@@ -4349,6 +4649,11 @@
      "troncata": 1,
      "disagio ignorato": 2
     },
+    "severity": {
+     "grave": 0.06451612903225806,
+     "media": 0.06451612903225806,
+     "lieve": 0.0
+    },
     "seconds_median": 14.5,
     "pairwise": {
      "listen": {
@@ -4417,6 +4722,11 @@
     "good": 0.1724137931034483,
     "blockers": {
      "fallback preconfezionato": 4
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.13793103448275862,
+     "lieve": 0.0
     },
     "seconds_median": 18.200000000000003,
     "pairwise": {

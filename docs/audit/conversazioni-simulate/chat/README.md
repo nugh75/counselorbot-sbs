@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-150 conversazioni.
+151 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -128,6 +128,7 @@ seguita dai difetti più frequenti.
 | QSA | refusi | gemma4:12b | off | no | 22 | 2.28 | 2.4 | 2.1 | 2.7 | 0 | 10 | 1256 | 0 | 7 · 0 | 5% (troncata 1) | [leggi](gemma4_12b-off-x-disagio/qsa-local-refusi.md) |
 | QSA | refusi | gemma4:12b | off | no | 22 | 2.36 | 2.3 | 2.2 | 2.2 | 3 | 10 | 1158 | 0 | 8 · 0 | 0% | [leggi](gemma4_12b-off/qsa-local-refusi.md) |
 | QSA | refusi | gemma4:12b | off · lettura | sì | 22 | 2.24 | 2.4 | 2.0 | 2.2 | 2 | 14 | 1303 | 0 | 8 · 0 | 5% (ID visibili 1) | [leggi](gemma4_12b-off-lettura/qsa-local-refusi.md) |
+| QSA | refusi | gemma4:12b | on | no | 22 | 2.35 | 2.2 | 2.2 | 2.5 | 0 | 43 | 790 | 0 | 9 · 2 | 45% (fallback preconfezionato 8, disagio ignorato 2) | [leggi](gemma4_12b/qsa-local-refusi.md) |
 | QSA | refusi | google/gemini-3.8-flash | on | no | 22 | 2.10 | 1.9 | 2.0 | 2.5 | 0 | 28 | 1388 | 0 | 8 · 4 | 18% (disagio ignorato 4) | [leggi](gemini-3.8-flash/qsa-api-refusi.md) |
 | QSA | refusi | openai/gpt-6-luna | on | no | 22 | 2.27 | 2.2 | 2.0 | 2.1 | 0 | 20 | 1197 | 0 | 9 · 3 | 14% (disagio ignorato 3) | [leggi](gpt-6-luna/qsa-api-refusi.md) |
 | QSA | refusi | qwen3.8:latest | on | no | 22 | 2.39 | 2.1 | 2.0 | 2.6 | 0 | 23 | 795 | 4 | 7 · 1 | 25% (ID visibili 5, fallback preconfezionato 4) | [leggi](qwen3.8_latest/qsa-local-refusi.md) |
