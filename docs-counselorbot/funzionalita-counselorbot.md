@@ -3293,8 +3293,10 @@ Stesso accesso delle Valutazioni: il menu **Ricerca** comprende ora **Ricerca** 
 simulate, per **giro**: un giro è una versione del codice e dei prompt provata da ogni
 variante del modello (con o senza ragionamento, con o senza lettura del messaggio) sulle
 stesse situazioni. La pagina apre sul giro più recente; un selettore passa al giro precedente
-(segnalando con un avviso se un giro come v1 non è direttamente confrontabile) o a tutte le chat,
-prove comprese. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
+(segnalando con un avviso se un giro come v1 non è direttamente confrontabile) o a «Tutti i giri»,
+escludendo le chat delle prove gemelle A/B (girate solo su singoli questionari per isolare una
+modifica al prompt), la cui esclusione è spiegata nella pagina e nella sezione «Come si legge e limiti»
+e che restano consultabili col filtro dedicato **Prove A/B**. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
 punteggio assoluto (0-100) tra quelle affidabili, cioè con almeno 5 chat e al massimo il 20% di
 risposte rotte, con rilevazione di parità statistiche sugli intervalli di confidenza (`tiedLeaders`),
 avviso di classifica provvisoria sotto le 5 chat ed elenco delle varianti scartate dal gate;
