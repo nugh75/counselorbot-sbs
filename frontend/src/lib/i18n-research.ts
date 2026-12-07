@@ -152,7 +152,20 @@ const texts = {
     ],
     'leaderboard.absolute.few': ['poche chat', 'few chats'],
     'leaderboard.giro': ['Giro', 'Round'],
-    'leaderboard.giro.all': ['Tutte le chat, anche le prove', 'All chats, experiments included'],
+    'leaderboard.giro.all': ['Tutti i giri', 'All rounds'],
+    'leaderboard.giro.experimentsFilter': ['Prove A/B ({n})', 'A/B experiments ({n})'],
+    'leaderboard.giro.experimentsExcludedNote': [
+        'Le {n} varianti delle prove gemelle A/B (girate solo su singoli questionari per misurare una modifica al prompt) sono escluse dai giri per non falsare la classifica generale.',
+        'The {n} A/B twin-experiment variants (run only on targeted questionnaires to measure a single prompt change) are excluded from rounds so they do not skew the general ranking.',
+    ],
+    'leaderboard.giro.experimentsShowAction': ['Mostra Prove A/B →', 'Show A/B experiments →'],
+    'leaderboard.giro.experimentsCalloutTitle': ['Prove gemelle A/B (fuori dalla classifica dei giri)', 'A/B twin experiments (outside round rankings)'],
+    'leaderboard.giro.experimentsCalloutBody': [
+        'Queste varianti («prova base», «prova disagio», ecc.) sono chat gemelle girate solo su un sottoinsieme mirato di situazioni (es. QSA e QSAr) per isolare l’effetto di una singola modifica al prompt. Non vanno quindi confrontate con i punteggi dei modelli valutati sull’intero giro.',
+        'These variants («base», «disagio», etc.) are twin chats run only on a targeted subset of situations (e.g. QSA and QSAr) to isolate a single prompt change. They should not be compared directly against full-round model scores.',
+    ],
+    'leaderboard.giro.experimentsGoChanges': ['Vedi i verdetti in Modifiche →', 'See verdicts in Changes →'],
+    'leaderboard.giro.experimentsGoChats': ['Confronta le chat gemelle →', 'Compare twin chats →'],
     'leaderboard.giro.progress': ['Chat fatte nel giro', 'Chats done in the round'],
     'leaderboard.giro.done': ['{done} di {planned} chat', '{done} of {planned} chats'],
     'leaderboard.giro.best': [
@@ -292,6 +305,10 @@ const texts = {
     'leaderboard.howTo.length': [
         'Lunghezza: il giudice non premia le risposte lunghe. Tra due risposte integre la più lunga vince il 40% delle volte, il 14% quando è lunga più del doppio.',
         'Length: the judge does not reward long replies. Between two intact replies the longer one wins 40% of the time, 14% when it is over twice as long.',
+    ],
+    'leaderboard.howTo.experiments': [
+        'Prove gemelle A/B: le chat create per testare una singola modifica al prompt (cartelle «-x-base», «-x-disagio», ecc.) girano solo sugli strumenti coinvolti nella prova; sono quindi escluse dai giri e da «Tutti i giri», e consultabili a parte col filtro dedicato «Prove A/B» oppure nelle pagine Modifiche e Chat.',
+        'A/B twin experiments: chats created to test a single prompt change («-x-base», «-x-disagio», etc.) run only on the questionnaires targeted by that test; they are therefore excluded from rounds and «All rounds», and accessible via the dedicated «A/B experiments» filter or in the Changes and Chats pages.',
     ],
     'leaderboard.howTo.docs': ['Griglia, taratura e diario degli esperimenti sono nella Documentazione.', 'Grid, calibration and experiment diary are in the Documentation.'],
     'leaderboard.meta': ['Come sono calcolati i numeri', 'How the figures are worked out'],

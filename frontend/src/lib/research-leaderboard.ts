@@ -214,6 +214,15 @@ export function absoluteRows(rows: LeaderboardRow[]): LeaderboardRow[] {
 // --- Giri ------------------------------------------------------------------
 
 export const ALL_GIRI = 'all';
+export const EXPERIMENTS_GIRO = 'prove';
+
+export function isExperimentRow(row: Pick<LeaderboardRow, 'giro'>): boolean {
+    return !row.giro;
+}
+
+export function countExperimentRows(rows: LeaderboardRow[]): number {
+    return rows.some((row) => Boolean(row.giro)) ? rows.filter(isExperimentRow).length : 0;
+}
 
 // Giro mostrato all'apertura: il più recente che ha righe o chat in coda.
 export function defaultGiro(data: Leaderboard | null | undefined): string {
@@ -223,7 +232,12 @@ export function defaultGiro(data: Leaderboard | null | undefined): string {
 }
 
 export function giroRows(rows: LeaderboardRow[], giro: string): LeaderboardRow[] {
-    return giro === ALL_GIRI ? rows : rows.filter((row) => row.giro === giro);
+    if (!rows.some((row) => Boolean(row.giro))) {
+        return giro === ALL_GIRI ? rows : [];
+    }
+    if (giro === EXPERIMENTS_GIRO) return rows.filter(isExperimentRow);
+    if (giro === ALL_GIRI) return rows.filter((row) => !isExperimentRow(row));
+    return rows.filter((row) => row.giro === giro);
 }
 
 export function giroProgress(giro: Giro | undefined): { done: number; planned: number } {

@@ -12,12 +12,14 @@ import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import {
     ABSOLUTE_DOMAIN,
     ALL_GIRI,
+    EXPERIMENTS_GIRO,
     FEW_CHATS,
     FEW_PAIRS,
     UNRELIABLE_SHARE,
     WIDE_INTERVAL,
     absoluteRows,
     bestAbsolute,
+    countExperimentRows,
     defaultGiro,
     discardedInGiro,
     filterRows,
@@ -94,7 +96,10 @@ export default function ResearchLeaderboardPage() {
     const instruments = useMemo(() => instrumentNames(data), [data]);
     const source = instrument === 'all' ? data?.rows : data?.instruments?.[instrument];
     // Giro scelto; all'apertura il più recente con chat (v2 dopo le correzioni delle risposte rotte).
-    const shownGiro = giro ?? defaultGiro(data);
+    const defaultRound = useMemo(() => defaultGiro(data), [data]);
+    const shownGiro = giro ?? defaultRound;
+    const isExperimentsView = shownGiro === EXPERIMENTS_GIRO;
+    const experimentCount = useMemo(() => countExperimentRows(data?.rows ?? []), [data]);
     const giroInfo = data?.giri?.find((item) => item.id === shownGiro);
     const rows = useMemo(() => sortRows(filterRows(giroRows(source ?? [], shownGiro), channel)), [source, channel, shownGiro]);
     const pickInstrument = useCallback((name: string) => {
@@ -121,11 +126,48 @@ export default function ResearchLeaderboardPage() {
                     <>
                         <div className="flex flex-wrap items-center gap-3">
                             {(data.giri?.length ?? 0) > 0 && <GiroSwitch giro={shownGiro} giri={data.giri ?? []} onChange={setGiro} text={text} />}
+                            {experimentCount > 0 && (
+                                <button
+                                    type="button"
+                                    aria-pressed={isExperimentsView}
+                                    onClick={() => setGiro(isExperimentsView ? defaultRound : EXPERIMENTS_GIRO)}
+                                    className={cn(
+                                        'min-h-8 rounded-control border border-line px-4 text-sm',
+                                        isExperimentsView ? 'border-brand bg-brand text-ink-on-brand' : 'bg-surface text-ink-body hover:bg-surface-sunken',
+                                    )}
+                                >
+                                    {text('leaderboard.giro.experimentsFilter', { n: experimentCount })}
+                                </button>
+                            )}
                             <ChannelSwitch channel={channel} onChange={setChannel} text={text} />
                             {instruments.length > 0 && (
                                 <InstrumentSwitch instrument={instrument} names={instruments} onChange={setInstrument} text={text} />
                             )}
                         </div>
+                        {isExperimentsView ? (
+                            <Callout title={text('leaderboard.giro.experimentsCalloutTitle')}>
+                                <p>{text('leaderboard.giro.experimentsCalloutBody')}</p>
+                                <div className="mt-2 flex flex-wrap gap-4 text-xs font-semibold">
+                                    <Link href="/ricerca/modifiche" className="text-link hover:underline">
+                                        {text('leaderboard.giro.experimentsGoChanges')}
+                                    </Link>
+                                    <Link href="/ricerca/chat?giro=twins" className="text-link hover:underline">
+                                        {text('leaderboard.giro.experimentsGoChats')}
+                                    </Link>
+                                </div>
+                            </Callout>
+                        ) : experimentCount > 0 && (
+                            <p className="text-xs text-ink-muted">
+                                {text('leaderboard.giro.experimentsExcludedNote', { n: experimentCount })}{' '}
+                                <button
+                                    type="button"
+                                    onClick={() => setGiro(EXPERIMENTS_GIRO)}
+                                    className="font-semibold text-link hover:underline"
+                                >
+                                    {text('leaderboard.giro.experimentsShowAction')}
+                                </button>
+                            </p>
+                        )}
                         {giroInfo && <GiroSummary giro={giroInfo} text={text} />}
                         {giroInfo?.comparabile === false && (
                             <Callout variant="warning">{text('leaderboard.giro.nonComparable')}</Callout>
@@ -137,9 +179,9 @@ export default function ResearchLeaderboardPage() {
                         ) : (
                             <>
                                 {!giroInfo && <ModelSettingMatrix rows={rows} text={text} />}
-                                <GiroHeadline rows={rows} text={text} />
-                                <RoundDeltaPanel rows={rows} text={text} />
-                                <V3QualityPanel rows={rows} v3Ready={Boolean(data.v3_stato?.tarata)} text={text} />
+                                {!isExperimentsView && <GiroHeadline rows={rows} text={text} />}
+                                {!isExperimentsView && <RoundDeltaPanel rows={rows} text={text} />}
+                                {!isExperimentsView && <V3QualityPanel rows={rows} v3Ready={Boolean(data.v3_stato?.tarata)} text={text} />}
                                 <div className="grid gap-4 xl:grid-cols-2">
                                     <SeverityTable rows={rows} text={text} />
                                     <SpeedAbsolute rows={rows} text={text} />
@@ -1052,6 +1094,7 @@ function HowToRead({ data, text }: { data: Leaderboard; text: Text }) {
                 <li>{text('leaderboard.howTo.blocked', { limit: LIMIT })}</li>
                 <li>{text('leaderboard.howTo.net')}</li>
                 <li>{text('leaderboard.howTo.length')}</li>
+                <li>{text('leaderboard.howTo.experiments')}</li>
                 <li>{text('leaderboard.howTo.limits')}</li>
                 <li>
                     <Link href="/ricerca/documentazione" className="font-semibold text-link underline underline-offset-2 hover:text-ink">

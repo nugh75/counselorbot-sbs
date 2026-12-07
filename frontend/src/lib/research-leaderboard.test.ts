@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
-import { ALL_GIRI, absoluteRows, bestAbsolute, defaultGiro, discardedInGiro, filterRows, giroProgress, giroRows, intervalsOverlap, parseFolder, settingMatrix, headline, instrumentNames, isReliable, percent, score, scoreInterval, sortRows, tiedLeaders, winShare, type LeaderboardRow } from './research-leaderboard.ts';
+import { ALL_GIRI, EXPERIMENTS_GIRO, absoluteRows, bestAbsolute, countExperimentRows, defaultGiro, discardedInGiro, filterRows, giroProgress, giroRows, intervalsOverlap, isExperimentRow, parseFolder, settingMatrix, headline, instrumentNames, isReliable, percent, score, scoreInterval, sortRows, tiedLeaders, winShare, type LeaderboardRow } from './research-leaderboard.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { headerNavigation } from './header-navigation.ts';
 import type { ResearchSection } from './research-access';
@@ -89,7 +89,13 @@ test('rounds: default is the first with rows or planned chats, rows are filtered
     assert.equal(defaultGiro({ available: true, rows: [], meta: [], giri }), 'v2');
     assert.equal(defaultGiro({ available: true, rows, meta: [] }), ALL_GIRI);
     assert.deepEqual(giroRows(rows, 'v2').map((r: LeaderboardRow) => r.variante), ['b']);
-    assert.equal(giroRows(rows, ALL_GIRI).length, 3);
+    assert.deepEqual(giroRows(rows, ALL_GIRI).map((r: LeaderboardRow) => r.variante), ['a', 'b']);
+    assert.deepEqual(giroRows(rows, EXPERIMENTS_GIRO).map((r: LeaderboardRow) => r.variante), ['c']);
+    assert.equal(countExperimentRows(rows), 1);
+    assert.equal(isExperimentRow(rows[2]), true);
+    const legacy = [{ ...base, variante: 'old1' }, { ...base, variante: 'old2' }];
+    assert.equal(giroRows(legacy, ALL_GIRI).length, 2);
+    assert.equal(countExperimentRows(legacy), 0);
     assert.deepEqual(giroProgress(giri[0]), { done: 3, planned: 36 });
 });
 
@@ -144,5 +150,6 @@ test('discardedInGiro extracts stopped variants and keeps round twins out of gir
         { variante: 'v2', modello: 'g', canale: 'local', giro: 'v2' },
     ] as LeaderboardRow[];
     assert.deepEqual(giroRows(rows, 'v2').map((r) => r.variante), ['v2']);
-    assert.equal(giroRows(rows, ALL_GIRI).length, 2);
+    assert.deepEqual(giroRows(rows, ALL_GIRI).map((r) => r.variante), ['v2']);
+    assert.deepEqual(giroRows(rows, EXPERIMENTS_GIRO).map((r) => r.variante), ['twin']);
 });
