@@ -12,6 +12,7 @@ This directory is the canonical entry point for stable project documentation, re
 - [Intervention plan and open issues roadmap](progetto/piano-interventi.md): macro-theme roadmap of open issues, milestones, and execution waves.
 - [Communications](progetto/comunicazioni/): contact drafts and messages.
 - [Validation](validazione/): scientific plan, operating manual, psychometric details, diagnosis, and stanine notes.
+- [Piano di audit, simulazioni e fine-tuning di CounselorBot](operations/conversation-simulation-validation-plan.md).
 - [Questionnaires](questionari/): instrument PDFs and item-catalog guide.
 - [Prompting](prompting/): prompt translation reviews and analyses.
 - [Implementation](implementazione/): technical checks and development notes.
