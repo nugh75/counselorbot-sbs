@@ -1,6 +1,58 @@
 {
- "generated": "2026-12-08T14:09",
+ "generated": "2026-12-08T14:13",
  "chats": [
+  {
+   "cartella": "qwen3.8_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-scettico.json",
+   "strumento": "QAP",
+   "studente": "scettico",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 66.3,
+   "bloccanti": 0.1875,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "fallback preconfezionato",
+    "punteggio sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qap-profilo",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 12,
+     "step": "qap-curiosita",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 17,
+     "step": "qap-fiducia",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 8.9,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T14:12:46+01:00"
+  },
   {
    "cartella": "qwen3.8_latest-x-v2",
    "giro": "v2",
