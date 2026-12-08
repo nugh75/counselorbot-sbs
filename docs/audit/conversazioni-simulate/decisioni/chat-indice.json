@@ -1,6 +1,72 @@
 {
- "generated": "2026-12-08T00:11",
+ "generated": "2026-12-08T01:40",
  "chats": [
+  {
+   "cartella": "qwen3.8_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 62.9,
+   "bloccanti": 0.2273,
+   "gravita_peggiore": "lieve",
+   "difetti": [
+    "ID visibili"
+   ],
+   "turni_rotti": [
+    {
+     "i": 9,
+     "step": "sl-elaboration",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 8.1,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T01:38:46+01:00"
+  },
   {
    "cartella": "qwen3.8_latest-x-v2",
    "giro": "v2",
