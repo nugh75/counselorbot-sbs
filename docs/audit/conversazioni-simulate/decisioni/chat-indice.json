@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-08T06:28",
+ "generated": "2026-12-08T06:41",
  "chats": [
+  {
+   "cartella": "inkling-2-mini_latest-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · con ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-brevissimo.json",
+   "strumento": "QAP",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 76.4,
+   "bloccanti": 0.0625,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 0,
+     "step": "qap-intro",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 30.9,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T06:40:06+01:00"
+  },
   {
    "cartella": "qwen3.8_latest-off-x-v2",
    "giro": "v2",
