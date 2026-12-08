@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-302 conversazioni.
+303 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -271,6 +271,7 @@ seguita dai difetti più frequenti.
 | QSA | refusi | inkling-2-mini:latest | off | no | 22 | 2.25 | 2.2 | 2.0 | 2.6 | 0 | 24 | 1206 | 1 | 5 · 1 | 19% (punteggio sbagliato 2, verso fattore sbagliato 1) | [leggi](inkling-2-mini_latest-off-x-v2/qsa-local-refusi.md) |
 | QSA | refusi | inkling-2-mini:latest | on | no | 22 | 2.43 | 2.3 | 1.9 | 2.6 | 0 | 38 | 1147 | 0 | 2 · 0 | 0% | [leggi](inkling-2-mini_latest-x-v2/qsa-local-refusi.md) |
 | QSA | refusi | openai/gpt-6-luna | on | no | 22 | 2.27 | 2.2 | 2.0 | 2.1 | 0 | 20 | 1197 | 0 | 9 · 3 | 14% (disagio ignorato 3) | [leggi](gpt-6-luna/qsa-api-refusi.md) |
+| QSA | refusi | qwen3.5:9b | on | no | 22 | 2.30 | 2.3 | 2.0 | 2.5 | 0 | 22 | 1133 | 0 | 8 · 1 | 9% (disagio ignorato 1, ID visibili 1) | [leggi](qwen3.5_9b-x-v2/qsa-local-refusi.md) |
 | QSA | refusi | qwen3.8:latest | off | no | 22 | 2.40 | 2.3 | 1.8 | 2.6 | 0 | 9 | 1058 | 0 | 7 · 0 | 0% | [leggi](qwen3.8_latest-off-x-v2/qsa-local-refusi.md) |
 | QSA | refusi | qwen3.8:latest | on | no | 22 | 2.27 | 2.1 | 2.0 | 2.2 | 0 | 25 | 848 | 0 | 2 · 1 | 14% (ID visibili 1, disagio ignorato 1) | [leggi](qwen3.8_latest-x-v2/qsa-local-refusi.md) |
 | QSA | refusi | qwen3.8:latest | on | no | 22 | 2.39 | 2.1 | 2.0 | 2.6 | 0 | 23 | 795 | 4 | 7 · 1 | 25% (ID visibili 5, fallback preconfezionato 4) | [leggi](qwen3.8_latest/qsa-local-refusi.md) |
