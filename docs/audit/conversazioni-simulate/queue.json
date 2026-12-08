@@ -2576,9 +2576,9 @@
       "out": "modelli/qwen3.5_9b-x-v2",
       "model": "qwen3.5:9b",
       "reasoning": "on",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-08T11:20:17+01:00",
       "note": ""
     },
     {
