@@ -1,6 +1,59 @@
 {
- "generated": "2026-12-08T11:55",
+ "generated": "2026-12-08T12:06",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · con ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-scettico.json",
+   "strumento": "QPCS",
+   "studente": "scettico",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 64.0,
+   "bloccanti": 0.1667,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 20,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "troncata",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 23,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 7.3,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T12:03:47+01:00"
+  },
   {
    "cartella": "gemma4_e4b-off-x-v2",
    "giro": "v2",
