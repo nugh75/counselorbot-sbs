@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-08T17:55",
+ "generated": "2026-12-08T18:00",
  "chats": [
+  {
+   "cartella": "qwen3.8_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-refusi.json",
+   "strumento": "QPCS",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 76.4,
+   "bloccanti": 0.0556,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 17,
+     "step": "qpcs-apprendimento",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 8.7,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T17:59:00+01:00"
+  },
   {
    "cartella": "qwen3.8_latest-x-v2",
    "giro": "v2",

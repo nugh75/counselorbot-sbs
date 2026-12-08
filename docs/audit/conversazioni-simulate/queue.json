@@ -3316,9 +3316,9 @@
       "out": "modelli/qwen3.8_latest-off-x-v2",
       "model": "qwen3.8:latest",
       "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-08T17:59:08+01:00",
       "note": ""
     },
     {
