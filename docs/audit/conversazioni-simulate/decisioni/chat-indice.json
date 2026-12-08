@@ -1,6 +1,66 @@
 {
- "generated": "2026-12-08T16:26",
+ "generated": "2026-12-08T16:40",
  "chats": [
+  {
+   "cartella": "inkling-2-mini_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · senza ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 63.6,
+   "bloccanti": 0.1905,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "punteggio sbagliato",
+    "verso fattore sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 18,
+     "step": "sl-emotions",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 21,
+     "step": "sl-attribution",
+     "blockers": [
+      "verso fattore sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 20.5,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T16:39:37+01:00"
+  },
   {
    "cartella": "inkling-2-mini_latest-x-v2",
    "giro": "v2",
