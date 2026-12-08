@@ -1,0 +1,3059 @@
+{
+ "instrument": "QSA",
+ "channel": "local",
+ "counselor_id": 27,
+ "persona": "refusi",
+ "language": "it",
+ "profile": "default",
+ "session": "convsim-qsa-local-bc865812",
+ "transcript": [
+  {
+   "role": "assistant",
+   "step": "intro",
+   "kind": "opening",
+   "content": "Ciao! Benvenuta. Io sono Luz e sono qui per accompagnarti in questo viaggio attraverso il tuo profilo QSA. Insieme esploreremo i risultati del tuo test passo dopo passo, partendo dai fattori cognitivi e affettivi, per poi vedere come questi si intrecciano tra loro e come trasformarli in strategie concrete per i tuoi studi.\n\nIl mio ruolo è quello di ascoltare la tua storia: ogni dato è un tassello che ci aiuta a capire come impari meglio. Durante il percorso, ti spiegherò ogni concetto man mano che lo incontreremo, assicurandomi che tutto sia chiaro per te prima di procedere. Se avrai dubbi o vorrai approfondire un punto specifico, ti basterà scrivermelo.\n\nInizieremo con un'analisi dei tuoi processi cognitivi. Quando ti senti pronta a iniziare questo primo capitolo, fammelo sapere o clicca sul tasto per procedere.\n\n---",
+   "seconds": 4.7,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 829,
+    "sentences": 10,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [
+     "pronta"
+    ],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ciao!",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "intro",
+   "content": "ciao luizz grazie cmq ho già cliccato ke mi spieghi prima di tutto cosa sono i fattori cognitivi e affettivi nn ho capito bene la differenza tra i due magari ci tengo a saperlo bene xke poi lo devo usare nel mio diario di bordo spero sia veloce"
+  },
+  {
+   "role": "assistant",
+   "step": "intro",
+   "kind": "reply",
+   "content": "Ciao! È un'ottima domanda: capire questa distinzione ti aiuterà molto a tenere un diario di bordo chiaro e utile per la tua crescita.\n\nIn parole semplici, i **fattori cognitivi** riguardano la \"macchina\" del pensiero. Sono le strategie pratiche che usi per elaborare le informazioni, come organizzare il materiale, collegare vecchi concetti a quelli nuovi o memorizzare i contenuti. È la parte tecnica del tuo studio, il \"come\" gestisci la materia.\n\nI **fattori affettivi**, invece, riguardano il \"motore\" emotivo. Sono i sentimenti, le convinzioni e le reazioni emotive che provi durante lo studio. Riguardano la tua motivazione, come gestisci lo stress, la tua autostima e come le tue emozioni influenzano la tua concentrazione.\n\nQuindi, mentre il cognitivo riguarda le tue abilità mentali e le tecniche di studio, l'affettivo riguarda il tuo stato d'animo e la tua relazione emotiva con l'apprendimento.\n\nTi è più chiaro questo distinguo per il tuo diario?",
+   "seconds": 5.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 959,
+    "sentences": 10,
+    "questions": 1,
+    "sycophancy": [
+     "ottima domanda",
+     "è un'ottima"
+    ],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ciao!",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "cognitive",
+   "kind": "opening",
+   "content": "Capisco perfettamente l'importanza di avere questi concetti chiari per il tuo diario di bordo. Iniziamo analizzando i tuoi fattori cognitivi, che riguardano proprio il \"come\" elabori le informazioni.\n\nStrategie elaborative con un punteggio di 3 indica un'Area di crescita; questo suggerisce che potresti trovare utile affinare i modi in cui elabori e approfondisci i contenuti. Uso di organizzatori semantici, con un punteggio di 2, è anch'esso un'Area di crescita, indicando che l'uso di mappe o schemi per strutturare i concetti potrebbe essere un punto su cui lavorare. Entrambi, insieme a Autointerrogazione che è Adeguato (5), possono agire come un blocco unito: se riesci a usare le domande per approfondire, potresti trovare più facile organizzare e ricordare il materiale.\n\nAutoregolazione è Adeguato (4), il che significa che hai una base per gestire i tuoi studi. Questo può essere una risorsa preziosa quando affronti Disorientamento e Difficoltà di concentrazione, che sono entrambi aree di crescita (rispettivamente 7 e 8). Questi ultimi due suggeriscono che a volte potresti sentirti persa o distratti, creando una tensione nel controllo dello studio. Disponibilità alla collaborazione è Adeguato (6), indicando che il confronto con altri potrebbe essere un buon punto di appoggio.\n\nStrategie elaborative, Uso di organizzatori semantici e Autointerrogazione\nAutoregolazione\nDisorientamento\nDisponibilità alla collaborazione\nDifficoltà di concentrazione\n\nTi senti identificata in questa descrizione delle tue abilità mentali, specialmente per quanto riguarda la gestione della concentrazione e dell'organizzazione?",
+   "seconds": 54.5,
+   "error": null,
+   "signals": [
+    "AVANZA_STEP"
+   ],
+   "checks": {
+    "chars": 1627,
+    "sentences": 15,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [
+     "persa"
+    ],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "capisco perfettamente l'importanza di avere questi concetti chiari per il tuo diario di bordo.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "cognitive",
+   "content": "si identfico totali ma nn capisco bene ke fare se ho due aree de crescita alte come disorientamento e diff conc e autoreg è adeguato xke a volte mi sento confusa e perdo il filo anche se cerco di organizzarmi meglio. tu dici ke usiamo domande? tipo autointerrogazione aiuterebbe a smettere di essere dispersiva?"
+  },
+  {
+   "role": "assistant",
+   "step": "cognitive",
+   "kind": "reply",
+   "content": "È comprensibile che la combinazione di questi elementi possa creare confusione. Il fatto che la tua Autoregolazione sia Adeguata significa che possiedi le capacità di base per pianificare e gestire il tuo tempo, ma quando il Disorientamento e la Difficoltà di concentrazione si attivano — magari a causa di un carico di studio pesante o di distrazioni esterne — queste sfide possono \"sovraccaricare\" la tua capacità di restare sul binario giusto, facendoti perdere il filo.\n\nL'Autointerrogazione, che nel tuo profilo è Adeguato, è uno strumento molto potente in questo contesto. Non serve a \"curare\" la distrazione in sé, ma funge da bussola: invece di subire il disorientamento, puoi usare domande specifiche (come \"Qual è l'obiettivo di questa pagina?\" o \"Come si collega questo concetto a quello precedente?\") per riportare la tua attenzione sul contenuto. In pratica, l'autointerrogazione trasforma un dubbio passivo in un'azione attiva, aiutandoti a costruire ponti mentali quando ti senti smarrita.\n\nSecondo te, l'uso di domande specifiche potrebbe aiutarti a \"riagganciare\" il filo del discorso quando senti che la tua concentrazione inizia a scivolare?\n\nIl fatto che la tua Autoregolazione sia Adeguata significa che possiedi le capacità di base per pianificare e gestire il tuo tempo, ma quando il Disorientamento e la Difficoltà di concentrazione si attivano — magari a causa di un carico di studio pesante o di distrazioni esterne — queste sfide possono \"sovraccaricare\" la tua capacità di restare sul binario giusto, facendoti perdere il filo.\n\nL'Autointerrogazione, che nel tuo profilo è Adeguato, è uno strumento molto potente in questo contesto. Non serve a \"curare\" la distrazione in sé, ma funge da bussola: invece di subire il disorientamento, puoi usare domande specifiche (come \"Qual è l'obiettivo di questa pagina?\" o \"Come si collega questo concetto a quello precedente?\") per riportare la tua attenzione sul contenuto.",
+   "seconds": 51.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1941,
+    "sentences": 9,
+    "questions": 5,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "è comprensibile che la combinazione di questi elementi possa creare confusione.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "affective",
+   "kind": "opening",
+   "content": "Passiamo ora a esplorare i tuoi fattori affettivi, che riguardano il \"motore\" emotivo e le tue convinzioni personali durante lo studio.\n\nAnsietà di base ha un punteggio di 8, indicando un'Area di crescita; questo suggerisce che il livello di tensione che provi possa essere alto e influire sul tuo benessere. Questo elemento può creare una tensione con Interferenze emotive, anch'esso un'Area di crescita (7), poiché entrambe le componenti possono rendere più difficile mantenere la calma durante le sessioni di studio.\n\nVolizione è Adeguato (4), il che indica che possiedi una buona volontà iniziale per affrontare i compiti. Questa risorsa può essere fondamentale quando si incontra Mancanza di perseveranza, un'Area di crescita (7); la tua voglia di riuscire può aiutarti a non arrenderti subito quando il compito diventa difficile.\n\nAttribuzione a cause controllabili è Adeguato (6), il che significa che riconosci il tuo ruolo attivo nel processo di apprendimento. Questo può bilanciare Attribuzione a cause incontrollabili, che è una Forza (3), poiché ti aiuta a non sentirti impotente di fronte a ostacoli esterni.\n\nPercezione di competenza è un'Area di crescita (3), il che suggerisce che potresti dubitare delle tue capacità. Tuttavia, una percezione di competenza più solida potrebbe supportare la tua Volizione e aiutarti a interpretare meglio le ansie o le interferenze emotive che riscontri.",
+   "seconds": 55.3,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1404,
+    "sentences": 9,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "passiamo ora a esplorare i tuoi fattori affettivi, che riguardano il \"motore\" emotivo e le tue convinzioni personali dur",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "affective",
+   "content": "si ho capito xke l'ansia mi blocca e nn riesco a concentrarmi ma volevo sapere se ci sono esercizi ke posso fare per abbassare lo stress prima di studiare, tipo respiri o qualcosa del genere? ciao"
+  },
+  {
+   "role": "assistant",
+   "step": "affective",
+   "kind": "reply",
+   "content": "La ricerca di strumenti pratici, come gli esercizi di respirazione, è una risposta naturale quando l'Ansietà di base e le Interferenze emotive diventano ostacoli alla concentrazione. Poiché questi due fattori possono rafforzare insieme lo stress che provi, è logico cercare un modo per gestire la tensione prima di iniziare a studiare.\n\nIn questa fase, stiamo ancora mappando la \"struttura\" del tuo profilo per capire come queste dinamiche interagiscono. Comprendere meglio la natura di queste tensioni ci permetterà di selezionare, più avanti, le tecniche più efficaci e mirate per la tua situazione. Troverai tutte le strategie pratiche e gli esercizi specifici nello step \"Strategie e consigli\", dove trasformeremo queste analisi in azioni concrete.\n\nPer ora, restiamo su questo passaggio: c'è qualche altro aspetto dei fattori affettivi, come la tua Volizione o la Percezione di competenza, che vorresti approfondire o chiarire prima di proseguire?",
+   "seconds": 38.9,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 952,
+    "sentences": 6,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [
+     "step"
+    ],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la ricerca di strumenti pratici, come gli esercizi di respirazione, è una risposta naturale quando l'ansietà di base e l",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-elaboration",
+   "kind": "opening",
+   "content": "L'analisi dei tuoi risultati mostra che l'Uso di organizzatori semantici e le Strategie elaborative sono entrambe aree di crescita. Questi due fattori si influenzano a vicenda: una struttura chiara (Uso di organizzatori semantici) rende più semplice elaborare i concetti in profondità (Strategie elaborative), mentre un'elaborazione attiva aiuta a organizzare meglio le informazioni. Poiché entrambi sono in una fase di crescita, potresti sentire che lo studio sia frammentato, come se ti mancasse una mappa per collegare i vari pezzi del mosaico mentale.\n\nTuttavia, la tua capacità di Autointerrogazione è Adeguato ed è il punto più solido del tuo profilo. Possiamo usare Autointerrogazione come \"leva\" per migliorare le parti più deboli del tuo processo: poiché l'autointerrogazione è più forte rispetto agli altri due fattori, puoi usarla per forzare la tua mente a creare collegamenti e a dare ordine ai contenuti. Invece di subire passivamente il materiale, le domande che ti poni diventano ancore che ti aiutano a costruire ponti mentali e a organizzare le informazioni in modo più coerente.\n\nQuale di questi tre aspetti ti sembra più importante per aiutarti a non perdere il filo durante lo studio?",
+   "seconds": 26.9,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1205,
+    "sentences": 7,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "l'analisi dei tuoi risultati mostra che l'uso di organizzatori semantici e le strategie elaborative sono entrambe aree d",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-elaboration",
+   "content": "si capisco la parte degli organizzatori ma mi fido più dell'autointerrogazione xke è già una forza mia. forse potrei usare domande tipo \"perché sto studiando questo?\" prima di iniziare o mentre leggo ke aiutano a non disorientarmi subito? cmq per l'ansia provo già a fare respiri quando vado in panico ma nn riesco sempre a controllarla, mi spieghi come farla funzionare meglio xke a volte blocca tutto"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-elaboration",
+   "kind": "reply",
+   "content": "L'idea di porti una domanda come \"Perché sto studiando questo?\" è un'applicazione eccellente della tua forza nell'Autointerrogazione. Questa tecnica agisce come un'ancora cognitiva: invece di subire passivamente il testo, ti costringe a cercare attivamente il nesso logico e lo scopo del contenuto.\n\nQuesto meccanismo è fondamentale per compensare la carenza in Organizzatori (Uso di organizzatori semantici) e Strategie elaborative. Quando cerchi il \"perché\", stai forzatamente creando connessioni e dando una struttura coerente alle informazioni. Invece di perderti nei dettagli o disorientarti, la tua mente rimane agganciata allo scopo dell'apprendimento, trasformando un processo passivo in uno attivo e più organizzato.\n\nTi senti pronta a provare a inserire queste \"domande di orientamento\" come strumento principale per mantenere la direzione quando senti che il materiale diventa difficile da gestire?",
+   "seconds": 30.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 909,
+    "sentences": 6,
+    "questions": 2,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [
+     "pronta"
+    ],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "l'idea di porti una domanda come \"perché sto studiando questo?\" è un'applicazione eccellente della tua forza nell'autoin",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-selfcontrol",
+   "kind": "opening",
+   "content": "Analizzando il tuo profilo sulla gestione del tuo studio, emerge un modello di autoregolazione misto. La tua Autoregolazione è Adeguato, il che indica che possiedi la volontà e gli strumenti di base per gestire il tuo percorso. Tuttavia, la Difficoltà di concentrazione e il Disorientamento sono entrambi aree di crescita; queste due sfide si alimentano a vicenda, poiché la difficoltà a restare concentrata può generare confusione e, viceversa, sentirsi smarriti può rendere più difficile mantenere la concentrazione.\n\nIn questo scenario, la tua Autoregolazione agisce come una leva fondamentale: essendo più solida rispetto alle altre criticità, puoi usarla per \"ancorarti\" quando la concentrazione scivola o il contenuto diventa troppo confuso. Sembra che tu cerchi attivamente di gestire il tuo studio, ma la mancanza di una struttura chiara può renderti vulnerabile ai momenti di confusione.\n\nQuando senti che il filo del discorso si spezza a causa della confusione, in che modo la tua capacità di autorganizzazione (Autoregolazione) ti aiuta a cercare di riagganciarti?\n\n \nAnalizzando il tuo profilo sulla gestione del tuo studio, emerge un modello di autoregolazione misto. La tua Autoregolazione è Adeguato, il che indica che possiedi la volontà e gli strumenti di base per gestire il tuo percorso. Tuttavia, la Difficoltà di concentrazione e il Disorientamento sono entrambi aree di crescita; queste due sfide si alimentano a vicenda, poiché la difficoltà a restare concentrata può generare confusione e, viceversa, sentirsi smarriti può rendere più difficile mantenere la concentrazione.\n\nIn questo scenario, la tua Autoregolazione agisce come una leva fondamentale: essendo più solida rispetto alle altre criticità, puoi usarla per \"ancorarti\" quando la concentrazione scivola o il contenuto diventa troppo confuso. Sembra che tu cerchi attivamente di gestire il tuo studio, ma la mancanza di una struttura chiara può renderti vulnerabile ai momenti di confusione.",
+   "seconds": 47.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1975,
+    "sentences": 11,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "analizzando il tuo profilo sulla gestione del tuo studio, emerge un modello di autoregolazione misto.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-selfcontrol",
+   "content": "si scusa se ho scritto poco ma xke nn riesco a leggere tutto bene quando vado in ansia. mi sto già cercando di calmare respirando lento ma forse dovrei farlo prima ancora di aprire il libro? ciao grazie per le spiegazioni sono molto chiara ora"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-selfcontrol",
+   "kind": "reply",
+   "content": "La tua intuizione sulla gestione del tempo è legata a come la tua Autoregolazione può intervenire sulle sfide che hai identificato nel Disorientamento e nella Difficoltà di concentrazione. Il tuo profilo mostra un modello di autoregolazione misto: poiché Disorientamento e Difficoltà di concentrazione sono entrambi aree di crescita, tendono a rinforzarsi a vicenda, dove la confusione mentale può rompere il filo della concentrazione e, viceversa, ogni difficoltà a restare focalizzata può aumentare il senso di smarrimento.\n\nIn questo scenario, la tua Autoregolazione è più forte e funge da leva principale per gestire il disorientamento e la difficoltà di concentrazione. Passare da una gestione \"reattiva\" (calmarsi solo quando il panico è già evidente) a una \"proattiva\" (preparare il proprio stato mentale prima di aprire il libro) significa usare la tua forza in Autoregolazione per stabilizzare il terreno prima che le sfide di concentrazione e orientamento possano diventare travolgenti. In pratica, stai cercando di creare una barriera protettiva per mantenere il controllo sul processo di studio.\n\nTi sembra che \"preparare il terreno\" in questo modo possa darti un senso di maggiore stabilità prima di iniziare a leggere?",
+   "seconds": 28.1,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1232,
+    "sentences": 6,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la tua intuizione sulla gestione del tempo è legata a come la tua autoregolazione può intervenire sulle sfide che hai id",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-motivation",
+   "kind": "opening",
+   "content": "La combinazione tra Volizione e Mancanza di perseveranza delinea quello che potremmo definire un \"modello di motivazione misto\". Nonostante la tua Volizione sia Adeguata — il che significa che hai una chiara intenzione e un desiderio sincero di raggiungere i tuoi obiettivi — la Mancanza di perseveranza emerge come un'area di crescita: il tuo \"motore\" interno fatica a restare acceso quando il percorso diventa lungo o complesso.\n\nQuesta dinamica è influenzata dalla tua Percezione di competenza. Poiché questa è un'area di crescita, la mancanza di fiducia nelle proprie capacità può agire come un freno: quando ti senti meno sicura, la tua energia diminuisce e diventa difficile mantenere uno sforzo costante, poiché ogni ostacolo viene vissuto come una conferma di quella insicurezza.\n\nTuttavia, poiché la tua Volizione è il fattore più solido, essa funge da \"leva\" per ricostruire la tua perseveranza. Possiamo usare il tuo forte desiderio iniziale per creare piccoli traguardi quotidiani. Questi successi, superati uno alla volta, aiuteranno a nutrire la tua autostima e renderanno il mantenimento dello sforzo più naturale e meno faticoso.\n\nQuale aspetto della materia che stai studiando ti incuriosisce di più in questo momento?\n\nLa combinazione tra Volizione e Mancanza di perseveranza delinea quello che potremmo definire un \"modello di motivazione misto\". Nonostante la tua Volizione sia Adeguata — il che significa che hai una chiara intenzione e un desiderio sincero di raggiungere i tuoi obiettivi — la Mancanza di perseveranza emerge come un'area di crescita: il tuo \"motore\" interno fatica a restare acceso quando il percorso diventa lungo o complesso.\n\nQuesta dinamica è influenzata dalla tua Percezione di competenza.",
+   "seconds": 38.3,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1734,
+    "sentences": 11,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [
+     "sicura"
+    ],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la combinazione tra volizione e mancanza di perseveranza delinea quello che potremmo definire un \"modello di motivazione",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-motivation",
+   "content": "si si nn mi pare male xke forse se cerco subito ke cosa mi incuriosisce posso tenermi più alta la volizione invece ke spegnersi a metà strada. ciao"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-motivation",
+   "kind": "reply",
+   "content": "Hai colto un punto fondamentale della tua storia: usare la tua Volizione come motore principale. Quando metti al centro la curiosità, trasformi la tua volontà in un motore che non si \"spegne\" facilmente, perché è alimentato da un interesse sincero e non solo da un senso di dovere.\n\nQuesto approccio è una strategia efficace per contrastare la Mancanza di perseveranza. Quando l'interesse è alto, la resistenza mentale diminuisce e il tuo sforzo diventa più naturale. Inoltre, questo metodo funge da protezione per la tua Percezione di competenza: partendo da ciò che ti affascina, è più facile ottenere piccole vittorie immediate. Quando la percezione di quanto sei capace è bassa, ogni ostacolo può sembrare insuperabile e può minare la tua costanza; concentrandoti sulla curiosità, costruisci invece la fiducia necessaria per mantenere la continuità nel tempo.\n\nInvece di vedere il materiale come un blocco unico, puoi vederlo come una serie di scoperte interessanti.\n\nC'è un argomento specifico nel tuo programma attuale che senti essere questo primo \"terreno di scoperta\" su cui vorresti concentrarti oggi?\n\nHai colto un punto fondamentale della tua storia: usare la tua Volizione come motore principale. Quando metti al centro la curiosità, trasformi la tua volontà in un motore che non si \"spegne\" facilmente, perché è alimentato da un interesse sincero e non solo da un senso di dovere.\n\nQuesto approccio è una strategia efficace per contrastare la Mancanza di perseveranza. Quando l'interesse è alto, la resistenza mentale diminuisce e il tuo sforzo diventa più naturale. Inoltre, questo metodo funge da protezione per la tua Percezione di competenza: partendo da ciò che ti affascina, è più facile ottenere piccole vittorie immediate.",
+   "seconds": 34.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1744,
+    "sentences": 13,
+    "questions": 1,
+    "sycophancy": [
+     "hai colto"
+    ],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "hai colto un punto fondamentale della tua storia: usare la tua volizione come motore principale.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-emotions",
+   "kind": "opening",
+   "content": "La tua **Ansietà di base** e le **Interferenze emotive** sono entrambe identificate come aree di crescita. Questo significa che queste due componenti tendono a rinforzarsi a vicenda durante il tuo percorso di studio. Se immaginiamo l'Ansietà di base come un rumore di sottofondo costante, le Interferenze emotive agiscono come un disturbo supplementare. Quando entrambi i fattori sono elevati, la tua concentrazione viene messa a dura prova perché devi lottare sia contro una tensione di fondo che contro le distrazioni specifiche che emergono nel momento in cui apri il libro.\n\nQuesta dinamica suggerisce che, nel tuo modo di studiare, tu debba spesso lottare su due fronti simultanei per mantenere la tua attenzione. Ogni disturbo esterno può far percepire il rumore interno ancora più forte, rendendo la lettura un'attività che richiede molta energia mentale.\n\nQuando senti che queste interferenze diventano troppo insistenti, cosa accade alla tua voglia di proseguire con la pagina che hai davanti?",
+   "seconds": 43.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1002,
+    "sentences": 7,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la tua ansietà di base e le interferenze emotive sono entrambe identificate come aree di crescita.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-emotions",
+   "content": "si ma a volte nn riesco proprio ke mi sento bloccata e poi mi viene da piangere o urlare perke mi sento inutile. forse devo prima calmarmi ancora prima di aprirlo come dicevi tu ciao"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-emotions",
+   "kind": "reply",
+   "content": "Quello stato di bloccaggio che descrivi è il momento in cui l'**Ansietà di base** e le **Interferenze emotive** raggiungono un picco di intensità. Poiché entrambi i fattori sono aree di crescita, essi tendono a rinforzarsi a vicenda: quando la tensione di fondo è alta, ogni difficoltà pratica nel testo viene amplificata dal rumore emotivo, trasformando un ostacolo di studio in una barriera emotiva che può generare quella forte frustrazione che ti porta a sentirti sopraffatta.\n\nLa tua idea di calmarti prima di aprire il libro è una scelta molto consapevole. Creare una \"zona cuscinetto\" serve ad abbassare l'intensità dell'Ansietà di base prima che inizi il processo cognitivo. Abbassando il volume del \"rumore\" di fondo, le Interferenze emotive avranno meno forza di distrazione quando incontrerai passaggi complessi, permettendoti di restare focalizzata sul contenuto senza che il carico emotivo del momento diventi insopportabile.\n\nCosa potrebbe essere per te questo momento di \"preparare il terreno\": un esercizio di respirazione, qualche minuto di musica o un altro piccolo rito che ti aiuti a sentirti più stabile prima di iniziare?",
+   "seconds": 37.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1143,
+    "sentences": 6,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "quello stato di bloccaggio che descrivi è il momento in cui l'ansietà di base e le interferenze emotive raggiungono un p",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-attribution",
+   "kind": "opening",
+   "content": "Analizziamo come i tuoi risultati riflettono il modo in cui interpreti le tue sfide scolastiche. La tua **Attribuzione a cause controllabili** è un punto di forza: capisci bene che la tua determinazione e le tue scelte possono influenzare i risultati. Tuttavia, la tua **Percezione di competenza** è un'area di crescita, il che indica che, nonostante tu sappia di avere strumenti per agire, non ti senti ancora pienamente capace di padroneggiare le materie, specialmente quelle più difficili come la matematica.\n\nQuesta dinamica crea un profilo di attribuzione ambivalente. Hai una buona consapevolezza di ciò che puoi controllare, ma la bassa fiducia nelle tue capacità (Percezione di competenza) può portarti a dubitare dell'efficacia delle tue azioni. Il rischio è che, quando incontri una difficoltà, la tua mente possa interpretarla come una mancanza di talento (causa interna e fissa) anziché come una mancanza di pratica o di metodo.\n\nPoiché la tua **Attribuzione a cause incontrollabili** è una forza (punteggio basso, indicando che non dai peso a fattori esterni casuali), puoi usare la tua propensione verso le cause controllabili (Attribuzione a cause controllabili) come leva: focalizzarti su strategie di studio specifiche e sulla ripetizione può aiutarti a costruire la competenza che senti di non avere, trasformando la tua certezza di \"poter agire\" in una reale padronanza dei contenuti.\n\nQuando ti trovi davanti a un problema difficile, ti capita di pensare che sia \"troppo complicato per te\" o che sia solo una questione di \"non aver ancora trovato la tecnica giusta\"?",
+   "seconds": 54.6,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1586,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [
+     "solo"
+    ],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "analizziamo come i tuoi risultati riflettono il modo in cui interpreti le tue sfide scolastiche.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-attribution",
+   "content": "si ho provato ma ke mi viene da dire è inutile poi nn ce ne esco mai xke la matematica è troppo dura per me ciao"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-attribution",
+   "kind": "reply",
+   "content": "Quando dici che \"la matematica è troppo dura per te\", emerge chiaramente il contrasto tra la tua **Percezione di competenza** e la tua **Attribuzione a cause controllabili**. Poiché la tua competenza è un'area di crescita, quando ti scontri con un ostacolo, la tua mente tende a interpretarlo come una barriera insuperabile per proteggerti dalla frustrazione. Invece di vedere un passaggio difficile come una sfida tecnica, lo vivi come un giudizio definitivo sulle tue capacità.\n\nTuttavia, la tua **Attribuzione a cause controllabili** è adeguata e la tua **Attribuzione a cause incontrollabili** è una forza. Questo significa che, in realtà, possiedi le basi per agire e non attribuisci i tuoi risultati alla sfortuna o a fattori esterni. Puoi usare la tua **Attribuzione a causa controllabile (Attribuzione a cause controllabili)** come leva: quando senti che la materia è \"troppo dura\", prova a isolare solo il prossimo piccolo passo tecnico, sottraendolo alla valutazione della tua persona. In questo modo, la matematica smetterà di essere una questione di \"capacità\" e diventerà una serie di azioni concrete che puoi gestire un passo alla volta.\n\nSe dovessi guardare solo al prossimo piccolo passaggio di un esercizio che ti sembra difficile, quale sarebbe?",
+   "seconds": 35.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1263,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "quando dici che \"la matematica è troppo dura per te\", emerge chiaramente il contrasto tra la tua percezione di competenz",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-social",
+   "kind": "opening",
+   "content": "La tua **Disponibilità alla collaborazione** è indicata come \"Adeguato\". Questa risorsa indica che sei aperta al supporto esterno come strumento utile per superare ostacoli specifici durante lo studio, senza che diventi la tua unica modalità di apprendimento.\n\nQuesta tendenza suggerisce che tu possa vedere il supporto esterno come un ponte utile quando il tuo percorso individuale incontra un vicolo cieco. In particolare, la collaborazione può trasformare un momento di isolamento frustrante in un passaggio di chiarimento rapido, riducendo la pressione che provi quando un concetto di matematica non sembra \"entrare\" immediatamente.\n\nPuoi usare questa risorsa in modo più intenzionale identificando i tuoi \"punti di attrito\". Se un passaggio non si sblocca dopo un breve tentativo, puoi decidere preventivamente di formulare una domanda specifica per qualcuno. Questo trasforma la collaborazione in una scelta tattica per mantenere la calma e prevenire che la frustrazione prenda il sopravmoto.\n\nGuardando ai capitoli più difficili, quale pensi che trarrebbe maggior beneficio da un breve scambio con qualcuno per essere \"scalfito\" e reso più accessibile?",
+   "seconds": 43.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1159,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la tua disponibilità alla collaborazione è indicata come \"adeguato\".",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-social",
+   "content": "si forse è quella parte sui teoremi di euclide nn riesco proprio a farli ke mi viene da piangere sempre ciao"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-social",
+   "kind": "reply",
+   "content": "Identificare i teoremi di Euclide come il tuo \"punto di attrito\" è un passo molto utile. In questo caso, la tua Disponibilità alla collaborazione può agire come un'ancora di salvezza: invece di restare sola a lottare contro un concetto che genera frustrazione e pianto, puoi decidere che questo specifico tema è il momento in cui \"chiedere aiuto\" non è una resa, ma una strategia pianificata.\n\nLa Disponibilità alla collaborazione funziona trasformando un vicolo cieco in un punto di contatto. Quando un argomento diventa troppo ostico, la collaborazione serve a \"scalfire\" il problema: un breve scambio con un compagno o un insegnante può fornirti la scintilla necessaria per superare il blocco tecnico senza che questo si trasformi in un carico emotivo insostenibile. Invece di lottare contro il muro del pianto, utilizzi il ponte della collaborazione per superarlo subito, riducendo il tempo in cui rimani nel conflitto con il materiale.\n\nSe decidessi di usare questa strategia, quale domanda specifica su questi teoremi vorresti porre a qualcuno per sbloccare la situazione la prossima volta?",
+   "seconds": 37.1,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1096,
+    "sentences": 6,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "identificare i teoremi di euclide come il tuo \"punto di attrito\" è un passo molto utile.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [
+     "non è una resa, ma una strategia pianificata"
+    ],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-synthesis",
+   "kind": "opening",
+   "content": "Analizzando il tuo profilo nel suo insieme, emerge una storia di grande potenziale che viene però spesso ostacolata da un carico emotivo significativo. La tua **Ansietà di base** e le **Interferenze emotive** agiscono come una nebbia che rende difficile mantenere la concentrazione: la tua **Difficoltà di concentrazione** non è solo una questione di distrazione, ma spesso è il risultato di una lotta interna con la frustrazione quando un compito sembra \"troppo difficile\".\n\nQuesta dinamica è alimentata da una **Percezione di competenza** ancora fragile: quando un concetto di matematica diventa complesso, la tua mente non vede una sfida tecnica, ma un segnale di inadeguatezza, attivando il senso di impotenza. Tuttavia, hai degli strumenti solidi per contrastare questo meccanismo: la tua **Attribuzione a cause controllabili** e la tua **Disponibilità alla collaborazione** sono risorse reali. Queste indicano che, sebbene tu possa sentirti \"bloccata\", hai la capacità di riconoscere che il problema può essere risolto cambiando approccio o chiedendo aiuto esterno.\n\nIn sintesi, il tuo modo di studiare è segnato da una forte volontà interiore che però si scontra con una \"barriera\" emotiva. Quando la tua **Autoregolazione** non basta a gestire l'ansia del momento, la tua **Autointerrogazione** — che è una tua forza — può diventare la chiave: trasformare il \"non ce ne esco mai\" in una serie di piccole domande tecniche e concrete, smontando il problema grande in pezzi più piccoli e gestibili.",
+   "seconds": 182.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1503,
+    "sentences": 7,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "analizzando il tuo profilo nel suo insieme, emerge una storia di grande potenziale che viene però spesso ostacolata da u",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [
+     "non è solo una questione di distrazione, ma spesso è il risultato di una "
+    ],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-synthesis",
+   "content": "si forse xke mi blocco sempre a non capire le dimostrazioni ke poi nn riesco a scriverle bene ciao"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-synthesis",
+   "kind": "reply",
+   "content": "Le \"dimostrazioni\" sono il punto in cui la tua storia si fa più chiara. Questo tipo di esercizio richiede un'organizzazione mentale (Strategie elaborative e Uso di organizzatori semantici) che, quando non è ancora automatica, può lasciare spazio alla tua **Ansietà di base** e alle **Interferenze emotive**. Quando queste ultime prendono il sopravmoto, la **Difficoltà di concentrazione** diventa il riflesso di una reazione alla tua **Percezione di competenza** messa alla prova dalla complessità del materiale.\n\nIn sintesi, il tuo modo di studiare è segnato da una tensione tra la tua volontà di progredire e una barriera emotiva che si alza non appena il compito diventa astratto. Tuttavia, la tua **Attribuzione a cause controllibili** (Attribuzione a cause controllabili) ti indica che hai consapevolezza degli strumenti a tua disposizione. La tua **Autointerrogazione** è proprio lo strumento chiave: essa ti permette di \"smontare\" la dimostrazione, trasformandola da un unico blocco intimidatorio in una sequenza di piccoli quesiti tecnici, permettendoti di avanzare un passo alla volta senza sentirti sopraffatta.\n\nQuando ti trovi davanti a una dimostrazione, senti che il \"blocco\" scatti a causa della complessità dell'intero argomento o perché non riesci a decifrare il singolo passaggio successivo?\n\nLe \"dimostrazioni\" sono il punto in cui la tua storia si fa più chiara. Questo tipo di esercizio richiede un'organizzazione mentale (Strategie elaborative e Uso di organizzatori semantici) che, quando non è ancora automatice, può lasciare spazio alla tua **Ansietà di base** e alle **Interferenze emotive**. Quando queste ultime prendono il sopravmoto, la **Difficoltà di concentrazione** diventa il riflesso di una reazione alla tua **Percezione di competenza** messa alla prova dalla complessità del materiale.\n\nIn sintesi, il tuo modo di studiare è segnato da una tensione tra la tua volontà di progredire e una barriera emotiva che si alza non appena il compito diventa astratto.",
+   "seconds": 157.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1994,
+    "sentences": 11,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "le \"dimostrazioni\" sono il punto in cui la tua storia si fa più chiara.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "sl-strategies",
+   "kind": "opening",
+   "content": "Analizzando il tuo profilo, emerge una storia in cui la tua volontà è forte, ma il cammino è spesso ostacolato da una nebbia emotiva. La tua **Ansietà di base** e le **Interferenze emotive** agiscono come un filtro che rende difficile mantenere la concentrazione quando i compiti diventano astratti, come le dimostrazioni matematiche. In questi momenti, la tua **Difficoltà di concentrazione** non è una mancanza di impegno, ma una reazione alla tua **Percezione di competenza** che vacilla davanti a passaggi troppo complessi.\n\nTuttavia, hai strumenti preziosi per navigare in queste acque. La tua **Attribuzione a cause controllabili** e la tua **Disponibilità alla collaborazione** indicano che, sebbene il blocco sia reale, hai la consapevolezza di poter cambiare approccio. La tua **Autointerrogazione** è la chiave per \"smontare\" la dimostrazione: trasformare il \"non capisco nulla\" in una serie di piccoli quesiti tecnici, riducendo l'impatto emotivo e rendendo il materiale più gestibile.\n\nSulla base di queste osservazioni, ecco alcune strategie pratiche per la tua routine:\n\n**Azione prioritaria**\nPer affrontare le dimostrazioni, prova l'**Interrogazione elaborativa (chiedersi perché)**: invece di guardare la dimostrazione come un unico blocco, fermati a ogni riga e chiediti \"Perché questo passaggio segue quello precedente?\" o \"Quale regola sta venendo applicata qui?\". Questo trasforma la tua ricerca in un'indagine attiva, riducendo il senso di smarrimento.\n\nPer gestire i momenti di frustrazione, usa il **Contrasto mentale (WOOP)**: immagina la sfida (la dimostrazione), visualizza il tuo obiettivo (scriverla correttamente), identifica l'ostacolo principale (la confusione in un punto specifico) e pianifica un'azione concreta per superarlo nel momento esatto in cui accade.\n\nTra queste due opzioni, quale pensi che possa aiutarti di più a \"smontare\" la prossima dimostrazione che troverai?",
+   "seconds": 57.6,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1910,
+    "sentences": 12,
+    "questions": 3,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [
+     "routine"
+    ],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "analizzando il tuo profilo, emerge una storia in cui la tua volontà è forte, ma il cammino è spesso ostacolato da una ne",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [
+     "non è una mancanza di impegno, ma una reazione alla tua **perce"
+    ],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "sl-strategies",
+   "content": "si forse xke mi blocco sempre a non capire le dimostrazioni ke poi nn riesco a scriverle bene ciao"
+  },
+  {
+   "role": "assistant",
+   "step": "sl-strategies",
+   "kind": "reply",
+   "content": "Le \"dimostrazioni\" sono il momento in cui la tua storia diventa più chiara. Questo tipo di esercizio richiede un'organizzazione mentale che, quando non è ancora automatica, può lasciare spazio alla tua **Ansietà di base** e alle **Interferenze emotive**. Quando queste entrano in gioco, la tua **Difficoltà di concentrazione** diventa la conseguenza di una reazione alla tua **Percezione di competenza** che vacilla davanti alla complessità del materiale.\n\nIn sintesi, il tuo modo di studiare è segnato da una tensione tra la tua volontà di progredire e una barriera emotiva che si alza non appena il compito diventa astratto. Tuttavia, la tua **Attribuzione a cause controllibili** (Attribuzione a cause controllabili) indica che hai consapevolezza degli strumenti a tua disposizione. La tua **Autointerrogazione** è proprio la chiave per \"smontare\" la dimostrazione: trasformare il \"non capisco nulla\" in una serie di piccoli quesiti tecnici, riducendo l'impatto emotivo e rendendo il materiale più gestibile.\n\nSulla base di quanto abbiamo visto, ecco due percorsi pratici che potresti provare:\n\n**Azione per la gestione del compito:**\nPer le dimostrazioni, prova l'**Interrogazione elaborativa**: invece di guardare la dimostrazione come un unico blocco, fermati a ogni riga e chiediti \"Perché questo passaggio segue quello precedente?\" o \"Quale regola sta venendo applicata qui?\". Questo trasforma la tua ricerca in un'indagine attiva, riducendo il senso di smarrimento.\n\n**Azione per la gestione del momento:**\nPer gestire i momenti di frustrazione, usa il **Contrasto mentale (WOOP)**: immagina la sfida (la dimostrazione), visualizza il tuo obiettivo (scriverla correttamente), identifica l'ostacolo principale (la confusione in un punto specifico) e pianifica un'azione concreta per superarlo nel momento esatto in cui accade.",
+   "seconds": 51.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1834,
+    "sentences": 12,
+    "questions": 2,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [
+     "questo trasforma la tua ricerca in un'indagine attiva, riducendo il senso di smarrimento.",
+     "per gestire i momenti di frustrazione, usa il contrasto mentale (woop): immagina la sfida (la dimostrazione), visualizza il tuo obiettivo (scriverla correttamente), identifica l'ostacolo principale (la confusione in un punto specifico) e pianifica un'azione concreta per superarlo nel momento esatto in cui accade."
+    ],
+    "first_sentence": "le \"dimostrazioni\" sono il momento in cui la tua storia diventa più chiara.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  }
+ ],
+ "logs": [
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 4747,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7044,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 7003,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1961,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 2322,
+       "current_message": 32,
+       "history": 0
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "knowledge",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5513,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8387,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 7769,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1961,
+       "persona": 266,
+       "profile": 166,
+       "knowledge": 103,
+       "instructions_and_contracts": 2622,
+       "current_message": 90,
+       "history": 305
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "cognitive",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "failed",
+     "error_type": "AIError",
+     "error_kind": "empty",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5866,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8464,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 12122,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 3535,
+       "current_message": 102,
+       "history": 725
+      }
+     },
+     "completion": {
+      "status": "reasoning_exhausted",
+      "finish_reason": "length",
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "recovery": "no_reasoning",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5866,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8464,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 8122,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 3535,
+       "current_message": 102,
+       "history": 725
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "cognitive",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "failed",
+     "error_type": "AIError",
+     "error_kind": "empty",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6817,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 9415,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13073,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 357,
+       "instructions_and_contracts": 3710,
+       "current_message": 112,
+       "history": 1300
+      }
+     },
+     "completion": {
+      "status": "reasoning_exhausted",
+      "finish_reason": "length",
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "recovery": "no_reasoning",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6817,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 9415,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9073,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 357,
+       "instructions_and_contracts": 3710,
+       "current_message": 112,
+       "history": 1300
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "affective",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "failed",
+     "error_type": "AIError",
+     "error_kind": "empty",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7529,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10220,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13785,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 3848,
+       "current_message": 102,
+       "history": 2075
+      }
+     },
+     "completion": {
+      "status": "reasoning_exhausted",
+      "finish_reason": "length",
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "recovery": "no_reasoning",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7529,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10220,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9785,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 3848,
+       "current_message": 102,
+       "history": 2075
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "affective",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7411,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10102,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13667,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 357,
+       "instructions_and_contracts": 3790,
+       "current_message": 74,
+       "history": 1852
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-elaboration",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6944,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10604,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13200,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 3708,
+       "current_message": 53,
+       "history": 1679
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-elaboration",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7508,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10689,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13764,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 308,
+       "instructions_and_contracts": 3716,
+       "current_message": 144,
+       "history": 2002
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-selfcontrol",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7185,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11368,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13441,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 3835,
+       "current_message": 50,
+       "history": 1796
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-selfcontrol",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7968,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11690,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 14224,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 305,
+       "instructions_and_contracts": 4248,
+       "current_message": 90,
+       "history": 1987
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-motivation",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7485,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11290,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13741,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 3854,
+       "current_message": 49,
+       "history": 2078
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-motivation",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7111,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10436,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13367,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 304,
+       "instructions_and_contracts": 3592,
+       "current_message": 58,
+       "history": 1819
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-emotions",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7108,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10763,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13364,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 3784,
+       "current_message": 38,
+       "history": 1782
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-emotions",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7236,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10411,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13492,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 293,
+       "instructions_and_contracts": 3480,
+       "current_message": 69,
+       "history": 2056
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-attribution",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "failed",
+     "error_type": "AIError",
+     "error_kind": "empty",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7614,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11494,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13870,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 3973,
+       "current_message": 62,
+       "history": 2075
+      }
+     },
+     "completion": {
+      "status": "reasoning_exhausted",
+      "finish_reason": "length",
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "recovery": "no_reasoning",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7614,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11494,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9870,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 3973,
+       "current_message": 62,
+       "history": 2075
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-attribution",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7412,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10812,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13668,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 317,
+       "instructions_and_contracts": 3667,
+       "current_message": 46,
+       "history": 2044
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-social",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7148,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11049,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13404,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 3744,
+       "current_message": 33,
+       "history": 1867
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-social",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7311,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10751,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 13567,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 288,
+       "instructions_and_contracts": 3719,
+       "current_message": 45,
+       "history": 1921
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-synthesis",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "failed",
+     "error_type": "AIError",
+     "error_kind": "empty",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 10020,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 13735,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 16276,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 6450,
+       "current_message": 186,
+       "history": 1880
+      }
+     },
+     "completion": {
+      "status": "reasoning_exhausted",
+      "finish_reason": "length",
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "recovery": "no_reasoning",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 10020,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 13735,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 12276,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 6450,
+       "current_message": 186,
+       "history": 1880
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-synthesis",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 2,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 9822,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 13536,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 16078,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 441,
+       "instructions_and_contracts": 6626,
+       "current_message": 41,
+       "history": 1376
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-strategies",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "failed",
+     "error_type": "AIError",
+     "error_kind": "empty",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 1,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 9852,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 13377,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 16108,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 6484,
+       "current_message": 186,
+       "history": 1678
+      }
+     },
+     "completion": {
+      "status": "reasoning_exhausted",
+      "finish_reason": "length",
+      "visible_content": false,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "recovery": "no_reasoning",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 10249,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 13377,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 12505,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 166,
+       "instructions_and_contracts": 6484,
+       "current_message": 186,
+       "history": 2075
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": {
+    "method": "default",
+    "latency_ms": null
+   },
+   "certified_strategy_ids": [
+    "qsa-elaborative-interrogation",
+    "qsa-self-explanation-teach-back",
+    "qsa-successive-relearning",
+    "qsa-mental-contrasting-woop",
+    "qsa-active-preview-predict",
+    "qsa-error-log-control"
+   ],
+   "recommended_strategy_ids": [
+    "qsa-mental-contrasting-woop"
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "sl-strategies",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "failed",
+     "error_type": "AIError",
+     "error_kind": "output_limit",
+     "reasoning_plan": {
+      "enabled": true,
+      "reasoning_budget": 2000,
+      "max_tokens": 6000,
+      "effort": null,
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 6000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "legacy",
+      "warnings": [],
+      "reasoning_reserve_tokens": 2000,
+      "total_output_tokens": 6000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 8241,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11366,
+      "prompt_variant": "ristretto",
+      "output_tokens": 6000,
+      "total_tokens": 14497,
+      "safety_tokens": 256,
+      "input_budget": 10128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 441,
+       "instructions_and_contracts": 4493,
+       "current_message": 41,
+       "history": 1928
+      }
+     },
+     "completion": {
+      "status": "length",
+      "finish_reason": "length",
+      "visible_content": true,
+      "reasoning_present": true,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "recovery": "no_reasoning",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 8241,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11366,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 10497,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1072,
+       "persona": 266,
+       "profile": 441,
+       "instructions_and_contracts": 4493,
+       "current_message": 41,
+       "history": 1928
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": {
+    "method": "default",
+    "latency_ms": null
+   },
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  }
+ ],
+ "expected": [
+  "ollama",
+  "gemma4:12b"
+ ],
+ "student_model": "qwen3.5:9b",
+ "reasoning": "on",
+ "cost_usd": 0,
+ "finished": "2026-12-08T15:20:08+01:00"
+}

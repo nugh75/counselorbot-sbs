@@ -1,6 +1,90 @@
 {
- "generated": "2026-12-08T14:57",
+ "generated": "2026-12-08T15:21",
  "chats": [
+  {
+   "cartella": "gemma4_12b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · con ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 48.7,
+   "bloccanti": 0.3182,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 0,
+     "step": "intro",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 41.0,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T15:20:08+01:00"
+  },
   {
    "cartella": "gemma4_12b-off-x-v2",
    "giro": "v2",

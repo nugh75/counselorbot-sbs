@@ -3036,9 +3036,9 @@
       "out": "modelli/gemma4_12b-x-v2",
       "model": "gemma4:12b",
       "reasoning": "on",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-08T15:20:15+01:00",
       "note": ""
     },
     {
