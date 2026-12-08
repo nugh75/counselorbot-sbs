@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-08T15:32",
+ "generated": "2026-12-08T15:44",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · con ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 66.7,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 8.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T15:40:59+01:00"
+  },
   {
    "cartella": "gemma4_e4b-off-x-v2",
    "giro": "v2",
