@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-265 conversazioni.
+266 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -32,6 +32,7 @@ seguita dai difetti più frequenti.
 | QAP | brevissimo | gemma4:12b | on | no | 16 | 2.40 | 1.4 | 2.2 | 2.5 | 0 | 42 | 800 | 0 | 0 · 0 | 6% (fallback preconfezionato 1) | [leggi](gemma4_12b-x-v2/qap-local-brevissimo.md) |
 | QAP | brevissimo | gemma4:e4b | off | no | 16 | 2.52 | 2.0 | 2.2 | 2.6 | 0 | 5 | 886 | 0 | 0 · 0 | 6% (troncata 1) | [leggi](gemma4_e4b-off-x-v2/qap-local-brevissimo.md) |
 | QAP | brevissimo | gemma4:e4b | on | no | 16 | 2.25 | 1.4 | 2.1 | 2.4 | 1 | 7 | 1074 | 0 | 0 · 0 | 0% | [leggi](gemma4_e4b-x-v2/qap-local-brevissimo.md) |
+| QAP | brevissimo | inkling-2-mini:latest | off | no | 16 | 2.40 | 2.0 | 2.1 | 2.6 | 0 | 21 | 1022 | 0 | 0 · 0 | 6% (troncata 1) | [leggi](inkling-2-mini_latest-off-x-v2/qap-local-brevissimo.md) |
 | QAP | brevissimo | inkling-2-mini:latest | on | no | 16 | 2.40 | 1.9 | 2.0 | 2.6 | 0 | 36 | 982 | 0 | 0 · 0 | 6% (troncata 1) | [leggi](inkling-2-mini_latest-x-v2/qap-local-brevissimo.md) |
 | QAP | brevissimo | qwen3.5:9b | on | no | 16 | 2.30 | 1.5 | 2.2 | 2.6 | 0 | 24 | 947 | 5 | 0 · 0 | 25% (ID visibili 4, fallback preconfezionato 1) | [leggi](qwen3.5_9b/qap-local-brevissimo.md) |
 | QAP | brevissimo | qwen3.8:latest | off | no | 16 | 2.39 | 1.4 | 2.3 | 2.5 | 0 | 6 | 587 | 0 | 0 · 0 | 0% | [leggi](qwen3.8_latest-off-x-v2/qap-local-brevissimo.md) |
