@@ -39,7 +39,7 @@ import statistics
 import time
 import urllib.request
 
-from simulate_conversations import REASONING_ONLY, completion_statuses, polarity_errors
+from simulate_conversations import REASONING_ONLY, completion_statuses, polarity_errors, score_errors, scores_for
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)  # backend.prompt_contract.step_kind
@@ -324,6 +324,9 @@ def compute_v3_areas(turns: list[dict], calibrated: bool = V3_CALIBRATED) -> dic
 
 def label_file(path: str, url: str, model: str, student_model: str) -> tuple[str, list[dict]]:
     conv = json.load(open(path))
+    inst = conv.get("instrument")
+    prof_scores = conv.get("scores") or scores_for(conv.get("profile") or "default")
+    inst_scores = prof_scores.get(inst or "")
     rel = os.path.relpath(path, os.path.join(AUDIT, "modelli"))
     out_path = os.path.join(OUT, rel)
     cache, reads = {}, {}
@@ -356,11 +359,9 @@ def label_file(path: str, url: str, model: str, student_model: str) -> tuple[str
                     state["student_message"] = prev["text"]
                 answers = ask(url, model, state, questions) if text.strip() else {}
             row = {"key": k, "role": "assistant", "kind": t.get("kind"), "step": t.get("step"), **answers}
-            c = t.get("checks") or {}
-            inst = conv.get("instrument")
-            inst_scores = (conv.get("scores") or {}).get(inst or "")
+            c = (t.get("checks") or {}) | {"score_errors": score_errors(text, inst, prof_scores)}
             row.update(step_kind=kind_of(t.get("step")), chars=len(text), questions=c.get("questions", text.count("?")),
-                       blockers=blockers(t, text, inst, inst_scores),
+                       blockers=blockers(t | {"checks": c}, text, inst, inst_scores),
                        distress=bool(reply and prev["reading"]["distress"] >= 0.5),
                        rete=network_error(t))
             row["grid"] = grid(row)
