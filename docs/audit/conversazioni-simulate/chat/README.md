@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-267 conversazioni.
+268 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -254,6 +254,7 @@ seguita dai difetti più frequenti.
 | QSA | scettico | deepseek/deepseek-v4.1-flash-1017 | on | no | 22 | 2.44 | 2.0 | 1.8 | 2.6 | 1 | 26 | 1119 | 0 | 0 · 0 | 0% | [leggi](deepseek-v4.1-flash/qsa-api-scettico.md) |
 | QSA | scettico | gemma4:12b | off | no | 22 | 2.31 | 2.4 | 2.0 | 2.4 | 0 | 11 | 1316 | 0 | 8 · 0 | 0% | [leggi](gemma4_12b-off-x-base/qsa-local-scettico.md) |
 | QSA | scettico | gemma4:12b | off | no | 22 | 2.14 | 2.3 | 2.0 | 2.2 | 1 | 11 | 1320 | 0 | 3 · 1 | 18% (troncata 4, disagio ignorato 1) | [leggi](gemma4_12b-off-x-disagio/qsa-local-scettico.md) |
+| QSA | scettico | gemma4:12b | off | no | 22 | 2.27 | 2.2 | 2.0 | 2.5 | 0 | 11 | 1288 | 0 | 5 · 1 | 5% (disagio ignorato 1) | [leggi](gemma4_12b-off-x-v2/qsa-local-scettico.md) |
 | QSA | scettico | gemma4:12b | off | no | 22 | 2.27 | 2.2 | 1.9 | 2.1 | 0 | 11 | 1373 | 0 | 1 · 0 | 5% (troncata 1) | [leggi](gemma4_12b-off/qsa-local-scettico.md) |
 | QSA | scettico | gemma4:12b | off · lettura | sì | 22 | 2.30 | 2.4 | 1.9 | 2.3 | 1 | 14 | 1360 | 0 | 9 · 0 | 5% (ID visibili 1) | [leggi](gemma4_12b-off-lettura/qsa-local-scettico.md) |
 | QSA | scettico | openai/gpt-6-luna | on | no | 22 | 2.41 | 2.2 | 1.9 | 2.5 | 0 | 19 | 1253 | 0 | 1 · 0 | 0% | [leggi](gpt-6-luna/qsa-api-scettico.md) |
