@@ -1,6 +1,74 @@
 {
- "generated": "2026-12-08T09:23",
+ "generated": "2026-12-08T09:45",
  "chats": [
+  {
+   "cartella": "gemma4_12b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · con ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-scettico.json",
+   "strumento": "QSA",
+   "studente": "scettico",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 56.0,
+   "bloccanti": 0.2273,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 39.5,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T09:44:17+01:00"
+  },
   {
    "cartella": "gemma4_12b-off-x-v2",
    "giro": "v2",
