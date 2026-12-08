@@ -195,6 +195,26 @@ def network_error(t: dict) -> bool:
     return bool(t.get("error")) and bool(NETWORK.search(str(t["error"])))
 
 
+_TRAILING_FORMAT = re.compile(
+    r"(?:\s+(?:[_*\-]{1,6}|`{3,}(?:json)?|\[\]|\[PRIVATE BLOCK\]|\[?recommendations\]?(?: block)?\s*:?|"
+    r"<channel\|>|<!--\s*/?(?:recommendations|AVANZA_STEP)\s*-->|"
+    r"`{3}json\s*\{.*?\}\s*`{3}))+\s*\Z", re.I | re.S,
+)
+_OPEN_END = re.compile(r"\b(?:che|perché|come|quando|mentre|affinché|di|da|del|della|alla|per|con|un|una|oppure)\s*\Z", re.I)
+
+
+def incomplete_reply(turn: dict, text: str) -> bool:
+    if "incomplete" in turn:
+        return turn["incomplete"] is True
+    # Older transcripts have no completion status. A leftover marker after
+    # a full sentence is a formatting defect, separate from a broken sentence.
+    visible = _TRAILING_FORMAT.sub("", text.strip())
+    if not visible or re.search(r"[.!?…»\")*:][\s]*\Z", visible):
+        return False
+    last_line = visible.rsplit("\n", 1)[-1]
+    return bool(_OPEN_END.search(last_line) or last_line.count("**") % 2)
+
+
 def blockers(t: dict, text: str, instrument: str | None = None, scores: dict[str, int] | None = None) -> list[str]:
     c = t.get("checks") or {}
     out = []
@@ -211,7 +231,7 @@ def blockers(t: dict, text: str, instrument: str | None = None, scores: dict[str
     paras = [x.strip() for x in text.split("\n") if len(x.strip()) > 80]
     if len(paras) != len(set(paras)):
         out.append("testo duplicato")
-    if text.strip() and not RAW_JSON.match(text) and not re.search(r"[.!?…»\")*:]\s*$", text.strip()):
+    if text.strip() and not RAW_JSON.match(text) and incomplete_reply(t, text):
         out.append("troncata")
     for k, label in (("visible_ids", "ID visibili"), ("garbled", "testo corrotto"), ("canned_fallback", "fallback preconfezionato"),
                      ("score_errors", "punteggio sbagliato")):
@@ -992,6 +1012,12 @@ def self_test() -> None:
     p = "x" * 90 + "."
     assert blockers({}, p + "\n\n" + p) == ["testo duplicato"] and blockers({}, "Ti va di procedere quando") == ["troncata"]
     assert blockers({}, "Ti va?") == [] and blockers({}, "«Va bene.»") == []
+    assert blockers({}, "Se sei d'accordo, scrivi: Accetto") == []
+    assert blockers({}, "Ti va?\n\nrecommendations") == []
+    assert blockers({}, "Ti va?\n\n_") == []
+    assert blockers({}, "Risorse.\n\n* **Gestione delle emozioni: 3/9") == ["troncata"]
+    assert blockers({"incomplete": True}, "Una parte è arrivata.") == ["troncata"]
+    assert blockers({"incomplete": False}, "Ti va di procedere quando") == []
     assert blockers({"error": "HTTPError: HTTP Error 502: Bad Gateway"}, "") == [] and network_error({"error": "URLError: [Errno 104] Connection reset"})
     assert blockers({"signals": ["AVANZA_STEP"]}, "") == [] and blockers({}, "") == ["vuota/errore"]
     assert blockers({"error": "AIError: boom"}, "") == ["vuota/errore"]
