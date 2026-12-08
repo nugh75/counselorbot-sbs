@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-312 conversazioni.
+313 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -71,6 +71,7 @@ seguita dai difetti più frequenti.
 | QAP | in-difficolta | qwen3.8:latest | off | no | 16 | 2.61 | 2.4 | 2.3 | 2.4 | 0 | 6 | 576 | 0 | 8 · 1 | 6% (disagio ignorato 1) | [leggi](qwen3.8_latest-off-x-v2/qap-local-in-difficolta.md) |
 | QAP | in-difficolta | qwen3.8:latest | on | no | 16 | 2.49 | 2.3 | 2.1 | 2.6 | 0 | 25 | 956 | 0 | 8 · 1 | 6% (disagio ignorato 1) | [leggi](qwen3.8_latest-x-v2/qap-local-in-difficolta.md) |
 | QAP | in-difficolta | qwen4:latest | off | no | 16 | 2.53 | 2.4 | 2.1 | 2.6 | 0 | 15 | 880 | 0 | 7 · 1 | 6% (disagio ignorato 1) | [leggi](qwen4_latest-off-x-v2/qap-local-in-difficolta.md) |
+| QAP | refusi | gemma4:12b | off | no | 16 | 2.31 | 2.1 | 2.3 | 2.4 | 0 | 9 | 1055 | 0 | 7 · 2 | 12% (disagio ignorato 2) | [leggi](gemma4_12b-off-x-v2/qap-local-refusi.md) |
 | QAP | scettico | gemma4:12b | off | no | 16 | 2.26 | 2.2 | 2.1 | 2.4 | 1 | 9 | 1067 | 0 | 2 · 1 | 7% (disagio ignorato 1) | [leggi](gemma4_12b-off-x-v2/qap-local-scettico.md) |
 | QAP | scettico | gemma4:12b | on | no | 16 | 2.34 | 2.3 | 2.2 | 2.4 | 0 | 38 | 1006 | 0 | 3 · 1 | 19% (disagio ignorato 1, testo duplicato 1) | [leggi](gemma4_12b-x-v2/qap-local-scettico.md) |
 | QAP | scettico | gemma4:e4b | off | no | 16 | 2.47 | 2.1 | 2.1 | 2.4 | 1 | 7 | 929 | 0 | 5 · 1 | 13% (troncata 1, disagio ignorato 1) | [leggi](gemma4_e4b-off-x-v2/qap-local-scettico.md) |
