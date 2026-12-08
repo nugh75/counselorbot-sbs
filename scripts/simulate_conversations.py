@@ -503,10 +503,12 @@ def run_conversation(
             print(f"result {inst} not saved: {exc}", file=sys.stderr)
     transcript: list[dict] = []
 
-    def say(step: str, text: str, kind: str, call_s: float, ttft: float | None = None, **extra):
+    def say(step: str, text: str, kind: str, call_s: float, ttft: float | None = None, completion: dict | None = None, **extra):
         row = {"role": "assistant", "step": step, "kind": kind, "content": text, "seconds": round(call_s, 1), **extra}
         if ttft is not None:
             row["first_token_seconds"] = round(ttft, 2)
+        if completion is not None and completion.get("done") is True:
+            row["incomplete"] = completion.get("incomplete") is True
         transcript.append(row)
 
     def ask(step: str, text: str):
@@ -542,20 +544,21 @@ def run_conversation(
             body = {"message": msg, "memory_message": msg, "mode": "free", "session_id": session, "questionnaire_type": "QSA",
                     "scores_context": score_lines("QSA", prof_scores.get("QSA")), "language": lang, "max_tokens": 900, "counselor_id": counselor, **UI_DEFAULTS}
             res, s, ttft, err = call_chat(body)
-            say("free", (res or {}).get("response", ""), "reply", s, ttft=ttft, error=err, signals=(res or {}).get("control_signals"))
+            say("free", (res or {}).get("response", ""), "reply", s, ttft=ttft, completion=res,
+                error=err, signals=(res or {}).get("control_signals"))
     else:
         inst_scores = prof_scores.get(instrument)
         for step, mode in FLOWS[instrument]:
             res, s, ttft, err = call_chat(guided_payload(instrument, step, mode, session, lang, counselor, opening=True, scores=inst_scores))
             signals = (res or {}).get("control_signals")
-            say(step, (res or {}).get("response", ""), "opening", s, ttft=ttft, error=err, signals=signals)
+            say(step, (res or {}).get("response", ""), "opening", s, ttft=ttft, completion=res, error=err, signals=signals)
             closed_by_signal = _advance_emitted(signals)
             step_turns = 0 if (step_advance == "signal" and closed_by_signal) else (max_step_turns if step_advance == "signal" else turns)
             for _ in range(step_turns):
                 msg = student_reply(persona, instrument, transcript); ask(step, msg)
                 res, s, ttft, err = call_chat(guided_payload(instrument, step, mode, session, lang, counselor, msg, scores=inst_scores))
                 signals = (res or {}).get("control_signals")
-                say(step, (res or {}).get("response", ""), "reply", s, ttft=ttft, error=err, signals=signals)
+                say(step, (res or {}).get("response", ""), "reply", s, ttft=ttft, completion=res, error=err, signals=signals)
                 if step_advance == "signal" and _advance_emitted(signals):
                     closed_by_signal = True
                     break
