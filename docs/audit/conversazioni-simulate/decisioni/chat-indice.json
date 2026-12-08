@@ -1,6 +1,29 @@
 {
- "generated": "2026-12-08T16:05",
+ "generated": "2026-12-08T16:26",
  "chats": [
+  {
+   "cartella": "inkling-2-mini_latest-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · con ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 75.4,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 27.1,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T16:24:47+01:00"
+  },
   {
    "cartella": "qwen3.8_latest-off-x-v2",
    "giro": "v2",
