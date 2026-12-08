@@ -1,6 +1,65 @@
 {
- "generated": "2026-12-08T19:35",
+ "generated": "2026-12-08T19:52",
  "chats": [
+  {
+   "cartella": "inkling-2-mini_latest-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · con ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-refusi.json",
+   "strumento": "QAP",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 62.2,
+   "bloccanti": 0.25,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "punteggio sbagliato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 0,
+     "step": "qap-intro",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "qap-preoccupazione",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 9,
+     "step": "qap-controllo",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 12,
+     "step": "qap-curiosita",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 28.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T19:51:44+01:00"
+  },
   {
    "cartella": "qwen3.8_latest-off-x-v2",
    "giro": "v2",
