@@ -1,6 +1,57 @@
 {
- "generated": "2026-12-08T12:30",
+ "generated": "2026-12-08T12:47",
  "chats": [
+  {
+   "cartella": "inkling-2-mini_latest-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · con ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-scettico.json",
+   "strumento": "QPCS",
+   "studente": "scettico",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 68.3,
+   "bloccanti": 0.1667,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "punteggio sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 11,
+     "step": "qpcs-comunicazione",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 20.2,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T12:46:17+01:00"
+  },
   {
    "cartella": "qwen3.8_latest-off-x-v2",
    "giro": "v2",
