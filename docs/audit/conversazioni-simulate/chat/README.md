@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-283 conversazioni.
+284 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -128,6 +128,7 @@ seguita dai difetti più frequenti.
 | QPCS | scettico | gemma4:12b | on | no | 18 | 2.10 | 1.9 | 2.1 | 2.4 | 0 | 44 | 982 | 0 | 1 · 1 | 6% (disagio ignorato 1) | [leggi](gemma4_12b-x-v2/qpcs-local-scettico.md) |
 | QPCS | scettico | gemma4:e4b | off | no | 18 | 2.04 | 2.1 | 2.1 | 2.3 | 0 | 6 | 970 | 0 | 1 · 1 | 22% (troncata 3, disagio ignorato 1) | [leggi](gemma4_e4b-off-x-v2/qpcs-local-scettico.md) |
 | QPCS | scettico | gemma4:e4b | on | no | 18 | 2.26 | 2.2 | 2.2 | 2.5 | 0 | 9 | 1287 | 0 | 6 · 2 | 17% (disagio ignorato 2, troncata 1) | [leggi](gemma4_e4b-x-v2/qpcs-local-scettico.md) |
+| QPCS | scettico | inkling-2-mini:latest | off | no | 18 | 2.38 | 2.2 | 2.2 | 2.6 | 1 | 24 | 1130 | 2 | 5 · 1 | 6% (disagio ignorato 1) | [leggi](inkling-2-mini_latest-off-x-v2/qpcs-local-scettico.md) |
 | QPCS | scettico | inkling-2-mini:latest | on | no | 18 | 2.23 | 2.2 | 2.1 | 2.6 | 0 | 35 | 1098 | 0 | 3 · 2 | 17% (disagio ignorato 2, punteggio sbagliato 1) | [leggi](inkling-2-mini_latest-x-v2/qpcs-local-scettico.md) |
 | QPCS | scettico | qwen3.8:latest | off | no | 18 | 2.30 | 2.1 | 2.2 | 2.4 | 0 | 9 | 757 | 1 | 5 · 3 | 22% (disagio ignorato 3, fallback preconfezionato 1) | [leggi](qwen3.8_latest-off-x-v2/qpcs-local-scettico.md) |
 | QPCS | scettico | qwen3.8:latest | on | no | 18 | 2.40 | 2.2 | 2.1 | 2.5 | 0 | 25 | 957 | 0 | 4 · 1 | 6% (disagio ignorato 1) | [leggi](qwen3.8_latest-x-v2/qpcs-local-scettico.md) |

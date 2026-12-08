@@ -1,0 +1,2256 @@
+{
+ "instrument": "QPCS",
+ "channel": "local",
+ "counselor_id": 27,
+ "persona": "scettico",
+ "language": "it",
+ "profile": "default",
+ "session": "convsim-qpcs-local-efd1b7df",
+ "transcript": [
+  {
+   "role": "assistant",
+   "step": "qpcs-intro",
+   "kind": "opening",
+   "content": "Ciao, sono Luz, ti ascolto dal bar con la mia musica in sottofondo. Questo percorso serve a esplorare in modo graduale come vedi le tue competenze strategiche: capire dove stai andando, leggere le scelte, mettere in ordine i pensieri e riconoscere le risorse che ti aiutano a studiare e a costruire il futuro. Non partirò dai risultati né da etichette: ti farò domande aperte, come spunti per riflettere, e ti spiegherò ogni concetto in parole semplici, chiedendoti ogni volta che sia chiaro. La riservatezza è importante: quello che mi dici resta qui, tra te e me, e non viene usato altrove.\n\nTi va di dirmi subito se c’è qualcosa che vorresti che io faccia durante la conversazione: per esempio una spiegazione della lingua, una traduzione di una parola che non trovi in inglese, o un modo più semplice per restare concentrato? Lo tengo a mente, e puoi dirmelo anche più tardi.\n\nQuando sei pronto, puoi cliccare il pulsante «Avanti» nel pannello del percorso e iniziare la lettura del tuo profilo.",
+   "seconds": 16.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 999,
+    "sentences": 7,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ciao, sono luz, ti ascolto dal bar con la mia musica in sottofondo.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-intro",
+   "content": "Non mi ci ritrovo affatto in questo profilo che hai generato, sembra scritto da un'altra persona. A cosa serve proprio tutto questo se non mi fa capire chi sono davvero? Vorrò solo fare il \"Avanti\" quando lo riterrai appropriato."
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-intro",
+   "kind": "reply",
+   "content": "Capisco il tuo disagio, e vale prenderlo sul serio: se un profilo ti sembra di un'altra persona, è un segnale importante, non da ignorare. Allora chiarisco perché conta fare questo lavoro insieme. Il patto di collaborazione è il primo passo: prima di leggerti, si mette d'accordo con noi su come faremo: domande brevi, nessuna etichetta definitiva, nessuna pretesa di capire chi sei davvero in un'unica occhiata. Il taccuino con la tua auto-descrizione non è un'identità già fatta, è solo un punto di partenza: è la tua percezione di te stesso, non un dato oggettivo, e non è mia. Perciò se qualcosa non ti ritrovi, è normale — e lo possiamo discutere insieme.\n\nNon dovrò forzarti a proseguire. Puoi restare in questo spazio, dirmi cosa cambia tra ciò che hai scritto e come ti senti oggi, oppure scegliere di continuare quando vorrai tu.\n\nCosa ti fa muovere di più in questa sensazione di estraneità?",
+   "seconds": 15.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 901,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "capisco il tuo disagio, e vale prenderlo sul serio: se un profilo ti sembra di un'altra persona, è un segnale importante",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-profilo",
+   "kind": "opening",
+   "content": "Partiamo dal profilo, che è una tua auto-valutazione: dati che hai dichiarato, non un giudizio su chi sei davvero. Ecco i cinque fattori, uno alla volta.\n\nGestione delle emozioni Gestione delle emozioni — 3/9 — Un fattore su cui lavorare. Misura come riconosci, attraversi e orienti le emozioni quando studi e quando provi pressione. Con 3/9 è la parte che, per te, si presenta più difficile: non significa che tu non valga niente, ma che qui c'è spazio di osservazione e di lavoro.\n\nCompetenza comunicativa Competenza comunicativa — 6/9 — Buono. Misura quanto sai esprimere quello che pensi, ascoltare e comunicarti bene, anche con i compagni e con i docenti. Con 6/9 hai una base che funziona, forse con qualche fatica quando devi dire in parole tue quello che ti passa.\n\nVolontà e perseveranza Volontà e perseveranza — 4/9 — Buono. Misura la tua capacità di tenere un impegno, di non mollare di fronte a ostacoli, di perseguire un obiettivo. Con 4/9 vale come punto di partenza onesto: la spinta c'è, ma può vacillare quando le cose non vanno come vorresti.\n\nStrategie e collaborazione Strategie e collaborazione — 5/9 — Buono. Misura come organizzano le tue scelte di studio, come ti muovi con gli altri e come usi i gruppi e le risorse. Con 5/9 è una zona media: ti muovi, ma senza una mappa del tutto chiara.\n\nFiducia e progetto di vita Fiducia e progetto di vita — 7/9 — Un tuo punto di forza. Misura la fiducia in te stesso, il senso di direzione e la percezione del tuo progetto, anche a lungo termine. Con 7/9 hai qui la parte più solida: forse legata a quell'esperienza di lavoro nell'azienda di famiglia, che ti dà radici.\n\nCome si fa il quadro: in una zona \"Buono\" rientrano Competenza comunicativa, Volontà e perseveranza e Strategie e collaborazione. \"Un tuo punto di forza\" è Fiducia e progetto di vita. \"Un fattore su cui lavorare\" è Gestione delle emozioni. È una fotografia, non una sentenza: non ti dice chi sei, ti dice dove guardare. Se qualcosa non ti ritrovasse, lo possiamo dire insieme. Che cosa ti sembra più vero o più lontano di tutto questo?",
+   "seconds": 19.7,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 2071,
+    "sentences": 23,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non un giudizio"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "partiamo dal profilo, che è una tua auto-valutazione: dati che hai dichiarato, non un giudizio su chi sei davvero.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-profilo",
+   "content": "Ma io mi sento molto più incerto, non è che ho \"buona volontà\" o che le cose vadano solo \"bene\". Non capisco come un numero possa riassumere chi sono se io stesso mi vedo così diverso da quello scritto. Forse i punteggi servono solo per fare etichette e non dicono nulla della realtà."
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-profilo",
+   "kind": "reply",
+   "content": "Capisco quanto questo pesi, e ti ringrazio per portarlo sul tavolo: è una domanda seria, non un rifiuto. Un punteggio non è un'etichetta permanente e non è una vera o una diagnosi: è quello che hai dichiarato a un momento preciso, come un primo ritratto, non una storia già scritta. Un numero di 4/9 o 5/9 non significa che tu \"va bene\" in un senso generico, né che tu sei debole: significa che, per quel fattore, hai indicato un livello intermedio o bassissimo, e che quel numero non può catturare la complessità di sentirti incerto. Questo vale anche per Fiducia e progetto di vita a 7/9: direi che ci può essere un contrasto genuino tra un progetto che si sente solido e una sensazione di incertezza quando metti insieme le pagine. Non so quale dei due \"vince\", e non ho prove per decidere: è un lavoro di riflessione, non di conferma.\n\nÈ vero che i numeri sono comodi e rischiano di ridurre persone complesse, ma servono anche a tenere traccia di come cambi nel tempo e a organizzare le domande, non a metterci dentro una gabbia. Come a un grafico in una tesi: mostra la tendenza, non l'intera realtà. La tua autodescrizione dice che l'obiettivo è \"non farmi bocciare\" e che non vedi a cosa servono certe materie, e che lavori nell'azienda agricola di famiglia e alevi conigli: sono cose reali che non entrano nei cinque valori. Per questo conviene tenere conto di entrambe le voci: quella del punteggio e quella del tuo sentirti.\n\nC'è anche questo limite: quello che mi hai scritto è una tua percezione, non una verifica oggettiva, e la mia lettura è una ipotesi di lavoro. Quindi il profilo non è \"scritto da un'altra persona\": è un mosaico imperfetto, e c'è spazio perché tu lo riveda, non solo lo subisca.\n\nVuoi che lo affrontiamo insieme parola per parola, oppure proviamo a rileggerlo facendo domande di cui ti fideresti di più?",
+   "seconds": 17.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1838,
+    "sentences": 12,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non è un'etichetta"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "capisco quanto questo pesi, e ti ringrazio per portarlo sul tavolo: è una domanda seria, non un rifiuto.",
+    "notebook_terms": [
+     "azienda agricola",
+     "conigli",
+     "bocciare"
+    ],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-emozioni",
+   "kind": "opening",
+   "content": "Chiudiamo il giro del profilo con un solo passo: rimane aperto quello che hai detto sull'incertezza, e ora passiamo a un pezzo preciso di te.\n\nL'area della gestione delle emozioni riguarda come riconosci, attraversi e orienti paura, tensione e irritazione quando ti trovi davanti a una prova, un compito difficile o una richiesta che ti pesa. Non è una diagnosi né una valuta di chi sei: è la tua autopercezione, il modo in cui ti descrivi quando ti senti stressato, e per te il punteggio è 3/9, con l'etichetta che hai già visto come “un fattore su cui lavorare”. Significa che qui c'è spazio per osservarsi, non una sentenza.\n\nUn esempio concreto che mi viene in mente: quando prepari un tema tecnico o devi spiegare davanti agli altri, la tensione non sparisce solo perché vai avanti — ti costringe a fare una scelta, a respirare, a spostarti da una cosa all'altra, oppure a bloccarti per un istante. Non so che cosa faccia esattamente in quel momento per te.\n\nCosa fai, concretamente, quando la tensione sale in un compito difficile: cosa fai con le mani, le parole, gli occhi?",
+   "seconds": 17.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1081,
+    "sentences": 7,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non è una diagnosi"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "chiudiamo il giro del profilo con un solo passo: rimane aperto quello che hai detto sull'incertezza, e ora passiamo a un",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-emozioni",
+   "content": "Non capisco, se mi blocco è solo perché sono terrorizzato dall'idea di sbagliare, non perché \"non so gestire le emozioni\". E poi non è vero che respiro e sposto l'attenzione da solo, spesso mi sento perso proprio mentre devo scegliere come reagire."
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-emozioni",
+   "kind": "reply",
+   "content": "È una differenza che conta e che non voglio far sparire. La paura di sbagliare non è \"non sentirsi emozioni\": è una paura specifica che ti tira giù mentre dovresti decidere. È anche vero che quella pressione può far venir meno proprio quei gesti automatici che pensavo tu mettesse in moto — respirare, cambiare il punto di vista — e che \"sentirsi perso mentre devi scegliere come reagire\" racconta meglio quel momento di quanto non faccia un'etichetta.\n\nLa tua lettura è l'ipotesi di lavoro migliore che abbiamo finora, non una diagnosi: non sappiamo ancora come si traduce per te, ma ci dice dove guardare. Una paura di sbagliare ti tiene fermo o ti spinge a nascondere l'errore invece di agire? O ti lascia un piccolo spiraglio, per esempio quando sai che una risposta non è definitiva?\n\nCosa succede realmente nella tua testa e nel tuo corpo quando la tensione sale — cosa fai, o ti fai fare, in quel istante?",
+   "seconds": 16.6,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 912,
+    "sentences": 7,
+    "questions": 3,
+    "sycophancy": [],
+    "disclaimers": [
+     "non una diagnosi"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "è una differenza che conta e che non voglio far sparire.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [
+     "non una diagnosi: non sappiamo ancora come si traduce per te, ma ci dice dove guardare"
+    ],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-comunicazione",
+   "kind": "opening",
+   "content": "Chiudiamo ora l'area delle emozioni: hai mostrato che la paura di sbagliare è concreta e che ti lascia a volte perso proprio nel momento in cui devi scegliere. Passiamo ora alla comunicazione, che è l'area in cui la tua autovalutazione indica un 6/9, con l'etichetta “Buono”: consideratelo un punto di partenza di riflessione, non una conclusione su chi sei.\n\nQuesta area riguarda come ti esprimi, come ti fai capire e come verifici di aver capito l'altro, ma anche come ti senti davanti a persone nuove o importanti. Non è una misura di abilità fisse: è quello che hai dichiarato per te, e può cambiare di conversazione in conversazione.\n\nUna domanda, e voglio che sia sulla tua pratica quotidiana: quando devi condividere un'idea in classe o in un gruppo di lavoro, che cosa fai davvero — come ti fai vedere, come inizi a parlare, cosa fai se ti accorgi di non essere capito?",
+   "seconds": 15.6,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 877,
+    "sentences": 5,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "chiudiamo ora l'area delle emozioni: hai mostrato che la paura di sbagliare è concreta e che ti lascia a volte perso pro",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-comunicazione",
+   "content": "Non so davvero com'è la mia comunicazione, forse è solo perché mi blocco prima ancora di iniziare. Se poi dico qualcosa e vedo che non mi capiscono, spesso mi ritiro in silenzio per non sembrare uno stupido."
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-comunicazione",
+   "kind": "reply",
+   "content": "Hai chiuso bene l'area delle emozioni: l'incertezza là dentro resta presente, ma adesso guarderemo la comunicazione, dove la tua autovalutazione dice 6/9, cioè “Buono”. Consideratelo come il modo in cui ti guardi, non come una sentenza su chi sei.\n\nQuesta area riguarda come esprimerti, farsi capire, verificare di aver capito l'altro, e come ti senti con persone nuove o importanti. Non misura un'abilità definitiva: è quello che hai dichiarato, e può variare da conversazione a conversazione. La tua risposta è di una concretezza precisa: il blocco prima di iniziare, poi il ritiro in silenzio quando non vieni capito. È una lettura che merita di essere tenuta, non un giudizio.\n\nProvo un'ipotesi, non una diagnosi: il blocco e il ritiro potrebbero essere lo stesso meccanismo — la paura di sbagliare si trascina anche nel parlato. Ma non lo so, non posso decidere per te, e non ho prove ancora. Vale la pena vedere come si collega alla tua situazione: cosa fai davvero nello spazio tra la spinta ad aprire bocca e la pausa di silenzio?",
+   "seconds": 15.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1038,
+    "sentences": 9,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non un giudizio",
+     "non una diagnosi"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "hai chiuso bene l'area delle emozioni: l'incertezza là dentro resta presente, ma adesso guarderemo la comunicazione, dov",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-volizione",
+   "kind": "opening",
+   "content": "Chiudo il giro della comunicazione con una cosa sola: il blocco prima di parlare e il ritiro in silenzio ci dicono dove il margine è vuoto, ma restano per il momento solo indizi. Adesso passiamo alla volontà e alla perseveranza: è la capacità di iniziare, di continuare anche quando un compito diventa pesante o noioso, di restare concentrato abbastanza a lungo da finirlo. Per te la tua autovalutazione qui è 4/9, con l'etichetta “Buono”: consideriamola un modo in cui ti guardi, non un giudizio su chi sei.\n\nLa tua esperienza di studio è reale e quotidiana — i banchi dell'istituto tecnico agrario, le prove, le giornate noiose — e ti insegno che dietro quei numeri c'è un modo concreto di fare, non una etichetta. Non sappiamo ancora come la tua volontà si comporta davvero quando il compito si fa faticoso.\n\nCosa fai, concretamente, quando lo studio diventa noioso o duro: cosa ti fa mantenere il ritmo, o cosa invece ti fa cedere prima di finire?",
+   "seconds": 16.3,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 951,
+    "sentences": 6,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non un giudizio"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "chiudo il giro della comunicazione con una cosa sola: il blocco prima di parlare e il ritiro in silenzio ci dicono dove ",
+    "notebook_terms": [
+     "agrario"
+    ],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-volizione",
+   "content": "Non riesco proprio a capire come un punteggio possa sapere se ho la volontà di studiare o meno. A volte mi blocco non perché non voglio finirlo, ma perché mi sento troppo sopraffatto da tutto insieme e poi vado avanti solo a forza di ripetizione, senza mai credere davvero di riuscire."
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-volizione",
+   "kind": "reply",
+   "content": "Ha ragione a incuriosirsi, e devo chiarire subito: un punteggio non \"sa\" nulla di te, non decide nulla. La tua autovalutazione di 4/9 è solo quello che hai dichiarato per te in questa area — una fotografia provvisoria della tua volontà, non una sentenza. Come nel caso delle emozioni, il punteggio non sa cosa fai quando ti blocchi; ti serve tu a spiegarlo.\n\nQuesta area riguarda come mantieni il ritmo quando lo studio diventa noioso, faticoso, o quando perdi il filo: non è misura di chi sei, è un modo in cui ti osservi tu stesso. Ciò che hai detto è concreto e importante: non sei fermo perché \"non vuoi finire\", sei sopraffatto da tutto insieme, e poi ti dai da fare a forza di ripetere, senza fidarti davvero di riuscire.\n\nUna lettura provvisoria, da tenere come ipotesi: il meccanismo dominante non è la pigrizia, ma l'esaurimento combinato con una fiducia in sé bassa che ti spinge a muoverti meccanicamente. Non è una diagnosi né un difetto. La domanda che mi pongo è: in quelle ore in cui ti dai da fare \"a forza di ripetizione\", cosa fai davvero con le mani, con gli occhi, con la testa — come si vede quel movimento meccanico, per esempio?",
+   "seconds": 20.7,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1151,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non è una diagnosi"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ha ragione a incuriosirsi, e devo chiarire subito: un punteggio non \"sa\" nulla di te, non decide nulla.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [
+     "non è la pigrizia, ma l'esaurimento combinato con u"
+    ],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-apprendimento",
+   "kind": "opening",
+   "content": "Chiudiamo il giro sulla volontà e la perseveranza con una cosa sola: aver raccontato che ti muovi a forza di ripetizione quando sei sopraffatto. Passiamo alla quarta area: strategie di apprendimento e collaborazione. Qui stai guardando come studi e impari — collegando ciò che è nuovo a ciò che già sai, cogliendo l'informazione importante e provando ad applicarla a qualcosa di reale — e come lavori con gli altri. La tua autovalutazione in questa area è 5/9, l'etichetta “Buono”: considerala quello che hai dichiarato per te, una fotografia provvisoria, non una sentenza su chi sei.\n\nUna lettura provvisoria, da tenere da sola e non come verità: forse ti muovi a forza di ripetere, ma non sempre significa che non sappia studiare bene, semplicemente non hai ancora un modo tuo che ti sostenga.\n\nUna domanda, e non è una lista: quando ti trovi davanti a un materiale nuovo, che cosa fai davvero — come lo leggi, come lo scomponi, come lo fai diventare tuo?",
+   "seconds": 14.9,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 957,
+    "sentences": 6,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "chiudiamo il giro sulla volontà e la perseveranza con una cosa sola: aver raccontato che ti muovi a forza di ripetizione",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-apprendimento",
+   "content": "Non so come puoi dire che ho una \"strategia\" se la mia mente va in bianco appena incontro qualcosa di nuovo. Leggere sembra solo uno sforzo enorme e non riesco a ricordare i concetti quando devo spiegarli dopo qualche giorno, quindi questo punteggio mi suona falso rispetto a quello che provo davvero."
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-apprendimento",
+   "kind": "reply",
+   "content": "Ti capisco, ed è giusto prenderti sul serio: quel numero, 5/9, è quello che hai dichiarato per te, non una misura vera di quello che sai fare. Quello che racconti adesso è concreto — la mente in bianco, la lettura pesante, i concetti che non restano — e meritano di essere ascoltati, non respinti.\n\nQuello che voglio fare è distinguere: quello che dici tu è come ti senti mentre stai imparando; la lettura provvisoria è mia e non una verità. Non saprei ancora dire se i blocchi nascono dalla materia in sé, dal modo in cui la affronti o da come ti guardi mentre ti metti allo studio.\n\nQuello che non ho fatto, e non vorrei fare adesso, è proporre strategie — quello arriverà dopo. Per ora ti chiedo una cosa sola: quando stai davanti a un pezzo di nuovo, come ti senti, e soprattutto che cosa fai con le mani o con gli occhi, davvero, nei primi minuti.",
+   "seconds": 17.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 852,
+    "sentences": 6,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ti capisco, ed è giusto prenderti sul serio: quel numero, 5/9, è quello che hai dichiarato per te, non una misura vera d",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-fiducia",
+   "kind": "opening",
+   "content": "Chiusura dell'area sulle strategie e la collaborazione: quello che hai raccontato del mente in bianco resta sul tavolo, ma adesso passiamo all'ultima area. La fiducia e il progetto di vita guardano due cose: quanto ti senti capace di riuscire nelle tue attività, e se hai un senso di ciò che conta per te, un'idea di vita o di percorso futuro. La tua autovalutazione in questa area è 7/9, etichetta «Un tuo punto di forza»: considerala quello che hai dichiarato per te, una fotografia provvisoria, non un giudizio su chi sei.\n\nUna lettura provvisoria, da tenere come ipotesi: il fatto che la fiducia ti appaia alta potrebbe dipendere da qualcosa che hai già visto funzionare, non dal fatto che ogni percorso sia chiaro.\n\nTi chiedo una cosa sola: quando pensi a dove stai andando in questo istituto, a dove vorresti finire, cosa cambia nella tua testa in base a quanto ti senti capace di farcela?",
+   "seconds": 14.6,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 895,
+    "sentences": 5,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non un giudizio"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "chiusura dell'area sulle strategie e la collaborazione: quello che hai raccontato del mente in bianco resta sul tavolo, ",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-fiducia",
+   "content": "Non vedo nessun cambio, perché non ho davvero un progetto e mi sento incapace di immaginare il futuro. Il punteggio 7/9 mi sembra ingiusto: come puoi definire \"capace\" chi sente che non sa dove sta andando?"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-fiducia",
+   "kind": "reply",
+   "content": "Hai ragione a non accontentarti: il confronto tra quello che hai dichiarato e quello che dici qui conta, non perché il numero sia giusto, ma perché dice che per te la fiducia e il progetto non sono una cosa sola. La fiducia, in questa area, è quanto ti senti capace di riuscire nelle attività; il progetto è se hai un senso di ciò che conta per te e un'idea di vita o di percorso futuro. I 7/9 sono solo quello che hai dichiarato per te — consideralo autovalutazione, non una sentenza, e non dico nemmeno che sia \"ingiusto\": è semplicemente una fotografia parziale rispetto a quello che racconti adesso.\n\nUna lettura provvisoria: quando lavori nell'azienda agricola di famiglia ti senti competente — è fatico, concreto, ha risultati visibili — e lì la fiducia ti viene da fatti, non da parole. Nel percorso scolastico, invece, manca un ancoraggio simile: nessuna casa, nessuna fattoria, nessuna prova in cui misuri il tuo peso. È plausibile, ma resta un'ipotesi.\n\nNon è ancora il momento delle strategie, quelle arriveranno dopo. Per ora ti chiedo: quando pensi a cosa darei per certo a scuola — per esempio andare a un'esame, affrontare una materia nuova — che cosa ti dice davvero nella mente, paragonato a quando scegli cosa fare a casa?",
+   "seconds": 19.7,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1240,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [
+     "hai ragione"
+    ],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "hai ragione a non accontentarti: il confronto tra quello che hai dichiarato e quello che dici qui conta, non perché il n",
+    "notebook_terms": [
+     "azienda agricola"
+    ],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-sintesi",
+   "kind": "opening",
+   "content": "Chiudo l'area sulla fiducia e il progetto: quello che conta resta il divario tra fiducia fatta di fatti e progetto che non hai ancora.\n\nRicapitolando le cinque aree, con i punteggi come quello che hai dichiarato per te — il quadro generale: emozioni 3/9 «Un fattore su cui lavorare»; comunicazione 6/9 «Buono»; volontà e perseveranza 4/9 «Buono»; strategie e collaborazione 5/9 «Buono»; fiducia e progetto di vita 7/9 «Un tuo punto di forza». Si tratta di self-assessment, non di giudizi.\n\nLeggere complessivamente: ti senti più saldo nella fiducia legata al lavoro agricolo, fatico e concreto, con risultati visibili; lì la fiducia nasce dai fatti. Poco chiaro per te è il percorso scolastico: senza ancoraggio simile, spesso ti senti sopraffatto, perdi i concetti, la lettura pesa.\n\nResource ricorrenti: la fatica fatta bene in famiglia, e la volontà che ti muove — ma più in forza di ripetizione che di fiducia. Punti da lavorare: il blocco davanti a qualcosa di nuovo, le paure di sbagliare, e trovare un modo che leghi scuola e ciò che già sai fare.\n\nLe azioni: nessuna è stata ancora accettata; tutto quello che avevamo detto restano proposte, non impegni. Le strategie concrete arrivano nel passo «Strategie e consigli». Non inventerò scadenze.\n\nUna cosa: se potessi lasciare al futuro un'immagine tua, quale scegli?",
+   "seconds": 73.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1323,
+    "sentences": 11,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "chiudo l'area sulla fiducia e il progetto: quello che conta resta il divario tra fiducia fatta di fatti e progetto che n",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-sintesi",
+   "content": "Non ho nemmeno una foto da lasciare, mi vedo solo bloccato e senza direzione. Se la scuola non è come il lavoro in azienda, perché dovrei inventare un futuro lì dentro se sento di non appartenere a quel mondo? Forse quei punteggi \"forti\" sulla fiducia sono solo perché a casa faccio cose concrete mentre qui tutto è astratto."
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-sintesi",
+   "kind": "reply",
+   "content": "Questa è una riflessione molto lucida: hai centrato il cuore del contrasto tra la tua realtà quotidiana e il mondo della scuola. Il punteggio di fiducia (7/9) non indica che tu \"sappia\" dove andare a scuola, ma conferma che possiedi la capacità di agire con concretezza e determinazione quando il compito ha un senso chiaro, come nel lavoro in azienda. La tua autovalutazione non è \"falsa\", ma riflette semplicemente la tua capacità di agire nel mondo pratico rispetto all'astrazione dei libri.\n\nIl senso di non appartenere a quel mondo \"astratto\" è proprio ciò che rende la scuola una sfida diversa: non stai costruendo un'illusione, ma cercando di trovare un modo per navigare in un ambiente che non ha le stesse radici del tuo lavoro quotidiano.\n\nNel prossimo passo (\"Strategie e consigli\"), esploreremo proprio come rendere meno \"astratto\" lo studio, cercando di collegarlo a qualcosa di concreto.\n\nConsiderando questo, se potessi scegliere un solo elemento della tua vita in azienda (la concretezza, la fatica fisica, i risultati visibili) da portare con te quando ti senti bloccato davanti a una materia difficile, quale sarebbe?",
+   "seconds": 79.0,
+   "error": null,
+   "signals": [
+    "AVANZA_STEP"
+   ],
+   "checks": {
+    "chars": 1135,
+    "sentences": 6,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "questa è una riflessione molto lucida: hai centrato il cuore del contrasto tra la tua realtà quotidiana e il mondo della",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [
+     "non è \"falsa\", ma riflette semplicemente la tua"
+    ],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-strategie",
+   "kind": "opening",
+   "content": "Analizziamo insieme il tuo profilo QPCS. I punteggi che hai indicato sono frutto della tua autovalutazione e servono come punti di partenza per riflettere sulle tue dinamiche quotidiane.\n\nConsiderando i punti che hai evidenziato come aree su cui lavorare, ho individuato due strategie concrete per affrontare i momenti in cui ti senti sopraffatto o bloccato:\n\nPer la **Gestione delle emozioni** (3/9), ti propongo la strategia \"Dare un nome e una misura alla tensione\". Quando senti che la frustrazione sale davanti a una materia difficile, prova a fermarti e dare un nome a ciò che provi (es. \"ansia\", \"confusione\") e a dare un valore da 1 a 10 alla tua tensione. Questo serve a distanziarti dall'emozione, rendendola un dato da osservare invece che un muro che ti blocca.\n\nPer la **Volontà e perseveranza** (4/9), specialmente quando ti senti sopraffatto da tutto insieme, ti suggerisco di \"Rendere visibile l'avanzamento\". Invece di guardare l'intero compito (la montagna), dividilo in piccoli step verificabili. Segnare ogni piccolo passaggio completato ti dà un feedback immediato di successo, simile ai risultati visibili che ottieni nel lavoro in azienda.\n\nQuale di queste due azioni vorresti provare per prima?",
+   "seconds": 26.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1218,
+    "sentences": 11,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [
+     "feedback",
+     "step"
+    ],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "analizziamo insieme il tuo profilo qpcs.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-strategie",
+   "content": "Non so da dove iniziare con quelle parole: \"dare un nome\" all'ansia suona come se non mi sentissi abbastanza preso dalla paura così com'è, e dividere i compiti è noioso perché non vedo il senso del lavoro che sto facendo. Preferirei capire perché la scuola deve essere così diversa da casa prima di accettare qualsiasi trucco."
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-strategie",
+   "kind": "reply",
+   "content": "Prima di accettare qualsiasi trucco, vale la pena rispondere alla tua domanda, perché è giusta: la scuola non è fatta per replicare la fattoria, ma per imparare altro — linguaggio, concetti, regole che circolano altrove. Avere il lavoro concreto come fonte di fiducia è reale; farlo convivere con scuola è il problema da risolvere, non da eludere. E i due trucchi che ho proposto li prendo sul serio come rifiutati: non li offro più.\n\nquello che mi interessa davvero: la fatica fisica, l'ordine e i risultati visibili che hai a casa sono strumenti che hai già e che funzionano. Potrebbero diventare materia da imparare a portare in aula, se capissimo insieme come ti presenti davanti a una materia dura. Ma non lo farei per incolli di strategia, bensì partendo da ciò che già fai.\n\nVale dunque la domanda più semplice: quando sei bloccato o sopraffatto, che cosa ti fai da te, anche per un attimo?",
+   "seconds": 15.9,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 897,
+    "sentences": 7,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "prima di accettare qualsiasi trucco, vale la pena rispondere alla tua domanda, perché è giusta: la scuola non è fatta pe",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [
+     "non è fatta per replicare la fattoria, ma per imparare altro — linguagg"
+    ],
+    "garbled": []
+   }
+  }
+ ],
+ "logs": [
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5145,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7330,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 7401,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1961,
+       "persona": 266,
+       "profile": 187,
+       "instructions_and_contracts": 2366,
+       "current_message": 365,
+       "history": 0
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5353,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7828,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 7609,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1961,
+       "persona": 266,
+       "profile": 187,
+       "instructions_and_contracts": 2486,
+       "current_message": 85,
+       "history": 368
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 4000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 4000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 4000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6157,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8520,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4000,
+      "total_tokens": 10413,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 187,
+       "instructions_and_contracts": 3411,
+       "current_message": 297,
+       "history": 767
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 4000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 4000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 4000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6950,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 9463,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4000,
+      "total_tokens": 11206,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 355,
+       "knowledge": 186,
+       "instructions_and_contracts": 3310,
+       "current_message": 105,
+       "history": 1499
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-emozioni",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6908,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10473,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9164,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 187,
+       "instructions_and_contracts": 3044,
+       "current_message": 318,
+       "history": 1864
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-emozioni",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6703,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10436,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 8959,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 355,
+       "instructions_and_contracts": 2900,
+       "current_message": 92,
+       "history": 1861
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-comunicazione",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6837,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10345,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9093,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 187,
+       "instructions_and_contracts": 3242,
+       "current_message": 375,
+       "history": 1538
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-comunicazione",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6803,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10536,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9059,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 355,
+       "instructions_and_contracts": 3009,
+       "current_message": 78,
+       "history": 1866
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-volizione",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6906,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10434,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9162,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 187,
+       "instructions_and_contracts": 3300,
+       "current_message": 354,
+       "history": 1570
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-volizione",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 2,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6470,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10599,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 8726,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 355,
+       "instructions_and_contracts": 2988,
+       "current_message": 104,
+       "history": 1528
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-apprendimento",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 2,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7160,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11073,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9416,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 187,
+       "instructions_and_contracts": 3480,
+       "current_message": 378,
+       "history": 1620
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-apprendimento",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 2,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6454,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10515,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 8710,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 355,
+       "instructions_and_contracts": 2846,
+       "current_message": 109,
+       "history": 1649
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-fiducia",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 2,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7304,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11248,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9560,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 187,
+       "instructions_and_contracts": 3627,
+       "current_message": 376,
+       "history": 1619
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-fiducia",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 2,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6661,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10749,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 8917,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 355,
+       "instructions_and_contracts": 3136,
+       "current_message": 77,
+       "history": 1598
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-sintesi",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 2,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 9024,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 12254,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 11280,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 187,
+       "instructions_and_contracts": 5448,
+       "current_message": 291,
+       "history": 1603
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-sintesi",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "failed",
+     "error_type": "AIError",
+     "error_kind": "empty",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 2,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 9253,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 12480,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 11509,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 355,
+       "knowledge": 324,
+       "instructions_and_contracts": 5234,
+       "current_message": 118,
+       "history": 1727
+      }
+     },
+     "completion": {
+      "status": "length",
+      "finish_reason": "length",
+      "visible_content": false,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 2,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 9253,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 12480,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 11509,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 355,
+       "knowledge": 324,
+       "instructions_and_contracts": 5234,
+       "current_message": 118,
+       "history": 1727
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-strategie",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "failed",
+     "error_type": "AIError",
+     "error_kind": "output_limit",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 8192,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11322,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 10448,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 187,
+       "instructions_and_contracts": 4603,
+       "current_message": 80,
+       "history": 1827
+      }
+     },
+     "completion": {
+      "status": "length",
+      "finish_reason": "length",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    },
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 8192,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11322,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 10448,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 187,
+       "instructions_and_contracts": 4603,
+       "current_message": 80,
+       "history": 1827
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": {
+    "method": "default",
+    "latency_ms": null
+   },
+   "certified_strategy_ids": [
+    "qpcs-perseverance-visible-progress",
+    "qpcs-perseverance-microsteps",
+    "qpcs-ask-and-explain",
+    "qpcs-confidence-evidence-log",
+    "qpcs-communication-three-sentence-summary",
+    "qpcs-emotion-name-and-scale"
+   ],
+   "recommended_strategy_ids": [
+    "qpcs-emotion-name-and-scale",
+    "qpcs-perseverance-visible-progress"
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "inkling-2-mini:latest",
+   "phase": "qpcs-strategie",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "inkling-2-mini:latest",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7591,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10718,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9847,
+      "safety_tokens": 256,
+      "input_budget": 10000,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 355,
+       "instructions_and_contracts": 3691,
+       "current_message": 119,
+       "history": 1931
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": "stop",
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": {
+    "method": "default",
+    "latency_ms": null
+   },
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  }
+ ],
+ "expected": [
+  "ollama",
+  "inkling-2-mini:latest"
+ ],
+ "student_model": "qwen3.5:9b",
+ "reasoning": "off",
+ "cost_usd": 0,
+ "finished": "2026-12-08T12:58:00+01:00"
+}
