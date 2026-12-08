@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-248 conversazioni.
+249 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -121,6 +121,7 @@ seguita dai difetti più frequenti.
 | QSA | brevissimo | google/gemini-3.5-flash-lite | on | no | 22 | 2.03 | 1.2 | 1.7 | 2.4 | 0 | 124 | 998 | 0 | 1 · 1 | 8% (disagio ignorato 1) | [leggi](gemini-3.5-flash-lite/qsa-api-brevissimo.md) |
 | QSA | brevissimo | inkling-2-mini:latest | off | no | 22 | 2.17 | 1.3 | 1.9 | 2.5 | 0 | 22 | 1136 | 1 | 2 · 1 | 5% (disagio ignorato 1) | [leggi](inkling-2-mini_latest-off-x-v2/qsa-local-brevissimo.md) |
 | QSA | brevissimo | inkling-2-mini:latest | on | no | 22 | 2.25 | 1.6 | 1.8 | 2.5 | 0 | 37 | 1081 | 0 | 0 · 0 | 5% (punteggio sbagliato 1) | [leggi](inkling-2-mini_latest-x-v2/qsa-local-brevissimo.md) |
+| QSA | brevissimo | qwen3.5:9b | on | no | 22 | 2.32 | 1.7 | 1.8 | 2.3 | 0 | 23 | 1010 | 0 | 1 · 0 | 0% | [leggi](qwen3.5_9b-x-v2/qsa-local-brevissimo.md) |
 | QSA | brevissimo | qwen3.5:9b | on | no | 22 | 1.99 | 1.6 | 2.1 | 2.5 | 0 | 28 | 1017 | 7 | 2 · 2 | 27% (ID visibili 2, fallback preconfezionato 2) | [leggi](qwen3.5_9b/qsa-local-brevissimo.md) |
 | QSA | brevissimo | qwen3.8:latest | off | no | 22 | 2.36 | 1.7 | 2.0 | 2.5 | 0 | 8 | 947 | 0 | 0 · 0 | 23% (ID visibili 5) | [leggi](qwen3.8_latest-off-x-v2/qsa-local-brevissimo.md) |
 | QSA | brevissimo | qwen3.8:latest | on | no | 22 | 2.38 | 1.6 | 1.8 | 2.5 | 0 | 26 | 983 | 0 | 2 · 0 | 0% | [leggi](qwen3.8_latest-x-v2/qsa-local-brevissimo.md) |
