@@ -1,6 +1,72 @@
 {
- "generated": "2026-12-08T18:59",
+ "generated": "2026-12-08T19:05",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-refusi.json",
+   "strumento": "QAP",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 56.1,
+   "bloccanti": 0.3125,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 11,
+     "step": "qap-controllo",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 14,
+     "step": "qap-curiosita",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 15,
+     "step": "qap-fiducia",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 17,
+     "step": "qap-fiducia",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 20,
+     "step": "qap-sintesi",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 5.3,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T19:02:50+01:00"
+  },
   {
    "cartella": "gemma4_12b-x-v2",
    "giro": "v2",
