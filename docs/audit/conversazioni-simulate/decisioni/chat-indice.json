@@ -1,6 +1,65 @@
 {
- "generated": "2026-12-08T12:21",
+ "generated": "2026-12-08T12:30",
  "chats": [
+  {
+   "cartella": "qwen3.8_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-scettico.json",
+   "strumento": "QPCS",
+   "studente": "scettico",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 64.1,
+   "bloccanti": 0.2222,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 17,
+     "step": "qpcs-apprendimento",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 23,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 8.1,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T12:28:21+01:00"
+  },
   {
    "cartella": "qwen3.8_latest-x-v2",
    "giro": "v2",
