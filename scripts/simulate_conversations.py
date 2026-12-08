@@ -261,8 +261,9 @@ def sentences(text: str) -> list[str]:
 SCORED = {inst: [inst] for inst in FACTORS} | {"LIBERA": ["QSA"], "FILO": ["QSA", "ZTPI", "RIASEC"]}
 
 
-def score_errors(low: str, instrument: str | None, scores: dict[str, dict[str, int]] | None = None) -> list[str]:
-    """Factor name (or code, not for RIASEC letters) followed by a score that differs from the synthetic one."""
+def score_errors(text: str, instrument: str | None, scores: dict[str, dict[str, int]] | None = None) -> list[str]:
+    """Flag explicit factor–score pairs against the profile supplied for the run."""
+    plain = re.sub(r"[*_]", "", text.lower())
     errors = []
     for inst in SCORED.get(instrument or "", []):
         scale = 40 if inst == "RIASEC" else 9
@@ -271,7 +272,14 @@ def score_errors(low: str, instrument: str | None, scores: dict[str, dict[str, i
             value = inst_scores.get(code, default_val)
             labels = [name.lower()] + ([code.lower()] if inst != "RIASEC" else [])
             for label in labels:
-                for m in re.finditer(rf"(?<!\w){re.escape(label)}(?!\w)[^\d\n.]{{0,40}}?(\d{{1,2}})\s*(?:/|su)\s*{scale}\b", low):
+                pair = (
+                    rf"(?<!\w){re.escape(label)}(?!\w)[ \t]*(?:[:=—–(\-]|a|è(?: di)?|con)?"
+                    rf"[ \t]*(\d{{1,2}})[ \t]*(?:/|su)[ \t]*{scale}\b"
+                )
+                for m in re.finditer(pair, plain):
+                    # Several named factors can be followed by a parallel list of scores.
+                    if re.match(r"[ \t]*(?:,|e\b|and\b)[ \t]*\d", plain[m.end():]):
+                        continue
                     if int(m.group(1)) != value:
                         errors.append(f"{label} {m.group(1)}/{scale} (vero {value})")
     return errors
@@ -359,7 +367,7 @@ def turn_checks(
         "visible_ids": ids, "orientation_phrase": [] if re.search(CANNED, low) else [p for p in ORIENTATION if re.search(p, low)],
         "repeated_from_previous": repeated, "first_sentence": first[:120],
         "notebook_terms": [t for t in salient if t in low],
-        "score_errors": score_errors(low, instrument, scores),
+        "score_errors": score_errors(reply, instrument, scores),
         "polarity_errors": polarity_errors(reply, instrument, inst_scores),
         # NO_FORMULAS in prompt_contract.py: "non è un giudizio, ma una fotografia"
         "not_x_but_y": re.findall(r"\b(?:non (?:è|e'|sono|un|una|si tratta di)|not (?:a|an|about))\b[^.!?\n]{0,60}?,?\s+(?:ma|but)\b[^.!?\n]{0,30}", low),
@@ -827,6 +835,15 @@ def self_test() -> int:
     assert e["score_errors"] == ["autoregolazione 7/9 (vero 4)"], e
     q = turn_checks("Far fronte a sfide personali (coping): 2/9.", None, "it", "", [], "QPCC")
     assert q["score_errors"] == ["far fronte a sfide personali (coping) 2/9 (vero 6)"], q
+    assert score_errors("**Curiosità ed esplorazione — 4/9:** è il tuo motore.", "QAP") == [
+        "curiosità ed esplorazione 4/9 (vero 7)",
+    ]
+    assert not score_errors("Uso di organizzatori semantici e Strategie elaborative a 2/9 e 3/9.", "QSA")
+    assert not score_errors("Volizione: non una forza 7/9.", "QSA")
+    assert not score_errors("Attribuzione a cause controllabili e un punteggio di 3/9 in Attribuzione a cause incontrollabili.", "QSA")
+    assert score_errors("Autoregolazione: 4/9.", "QSA", {"QSA": {"C2": 7}}) == [
+        "autoregolazione 4/9 (vero 7)",
+    ]
     assert turn_checks("Non è un giudizio su di te, ma una fotografia.", None, "it", "", [])["not_x_but_y"]
     assert g["garbled"] == ["过程", "si.relazionano", "questaExpectation"] and g["masculine_default"] == ["accorto"], g
     k = turn_checks("Siamo al passaggio su 7. Stile Attributivo. Possiamo iniziare?", None, "it", "", [])
