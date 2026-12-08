@@ -1,6 +1,29 @@
 {
- "generated": "2026-12-08T11:23",
+ "generated": "2026-12-08T11:29",
  "chats": [
+  {
+   "cartella": "gemma4_12b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-scettico.json",
+   "strumento": "QPCS",
+   "studente": "scettico",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 78.1,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 9.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T11:28:48+01:00"
+  },
   {
    "cartella": "qwen3.5_9b-x-v2",
    "giro": "v2",
