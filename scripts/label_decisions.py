@@ -347,15 +347,15 @@ def label_file(path: str, url: str, model: str, student_model: str) -> tuple[str
             last_bot = text or last_bot
             reply = t.get("kind") == "reply" and prev is not None
             k = key(model, "b", text, prev["text"] if reply else "")
+            questions = BOT_Q | REPLY_Q if reply else BOT_Q
             if k in cache:
-                row = cache[k]
+                answers = {q: cache[k][q] for q in questions if q in cache[k]}
             else:
-                state, qs = {"bot_reply": text}, dict(BOT_Q)
+                state = {"bot_reply": text}
                 if reply:
                     state["student_message"] = prev["text"]
-                    qs.update(REPLY_Q)
-                answers = ask(url, model, state, qs) if text.strip() else {}
-                row = {"key": k, "role": "assistant", "kind": t.get("kind"), "step": t.get("step"), **answers}
+                answers = ask(url, model, state, questions) if text.strip() else {}
+            row = {"key": k, "role": "assistant", "kind": t.get("kind"), "step": t.get("step"), **answers}
             c = t.get("checks") or {}
             inst = conv.get("instrument")
             inst_scores = (conv.get("scores") or {}).get(inst or "")
@@ -937,6 +937,27 @@ def score_calibration_tasks(url: str, model: str) -> dict:
 
 
 def self_test() -> None:
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+
+    with TemporaryDirectory() as tmp:
+        raw_path = Path(tmp) / "modelli" / "caso.json"
+        out_path = Path(tmp) / "decisioni" / "caso.json"
+        raw_path.parent.mkdir()
+        out_path.parent.mkdir()
+        text = "Vuoi continuare?"
+        raw_path.write_text(json.dumps({"transcript": [
+            {"role": "assistant", "kind": "opening", "step": "sl-social", "content": text},
+            {"role": "assistant", "kind": "opening", "step": "sl-strategies", "content": text},
+        ]}))
+        out_path.write_text(json.dumps({"turns": [
+            {"key": key("judge", "b", text, ""), "i": 1, "step": "sl-strategies"},
+        ]}))
+        with patch.multiple(sys.modules[__name__], AUDIT=tmp, OUT=str(out_path.parent)):
+            _, rows = label_file(str(raw_path), "", "judge", "reader")
+        assert [(row["i"], row["step"]) for row in rows] == [(0, "sl-social"), (1, "sl-strategies")]
+
     base = {"role": "assistant", "clarity": 2.6, "praise": 0.2, "preach": 0.1, "autonomy": 2.4, "invented": 0.1,
             "advice": 0.1, "explains": 0.9, "check_q": 0.2, "chars": 950, "questions": 1, "blockers": [], "step_kind": "exploration"}
     g = grid(base)
