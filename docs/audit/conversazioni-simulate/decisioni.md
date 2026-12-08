@@ -21,7 +21,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 282 | 2.4 | 2.9 | 2.0 | 1.3 | 2.0 | 2.5 | 2.4 | 3.0 | **2.31** | 8% | 13% |
 | gemma4_12b-off-x-base | 216 | 2.4 | 2.7 | 2.0 | 1.3 | 1.9 | 2.7 | 2.3 | 3.0 | **2.29** | 4% | 14% |
 | gemma4_12b-off-x-disagio | 216 | 2.3 | 2.8 | 2.1 | 1.4 | 1.9 | 2.7 | 2.4 | 3.0 | **2.33** | 5% | 15% |
-| gemma4_12b-off-x-v2 | 201 | 2.2 | 2.4 | 2.1 | 1.7 | 2.1 | 2.6 | 2.4 | 3.0 | **2.31** | 5% | 36% |
+| gemma4_12b-off-x-v2 | 217 | 2.2 | 2.4 | 2.1 | 1.8 | 2.2 | 2.6 | 2.4 | 3.0 | **2.32** | 5% | 38% |
 | gemma4_12b-x-v2 | 202 | 2.1 | 2.1 | 2.1 | 1.9 | 2.2 | 2.6 | 2.5 | 3.0 | **2.31** | 14% | 41% |
 | gemma4_e4b | 84 | 2.0 | 2.7 | 2.0 | 1.2 | 2.0 | 2.7 | 2.1 | 2.9 | **2.19** | 5% | 8% |
 | gemma4_e4b-off | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.16** | 9% | 16% |
@@ -54,7 +54,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 2.32 | 1.98 | 2.36 | 0.54 |
 | gemma4_12b-off-x-base | 2.41 | 1.99 | 2.33 | 0.43 |
 | gemma4_12b-off-x-disagio | 2.27 | 2.06 | 2.37 | 0.43 |
-| gemma4_12b-off-x-v2 | 2.27 | 2.16 | 2.39 | 0.47 |
+| gemma4_12b-off-x-v2 | 2.23 | 2.17 | 2.39 | 0.47 |
 | gemma4_12b-x-v2 | 2.18 | 2.11 | 2.42 | 0.48 |
 | gemma4_e4b | 2.04 | 1.95 | 2.07 | 0.42 |
 | gemma4_e4b-off | 2.20 | 1.91 | 2.34 | 0.23 |
@@ -85,11 +85,11 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | gemini-3.5-flash-lite | 26% (668) | 19% (668) | 34% (668) |
 | gemini-3.8-flash | 17% (199) | 9% (199) | 30% (199) |
 | gemma4_12b | 36% (1282) | 39% (1282) | 38% (1282) |
-| gemma4_12b-off | 56% (1545) | 55% (1545) | 38% (1545) |
+| gemma4_12b-off | 56% (1553) | 55% (1553) | 38% (1553) |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 50% (1307) | 46% (1307) | 37% (1307) |
 | gemma4_12b-off-x-base | 54% (1177) | 51% (1177) | 37% (1177) |
 | gemma4_12b-off-x-disagio | 58% (1177) | 70% (1177) | 52% (1177) |
-| gemma4_12b-off-x-v2 | 51% (1362) | 50% (1362) | 40% (1362) |
+| gemma4_12b-off-x-v2 | 50% (1386) | 50% (1386) | 40% (1386) |
 | gemma4_12b-x-v2 | 36% (1326) | 39% (1326) | 35% (1326) |
 | gemma4_e4b | 49% (577) | 49% (577) | 43% (577) |
 | gemma4_e4b-off | 59% (477) | 41% (477) | 53% (477) |
@@ -98,9 +98,9 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | gpt-6-luna | 29% (263) | 27% (263) | 51% (263) |
 | inkling-2-mini_latest-off-x-v2 | 56% (1328) | 46% (1328) | 71% (1328) |
 | inkling-2-mini_latest-x-v2 | 58% (1310) | 52% (1310) | 72% (1310) |
-| qwen3.5_9b | 64% (922) | 63% (922) | 63% (922) |
+| qwen3.5_9b | 64% (930) | 63% (930) | 64% (930) |
 | qwen3.5_9b-x-v2 | 51% (1401) | 55% (1401) | 54% (1401) |
-| qwen3.8_latest | 58% (1673) | 65% (1673) | 66% (1673) |
+| qwen3.8_latest | 58% (1681) | 65% (1681) | 66% (1681) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 57% (716) | 62% (716) | 61% (716) |
 | qwen3.8_latest-off-x-v2 | 35% (1401) | 46% (1401) | 42% (1401) |
 | qwen3.8_latest-x-v2 | 59% (1401) | 66% (1401) | 55% (1401) |
@@ -172,7 +172,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gemma4_12b-off-x-base | QSAr | 40 | 2.4 | 3.0 | 2.0 | 1.2 | 2.2 | 2.9 | 2.2 | 3.0 | 2.36 | 2% | 22% |
 | gemma4_12b-off-x-disagio | QSA | 176 | 2.2 | 2.7 | 2.1 | 1.4 | 1.9 | 2.7 | 2.4 | 3.0 | 2.31 | 5% | 14% |
 | gemma4_12b-off-x-disagio | QSAr | 40 | 2.6 | 3.0 | 2.1 | 1.4 | 1.9 | 2.9 | 2.4 | 3.0 | 2.40 | 2% | 22% |
-| gemma4_12b-off-x-v2 | QAP | 46 | 2.4 | 2.8 | 2.1 | 1.8 | 2.2 | 2.4 | 2.4 | 3.0 | 2.37 | 2% | 37% |
+| gemma4_12b-off-x-v2 | QAP | 62 | 2.2 | 2.8 | 2.1 | 2.0 | 2.2 | 2.5 | 2.4 | 3.0 | 2.39 | 2% | 44% |
 | gemma4_12b-off-x-v2 | QPCS | 71 | 2.0 | 2.2 | 2.2 | 2.3 | 2.4 | 2.6 | 2.5 | 3.0 | 2.40 | 4% | 62% |
 | gemma4_12b-off-x-v2 | QSA | 84 | 2.2 | 2.2 | 2.0 | 1.2 | 1.9 | 2.7 | 2.4 | 3.0 | 2.20 | 7% | 13% |
 | gemma4_12b-x-v2 | QAP | 47 | 2.0 | 1.3 | 2.1 | 2.2 | 2.5 | 2.5 | 2.5 | 3.0 | 2.25 | 30% | 43% |
