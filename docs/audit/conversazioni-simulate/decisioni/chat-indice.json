@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-08T15:21",
+ "generated": "2026-12-08T15:32",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 59.0,
+   "bloccanti": 0.2381,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 4.3,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T15:28:49+01:00"
+  },
   {
    "cartella": "gemma4_12b-x-v2",
    "giro": "v2",
