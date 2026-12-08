@@ -1,6 +1,29 @@
 {
- "generated": "2026-12-08T06:23",
+ "generated": "2026-12-08T06:28",
  "chats": [
+  {
+   "cartella": "qwen3.8_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-brevissimo.json",
+   "strumento": "QAP",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 82.4,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 6.2,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T06:27:08+01:00"
+  },
   {
    "cartella": "qwen3.8_latest-x-v2",
    "giro": "v2",
