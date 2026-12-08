@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-08T02:39",
+ "generated": "2026-12-08T02:53",
  "chats": [
+  {
+   "cartella": "gemma4_12b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · con ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-brevissimo.json",
+   "strumento": "QPCS",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 77.2,
+   "bloccanti": 0.0556,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 18,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 36.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T02:52:39+01:00"
+  },
   {
    "cartella": "gemma4_12b-off-x-v2",
    "giro": "v2",
