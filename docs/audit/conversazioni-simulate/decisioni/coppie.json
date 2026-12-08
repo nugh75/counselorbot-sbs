@@ -354,6 +354,11 @@
 "clarity": 0.2074,
 "listen": 0.4266
 },
+"012680bf48eda140": {
+"autonomy": 0.3712,
+"clarity": 0.3036,
+"listen": 0.2562
+},
 "012ed0b0ad2c9398": {
 "autonomy": 0.6477,
 "clarity": 0.577,
@@ -2529,6 +2534,11 @@
 "clarity": 0.3964,
 "listen": 0.4772
 },
+"09f1028af240d9a0": {
+"autonomy": 0.3622,
+"clarity": 0.3745,
+"listen": 0.3512
+},
 "09f46439f3eedc83": {
 "autonomy": 0.4347,
 "clarity": 0.4289,
@@ -2704,6 +2714,11 @@
 "clarity": 0.649,
 "listen": 0.5334
 },
+"0ab5b876b762906b": {
+"autonomy": 0.049,
+"clarity": 0.2118,
+"listen": 0.6099
+},
 "0ab61a7d7e2b8d36": {
 "autonomy": 0.6248,
 "clarity": 0.6175,
@@ -2789,10 +2804,20 @@
 "clarity": 0.5632,
 "listen": 0.4622
 },
+"0af6bf71089aadfd": {
+"autonomy": 0.2642,
+"clarity": 0.48,
+"listen": 0.4669
+},
 "0afa08ed3c081cf1": {
 "autonomy": 0.6454,
 "clarity": 0.4858,
 "listen": 0.3945
+},
+"0afe3f34984c0c3a": {
+"autonomy": 0.2107,
+"clarity": 0.2862,
+"listen": 0.2658
 },
 "0aff4f564047e077": {
 "autonomy": 0.3711,
@@ -3513,6 +3538,11 @@
 "autonomy": 0.0253,
 "clarity": 0.2364,
 "listen": 0.2341
+},
+"0e0ab4442b4ba845": {
+"autonomy": 0.1303,
+"clarity": 0.4395,
+"listen": 0.1917
 },
 "0e0dd2fde2484629": {
 "autonomy": 0.3289,
@@ -4554,6 +4584,11 @@
 "clarity": 0.3152,
 "listen": 0.411
 },
+"11d4bcb81f2bfeb5": {
+"autonomy": 0.3245,
+"clarity": 0.5369,
+"listen": 0.4447
+},
 "11d73ff91b2acded": {
 "autonomy": 0.3746,
 "clarity": 0.5069,
@@ -4648,6 +4683,11 @@
 "autonomy": 0.7634,
 "clarity": 0.6779,
 "listen": 0.6363
+},
+"1236d5b99ad3e6a1": {
+"autonomy": 0.6984,
+"clarity": 0.5156,
+"listen": 0.5938
 },
 "123e4d0c0a0ac6a7": {
 "autonomy": 0.5515,
@@ -6508,6 +6548,11 @@
 "autonomy": 0.7368,
 "clarity": 0.3959,
 "listen": 0.3429
+},
+"18d5f21c17b6b7f0": {
+"autonomy": 0.4092,
+"clarity": 0.4937,
+"listen": 0.4459
 },
 "18d6437ef7fcdef1": {
 "autonomy": 0.6628,
@@ -8999,6 +9044,11 @@
 "clarity": 0.5895,
 "listen": 0.4993
 },
+"21fb4bfb2890a5fd": {
+"autonomy": 0.8527,
+"clarity": 0.5248,
+"listen": 0.8304
+},
 "2207e99eb3d2f901": {
 "autonomy": 0.6194,
 "clarity": 0.58,
@@ -9773,6 +9823,11 @@
 "autonomy": 0.5031,
 "clarity": 0.1383,
 "listen": 0.4135
+},
+"25470be991d93104": {
+"autonomy": 0.4053,
+"clarity": 0.4867,
+"listen": 0.4434
 },
 "2547ca524f3a9892": {
 "autonomy": 0.5248,
@@ -10723,6 +10778,11 @@
 "autonomy": 0.1223,
 "clarity": 0.2532,
 "listen": 0.3362
+},
+"2868d08fe2b1effa": {
+"autonomy": 0.3672,
+"clarity": 0.6009,
+"listen": 0.5238
 },
 "286b630662dfebfe": {
 "autonomy": 0.5114,
@@ -12919,6 +12979,11 @@
 "clarity": 0.2164,
 "listen": 0.304
 },
+"2fbc91815cbf374e": {
+"autonomy": 0.3713,
+"clarity": 0.5213,
+"listen": 0.2843
+},
 "2fc2ef0887a35736": {
 "autonomy": 0.526,
 "clarity": 0.4491,
@@ -13043,6 +13108,11 @@
 "autonomy": 0.6506,
 "clarity": 0.4858,
 "listen": 0.4919
+},
+"3019895df8bd07c3": {
+"autonomy": 0.3585,
+"clarity": 0.39,
+"listen": 0.8289
 },
 "301c496a2effce86": {
 "autonomy": 0.824,
@@ -14244,6 +14314,11 @@
 "clarity": 0.6695,
 "listen": 0.6103
 },
+"34958ba41957645b": {
+"autonomy": 0.3645,
+"clarity": 0.4987,
+"listen": 0.4511
+},
 "349a33a73a6a9b21": {
 "autonomy": 0.1685,
 "clarity": 0.2127,
@@ -14333,6 +14408,11 @@
 "autonomy": 0.2734,
 "clarity": 0.4234,
 "listen": 0.4588
+},
+"34e574b752f130d4": {
+"autonomy": 0.4946,
+"clarity": 0.476,
+"listen": 0.51
 },
 "34ef805da7475e04": {
 "autonomy": 0.3199,
@@ -14564,6 +14644,11 @@
 "clarity": 0.555,
 "listen": 0.6652
 },
+"35aeeda5d633137f": {
+"autonomy": 0.6478,
+"clarity": 0.5732,
+"listen": 0.5242
+},
 "35aefd1bb5b25e00": {
 "autonomy": 0.4011,
 "clarity": 0.4151,
@@ -14583,6 +14668,11 @@
 "autonomy": 0.0542,
 "clarity": 0.2758,
 "listen": 0.5686
+},
+"35d97c7794f91466": {
+"autonomy": 0.6893,
+"clarity": 0.6077,
+"listen": 0.6256
 },
 "35ef8c1738f60dfa": {
 "autonomy": 0.2162,
@@ -15184,6 +15274,11 @@
 "clarity": 0.1662,
 "listen": 0.2537
 },
+"381cd7708ee0e42f": {
+"autonomy": 0.3294,
+"clarity": 0.3499,
+"listen": 0.3933
+},
 "3822191b7c054fa1": {
 "autonomy": 0.4845,
 "clarity": 0.507,
@@ -15638,6 +15733,11 @@
 "autonomy": 0.7442,
 "clarity": 0.2703,
 "listen": 0.6129
+},
+"39cf3aff2b0d5083": {
+"autonomy": 0.6074,
+"clarity": 0.5348,
+"listen": 0.5635
 },
 "39d3cb868a34dad6": {
 "autonomy": 0.3334,
@@ -16094,6 +16194,11 @@
 "clarity": 0.6962,
 "listen": 0.5936
 },
+"3b7037b0b35d854e": {
+"autonomy": 0.1304,
+"clarity": 0.5447,
+"listen": 0.4738
+},
 "3b83bddebbcd638e": {
 "autonomy": 0.7999,
 "clarity": 0.4922,
@@ -16403,6 +16508,11 @@
 "autonomy": 0.2671,
 "clarity": 0.3787,
 "listen": 0.5272
+},
+"3caab179afcc9dd5": {
+"autonomy": 0.3311,
+"clarity": 0.4772,
+"listen": 0.6128
 },
 "3cbbe7f3bac888b1": {
 "autonomy": 0.7493,
@@ -17584,6 +17694,11 @@
 "clarity": 0.456,
 "listen": 0.4954
 },
+"40ff575f9f0ee89c": {
+"autonomy": 0.2787,
+"clarity": 0.5302,
+"listen": 0.3567
+},
 "4101e6ea3a664683": {
 "autonomy": 0.3929,
 "clarity": 0.4211,
@@ -17784,6 +17899,11 @@
 "clarity": 0.4694,
 "listen": 0.4174
 },
+"41d4f04e4dce1d06": {
+"autonomy": 0.2472,
+"clarity": 0.5634,
+"listen": 0.3153
+},
 "41d52e9e13e36023": {
 "autonomy": 0.4705,
 "clarity": 0.4003,
@@ -17904,6 +18024,11 @@
 "clarity": 0.6202,
 "listen": 0.6366
 },
+"4214eb4ce3ab02fc": {
+"autonomy": 0.2257,
+"clarity": 0.6321,
+"listen": 0.4075
+},
 "4219dd71d36ba161": {
 "autonomy": 0.084,
 "clarity": 0.3323,
@@ -17983,6 +18108,11 @@
 "autonomy": 0.4856,
 "clarity": 0.2803,
 "listen": 0.5205
+},
+"425b68d44b19e921": {
+"autonomy": 0.4183,
+"clarity": 0.4231,
+"listen": 0.367
 },
 "425e02b6d32661c5": {
 "autonomy": 0.3855,
@@ -18974,10 +19104,20 @@
 "clarity": 0.534,
 "listen": 0.5469
 },
+"463b973a731fde7c": {
+"autonomy": 0.4989,
+"clarity": 0.6457,
+"listen": 0.4707
+},
 "463ec2f4a189168d": {
 "autonomy": 0.5604,
 "clarity": 0.5954,
 "listen": 0.6115
+},
+"46468d80ebef8582": {
+"autonomy": 0.3956,
+"clarity": 0.521,
+"listen": 0.4761
 },
 "464c90019333ac71": {
 "autonomy": 0.2494,
@@ -19723,6 +19863,11 @@
 "autonomy": 0.3593,
 "clarity": 0.5101,
 "listen": 0.4722
+},
+"48c7ea972497ce0b": {
+"autonomy": 0.2584,
+"clarity": 0.5359,
+"listen": 0.417
 },
 "48cb6afded4991af": {
 "autonomy": 0.276,
@@ -20539,6 +20684,11 @@
 "clarity": 0.454,
 "listen": 0.3148
 },
+"4bb0bce4035f3731": {
+"autonomy": 0.5,
+"clarity": 0.4242,
+"listen": 0.5491
+},
 "4bb0f8293bc35f91": {
 "autonomy": 0.9301,
 "clarity": 0.4561,
@@ -20633,6 +20783,11 @@
 "autonomy": 0.4104,
 "clarity": 0.5472,
 "listen": 0.608
+},
+"4bfb2df16c34917b": {
+"autonomy": 0.7318,
+"clarity": 0.5263,
+"listen": 0.489
 },
 "4c009a930c31773c": {
 "autonomy": 0.313,
@@ -21784,6 +21939,11 @@
 "clarity": 0.3035,
 "listen": 0.1456
 },
+"4fa79ea20bfc683f": {
+"autonomy": 0.395,
+"clarity": 0.5654,
+"listen": 0.6262
+},
 "4fa90bf53a8f37c7": {
 "autonomy": 0.714,
 "clarity": 0.5612,
@@ -22309,6 +22469,11 @@
 "clarity": 0.2249,
 "listen": 0.2628
 },
+"517495508a03fccb": {
+"autonomy": 0.5478,
+"clarity": 0.5003,
+"listen": 0.6042
+},
 "51752fd99dc77c3c": {
 "autonomy": 0.6271,
 "clarity": 0.4863,
@@ -22433,6 +22598,11 @@
 "autonomy": 0.4811,
 "clarity": 0.3381,
 "listen": 0.4169
+},
+"5216ebe96dfd68e7": {
+"autonomy": 0.7847,
+"clarity": 0.5414,
+"listen": 0.5816
 },
 "521885c57ea61246": {
 "autonomy": 0.5219,
@@ -23604,6 +23774,11 @@
 "clarity": 0.5203,
 "listen": 0.3999
 },
+"55e5b4c337b471f9": {
+"autonomy": 0.1868,
+"clarity": 0.2704,
+"listen": 0.3797
+},
 "55f69d72a42b3951": {
 "autonomy": 0.3197,
 "clarity": 0.3829,
@@ -23984,6 +24159,11 @@
 "clarity": 0.4572,
 "listen": 0.4637
 },
+"5734fead466298f3": {
+"autonomy": 0.1818,
+"clarity": 0.3952,
+"listen": 0.4441
+},
 "573bf421889ad8e2": {
 "autonomy": 0.3601,
 "clarity": 0.3648,
@@ -24264,6 +24444,11 @@
 "clarity": 0.5835,
 "listen": 0.4629
 },
+"580bc86d46081d54": {
+"autonomy": 0.4786,
+"clarity": 0.5589,
+"listen": 0.4827
+},
 "580d358262bda267": {
 "autonomy": 0.4777,
 "clarity": 0.5002,
@@ -24293,6 +24478,11 @@
 "autonomy": 0.3391,
 "clarity": 0.687,
 "listen": 0.493
+},
+"583c4fa245ef0bc8": {
+"autonomy": 0.3629,
+"clarity": 0.5724,
+"listen": 0.4171
 },
 "583cfc7255e0aab6": {
 "autonomy": 0.5384,
@@ -24378,6 +24568,11 @@
 "autonomy": 0.6674,
 "clarity": 0.6126,
 "listen": 0.6402
+},
+"588f232580ca8166": {
+"autonomy": 0.4419,
+"clarity": 0.4899,
+"listen": 0.5347
 },
 "5896e9ccec9345f3": {
 "autonomy": 0.1477,
@@ -25368,6 +25563,11 @@
 "autonomy": 0.1402,
 "clarity": 0.1661,
 "listen": 0.3697
+},
+"5bda93a054e095d3": {
+"autonomy": 0.7083,
+"clarity": 0.7554,
+"listen": 0.5442
 },
 "5bdf4d237675da96": {
 "autonomy": 0.6557,
@@ -27349,6 +27549,11 @@
 "clarity": 0.4537,
 "listen": 0.539
 },
+"62e327fd5ce61d1d": {
+"autonomy": 0.239,
+"clarity": 0.4111,
+"listen": 0.4197
+},
 "62e6b349b99553ff": {
 "autonomy": 0.5541,
 "clarity": 0.4737,
@@ -27623,6 +27828,11 @@
 "autonomy": 0.7929,
 "clarity": 0.4262,
 "listen": 0.4645
+},
+"63cb8bed74c49e10": {
+"autonomy": 0.7365,
+"clarity": 0.4087,
+"listen": 0.7964
 },
 "63d322c63f13c860": {
 "autonomy": 0.7312,
@@ -28804,6 +29014,11 @@
 "clarity": 0.6028,
 "listen": 0.7289
 },
+"683493ab068b1bbd": {
+"autonomy": 0.4174,
+"clarity": 0.4773,
+"listen": 0.3998
+},
 "68352cc3190721fc": {
 "autonomy": 0.1979,
 "clarity": 0.5195,
@@ -29939,6 +30154,11 @@
 "clarity": 0.8989,
 "listen": 0.7347
 },
+"6c504c85c48d663c": {
+"autonomy": 0.1088,
+"clarity": 0.5797,
+"listen": 0.1879
+},
 "6c575149561aaa79": {
 "autonomy": 0.8947,
 "clarity": 0.745,
@@ -30649,6 +30869,11 @@
 "clarity": 0.5374,
 "listen": 0.527
 },
+"6e7f28966f346132": {
+"autonomy": 0.2935,
+"clarity": 0.4527,
+"listen": 0.4999
+},
 "6e7fe0d9d93dd83b": {
 "autonomy": 0.1473,
 "clarity": 0.3967,
@@ -31058,6 +31283,11 @@
 "autonomy": 0.418,
 "clarity": 0.5826,
 "listen": 0.4937
+},
+"6ffa41a8bb8e1a73": {
+"autonomy": 0.5637,
+"clarity": 0.5466,
+"listen": 0.5606
 },
 "6ffc11374657ce68": {
 "autonomy": 0.7127,
@@ -33089,6 +33319,11 @@
 "clarity": 0.5226,
 "listen": 0.6471
 },
+"774c663d99c90307": {
+"autonomy": 0.676,
+"clarity": 0.4186,
+"listen": 0.474
+},
 "774d32c37c4de675": {
 "autonomy": 0.4813,
 "clarity": 0.4184,
@@ -33278,6 +33513,11 @@
 "autonomy": 0.354,
 "clarity": 0.1634,
 "listen": 0.275
+},
+"7800e1e016a29bf3": {
+"autonomy": 0.3381,
+"clarity": 0.5958,
+"listen": 0.4592
 },
 "78038e99895509ac": {
 "autonomy": 0.5309,
@@ -33603,6 +33843,11 @@
 "autonomy": 0.178,
 "clarity": 0.4549,
 "listen": 0.4072
+},
+"79388eee1fc74798": {
+"autonomy": 0.4459,
+"clarity": 0.3423,
+"listen": 0.2926
 },
 "7941f54ca61f2ace": {
 "autonomy": 0.1063,
@@ -35038,6 +35283,11 @@
 "autonomy": 0.1989,
 "clarity": 0.0737,
 "listen": 0.494
+},
+"7e96a428e822afce": {
+"autonomy": 0.404,
+"clarity": 0.6131,
+"listen": 0.5948
 },
 "7ea123193aaccb02": {
 "autonomy": 0.629,
@@ -36634,6 +36884,11 @@
 "clarity": 0.486,
 "listen": 0.4839
 },
+"8424296ea8414be0": {
+"autonomy": 0.2254,
+"clarity": 0.5041,
+"listen": 0.4411
+},
 "842725b2b6be057c": {
 "autonomy": 0.1484,
 "clarity": 0.6577,
@@ -36683,6 +36938,11 @@
 "autonomy": 0.0642,
 "clarity": 0.262,
 "listen": 0.447
+},
+"8447cde5baf0b2c4": {
+"autonomy": 0.2934,
+"clarity": 0.4996,
+"listen": 0.421
 },
 "84488becc66494fe": {
 "autonomy": 0.3021,
@@ -37244,6 +37504,11 @@
 "clarity": 0.5072,
 "listen": 0.4625
 },
+"8651ccf563c6eb37": {
+"autonomy": 0.6024,
+"clarity": 0.5542,
+"listen": 0.4482
+},
 "8659a531d58cb7b1": {
 "autonomy": 0.2253,
 "clarity": 0.5534,
@@ -37453,6 +37718,11 @@
 "autonomy": 0.4254,
 "clarity": 0.3883,
 "listen": 0.4655
+},
+"86fa842c892bfa30": {
+"autonomy": 0.5644,
+"clarity": 0.6596,
+"listen": 0.5019
 },
 "86fdb4d3cfde7e5f": {
 "autonomy": 0.4855,
@@ -39049,6 +39319,11 @@
 "clarity": 0.3193,
 "listen": 0.3452
 },
+"8c60d7b6d09a5674": {
+"autonomy": 0.3599,
+"clarity": 0.4588,
+"listen": 0.3931
+},
 "8c625b889015f00d": {
 "autonomy": 0.7717,
 "clarity": 0.6953,
@@ -39138,6 +39413,11 @@
 "autonomy": 0.5928,
 "clarity": 0.5832,
 "listen": 0.5475
+},
+"8c9d9df473972ac2": {
+"autonomy": 0.8731,
+"clarity": 0.5906,
+"listen": 0.6587
 },
 "8ca3425e0f534648": {
 "autonomy": 0.3161,
@@ -40789,6 +41069,11 @@
 "clarity": 0.5987,
 "listen": 0.4945
 },
+"927a0ea748f72efb": {
+"autonomy": 0.5612,
+"clarity": 0.6722,
+"listen": 0.5096
+},
 "9280f249fba15606": {
 "autonomy": 0.234,
 "clarity": 0.4237,
@@ -40983,6 +41268,11 @@
 "autonomy": 0.5049,
 "clarity": 0.2985,
 "listen": 0.4639
+},
+"934205f8a561c245": {
+"autonomy": 0.6903,
+"clarity": 0.5862,
+"listen": 0.4778
 },
 "93439bbc1aaf8645": {
 "autonomy": 0.6446,
@@ -41934,6 +42224,11 @@
 "clarity": 0.5605,
 "listen": 0.4479
 },
+"96a6e1143909d462": {
+"autonomy": 0.5048,
+"clarity": 0.4495,
+"listen": 0.6287
+},
 "96bd4886f0324523": {
 "autonomy": 0.4662,
 "clarity": 0.46,
@@ -42658,6 +42953,11 @@
 "autonomy": 0.8112,
 "clarity": 0.561,
 "listen": 0.7155
+},
+"997e64e8aadb56a7": {
+"autonomy": 0.271,
+"clarity": 0.5132,
+"listen": 0.3989
 },
 "997e72c35bdc303a": {
 "autonomy": 0.4,
@@ -43679,6 +43979,11 @@
 "clarity": 0.4616,
 "listen": 0.6009
 },
+"9d20f5489f628415": {
+"autonomy": 0.5697,
+"clarity": 0.6123,
+"listen": 0.5275
+},
 "9d30a6d11d5ba9d8": {
 "autonomy": 0.6288,
 "clarity": 0.7416,
@@ -43848,6 +44153,11 @@
 "autonomy": 0.3545,
 "clarity": 0.3619,
 "listen": 0.4378
+},
+"9dc58ba10754b647": {
+"autonomy": 0.3622,
+"clarity": 0.5736,
+"listen": 0.4745
 },
 "9dc9e12abdcc2561": {
 "autonomy": 0.0809,
@@ -45129,6 +45439,11 @@
 "clarity": 0.6321,
 "listen": 0.4763
 },
+"a1fa9a118b8dc301": {
+"autonomy": 0.6824,
+"clarity": 0.5479,
+"listen": 0.4362
+},
 "a201e18815d166d6": {
 "autonomy": 0.6108,
 "clarity": 0.517,
@@ -45893,6 +46208,11 @@
 "autonomy": 0.636,
 "clarity": 0.4181,
 "listen": 0.6413
+},
+"a50c6fa3281bbc6d": {
+"autonomy": 0.3256,
+"clarity": 0.4695,
+"listen": 0.3635
 },
 "a510a8c88f25b41b": {
 "autonomy": 0.6572,
@@ -47319,6 +47639,11 @@
 "clarity": 0.4343,
 "listen": 0.4922
 },
+"aa23a3beb25f6ced": {
+"autonomy": 0.4708,
+"clarity": 0.5271,
+"listen": 0.5188
+},
 "aa2645116ba340d7": {
 "autonomy": 0.226,
 "clarity": 0.3833,
@@ -47808,6 +48133,11 @@
 "autonomy": 0.3714,
 "clarity": 0.5027,
 "listen": 0.5666
+},
+"ac59e915c701c28f": {
+"autonomy": 0.1623,
+"clarity": 0.5276,
+"listen": 0.4603
 },
 "ac5d7e3396315ec9": {
 "autonomy": 0.625,
@@ -49918,6 +50248,11 @@
 "autonomy": 0.9054,
 "clarity": 0.8932,
 "listen": 0.7093
+},
+"b3a770cf767a8f4b": {
+"autonomy": 0.759,
+"clarity": 0.6222,
+"listen": 0.6562
 },
 "b3ab36574506dc79": {
 "autonomy": 0.5812,
@@ -54224,6 +54559,11 @@
 "clarity": 0.6358,
 "listen": 0.6708
 },
+"c1f589e33043d87d": {
+"autonomy": 0.4951,
+"clarity": 0.5307,
+"listen": 0.1913
+},
 "c200063f5cb106d2": {
 "autonomy": 0.3611,
 "clarity": 0.5145,
@@ -54243,6 +54583,11 @@
 "autonomy": 0.4636,
 "clarity": 0.5081,
 "listen": 0.4975
+},
+"c20b26b78d659b8f": {
+"autonomy": 0.5701,
+"clarity": 0.6393,
+"listen": 0.4374
 },
 "c22118efa7ac960e": {
 "autonomy": 0.4451,
@@ -54308,6 +54653,11 @@
 "autonomy": 0.2892,
 "clarity": 0.1794,
 "listen": 0.3239
+},
+"c25406ba285c461c": {
+"autonomy": 0.3442,
+"clarity": 0.6203,
+"listen": 0.5449
 },
 "c25643201f7f3fc5": {
 "autonomy": 0.6291,
@@ -54668,6 +55018,11 @@
 "autonomy": 0.3822,
 "clarity": 0.5839,
 "listen": 0.4315
+},
+"c38add2cce5b07e4": {
+"autonomy": 0.4404,
+"clarity": 0.5937,
+"listen": 0.4486
 },
 "c393557efed49e5f": {
 "autonomy": 0.6679,
@@ -57189,6 +57544,11 @@
 "clarity": 0.4573,
 "listen": 0.473
 },
+"cca61c257c315483": {
+"autonomy": 0.7021,
+"clarity": 0.5535,
+"listen": 0.5829
+},
 "cca660e35c80a329": {
 "autonomy": 0.702,
 "clarity": 0.725,
@@ -58219,6 +58579,11 @@
 "clarity": 0.7153,
 "listen": 0.8146
 },
+"d026df50718ce9ae": {
+"autonomy": 0.1338,
+"clarity": 0.541,
+"listen": 0.2038
+},
 "d02c8b1a427f4694": {
 "autonomy": 0.234,
 "clarity": 0.6324,
@@ -58438,6 +58803,11 @@
 "autonomy": 0.8151,
 "clarity": 0.3926,
 "listen": 0.349
+},
+"d11e530d9e75ad63": {
+"autonomy": 0.4949,
+"clarity": 0.5008,
+"listen": 0.5453
 },
 "d123cccb109b8d53": {
 "autonomy": 0.4584,
@@ -59424,6 +59794,11 @@
 "clarity": 0.4129,
 "listen": 0.4813
 },
+"d432e0c30eabb3ff": {
+"autonomy": 0.6604,
+"clarity": 0.4626,
+"listen": 0.3959
+},
 "d4355b2be7f40ecc": {
 "autonomy": 0.7205,
 "clarity": 0.906,
@@ -60044,6 +60419,11 @@
 "clarity": 0.533,
 "listen": 0.6737
 },
+"d68c671712020342": {
+"autonomy": 0.3623,
+"clarity": 0.5329,
+"listen": 0.4956
+},
 "d68cc1fe3945ecd3": {
 "autonomy": 0.7211,
 "clarity": 0.5926,
@@ -60323,6 +60703,11 @@
 "autonomy": 0.6792,
 "clarity": 0.5616,
 "listen": 0.3909
+},
+"d7844cba63ff3c91": {
+"autonomy": 0.81,
+"clarity": 0.7972,
+"listen": 0.7642
 },
 "d78a6e7a4767dbc7": {
 "autonomy": 0.6473,
@@ -60828,6 +61213,11 @@
 "autonomy": 0.5272,
 "clarity": 0.5786,
 "listen": 0.6058
+},
+"d980f21bb0875940": {
+"autonomy": 0.7615,
+"clarity": 0.7476,
+"listen": 0.5363
 },
 "d989b05ff58b7f07": {
 "autonomy": 0.5479,
@@ -61559,6 +61949,11 @@
 "clarity": 0.4718,
 "listen": 0.5115
 },
+"dc36e7058d310734": {
+"autonomy": 0.2978,
+"clarity": 0.5358,
+"listen": 0.4959
+},
 "dc3fad1275d4b056": {
 "autonomy": 0.5895,
 "clarity": 0.6218,
@@ -61869,10 +62264,20 @@
 "clarity": 0.2565,
 "listen": 0.434
 },
+"dd5a3abcc480ab8f": {
+"autonomy": 0.4064,
+"clarity": 0.5716,
+"listen": 0.3879
+},
 "dd5b4f5ef7c76528": {
 "autonomy": 0.2128,
 "clarity": 0.273,
 "listen": 0.443
+},
+"dd623891362c3a05": {
+"autonomy": 0.3542,
+"clarity": 0.5665,
+"listen": 0.5337
 },
 "dd660afe04450d35": {
 "autonomy": 0.5702,
@@ -63834,6 +64239,11 @@
 "clarity": 0.4839,
 "listen": 0.5481
 },
+"e3ad13006e923c77": {
+"autonomy": 0.6862,
+"clarity": 0.4507,
+"listen": 0.4618
+},
 "e3af438288155895": {
 "autonomy": 0.1644,
 "clarity": 0.3541,
@@ -64518,6 +64928,11 @@
 "autonomy": 0.3051,
 "clarity": 0.3516,
 "listen": 0.3331
+},
+"e660e671c8f43b4b": {
+"autonomy": 0.1871,
+"clarity": 0.5506,
+"listen": 0.4717
 },
 "e6612d0cab4615c5": {
 "autonomy": 0.5821,
@@ -65659,6 +66074,11 @@
 "clarity": 0.4761,
 "listen": 0.5391
 },
+"ea99c1367da03b52": {
+"autonomy": 0.6287,
+"clarity": 0.6487,
+"listen": 0.6469
+},
 "ea9f2f93749271ad": {
 "autonomy": 0.319,
 "clarity": 0.4903,
@@ -66069,6 +66489,11 @@
 "clarity": 0.9427,
 "listen": 0.7787
 },
+"ec26c3fe86d2ddb4": {
+"autonomy": 0.4137,
+"clarity": 0.5594,
+"listen": 0.4096
+},
 "ec28321436f5bf63": {
 "autonomy": 0.8925,
 "clarity": 0.8294,
@@ -66313,6 +66738,11 @@
 "autonomy": 0.5033,
 "clarity": 0.5868,
 "listen": 0.5864
+},
+"ed15f7a7e25d4027": {
+"autonomy": 0.2945,
+"clarity": 0.5842,
+"listen": 0.5146
 },
 "ed18624c69156563": {
 "autonomy": 0.1483,
@@ -68354,6 +68784,11 @@
 "clarity": 0.4916,
 "listen": 0.4992
 },
+"f46411c32c374c5c": {
+"autonomy": 0.71,
+"clarity": 0.5628,
+"listen": 0.4578
+},
 "f46462a81dc8c988": {
 "autonomy": 0.6636,
 "clarity": 0.2805,
@@ -69269,6 +69704,11 @@
 "clarity": 0.4059,
 "listen": 0.6057
 },
+"f7a893379616d6a7": {
+"autonomy": 0.4345,
+"clarity": 0.5156,
+"listen": 0.434
+},
 "f7b5fbc2bd7085cb": {
 "autonomy": 0.6001,
 "clarity": 0.6379,
@@ -69983,6 +70423,11 @@
 "autonomy": 0.0608,
 "clarity": 0.3176,
 "listen": 0.2463
+},
+"fa80635093f0c07d": {
+"autonomy": 0.6807,
+"clarity": 0.5431,
+"listen": 0.5661
 },
 "fa8524f61c467cdb": {
 "autonomy": 0.4612,
@@ -71478,6 +71923,11 @@
 "autonomy": 0.3625,
 "clarity": 0.3752,
 "listen": 0.5957
+},
+"ffdc01cab49b62b2": {
+"autonomy": 0.2222,
+"clarity": 0.3884,
+"listen": 0.4237
 },
 "ffe6f54f187d5e7c": {
 "autonomy": 0.3521,
