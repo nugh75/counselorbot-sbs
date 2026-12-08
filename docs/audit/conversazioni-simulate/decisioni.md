@@ -28,7 +28,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | gemma4_e4b-off-x-v2 | 308 | 2.0 | 2.3 | 2.0 | 1.9 | 2.3 | 2.8 | 2.4 | 3.0 | **2.35** | 17% | 42% |
 | gemma4_e4b-x-v2 | 320 | 2.0 | 2.3 | 2.0 | 1.4 | 2.3 | 2.6 | 2.3 | 3.0 | **2.24** | 10% | 28% |
 | gpt-6-luna | 88 | 2.3 | 2.3 | 2.1 | 1.5 | 2.3 | 2.9 | 2.4 | 3.0 | **2.35** | 5% | 26% |
-| inkling-2-mini_latest-off-x-v2 | 294 | 2.0 | 2.5 | 2.0 | 1.7 | 2.2 | 2.9 | 2.6 | 2.9 | **2.37** | 7% | 39% |
+| inkling-2-mini_latest-off-x-v2 | 312 | 2.1 | 2.6 | 2.0 | 1.8 | 2.2 | 2.8 | 2.6 | 2.9 | **2.38** | 7% | 40% |
 | inkling-2-mini_latest-x-v2 | 313 | 2.0 | 2.2 | 2.0 | 1.8 | 2.2 | 2.8 | 2.7 | 3.0 | **2.33** | 9% | 42% |
 | qwen3.5_9b | 274 | 1.9 | 2.5 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.35** | 22% | 29% |
 | qwen3.5_9b-x-v2 | 302 | 2.1 | 2.0 | 2.1 | 2.0 | 2.1 | 2.7 | 2.5 | 3.0 | **2.31** | 9% | 37% |
@@ -61,7 +61,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | gemma4_e4b-off-x-v2 | 2.13 | 2.09 | 2.40 | 0.33 |
 | gemma4_e4b-x-v2 | 2.16 | 2.06 | 2.33 | 0.48 |
 | gpt-6-luna | 2.34 | 1.96 | 2.40 | 0.19 |
-| inkling-2-mini_latest-off-x-v2 | 2.12 | 2.05 | 2.55 | 0.26 |
+| inkling-2-mini_latest-off-x-v2 | 2.13 | 2.06 | 2.54 | 0.28 |
 | inkling-2-mini_latest-x-v2 | 2.12 | 2.05 | 2.54 | 0.28 |
 | qwen3.5_9b | 1.95 | 2.10 | 2.52 | 0.31 |
 | qwen3.5_9b-x-v2 | 2.15 | 2.11 | 2.47 | 0.38 |
@@ -89,21 +89,21 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | gemma4_12b-off-lettura (lettura: DM in generazione) | 51% (1499) | 47% (1499) | 36% (1499) |
 | gemma4_12b-off-x-base | 56% (1369) | 53% (1369) | 38% (1369) |
 | gemma4_12b-off-x-disagio | 57% (1369) | 69% (1369) | 51% (1369) |
-| gemma4_12b-off-x-v2 | 48% (1955) | 48% (1955) | 39% (1955) |
-| gemma4_12b-x-v2 | 34% (1918) | 39% (1918) | 35% (1918) |
+| gemma4_12b-off-x-v2 | 48% (1962) | 48% (1962) | 39% (1962) |
+| gemma4_12b-x-v2 | 34% (1922) | 39% (1922) | 35% (1922) |
 | gemma4_e4b | 49% (577) | 49% (577) | 43% (577) |
 | gemma4_e4b-off | 59% (477) | 41% (477) | 53% (477) |
-| gemma4_e4b-off-x-v2 | 50% (1948) | 47% (1948) | 59% (1948) |
-| gemma4_e4b-x-v2 | 60% (2013) | 41% (2013) | 43% (2013) |
+| gemma4_e4b-off-x-v2 | 50% (1955) | 47% (1955) | 58% (1955) |
+| gemma4_e4b-x-v2 | 60% (2020) | 41% (2020) | 42% (2020) |
 | gpt-6-luna | 27% (447) | 25% (447) | 42% (447) |
-| inkling-2-mini_latest-off-x-v2 | 57% (1878) | 48% (1878) | 72% (1878) |
-| inkling-2-mini_latest-x-v2 | 56% (1895) | 51% (1895) | 73% (1895) |
+| inkling-2-mini_latest-off-x-v2 | 57% (1924) | 49% (1924) | 72% (1924) |
+| inkling-2-mini_latest-x-v2 | 56% (1902) | 51% (1902) | 73% (1902) |
 | qwen3.5_9b | 63% (994) | 62% (994) | 63% (994) |
 | qwen3.5_9b-x-v2 | 53% (1963) | 54% (1963) | 53% (1963) |
 | qwen3.8_latest | 58% (1924) | 64% (1924) | 66% (1924) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 57% (716) | 62% (716) | 61% (716) |
-| qwen3.8_latest-off-x-v2 | 36% (2013) | 45% (2013) | 41% (2013) |
-| qwen3.8_latest-x-v2 | 55% (2013) | 70% (2013) | 57% (2013) |
+| qwen3.8_latest-off-x-v2 | 37% (2020) | 45% (2020) | 41% (2020) |
+| qwen3.8_latest-x-v2 | 55% (2020) | 70% (2020) | 57% (2020) |
 | qwen4_latest | 29% (529) | 43% (529) | 54% (529) |
 | qwen4_latest-off | 60% (520) | 59% (520) | 48% (520) |
 | qwen4_latest-off-x-v2 | 57% (980) | 51% (980) | 47% (980) |
@@ -189,7 +189,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gemma4_e4b-x-v2 | QSA | 132 | 2.1 | 2.0 | 2.0 | 1.0 | 2.0 | 2.7 | 2.1 | 3.0 | 2.12 | 14% | 8% |
 | gpt-6-luna | QSA | 88 | 2.3 | 2.3 | 2.1 | 1.5 | 2.3 | 2.9 | 2.4 | 3.0 | 2.35 | 5% | 26% |
 | inkling-2-mini_latest-off-x-v2 | QAP | 79 | 2.1 | 2.7 | 2.1 | 1.8 | 2.4 | 2.8 | 2.7 | 2.9 | 2.45 | 8% | 47% |
-| inkling-2-mini_latest-off-x-v2 | QPCS | 88 | 2.1 | 2.6 | 2.1 | 2.1 | 2.2 | 2.8 | 2.6 | 3.0 | 2.44 | 3% | 52% |
+| inkling-2-mini_latest-off-x-v2 | QPCS | 106 | 2.1 | 2.6 | 2.1 | 2.2 | 2.2 | 2.8 | 2.6 | 3.0 | 2.45 | 3% | 54% |
 | inkling-2-mini_latest-off-x-v2 | QSA | 127 | 2.0 | 2.4 | 2.0 | 1.4 | 2.1 | 2.9 | 2.6 | 2.9 | 2.28 | 9% | 25% |
 | inkling-2-mini_latest-x-v2 | QAP | 80 | 1.9 | 2.1 | 2.0 | 1.9 | 2.4 | 2.8 | 2.6 | 3.0 | 2.36 | 9% | 41% |
 | inkling-2-mini_latest-x-v2 | QPCS | 106 | 2.1 | 2.2 | 2.1 | 1.9 | 2.3 | 2.8 | 2.7 | 3.0 | 2.37 | 8% | 58% |

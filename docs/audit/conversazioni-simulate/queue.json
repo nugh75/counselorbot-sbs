@@ -3356,9 +3356,9 @@
       "out": "modelli/inkling-2-mini_latest-off-x-v2",
       "model": "inkling-2-mini:latest",
       "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-08T18:23:08+01:00",
       "note": ""
     },
     {
