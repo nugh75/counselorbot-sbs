@@ -1,6 +1,58 @@
 {
- "generated": "2026-12-08T13:20",
+ "generated": "2026-12-08T13:36",
  "chats": [
+  {
+   "cartella": "gemma4_12b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · con ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-scettico.json",
+   "strumento": "QAP",
+   "studente": "scettico",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 67.6,
+   "bloccanti": 0.1875,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "qap-profilo",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "qap-sintesi",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 21,
+     "step": "qap-strategie",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 31.2,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T13:36:08+01:00"
+  },
   {
    "cartella": "gemma4_12b-off-x-v2",
    "giro": "v2",
