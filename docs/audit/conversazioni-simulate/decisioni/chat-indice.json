@@ -1,6 +1,58 @@
 {
- "generated": "2026-12-08T15:44",
+ "generated": "2026-12-08T15:58",
  "chats": [
+  {
+   "cartella": "qwen3.8_latest-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · con ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 68.6,
+   "bloccanti": 0.1364,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 0,
+     "step": "intro",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 22.5,
+   "ttft_mediana": null,
+   "finito": "2026-12-08T15:54:58+01:00"
+  },
   {
    "cartella": "gemma4_e4b-x-v2",
    "giro": "v2",
