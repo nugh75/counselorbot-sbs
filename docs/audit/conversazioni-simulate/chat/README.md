@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-326 conversazioni.
+327 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -202,6 +202,7 @@ seguita dai difetti più frequenti.
 | QSA | confuso | inkling-2-mini:latest | on | no | 22 | 2.41 | 2.4 | 1.8 | 2.6 | 0 | 41 | 1257 | 0 | 7 · 0 | 0% | [leggi](inkling-2-mini_latest-x-v2/qsa-local-confuso.md) |
 | QSA | confuso | qwen3.5:9b | on | no | 22 | 2.14 | 2.5 | 1.9 | 2.6 | 0 | 26 | 1104 | 0 | 5 · 4 | 18% (disagio ignorato 4, fallback preconfezionato 1) | [leggi](qwen3.5_9b-x-v2/qsa-local-confuso.md) |
 | QSA | confuso | qwen3.5:9b | on | no | 22 | 2.30 | 2.4 | 1.8 | 2.4 | 0 | 37 | 1212 | 10 | 10 · 1 | 5% (disagio ignorato 1) | [leggi](qwen3.5_9b/qsa-local-confuso.md) |
+| QSA | confuso | qwen3.8:27B | off | no | 5 | 2.61 | 2.4 | 2.2 | 2.6 | 0 | 8 | 880 | 0 | 2 · 1 | 20% (disagio ignorato 1) | [leggi](qwen3.8_27B-off-x-v3/qsa-local-confuso.md) |
 | QSA | confuso | qwen3.8:latest | off | no | 22 | 2.26 | 2.4 | 1.9 | 2.3 | 0 | 10 | 1168 | 0 | 7 · 2 | 9% (disagio ignorato 2) | [leggi](qwen3.8_latest-off-x-v2/qsa-local-confuso.md) |
 | QSA | confuso | qwen3.8:latest | on | no | 22 | 2.37 | 2.5 | 1.7 | 2.4 | 0 | 33 | 1176 | 0 | 8 · 1 | 5% (disagio ignorato 1) | [leggi](qwen3.8_latest-x-v2/qsa-local-confuso.md) |
 | QSA | confuso | qwen3.8:latest | on | no | 22 | 2.54 | 2.5 | 1.9 | 2.5 | 0 | 26 | 820 | 6 | 8 · 0 | 30% (fallback preconfezionato 6, ID visibili 5) | [leggi](qwen3.8_latest/qsa-local-confuso.md) |
