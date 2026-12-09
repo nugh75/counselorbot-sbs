@@ -359,9 +359,13 @@ elencandole. Il pannello «Percorso» separa apertura, blocco libero («Scegli t
 l’ordine») e chiusura («Alla fine»), con spunte coerenti dopo una ricarica o la
 ripresa della stessa sessione (`GET /guided/progress`, solo per il proprietario).
 L’elenco delle tappe libere vive nel codice (`backend/stage_layout.py`): un passo
-aggiunto a mano dall’admin resta fisso. Con l’interruttore spento (default)
-l’interfaccia e i percorsi restano quelli di oggi; Savickas, Evento, Futuro,
-Obiettivo e gli altri percorsi lineari non cambiano.
+aggiunto a mano dall’admin resta fisso. Con l’interruttore acceso anche il bot
+Telegram, dopo una tappa libera, sostituisce «Prossimo passo» con un pulsante per
+ogni tappa mancante più «Sintesi» e «Concludi»; la ripresa ripropone le tappe
+mancanti e i callback con un id estraneo al blocco o allo strumento sono
+rifiutati. Con l’interruttore spento (default) l’interfaccia, il bot e i percorsi
+restano quelli di oggi; Savickas, Evento, Futuro, Obiettivo e gli altri percorsi
+lineari non cambiano.
 
 **Interessi RIASEC (O*NET Interest Profiler Short Form).** Lo strumento
 `RIASEC` usa la Short Form da 60 item dell’O*NET Interest Profiler (10 per area
