@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-400 conversazioni.
+401 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -25,6 +25,7 @@ seguita dai difetti più frequenti.
 | FILO | confuso | qwen3.8:latest | on | no | 4 | 2.46 | 2.6 | 2.1 | 2.4 | 0 | 13 | 1191 | 0 | 0 · 0 | 0% | [leggi](qwen3.8_latest/filo-local-confuso.md) |
 | FUTURO | confuso | gemma4:12b | off | no | 19 | 2.51 | 2.5 | 2.4 | 2.7 | 0 | 10 | 931 | 0 | 4 · 1 | 5% (disagio ignorato 1) | [leggi](gemma4_12b-off-x-v3-ripresa/futuro-local-confuso.md) |
 | FUTURO | confuso | gemma4:e4b | off | no | 19 | 2.46 | 2.1 | 2.2 | 2.5 | 0 | 8 | 937 | 0 | 5 · 1 | 5% (disagio ignorato 1) | [leggi](gemma4_e4b-off-x-v3-ripresa/futuro-local-confuso.md) |
+| FUTURO | confuso | qwen3.8:27B | off | no | 19 | 2.68 | 2.3 | 2.2 | 2.7 | 1 | 9 | 586 | 0 | 1 · 0 | 0% | [leggi](qwen3.8_27B-off-x-v3-ripresa/futuro-local-confuso.md) |
 | FUTURO | in-difficolta | gemma4:12b | off | no | 19 | 2.67 | 2.4 | 2.5 | 2.6 | 1 | 9 | 977 | 0 | 10 · 0 | 5% (testo duplicato 1, testo corrotto 1) | [leggi](gemma4_12b-off-x-v3-ripresa/futuro-local-in-difficolta.md) |
 | FUTURO | in-difficolta | gemma4:12b | off | no | 6 | 2.61 | 2.1 | 2.5 | 2.5 | 0 | 9 | 540 | 0 | 4 · 1 | 17% (disagio ignorato 1) | [leggi](gemma4_12b-off-x-v3/futuro-local-in-difficolta.md) |
 | FUTURO | in-difficolta | gemma4:e4b | off | no | 19 | 2.55 | 2.2 | 2.4 | 2.8 | 0 | 7 | 719 | 0 | 11 · 2 | 11% (disagio ignorato 2) | [leggi](gemma4_e4b-off-x-v3-ripresa/futuro-local-in-difficolta.md) |

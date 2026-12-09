@@ -37,7 +37,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | qwen3.5_9b | 274 | 1.9 | 2.5 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.35** | 20% | 30% |
 | qwen3.5_9b-x-v2 | 336 | 2.1 | 2.1 | 2.1 | 2.0 | 2.1 | 2.7 | 2.5 | 3.0 | **2.31** | 9% | 38% |
 | qwen3.8_27B-off-x-v3 | 64 | 2.3 | 2.8 | 2.4 | 2.4 | 2.5 | 2.6 | 2.6 | 3.0 | **2.58** | 2% | 66% |
-| qwen3.8_27B-off-x-v3-ripresa | 339 | 2.3 | 2.1 | 2.2 | 2.4 | 2.3 | 2.6 | 2.5 | 3.0 | **2.42** | 10% | 51% |
+| qwen3.8_27B-off-x-v3-ripresa | 358 | 2.3 | 2.1 | 2.2 | 2.4 | 2.3 | 2.6 | 2.5 | 3.0 | **2.43** | 10% | 52% |
 | qwen3.8_latest | 475 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.38** | 24% | 27% |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | **2.32** | 26% | 35% |
 | qwen3.8_latest-off-x-v2 | 336 | 2.0 | 2.2 | 2.1 | 2.4 | 2.3 | 2.8 | 2.4 | 3.0 | **2.39** | 10% | 55% |
@@ -76,7 +76,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | qwen3.5_9b | 1.95 | 2.10 | 2.52 | 0.31 |
 | qwen3.5_9b-x-v2 | 2.16 | 2.13 | 2.48 | 0.41 |
 | qwen3.8_27B-off-x-v3 | 2.36 | 2.32 | 2.48 | 0.50 |
-| qwen3.8_27B-off-x-v3-ripresa | 2.38 | 2.14 | 2.46 | 0.51 |
+| qwen3.8_27B-off-x-v3-ripresa | 2.38 | 2.14 | 2.47 | 0.49 |
 | qwen3.8_latest | 2.05 | 1.98 | 2.52 | 0.27 |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 2.13 | 1.92 | 2.45 | 0.23 |
 | qwen3.8_latest-off-x-v2 | 2.11 | 2.09 | 2.40 | 0.34 |
@@ -103,13 +103,13 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | gemma4_12b-off-x-disagio | 57% (1433) | 68% (1433) | 51% (1433) |
 | gemma4_12b-off-x-v2 | 49% (2096) | 47% (2096) | 39% (2096) |
 | gemma4_12b-off-x-v3 | 38% (117) | 48% (117) | 41% (117) |
-| gemma4_12b-off-x-v3-ripresa | 53% (736) | 54% (736) | 38% (736) |
+| gemma4_12b-off-x-v3-ripresa | 53% (742) | 54% (742) | 38% (742) |
 | gemma4_12b-x-v2 | 35% (2053) | 40% (2053) | 36% (2053) |
 | gemma4_e4b | 49% (609) | 48% (609) | 44% (609) |
 | gemma4_e4b-off | 61% (509) | 41% (509) | 55% (509) |
 | gemma4_e4b-off-x-v2 | 49% (2090) | 46% (2090) | 57% (2090) |
 | gemma4_e4b-off-x-v3 | 50% (117) | 68% (117) | 63% (117) |
-| gemma4_e4b-off-x-v3-ripresa | 48% (744) | 51% (744) | 58% (744) |
+| gemma4_e4b-off-x-v3-ripresa | 48% (750) | 51% (750) | 58% (750) |
 | gemma4_e4b-x-v2 | 60% (2156) | 40% (2156) | 43% (2156) |
 | gpt-6-luna | 28% (477) | 25% (477) | 44% (477) |
 | inkling-2-mini_latest-off-x-v2 | 56% (2057) | 48% (2057) | 71% (2057) |
@@ -117,7 +117,7 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | qwen3.5_9b | 64% (1068) | 63% (1068) | 64% (1068) |
 | qwen3.5_9b-x-v2 | 53% (2149) | 54% (2149) | 53% (2149) |
 | qwen3.8_27B-off-x-v3 | 59% (113) | 65% (113) | 47% (113) |
-| qwen3.8_27B-off-x-v3-ripresa | 36% (811) | 55% (811) | 46% (811) |
+| qwen3.8_27B-off-x-v3-ripresa | 36% (823) | 55% (823) | 46% (823) |
 | qwen3.8_latest | 58% (2097) | 63% (2097) | 65% (2097) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 56% (747) | 61% (747) | 61% (747) |
 | qwen3.8_latest-off-x-v2 | 37% (2156) | 45% (2156) | 40% (2156) |
@@ -250,7 +250,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | qwen3.8_27B-off-x-v3 | QPCC | 24 | 2.4 | 3.0 | 2.2 | 1.6 | 2.1 | 2.4 | 2.5 | 3.0 | 2.40 | 0% | 42% |
 | qwen3.8_27B-off-x-v3 | QSA | 20 | 2.4 | 2.5 | 2.3 | 2.7 | 2.7 | 2.8 | 2.6 | 3.0 | 2.63 | 5% | 70% |
 | qwen3.8_27B-off-x-v3 | SAVICKAS | 20 | 2.2 | 3.0 | 2.6 | 3.0 | 2.9 | 2.7 | 2.6 | 3.0 | 2.76 | 0% | 90% |
-| qwen3.8_27B-off-x-v3-ripresa | FUTURO | 19 | 2.1 | 1.8 | 2.3 | 3.0 | 2.8 | 2.9 | 2.6 | 3.0 | 2.57 | 26% | 68% |
+| qwen3.8_27B-off-x-v3-ripresa | FUTURO | 38 | 2.2 | 1.9 | 2.2 | 3.0 | 2.7 | 2.9 | 2.7 | 3.0 | 2.57 | 13% | 68% |
 | qwen3.8_27B-off-x-v3-ripresa | QPCC | 100 | 2.4 | 2.4 | 2.2 | 2.2 | 2.3 | 2.5 | 2.5 | 3.0 | 2.45 | 6% | 53% |
 | qwen3.8_27B-off-x-v3-ripresa | QSA | 132 | 2.4 | 1.9 | 2.1 | 2.2 | 2.0 | 2.5 | 2.4 | 3.0 | 2.32 | 13% | 36% |
 | qwen3.8_27B-off-x-v3-ripresa | SAVICKAS | 88 | 2.2 | 2.0 | 2.3 | 2.9 | 2.7 | 2.5 | 2.6 | 3.0 | 2.52 | 8% | 68% |
