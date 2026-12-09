@@ -94,7 +94,7 @@ from ..guided_text_i18n import (
     resolve_text,
 )
 from ..i18n_fields import localized
-from ..journey_context import JourneyContextError
+from ..journey_context import SYNTHESIS_STEPS, JourneyContextError
 from ..idea_map import (
     IDEA_INSTRUMENT,
     IdeaMapError,
@@ -740,6 +740,22 @@ def _guided_hold_intent(request: ChatRequest) -> Literal["pause", "summary"] | N
     return control_markers.guided_hold_intent(message, request.language or "it")
 
 
+def _stage_coverage_details(db: Session, *, session_id: str, questionnaire_type: str,
+                            username: str | None, configs: dict | None,
+                            phase: str | None) -> dict | None:
+    """Tappe svolte/mancanti nell'evento di log della sintesi (F6).
+
+    Solo con `stage_coverage` accesa, in un percorso libero e sul turno di
+    sintesi: niente query extra sugli altri turni.
+    """
+    if (phase or "") not in SYNTHESIS_STEPS or not stage_layout.is_free_order(questionnaire_type):
+        return None
+    if not experimental_directives.is_enabled(configs, "stage_coverage"):
+        return None
+    progress = stage_layout.stage_progress(db, session_id, questionnaire_type, username or "")
+    return {"covered": progress.covered, "missing": progress.missing}
+
+
 def _preparation_failure(exc: AIError, request: ChatRequest, session_id: str) -> HTTPException:
     stage = "synthesis_context" if isinstance(exc, JourneyContextError) else "preparation"
     logger.warning("Chat failure: stage=%s phase=%s session=%s", stage, request.phase, session_id)
@@ -994,6 +1010,13 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
         "reasoning_present": bool(getattr(ai_service, "last_thinking", None)),
         "completion": getattr(ai_service, "last_completion", None),
     }, "user_input", "effective_user_input", "bot_response")
+    stage_coverage = _stage_coverage_details(
+        db, session_id=session_id, questionnaire_type=questionnaire_type,
+        username=identity.get("username") if identity else None,
+        configs=ai_service.config, phase=request.phase,
+    )
+    if stage_coverage is not None:
+        _details["stage_coverage"] = stage_coverage
     if full_prompt_logging_enabled(db):
         _details["envelope"] = pii.redact_envelope(
             build_log_envelope(system_prompt_final, full_message, history)
@@ -1236,6 +1259,13 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                 "usage": usage,
                 "cost_usd": cost_usd,
             }, "user_input", "effective_user_input", "bot_response")
+            stage_coverage = _stage_coverage_details(
+                log_db, session_id=session_id, questionnaire_type=questionnaire_type,
+                username=identity.get("username") if identity else None,
+                configs=ai_service.config, phase=request.phase,
+            )
+            if stage_coverage is not None:
+                _details["stage_coverage"] = stage_coverage
             if full_prompt_logging_enabled(log_db):
                 _details["envelope"] = pii.redact_envelope(
                     build_log_envelope(system_prompt_final, full_message, history)

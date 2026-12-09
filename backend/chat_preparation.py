@@ -15,6 +15,7 @@ from . import (
     models,
     recommendation_blocks,
     session_ledger,
+    stage_layout,
     thread_guard,
 )
 from . import recommendation_service as _recommendation_service
@@ -185,6 +186,34 @@ def is_hypothesis_allowed(*, questionnaire_type: str, phase: str | None, is_synt
         phase_str = (phase or "").lower()
         return phase_str in {"rilettura", "prossima"} or phase_str.endswith("-rilettura") or phase_str.endswith("-prossima")
     return False
+
+
+def stage_coverage_directive(db, session_id, questionnaire_type, username, language: str) -> str:
+    """Blocco [STAGE COVERAGE] per la sintesi di un percorso libero (F6, #1164).
+
+    Elenca le tappe coperte e mancanti per etichetta (senza id) e vieta di
+    attribuire contenuti, punteggi o intuizioni a una tappa non svolta. Fuori
+    dai percorsi liberi restituisce stringa vuota: la sintesi resta identica.
+    """
+    if not stage_layout.is_free_order(questionnaire_type):
+        return ""
+    progress = stage_layout.stage_progress(db, session_id, questionnaire_type, username)
+    covered = stage_layout.stage_labels(db, progress.covered, language)
+    missing = stage_layout.stage_labels(db, progress.missing, language)
+    lines = [
+        "[STAGE COVERAGE]",
+        f"Free-order path chosen by the student. Covered stages: {', '.join(covered) or 'none'}.",
+    ]
+    if missing:
+        lines.append(f"Not covered stages: {', '.join(missing)}.")
+        lines.append(
+            "Synthesise only what actually emerged in the covered stages. In one sentence, name the "
+            "not covered stages as still open, without reading or analysing their scores or content. "
+            "Do not attribute any content, score or insight to a stage that was not covered."
+        )
+    else:
+        lines.append("All stages are covered; synthesise from all of them.")
+    return "\n".join(lines)
 
 
 @dataclass
@@ -637,6 +666,15 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
         components["journey_coverage"] = coverage
         if evidence and "[JOURNEY EVIDENCE]" not in system_prompt_final:
             system_prompt_final += "\n\n[JOURNEY EVIDENCE]\nChronological evidence; later student corrections supersede earlier statements.\n" + evidence
+        # Tappe a scelta (F6): la sintesi sa quali tappe sono state svolte e
+        # quali no. Spenta la chiave, o fuori dai percorsi liberi, niente blocco.
+        if experimental_directives.is_enabled(configs, "stage_coverage"):
+            coverage_block = stage_coverage_directive(
+                db, session_id, questionnaire_type, (identity or {}).get("username") or "",
+                request.language or "it",
+            )
+            if coverage_block and "[STAGE COVERAGE]" not in system_prompt_final:
+                system_prompt_final += "\n\n" + coverage_block
         # Il taccuino e il Portfolio sono gia' nell'envelope, ma finora servivano
         # solo a colorire il tono: la sintesi chiudeva sul metodo di studio e
         # lasciava fuori il perche'. QSA, QSAr e QPCC non arrivano mai alla

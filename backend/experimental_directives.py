@@ -27,7 +27,7 @@ DIRECTIVES: dict[str, str] = {
 }
 
 # Chiavi che accendono solo codice (nessun testo nel prompt): vuote = nessun effetto.
-SWITCHES: tuple[str, ...] = ("hold_no_question", "stage_choice")
+SWITCHES: tuple[str, ...] = ("hold_no_question", "stage_choice", "stage_coverage")
 
 
 def enabled(configs: dict | None) -> list[str]:

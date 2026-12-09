@@ -80,6 +80,22 @@ def stage_kind(step) -> str:
     return "linear"
 
 
+def stage_labels(db: Session | None, step_ids: list[str], language: str | None) -> list[str]:
+    """Etichette nella lingua della risposta per gli id dati, nello stesso ordine.
+
+    Gli id sono unici tra gli strumenti (chiave primaria), quindi non serve
+    filtrare per questionnaire_type e non si perde il casing di QSAr.
+    """
+    if not db or not step_ids:
+        return []
+    from .guided_step_label_i18n import resolve_step_label
+
+    rows = db.query(models.GuidedStep).filter(models.GuidedStep.id.in_(list(step_ids))).all()
+    by_id = {row.id: row for row in rows}
+    return [resolve_step_label(by_id[step_id], language or "it")
+            for step_id in step_ids if step_id in by_id]
+
+
 @dataclass(frozen=True)
 class StageProgress:
     covered: list[str]
