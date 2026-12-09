@@ -1,7 +1,7 @@
 # Handoff — fix synthesis context 502 (#1179)
 
 ## Stato
-Completo: fix implementato e testato. PR non in bozza da aprire.
+Completo: fix implementato e testato. PR #1180 aperta e non in bozza.
 
 ## Fatto
 - Riprodotto il bug: con tutti i modelli della catena in `output_limit`,
