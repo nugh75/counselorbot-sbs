@@ -215,15 +215,21 @@ FREE_STAGES = {
     "QSA": ("sl-elaboration", "sl-selfcontrol", "sl-motivation", "sl-emotions", "sl-attribution", "sl-social"),
     "QSAr": ("qsar-processing", "qsar-selfcontrol", "qsar-motivation", "qsar-emotions", "qsar-attributions"),
 }
-_ELAB, _MOTIV, _EMO, _ATTR = r"elaborazion|organizzazion|elaboration|organi[sz]ation", r"motivazion|motivation", r"gestione emotiv|emozion|emotion", r"attribu"
-STAGE_WORDS = {  # names of each free stage (guided_steps labels, it + en)
-    "sl-elaboration": _ELAB, "sl-selfcontrol": r"autocontroll|self-control", "sl-motivation": _MOTIV,
-    "sl-emotions": _EMO, "sl-attribution": _ATTR, "sl-social": r"dimensione social|socialit|social dimension",
-    "qsar-processing": _ELAB, "qsar-selfcontrol": r"autoregolazion|self-regulation", "qsar-motivation": _MOTIV + r"|competenz|competence",
+# names of each free stage (guided_steps labels, it + en) and the paraphrases seen in the v3 closings
+_ELAB = r"elaborazion|organizzazion|elaboration|organi[sz]ation|come organizzi|how you organi[sz]e"
+_MOTIV = r"motivazion|motivation|voglia di studiare|why you study"
+_EMO = r"gestione emotiv|emozion|emotion|ansia|anxiety"
+_ATTR = r"attribu|successi e [^.?!]{0,20}(?:ostacoli|insuccessi|fallimenti)|successes and (?:failures|setbacks)"
+_FOCUS = r"concentrazion|distrazion|attenzion|focus|distract|attention"
+STAGE_WORDS = {
+    "sl-elaboration": _ELAB, "sl-selfcontrol": r"autocontroll|self-control|" + _FOCUS, "sl-motivation": _MOTIV,
+    "sl-emotions": _EMO, "sl-attribution": _ATTR,
+    "sl-social": r"dimensione social|socialit|social dimension|con gli altri|compagni|with others|classmates|peers",
+    "qsar-processing": _ELAB, "qsar-selfcontrol": r"autoregolazion|self-regulation|" + _FOCUS,
+    "qsar-motivation": _MOTIV + r"|competenz|competence",
     "qsar-emotions": _EMO, "qsar-attributions": _ATTR,
 }
-STAGE_FORWARD = (r"\b(?:passiamo|passare|prossim\w*|ora (?:vediamo|parliamo|esploriamo|guardiamo)|poi (?:vediamo|parliamo)"
-                 r"|next|move on|let's (?:look|talk|explore)|now we)\b")
+STAGE_FORWARD = r"\b(?:passiamo|passare|spostar\w*|prossim\w*|ora|adesso|poi|next|move on|moving on|let's|now|ready to)\b"
 STAGE_NOT_DONE = (r"\b(?:non (?:abbiamo|hai|ancora)|ancora da|restan\w*|rimast\w*|mancan\w*|un'altra volta|prossima volta"
                   r"|not (?:yet|covered)|haven't|didn't|still to|remaining|left to|another time)\b")
 
