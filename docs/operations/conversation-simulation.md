@@ -175,6 +175,13 @@ casi con almeno un livello di differenza; la taratura vale per la valutazione, n
 
 Scrive le etichette per turno in `docs/audit/conversazioni-simulate/decisioni/<modello>/` (cache: rietichetta solo i turni nuovi) e il riepilogo in `docs/audit/conversazioni-simulate/decisioni.md`. Prende lo stesso lock dei run programmati e scarica il modello alla fine. Le etichette sono dati per la valutazione in chat e per scegliere gli esempi di fine-tuning (#1134), non un verdetto.
 
+Il valutatore ricostruisce passo e indice dalla trascrizione anche quando
+riusa un giudizio in cache. Il controllo dei punteggi segnala solo un numero
+attribuito esplicitamente a un fattore. Per i finali usa l'esito dello
+stream quando disponibile e distingue i residui di formato da un finale
+interrotto. Il simulatore annota la fase dell'errore HTTP 502 se il backend
+la fornisce. Un 502 senza fase conserva l'origine indeterminata.
+
     ollama pull d1; ollama pull tev1:4b-q4_K_M   # una volta
     python3 scripts/label_decisions.py           # solo i turni nuovi; la prima lettura di tutti gli studenti è più lunga
     python3 scripts/render_conversations.py      # lettore delle chat
