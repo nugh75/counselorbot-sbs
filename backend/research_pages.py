@@ -16,7 +16,7 @@ from fastapi import Depends, HTTPException, Request, status
 from . import auth
 
 # Sezioni del menu «Ricerca», nell'ordine in cui il frontend le mostra.
-RESEARCH_SECTIONS = ("evaluations",)
+RESEARCH_SECTIONS = ("home", "leaderboard", "experiments", "chats", "evaluations", "docs")
 
 _TRUE = {"1", "true", "yes", "on"}
 _REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -25,6 +25,11 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 def research_pages_enabled() -> bool:
     """Letto a ogni richiesta: cambia con il riavvio, senza ricostruire."""
     return os.environ.get("RESEARCH_PAGES", "").strip().lower() in _TRUE
+
+
+def research_only_enabled() -> bool:
+    """`RESEARCH_ONLY=true` (istanza di test): l'interfaccia mostra solo la ricerca."""
+    return os.environ.get("RESEARCH_ONLY", "").strip().lower() in _TRUE
 
 
 def research_docs_dir() -> Path:

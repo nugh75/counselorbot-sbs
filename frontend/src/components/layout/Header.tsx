@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Bot, ClipboardCheck, GraduationCap, House, Route, Settings, User, type LucideIcon } from 'lucide-react';
+import { BookOpen, Bot, ClipboardCheck, FileText, GitCompare, GraduationCap, House, LayoutDashboard, MessageSquare, Route, Settings, Trophy, User, type LucideIcon } from 'lucide-react';
 import { HeaderAccount, SignInLink } from './HeaderAccount';
 import { HeaderAreas } from './HeaderAreas';
 import { HeaderAISource } from './HeaderAISource';
@@ -30,7 +30,12 @@ const LINK_ICONS: Record<HeaderLinkKey, LucideIcon> = {
     profile: User,
     'teacher-panel': GraduationCap,
     admin: Settings,
+    'research-home': LayoutDashboard,
+    'research-leaderboard': Trophy,
+    'research-experiments': GitCompare,
+    'research-chats': MessageSquare,
     'research-evaluations': ClipboardCheck,
+    'research-docs': FileText,
 };
 
 const SEPARATOR = 'mx-1 h-5 w-px shrink-0 bg-line';
@@ -108,11 +113,15 @@ export function Header() {
                     <div className="ml-auto flex min-w-0 items-center gap-1">
                         {/* Contesto della conversazione: strumento e counselor scelti,
                             Riprendi. Selezioni salvate, non la prova di una chat aperta. */}
-                        <div role="group" aria-label={t('header.conversation')} className="header-group hidden shrink-0 items-center gap-1 lg:flex">
-                            <HeaderInstrument />
-                            {nav.authenticated && <HeaderCounselor />}
-                            {nav.authenticated && <HeaderAISource />}
-                        </div>
+                        {/* Istanza solo ricerca: niente chat, quindi niente strumento,
+                            counselor e fonte AI. */}
+                        {!research?.only && (
+                            <div role="group" aria-label={t('header.conversation')} className="header-group hidden shrink-0 items-center gap-1 lg:flex">
+                                <HeaderInstrument />
+                                {nav.authenticated && <HeaderCounselor />}
+                                {nav.authenticated && <HeaderAISource />}
+                            </div>
+                        )}
 
                         {!nav.loading && (
                             <>

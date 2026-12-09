@@ -263,6 +263,11 @@
   --danger-line: var(--color-red-200);
   --danger-ink: var(--color-red-800);
   --backdrop: rgb(15 23 42 / 0.5);
+  /* Scala a semaforo per i valori (docs/design.md §2.9): rosso peggio, giallo a metà,
+     verde meglio. Usata solo tramite src/lib/value-scale.ts, mai tinte al call-site. */
+  --scale-bad: #ef4444;
+  --scale-mid: #eab308;
+  --scale-good: #22c55e;
   --chart-1: var(--color-indigo-600);
   --chart-2: #3b7f83;
   --chart-3: var(--color-slate-500);
@@ -740,6 +745,9 @@ h1.text-3xl {
   --danger-line: #b91c1c;
   --danger-ink: #fca5a5;
   --backdrop: rgb(0 0 0 / 0.7);
+  --scale-bad: #dc2626;
+  --scale-mid: #ca8a04;
+  --scale-good: #16a34a;
 
   /* Zone di misura: banda un filo piu' densa sul fondo scuro, testo schiarito. */
   --zone-growth-band: rgb(239 68 68 / 0.22);

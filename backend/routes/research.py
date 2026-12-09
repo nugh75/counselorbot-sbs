@@ -1,4 +1,4 @@
-"""Pagine di ricerca per docenti, ricercatori e admin (#1140).
+"""Pagine di ricerca per docenti, ricercatori e admin (#1140, #1141).
 
 Tutto il router passa da `require_research_pages`: con `RESEARCH_PAGES`
 spento o un ruolo non ammesso ogni rotta risponde 404. Ognuno legge e scrive
@@ -10,16 +10,21 @@ from fastapi import APIRouter, Body, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from .. import research_evaluations as evaluations
+from .. import research_library as library
+from .. import research_user_evaluations as user_evaluations
 from ..database import get_db
-from ..research_pages import RESEARCH_SECTIONS, require_research_pages
+from ..research_pages import RESEARCH_SECTIONS, require_research_pages, research_only_enabled
 
 router = APIRouter(prefix="/research", tags=["research"], dependencies=[Depends(require_research_pages)])
 
 
 @router.get("")
 def research_sections():
-    """Sezioni del menu «Ricerca» visibili a chi chiama (404 se nessuna)."""
-    return {"sections": list(RESEARCH_SECTIONS)}
+    """Sezioni del menu «Ricerca» visibili a chi chiama (404 se nessuna).
+
+    `only`: l'istanza serve solo la ricerca, il frontend porta ogni altra
+    pagina a /ricerca e il menu mostra solo queste sezioni."""
+    return {"sections": list(RESEARCH_SECTIONS), "only": research_only_enabled()}
 
 
 @router.get("/evaluations")
@@ -57,3 +62,61 @@ def save_evaluation_answer(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     row = evaluations.save_answer(db, task_id, case_id, identity["username"], cleaned)
     return {"case_id": row.case_id, "payload": row.payload, "updated_at": row.updated_at.isoformat()}
+
+
+@router.get("/evaluations/{task_id}/calibration")
+def get_evaluation_calibration(task_id: str, identity: dict = Depends(require_research_pages), db: Session = Depends(get_db)):
+    """Accordo anonimo umani <-> giudice, sbloccato solo dopo aver completato la prova."""
+    task = _task_or_404(task_id)
+    if task.get("source") == "user":
+        raise HTTPException(status_code=404, detail="Taratura non prevista")
+    return evaluations.calibration_summary(db, task, identity["username"])
+
+
+@router.get("/user-chat-scores")
+def get_user_chat_scores(db: Session = Depends(get_db)):
+    """Giudizi umani aggregati sui soli estratti di chat utenti pubblicati."""
+    if user_evaluations.private_dir() is None:
+        raise HTTPException(status_code=404, detail="Not Found")
+    tasks = [task for task in evaluations.load_tasks() if task.get("source") == "user"]
+    return user_evaluations.scores(db, tasks)
+
+
+@router.get("/leaderboard")
+def get_leaderboard():
+    """Classifica dei modelli (#1141); `available: false` se il file manca."""
+    return library.leaderboard()
+
+
+@router.get("/experiments")
+def get_experiments():
+    """Prima e dopo di ogni modifica al counselor; `available: false` se il file manca."""
+    return library.experiments()
+
+
+@router.get("/chats")
+def get_chats():
+    """Indice filtrabile delle chat simulate."""
+    return library.chats_index()
+
+
+@router.get("/chats/detail")
+def get_chat_detail(folder: str, file: str):
+    """Dettaglio di una chat simulata con etichette e log per turno."""
+    try:
+        return library.chat_detail(folder, file)
+    except library.DocumentNotFound as exc:
+        raise HTTPException(status_code=404, detail="Chat non trovata") from exc
+
+
+@router.get("/docs")
+def list_documents():
+    return library.documents_index()
+
+
+@router.get("/docs/file")
+def get_document(path: str):
+    try:
+        return library.read_document(path)
+    except library.DocumentNotFound as exc:
+        raise HTTPException(status_code=404, detail="Documento non trovato") from exc

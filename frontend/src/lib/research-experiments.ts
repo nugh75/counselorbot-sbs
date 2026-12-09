@@ -1,0 +1,285 @@
+// Pagina «Modifiche» (Ricerca): forma di GET /research/experiments e regole pure
+// della pagina, testate senza browser. I dati arrivano da `esperimenti/modifiche.json`
+// (scripts/experiment_rows.py delle chat simulate): per ogni modifica al counselor
+// le coppie di varianti prima/dopo, misurate con lo stesso metro della Classifica.
+
+export type CriterionType = 'bloccanti_max' | 'bloccanti_non_peggio' | 'confronto_min' | 'tempo_max' | 'difetto_ridotto';
+
+export interface Criterion {
+    tipo: CriterionType;
+    valore?: number;
+    difetto?: string;
+    superato: boolean | null;
+    valore_misurato: string;
+}
+
+export interface Side {
+    turni: number;
+    assoluto?: number | null;
+    assoluto_min?: number | null;
+    assoluto_max?: number | null;
+    bloccanti: number | null;
+    // Intervallo di Wilson al 95% sulla quota di bloccanti.
+    bloccanti_min?: number | null;
+    bloccanti_max?: number | null;
+    rotte_grave?: number | null;
+    rotte_media?: number | null;
+    rotte_lieve?: number | null;
+    difetti: Record<string, number>;
+    secondi: number | null;
+}
+
+export interface RoundHistoryStep {
+    id: string;
+    titolo: string;
+    data: string;
+    chat_comuni: number;
+    varianti_comuni: number;
+    assoluto: number | null;
+    assoluto_min: number | null;
+    assoluto_max: number | null;
+    bloccanti: number | null;
+    rotte_grave: number | null;
+    modifiche_promosse: { id: string; titolo: string; pr: number | null; data: string }[];
+    dettagli_varianti?: { variante: string; chat_comuni: number; v1: number | null; v2: number | null }[];
+}
+
+export interface RunnerBlock {
+    id: string;
+    model: string | null;
+    reasoning: string;
+    out: string;
+    args: string[];
+    updated: string;
+}
+
+export interface DiscardedVariant {
+    cartella: string;
+    modello: string;
+    ragionamento: string;
+    motivo: string;
+    blocchi: number;
+}
+
+export type Dimension = 'listen' | 'clarity' | 'autonomy';
+
+// Verdetto in una parola (scripts/experiment_rows.py): quello che la pagina mostra per primo.
+export type ChangeState = 'funziona' | 'parziale' | 'non_funziona' | 'in_misura' | 'fermata';
+
+// Blocchi di una variante nella coda delle chat simulate.
+export interface Progress {
+    fatti: number;
+    in_coda: number;
+    fermati: number;
+    // Non vuoto quando la coda non porterà altri dati (variante scartata o saltata).
+    motivo: string;
+    fine_stimata: string | null;
+}
+
+// Correzione di un bug: metrica diretta sul testo, prima e dopo che il backend corretto è entrato in funzione.
+export interface FixMetric {
+    nome: string;
+    difetto: string;
+    strumenti?: string[];
+    attivo_dal: string | null;
+    obiettivo: number;
+    prima: number | null;
+    dopo: number | null;
+    risposte_prima: number;
+    risposte_dopo: number;
+    verdetto: ChangeState;
+}
+
+// Decisione presa sul verdetto: le promosse formano la «base attuale» contro cui si misura il resto.
+export interface ChangeDecision {
+    stato: 'promossa' | 'archiviata' | 'in_prova';
+    data: string | null;
+    produzione: string | null;
+    motivo?: string;
+    riprova?: string;
+}
+
+export interface ChangePair {
+    etichetta: string;
+    prima: string;
+    dopo: string;
+    chat: number;
+    pochi_dati: boolean;
+    strumenti: string[];
+    valori_prima: Side;
+    valori_dopo: Side;
+    confronto: Record<Dimension, { vinti: number | null; min?: number | null; max?: number | null; n: number }>;
+    criteri: Criterion[];
+    superata: boolean | null;
+    verdetto?: ChangeState;
+    avanzamento?: { prima: Progress; dopo: Progress };
+}
+
+// Scheda in parole semplici della modifica (esperimento.json → `scheda`): si scrive prima
+// della prova e resta con i dati, così chi riapre la pagina dopo giorni sa cosa è stato fatto.
+export interface ExampleReply { studente?: string; risposta: string }
+
+export interface ChangeCard {
+    problema_breve?: string;
+    problema?: string;
+    passi?: string[];
+    invariato?: string;
+    dove?: string;
+    attese?: { meglio?: string[]; rischi?: string[] };
+    prima?: string;
+    dopo?: string;
+    esempio?: {
+        situazione?: string;
+        studente?: string;
+        passaggi?: string[];
+        prima?: ExampleReply;
+        dopo?: ExampleReply;
+        nota?: string;
+    };
+    decisione?: { stato?: string; testo?: string };
+}
+
+export interface Change {
+    id: string;
+    data: string;
+    titolo: string;
+    cosa_cambia: string;
+    pr: number | null;
+    stato?: string;
+    regola_fissata: 'prima' | 'dopo';
+    regola_fonte?: string;
+    cartella?: string;
+    scheda?: ChangeCard;
+    avvisi?: string[];
+    coppie: ChangePair[];
+    tipo?: 'prova' | 'correzione';
+    metriche?: FixMetric[];
+    esito?: ChangeDecision;
+    verdetto?: ChangeState;
+}
+
+export interface Experiments {
+    available: boolean;
+    changes: Change[];
+    judge?: string | null;
+    version?: string | null;
+    updated?: string | null;
+    minutes_per_block?: number | null;
+    queued_blocks?: number | null;
+    running_block?: RunnerBlock | null;
+    last_block?: RunnerBlock | null;
+    discarded?: DiscardedVariant[];
+    storia_giri?: RoundHistoryStep[];
+    meta: { label: string; value: string; type?: string }[];
+}
+
+// Verdetto di una coppia: dal file se c'è, altrimenti ricavato come fa experiment_rows.py.
+export function pairState(pair: ChangePair): ChangeState {
+    if (pair.verdetto) return pair.verdetto;
+    if (pair.superata !== null && !pair.pochi_dati) return pair.superata ? 'funziona' : 'non_funziona';
+    const stopped = pair.avanzamento && (pair.avanzamento.prima.motivo || pair.avanzamento.dopo.motivo);
+    return stopped ? 'fermata' : 'in_misura';
+}
+
+export function changeState(change: Change): ChangeState {
+    if (change.verdetto) return change.verdetto;
+    const states = change.tipo === 'correzione' ? (change.metriche ?? []).map((m) => m.verdetto) : change.coppie.map(pairState);
+    if (states.includes('non_funziona')) return 'non_funziona';
+    if (states.length && states.every((s) => s === 'funziona')) return 'funziona';
+    if (states.length && states.every((s) => s === 'fermata')) return 'fermata';
+    if (states.length && states.every((s) => s === 'funziona' || s === 'fermata')) return 'parziale';
+    return 'in_misura';
+}
+
+// Quota di blocchi già fatti di una variante (0–1); null se la variante non è in coda.
+export function progressShare(progress: Progress | undefined): number | null {
+    if (!progress) return null;
+    const planned = progress.fatti + progress.in_coda;
+    return planned > 0 ? progress.fatti / planned : null;
+}
+
+// Base attuale: le modifiche promosse e quelle archiviate, le più recenti prima; le altre sono in prova.
+export function baseline(changes: Change[]): { promoted: Change[]; archived: Change[]; trial: Change[] } {
+    const by = (stato: ChangeDecision['stato']) => changes.filter((c) => (c.esito?.stato ?? 'in_prova') === stato);
+    return { promoted: by('promossa'), archived: by('archiviata'), trial: by('in_prova') };
+}
+
+export type Verdict = 'passed' | 'failed' | 'few' | 'unknown';
+
+export function pairVerdict(pair: ChangePair): Verdict {
+    if (pair.pochi_dati) return 'few';
+    if (pair.superata === null) return 'unknown';
+    return pair.superata ? 'passed' : 'failed';
+}
+
+// Riassunto di una modifica: quante coppie superano la regola, su quante con dati sufficienti.
+export function changeSummary(change: Change): { passed: number; measured: number; total: number } {
+    const verdicts = change.coppie.map(pairVerdict);
+    return {
+        passed: verdicts.filter((v) => v === 'passed').length,
+        measured: verdicts.filter((v) => v === 'passed' || v === 'failed').length,
+        total: verdicts.length,
+    };
+}
+
+// Difetti mostrati come segmenti: i più frequenti (prima e dopo insieme), il resto in «altri».
+export function topDefects(pairs: ChangePair[], limit = 5): string[] {
+    const totals = new Map<string, number>();
+    for (const pair of pairs) {
+        for (const side of [pair.valori_prima, pair.valori_dopo]) {
+            for (const [name, share] of Object.entries(side.difetti)) totals.set(name, (totals.get(name) ?? 0) + share);
+        }
+    }
+    return [...totals.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit).map(([name]) => name);
+}
+
+export function prUrl(pr: number): string {
+    return `https://github.com/nugh75/counselorbot-sbs/pull/${pr}`;
+}
+
+export type Trend = 'down' | 'up' | 'same';
+export type Quality = 'better' | 'worse' | 'even' | 'mixed' | 'unknown';
+
+export interface PairOutcome {
+    blocked: { before: number | null; after: number | null; trend: Trend };
+    quality: Quality;
+    shares: (number | null)[];
+    speed: number | null;
+    defect: { name: string; before: number; after: number } | null;
+}
+
+const DIMS: Dimension[] = ['listen', 'clarity', 'autonomy'];
+
+// «Com'è andata», ricavato dai numeri e mai scritto a mano: un cambiamento conta solo
+// quando gli intervalli al 95% non si toccano (bloccanti) o escludono il 50% (confronto diretto).
+export function pairOutcome(pair: ChangePair, criteria: Criterion[] = pair.criteri): PairOutcome {
+    const b = pair.valori_prima;
+    const a = pair.valori_dopo;
+    let trend: Trend = 'same';
+    if (typeof b.bloccanti_min === 'number' && typeof b.bloccanti_max === 'number'
+        && typeof a.bloccanti_min === 'number' && typeof a.bloccanti_max === 'number') {
+        if (a.bloccanti_max < b.bloccanti_min) trend = 'down';
+        else if (a.bloccanti_min > b.bloccanti_max) trend = 'up';
+    }
+    const calls = DIMS.map((d) => {
+        const cell = pair.confronto[d];
+        if (!cell || cell.vinti === null) return null;
+        if (typeof cell.min === 'number' && cell.min > 0.5) return 'better';
+        if (typeof cell.max === 'number' && cell.max < 0.5) return 'worse';
+        return 'even';
+    });
+    let quality: Quality = 'unknown';
+    if (calls.every((c) => c !== null)) {
+        const better = calls.includes('better');
+        const worse = calls.includes('worse');
+        quality = better && worse ? 'mixed' : better ? 'better' : worse ? 'worse' : 'even';
+    }
+    const named = criteria.find((c) => c.tipo === 'difetto_ridotto')?.difetto;
+    return {
+        blocked: { before: b.bloccanti, after: a.bloccanti, trend },
+        quality,
+        shares: DIMS.map((d) => pair.confronto[d]?.vinti ?? null),
+        speed: b.secondi && a.secondi ? a.secondi / b.secondi : null,
+        defect: named ? { name: named, before: b.difetti[named] ?? 0, after: a.difetti[named] ?? 0 } : null,
+    };
+}

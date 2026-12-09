@@ -3292,18 +3292,82 @@ prova: quali domande suggerite togliere dalla barra laterale e quale mettere in 
 L’elenco mostra le prove con l’avanzamento personale («3 segnati su 10») e il pulsante
 Apri o Riprendi, che riparte dal primo caso non segnato.
 
-Si lavora un caso alla volta. A sinistra i dati del caso (strumento, turno e simili) e i
-blocchi di testo, per esempio il messaggio dello studente e la risposta del bot; a destra le
+Si lavora un caso alla volta. A sinistra i dati del caso (strumento, turno e simili), il taccuino dello studente noto al counselor, il profilo dei punteggi con i fattori invertiti, il cassetto apribile con la conversazione precedente dall’inizio (cieca rispetto al modello e priva di turni futuri), il turno precedente completo del counselor (non più troncato) e lo scambio da valutare in evidenza; a destra le
 voci da giudicare, ognuna con i due pulsanti della prova (es. «Togli» e «Metti in alto»: una
-voce non può averli entrambi), una nota facoltativa e **Segnato · avanti**, che segna il caso
-e passa al primo caso ancora da fare. Ogni scelta si salva da sola; i pallini in alto
-mostrano i casi segnati, iniziati o da fare e portano a un caso, le frecce ← → (anche da
-tastiera) scorrono i casi. Pagina in italiano e in inglese; le altre lingue leggono
-l’inglese.
+voce non può averli entrambi) oppure i voti sulla scala (con l’opzione **Non rispondo**, `0`,
+se non si riesce a giudicare la singola domanda), una nota facoltativa, **Segnato · avanti** e
+**Non rispondo sul caso · avanti** (`skipped: true`, per chiudere l’intero caso quando non si
+riesce a rispondere, senza influenzare le metriche di accordo inter-valutatore e col giudice).
+Ogni scelta si salva da sola; i pallini in alto mostrano i casi segnati, «non rispondo»,
+iniziati o da fare e portano a un caso, le frecce ← → (anche da tastiera) scorrono i casi.
+Pagina in italiano e in inglese; le altre lingue leggono l’inglese.
 
 Ognuno vede solo le proprie risposte. Le prove sono file `valutazione.json` del diario
 degli esperimenti, non dati della piattaforma; le risposte finiscono su GitHub solo in forma
-anonima, con un identificativo del valutatore che non contiene nomi né email.
+anonima, con un identificativo del valutatore che non contiene nomi né email. Solo dopo che
+il valutatore ha completato tutti i casi di un task si sblocca il riepilogo di calibrazione
+anonimo (`GET /research/evaluations/{task_id}/calibration`): mostra il numero di valutatori
+anonimi, l’accordo tra valutatori umani e l’accordo Umano ↔ Giudice con i casi di disaccordo
+cliccabili (nessun dato personale esposto, e il confronto resta nascosto finché la prova non
+è finita per preservare la cecità del giudizio).
+
+### Ricerca: Classifica e Documentazione (#1141, dicembre 2026)
+
+Stesso accesso delle Valutazioni: il menu **Ricerca** comprende ora **Ricerca** (`/ricerca`, dashboard operativa con stato del runner/coda in corso, giro corrente, miglior configurazione, stato delle modifiche rispetto alla baseline e avanzamento delle prove umane), **Classifica** (`/ricerca/classifica`), Nella home di Ricerca il selettore **Origine delle chat** passa da **Chat simulate** a
+**Chat utenti anonimizzate**. Anche in **Valutazioni** le due origini occupano sezioni
+distinte. Gli estratti degli utenti hanno solo testo anonimizzato e contesto selezionato,
+con i giudizi umani di ascolto, fedeltà, riflessione, percorso, consigli e forma.
+La **Classifica delle chat utenti** (`/ricerca/classifica/utenti`)
+mostra una media per criterio su scala 0–100 e il numero di estratti valutati.
+Entrano solo i giudizi completati, con pari peso per estratto e senza le astensioni.
+L’archivio privato e gli aggregati sono disponibili nell’istanza dedicata alla ricerca.
+Per preparazione, controllo delle informazioni identificative e pubblicazione degli estratti
+si veda [Valutare le chat degli utenti](../docs/operations/research-user-chats.md).
+
+**Modifiche** (`/ricerca/modifiche`), **Chat** (`/ricerca/chat`), **Valutazioni** (`/ricerca/valutazioni`) e **Documentazione** (`/ricerca/documentazione`).
+
+**Classifica** (`/ricerca/classifica`) mostra come vanno i modelli provati nelle chat
+simulate, per **giro**: un giro è una versione del codice e dei prompt provata da ogni
+variante del modello (con o senza ragionamento, con o senza lettura del messaggio) sulle
+stesse situazioni. La pagina apre sul giro più recente; un selettore passa al giro precedente
+(segnalando con un avviso se un giro come v1 non è direttamente confrontabile) o a «Tutti i giri»,
+escludendo le chat delle prove gemelle A/B (girate solo su singoli questionari per isolare una
+modifica al prompt), la cui esclusione è spiegata nella pagina e nella sezione «Come si legge e limiti»
+e che restano consultabili col filtro dedicato **Prove A/B**. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
+punteggio assoluto (0-100) tra quelle affidabili, cioè con almeno 5 chat e al massimo il 20% di
+risposte rotte, con rilevazione di parità statistiche sugli intervalli di confidenza (`tiedLeaders`),
+avviso di classifica provvisoria sotto le 5 chat ed elenco delle varianti scartate dal gate;
+una tabella modello × impostazione (adattata a schede su schermi stretti) con il punteggio e
+l’avanzamento di ogni variante; il pannello delta tra giri (`v2 − v1` sulle chat comuni con IC);
+il riquadro qualità v3 a 6 aree. Durante la taratura presenta, per i filtri corrispondenti,
+la lettura provvisoria di Codex con fonte, scenario, risposte lette e conteggi per area.
+La griglia tarata usa i punteggi ufficiali del giudice; le risposte rotte divise per gravità (grave, media, lieve) e per singola causa,
+con collegamenti cliccabili che aprono direttamente `/ricerca/chat` filtrato su quel difetto e
+variante; un grafico qualità contro velocità. Il resto (forza nei confronti a coppie, mappa per
+strumento, griglia, costi, tabella con tutti i numeri) è nella sezione chiusa «Dettagli».
+Restano i filtri Tutti / Locali / API e per strumento. La nota «Come si legge e limiti» spiega
+i numeri e mostra da quale file e con quale script sono calcolati. Se la classifica non è ancora
+stata generata, la pagina lo dice.
+
+**Modifiche** (`/ricerca/modifiche`) affianca alle schede per coppia di test gemelle il grafico a
+gradini della storia dei giri (`v1 → v2`, punteggio assoluto `0–100` e `rotte_grave`) e i link
+«Confronta le chat gemelle →» che aprono le due trascrizioni affiancate in `/ricerca/chat`.
+I verdetti usano il margine statistico (Wilson al 95%) e il controllo sulle rotture gravi per
+`bloccanti_non_peggio`, e lo stato **funziona in parte** (`parziale`) quando almeno una coppia
+prevista si ferma prima di completare i dati mentre le altre superano i criteri.
+
+**Chat** (`/ricerca/chat`) è il lettore interattivo delle chat simulate (`GET /research/chats` e
+`GET /research/chats/detail`): permette di filtrare per modello, giro, strumento, gravità o singola
+causa di difetto, saltare direttamente al turno rotto, ispezionare il profilo sintetico con i fattori
+invertiti e aprire il confronto affiancato tra chat gemelle tramite parametro `compare`.
+
+**Documentazione** (`/ricerca/documentazione`) raccoglie i resoconti dei test: indice a
+sinistra (Diario esperimenti, Resoconti, Griglia di valutazione, Decisioni per modello,
+Chat simulate; le cartelle per modello si aprono a richiesta), documento a destra con
+tabelle e blocchi apribili. I link tra documenti aprono il documento nella stessa pagina e
+l’indirizzo cambia, così un documento si può condividere e il tasto indietro funziona. Si
+vedono solo i file Markdown e JSON della cartella dei test dell’istanza: niente al di fuori.
+Pagine in italiano e in inglese.
 
 ## Esportazioni e limiti
 
