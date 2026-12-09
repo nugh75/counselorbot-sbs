@@ -4,7 +4,7 @@
 Usage:
   python3 scripts/build_round_queue.py --tier screening --round v3 --dry-run
   python3 scripts/build_round_queue.py --tier finale --from-round v2 --top 3 --round v2-finale --dry-run
-  python3 scripts/build_round_queue.py --tier terzo --round v3 --dry-run
+  python3 scripts/build_round_queue.py --tier terzo --round v3-ripresa --dry-run
   python3 scripts/build_round_queue.py --self-test
 """
 from __future__ import annotations
@@ -142,11 +142,12 @@ def self_test() -> int:
     assert "--stream" in fin[0]["args"] and "--step-advance" in fin[0]["args"] and "by-persona" in fin[0]["args"]
     merged, added = merge_queue({"blocks": [fin[0]]}, fin)
     assert added == len(fin) - 1 and len(merged["blocks"]) == len(fin)
-    third = finale_blocks("v3", THIRD_ROUND_VARIANTS, instruments=THIRD_ROUND_INSTRUMENTS, step_advance="choice")
+    third = finale_blocks("v3-ripresa", THIRD_ROUND_VARIANTS, max_step_turns=2,
+                          instruments=THIRD_ROUND_INSTRUMENTS, step_advance="scripted")
     assert len(third) == 48
     assert {block["args"][1] for block in third} == set(THIRD_ROUND_INSTRUMENTS)
     assert {block["model"] for block in third} == {model for model, _ in THIRD_ROUND_VARIANTS}
-    assert all("choice" in block["args"] for block in third)
+    assert all("scripted" in block["args"] for block in third)
     print("self-test ok")
     return 0
 
@@ -167,14 +168,15 @@ def main(argv=None) -> int:
     if args.self_test:
         return self_test()
     if args.round is None:
-        args.round = "v3" if args.tier == "terzo" else "v2-finale"
+        args.round = "v3-ripresa" if args.tier == "terzo" else "v2-finale"
 
     if args.tier == "screening":
         blocks = screening_blocks(args.round, seed=args.seed)
         variants = DEFAULT_VARIANTS
     elif args.tier == "terzo":
         variants = THIRD_ROUND_VARIANTS
-        blocks = finale_blocks(args.round, variants, seed=args.seed, instruments=THIRD_ROUND_INSTRUMENTS, step_advance="choice")
+        blocks = finale_blocks(args.round, variants, seed=args.seed, max_step_turns=2,
+                               instruments=THIRD_ROUND_INSTRUMENTS, step_advance="scripted")
     else:
         rows_doc = json.load(open(args.rows, encoding="utf-8"))
         variants = select_top_variants(rows_doc.get("rows", []), args.from_round, args.top)

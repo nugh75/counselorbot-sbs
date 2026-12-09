@@ -494,6 +494,17 @@ def _advance_emitted(signals: list | None) -> bool:
     return bool(signals and ("AVANZA_STEP" in signals or "ADVANCE_STEP" in signals))
 
 
+_SCRIPTED_CHECKS = {
+    "sl-synthesis": {"it": "Preferisco solo un riassunto.", "en": "I'd like just a summary."},
+    "qpcc-sintesi": {"it": "Fammi solo un riassunto.", "en": "Please give me just a summary."},
+    "savickas-q5": {"it": "Preferisco saltare i ricordi. Passiamo oltre.", "en": "I'd rather skip the memories. Let's move on."},
+    "futuro-scenari": {
+        "it": "Vorrei provare anche una possibilità pratica con altre persone, senza decidere oggi quale strada scegliere.",
+        "en": "I'd also like a practical option with other people, without choosing a path today.",
+    },
+}
+
+
 def run_conversation(
     instrument: str,
     persona: str,
@@ -555,6 +566,7 @@ def run_conversation(
         res, s, err = timed(lambda: http("POST", "/chat", body, user))
         return res, s, None, err
 
+    guided_navigation = step_advance in {"choice", "scripted"}
     if instrument == "FILO":
         res, s, err = timed(lambda: http("POST", "/orientation/sessions", {"counselor_id": counselor, "language": lang, "new_session": True}, user))
         sid = (res or {}).get("session_id")
@@ -573,24 +585,30 @@ def run_conversation(
                 error=err, signals=(res or {}).get("control_signals"))
     else:
         inst_scores = prof_scores.get(instrument)
-        for step, mode in FLOWS[instrument]:
+        for step_index, (step, mode) in enumerate(FLOWS[instrument]):
             res, s, ttft, err = call_chat(guided_payload(instrument, step, mode, session, lang, counselor, opening=True, scores=inst_scores))
             signals = (res or {}).get("control_signals")
             say(step, (res or {}).get("response", ""), "opening", s, ttft=ttft, completion=res, error=err, signals=signals)
-            if step_advance == "choice" and (err or not res or res.get("incomplete")):
+            if guided_navigation and (err or not res or res.get("incomplete") or (stream and not res.get("done"))):
                 navigation_outcome = "failed_turn"
                 break
             closed_by_signal = _advance_emitted(signals)
             step_turns = 0 if (step_advance == "signal" and closed_by_signal) else (
                 turns if step_advance == "fixed" else max_step_turns
             )
-            if step_advance == "choice" and (step.endswith("-patto") or step == "qpcc-intro"):
+            if guided_navigation and (step.endswith("-patto") or step == "qpcc-intro"):
                 ask(step, "Accetto.")
                 transcript[-1]["navigation"] = "student_accepted_agreement"
                 continue
             student_advanced = False
-            for _ in range(step_turns):
-                msg = student_reply(persona, instrument, transcript, navigation=step_advance == "choice")
+            for attempt in range(step_turns):
+                scripted_last = step_advance == "scripted" and attempt == step_turns - 1
+                msg = _SCRIPTED_CHECKS.get(step, {}).get(lang) if scripted_last else None
+                if step_advance == "scripted" and step == "sl-selfcontrol" and persona == "in-difficolta":
+                    msg = ("Mi fermo qui, per ora." if attempt == 0 else
+                           "Riprendiamo da qui. Mi aiuta ripartire dallo schema che ho già preparato.")
+                if msg is None:
+                    msg = student_reply(persona, instrument, transcript, navigation=step_advance == "choice")
                 if step_advance == "choice" and msg.strip().upper() in {"[AVANTI]", "[PAUSA]"}:
                     student_advanced = msg.strip().upper() == "[AVANTI]"
                     transcript[-1]["navigation"] = "student_advanced" if student_advanced else "student_paused"
@@ -601,7 +619,7 @@ def run_conversation(
                 res, s, ttft, err = call_chat(guided_payload(instrument, step, mode, session, lang, counselor, msg, scores=inst_scores))
                 signals = (res or {}).get("control_signals")
                 say(step, (res or {}).get("response", ""), "reply", s, ttft=ttft, completion=res, error=err, signals=signals)
-                if step_advance == "choice" and (err or not res or res.get("incomplete")):
+                if guided_navigation and (err or not res or res.get("incomplete") or (stream and not res.get("done"))):
                     navigation_outcome = "failed_turn"
                     break
                 if step_advance == "signal" and _advance_emitted(signals):
@@ -609,6 +627,12 @@ def run_conversation(
                     break
             if step_advance == "signal" and transcript and transcript[-1]["role"] == "assistant":
                 transcript[-1]["step_closed_by_signal"] = closed_by_signal
+            if step_advance == "scripted":
+                if navigation_outcome == "failed_turn":
+                    break
+                transcript[-1]["navigation"] = (
+                    "scripted_finish" if step_index == len(FLOWS[instrument]) - 1 else "scripted_next"
+                )
             if step_advance == "choice" and not student_advanced:
                 if navigation_outcome == "ended":
                     navigation_outcome = "turn_cap"
@@ -627,7 +651,7 @@ def run_conversation(
                 for r in logs]}
     if prof_name != "default":
         conv["scores"] = prof_scores
-    if step_advance == "choice":
+    if guided_navigation:
         conv["navigation_outcome"] = navigation_outcome
     conv["expected"], conv["student_model"], conv["reasoning"] = (PROVIDER, LOCAL_MODEL), STUDENT_MODEL, REASONING
     conv["cost_usd"] = round(sum(r.get("cost_usd") or 0 for r in logs), 6)
@@ -785,7 +809,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=None, help="sampling seed for the student")
     ap.add_argument("--profile", choices=["default", "invertiti_bassi", "equilibrato", "by-persona"], default="default",
                     help="score profile archetype (by-persona rotates profiles by simulated student)")
-    ap.add_argument("--step-advance", choices=["fixed", "signal", "choice"], default="fixed",
+    ap.add_argument("--step-advance", choices=["fixed", "signal", "choice", "scripted"], default="fixed",
                     help="fixed repeats --turns per step; signal runs until AVANZA_STEP up to --max-step-turns")
     ap.add_argument("--max-step-turns", type=int, default=4, help="safety cap per step when --step-advance signal")
     ap.add_argument("--stream", action="store_true", help="use /chat/stream and record time-to-first-token (first_token_seconds)")
@@ -894,6 +918,19 @@ def self_test() -> int:
         tail = future["transcript"][-1]
         assert tail["step"] == "futuro-scenari" and tail["navigation"] == "student_paused"
         assert tail["futuro_scenarios"] == [{"title": "Biblioteca"}]
+
+    with TemporaryDirectory() as trial:
+        with patch.multiple(sys.modules[__name__], http=fake_http, student_reply=lambda *a, **k: "Puoi spiegarti?"):
+            for instrument in ("QSA", "QPCC", "SAVICKAS", "FUTURO"):
+                synthetic = run_conversation(instrument, "in-difficolta", 1, Path(trial), step_advance="scripted", max_step_turns=2)
+                assert synthetic["navigation_outcome"] == "ended", instrument
+                assert [turn["step"] for turn in synthetic["transcript"] if turn.get("kind") == "opening"] == [
+                    step for step, _ in FLOWS[instrument]
+                ], instrument
+                assert synthetic["transcript"][-1]["navigation"] == "scripted_finish"
+                if instrument == "QSA":
+                    replies = [turn["content"] for turn in synthetic["transcript"] if turn["role"] == "user"]
+                    assert "Mi fermo qui, per ora." in replies and "Preferisco solo un riassunto." in replies
 
     headers = {"X-Counselorbot-Chat-Stage": "synthesis_context"}
     assert describe_call_error(urllib.error.HTTPError("", 502, "Bad Gateway", headers, None)).endswith(
