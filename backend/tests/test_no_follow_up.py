@@ -143,15 +143,24 @@ def test_guided_ui_texts_exposes_the_switch():
     """Il client riceve la chiave: spenta di default, accesa dalla config."""
     import asyncio
 
-    from backend.routes.chat import get_guided_ui_texts
+    from backend.ai_service import AIService as RealAIService
+    from backend.routes import chat as chat_routes
 
-    with artifact_session() as db:
-        assert asyncio.run(get_guided_ui_texts(questionnaire_type="QSA", lang="it", db=db))["no_follow_up"] is False
-
-    with artifact_session() as db:
-        db.add(models.Config(key="experimental_directives", value="no_follow_up"))
-        db.flush()
-        assert asyncio.run(get_guided_ui_texts(questionnaire_type="QSA", lang="it", db=db))["no_follow_up"] is True
+    # test_smoke (importato da altre suite) sostituisce chat_routes.AIService con
+    # un fake legato al DB globale: qui serve quello vero, sul DB isolato.
+    original = chat_routes.AIService
+    chat_routes.AIService = RealAIService
+    try:
+        with artifact_session() as db:
+            assert asyncio.run(chat_routes.get_guided_ui_texts(
+                questionnaire_type="QSA", lang="it", db=db))["no_follow_up"] is False
+        with artifact_session() as db:
+            db.add(models.Config(key="experimental_directives", value="no_follow_up"))
+            db.flush()
+            assert asyncio.run(chat_routes.get_guided_ui_texts(
+                questionnaire_type="QSA", lang="it", db=db))["no_follow_up"] is True
+    finally:
+        chat_routes.AIService = original
 
 
 def test_compact_variant_has_budget():

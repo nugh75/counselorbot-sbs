@@ -4598,3 +4598,14 @@ contesto del modello, il blocco viene tolto per intero prima dello storico,
 mentre il contesto della piattaforma configurato resta. Nell'Assistente la
 guida resta citata come fonte. La selezione è lessicale: una domanda in una
 lingua diversa da quella della guida trova meno corrispondenze.
+
+### Sintesi e pausa senza domanda di rilancio (interruttore `hold_no_question`, dicembre 2026)
+
+Nelle chat guidate, quando lo studente chiede solo un riassunto o una pausa, la
+risposta può chiudersi senza l'ultima domanda di rilancio. La regola è un
+interruttore sperimentale della config `experimental_directives`, spento per
+default: con l'interruttore spento il testo resta identico a prima. Acceso, il
+server toglie solo l'ultima frase della sintesi se è interrogativa, mai l'unica
+frase e mai un punto interrogativo che sta dentro una citazione o a metà testo;
+lo streaming consegna già pulito il testo nel frame finale. Non tocca gli altri
+turni della chat né le domande necessarie (accordo iniziale, chiarimenti).

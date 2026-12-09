@@ -24,22 +24,27 @@ DIRECTIVES: dict[str, str] = {
         "said and say clearly that a score describes a way of studying, not their worth. No praise, no "
         "minimising, no factor or score explanation before it. Then continue with the current step."
     ),
-    # F2 (#1160): non è un testo in coda. La chiave è letta dal contratto del
-    # turno (`prompt_contract.turn_contract`) per una domanda sola all'apertura
-    # della tappa; qui resta registrata perché `enabled` la riconosca.
-    "no_follow_up": "",
 }
+
+# Chiavi che accendono solo codice (nessun testo nel prompt): vuote = nessun effetto.
+# `hold_no_question` è la pausa di F3; `no_follow_up` una domanda sola per tappa di F2,
+# letta dal contratto del turno (`prompt_contract.turn_contract`).
+SWITCHES: tuple[str, ...] = ("hold_no_question", "no_follow_up")
 
 
 def enabled(configs: dict | None) -> list[str]:
-    """Known keys switched on in the config, in the order of DIRECTIVES; unknown keys are ignored."""
+    """Known keys switched on in the config, in the order of DIRECTIVES then SWITCHES; unknown keys are ignored."""
     raw = str((configs or {}).get(CONFIG_KEY) or "")
     wanted = {part.strip() for part in raw.split(",") if part.strip()}
-    return [key for key in DIRECTIVES if key in wanted]
+    return [key for key in (*DIRECTIVES, *SWITCHES) if key in wanted]
+
+
+def is_enabled(configs: dict | None, key: str) -> bool:
+    return key in enabled(configs)
 
 
 def apply(system_prompt: str, keys: list[str]) -> str:
-    texts = [DIRECTIVES[key] for key in keys if DIRECTIVES.get(key)]
+    texts = [DIRECTIVES[key] for key in keys if key in DIRECTIVES]
     if not texts:
         return system_prompt
     return system_prompt.rstrip() + "\n\n" + "\n\n".join(texts)
