@@ -1,6 +1,72 @@
 {
- "generated": "2026-12-09T13:05",
+ "generated": "2026-12-09T13:19",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-off-x-v3-ripresa",
+   "giro": "v3-ripresa",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v3-ripresa»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3-ripresa",
+   "file": "savickas-local-ritorno.json",
+   "strumento": "SAVICKAS",
+   "studente": "ritorno",
+   "canale": "local",
+   "profilo": "invertiti_bassi",
+   "turni_bot": 22,
+   "assoluto": 66.9,
+   "bloccanti": 0.2273,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 19,
+     "step": "savickas-q3",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 21,
+     "step": "savickas-q3",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 24,
+     "step": "savickas-q4",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "savickas-q5",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 34,
+     "step": "savickas-final",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 5.0,
+   "ttft_mediana": 4.9,
+   "finito": "2026-12-09T13:15:08+01:00"
+  },
   {
    "cartella": "qwen3.8_27B-off-x-v3-ripresa",
    "giro": "v3-ripresa",
