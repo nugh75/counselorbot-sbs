@@ -1,6 +1,81 @@
 {
- "generated": "2026-12-09T07:01",
+ "generated": "2026-12-09T07:16",
  "chats": [
+  {
+   "cartella": "qwen3.8_27B-off-x-v3-ripresa",
+   "giro": "v3-ripresa",
+   "variante": "qwen3.8_27B · senza ragionamento · prova «v3-ripresa»",
+   "modello": "qwen3.8_27B",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3-ripresa",
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "invertiti_bassi",
+   "turni_bot": 33,
+   "assoluto": 63.6,
+   "bloccanti": 0.1818,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "testo corrotto"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 7,
+     "step": "cognitive",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 22,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 24,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 37,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 47,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 10.3,
+   "ttft_mediana": 10.06,
+   "finito": "2026-12-09T07:14:27+01:00"
+  },
   {
    "cartella": "gemma4_12b-off-x-v3-ripresa",
    "giro": "v3-ripresa",
