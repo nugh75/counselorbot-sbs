@@ -388,8 +388,9 @@ un primo passo — in sei lingue, senza voti, etichette o diagnosi e con scelte
 reversibili. L'età e la scuola, se la persona le indica nel patto, calibrano il
 linguaggio; i risultati dei questionari restano contesto implicito e non vengono
 riassunti. Al passo 3 il modello propone card private di punti di forza
-(reali, affini, opposti o distrattori) e al passo 5 tre scenari narrativi
-privati: la persona li riceve come dati, sceglie e modifica; al passo 6 la chat
+(reali, affini, opposti o distrattori) e al passo 5 tre scenari narrativi.
+Ogni visione appare in una scheda con un racconto breve e due passi possibili.
+La persona può scegliere e modificare le schede. Al passo 6 la chat
 **propone** di salvare il primo passo come obiettivo personale, ma la scrittura
 avviene solo su azione esplicita con l'API degli obiettivi esistente. La lettura
 «Come pensa il futuro» è descrittiva, con citazioni verificate, visibile allo
