@@ -199,11 +199,15 @@ class _MockAIService:
     ("Passiamo al prossimo passo.", "[[AVANZA_STEP]]", True),
 ])
 def test_guided_navigation_respects_the_request(monkeypatch, client_app, stream, message, model_text, expect_advance):
+    calls = []
+
     class Model(_MockAIService):
         def get_response(self, *args, **kwargs):
+            calls.append("sync")
             return model_text
 
         def stream_response(self, *args, **kwargs):
+            calls.append("stream")
             yield {"type": "content", "text": model_text}
 
     monkeypatch.setattr(chat_routes, "AIService", Model)
@@ -223,6 +227,9 @@ def test_guided_navigation_respects_the_request(monkeypatch, client_app, stream,
     assert (control_markers.ADVANCE_STEP in turn["control_signals"]) is expect_advance
     if not expect_advance:
         assert turn["response"] and "?" not in turn["response"]
+    if "fermat" in message or "mi fermo qui" in message:
+        assert calls == []
+        assert turn["response"] == "Restiamo qui."
 
 
 @pytest.mark.parametrize("stream", [False, True])

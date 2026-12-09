@@ -721,11 +721,11 @@ def _apply_revisit(db: Session, request: ChatRequest, identity: dict, session_id
     return item["slug"]
 
 
-def _hold_guided_step(request: ChatRequest) -> bool:
+def _guided_hold_intent(request: ChatRequest) -> Literal["pause", "summary"] | None:
     if not request.phase or request.internal_message or request.use_phase_prompt:
-        return False
+        return None
     message = request.memory_message if request.memory_message is not None else request.message
-    return control_markers.holds_guided_step(message, request.language or "it")
+    return control_markers.guided_hold_intent(message, request.language or "it")
 
 
 def _preparation_failure(exc: AIError, request: ChatRequest, session_id: str) -> HTTPException:
@@ -741,6 +741,7 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
     conversation_id = conversation_id_for(session_id, request.conversation_id)
     request.language = _normalize_language(request.language)
     revisit_slug = _apply_revisit(db, request, identity, session_id)
+    hold_step = _guided_hold_intent(request)
 
     if request.preview and not bool(identity.get("is_admin")):
         raise HTTPException(status_code=403, detail="Solo gli amministratori possono utilizzare la modalità anteprima sandbox")
@@ -770,7 +771,7 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
         prepared = prepare_chat_turn(
             db, ai_service, request, session_id, identity,
             c_persona=c_persona, counselor_name=c_name, provider=c_provider, model=c_model,
-            create_anonymous_code=False, allow_generation=True,
+            create_anonymous_code=False, allow_generation=hold_step != "pause",
         )
     except AIError as exc:
         raise _preparation_failure(exc, request, session_id) from None
@@ -803,13 +804,16 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
 
     # 4. Get AI Response (KNOWLEDGE nel system, continuity nella history -> no summary).
     try:
-        response_content = ai_service.get_response(
-            full_message, system_prompt_final, request.mode,
-            conversation_summary="",
-            max_tokens=max_tokens,
-            provider=c_provider, model=c_model,
-            history=history,
-        )
+        if hold_step == "pause":
+            response_content = reflective_empty_fallback(language=request.language, hold_step=True)
+        else:
+            response_content = ai_service.get_response(
+                full_message, system_prompt_final, request.mode,
+                conversation_summary="",
+                max_tokens=max_tokens,
+                provider=c_provider, model=c_model,
+                history=history,
+            )
     except AIError as e:
         if is_empty_response_error(e):
             response_content = ""
@@ -867,7 +871,6 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
     )
     response_content = _strip_generic_acknowledgement(response_content)
     response_content, truncated = _limit_visible_words(response_content, effective_response_length)
-    hold_step = _hold_guided_step(request)
     if hold_step or truncated:
         control_signals = []
     if truncated:
@@ -877,7 +880,7 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
 
     if not response_content.strip() and not control_signals:
         is_entry = not bool((request.message or "").strip())
-        response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry, hold_step=hold_step)
+        response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry, hold_step=bool(hold_step))
 
     if _should_sanitize_ztpi_text(request.mode, request.phase):
         step_label = _sanitize_ztpi_step_label(step_label, request.language)
@@ -1057,7 +1060,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
     conversation_id = conversation_id_for(session_id, request.conversation_id)
     request.language = _normalize_language(request.language)
     revisit_slug = _apply_revisit(db, request, identity, session_id)
-    hold_step = _hold_guided_step(request)
+    hold_step = _guided_hold_intent(request)
 
     if request.preview and not bool(identity.get("is_admin")):
         raise HTTPException(status_code=403, detail="Solo gli amministratori possono utilizzare la modalità anteprima sandbox")
@@ -1087,7 +1090,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
         prepared = prepare_chat_turn(
             db, ai_service, request, session_id, identity,
             c_persona=c_persona, counselor_name=c_name, provider=c_provider, model=c_model,
-            create_anonymous_code=False, allow_generation=True,
+            create_anonymous_code=False, allow_generation=hold_step != "pause",
         )
     except AIError as exc:
         raise _preparation_failure(exc, request, session_id) from None
@@ -1258,13 +1261,17 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
         idea_revision_id = None
         splitter = ThinkStreamSplitter()
         try:
-            for item in ai_service.stream_response(
-                full_message, system_prompt_final, request.mode,
-                conversation_summary="",
-                max_tokens=max_tokens,
-                provider=c_provider, model=c_model,
-                history=history,
-            ):
+            if hold_step == "pause":
+                items = ({"type": "content", "text": reflective_empty_fallback(language=request.language, hold_step=True)},)
+            else:
+                items = ai_service.stream_response(
+                    full_message, system_prompt_final, request.mode,
+                    conversation_summary="",
+                    max_tokens=max_tokens,
+                    provider=c_provider, model=c_model,
+                    history=history,
+                )
+            for item in items:
                 if isinstance(item, dict) and item.get("type") == "usage":
                     usage_info = item.get("usage")
                     continue
@@ -1454,7 +1461,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
 
                 if not response_content.strip() and not control_signals:
                     is_entry = not bool((request.message or "").strip())
-                    response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry, hold_step=hold_step)
+                    response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry, hold_step=bool(hold_step))
                     yield f"data: {_json.dumps({'display': response_content, 'delta': response_content})}\n\n"
 
             is_profile_turn = (
@@ -1551,7 +1558,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
             if is_empty_response_error(e) and not visible_this_stream and not request.partial_response:
                 is_entry = not bool((request.message or "").strip())
                 control_signals = []
-                response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry, hold_step=hold_step)
+                response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry, hold_step=bool(hold_step))
                 yield f"data: {_json.dumps({'display': response_content, 'delta': response_content})}\n\n"
                 if request.internal_message:
                     _transcript_user = ""
