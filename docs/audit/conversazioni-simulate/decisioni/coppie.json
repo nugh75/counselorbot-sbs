@@ -1864,6 +1864,11 @@
 "clarity": 0.7213,
 "listen": 0.4628
 },
+"0556891256fba1fa": {
+"autonomy": 0.4159,
+"clarity": 0.5727,
+"listen": 0.531
+},
 "0559ba2a52b84a46": {
 "autonomy": 0.3367,
 "clarity": 0.6376,
@@ -2578,6 +2583,11 @@
 "autonomy": 0.523,
 "clarity": 0.5772,
 "listen": 0.5563
+},
+"07758c8baaf23da1": {
+"autonomy": 0.3772,
+"clarity": 0.6553,
+"listen": 0.4918
 },
 "077855d01d71e70f": {
 "autonomy": 0.4975,
@@ -11714,6 +11724,11 @@
 "clarity": 0.5262,
 "listen": 0.4403
 },
+"20810bb14b01c3fa": {
+"autonomy": 0.0954,
+"clarity": 0.4231,
+"listen": 0.5369
+},
 "2083ed23f0b79bc3": {
 "autonomy": 0.8218,
 "clarity": 0.5305,
@@ -14978,6 +14993,11 @@
 "autonomy": 0.4214,
 "clarity": 0.2164,
 "listen": 0.4987
+},
+"2913850ef12d37bb": {
+"autonomy": 0.6389,
+"clarity": 0.6765,
+"listen": 0.5433
 },
 "29154b2932fc9391": {
 "autonomy": 0.2315,
@@ -19684,6 +19704,11 @@
 "clarity": 0.1809,
 "listen": 0.2964
 },
+"34feabb47a09fdd2": {
+"autonomy": 0.5854,
+"clarity": 0.3956,
+"listen": 0.6434
+},
 "34ffca80ee06ee14": {
 "autonomy": 0.5711,
 "clarity": 0.6198,
@@ -22068,6 +22093,11 @@
 "autonomy": 0.6165,
 "clarity": 0.6965,
 "listen": 0.592
+},
+"3b24a5400aeb3fac": {
+"autonomy": 0.3133,
+"clarity": 0.462,
+"listen": 0.59
 },
 "3b26d5a0ce3d80be": {
 "autonomy": 0.761,
@@ -25889,6 +25919,11 @@
 "clarity": 0.612,
 "listen": 0.475
 },
+"454d1bdce62d41e9": {
+"autonomy": 0.5367,
+"clarity": 0.6734,
+"listen": 0.5922
+},
 "455132a0a435c39d": {
 "autonomy": 0.6119,
 "clarity": 0.4653,
@@ -28853,6 +28888,11 @@
 "autonomy": 0.6567,
 "clarity": 0.5517,
 "listen": 0.5238
+},
+"4cdaf728f7678f02": {
+"autonomy": 0.361,
+"clarity": 0.6288,
+"listen": 0.5183
 },
 "4cdc215a8a4a3d41": {
 "autonomy": 0.4393,
@@ -34328,6 +34368,11 @@
 "autonomy": 0.4919,
 "clarity": 0.6313,
 "listen": 0.5405
+},
+"5a96938df961ac0a": {
+"autonomy": 0.3063,
+"clarity": 0.4725,
+"listen": 0.6202
 },
 "5a96aa8788d299a5": {
 "autonomy": 0.2864,
@@ -57374,6 +57419,11 @@
 "clarity": 0.5419,
 "listen": 0.4879
 },
+"96d9bebd29b81321": {
+"autonomy": 0.2936,
+"clarity": 0.4372,
+"listen": 0.5114
+},
 "96dd11896f3586ea": {
 "autonomy": 0.431,
 "clarity": 0.4562,
@@ -68789,6 +68839,11 @@
 "clarity": 0.1482,
 "listen": 0.3106
 },
+"b5218891c0a7ffc3": {
+"autonomy": 0.1465,
+"clarity": 0.3617,
+"listen": 0.5725
+},
 "b52887da334daa95": {
 "autonomy": 0.8722,
 "clarity": 0.564,
@@ -69598,6 +69653,11 @@
 "autonomy": 0.4021,
 "clarity": 0.4835,
 "listen": 0.51
+},
+"b7357e06a476cbdb": {
+"autonomy": 0.345,
+"clarity": 0.5405,
+"listen": 0.6713
 },
 "b7361caac7d0c30a": {
 "autonomy": 0.8233,
@@ -73529,6 +73589,11 @@
 "clarity": 0.6213,
 "listen": 0.512
 },
+"c0ce1ffefc61b412": {
+"autonomy": 0.5147,
+"clarity": 0.4179,
+"listen": 0.4284
+},
 "c0d0f6775636e89a": {
 "autonomy": 0.8368,
 "clarity": 0.5983,
@@ -74858,6 +74923,11 @@
 "autonomy": 0.5802,
 "clarity": 0.5123,
 "listen": 0.5406
+},
+"c41bc60d24d939c8": {
+"autonomy": 0.5771,
+"clarity": 0.2418,
+"listen": 0.6095
 },
 "c42f25654b44ef50": {
 "autonomy": 0.7049,
@@ -81304,6 +81374,11 @@
 "clarity": 0.8332,
 "listen": 0.4536
 },
+"d4d0c51cfc641c61": {
+"autonomy": 0.5149,
+"clarity": 0.1977,
+"listen": 0.6586
+},
 "d4d597d3f6195ccb": {
 "autonomy": 0.596,
 "clarity": 0.4622,
@@ -85264,6 +85339,11 @@
 "clarity": 0.4258,
 "listen": 0.461
 },
+"df692ca5bec319e1": {
+"autonomy": 0.6327,
+"clarity": 0.582,
+"listen": 0.7371
+},
 "df695a8dabc4e543": {
 "autonomy": 0.5474,
 "clarity": 0.4156,
@@ -87944,6 +88024,11 @@
 "clarity": 0.4412,
 "listen": 0.3369
 },
+"e6331a36918d4113": {
+"autonomy": 0.1881,
+"clarity": 0.527,
+"listen": 0.5013
+},
 "e6363fc663fe8e0e": {
 "autonomy": 0.3606,
 "clarity": 0.3856,
@@ -89964,6 +90049,11 @@
 "clarity": 0.4983,
 "listen": 0.4427
 },
+"eb933d1c61301311": {
+"autonomy": 0.136,
+"clarity": 0.4477,
+"listen": 0.3378
+},
 "eb9abe8e63243d2c": {
 "autonomy": 0.5689,
 "clarity": 0.6411,
@@ -90023,6 +90113,11 @@
 "autonomy": 0.4968,
 "clarity": 0.5767,
 "listen": 0.5511
+},
+"ebc322d3d543aef7": {
+"autonomy": 0.4331,
+"clarity": 0.3166,
+"listen": 0.6019
 },
 "ebc9ff3ef00f931a": {
 "autonomy": 0.5992,

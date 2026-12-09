@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-382 conversazioni.
+383 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -119,6 +119,7 @@ seguita dai difetti più frequenti.
 | QPCC | ritorno | gemma4:12b | off | no | 6 | 2.36 | 2.6 | 2.0 | 2.4 | 0 | 8 | 1342 | 0 | 0 · 0 | 0% | [leggi](gemma4_12b-off-x-v3/qpcc-local-ritorno.md) |
 | QPCC | ritorno | gemma4:e4b | off | no | 25 | 2.55 | 2.5 | 2.1 | 2.4 | 3 | 7 | 1016 | 0 | 3 · 0 | 0% | [leggi](gemma4_e4b-off-x-v3-ripresa/qpcc-local-ritorno.md) |
 | QPCC | ritorno | gemma4:e4b | off | no | 6 | 2.36 | 2.1 | 2.1 | 2.7 | 0 | 6 | 1603 | 0 | 0 · 0 | 0% | [leggi](gemma4_e4b-off-x-v3/qpcc-local-ritorno.md) |
+| QPCC | ritorno | qwen3.8:27B | off | no | 25 | 2.56 | 2.5 | 2.1 | 2.5 | 2 | 9 | 806 | 0 | 0 · 0 | 0% | [leggi](qwen3.8_27B-off-x-v3-ripresa/qpcc-local-ritorno.md) |
 | QPCC | ritorno | qwen3.8:27B | off | no | 6 | 2.15 | 2.6 | 1.9 | 2.5 | 0 | 9 | 1656 | 0 | 0 · 0 | 0% | [leggi](qwen3.8_27B-off-x-v3/qpcc-local-ritorno.md) |
 | QPCS | brevissimo | gemma4:12b | off | no | 18 | 2.45 | 1.8 | 2.3 | 2.5 | 0 | 8 | 801 | 0 | 0 · 0 | 0% | [leggi](gemma4_12b-off-x-v2/qpcs-local-brevissimo.md) |
 | QPCS | brevissimo | gemma4:12b | off | no | 18 | 2.34 | 1.6 | 2.2 | 2.2 | 0 | 8 | 910 | 0 | 0 · 0 | 0% | [leggi](gemma4_12b-off/qpcs-local-brevissimo.md) |
