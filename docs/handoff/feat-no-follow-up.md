@@ -1,8 +1,8 @@
 # Handoff — F2 `no_follow_up` (issue #1160)
 
 ## Stato
-Backend pronto dietro interruttore spento di default; frontend predisposto
-(risposte rapide) ma non ancora collegato. In attesa di verifica e misura §8.
+Completo dietro interruttore spento di default (backend e collegamento frontend).
+Resta la misura §8 sull'istanza di test prima della promozione.
 
 ## Fatto
 - `backend/experimental_directives.py`: chiave `no_follow_up` registrata (testo
@@ -13,26 +13,26 @@ Backend pronto dietro interruttore spento di default; frontend predisposto
   il blocco è l'ultimo del contratto.
 - `backend/chat_preparation.py`: legge la chiave e passa `is_step_entry`.
   Prompt di passo personalizzati nel DB mai riscritti.
+- `backend/routes/chat.py`: `no_follow_up` esposto da `/qsa/guided-ui-texts`.
+- `frontend`: `interviewQuickReplies(..., noFollowUp)` per QSA/QSAr/ZTPI/QPCS;
+  `GuidedChatInterface` legge `data.no_follow_up` e lo passa (spento = identico).
 - `backend/tests/test_no_follow_up.py`: spenta = byte-identico su tutti gli
   strumenti di `ALL_STEP_LISTS`; apertura conserva la domanda; turni successivi
-  la vietano; accordi/consigli invariati; prompt custom intatto; variante compatta.
-- `frontend/src/lib/interview-path.ts`: `interviewQuickReplies(..., noFollowUp)`
-  per QSA/QSAr/ZTPI/QPCS (default `false` = comportamento identico) + test.
+  la vietano; accordi/consigli invariati; prompt custom intatto; variante
+  compatta; endpoint espone il flag.
 - Guida funzionalità e questo handoff.
 
 ## Verifiche
-- `pytest backend/tests/test_no_follow_up.py` → 100 passati (Postgres usa e getta).
-- Suite prompt correlate verdi; unico fallimento
-  `test_chat_preparation.py::test_live_audit_fallback_receives_original_history`
-  è preesistente (PII/modello locale) e fallisce identico su `origin/main`.
-- Frontend: `interview-path.test.ts` 24/24; `npm run lint` 0 errori;
+- `pytest backend/tests/test_no_follow_up.py` → 101 passati (Postgres usa e getta).
+- `test_smoke` (route, guided-ui-texts), `test_stage_layout`, registry e
+  one-question verdi. `test_chat_preparation.py::test_live_audit_fallback_receives_original_history`
+  fallisce in questo ambiente (PII/modello locale) identico su `origin/main`.
+- Frontend: `npm run test:ci` 1110/1110; `npm run lint` 0 errori;
   `npx tsc --noEmit` segnala solo i `.png` di `guide-images.ts` (manca
   `next-env.d.ts` generato), nessun errore nei file toccati.
-- `make guidance-check` eseguito con la guida aggiornata.
+- `make guidance-check` verde.
 
 ## Prossimi passi
-- Collegare il flag: campo `no_follow_up` in `/qsa/guided-ui-texts` e passaggio
-  in `GuidedChatInterface` (rimandato per non toccare i file di F4).
 - Misura §8 (chat gemelle, soglia ≤20% di domande finali nei turni non
   d'apertura) sull'istanza di test; verdetto nel diario esperimenti.
 - Se positiva: F8 promozione dei testi di fabbrica.

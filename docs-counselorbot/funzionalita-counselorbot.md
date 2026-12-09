@@ -4534,8 +4534,8 @@ spenta per default: finché la configurazione `experimental_directives` è vuota
 prompt restano identici. Accesa, il contratto del turno tiene la domanda di tappa
 solo all'apertura e vieta la domanda finale nei turni successivi; accordi e passi
 «Strategie e consigli» restano invariati e i prompt di passo personalizzati non
-vengono riscritti. Le risposte rapide di QSA, QSAr, ZTPI e QPCS sono predisposte
-per accendersi con la stessa chiave. La misura prima/dopo con chat gemelle e le
+vengono riscritti. Le risposte rapide di QSA, QSAr, ZTPI e QPCS si accendono con
+la stessa chiave, letta da `/qsa/guided-ui-texts`. La misura prima/dopo con chat gemelle e le
 soglie sono in
 [`docs/plans/2026-12-09-tappe-a-scelta-e-rilancio.md`](../docs/plans/2026-12-09-tappe-a-scelta-e-rilancio.md)
 (§8).
