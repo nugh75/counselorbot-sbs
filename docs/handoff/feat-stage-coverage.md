@@ -41,7 +41,8 @@ con la config vuota sintesi, report e PDF restano identici a oggi.
 - `make guidance-check`: allineato.
 
 ## Prossimi passi
-- PR non in bozza verso `main`, milestone «Tappe a scelta e niente rilancio».
+- PR #1175 non in bozza verso `main` (milestone «Tappe a scelta e niente rilancio»);
+  riconciliata con `origin/main` (merge di #1172) senza conflitti residui.
 - Misura `stage_coverage` nelle chat gemelle (serve l'istanza con i modelli locali).
 - L'utente deve approvare il testo inglese del blocco `[STAGE COVERAGE]` (corpo PR)
   prima di accenderlo.
