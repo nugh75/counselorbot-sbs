@@ -1401,7 +1401,9 @@ dello studente (confermate, corrette con le sue parole, o rifiutate) vengano con
 presentare una lettura rifiutata come concordata. Se la riduzione di una parte raggiunge il limite di
 output, il server ritenta una volta con un budget doppio; se anche il secondo tentativo si interrompe,
 conserva quella parte originale senza troncamenti e registra `journey_coverage=raw_fallback`, permettendo
-alla sintesi di proseguire senza dichiarare una riduzione completa. Gli altri errori restano bloccanti.
+alla sintesi di proseguire senza dichiarare una riduzione completa. Il ripiego scatta anche quando tutti i
+modelli della catena sono esauriti e l'errore arriva avvolto in un `AIError` generico: la classificazione
+segue la causa, così un `output_limit` nascosto non interrompe più la sintesi. Gli altri errori restano bloccanti.
 
 Il guardiano del filo (`thread_guard`) è stato esteso con l'asse `interpretation_open` (severità
 subito successiva ad `advice_grounded`), che rileva se il counselor afferma interpretazioni come
