@@ -9544,6 +9544,11 @@
 "clarity": 0.4303,
 "listen": 0.3865
 },
+"1ab5d1da95c55bcd": {
+"autonomy": 0.3197,
+"clarity": 0.5217,
+"listen": 0.3527
+},
 "1abe8bc55000e80f": {
 "autonomy": 0.7962,
 "clarity": 0.5541,
@@ -34429,6 +34434,11 @@
 "clarity": 0.5044,
 "listen": 0.6232
 },
+"5abba9c549a0cf84": {
+"autonomy": 0.5624,
+"clarity": 0.4494,
+"listen": 0.6054
+},
 "5abbf0b707d1bc06": {
 "autonomy": 0.7979,
 "clarity": 0.7327,
@@ -52253,6 +52263,11 @@
 "autonomy": 0.4522,
 "clarity": 0.2378,
 "listen": 0.4454
+},
+"89252c28e6de86b9": {
+"autonomy": 0.3165,
+"clarity": 0.2517,
+"listen": 0.3846
 },
 "8927166159699352": {
 "autonomy": 0.5014,
