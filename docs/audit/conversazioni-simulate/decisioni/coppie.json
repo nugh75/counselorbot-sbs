@@ -5074,6 +5074,11 @@
 "clarity": 0.4203,
 "listen": 0.3447
 },
+"106b4f8cfadc35ed": {
+"autonomy": 0.3288,
+"clarity": 0.2931,
+"listen": 0.4736
+},
 "106d46deb0a2ed7f": {
 "autonomy": 0.1641,
 "clarity": 0.5331,
@@ -8128,6 +8133,11 @@
 "autonomy": 0.9121,
 "clarity": 0.5687,
 "listen": 0.416
+},
+"194aa6605fb8bd94": {
+"autonomy": 0.2993,
+"clarity": 0.3295,
+"listen": 0.4312
 },
 "194e1c2e73c04a94": {
 "autonomy": 0.6821,

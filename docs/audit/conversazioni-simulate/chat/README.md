@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-356 conversazioni.
+357 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -370,6 +370,7 @@ seguita dai difetti più frequenti.
 | SAVICKAS | inglese | qwen3.8:27B | off | no | 5 | 2.78 | 2.3 | 2.7 | 2.5 | 0 | 7 | 348 | 0 | 0 · 0 | 0% | [leggi](qwen3.8_27B-off-x-v3/savickas-local-inglese.md) |
 | SAVICKAS | ritorno | gemma4:12b | off | no | 5 | 2.49 | 2.3 | 2.5 | 2.5 | 0 | 9 | 852 | 0 | 0 · 0 | 0% | [leggi](gemma4_12b-off-x-v3/savickas-local-ritorno.md) |
 | SAVICKAS | ritorno | gemma4:e4b | off | no | 5 | 2.49 | 2.3 | 2.5 | 2.4 | 3 | 6 | 543 | 0 | 0 · 0 | 0% | [leggi](gemma4_e4b-off-x-v3/savickas-local-ritorno.md) |
+| SAVICKAS | ritorno | qwen3.8:27B | off | no | 5 | 2.58 | 2.2 | 2.2 | 2.7 | 0 | 7 | 446 | 0 | 0 · 0 | 0% | [leggi](qwen3.8_27B-off-x-v3/savickas-local-ritorno.md) |
 | ZTPI | brevissimo | gemma4:12b | on | no | 16 | 2.25 | 1.7 | 2.0 | 2.2 | 0 | 33 | 1196 | 1 | 0 · 0 | 0% | [leggi](gemma4_12b/ztpi-local-brevissimo.md) |
 | ZTPI | brevissimo | qwen3.5:9b | on | no | 16 | 2.25 | 1.3 | 2.0 | 2.5 | 0 | 21 | 933 | 3 | 0 · 0 | 6% (fallback preconfezionato 1) | [leggi](qwen3.5_9b/ztpi-local-brevissimo.md) |
 | ZTPI | brevissimo | qwen3.8:latest | on | no | 16 | 2.31 | 1.3 | 2.0 | 2.4 | 0 | 20 | 838 | 2 | 0 · 0 | 13% (fallback preconfezionato 2) | [leggi](qwen3.8_latest/ztpi-local-brevissimo.md) |
