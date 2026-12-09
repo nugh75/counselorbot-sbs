@@ -349,6 +349,20 @@ le tre fasi restano le stesse: lettura del profilo, focus ed esempio, azione;
 la scelta personale del focus avviene nell’esperienza e può essere saltata.
 Savickas, Eventi, IDEA e Obiettivi conservano le proprie domande narrative.
 
+**Tappe a scelta nei percorsi liberi (interruttore `stage_choice_ui`).** Su QSA e
+QSAr, con l’interruttore acceso, le letture del profilo restano l’apertura fissa e
+la sintesi la chiusura fissa; le aree centrali (sei per il QSA, cinque per il QSAr)
+si possono svolgere in qualsiasi ordine. A fine tappa il counselor restituisce ciò
+che è emerso e la schermata propone le tappe ancora mancanti, con il conteggio
+«fatte N di M»; «Vai alla sintesi» con tappe mancanti chiede conferma una volta
+elencandole. Il pannello «Percorso» separa apertura, blocco libero («Scegli tu
+l’ordine») e chiusura («Alla fine»), con spunte coerenti dopo una ricarica o la
+ripresa della stessa sessione (`GET /guided/progress`, solo per il proprietario).
+L’elenco delle tappe libere vive nel codice (`backend/stage_layout.py`): un passo
+aggiunto a mano dall’admin resta fisso. Con l’interruttore spento (default)
+l’interfaccia e i percorsi restano quelli di oggi; Savickas, Evento, Futuro,
+Obiettivo e gli altri percorsi lineari non cambiano.
+
 **Interessi RIASEC (O*NET Interest Profiler Short Form).** Lo strumento
 `RIASEC` usa la Short Form da 60 item dell’O*NET Interest Profiler (10 per area
 Realistico, Investigativo, Artistico, Sociale, Imprenditoriale, Convenzionale),
