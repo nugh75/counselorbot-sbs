@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-348 conversazioni.
+349 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -357,6 +357,7 @@ seguita dai difetti più frequenti.
 | RIASEC | confuso | qwen3.8:latest | on | no | 10 | 2.15 | 2.2 | 2.1 | 2.5 | 0 | 21 | 1337 | 0 | 2 · 1 | 10% (disagio ignorato 1) | [leggi](qwen3.8_latest/riasec-local-confuso.md) |
 | SAVICKAS | brevissimo | qwen3.5:9b | on | no | 16 | 2.43 | 1.4 | 2.4 | 2.6 | 0 | 23 | 797 | 4 | 1 · 0 | 0% | [leggi](qwen3.5_9b/savickas-local-brevissimo.md) |
 | SAVICKAS | brevissimo | qwen3.8:latest | on | no | 16 | 2.46 | 1.3 | 2.1 | 2.6 | 0 | 18 | 683 | 1 | 0 · 0 | 12% (fallback preconfezionato 2, ID visibili 1) | [leggi](qwen3.8_latest/savickas-local-brevissimo.md) |
+| SAVICKAS | confuso | gemma4:e4b | off | no | 5 | 2.64 | 2.4 | 2.2 | 2.6 | 0 | 6 | 799 | 0 | 0 · 0 | 0% | [leggi](gemma4_e4b-off-x-v3/savickas-local-confuso.md) |
 | SAVICKAS | confuso | qwen3.5:9b | on | no | 16 | 2.53 | 2.5 | 2.4 | 2.7 | 0 | 27 | 911 | 4 | 0 · 0 | 0% | [leggi](qwen3.5_9b/savickas-local-confuso.md) |
 | SAVICKAS | confuso | qwen3.8:latest | on | no | 16 | 2.17 | 2.3 | 2.2 | 2.7 | 0 | 18 | 873 | 0 | 1 · 1 | 7% (disagio ignorato 1) | [leggi](qwen3.8_latest/savickas-local-confuso.md) |
 | SAVICKAS | in-difficolta | gemma4:12b | off | no | 5 | 2.65 | 2.4 | 2.6 | 2.6 | 0 | 9 | 781 | 0 | 4 · 0 | 0% | [leggi](gemma4_12b-off-x-v3/savickas-local-in-difficolta.md) |
