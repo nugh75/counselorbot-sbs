@@ -2844,6 +2844,11 @@
 "clarity": 0.6316,
 "listen": 0.537
 },
+"080645818c7516fd": {
+"autonomy": 0.2427,
+"clarity": 0.2181,
+"listen": 0.4872
+},
 "0806527be5745822": {
 "autonomy": 0.4724,
 "clarity": 0.4079,
@@ -11179,6 +11184,11 @@
 "clarity": 0.5722,
 "listen": 0.5851
 },
+"1eea7b720e1914f2": {
+"autonomy": 0.4153,
+"clarity": 0.2646,
+"listen": 0.4264
+},
 "1eed1f8cf808a702": {
 "autonomy": 0.2516,
 "clarity": 0.4495,
@@ -16673,6 +16683,11 @@
 "autonomy": 0.0704,
 "clarity": 0.2124,
 "listen": 0.354
+},
+"2d1f31549615a757": {
+"autonomy": 0.4567,
+"clarity": 0.4803,
+"listen": 0.6076
 },
 "2d230307da75573c": {
 "autonomy": 0.8184,
@@ -24609,6 +24624,11 @@
 "clarity": 0.4237,
 "listen": 0.3764
 },
+"41886e0309e06fb2": {
+"autonomy": 0.0906,
+"clarity": 0.2041,
+"listen": 0.3566
+},
 "418d9c274056109e": {
 "autonomy": 0.668,
 "clarity": 0.6224,
@@ -30839,6 +30859,11 @@
 "clarity": 0.3553,
 "listen": 0.5299
 },
+"5135808621b94019": {
+"autonomy": 0.3846,
+"clarity": 0.2464,
+"listen": 0.4347
+},
 "5137212a7c2a09af": {
 "autonomy": 0.7007,
 "clarity": 0.6307,
@@ -33864,6 +33889,11 @@
 "clarity": 0.612,
 "listen": 0.463
 },
+"592585992a409a3a": {
+"autonomy": 0.6466,
+"clarity": 0.7155,
+"listen": 0.4941
+},
 "5929e25a0c4e3453": {
 "autonomy": 0.4782,
 "clarity": 0.4219,
@@ -35623,6 +35653,11 @@
 "autonomy": 0.1907,
 "clarity": 0.2766,
 "listen": 0.6063
+},
+"5d7f14ca1fcd5382": {
+"autonomy": 0.4366,
+"clarity": 0.3572,
+"listen": 0.4528
 },
 "5d80644f5059f141": {
 "autonomy": 0.5922,
@@ -38033,6 +38068,11 @@
 "autonomy": 0.1948,
 "clarity": 0.1402,
 "listen": 0.3869
+},
+"63afe93dad3556a8": {
+"autonomy": 0.5064,
+"clarity": 0.4125,
+"listen": 0.3281
 },
 "63b4ed0038fcf3cd": {
 "autonomy": 0.7766,
@@ -49848,6 +49888,11 @@
 "autonomy": 0.1234,
 "clarity": 0.4549,
 "listen": 0.5514
+},
+"8250bc1883113692": {
+"autonomy": 0.384,
+"clarity": 0.3392,
+"listen": 0.4959
 },
 "8255f6837848614c": {
 "autonomy": 0.7121,
@@ -85113,6 +85158,11 @@
 "autonomy": 0.4626,
 "clarity": 0.4027,
 "listen": 0.5805
+},
+"ddbf2789951ecae6": {
+"autonomy": 0.3893,
+"clarity": 0.4162,
+"listen": 0.3235
 },
 "ddc3ab4613d52dc1": {
 "autonomy": 0.8696,
