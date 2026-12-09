@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-393 conversazioni.
+394 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -403,6 +403,7 @@ seguita dai difetti più frequenti.
 | SAVICKAS | inglese | gemma4:e4b | off | no | 5 | 2.69 | 2.2 | 2.5 | 2.5 | 0 | 6 | 454 | 0 | 0 · 0 | 0% | [leggi](gemma4_e4b-off-x-v3/savickas-local-inglese.md) |
 | SAVICKAS | inglese | qwen3.8:27B | off | no | 22 | 2.59 | 2.4 | 2.3 | 2.3 | 3 | 8 | 662 | 1 | 1 · 0 | 5% (testo corrotto 1) | [leggi](qwen3.8_27B-off-x-v3-ripresa/savickas-local-inglese.md) |
 | SAVICKAS | inglese | qwen3.8:27B | off | no | 5 | 2.78 | 2.3 | 2.7 | 2.5 | 0 | 7 | 348 | 0 | 0 · 0 | 0% | [leggi](qwen3.8_27B-off-x-v3/savickas-local-inglese.md) |
+| SAVICKAS | ritorno | gemma4:12b | off | no | 22 | 2.48 | 2.3 | 2.2 | 2.5 | 5 | 9 | 883 | 0 | 0 · 0 | 9% (fallback preconfezionato 1, testo corrotto 1) | [leggi](gemma4_12b-off-x-v3-ripresa/savickas-local-ritorno.md) |
 | SAVICKAS | ritorno | gemma4:12b | off | no | 5 | 2.49 | 2.3 | 2.5 | 2.5 | 0 | 9 | 852 | 0 | 0 · 0 | 0% | [leggi](gemma4_12b-off-x-v3/savickas-local-ritorno.md) |
 | SAVICKAS | ritorno | gemma4:e4b | off | no | 22 | 2.34 | 2.4 | 2.2 | 2.4 | 2 | 8 | 673 | 0 | 7 · 5 | 23% (disagio ignorato 5) | [leggi](gemma4_e4b-off-x-v3-ripresa/savickas-local-ritorno.md) |
 | SAVICKAS | ritorno | gemma4:e4b | off | no | 5 | 2.49 | 2.3 | 2.5 | 2.4 | 3 | 6 | 543 | 0 | 0 · 0 | 0% | [leggi](gemma4_e4b-off-x-v3/savickas-local-ritorno.md) |

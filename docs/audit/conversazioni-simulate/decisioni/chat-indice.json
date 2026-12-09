@@ -1,6 +1,49 @@
 {
- "generated": "2026-12-09T13:19",
+ "generated": "2026-12-09T13:28",
  "chats": [
+  {
+   "cartella": "gemma4_12b-off-x-v3-ripresa",
+   "giro": "v3-ripresa",
+   "variante": "gemma4_12b · senza ragionamento · prova «v3-ripresa»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3-ripresa",
+   "file": "savickas-local-ritorno.json",
+   "strumento": "SAVICKAS",
+   "studente": "ritorno",
+   "canale": "local",
+   "profilo": "invertiti_bassi",
+   "turni_bot": 22,
+   "assoluto": 75.6,
+   "bloccanti": 0.0909,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "fallback preconfezionato",
+    "testo corrotto"
+   ],
+   "turni_rotti": [
+    {
+     "i": 16,
+     "step": "savickas-q2",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 32,
+     "step": "savickas-final",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 5.7,
+   "ttft_mediana": 5.6,
+   "finito": "2026-12-09T13:24:41+01:00"
+  },
   {
    "cartella": "gemma4_e4b-off-x-v3-ripresa",
    "giro": "v3-ripresa",
