@@ -104,7 +104,11 @@ def test_no_non_forum_consumer_can_read_forum_models_or_tables():
     violations = []
     # Product decision 2026-10-24 (#890): the student's own published contributions
     # may enter teacher-requested whole-journey noticing, through this one scoped reader.
-    allowed = {"models.py", "forum_schemas.py", "routes/forum.py", "noticing_sources.py"}
+    # Decision C (2026-12-09): the student's own unread topics feed the «Riprendi il
+    # filo» UI cards through this one reader; `_resume_prompt` keeps them out of the
+    # AI prompt. It is the only other module allowed to touch forum metadata.
+    allowed = {"models.py", "forum_schemas.py", "routes/forum.py", "noticing_sources.py",
+               "resume.py"}
     for path in ROOT.rglob('*.py'):
         relative = path.relative_to(ROOT)
         if relative.parts[0] in {'tests', '.venv'} or str(relative) in allowed:
@@ -170,15 +174,20 @@ def test_forum_metadata_reader_is_isolated_from_ai_rag_context_and_exports():
         reach |= found
         changed = bool(found)
     # The reader returns metadata only (checked above), so reach grows with the
-    # class-path features that import path_step_types. The gate that matters is
-    # the closed list of forbidden consumers below plus the exact set, so any new
-    # importer is a deliberate, reviewed change.
+    # class-path features that import path_step_types. Decision C (2026-12-09):
+    # `resume` reads the student's own forum metadata for the «Riprendi il filo»
+    # UI cards, and only `routes.orientation` computes it. The orientation prompt
+    # builder does NOT import resume, so chat/AI/RAG/PDF stay out of this reach;
+    # `test_resume_keeps_forum_in_the_ui_but_never_in_the_ai_prompt` proves the
+    # forum content never reaches the prompt. Any other new importer is a
+    # deliberate, reviewed change.
     forbidden = {"backend.chat_logic", "backend.ai_service", "backend.rag_index", "backend.pdf_generator",
                  "backend.routes.site_chat", "backend.routes.survey", "backend.routes.chat", "backend.routes.forum"}
     assert not reach & forbidden, sorted(reach & forbidden)
     assert reach == {
         "backend.forum_completion",
         "backend.path_step_types",
+        "backend.resume",
         "backend.results_deep_dive",
         "backend.questionnaire_entry",
         "backend.path_templates",
@@ -200,6 +209,7 @@ def test_forum_metadata_reader_is_isolated_from_ai_rag_context_and_exports():
         "backend.routes.futuro",
         "backend.routes.goals",
         "backend.routes.groups",
+        "backend.routes.orientation",
         "backend.routes.path_templates",
         "backend.routes.prompt_health",
         "backend.routes.telegram",
@@ -243,3 +253,39 @@ def test_exports_and_pdf_do_not_query_or_include_forum_content():
             assert all(not any(table in statement for table in ['forum_topics', 'forum_posts', 'forum_reads', 'forum_moderation_log']) for statement in statements)
         finally:
             event.remove(connection, 'before_cursor_execute', record_sql)
+
+
+def test_resume_keeps_forum_in_the_ui_but_never_in_the_ai_prompt():
+    """Decision C: «Riprendi il filo» shows forum cards, but forum titles, posts
+    and reads never reach the orientation prompt or any AI/RAG/PDF/export context."""
+    from backend import models, orientation
+    from backend.resume import build_resume
+    from backend.tests.artifact_database import artifact_session
+
+    with artifact_session() as db:
+        group = models.StudentGroup(code='GR-FORUM-PROMPT', name='Synthetic',
+                                    owner_username='teacher', is_active=True)
+        db.add(group)
+        db.flush()
+        db.add(models.GroupMembership(group_id=group.id, username='forum.student'))
+        topic = models.ForumTopic(
+            group_id=group.id, title='FORUM_TITLE_IN_PROMPT_C', body='FORUM_BODY_C',
+            author_username='forum.student', author_display_name='Student', status='published')
+        db.add(topic)
+        db.flush()
+        db.add(models.ForumPost(
+            topic_id=topic.id, author_username='other', author_display_name='Other',
+            body='FORUM_REPLY_C', status='published'))
+        db.commit()
+
+        overview = build_resume(db, 'forum.student')
+        assert any(item['kind'] == 'forum' for item in overview['items']), 'UI keeps the forum cards'
+        prompt = orientation._resume_prompt(overview['items'])
+        assert '[forum]' not in prompt
+        for secret in ('FORUM_TITLE_IN_PROMPT_C', 'FORUM_BODY_C', 'FORUM_REPLY_C'):
+            assert secret not in prompt
+
+        prepared = orientation.prepare_turn(
+            db, 'Ciao', 'it', None, None, 'forum.student', resume_overview=overview)
+        assert 'FORUM_TITLE_IN_PROMPT_C' not in prepared.system_prompt
+        assert 'FORUM_TITLE_IN_PROMPT_C' not in prepared.message
