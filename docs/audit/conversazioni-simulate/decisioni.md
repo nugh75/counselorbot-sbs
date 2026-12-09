@@ -29,7 +29,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | gemma4_e4b-off | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.16** | 9% | 16% |
 | gemma4_e4b-off-x-v2 | 324 | 2.0 | 2.4 | 2.0 | 1.9 | 2.3 | 2.8 | 2.4 | 3.0 | **2.36** | 6% | 48% |
 | gemma4_e4b-off-x-v3 | 70 | 2.2 | 1.7 | 2.3 | 2.5 | 2.7 | 2.6 | 2.5 | 3.0 | **2.43** | 10% | 63% |
-| gemma4_e4b-off-x-v3-ripresa | 340 | 2.3 | 2.3 | 2.2 | 2.1 | 2.4 | 2.6 | 2.5 | 3.0 | **2.42** | 7% | 52% |
+| gemma4_e4b-off-x-v3-ripresa | 359 | 2.3 | 2.3 | 2.2 | 2.2 | 2.4 | 2.6 | 2.5 | 3.0 | **2.43** | 6% | 54% |
 | gemma4_e4b-x-v2 | 336 | 2.0 | 2.3 | 2.0 | 1.5 | 2.3 | 2.6 | 2.3 | 3.0 | **2.26** | 7% | 31% |
 | gpt-6-luna | 88 | 2.3 | 2.3 | 2.1 | 1.5 | 2.3 | 2.9 | 2.4 | 3.0 | **2.35** | 5% | 26% |
 | inkling-2-mini_latest-off-x-v2 | 328 | 2.0 | 2.6 | 2.0 | 1.8 | 2.2 | 2.8 | 2.6 | 3.0 | **2.39** | 3% | 44% |
@@ -68,7 +68,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | gemma4_e4b-off | 2.20 | 1.91 | 2.34 | 0.23 |
 | gemma4_e4b-off-x-v2 | 2.14 | 2.10 | 2.40 | 0.34 |
 | gemma4_e4b-off-x-v3 | 2.27 | 2.29 | 2.48 | 0.49 |
-| gemma4_e4b-off-x-v3-ripresa | 2.36 | 2.16 | 2.48 | 0.49 |
+| gemma4_e4b-off-x-v3-ripresa | 2.36 | 2.18 | 2.48 | 0.50 |
 | gemma4_e4b-x-v2 | 2.16 | 2.07 | 2.34 | 0.47 |
 | gpt-6-luna | 2.34 | 1.96 | 2.40 | 0.19 |
 | inkling-2-mini_latest-off-x-v2 | 2.13 | 2.07 | 2.54 | 0.29 |
@@ -220,7 +220,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gemma4_e4b-off-x-v3 | QPCC | 24 | 2.1 | 3.0 | 2.1 | 1.9 | 2.5 | 2.7 | 2.5 | 3.0 | 2.48 | 0% | 58% |
 | gemma4_e4b-off-x-v3 | QSA | 20 | 2.2 | 1.8 | 2.2 | 2.9 | 2.7 | 2.6 | 2.4 | 2.9 | 2.45 | 15% | 60% |
 | gemma4_e4b-off-x-v3 | SAVICKAS | 20 | 2.2 | 1.0 | 2.5 | 2.9 | 2.9 | 2.3 | 2.6 | 3.0 | 2.43 | 10% | 75% |
-| gemma4_e4b-off-x-v3-ripresa | FUTURO | 38 | 2.1 | 2.4 | 2.2 | 2.1 | 2.5 | 3.0 | 2.8 | 3.0 | 2.50 | 8% | 58% |
+| gemma4_e4b-off-x-v3-ripresa | FUTURO | 57 | 2.2 | 2.4 | 2.3 | 2.3 | 2.6 | 2.8 | 2.8 | 3.0 | 2.55 | 5% | 68% |
 | gemma4_e4b-off-x-v3-ripresa | QPCC | 94 | 2.3 | 2.3 | 2.2 | 2.2 | 2.6 | 2.6 | 2.5 | 3.0 | 2.48 | 6% | 64% |
 | gemma4_e4b-off-x-v3-ripresa | QSA | 120 | 2.4 | 2.2 | 2.0 | 1.8 | 1.8 | 2.5 | 2.4 | 3.0 | 2.26 | 8% | 22% |
 | gemma4_e4b-off-x-v3-ripresa | SAVICKAS | 88 | 2.2 | 2.2 | 2.3 | 2.6 | 2.8 | 2.6 | 2.6 | 3.0 | 2.52 | 6% | 80% |
