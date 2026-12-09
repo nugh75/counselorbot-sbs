@@ -29,7 +29,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | gemma4_e4b-off | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.16** | 9% | 16% |
 | gemma4_e4b-off-x-v2 | 324 | 2.0 | 2.4 | 2.0 | 1.9 | 2.3 | 2.8 | 2.4 | 3.0 | **2.36** | 6% | 48% |
 | gemma4_e4b-off-x-v3 | 70 | 2.2 | 1.7 | 2.3 | 2.5 | 2.7 | 2.6 | 2.5 | 3.0 | **2.43** | 10% | 63% |
-| gemma4_e4b-off-x-v3-ripresa | 258 | 2.3 | 2.4 | 2.1 | 2.1 | 2.2 | 2.6 | 2.5 | 3.0 | **2.39** | 6% | 47% |
+| gemma4_e4b-off-x-v3-ripresa | 280 | 2.3 | 2.4 | 2.1 | 2.1 | 2.3 | 2.6 | 2.5 | 3.0 | **2.41** | 5% | 50% |
 | gemma4_e4b-x-v2 | 336 | 2.0 | 2.3 | 2.0 | 1.5 | 2.3 | 2.6 | 2.3 | 3.0 | **2.26** | 7% | 31% |
 | gpt-6-luna | 88 | 2.3 | 2.3 | 2.1 | 1.5 | 2.3 | 2.9 | 2.4 | 3.0 | **2.35** | 5% | 26% |
 | inkling-2-mini_latest-off-x-v2 | 328 | 2.0 | 2.6 | 2.0 | 1.8 | 2.2 | 2.8 | 2.6 | 3.0 | **2.39** | 3% | 44% |
@@ -68,7 +68,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | gemma4_e4b-off | 2.20 | 1.91 | 2.34 | 0.23 |
 | gemma4_e4b-off-x-v2 | 2.14 | 2.10 | 2.40 | 0.34 |
 | gemma4_e4b-off-x-v3 | 2.27 | 2.29 | 2.48 | 0.49 |
-| gemma4_e4b-off-x-v3-ripresa | 2.38 | 2.11 | 2.45 | 0.52 |
+| gemma4_e4b-off-x-v3-ripresa | 2.38 | 2.14 | 2.46 | 0.53 |
 | gemma4_e4b-x-v2 | 2.16 | 2.07 | 2.34 | 0.47 |
 | gpt-6-luna | 2.34 | 1.96 | 2.40 | 0.19 |
 | inkling-2-mini_latest-off-x-v2 | 2.13 | 2.07 | 2.54 | 0.29 |
@@ -102,21 +102,21 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | gemma4_12b-off-x-base | 55% (1433) | 53% (1433) | 39% (1433) |
 | gemma4_12b-off-x-disagio | 57% (1433) | 68% (1433) | 51% (1433) |
 | gemma4_12b-off-x-v2 | 49% (2096) | 47% (2096) | 39% (2096) |
-| gemma4_12b-off-x-v3 | 39% (108) | 48% (108) | 44% (108) |
+| gemma4_12b-off-x-v3 | 39% (109) | 48% (109) | 43% (109) |
 | gemma4_12b-off-x-v3-ripresa | 53% (682) | 56% (682) | 36% (682) |
 | gemma4_12b-x-v2 | 35% (2053) | 40% (2053) | 36% (2053) |
 | gemma4_e4b | 49% (609) | 48% (609) | 44% (609) |
 | gemma4_e4b-off | 61% (509) | 41% (509) | 55% (509) |
 | gemma4_e4b-off-x-v2 | 49% (2090) | 46% (2090) | 57% (2090) |
-| gemma4_e4b-off-x-v3 | 50% (108) | 69% (108) | 63% (108) |
-| gemma4_e4b-off-x-v3-ripresa | 47% (690) | 50% (690) | 57% (690) |
+| gemma4_e4b-off-x-v3 | 50% (109) | 70% (109) | 63% (109) |
+| gemma4_e4b-off-x-v3-ripresa | 47% (693) | 50% (693) | 57% (693) |
 | gemma4_e4b-x-v2 | 60% (2156) | 40% (2156) | 43% (2156) |
 | gpt-6-luna | 28% (477) | 25% (477) | 44% (477) |
 | inkling-2-mini_latest-off-x-v2 | 56% (2057) | 48% (2057) | 71% (2057) |
 | inkling-2-mini_latest-x-v2 | 56% (2037) | 50% (2037) | 73% (2037) |
 | qwen3.5_9b | 64% (1068) | 63% (1068) | 64% (1068) |
 | qwen3.5_9b-x-v2 | 53% (2149) | 54% (2149) | 53% (2149) |
-| qwen3.8_27B-off-x-v3 | 59% (107) | 63% (107) | 44% (107) |
+| qwen3.8_27B-off-x-v3 | 58% (108) | 63% (108) | 44% (108) |
 | qwen3.8_27B-off-x-v3-ripresa | 36% (763) | 55% (763) | 48% (763) |
 | qwen3.8_latest | 58% (2097) | 63% (2097) | 65% (2097) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 56% (747) | 61% (747) | 61% (747) |
@@ -221,7 +221,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gemma4_e4b-off-x-v3 | SAVICKAS | 20 | 2.2 | 1.0 | 2.5 | 2.9 | 2.9 | 2.3 | 2.6 | 3.0 | 2.43 | 10% | 75% |
 | gemma4_e4b-off-x-v3-ripresa | QPCC | 94 | 2.3 | 2.3 | 2.2 | 2.2 | 2.6 | 2.6 | 2.5 | 3.0 | 2.48 | 6% | 64% |
 | gemma4_e4b-off-x-v3-ripresa | QSA | 120 | 2.4 | 2.2 | 2.0 | 1.8 | 1.8 | 2.5 | 2.4 | 3.0 | 2.26 | 8% | 22% |
-| gemma4_e4b-off-x-v3-ripresa | SAVICKAS | 44 | 2.0 | 3.0 | 2.1 | 2.5 | 2.6 | 2.8 | 2.7 | 3.0 | 2.60 | 0% | 77% |
+| gemma4_e4b-off-x-v3-ripresa | SAVICKAS | 66 | 2.1 | 3.0 | 2.3 | 2.5 | 2.8 | 2.7 | 2.7 | 3.0 | 2.63 | 0% | 83% |
 | gemma4_e4b-x-v2 | QAP | 96 | 2.0 | 2.8 | 2.0 | 1.7 | 2.6 | 2.4 | 2.5 | 3.0 | 2.39 | 1% | 44% |
 | gemma4_e4b-x-v2 | QPCS | 108 | 2.0 | 2.4 | 2.0 | 1.8 | 2.5 | 2.6 | 2.5 | 3.0 | 2.35 | 6% | 47% |
 | gemma4_e4b-x-v2 | QSA | 132 | 2.1 | 2.0 | 2.0 | 1.0 | 2.0 | 2.7 | 2.1 | 3.0 | 2.12 | 11% | 8% |
