@@ -37,6 +37,7 @@ from .. import (
     personal_api,
     pii,
     recommendation_blocks,
+    stage_layout,
     thread_guard,
 )
 from .. import recommendation_service as _recommendation_service
@@ -498,6 +499,9 @@ async def get_guided_ui_texts(questionnaire_type: str = "QSA", lang: str = "it",
             ),
             "system_prompt_mode": s.system_prompt_mode,
             "color_theme": s.color_theme,
+            # Tappe a scelta (F4): solo il blocco libero è riordinabile. Un
+            # passo aggiunto a mano dall'admin non è nell'elenco e resta fisso.
+            "free_order": stage_layout.stage_kind(s) == "free",
             "suggested_questions": public_suggestions(s, lang, questions_by_step.get(s.id, [])),
         }
         for s in steps
@@ -531,8 +535,34 @@ async def get_guided_ui_texts(questionnaire_type: str = "QSA", lang: str = "it",
         result["text_guided_questions_intro"] = _sanitize_ztpi_user_text(result["text_guided_questions_intro"], lang)
         result["text_guided_conclusion"] = _sanitize_ztpi_user_text(result["text_guided_conclusion"], lang)
 
+    # Interruttore del selettore delle tappe (F4): spento = interfaccia di oggi.
+    result["stage_choice_ui"] = (
+        str(cfg_get("stage_choice_ui", "false") or "").strip().lower()
+        in {"true", "1", "on", "yes"}
+    )
+
     return result
 
+
+@router.get("/guided/progress")
+async def get_guided_progress(
+    session_id: str,
+    questionnaire_type: str = "QSA",
+    db: Session = Depends(get_db),
+    identity: dict = Depends(auth.get_identity_view_as),
+):
+    """Tappe fatte e mancanti di una sessione, solo per il proprietario (F4)."""
+    username = identity.get("username") or ""
+    from .memory import _require_session_owner
+    _require_session_owner(db, session_id, username)
+    progress = stage_layout.stage_progress(db, session_id, questionnaire_type, username)
+    return {
+        "session_id": session_id,
+        "questionnaire_type": questionnaire_type,
+        "covered": progress.covered,
+        "missing": progress.missing,
+        "current": progress.current,
+    }
 
 
 def _apply_idea_patch(response_content: str, *, questionnaire_type: str, username: str | None,

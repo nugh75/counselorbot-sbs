@@ -32,6 +32,33 @@ export function canSelectPhase(phases: readonly string[], target: string, agreem
     return phases.includes(target) && (!agreement || accepted || phases.indexOf(target) <= phases.indexOf(agreement));
 }
 
+export interface NextTarget {
+    mode: 'next' | 'choose' | 'synthesis';
+    options: string[];
+}
+
+// Tappe a scelta (F4): che cosa succede premendo «avanti» da `current`.
+// - percorso lineare o tappa fissa: si va alla fase successiva in ordine;
+// - tappa libera con tappe mancanti: si scelgono solo le mancanti;
+// - tutte le tappe libere fatte: si va alla sintesi (prima fase dopo il blocco).
+// L'accordo non accettato non offre ancora alcuna scelta.
+export function nextTargets(
+    phases: readonly string[],
+    freeIds: readonly string[],
+    covered: readonly string[],
+    current: string,
+    accepted = true,
+): NextTarget {
+    const free = freeIds.filter(id => phases.includes(id));
+    if (!free.length || !accepted || !free.includes(current)) return { mode: 'next', options: [] };
+    const done = new Set(covered);
+    const missing = free.filter(id => id !== current && !done.has(id));
+    if (missing.length > 0) return { mode: 'choose', options: missing };
+    const lastFreeIndex = Math.max(...free.map(id => phases.indexOf(id)));
+    const synthesis = phases[lastFreeIndex + 1];
+    return synthesis ? { mode: 'synthesis', options: [synthesis] } : { mode: 'next', options: [] };
+}
+
 export function explorationPayload(exploration?: Exploration): Exploration | undefined {
     return exploration ? { id: exploration.id, title: exploration.title, origin_phase: exploration.origin_phase, ...(exploration.origin_label ? { origin_label: exploration.origin_label } : {}) } : undefined;
 }
