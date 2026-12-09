@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-09T09:14",
+ "generated": "2026-12-09T09:22",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-off-x-v3-ripresa",
+   "giro": "v3-ripresa",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v3-ripresa»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3-ripresa",
+   "file": "qpcc-local-confuso.json",
+   "strumento": "QPCC",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "invertiti_bassi",
+   "turni_bot": 19,
+   "assoluto": 75.7,
+   "bloccanti": 0.0526,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 24,
+     "step": "qpcc-elaborazione",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 6.2,
+   "ttft_mediana": 6.14,
+   "finito": "2026-12-09T09:19:09+01:00"
+  },
   {
    "cartella": "qwen3.8_27B-off-x-v3-ripresa",
    "giro": "v3-ripresa",
