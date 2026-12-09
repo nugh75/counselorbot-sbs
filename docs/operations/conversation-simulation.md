@@ -188,6 +188,17 @@ la fornisce. Un 502 senza fase conserva l'origine indeterminata.
 
 ## Classifica e modifiche (pagine Ricerca)
 
+**Terzo giro.** `python3 scripts/build_round_queue.py --tier terzo --dry-run`
+mostra i 48 blocchi previsti su QSA, QPCC, Savickas e Pensare al futuro.
+I tre candidati sono Gemma 4 E4B, Gemma 4 12B e Qwen 3.8 27B, ciascuno
+sui medesimi quattro stili e con ragionamento spento. Il pilota e la
+valutazione umana alla cieca precedono la scrittura in coda con `--write`.
+La simulazione usa `--step-advance choice`. L'avanzamento è una scelta
+esplicita dello studente simulato. Una pausa, un turno fallito o il raggiungimento
+del limite di scambi vengono registrati senza aprire un altro passo.
+Pensare al futuro conserva schede, scenari e bozza dell'obiettivo nella
+trascrizione JSON. Il salvataggio esplicito è verificato nel pilota.
+
 Dopo ogni blocco il run programmato rigenera, nell'ordine, le etichette, `decisioni/classifica.json` (`label_decisions.py`), le righe della Classifica `decisioni/classifica-righe.json` (`leaderboard_rows.py`), le schede delle modifiche `esperimenti/modifiche.json` (`experiment_rows.py`) e l'indice del lettore chat `decisioni/chat-indice.json` (`chat_index.py`). L'istanza di test le legge in sola lettura (`RESEARCH_DOCS_SRC`, vedi `docs/operations/test-instance.md`) nelle pagine Ricerca → Classifica, Modifiche, Chat e Valutazioni. Nessuno di questi passi chiama il giudice: tutto si ricalcola dalle etichette e dai confronti in cache (`coppie.json`), in pochi secondi. `label_decisions.py --score-calibration` calcola inoltre i pre-punteggi del giudice sui task umani di calibrazione.
 
 Misure della Classifica (dettaglio e motivazioni nella griglia, «Come si legge»):
