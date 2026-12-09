@@ -36,8 +36,9 @@ MAX_STEP_TEXT = 240
 
 _CARDS_BLOCK_RE = re.compile(r"```futuro_cards[ \t]*\r?\n(.*?)```", re.DOTALL | re.IGNORECASE)
 _CARDS_OPEN_RE = re.compile(r"```futuro_cards\b[^\n]*(?:\n|$)", re.IGNORECASE)
-_SCENARIOS_BLOCK_RE = re.compile(r"```futuro_scenarios[ \t]*\r?\n(.*?)```", re.DOTALL | re.IGNORECASE)
-_SCENARIOS_OPEN_RE = re.compile(r"```futuro_scenarios\b[^\n]*(?:\n|$)", re.IGNORECASE)
+_SCENARIO_FENCE = r"```futuro_scenari(?:os)?"
+_SCENARIOS_BLOCK_RE = re.compile(_SCENARIO_FENCE + r"[ \t]*\r?\n(.*?)```", re.DOTALL | re.IGNORECASE)
+_SCENARIOS_OPEN_RE = re.compile(_SCENARIO_FENCE + r"\b[^\n]*(?:\n|$)", re.IGNORECASE)
 _PARTIAL_FENCE_RE = re.compile(r"(?:^|\n)`{1,3}([A-Za-z_]*)[ \t]*$")
 
 _CARDS_DIRECTIVE = (
@@ -57,19 +58,17 @@ _CARDS_DIRECTIVE = (
 )
 
 _SCENARIOS_DIRECTIVE = (
-    "[FUTURO FUTURE SCENARIOS] Before the closing marker, append one private block that the "
-    "person never sees. It proposes exactly three possible visions they can choose and edit; "
-    "the client shows them.\n"
+    "[FUTURO FUTURE SCENARIOS] The interface displays the three scenarios inside cards. "
+    "In the visible reply write one short sentence and one question about choosing or editing a card. "
+    "Put all scenario titles, stories and steps in the single private block only, with the exact fence below. "
+    "Do not repeat scenario content in the visible reply.\n"
     "```futuro_scenarios\n"
-    '{"scenarios": [{"title": "", "story": "", "steps": [""]}]}\n'
+    '{"scenarios": [{"title": "", "story": "", "steps": ["", ""]}]}\n'
     "```\n"
-    "Rules: exactly three scenarios. title = a short evocative title in the person's language. "
-    "story = a short narrative of an ordinary day some years from now, at most 700 characters, "
-    "calibrated to the age and school the person mentioned. steps = 2 to 4 possible steps to "
-    "get there, each at most 200 characters. Keep them diverse: one close to what they "
-    "described, one adjacent, one deliberately different but respectful of their values. They "
-    "are imaginative options, not predictions or recommendations. Write in the language of the "
-    "conversation and never mention the block to the person."
+    "Supply exactly three different options based on what the person said. Use a short title, "
+    "one sentence for the story (at most 220 characters), and exactly two short steps (up to 100 characters each). "
+    "One option is close to what they described, one is adjacent and one offers a respectful alternative. "
+    "Use the language of the conversation. These are editable options. Never mention the block syntax."
 )
 
 _DIRECTIVES = {
