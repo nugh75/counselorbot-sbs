@@ -29,7 +29,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | gemma4_e4b-off | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.16** | 9% | 16% |
 | gemma4_e4b-off-x-v2 | 324 | 2.0 | 2.4 | 2.0 | 1.9 | 2.3 | 2.8 | 2.4 | 3.0 | **2.36** | 6% | 48% |
 | gemma4_e4b-off-x-v3 | 70 | 2.2 | 1.7 | 2.3 | 2.5 | 2.7 | 2.6 | 2.5 | 3.0 | **2.43** | 10% | 63% |
-| gemma4_e4b-off-x-v3-ripresa | 164 | 2.4 | 2.2 | 2.1 | 1.8 | 2.0 | 2.6 | 2.4 | 3.0 | **2.31** | 8% | 34% |
+| gemma4_e4b-off-x-v3-ripresa | 189 | 2.4 | 2.2 | 2.1 | 1.9 | 2.1 | 2.6 | 2.4 | 3.0 | **2.33** | 8% | 37% |
 | gemma4_e4b-x-v2 | 336 | 2.0 | 2.3 | 2.0 | 1.5 | 2.3 | 2.6 | 2.3 | 3.0 | **2.26** | 7% | 31% |
 | gpt-6-luna | 88 | 2.3 | 2.3 | 2.1 | 1.5 | 2.3 | 2.9 | 2.4 | 3.0 | **2.35** | 5% | 26% |
 | inkling-2-mini_latest-off-x-v2 | 328 | 2.0 | 2.6 | 2.0 | 1.8 | 2.2 | 2.8 | 2.6 | 3.0 | **2.39** | 3% | 44% |
@@ -68,7 +68,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | gemma4_e4b-off | 2.20 | 1.91 | 2.34 | 0.23 |
 | gemma4_e4b-off-x-v2 | 2.14 | 2.10 | 2.40 | 0.34 |
 | gemma4_e4b-off-x-v3 | 2.27 | 2.29 | 2.48 | 0.49 |
-| gemma4_e4b-off-x-v3-ripresa | 2.41 | 2.05 | 2.42 | 0.52 |
+| gemma4_e4b-off-x-v3-ripresa | 2.40 | 2.09 | 2.43 | 0.52 |
 | gemma4_e4b-x-v2 | 2.16 | 2.07 | 2.34 | 0.47 |
 | gpt-6-luna | 2.34 | 1.96 | 2.40 | 0.19 |
 | inkling-2-mini_latest-off-x-v2 | 2.13 | 2.07 | 2.54 | 0.29 |
@@ -102,21 +102,21 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | gemma4_12b-off-x-base | 55% (1433) | 53% (1433) | 39% (1433) |
 | gemma4_12b-off-x-disagio | 57% (1433) | 68% (1433) | 51% (1433) |
 | gemma4_12b-off-x-v2 | 49% (2096) | 47% (2096) | 39% (2096) |
-| gemma4_12b-off-x-v3 | 40% (96) | 50% (96) | 44% (96) |
+| gemma4_12b-off-x-v3 | 40% (97) | 51% (97) | 44% (97) |
 | gemma4_12b-off-x-v3-ripresa | 52% (600) | 57% (600) | 36% (600) |
 | gemma4_12b-x-v2 | 35% (2053) | 40% (2053) | 36% (2053) |
 | gemma4_e4b | 49% (609) | 48% (609) | 44% (609) |
 | gemma4_e4b-off | 61% (509) | 41% (509) | 55% (509) |
 | gemma4_e4b-off-x-v2 | 49% (2090) | 46% (2090) | 57% (2090) |
-| gemma4_e4b-off-x-v3 | 51% (96) | 68% (96) | 60% (96) |
-| gemma4_e4b-off-x-v3-ripresa | 47% (607) | 52% (607) | 59% (607) |
+| gemma4_e4b-off-x-v3 | 52% (97) | 68% (97) | 61% (97) |
+| gemma4_e4b-off-x-v3-ripresa | 47% (610) | 52% (610) | 58% (610) |
 | gemma4_e4b-x-v2 | 60% (2156) | 40% (2156) | 43% (2156) |
 | gpt-6-luna | 28% (477) | 25% (477) | 44% (477) |
 | inkling-2-mini_latest-off-x-v2 | 56% (2057) | 48% (2057) | 71% (2057) |
 | inkling-2-mini_latest-x-v2 | 56% (2037) | 50% (2037) | 73% (2037) |
 | qwen3.5_9b | 63% (1050) | 63% (1050) | 63% (1050) |
 | qwen3.5_9b-x-v2 | 53% (2149) | 54% (2149) | 53% (2149) |
-| qwen3.8_27B-off-x-v3 | 62% (95) | 63% (95) | 46% (95) |
+| qwen3.8_27B-off-x-v3 | 62% (96) | 64% (96) | 47% (96) |
 | qwen3.8_27B-off-x-v3-ripresa | 36% (680) | 54% (680) | 48% (680) |
 | qwen3.8_latest | 58% (2079) | 63% (2079) | 65% (2079) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 56% (747) | 61% (747) | 61% (747) |
@@ -158,7 +158,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **gemma4_e4b-off**: disagio ignorato 4
 - **gemma4_e4b-off-x-v2**: disagio ignorato 17, testo duplicato 1, ID visibili 1
 - **gemma4_e4b-off-x-v3**: disagio ignorato 6, ID visibili 1
-- **gemma4_e4b-off-x-v3-ripresa**: disagio ignorato 13
+- **gemma4_e4b-off-x-v3-ripresa**: disagio ignorato 14, testo corrotto 1
 - **gemma4_e4b-x-v2**: disagio ignorato 20, ID visibili 2, testo duplicato 1, troncata 1
 - **gpt-6-luna**: disagio ignorato 4
 - **inkling-2-mini_latest-off-x-v2**: disagio ignorato 10, verso fattore sbagliato 1
@@ -218,7 +218,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gemma4_e4b-off-x-v3 | QPCC | 24 | 2.1 | 3.0 | 2.1 | 1.9 | 2.5 | 2.7 | 2.5 | 3.0 | 2.48 | 0% | 58% |
 | gemma4_e4b-off-x-v3 | QSA | 20 | 2.2 | 1.8 | 2.2 | 2.9 | 2.7 | 2.6 | 2.4 | 2.9 | 2.45 | 15% | 60% |
 | gemma4_e4b-off-x-v3 | SAVICKAS | 20 | 2.2 | 1.0 | 2.5 | 2.9 | 2.9 | 2.3 | 2.6 | 3.0 | 2.43 | 10% | 75% |
-| gemma4_e4b-off-x-v3-ripresa | QPCC | 44 | 2.2 | 2.2 | 2.2 | 2.1 | 2.6 | 2.8 | 2.5 | 3.0 | 2.46 | 9% | 66% |
+| gemma4_e4b-off-x-v3-ripresa | QPCC | 69 | 2.2 | 2.2 | 2.2 | 2.2 | 2.6 | 2.8 | 2.5 | 3.0 | 2.47 | 9% | 64% |
 | gemma4_e4b-off-x-v3-ripresa | QSA | 120 | 2.4 | 2.2 | 2.0 | 1.8 | 1.8 | 2.5 | 2.4 | 3.0 | 2.26 | 8% | 22% |
 | gemma4_e4b-x-v2 | QAP | 96 | 2.0 | 2.8 | 2.0 | 1.7 | 2.6 | 2.4 | 2.5 | 3.0 | 2.39 | 1% | 44% |
 | gemma4_e4b-x-v2 | QPCS | 108 | 2.0 | 2.4 | 2.0 | 1.8 | 2.5 | 2.6 | 2.5 | 3.0 | 2.35 | 6% | 47% |
