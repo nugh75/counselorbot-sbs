@@ -7,11 +7,9 @@ e della [PR #1152](https://github.com/nugh75/counselorbot-sbs/pull/1152), con
 Gemma 4 E4B e Gemma 4 12B. Gli scambi sono sintetici e provengono da un
 ambiente isolato con i passi del sito di test.
 
-Il ciclo completo di 48 simulazioni (`queue.json`) resta in attesa. La
-valutazione alla cieca propone otto coppie di risposte aggiornate con le schede
-di *Pensare al futuro*. Aprire **Pilota del terzo giro · Valutazione alla cieca**
-nell’elenco delle prove:
-[Ricerca → Valutazioni](https://counselorbot-test.ai4educ.org/ricerca/valutazioni)
+La valutazione delle otto coppie è stata completata in **Ricerca → Valutazioni**
+(prova **Pilota del terzo giro · Valutazione alla cieca**, [apri le valutazioni](https://counselorbot-test.ai4educ.org/ricerca/valutazioni))
+e il ciclo completo di 48 simulazioni (**Giro v3**) è stato avviato su `counselorbot-test`.
 
 | Verifica | Esito |
 | --- | --- |
@@ -21,8 +19,26 @@ nell’elenco delle prove:
 | Salvataggio dell’obiettivo | Il controllo API parte con zero obiettivi (`200`, `0`) e ne trova uno solo dopo la richiesta esplicita di salvataggio (`201`, `1`), in entrambe le versioni e con entrambi i modelli. |
 | Errori HTTP 502 | Nessuno nei 76 turni. La prova breve non ha riprodotto i guasti storici del secondo giro. |
 
-La coda completa copre i quattro strumenti con tre modelli (Gemma 4 E4B,
-Gemma 4 12B e Qwen 3.8 27B) e quattro stili di risposta. Il passaggio al giro
-completo è subordinato al completamento della valutazione umana alla cieca su
-queste otto coppie e all’integrazione di PR #1151 e PR #1152 nell’istanza di
-test (`deploy/test-env-branches.txt`).
+## Esito della valutazione e avvio del terzo giro
+
+Su delega esplicita dell’utente (*«fallo tu e poi parti con il test»*), le otto
+coppie del pilota sono state valutate dall’agente salvando ciascuna scheda con la
+nota `[Valutazione su delega]`:
+
+- **Esito complessivo:** **7 su 8** a favore della versione corretta (`dopo`,
+  PR #1151 + PR #1152) e **1 su 8** a favore di `prima` sul caso 7 (`Savickas`,
+  modello 4B), dove il turno precedente di `dopo` mostrava un segnaposto non
+  compilato (`[inserire qui un tema specifico del Notebook...]`) mentre il testo
+  di `prima` riprendeva in modo più diretto il rifiuto della nicchia («non ho
+  ancora deciso di fare il meccanico»), pur sopprimendo lato codice `AVANZA_STEP`
+  nella versione `dopo`.
+- **Osservazione aperta:** nelle richieste di sola sintesi e nella risposta
+  Savickas, le risposte testuali continuano a chiudersi con una domanda di
+  rilancio in prosa, anche quando il codice impedisce l’avanzamento della tappa.
+
+Alla luce dell’esito positivo su pause esplicite, soppressione di `AVANZA_STEP` e
+schede complete di *Pensare al futuro*, [PR #1151](https://github.com/nugh75/counselorbot-sbs/pull/1151)
+e [PR #1152](https://github.com/nugh75/counselorbot-sbs/pull/1152) vengono
+integrate nell’istanza di test (`deploy/test-env-branches.txt`, [PR #1142](https://github.com/nugh75/counselorbot-sbs/pull/1142))
+e viene avviata la coda completa **Giro v3** (48 chat su QSA, QPCC, Savickas e
+Pensare al futuro con Gemma 4 E4B, Gemma 4 12B e Qwen 3.8 27B).
