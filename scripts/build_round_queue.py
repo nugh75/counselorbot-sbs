@@ -4,6 +4,7 @@
 Usage:
   python3 scripts/build_round_queue.py --tier screening --round v3 --dry-run
   python3 scripts/build_round_queue.py --tier finale --from-round v2 --top 3 --round v2-finale --dry-run
+  python3 scripts/build_round_queue.py --tier terzo --round v3 --dry-run
   python3 scripts/build_round_queue.py --self-test
 """
 from __future__ import annotations
@@ -30,6 +31,8 @@ DEFAULT_VARIANTS = [
 
 FINALE_INSTRUMENTS = ["QSA", "QPCS", "QAP", "ZTPI", "SAVICKAS"]
 FINALE_PERSONAS = ["in-difficolta", "confuso", "inglese", "ritorno"]
+THIRD_ROUND_INSTRUMENTS = ["QSA", "QPCC", "SAVICKAS", "FUTURO"]
+THIRD_ROUND_VARIANTS = [("gemma4:e4b", "off"), ("gemma4:12b", "off"), ("qwen3.8:27B", "off")]
 UNRELIABLE_SHARE = 0.20
 
 
@@ -84,9 +87,12 @@ def screening_blocks(round_id: str, variants: list[tuple[str, str]] | None = Non
     return blocks
 
 
-def finale_blocks(round_id: str, variants: list[tuple[str, str]], seed: int = 17, max_step_turns: int = 4) -> list[dict]:
+def finale_blocks(
+    round_id: str, variants: list[tuple[str, str]], seed: int = 17, max_step_turns: int = 4,
+    instruments: list[str] | None = None, step_advance: str = "signal",
+) -> list[dict]:
     blocks = []
-    for inst in FINALE_INSTRUMENTS:
+    for inst in FINALE_INSTRUMENTS if instruments is None else instruments:
         for persona in FINALE_PERSONAS:
             for model, r in variants:
                 folder = folder_name(model, r)
@@ -95,7 +101,7 @@ def finale_blocks(round_id: str, variants: list[tuple[str, str]], seed: int = 17
                     "args": [
                         "--only", inst,
                         "--personas", persona,
-                        "--step-advance", "signal",
+                        "--step-advance", step_advance,
                         "--max-step-turns", str(max_step_turns),
                         "--profile", "by-persona",
                         "--stream",
@@ -136,14 +142,19 @@ def self_test() -> int:
     assert "--stream" in fin[0]["args"] and "--step-advance" in fin[0]["args"] and "by-persona" in fin[0]["args"]
     merged, added = merge_queue({"blocks": [fin[0]]}, fin)
     assert added == len(fin) - 1 and len(merged["blocks"]) == len(fin)
+    third = finale_blocks("v3", THIRD_ROUND_VARIANTS, instruments=THIRD_ROUND_INSTRUMENTS, step_advance="choice")
+    assert len(third) == 48
+    assert {block["args"][1] for block in third} == set(THIRD_ROUND_INSTRUMENTS)
+    assert {block["model"] for block in third} == {model for model, _ in THIRD_ROUND_VARIANTS}
+    assert all("choice" in block["args"] for block in third)
     print("self-test ok")
     return 0
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--tier", choices=["screening", "finale"], default="finale")
-    ap.add_argument("--round", default="v2-finale")
+    ap.add_argument("--tier", choices=["screening", "finale", "terzo"], default="finale")
+    ap.add_argument("--round", default=None)
     ap.add_argument("--from-round", default="v2")
     ap.add_argument("--top", type=int, default=3)
     ap.add_argument("--seed", type=int, default=17)
@@ -155,10 +166,15 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     if args.self_test:
         return self_test()
+    if args.round is None:
+        args.round = "v3" if args.tier == "terzo" else "v2-finale"
 
     if args.tier == "screening":
         blocks = screening_blocks(args.round, seed=args.seed)
         variants = DEFAULT_VARIANTS
+    elif args.tier == "terzo":
+        variants = THIRD_ROUND_VARIANTS
+        blocks = finale_blocks(args.round, variants, seed=args.seed, instruments=THIRD_ROUND_INSTRUMENTS, step_advance="choice")
     else:
         rows_doc = json.load(open(args.rows, encoding="utf-8"))
         variants = select_top_variants(rows_doc.get("rows", []), args.from_round, args.top)
