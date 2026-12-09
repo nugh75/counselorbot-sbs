@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-09T12:58",
+ "generated": "2026-12-09T13:05",
  "chats": [
+  {
+   "cartella": "qwen3.8_27B-off-x-v3-ripresa",
+   "giro": "v3-ripresa",
+   "variante": "qwen3.8_27B · senza ragionamento · prova «v3-ripresa»",
+   "modello": "qwen3.8_27B",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3-ripresa",
+   "file": "savickas-local-inglese.json",
+   "strumento": "SAVICKAS",
+   "studente": "inglese",
+   "canale": "local",
+   "profilo": "invertiti_bassi",
+   "turni_bot": 22,
+   "assoluto": 81.6,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "testo corrotto"
+   ],
+   "turni_rotti": [
+    {
+     "i": 32,
+     "step": "savickas-final",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 7.8,
+   "ttft_mediana": 7.75,
+   "finito": "2026-12-09T13:03:50+01:00"
+  },
   {
    "cartella": "gemma4_12b-off-x-v3-ripresa",
    "giro": "v3-ripresa",
