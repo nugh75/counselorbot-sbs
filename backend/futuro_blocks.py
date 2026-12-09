@@ -36,10 +36,19 @@ MAX_STEP_TEXT = 240
 
 _CARDS_BLOCK_RE = re.compile(r"```futuro_cards[ \t]*\r?\n(.*?)```", re.DOTALL | re.IGNORECASE)
 _CARDS_OPEN_RE = re.compile(r"```futuro_cards\b[^\n]*(?:\n|$)", re.IGNORECASE)
-_SCENARIO_FENCE = r"```futuro_scenari(?:os)?"
-_SCENARIOS_BLOCK_RE = re.compile(_SCENARIO_FENCE + r"[ \t]*\r?\n(.*?)```", re.DOTALL | re.IGNORECASE)
-_SCENARIOS_OPEN_RE = re.compile(_SCENARIO_FENCE + r"\b[^\n]*(?:\n|$)", re.IGNORECASE)
+_SCENARIO_NAME = r"futuro_scenari(?:os)?"
+_SCENARIO_FENCE = r"```" + _SCENARIO_NAME
+_SCENARIO_TAG = r"<" + _SCENARIO_NAME + r"[ \t]*(?:>|\r?\n|$)"
+_SCENARIOS_BLOCKS = (
+    re.compile(_SCENARIO_FENCE + r"[ \t]*\r?\n(.*?)```", re.DOTALL | re.IGNORECASE),
+    re.compile(_SCENARIO_TAG + r"(.*?)</" + _SCENARIO_NAME + r"[ \t]*>", re.DOTALL | re.IGNORECASE),
+)
+_SCENARIOS_OPEN = (
+    re.compile(_SCENARIO_FENCE + r"\b[^\n]*(?:\n|$)", re.IGNORECASE),
+    re.compile(_SCENARIO_TAG, re.IGNORECASE),
+)
 _PARTIAL_FENCE_RE = re.compile(r"(?:^|\n)`{1,3}([A-Za-z_]*)[ \t]*$")
+_PARTIAL_TAG_RE = re.compile(r"(?:^|\n)<([A-Za-z_]*)[ \t]*$")
 
 _CARDS_DIRECTIVE = (
     "[FUTURO STRENGTH CARDS] Before the closing marker, append one private block "
@@ -63,7 +72,7 @@ _SCENARIOS_DIRECTIVE = (
     "Put all scenario titles, stories and steps in the single private block only, with the exact fence below. "
     "Do not repeat scenario content in the visible reply.\n"
     "```futuro_scenarios\n"
-    '{"scenarios": [{"title": "", "story": "", "steps": ["", ""]}]}\n'
+    '{\n  "scenarios": [\n    {"title": "", "story": "", "steps": ["", ""]}\n  ]\n}\n'
     "```\n"
     "Supply exactly three different options based on what the person said. Use a short title, "
     "one sentence for the story (at most 220 characters), and exactly two short steps (up to 100 characters each). "
@@ -87,17 +96,21 @@ def directive(phase: str | None) -> str:
 
 def strip_for_display(text: str) -> str:
     """Nasconde i blocchi completi, aperti o ancora in streaming."""
-    if not text or "`" not in text:
+    if not text:
         return text
     cleaned = _CARDS_BLOCK_RE.sub("", text)
-    cleaned = _SCENARIOS_BLOCK_RE.sub("", cleaned)
-    for pattern in (_CARDS_OPEN_RE, _SCENARIOS_OPEN_RE):
+    for pattern in _SCENARIOS_BLOCKS:
+        cleaned = pattern.sub("", cleaned)
+    for pattern in (_CARDS_OPEN_RE, *_SCENARIOS_OPEN):
         match = pattern.search(cleaned)
         if match:
             cleaned = cleaned[: match.start()]
     partial = _PARTIAL_FENCE_RE.search(cleaned)
     if partial and any(name.startswith(partial.group(1).lower()) for name in ("futuro_cards", "futuro_scenarios")):
         cleaned = cleaned[: partial.start()]
+    partial_tag = _PARTIAL_TAG_RE.search(cleaned)
+    if partial_tag and "futuro_scenarios".startswith(partial_tag.group(1).lower()):
+        cleaned = cleaned[: partial_tag.start()]
     return cleaned.rstrip() if cleaned != text else text
 
 
@@ -106,10 +119,11 @@ def extract(text: str) -> tuple[str, dict]:
     if not text:
         return "", {"cards": [], "scenarios": []}
     cards_payloads = [match.group(1) for match in _CARDS_BLOCK_RE.finditer(text)]
-    scenarios_payloads = [match.group(1) for match in _SCENARIOS_BLOCK_RE.finditer(text)]
+    scenarios_payloads = [match.group(1) for pattern in _SCENARIOS_BLOCKS for match in pattern.finditer(text)]
     cleaned = _CARDS_BLOCK_RE.sub("", text)
-    cleaned = _SCENARIOS_BLOCK_RE.sub("", cleaned)
-    for open_re, payloads in ((_CARDS_OPEN_RE, cards_payloads), (_SCENARIOS_OPEN_RE, scenarios_payloads)):
+    for pattern in _SCENARIOS_BLOCKS:
+        cleaned = pattern.sub("", cleaned)
+    for open_re, payloads in ((_CARDS_OPEN_RE, cards_payloads), *((pattern, scenarios_payloads) for pattern in _SCENARIOS_OPEN)):
         match = open_re.search(cleaned)
         if match:
             # Blocco troncato a fine risposta: si legge solo se il JSON e' intero.
