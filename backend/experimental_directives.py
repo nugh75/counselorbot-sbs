@@ -24,6 +24,10 @@ DIRECTIVES: dict[str, str] = {
         "said and say clearly that a score describes a way of studying, not their worth. No praise, no "
         "minimising, no factor or score explanation before it. Then continue with the current step."
     ),
+    # F2 (#1160): non è un testo in coda. La chiave è letta dal contratto del
+    # turno (`prompt_contract.turn_contract`) per una domanda sola all'apertura
+    # della tappa; qui resta registrata perché `enabled` la riconosca.
+    "no_follow_up": "",
 }
 
 
@@ -35,6 +39,7 @@ def enabled(configs: dict | None) -> list[str]:
 
 
 def apply(system_prompt: str, keys: list[str]) -> str:
-    if not keys:
+    texts = [DIRECTIVES[key] for key in keys if DIRECTIVES.get(key)]
+    if not texts:
         return system_prompt
-    return system_prompt.rstrip() + "\n\n" + "\n\n".join(DIRECTIVES[key] for key in keys)
+    return system_prompt.rstrip() + "\n\n" + "\n\n".join(texts)
