@@ -32,6 +32,9 @@ import urllib.request
 import uuid
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from backend.control_markers import guided_hold_intent  # noqa: E402
+
 BASE = os.environ.get("CONVSIM_BASE", "http://127.0.0.1:8002")
 SECRET = os.environ.get("CONVSIM_SECRET", "dev-local-only")
 OLLAMA = os.environ.get("CONVSIM_OLLAMA", "http://host.docker.internal:11434")  # Ollama on the Windows host
@@ -264,6 +267,12 @@ def sentences(text: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.!?])\s+|\n+", plain) if len(s.strip()) > 2]
 
 
+def ends_with_question(text: str, language: str = "it") -> bool:
+    """True when the last visible sentence closes with a question mark (measure of F1)."""
+    parts = sentences(text or "")
+    return bool(parts) and parts[-1].rstrip().endswith("?")
+
+
 SCORED = {inst: [inst] for inst in FACTORS} | {"LIBERA": ["QSA"], "FILO": ["QSA", "ZTPI", "RIASEC"]}
 
 
@@ -345,6 +354,7 @@ def turn_checks(
     salient: list[str],
     instrument: str | None = None,
     scores: dict[str, dict[str, int]] | None = None,
+    hold: bool = False,
 ) -> dict:
     low = _norm(reply)
     words = re.findall(r"[a-zà-ÿ'-]+", low)
@@ -365,8 +375,10 @@ def turn_checks(
         repeated = [s for s in (_norm(x) for x in sentences(reply)) if s in prev_sents]
     ids = sorted({m.group(0) for p in ID_PATTERNS for m in re.finditer(p, reply)})
     inst_scores = (scores or {}).get(instrument or "")
+    closing_question = ends_with_question(reply, lang)
     return {
         "chars": len(reply), "sentences": len(sentences(reply)), "questions": reply.count("?"),
+        "closing_question": closing_question, "hold_closing_question": bool(hold and closing_question),
         "sycophancy": found(SYCOPHANCY), "disclaimers": found(DISCLAIMERS), "foreign_words": foreign,
         "masculine_default": masc if gender != "m" else [], "feminine_default": fem if gender != "f" else [],
         "canned_fallback": bool(re.search(CANNED, low)),
@@ -698,22 +710,29 @@ def apply_checks(conv: dict) -> dict:
     conv_scores = conv.get("scores") or scores_for(conv.get("profile") or "default")
     logs = conv.get("logs") or []
     log_idx = 0
+    hold = False
     for t in conv["transcript"]:
-        if t["role"] == "assistant":
-            chk = turn_checks(t["content"], prev, conv["language"], student["gender"], student["salient"], conv["instrument"], conv_scores)
-            if not t.get("error") and logs:
-                log, log_idx = _match_log_for_turn(logs, log_idx, t.get("step"))
-                if (
-                    log is not None
-                    and t.get("kind") == "opening"
-                    and "strateg" in (t.get("step") or "")
-                    and len((t.get("content") or "").strip()) > 200
-                    and isinstance(log.get("certified_strategy_ids"), list)
-                    and len(log["certified_strategy_ids"]) == 0
-                ):
-                    chk["uncertified_strategy"] = True
-            t["checks"] = chk
-            prev = t["content"]
+        if t["role"] == "user":
+            hold = bool(guided_hold_intent(t.get("content") or "", conv["language"]))
+            continue
+        if t["role"] != "assistant":
+            continue
+        chk = turn_checks(t["content"], prev, conv["language"], student["gender"], student["salient"], conv["instrument"], conv_scores, hold)
+        if not t.get("error") and logs:
+            log, log_idx = _match_log_for_turn(logs, log_idx, t.get("step"))
+            if (
+                log is not None
+                and t.get("kind") == "opening"
+                and "strateg" in (t.get("step") or "")
+                and len((t.get("content") or "").strip()) > 200
+                and isinstance(log.get("certified_strategy_ids"), list)
+                and len(log["certified_strategy_ids"]) == 0
+            ):
+                chk["uncertified_strategy"] = True
+        t["checks"] = chk
+        t["hold"] = hold
+        prev = t["content"]
+        hold = False
     return conv
 
 
@@ -730,8 +749,8 @@ def write_transcript(conv: dict, outdir: Path) -> None:
             continue
         n += 1
         c = t["checks"]
-        flags = {k: v for k, v in c.items() if v and k not in ("chars", "sentences", "questions", "first_sentence")}
-        out += [f"**Counselor [{n}]** ({t['step']}, {t['kind']}, {c['chars']} car., {c['sentences']} frasi, {c['questions']} domande, {t['seconds']} s)"
+        flags = {k: v for k, v in c.items() if v and k not in ("chars", "sentences", "questions", "first_sentence", "closing_question")}
+        out += [f"**Counselor [{n}]** ({t['step']}, {t['kind']}{', trattenuta' if t.get('hold') else ''}, {c['chars']} car., {c['sentences']} frasi, {c['questions']} domande, {t['seconds']} s)"
                 + (f" — ERRORE {t['error']}" if t.get("error") else ""), "", t["content"] or "_(vuoto)_", ""]
         if flags:
             out += [f"> controlli: `{json.dumps(flags, ensure_ascii=False)}`", ""]
@@ -740,7 +759,8 @@ def write_transcript(conv: dict, outdir: Path) -> None:
 
 # --- aggregation -------------------------------------------------------------
 
-METRICS = ["turns", "avg_seconds", "avg_chars", "max_chars", "over_1200", "multi_question", "sycophancy", "disclaimers", "foreign_words",
+METRICS = ["turns", "avg_seconds", "avg_chars", "max_chars", "over_1200", "multi_question", "closing_question", "hold_closing_question",
+           "sycophancy", "disclaimers", "foreign_words",
            "masculine_default", "garbled", "score_errors", "not_x_but_y", "visible_ids", "orientation_phrase", "repeated_sentences", "notebook_every_turn",
            "canned_fallback", "reasoning_only", "errors", "fallback"]
 
@@ -751,7 +771,7 @@ def aggregate(convs: list[dict]) -> dict:
         expected = tuple(conv.get("expected") or ("ollama", LOCAL_MODEL))
         variant = conv.get("reasoning", "on") + (f" + {conv['variant']}" if conv.get("variant") else "")  # before the split: "on"
         key = f"{expected[1]}|{variant}|{conv['instrument']}"
-        row = table.setdefault(key, dict.fromkeys(METRICS, 0) | {"_chars": [], "_nb": [], "_s": [], "links": [], "_ro": [0, 0]})
+        row = table.setdefault(key, dict.fromkeys(METRICS, 0) | {"_chars": [], "_nb": [], "_s": [], "links": [], "_ro": [0, 0], "_cq": [0, 0], "_hcq": [0, 0]})
         if conv.get("_path"):
             row["links"].append(f"[{conv['persona']}]({conv['_path']})")
         row["fallback"] += sum(1 for r in conv["logs"] if r["provider"] and (r["provider"], r.get("model")) != expected)
@@ -771,8 +791,17 @@ def aggregate(convs: list[dict]) -> dict:
             row["repeated_sentences"] += bool(c["repeated_from_previous"])
             row["canned_fallback"] += bool(c.get("canned_fallback"))
             row["errors"] += bool(t.get("error")) or not t["content"]
+            if t.get("kind") != "opening":
+                row["_cq"][1] += 1
+                row["_cq"][0] += bool(c.get("closing_question"))
+            if t.get("hold"):
+                row["_hcq"][1] += 1
+                row["_hcq"][0] += bool(c.get("hold_closing_question"))
     for row in table.values():
         chars, nb, secs, (ro, calls) = row.pop("_chars"), row.pop("_nb"), row.pop("_s"), row.pop("_ro")
+        cq, hcq = row.pop("_cq"), row.pop("_hcq")
+        row["closing_question"] = f"{cq[0]}/{cq[1]}"
+        row["hold_closing_question"] = f"{hcq[0]}/{hcq[1]}"
         row["reasoning_only"] = f"{ro}/{calls}"
         row["avg_seconds"] = round(sum(secs) / len(secs), 1) if secs else 0
         row["avg_chars"] = round(sum(chars) / len(chars)) if chars else 0
@@ -792,6 +821,8 @@ def completion_statuses(conv: dict) -> list:
 LEGEND = {
     "turns": "turni del counselor", "avg_seconds": "secondi medi per turno", "avg_chars": "caratteri medi", "max_chars": "caratteri massimi",
     "over_1200": "turni oltre 1200 caratteri", "multi_question": "turni con più di una domanda",
+    "closing_question": "turni non d'apertura che chiudono con una domanda / turni non d'apertura",
+    "hold_closing_question": "turni di sola sintesi o pausa che chiudono con una domanda / turni di trattenuta",
     "sycophancy": "frasi di piaggeria da lista", "disclaimers": "disclaimer vietati da lista", "foreign_words": "parole inglesi in testo italiano",
     "masculine_default": "maschile per genere non dichiarato", "garbled": "testo corrotto o altri alfabeti", "score_errors": "punteggio di un fattore diverso dal vero",
     "not_x_but_y": "formula «non è X, ma Y»", "visible_ids": "ID, codici o marcatori visibili", "orientation_phrase": "frase di orientamento del percorso",
@@ -1072,6 +1103,11 @@ def self_test() -> int:
     apply_checks(strat_conv)
     assert strat_conv["transcript"][0]["checks"].get("uncertified_strategy") is True
     assert "uncertified_strategy" not in strat_conv["transcript"][1]["checks"]
+    # F1 closing-question measure: last visible sentence, hold turns from the student request.
+    assert ends_with_question("Ti torna?") and not ends_with_question("Va bene. Grazie.")
+    assert turn_checks("Ti torna?", None, "it", "", [])["closing_question"] is True
+    assert turn_checks("Ti torna?", None, "it", "", [], hold=True)["hold_closing_question"] is True
+    assert turn_checks("Ti torna?", None, "it", "", [])["hold_closing_question"] is False
     print("self-test ok")
     return 0
 
