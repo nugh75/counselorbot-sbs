@@ -94,6 +94,19 @@ def test_stage_progress_counts_only_the_owner_student_messages():
         assert (empty.covered, empty.missing, empty.current) == ([], [], None)
 
 
+@pytest.fixture(autouse=True)
+def _isolated_ai_service(monkeypatch):
+    """Pin the real AIService on the test DB (test isolation, #1182).
+
+    test_smoke (imported by other suites and before this module in the full
+    suite) replaces ``chat_routes.AIService`` with a fake bound to its own DB
+    that has no ``stage_choice_ui`` key. That leaked here, so the flag read
+    stayed False even after enabling the config on this isolated session.
+    """
+    from backend.ai_service import AIService as RealAIService
+    monkeypatch.setattr(chat_routes, "AIService", RealAIService)
+
+
 def _app(db, username: str) -> TestClient:
     app = FastAPI()
     app.include_router(chat_routes.router)
