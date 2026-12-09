@@ -36,6 +36,8 @@ Criteria types:
   confronto_min        dopo wins >= valore of the direct comparisons with prima, on every dimension
   tempo_max            dopo median seconds per reply <= valore x prima
   difetto_ridotto      the named blocker is rarer after than before (share of bot turns)
+  quota_max            dopo: share of bot turns where the simulator check `controllo` (one of QUOTE) holds <= valore,
+                       on the turns it applies to (the checks are recomputed from the saved transcripts)
 """
 from __future__ import annotations
 
@@ -50,6 +52,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import label_decisions as L  # noqa: E402
+import simulate_conversations as S  # noqa: E402
 from leaderboard_rows import GIRI, wilson  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,6 +70,13 @@ DEFECTS = {
     "sigle_visibili": lambda t: bool((t.get("checks") or {}).get("visible_ids")),
     "ripiego": lambda t: bool((t.get("checks") or {}).get("canned_fallback")),
 }
+# Direct shares of simulator checks (#1167): name -> (check, which bot turns count).
+QUOTE = {
+    "closing_question": ("closing_question", lambda t: t.get("kind") != "opening"),
+    "hold_closing_question": ("closing_question", lambda t: t.get("hold")),
+    "stage_announced": ("stage_announced", None),
+    "missing_stage_content": ("missing_stage_content", None),
+}
 SCHEDA_REQUIRED = ("problema_breve", "problema", "passi", "attese", "prima", "dopo")
 
 
@@ -77,7 +87,7 @@ def conversations(folder: str) -> dict[str, tuple[dict, dict]]:
         name = os.path.basename(path)
         labelled = os.path.join(L.OUT, folder, name)
         if os.path.exists(labelled):
-            out[name] = (json.load(open(path)), json.load(open(labelled)))
+            out[name] = (S.apply_checks(json.load(open(path))), json.load(open(labelled)))
     return out
 
 
@@ -102,7 +112,20 @@ def side(convs: dict, names: set[str]) -> dict:
         **{f"rotte_{s}": (round(worst[s] / n, 4) if n else None) for s in L.SEVERITY_ORDER},
         "difetti": {k: round(v / n, 4) for k, v in counts.most_common()} if n else {},
         "secondi": round(statistics.median(secs), 1) if secs else None,
+        "quote": quote_shares([convs[n][0] for n in ordered]),
     }
+
+
+def quote_shares(transcripts: list[dict]) -> dict:
+    """{name: {quota, n}} of each QUOTE check over the bot turns it applies to."""
+    out = {}
+    for name, (key, keep) in QUOTE.items():
+        hits = [bool(t["checks"][key]) for c in transcripts for t in c.get("transcript", [])
+                if t.get("role") == "assistant" and not t.get("error") and (t.get("checks") or {}).get(key) is not None
+                and (keep is None or keep(t))]
+        if hits:
+            out[name] = {"quota": round(sum(hits) / len(hits), 4), "n": len(hits)}
+    return out
 
 
 def direct(before: str, after: str, pairs: list[tuple[str, str, dict]]) -> dict:
@@ -151,6 +174,10 @@ def check(criterion: dict, before: dict, after: dict, h2h: dict) -> dict:
         name = criterion["difetto"]
         b, a = before["difetti"].get(name, 0.0), after["difetti"].get(name, 0.0)
         ok, detail = a < b or (a == b == 0), f"{b:.1%} → {a:.1%}"
+    elif kind == "quota_max" and criterion["controllo"] in (after.get("quote") or {}):
+        b, a = (before.get("quote") or {}).get(criterion["controllo"]), after["quote"][criterion["controllo"]]
+        ok = a["quota"] <= value
+        detail = (f"{b['quota']:.0%} ({b['n']}) → " if b else "") + f"{a['quota']:.0%} ({a['n']})"
     return {**criterion, "superato": ok, "valore_misurato": detail}
 
 
@@ -418,6 +445,15 @@ def self_test() -> int:
         assert check({"tipo": "bloccanti_non_peggio"}, b_side, a_noise, {})["superato"] is True
         assert check({"tipo": "bloccanti_non_peggio"}, b_side, a_total_spike, {})["superato"] is False
         assert check({"tipo": "bloccanti_non_peggio"}, b_side, a_grave_spike, {})["superato"] is False
+        q = {"turni": 4, "bloccanti": 0.0, "difetti": {}, "secondi": 1.0}
+        t = lambda kind, close: {"role": "assistant", "kind": kind, "checks": {"closing_question": close}}
+        before_q = {**q, "quote": quote_shares([{"transcript": [t("opening", True), t("reply", True), t("reply", True)]}])}
+        after_q = {**q, "quote": quote_shares([{"transcript": [t("opening", True), t("reply", False), t("reply", True)]}])}
+        assert before_q["quote"]["closing_question"] == {"quota": 1.0, "n": 2}, before_q
+        crit = {"tipo": "quota_max", "controllo": "closing_question", "valore": 0.5}
+        assert check(crit, before_q, after_q, {}) | {} == {**crit, "superato": True, "valore_misurato": "100% (2) → 50% (2)"}
+        assert check({**crit, "valore": 0.2}, before_q, after_q, {})["superato"] is False
+        assert check({**crit, "controllo": "stage_announced"}, before_q, after_q, {})["superato"] is None
         assert change_verdict(["funziona", "fermata"]) == "parziale"
         assert change_verdict(["fermata", "fermata"]) == "fermata"
         assert change_verdict(["funziona", "funziona"]) == "funziona"

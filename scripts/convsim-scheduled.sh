@@ -13,7 +13,7 @@
 #      $DM_MODEL); restored on exit;
 #      a block with "directive": "<key>" switches on that experimental prompt directive (backend
 #      experimental_directives.py, config experimental_directives) in the TEST DB only, for the «after» twin;
-#      switched off on exit;
+#      stage_choice also turns on its UI flag stage_choice_ui; switched off on exit;
 #      a block with "provider" (e.g. openrouter) sets the preset's provider too: an API model, big channel;
 #      API blocks stop being picked once the test DB's API spend reaches $CONVSIM_API_BUDGET (default 10 USD);
 #   6. runs the block with a 45-minute timeout (the simulator resumes what is already saved);
@@ -96,7 +96,9 @@ dm_set() {  # decision model in generation, test DB only (rows seeded by the let
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value" >/dev/null
 }
 directive_set() {  # experimental prompt directives, test DB only; empty = none
-  psql_q "$TESTDB" "INSERT INTO configs (key, value) VALUES ('experimental_directives', '$1')
+  # stage_choice goes with its UI flag stage_choice_ui (#1162), like in the app (#1167).
+  local ui=false; [[ ",$1," == *,stage_choice,* ]] && ui=true
+  psql_q "$TESTDB" "INSERT INTO configs (key, value) VALUES ('experimental_directives', '$1'), ('stage_choice_ui', '$ui')
     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value" >/dev/null
 }
 cleanup() {

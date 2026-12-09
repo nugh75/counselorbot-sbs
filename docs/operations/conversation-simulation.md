@@ -161,6 +161,25 @@ La misura non richiama la chat: `--summarize` (e `load_convs`) ricalcolano i con
 La quota delle domande di rilancio non è al 90-100% atteso: il dato reale è la base da cui
 parte la misura di `no_follow_up` (F2) e `hold_no_question` (F3).
 
+## Tappe a scelta (giro v4, #1167)
+
+Con `--step-advance scripted` il simulatore sceglie le tappe libere di QSA e QSAr
+(`FREE_STAGES`, uguali a `backend/stage_layout.FREE_ORDER`): `--stage-order shuffled`
+le percorre in un ordine fissato dal seme e dal personaggio, `--free-stages N` ne fa
+solo N prima della sintesi (0 = tutte). Le tappe fatte finiscono in `free_stages` della
+trascrizione. Due controlli in più, `None` dove non si applicano:
+
+- `stage_announced`: l'ultima risposta di una tappa libera nomina una tappa ancora
+  mancante con un segnale di passaggio («ora vediamo…», «next…»);
+- `missing_stage_content`: la sintesi dopo una copertura parziale nomina una tappa non
+  fatta senza dirla mancante («non abbiamo ancora…»).
+
+Sono liste di parole (nomi delle tappe in `STAGE_WORDS`): segnalano dove guardare.
+Il runner, con la chiave `stage_choice`, accende anche `stage_choice_ui` nel DB di test.
+In `experiment_rows.py` il criterio `quota_max` (`controllo` tra `closing_question`,
+`hold_closing_question`, `stage_announced`, `missing_stage_content`) confronta la quota
+del «dopo» con la soglia del piano (§8), ricalcolando i controlli dalle trascrizioni.
+
 ## Variante lettura (decision model in generazione)
 
 Decisione dell'utente del 2026-12-05. Un blocco con `"variant": "lettura"` prova il codice della PR bozza #1137
