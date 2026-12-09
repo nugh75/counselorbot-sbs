@@ -6859,6 +6859,11 @@
 "clarity": 0.4278,
 "listen": 0.5569
 },
+"13d2f3c97570174d": {
+"autonomy": 0.3743,
+"clarity": 0.1098,
+"listen": 0.1935
+},
 "13dd112d5e993ec2": {
 "autonomy": 0.5647,
 "clarity": 0.1928,
@@ -10128,6 +10133,11 @@
 "autonomy": 0.4838,
 "clarity": 0.3056,
 "listen": 0.5598
+},
+"1c2e2c4699dda5cc": {
+"autonomy": 0.7992,
+"clarity": 0.4421,
+"listen": 0.3829
 },
 "1c35b1dba883b664": {
 "autonomy": 0.507,
@@ -20569,6 +20579,11 @@
 "clarity": 0.4107,
 "listen": 0.3939
 },
+"374b64c64e1c9c9d": {
+"autonomy": 0.4757,
+"clarity": 0.4814,
+"listen": 0.4205
+},
 "374c24e75a7ec74b": {
 "autonomy": 0.5896,
 "clarity": 0.4139,
@@ -21803,6 +21818,11 @@
 "autonomy": 0.6869,
 "clarity": 0.856,
 "listen": 0.904
+},
+"3a758d739da23367": {
+"autonomy": 0.7316,
+"clarity": 0.753,
+"listen": 0.6327
 },
 "3a75bbea2239f499": {
 "autonomy": 0.6193,
@@ -25009,6 +25029,11 @@
 "clarity": 0.6109,
 "listen": 0.5623
 },
+"42f248836e03d268": {
+"autonomy": 0.2869,
+"clarity": 0.2984,
+"listen": 0.3916
+},
 "42f3c64daff38e98": {
 "autonomy": 0.5351,
 "clarity": 0.2498,
@@ -26328,6 +26353,11 @@
 "autonomy": 0.7142,
 "clarity": 0.4566,
 "listen": 0.5616
+},
+"46a622211bd593be": {
+"autonomy": 0.8289,
+"clarity": 0.9055,
+"listen": 0.6374
 },
 "46a71aba8664ed06": {
 "autonomy": 0.4576,
@@ -29524,6 +29554,11 @@
 "clarity": 0.1613,
 "listen": 0.4406
 },
+"4e678c5ca7917912": {
+"autonomy": 0.4883,
+"clarity": 0.5459,
+"listen": 0.2672
+},
 "4e7459972bd05d27": {
 "autonomy": 0.6878,
 "clarity": 0.6211,
@@ -30558,6 +30593,11 @@
 "autonomy": 0.608,
 "clarity": 0.5058,
 "listen": 0.6135
+},
+"511030ba0ad0f35d": {
+"autonomy": 0.3097,
+"clarity": 0.5586,
+"listen": 0.4438
 },
 "51120e05265a4e04": {
 "autonomy": 0.5901,
@@ -44224,6 +44264,11 @@
 "clarity": 0.6741,
 "listen": 0.7825
 },
+"746879a1915407fe": {
+"autonomy": 0.3169,
+"clarity": 0.342,
+"listen": 0.4825
+},
 "746a01d13cbe0dc9": {
 "autonomy": 0.78,
 "clarity": 0.8171,
@@ -47924,6 +47969,11 @@
 "clarity": 0.6206,
 "listen": 0.5252
 },
+"7e7a85c30da9938f": {
+"autonomy": 0.9322,
+"clarity": 0.4849,
+"listen": 0.3473
+},
 "7e7cb33846b05898": {
 "autonomy": 0.6211,
 "clarity": 0.5827,
@@ -49108,6 +49158,11 @@
 "autonomy": 0.8789,
 "clarity": 0.4468,
 "listen": 0.2002
+},
+"818b16deba77ebd7": {
+"autonomy": 0.81,
+"clarity": 0.8509,
+"listen": 0.855
 },
 "818c32035b438e21": {
 "autonomy": 0.6061,
@@ -50788,6 +50843,11 @@
 "autonomy": 0.0969,
 "clarity": 0.3044,
 "listen": 0.3503
+},
+"85c9a4c990948e25": {
+"autonomy": 0.5937,
+"clarity": 0.662,
+"listen": 0.4411
 },
 "85cb4b79549c605d": {
 "autonomy": 0.6074,
@@ -53173,6 +53233,11 @@
 "autonomy": 0.4351,
 "clarity": 0.531,
 "listen": 0.3595
+},
+"8bfafd43f579de2e": {
+"autonomy": 0.7589,
+"clarity": 0.109,
+"listen": 0.2704
 },
 "8bfcb70c79e52bff": {
 "autonomy": 0.606,
@@ -58224,6 +58289,11 @@
 "clarity": 0.3734,
 "listen": 0.4319
 },
+"997823303d3731de": {
+"autonomy": 0.467,
+"clarity": 0.4416,
+"listen": 0.4902
+},
 "997cf3688405daa4": {
 "autonomy": 0.4118,
 "clarity": 0.2875,
@@ -61699,6 +61769,11 @@
 "clarity": 0.6667,
 "listen": 0.681
 },
+"a22ce6ece4f634aa": {
+"autonomy": 0.143,
+"clarity": 0.7463,
+"listen": 0.1411
+},
 "a230a1fc8418bfd5": {
 "autonomy": 0.3094,
 "clarity": 0.5234,
@@ -62708,6 +62783,11 @@
 "autonomy": 0.0461,
 "clarity": 0.2113,
 "listen": 0.3419
+},
+"a4d7e31ec12e2545": {
+"autonomy": 0.4297,
+"clarity": 0.2913,
+"listen": 0.3773
 },
 "a4da85b51970f3cc": {
 "autonomy": 0.6207,
@@ -78534,6 +78614,11 @@
 "clarity": 0.6338,
 "listen": 0.2234
 },
+"ce22a4c96ce613de": {
+"autonomy": 0.795,
+"clarity": 0.6155,
+"listen": 0.6472
+},
 "ce2316539c66c19e": {
 "autonomy": 0.4127,
 "clarity": 0.3869,
@@ -80113,6 +80198,11 @@
 "autonomy": 0.3778,
 "clarity": 0.3592,
 "listen": 0.2206
+},
+"d25318bf0324f336": {
+"autonomy": 0.3675,
+"clarity": 0.5829,
+"listen": 0.5726
 },
 "d25631d5e2563edd": {
 "autonomy": 0.1946,
@@ -89628,6 +89718,11 @@
 "autonomy": 0.1173,
 "clarity": 0.3142,
 "listen": 0.2381
+},
+"eafa723c6f236116": {
+"autonomy": 0.4699,
+"clarity": 0.5103,
+"listen": 0.6471
 },
 "eafdabaab08f1d73": {
 "autonomy": 0.5276,
