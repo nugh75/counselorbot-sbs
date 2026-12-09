@@ -1,0 +1,459 @@
+#!/usr/bin/env python3
+"""Before/after numbers of each change to the counselor (the «Modifiche» research page).
+
+Usage: python3 scripts/experiment_rows.py [out.json]
+
+Each change is described, before the test, in docs/audit/esperimenti/<id>/esperimento.json: what changes,
+the pairs of model folders (`prima` = as it was, `dopo` = with the change) and the success criteria. This
+script measures every pair with the same ruler as the leaderboard (labelled blockers, judge answers cached in
+coppie.json, decision-model question version), only on the conversations both folders have (same instrument
+and persona), and writes esperimenti/modifiche.json. No model is called.
+
+Each esperimento.json also carries a `scheda`, the plain-words card shown above the numbers: problema_breve,
+problema, passi, invariato, dove, attese {meglio, rischi}, prima, dopo, esempio, decisione. A change whose card
+misses one of SCHEDA_REQUIRED is still measured, but gets `avvisi` and a warning on stderr.
+
+Verdict (`verdetto`, what the page shows first) per pair and per change:
+  funziona        all criteria met with enough data (FEW_CHATS chats, FEW_PAIRS comparisons)
+  non_funziona    at least one criterion failed with enough data
+  in_misura       not enough data yet; `avanzamento` says how many blocks are done, pending and when they end
+  fermata         the queue will not bring more data (the variant was discarded or skipped): `motivo` says why
+  parziale        some planned pairs work and the rest stopped (`fermata`), without failing
+A change is non_funziona if one complete pair fails, funziona if every pair works, fermata if every pair
+stopped, parziale if some pairs work and the rest stopped, otherwise in_misura. `esito` in esperimento.json
+(promossa | archiviata | in_prova) is the decision taken on the verdict: promoted changes form the «base
+attuale» the next changes are measured against.
+
+Fixes (`"tipo": "correzione"`): a deterministic defect, measured directly on the simulated replies instead of
+twin chats. `metriche`: [{"nome", "difetto": one of DEFECTS, "strumenti": [...], "attivo_dal": ISO time the fixed
+backend went live in the test instance, "obiettivo": max share after}]: share of bot replies with the defect in
+the chats finished before and after `attivo_dal` (chat file time); funziona when the share after is within
+the target on at least MIN_FIX_REPLIES replies.
+
+Criteria types:
+  bloccanti_max        dopo: share of bot turns with a blocker <= valore
+  bloccanti_non_peggio dopo total and serious (`rotte_grave`) shares stay within prima's 95% Wilson upper bound
+  confronto_min        dopo wins >= valore of the direct comparisons with prima, on every dimension
+  tempo_max            dopo median seconds per reply <= valore x prima
+  difetto_ridotto      the named blocker is rarer after than before (share of bot turns)
+"""
+from __future__ import annotations
+
+import collections
+import datetime
+import glob
+import json
+import os
+import re
+import statistics
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import label_decisions as L  # noqa: E402
+from leaderboard_rows import GIRI, wilson  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXPERIMENTS = os.path.join(ROOT, "docs/audit/esperimenti")
+JUDGE = "d1"
+DIMS = ("listen", "clarity", "autonomy")
+FEW_CHATS, FEW_PAIRS = 5, 20  # below either, a verdict is shown as «pochi dati»
+MIN_FIX_REPLIES = 40  # replies after a fix before its direct metric gives a verdict
+QUEUE = os.path.join(L.AUDIT, "queue.json")
+LOG = os.path.join(ROOT, ".convsim", "scheduled.log")
+# Defects measured directly on the bot text, for fixes (same patterns as the simulator checks).
+DOUBLED = re.compile(r"\*{0,2}([A-ZÀ-Ú][\wà-ù'’]+(?: [\wà-ù'’]+){0,4})\*{0,2} \(\1\)")
+DEFECTS = {
+    "nome_doppio": lambda t: bool(DOUBLED.search(t.get("content") or "")),
+    "sigle_visibili": lambda t: bool((t.get("checks") or {}).get("visible_ids")),
+    "ripiego": lambda t: bool((t.get("checks") or {}).get("canned_fallback")),
+}
+SCHEDA_REQUIRED = ("problema_breve", "problema", "passi", "attese", "prima", "dopo")
+
+
+def conversations(folder: str) -> dict[str, tuple[dict, dict]]:
+    """{file name: (transcript, labelled)} of a model folder, labelled ones only."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(L.AUDIT, "modelli", folder, "*.json"))):
+        name = os.path.basename(path)
+        labelled = os.path.join(L.OUT, folder, name)
+        if os.path.exists(labelled):
+            out[name] = (json.load(open(path)), json.load(open(labelled)))
+    return out
+
+
+def side(convs: dict, names: set[str]) -> dict:
+    ordered = sorted(names)
+    turns = [t for n in ordered for t in convs[n][1]["turns"] if t.get("role") == "assistant" and not t.get("rete")]
+    secs = [t["seconds"] for n in ordered for t in convs[n][0]["transcript"] if t["role"] == "assistant" and t.get("seconds")]
+    counts = collections.Counter(b for t in turns for b in set(t.get("blockers") or []))
+    worst = collections.Counter(L.worst_severity(t.get("blockers") or []) for t in turns if t.get("blockers"))
+    n = len(turns)
+    blocked = sum(1 for t in turns if t.get("blockers")) / n if n else None
+    low, high = wilson(blocked, n)
+    abs_res = L.absolute_score([convs[name][1]["turns"] for name in ordered])
+    return {
+        "turni": n,
+        "assoluto": abs_res["p"] if abs_res else None,
+        "assoluto_min": abs_res["low"] if abs_res else None,
+        "assoluto_max": abs_res["high"] if abs_res else None,
+        "bloccanti": round(blocked, 4) if blocked is not None else None,
+        "bloccanti_min": low,
+        "bloccanti_max": high,
+        **{f"rotte_{s}": (round(worst[s] / n, 4) if n else None) for s in L.SEVERITY_ORDER},
+        "difetti": {k: round(v / n, 4) for k, v in counts.most_common()} if n else {},
+        "secondi": round(statistics.median(secs), 1) if secs else None,
+    }
+
+
+def direct(before: str, after: str, pairs: list[tuple[str, str, dict]]) -> dict:
+    """Share of direct comparisons won by `after` against `before`, per dimension (ties count half)."""
+    won = {d: [0.0, 0] for d in DIMS}
+    for a, b, p in pairs:
+        if {a, b} != {before, after}:
+            continue
+        for d in DIMS:
+            pa = p[d]
+            w = 1.0 if pa > 0.5 else 0.0 if pa < 0.5 else 0.5
+            won[d][0] += w if a == after else 1 - w
+            won[d][1] += 1
+    out = {}
+    for d, (w, n) in won.items():
+        share = w / n if n else None
+        low, high = wilson(share, n)
+        out[d] = {"vinti": round(share, 4) if share is not None else None, "min": low, "max": high, "n": n}
+    return out
+
+
+def check(criterion: dict, before: dict, after: dict, h2h: dict) -> dict:
+    kind, value = criterion["tipo"], criterion.get("valore")
+    ok, detail = None, ""
+    if kind == "bloccanti_max" and after["bloccanti"] is not None:
+        ok, detail = after["bloccanti"] <= value, f"{after['bloccanti']:.0%}"
+    elif kind == "bloccanti_non_peggio" and None not in (after["bloccanti"], before["bloccanti"]):
+        b_cap = before["bloccanti_max"] if before.get("bloccanti_max") is not None else before["bloccanti"]
+        gb, ga = before.get("rotte_grave"), after.get("rotte_grave")
+        if gb is not None and ga is not None:
+            gb_cap = wilson(gb, before["turni"])[1] if before.get("turni") else gb
+            grave_ok = ga <= (gb_cap if gb_cap is not None else gb)
+            ok = after["bloccanti"] <= b_cap and grave_ok
+            detail = f"{before['bloccanti']:.1%} → {after['bloccanti']:.1%} (gravi {gb:.1%} → {ga:.1%})"
+        else:
+            ok = after["bloccanti"] <= b_cap
+            detail = f"{before['bloccanti']:.1%} → {after['bloccanti']:.1%}"
+    elif kind == "confronto_min":
+        shares = [h2h[d]["vinti"] for d in DIMS]
+        if None not in shares:
+            ok, detail = all(s >= value for s in shares), " · ".join(f"{s:.0%}" for s in shares)
+    elif kind == "tempo_max" and before["secondi"] and after["secondi"]:
+        ratio = after["secondi"] / before["secondi"]
+        ok, detail = ratio <= value, f"×{ratio:.2f}"
+    elif kind == "difetto_ridotto":
+        name = criterion["difetto"]
+        b, a = before["difetti"].get(name, 0.0), after["difetti"].get(name, 0.0)
+        ok, detail = a < b or (a == b == 0), f"{b:.1%} → {a:.1%}"
+    return {**criterion, "superato": ok, "valore_misurato": detail}
+
+
+def card_warnings(spec: dict) -> list[str]:
+    """Missing fields of the plain-words card: without them nobody remembers, days later, what was changed."""
+    card = spec.get("scheda") if isinstance(spec.get("scheda"), dict) else {}
+    return [f"scheda senza «{key}»" for key in SCHEDA_REQUIRED if not card.get(key)]
+
+
+def queue_state() -> dict:
+    """{model folder: {done, pending, stopped, note, last}} from the simulation queue, plus `_order` (pending ids
+    in run order) and `_minutes` (median minutes between block starts, from the runner log)."""
+    q = json.load(open(QUEUE)) if os.path.exists(QUEUE) else {"blocks": []}
+    out = collections.defaultdict(lambda: {"done": 0, "pending": 0, "stopped": 0, "note": "", "last": None})
+    order = []
+    for b in q["blocks"]:
+        folder = (b.get("out") or "").removeprefix("modelli/")
+        row = out[folder]
+        status = b.get("status")
+        if status == "done":
+            row["done"] += 1
+        elif status in ("pending", "running"):
+            row["pending"] += 1
+            order.append(folder)
+        else:
+            row["stopped"] += 1
+            row["note"] = b.get("note") or row["note"]
+            row["last"] = b.get("updated") or row["last"]
+    starts = []
+    if os.path.exists(LOG):
+        for line in open(LOG).read().splitlines()[-4000:]:
+            if re.match(r"^\S+ block \S+ \(", line):
+                starts.append(datetime.datetime.fromisoformat(line.split()[0]))
+    gaps = [(b - a).total_seconds() / 60 for a, b in zip(starts[-40:], starts[-39:])]
+    out["_order"], out["_minutes"] = order, (statistics.median(gaps) if gaps else 15.0)
+    return out
+
+
+def progress(folder: str, queue: dict, now: datetime.datetime) -> dict:
+    """Blocks of one variant: done, pending, stopped (with the reason), estimated end of its pending blocks."""
+    row = queue.get(folder) or {"done": 0, "pending": 0, "stopped": 0, "note": "", "last": None}
+    order = queue.get("_order") or []
+    last = max((i for i, f in enumerate(order) if f == folder), default=None)
+    end = (now + datetime.timedelta(minutes=(last + 1) * queue.get("_minutes", 15.0))).isoformat(timespec="minutes") if last is not None else None
+    return {"fatti": row["done"], "in_coda": row["pending"], "fermati": row["stopped"],
+            "motivo": row["note"] if row["pending"] == 0 and row["stopped"] else "", "fine_stimata": end}
+
+
+def pair_verdict(row: dict) -> str:
+    if row["superata"] is not None and not row["pochi_dati"]:
+        return "funziona" if row["superata"] else "non_funziona"
+    stopped = any(row["avanzamento"][k]["motivo"] for k in ("prima", "dopo"))
+    return "fermata" if stopped else "in_misura"
+
+
+def change_verdict(states: list[str]) -> str:
+    if "non_funziona" in states:
+        return "non_funziona"
+    if states and all(s == "funziona" for s in states):
+        return "funziona"
+    if states and all(s == "fermata" for s in states):
+        return "fermata"
+    if states and all(s in ("fermata", "funziona") for s in states):
+        return "parziale"
+    return "in_misura"
+
+
+def added_times() -> dict[str, datetime.datetime]:
+    """{chat path: time of the commit that added it}. The file time is no use: the report step rewrites every
+    chat after each block. Chats saved before `finished` existed are dated by their first commit."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "log", "--diff-filter=A", "--format=@%cI", "--name-only", "--",
+                              os.path.relpath(os.path.join(L.AUDIT, "modelli"), ROOT)],
+                             capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    times, current = {}, None
+    for line in out.splitlines():
+        if line.startswith("@"):
+            current = datetime.datetime.fromisoformat(line[1:])
+        elif line.strip() and current:
+            times[os.path.join(ROOT, line.strip())] = current  # git log is newest first: the last one is the oldest
+    return times
+
+
+_ADDED: dict[str, datetime.datetime] | None = None
+
+
+def chat_time(path: str, conv: dict) -> datetime.datetime:
+    """When the chat finished: its `finished` field, else the commit that added it, else now (not committed yet)."""
+    global _ADDED
+    when = conv.get("finished")
+    if when:
+        return datetime.datetime.fromisoformat(when)
+    if _ADDED is None:
+        _ADDED = added_times()
+    return _ADDED.get(os.path.abspath(path)) or datetime.datetime.now().astimezone()
+
+
+def fix_metrics(spec: dict) -> list[dict]:
+    """Direct before/after share of bot replies with a defect, split at `attivo_dal`."""
+    rows = []
+    paths = sorted(glob.glob(os.path.join(L.AUDIT, "modelli", "*", "*.json")))
+    chats = [(p, json.load(open(p))) for p in paths]
+    for m in spec.get("metriche", []):
+        since = datetime.datetime.fromisoformat(m["attivo_dal"]) if m.get("attivo_dal") else None
+        found = DEFECTS[m["difetto"]]
+        counts = {"prima": [0, 0], "dopo": [0, 0]}
+        for path, conv in chats:
+            if m.get("strumenti") and (conv.get("instrument") or "").upper() not in {x.upper() for x in m["strumenti"]}:
+                continue
+            side = "dopo" if since and chat_time(path, conv) >= since else "prima"
+            for t in conv["transcript"]:
+                if t["role"] == "assistant" and (t.get("content") or "").strip():
+                    counts[side][1] += 1
+                    counts[side][0] += found(t)
+        share = lambda c: round(c[0] / c[1], 4) if c[1] else None
+        before, after = share(counts["prima"]), share(counts["dopo"])
+        goal = m.get("obiettivo", 0.0)
+        state = ("in_misura" if counts["dopo"][1] < MIN_FIX_REPLIES
+                 else "funziona" if after is not None and after <= goal else "non_funziona")
+        rows.append({**m, "prima": before, "dopo": after, "risposte_prima": counts["prima"][1],
+                     "risposte_dopo": counts["dopo"][1], "verdetto": state})
+    return rows
+
+
+def measure(spec: dict, pairs: list, queue: dict | None = None, now: datetime.datetime | None = None) -> dict:
+    queue = queue if queue is not None else queue_state()
+    now = now or datetime.datetime.now().astimezone()
+    if spec.get("tipo") == "correzione":
+        metrics = fix_metrics(spec)
+        warnings = card_warnings(spec)
+        return {**spec, "coppie": [], "metriche": metrics, "avvisi": warnings,
+                "verdetto": change_verdict([m["verdetto"] for m in metrics])}
+    rows = []
+    for pair in spec["coppie"]:
+        before, after = conversations(pair["prima"]), conversations(pair["dopo"])
+        common = set(before) & set(after)
+        b, a = side(before, common), side(after, common)
+        h2h = direct(pair["prima"], pair["dopo"], pairs)
+        checks = [check(c, b, a, h2h) for c in spec["criteri"]]
+        verdict = None if any(c["superato"] is None for c in checks) else all(c["superato"] for c in checks)
+        few = len(common) < FEW_CHATS or min(h2h[d]["n"] for d in DIMS) < FEW_PAIRS
+        row = {**pair, "chat": len(common), "pochi_dati": few, "strumenti": sorted({n.split("-")[0].upper() for n in common}),
+               "valori_prima": b, "valori_dopo": a, "confronto": h2h, "criteri": checks, "superata": verdict,
+               "avanzamento": {"prima": progress(pair["prima"], queue, now), "dopo": progress(pair["dopo"], queue, now)}}
+        row["verdetto"] = pair_verdict(row)
+        rows.append(row)
+    warnings = card_warnings(spec)
+    for warning in warnings:
+        print(f"{spec.get('id')}: {warning}", file=sys.stderr)
+    return {**{k: v for k, v in spec.items() if k != "coppie"}, "coppie": rows, "avvisi": warnings,
+            "verdetto": change_verdict([r["verdetto"] for r in rows])}
+
+
+def runner_status(queue_path: str = QUEUE) -> dict:
+    """Running block, last finished block and early-discarded variants from queue.json."""
+    q = json.load(open(queue_path)) if os.path.exists(queue_path) else {"blocks": []}
+    blocks = q.get("blocks") or []
+    running = next((b for b in blocks if b.get("status") == "running"), None)
+    done = [b for b in blocks if b.get("status") == "done" and b.get("updated")]
+    last_done = max(done, key=lambda b: b.get("updated") or "") if done else None
+    discarded_map: dict[str, dict] = {}
+    for b in blocks:
+        note = b.get("note") or ""
+        if b.get("status") == "skipped" and "scarto precoce" in note:
+            folder = os.path.basename(b.get("out") or "")
+            slot = discarded_map.setdefault(folder, {
+                "cartella": folder,
+                "modello": b.get("model") or folder,
+                "ragionamento": b.get("reasoning") or "on",
+                "motivo": note,
+                "blocchi": 0,
+            })
+            slot["blocchi"] += 1
+    compact = lambda b: ({
+        "id": b.get("id"),
+        "model": b.get("model"),
+        "reasoning": b.get("reasoning", "on"),
+        "out": os.path.basename(b.get("out") or ""),
+        "args": b.get("args") or [],
+        "updated": b.get("updated") or "",
+    } if b else None)
+    return {
+        "blocco_in_corso": compact(running),
+        "ultimo_blocco": compact(last_done),
+        "scartati": sorted(discarded_map.values(), key=lambda x: x["cartella"]),
+    }
+
+
+def storia_giri(specs: list[dict], decisions_dir: str = L.OUT) -> list[dict]:
+    """Chronological progression across rounds (v1 -> v2) evaluated strictly on common chats of shared variants."""
+    if not os.path.isdir(decisions_dir):
+        return []
+    folders = {d for d in os.listdir(decisions_dir) if os.path.isdir(os.path.join(decisions_dir, d))}
+    v2_folders = sorted(d for d in folders if d.endswith("-x-v2") and d[:-5] in folders)
+    paired_v1: list[list[dict]] = []
+    paired_v2: list[list[dict]] = []
+    per_variant = []
+    for f2 in v2_folders:
+        f1 = f2[:-5]
+        d1, d2 = os.path.join(decisions_dir, f1), os.path.join(decisions_dir, f2)
+        common = sorted({f for f in os.listdir(d1) if f.endswith(".json")} & {f for f in os.listdir(d2) if f.endswith(".json")})
+        if not common:
+            continue
+        c1 = [json.load(open(os.path.join(d1, f)))["turns"] for f in common]
+        c2 = [json.load(open(os.path.join(d2, f)))["turns"] for f in common]
+        paired_v1.extend(c1)
+        paired_v2.extend(c2)
+        a1, a2 = L.absolute_score(c1), L.absolute_score(c2)
+        per_variant.append({
+            "variante": f1,
+            "chat_comuni": len(common),
+            "v1": a1["p"] if a1 else None,
+            "v2": a2["p"] if a2 else None,
+        })
+    if not paired_v1:
+        return []
+
+    def summary(chats: list[list[dict]]) -> dict:
+        bot = [t for ts in chats for t in ts if t.get("role") == "assistant" and not t.get("rete")]
+        n = len(bot)
+        abs_s = L.absolute_score(chats)
+        blocked = round(sum(1 for t in bot if t.get("blockers")) / n, 4) if n else None
+        grave = round(sum(1 for t in bot if L.worst_severity(t.get("blockers") or []) == "grave") / n, 4) if n else None
+        return {
+            "assoluto": abs_s["p"] if abs_s else None,
+            "assoluto_min": abs_s["low"] if abs_s else None,
+            "assoluto_max": abs_s["high"] if abs_s else None,
+            "bloccanti": blocked,
+            "rotte_grave": grave,
+        }
+
+    promoted = [
+        {"id": s.get("id"), "titolo": s.get("titolo"), "pr": s.get("pr"), "data": (s.get("esito") or {}).get("data") or s.get("data")}
+        for s in specs if (s.get("esito") or {}).get("stato") == "promossa" or s.get("tipo") == "correzione"
+    ]
+    v1_info, v2_info = GIRI["v1"], GIRI["v2"]
+    return [
+        {"id": "v1", "titolo": v1_info["titolo"], "data": v1_info["data"], "chat_comuni": len(paired_v1),
+         "varianti_comuni": len(per_variant), "modifiche_promosse": [], **summary(paired_v1)},
+        {"id": "v2", "titolo": v2_info["titolo"], "data": v2_info["data"], "chat_comuni": len(paired_v2),
+         "varianti_comuni": len(per_variant), "modifiche_promosse": promoted, "dettagli_varianti": per_variant, **summary(paired_v2)},
+    ]
+
+
+def self_test() -> int:
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        dec = os.path.join(tmp, "decisioni")
+        os.makedirs(os.path.join(dec, "g-off"), exist_ok=True)
+        os.makedirs(os.path.join(dec, "g-off-x-v2"), exist_ok=True)
+        json.dump({"turns": [{"role": "assistant", "grid": {"G1": 1.5}, "blockers": ["troncata"]}]}, open(os.path.join(dec, "g-off", "qsa-local-a.json"), "w"))
+        json.dump({"turns": [{"role": "assistant", "grid": {"G1": 3}, "blockers": []}]}, open(os.path.join(dec, "g-off-x-v2", "qsa-local-a.json"), "w"))
+        hist = storia_giri([{"id": "fix1", "titolo": "Fix", "pr": 1147, "data": "2026-12-07", "esito": {"stato": "promossa", "data": "2026-12-07"}}], decisions_dir=dec)
+        assert len(hist) == 2 and hist[0]["assoluto"] == 0.0 and hist[1]["assoluto"] == 100.0 and hist[1]["modifiche_promosse"][0]["pr"] == 1147, hist
+        convs = {"a.json": ({"transcript": [{"role": "assistant", "seconds": 5.0}]}, {"turns": [{"role": "assistant", "grid": {"G1": 3}, "blockers": ["ID visibili"]}]})}
+        s = side(convs, {"a.json"})
+        assert s["assoluto"] == 0.0 and s["rotte_lieve"] == 1.0 and s["rotte_grave"] == 0.0, s
+        b_side = {"turni": 216, "bloccanti": 0.0417, "bloccanti_max": wilson(9 / 216, 216)[1], "rotte_grave": 0.0324, "difetti": {}, "secondi": 10.0}
+        a_noise = {"turni": 216, "bloccanti": 0.0463, "rotte_grave": 0.0185, "difetti": {}, "secondi": 10.0}
+        a_total_spike = {"turni": 216, "bloccanti": 0.12, "rotte_grave": 0.0185, "difetti": {}, "secondi": 10.0}
+        a_grave_spike = {"turni": 216, "bloccanti": 0.075, "rotte_grave": 0.075, "difetti": {}, "secondi": 10.0}
+        assert check({"tipo": "bloccanti_non_peggio"}, b_side, a_noise, {})["superato"] is True
+        assert check({"tipo": "bloccanti_non_peggio"}, b_side, a_total_spike, {})["superato"] is False
+        assert check({"tipo": "bloccanti_non_peggio"}, b_side, a_grave_spike, {})["superato"] is False
+        assert change_verdict(["funziona", "fermata"]) == "parziale"
+        assert change_verdict(["fermata", "fermata"]) == "fermata"
+        assert change_verdict(["funziona", "funziona"]) == "funziona"
+    print("self-test ok")
+    return 0
+
+
+def main() -> int:
+    if "--self-test" in sys.argv:
+        return self_test()
+    specs = []
+    for path in sorted(glob.glob(os.path.join(EXPERIMENTS, "*", "esperimento.json"))):
+        spec = json.load(open(path))
+        spec["cartella"] = os.path.relpath(os.path.dirname(path), os.path.join(ROOT, "docs/audit"))
+        specs.append(spec)
+    pairs = L.cached_pairs(JUDGE)
+    queue, now = queue_state(), datetime.datetime.now().astimezone()
+    me = open(os.path.abspath(__file__)).read()
+    order = queue.get("_order") or []
+    doc = {
+        "versione_domande": L.VERSION,
+        "giudice": JUDGE,
+        "aggiornato": now.isoformat(timespec="minutes"),
+        "minuti_per_blocco": round(queue.get("_minutes", 15.0)),
+        "blocchi_in_coda": len(order),
+        **runner_status(),
+        "storia_giri": storia_giri(specs),
+        "modifiche": sorted((measure(s, pairs, queue, now) for s in specs), key=lambda e: e["data"], reverse=True),
+        "meta": [{"label": "experiment_rows.py", "value": me, "type": "code", "lang": "python"}],
+    }
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(EXPERIMENTS, "modifiche.json")
+    with open(out, "w") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+    print(out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
