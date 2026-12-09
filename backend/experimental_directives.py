@@ -26,15 +26,23 @@ DIRECTIVES: dict[str, str] = {
     ),
 }
 
+# Chiavi che accendono solo codice (nessun testo nel prompt): vuote = nessun effetto.
+SWITCHES: tuple[str, ...] = ("hold_no_question",)
+
 
 def enabled(configs: dict | None) -> list[str]:
-    """Known keys switched on in the config, in the order of DIRECTIVES; unknown keys are ignored."""
+    """Known keys switched on in the config, in the order of DIRECTIVES then SWITCHES; unknown keys are ignored."""
     raw = str((configs or {}).get(CONFIG_KEY) or "")
     wanted = {part.strip() for part in raw.split(",") if part.strip()}
-    return [key for key in DIRECTIVES if key in wanted]
+    return [key for key in (*DIRECTIVES, *SWITCHES) if key in wanted]
+
+
+def is_enabled(configs: dict | None, key: str) -> bool:
+    return key in enabled(configs)
 
 
 def apply(system_prompt: str, keys: list[str]) -> str:
-    if not keys:
+    texts = [DIRECTIVES[key] for key in keys if key in DIRECTIVES]
+    if not texts:
         return system_prompt
-    return system_prompt.rstrip() + "\n\n" + "\n\n".join(DIRECTIVES[key] for key in keys)
+    return system_prompt.rstrip() + "\n\n" + "\n\n".join(texts)

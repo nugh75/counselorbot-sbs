@@ -3575,3 +3575,70 @@ def strip_markdown(text: str) -> str:
     text = re.sub(r'^[\-\*]\s*', '', text, flags=re.MULTILINE)
     text = re.sub(r'\n{3,}', '\n\n', text)
     return text.strip()
+
+
+# Le virgolette non chiudono una frase: un punto interrogativo al loro interno
+# non deve diventare il confine dell'ultima frase. Gli apostrofi non contano.
+_QUOTE_CLOSERS = {'"': '"', '\u201c': '\u201d', '\u00ab': '\u00bb', '`': '`'}
+_SENTENCE_CLOSERS = '"\u201d\u00bb`)]}*_'
+
+
+def _sentence_starts(text: str) -> list[int]:
+    """Indici in cui inizia una frase, ignorando i terminatori dentro le virgolette.
+
+    Una riga vuota separa due frasi anche senza punto (sintesi a paragrafi);
+    un semplice a capo no, per non spezzare una frase mandata a capo.
+    """
+    starts = [0]
+    open_quote: list[str] = []
+    i = 0
+    while i < len(text):
+        char = text[i]
+        if open_quote:
+            if char == open_quote[-1]:
+                open_quote.pop()
+        elif char in _QUOTE_CLOSERS:
+            open_quote.append(_QUOTE_CLOSERS[char])
+        elif char == '\n':
+            k = i
+            while k < len(text) and text[k] in ' \t\r\n':
+                k += 1
+            if text[i:k].count('\n') >= 2:
+                if k < len(text):
+                    starts.append(k)
+                i = k
+                continue
+        elif char in '.!?':
+            j = i + 1
+            while j < len(text) and text[j] in _SENTENCE_CLOSERS:
+                j += 1
+            if j >= len(text) or text[j].isspace():
+                k = j
+                while k < len(text) and text[k].isspace():
+                    k += 1
+                if k < len(text):
+                    starts.append(k)
+                i = k
+                continue
+        i += 1
+    return starts
+
+
+def strip_closing_question(text: str) -> str:
+    """Toglie l'ultima frase solo se e' interrogativa; mai l'unica frase.
+
+    Usata sui turni di trattenuta (sintesi/pausa) dietro `hold_no_question`:
+    un punto interrogativo dentro una citazione o a meta' testo resta intatto.
+    """
+    if not text:
+        return text
+    core = text.rstrip()
+    while core and core[-1] in _SENTENCE_CLOSERS:
+        core = core[:-1].rstrip()
+    if not core.endswith('?'):
+        return text
+    starts = _sentence_starts(text)
+    if len(starts) < 2:
+        return text
+    head = text[:starts[-1]].rstrip()
+    return head or text

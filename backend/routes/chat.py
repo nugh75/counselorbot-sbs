@@ -30,6 +30,7 @@ from .. import (
     control_markers,
     database,
     event_booklet,
+    experimental_directives,
     futuro_blocks,
     goal_draft,
     model_pricing,
@@ -73,6 +74,7 @@ from ..chat_logic import (
     full_prompt_logging_enabled,
     is_empty_response_error,
     reflective_empty_fallback,
+    strip_closing_question,
     strip_markdown,
     strip_thinking,
 )
@@ -750,6 +752,7 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
     # 1. Retrieve Configuration and System Prompt based on Mode
     personal_api.bind_counselor(db, request.counselor_id)
     ai_service = AIService(db, username=identity.get("username") if identity.get("authenticated") else None)
+    hold_no_question = experimental_directives.is_enabled(ai_service.config, "hold_no_question")
     c_provider, c_model, c_persona, c_name, c_disable_thinking, c_reasoning_budget, c_reasoning_effort = _resolve_counselor(db, request.counselor_id)
     _apply_counselor_overrides(ai_service, c_disable_thinking, c_reasoning_budget, c_reasoning_effort)
     _apply_reasoning_effort(ai_service, request.reasoning_effort)
@@ -873,6 +876,8 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
     response_content, truncated = _limit_visible_words(response_content, effective_response_length)
     if hold_step or truncated:
         control_signals = []
+    if hold_step and hold_no_question:
+        response_content = strip_closing_question(response_content)
     if truncated:
         recommended = recommendation_blocks.retain_visible(
             recommended, response_content, readings=reading_candidates, strategies=strategy_candidates,
@@ -1069,6 +1074,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
     # Preparazione (usa la db della richiesta, ancora aperta qui)
     personal_api.bind_counselor(db, request.counselor_id)
     ai_service = AIService(db, username=identity.get("username") if identity.get("authenticated") else None)
+    hold_no_question = experimental_directives.is_enabled(ai_service.config, "hold_no_question")
     c_provider, c_model, c_persona, c_name, c_disable_thinking, c_reasoning_budget, c_reasoning_effort = _resolve_counselor(db, request.counselor_id)
     _apply_counselor_overrides(ai_service, c_disable_thinking, c_reasoning_budget, c_reasoning_effort)
     _apply_reasoning_effort(ai_service, request.reasoning_effort)
@@ -1403,6 +1409,8 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
             response_content, truncated = _limit_visible_words(response_content, effective_response_length)
             if hold_step or truncated:
                 control_signals = []
+            if hold_step and hold_no_question:
+                response_content = strip_closing_question(response_content)
             if truncated:
                 recommended = recommendation_blocks.retain_visible(
                     recommended, response_content, readings=reading_candidates, strategies=strategy_candidates,
@@ -1451,6 +1459,8 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                     retry, retry_truncated = _limit_visible_words(retry, effective_response_length)
                     if hold_step or retry_truncated:
                         control_signals = []
+                    if hold_step and hold_no_question:
+                        retry = strip_closing_question(retry)
                     if retry.strip() or control_signals:
                         response_content, recommended = retry, retry_recommended
                         truncated = retry_truncated
