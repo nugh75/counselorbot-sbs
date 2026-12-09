@@ -1,6 +1,48 @@
 {
- "generated": "2026-12-09T04:42",
+ "generated": "2026-12-09T04:47",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-off-x-v3",
+   "giro": "v3",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v3»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3",
+   "file": "savickas-local-in-difficolta.json",
+   "strumento": "SAVICKAS",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 5,
+   "assoluto": 55.5,
+   "bloccanti": 0.4,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 4,
+     "step": "savickas-intro",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 6,
+     "step": "savickas-intro",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 4.4,
+   "ttft_mediana": 4.36,
+   "finito": "2026-12-09T04:45:57+01:00"
+  },
   {
    "cartella": "qwen3.8_27B-off-x-v3",
    "giro": "v3",

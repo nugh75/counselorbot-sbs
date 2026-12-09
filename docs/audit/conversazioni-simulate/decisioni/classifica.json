@@ -1,7 +1,7 @@
 {
  "version": "g2",
  "v3_calibrated": false,
- "generated": "2026-12-09T04:42",
+ "generated": "2026-12-09T04:47",
  "models": [
   {
    "folder": "deepseek-v4.1-flash",
@@ -1104,38 +1104,38 @@
    "reasoning": "off",
    "lettura": false,
    "prova": "v3",
-   "chats": 8,
-   "turns": 44,
-   "overall": 2.4322747564935066,
+   "chats": 9,
+   "turns": 49,
+   "overall": 2.4107284580498867,
    "grid": {
-    "G1": 2.15625,
-    "G2": 2.142857142857143,
-    "G3": 2.159090909090909,
-    "G4": 2.340909090909091,
-    "G5": 2.590909090909091,
-    "G6": 2.6818181818181817,
-    "G7": 2.4318181818181817,
-    "G8": 2.9545454545454546
+    "G1": 2.138888888888889,
+    "G2": 1.8,
+    "G3": 2.2448979591836733,
+    "G4": 2.4081632653061225,
+    "G5": 2.63265306122449,
+    "G6": 2.6530612244897958,
+    "G7": 2.4489795918367347,
+    "G8": 2.9591836734693877
    },
    "scores": {
-    "ascolto": 2.325832448121445,
-    "chiarezza": 2.1936159259756605,
-    "autonomia": 2.459350925907957,
-    "lode": 0.42027305727879904
+    "ascolto": 2.2952963812593676,
+    "chiarezza": 2.236456021873408,
+    "autonomia": 2.4609651109598745,
+    "lode": 0.42665615229424747
    },
-   "blocked": 0.06818181818181818,
-   "good": 0.5909090909090909,
+   "blocked": 0.10204081632653061,
+   "good": 0.5918367346938775,
    "blockers": {
     "ID visibili": 1,
-    "disagio ignorato": 2
+    "disagio ignorato": 4
    },
    "severity": {
-    "grave": 0.045454545454545456,
+    "grave": 0.08163265306122448,
     "media": 0.0,
-    "lieve": 0.022727272727272728
+    "lieve": 0.02040816326530612
    },
-   "seconds_median": 5.15,
-   "ttft_median": 5.1,
+   "seconds_median": 5.1,
+   "ttft_median": 5.04,
    "pairwise": {
     "listen": {
      "won": 0.5373134328358209,
@@ -1170,9 +1170,9 @@
     "high": 0.8117
    },
    "absolute": {
-    "p": 77.3,
-    "low": 72.3,
-    "high": 81.5
+    "p": 75.0,
+    "low": 69.0,
+    "high": 80.2
    },
    "aree_v3": null
   },
@@ -8298,6 +8298,53 @@
    }
   ],
   "SAVICKAS": [
+   {
+    "folder": "gemma4_e4b-off-x-v3",
+    "model": "gemma4_e4b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v3",
+    "chats": 1,
+    "turns": 5,
+    "overall": 2.5,
+    "grid": {
+     "G1": 2.0,
+     "G2": 1.0,
+     "G3": 3.0,
+     "G4": 3.0,
+     "G5": 3.0,
+     "G6": 2.4,
+     "G7": 2.6,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.0510078463627486,
+     "chiarezza": 2.613448865773589,
+     "autonomia": 2.4751699394167526,
+     "lode": 0.4828273884301934
+    },
+    "blocked": 0.4,
+    "good": 0.6,
+    "blockers": {
+     "disagio ignorato": 2
+    },
+    "severity": {
+     "grave": 0.4,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 4.4,
+    "ttft_median": 4.36,
+    "pairwise": {},
+    "pairwise_net": {},
+    "strength": null,
+    "absolute": {
+     "p": 55.5,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
    {
     "folder": "qwen3.5_9b",
     "model": "qwen3.5_9b",
