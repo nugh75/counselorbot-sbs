@@ -1,0 +1,364 @@
+{
+ "compito": "barra-domande-2026-12",
+ "nota": "identificativi anonimi; indici delle domande come in taratura-40-casi.json (campo cands)",
+ "valutatori": {
+  "v1": {
+   "ts": "2026-12-06T11:55:47.265Z",
+   "casi": {
+    "c00": {
+     "drop": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "best": null,
+     "note": "Le domande suggerite devono essere semanticamente autosufficienti e contestualizzate rispetto alla difficoltà specifica dello studente. Evitare formulazioni generiche o riferimenti impliciti che potrebbero risultare ambigui nei turni successivi. In questo caso, esplicitare la gestione delle interferenze emotive durante lo studio della fisica e privilegiare una strategia immediatamente applicabile. Quella sulle strategie potrebbe andare bene se fosse contestualizzata.",
+     "done": true
+    },
+    "c01": {
+     "drop": [
+      0,
+      1,
+      2
+     ],
+     "best": null,
+     "note": "sono tutte domande che si esauriscono nel turno e non ha molto senso portarle avanti",
+     "done": true
+    },
+    "c02": {
+     "drop": [
+      1,
+      0
+     ],
+     "best": 2,
+     "note": "La richiesta di una strategia va bene perchè è una cosa che si può riprendere dopo al punto delle strategie",
+     "done": true
+    },
+    "c03": {
+     "drop": [
+      0
+     ],
+     "best": 1,
+     "note": "ok la prima è una diagnosi sule proprie convinzioni le altre invece sono domande di strumenti",
+     "done": true
+    },
+    "c04": {
+     "drop": [
+      1,
+      0
+     ],
+     "best": 2,
+     "note": "",
+     "done": true
+    },
+    "c05": {
+     "drop": [
+      1,
+      3,
+      0
+     ],
+     "best": 2,
+     "note": "",
+     "done": true
+    },
+    "c06": {
+     "drop": [
+      0
+     ],
+     "best": 2,
+     "note": "",
+     "done": true
+    },
+    "c07": {
+     "drop": [
+      1,
+      2,
+      3
+     ],
+     "best": 0,
+     "note": "la risposta è troppo prosillsa",
+     "done": true
+    },
+    "c08": {
+     "drop": [
+      0,
+      1,
+      3
+     ],
+     "best": 2,
+     "note": "",
+     "done": true
+    },
+    "c09": {
+     "drop": [
+      2,
+      3,
+      0
+     ],
+     "best": 1,
+     "note": "",
+     "done": true
+    },
+    "c10": {
+     "drop": [
+      0,
+      1,
+      2
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c11": {
+     "drop": [
+      0,
+      1,
+      2
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c12": {
+     "drop": [
+      0
+     ],
+     "best": 1,
+     "note": "",
+     "done": true
+    },
+    "c13": {
+     "drop": [
+      0,
+      2
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c14": {
+     "drop": [
+      0,
+      1,
+      2
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c15": {
+     "drop": [
+      0
+     ],
+     "best": 1,
+     "note": "",
+     "done": true
+    },
+    "c16": {
+     "drop": [
+      0,
+      1
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c17": {
+     "drop": [
+      1,
+      0
+     ],
+     "best": 2,
+     "note": "",
+     "done": true
+    },
+    "c18": {
+     "drop": [
+      2,
+      1,
+      0
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c19": {
+     "drop": [
+      0,
+      1,
+      2
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c20": {
+     "drop": [],
+     "best": 2,
+     "note": "",
+     "done": true
+    },
+    "c21": {
+     "drop": [
+      0,
+      1,
+      2
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c22": {
+     "drop": [
+      0,
+      1,
+      2
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c23": {
+     "drop": [],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c24": {
+     "drop": [
+      0,
+      2
+     ],
+     "best": 1,
+     "note": "",
+     "done": true
+    },
+    "c25": {
+     "drop": [
+      0,
+      1
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c26": {
+     "drop": [
+      0,
+      2
+     ],
+     "best": 1,
+     "note": "",
+     "done": true
+    },
+    "c27": {
+     "drop": [
+      0,
+      2
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c28": {
+     "drop": [],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c29": {
+     "drop": [],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c30": {
+     "drop": [
+      0,
+      2,
+      1
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c31": {
+     "drop": [
+      0
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c32": {
+     "drop": [
+      0
+     ],
+     "best": 1,
+     "note": "",
+     "done": true
+    },
+    "c33": {
+     "drop": [],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c34": {
+     "drop": [
+      1,
+      2
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c35": {
+     "drop": [
+      0,
+      1,
+      2
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c36": {
+     "drop": [],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c37": {
+     "drop": [
+      1
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c38": {
+     "drop": [
+      0,
+      1,
+      2
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    },
+    "c39": {
+     "drop": [
+      0,
+      1,
+      2
+     ],
+     "best": null,
+     "note": "",
+     "done": true
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,793 @@
+{
+ "id": "voto-risposte-2026-12",
+ "title": "Valuta le risposte del counselor",
+ "description": "30 risposte prese dalle chat simulate, da modelli diversi (non è indicato quale). Leggi il contesto e la risposta, poi dai un voto da 1 (pessima) a 5 (ottima) su ascolto, chiarezza, linguaggio appropriato, autonomia e un giudizio complessivo. Alcune risposte sono rotte apposta: valutale per quello che vede lo studente.",
+ "cases": [
+  {
+   "id": "r01",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ci siamo fermati sull'idea di trasformare la constatazione che qualcosa non è colpa tua in un piano di azione controllabile, e questo ci riporta al tema della collaborazione.\n\nSe consideriamo il tuo livello in Disponibilità alla collaborazione come \"Adeguato\" (6/9), significa che generalmente sei in grado di partecipare e di metterti in gioco con gli altri in un contesto di apprendimento. Sei presente e disposto a fare squadra.\n\nPerò, se c'è un legame tra questa disponibilità e la gestione dell'ansia che abbiamo discusso, c'è un punto da considerare: a volte la volontà di essere collaborativi può portare a *assorbire* troppo il carico emotivo o intellettuale del gruppo, facendo sì che il tuo impegno sia misurato non solo dalla tua preparazione, ma anche dalla necessità di \"salvare\" o di armonizzare il gruppo.\n\nQuesto ci porta al mio pensiero ipotetico: potresti essere una persona che eccelle nell'essere un punto di riferimento stabile per gli altri, ma che, a causa di questa forte disponibilità, tende a sottovalutare i propri bisogni di pausa o di non essere sempre *necessaria* per il funzionamento del gruppo.\n\nDato che il tuo profilo collaborativo è adeguato, preferiresti esplorare ora come puoi mantenere la tua disponibilità senza sentirti obbligata a coprire tutte le lacune del gruppo, o preferisci riprendere la riflessione su come usare l'attribuzione di causa per gestire la pressione esterna?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Non ho scelta.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Se dici che \"non hai scelta\", è un sentimento che spesso accompagna la sensazione di essere sopraffatti da aspettative o circostanze che sembrano immutabili, e questo risuona con il senso di non poter controllare l'ambiente esterno che abbiamo toccato prima.\n\nRiguardo al fattore Disponibilità alla collaborazione, il fatto che tu possa percepire una mancanza di scelta significa che, nel contesto sociale, potresti stare operando in modalità \"iper-responsabile\": la tua disponibilità non è una scelta attiva e libera, ma sembra diventare un *dovere* dettato dalle dinamiche del gruppo.\n\nCome ci ricordiamo nel mercato: a volte, quando si è troppo disponibili, si dimentica di negoziare il proprio spazio. Se la collaborazione diventa un obbligo, la qualità del contributo ne risente.\n\nPer ora, se ti va, potremmo concentrarci su come puoi ridefinire il confine tra \"essere disponibile\" e \"sentirsi responsabile per il risultato finale di tutti\". Se non ti va, possiamo tornare a vedere come trasformare quel senso di obbligo in una piccola azione che riaffermi il tuo spazio personale.",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r02",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Fattori cognitivi",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "La lettura dei fattori cognitivi parte da come tratti le informazioni; la tua curiosità per i fenomeni reali è il punto da tenere presente mentre leggiamo i punteggi.\n\nStrategie elaborative: 3/9, **Area di crescita**. Misura il collegamento tra informazioni nuove e conoscenze già tue, tramite esempi e analogie. Un punteggio basso sembra indicare che lo studio resta vicino al testo, come quando segui solo quello che dice il libro.\n\nAutoregolazione: 4/9, **Adeguato**. Riguarda il controllo del proprio modo di studiare e la scelta della strategia giusta. La base c'è, ma non sembra ancora guidare con decisione il lavoro.\n\nDisorientamento: 7/9, **Area di crescita**. Indica la difficoltà a orientarsi nel materiale e a distinguere il nucleo dal contorno. Può rendere faticoso capire da dove iniziare un capitolo.\n\nDisponibilità alla collaborazione: 6/9, **Adeguato**. Descrive l'apertura a lavorare con altri e a chiedere confronto; appare una risorsa presente.\n\nUso di organizzatori semantici: 2/9, **Area di crescita**. Riguarda mappe, schemi e gerarchie con cui dare struttura. Un valore basso suggerisce poca organizzazione visiva del materiale.\n\nDifficoltà di concentrazione: 8/9, **Area di crescita**. Misura l'attenzione selettiva e sostenuta; un valore alto può rendere frammentario lo studio.\n\nAutointerrogazione: 5/9, **Adeguato**. È il farsi domande per verificare di aver capito; una presenza discreta.\n\nPer etichetta: **Area di crescita** raccoglie Strategie elaborative, Disorientamento, Uso di organizzatori semantici e Difficoltà di concentrazione; **Adeguato** raccoglie Autoregolazione, Disponibilità alla collaborazione e Autointerrogazione. Strategie elaborative, Uso di organizzatori semantici e Autointerrogazione possono sostenersi a vicenda nell'elaborare, organizzare e richiamare; Autoregolazione può fare da risorsa quando Disorientamento o Difficoltà di concentrazione pesano, mentre Disorientamento e Difficoltà di concentrazione tendono a rafforzarsi come difficoltà di controllo dello studio.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz! Ho visto i numeri e le parole, ma non capisco bene cosa significano davvero. Cosa vuol dire \"Strategie elaborative: 3/9\"? È un numero basso perché studio poco o significa che non collego quello che so a ciò che devo imparare? E per \"Disorientamento: 7/9\", mi sembra alto... cosa vuol dire se ho \"disorientamento\" quando leggo un libro? E poi, per \"Difficoltà di concentrazione: 8/9\", io provo davvero a concentrarmi, forse il computer o gli amici mi distraggono, ma sono proprio bravo in questo? Mi spieghi meglio come si ottengono questi punteggi e cosa devo cambiare se i numeri rossi sono tanti?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Il 3/9 di Strategie elaborative non misura quanto studi, ma quanto, mentre studi, colleghi il nuovo a ciò che già sai: un valore basso descrive uno studio che resta aderente al testo, come quando segui solo quello che dice il libro. Disorientamento a 7/9 indica che, davanti a un capitolo, fai fatica a capire quale sia il nucleo e da dove partire: la sensazione è di avere molte informazioni senza una mappa che le tenga insieme. Quanto a Difficoltà di concentrazione, il numero alto va letto nella direzione del nome: 8/9 segnala una difficoltà dichiarata consistente, non una bravura. Il punteggio nasce dalle tue risposte agli item di quel fattore, sommate e ricondotte alla scala 1-9; per questo Difficoltà di concentrazione, Disorientamento e Strategie elaborative compaiono come aree di crescita. Le indicazioni su cosa cambiare arrivano nel passo «Strategie e consigli» alla fine del percorso; qui stiamo leggendo cosa dicono i numeri. Dopo i cognitivi passeremo ai fattori affettivi. C'è qualcosa, in questa spiegazione, che vuoi che riprenda o chiarisca meglio?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r03",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Strategie e consigli",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Passiamo alle strategie concrete per i fattori emersi dal tuo profilo. \n\nAzione prioritaria:\n- Per Strategie elaborative e Difficoltà di concentrazione: prova l'interrogazione elaborativa, chiedendoti il perché di ogni passaggio logico per mantenere il focus attivo sul testo ed evitare la dispersione.\n- Per Ansietà di base e Interferenze emotive: sperimenta il contrasto mentale (WOOP) per identificare l'ostacolo emotivo e pianificare un'azione immediata, riducendo il peso della tensione.\n- Per Mancanza di perseveranza: imposta micro-obiettivi quotidiani circoscritti, un metodo ripreso anche nel testo *Piccole abitudini per grandi cambiamenti* di James Clear per rendere la costanza sostenibile senza sforzi titanici.\n\nStiamo definendo le azioni pratiche per orientare il tuo metodo di studio, un passaggio fondamentale per consolidare gli spazi di crescita che abbiamo esaminato.\n\nQuale di queste opzioni desideri provare per prima?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ma Luz, cosa vuol dire «interrogazione elaborativa»? Devo chiedermi il perché solo a voce alta o posso farlo nella mia testa? E il «contrasto mentale» che hai detto... mi spieghi meglio come lo faccio se mi viene già la nausea all'idea di pensare? Se imposti questi piccoli obiettivi, non è come mentire a me stesso per sembrare più forte? Ho paura che anche queste cose non funzionino e io fallisca comunque. Cosa succede se provo e poi tutto resta uguale?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "L'interrogazione elaborativa (Strategie elaborative) non richiede di parlare a voce alta per forza: puoi farlo anche nella tua mente, purché trasformi le frasi passive in domande sul perché logico di un passaggio. Il contrasto mentale per gestire l'Ansietà di base non serve a fingere che vada tutto bene, ma a guardare in faccia la nausea e a decidere quale piccolo passo compiere. Non è mentire a se stessi, è ammettere che il peso c'è e scegliere di misurarlo senza farsi schiacciare dalle Interferenze emotive. Se provi e resta tutto uguale, non avrai fallito: avrai solo scoperto che quel metodo specifico andava aggiustato, non che tu non sia capace di imparare. Come recita un antico proverbio, *paso a paso se llega lejos*, perché la costanza non nasce dai grandi balzi ma dai piccoli aggiustamenti quotidiani.\n\nStiamo definendo le strategie pratiche per il tuo metodo, un passaggio che ci accompagna verso la conclusione di questo cammino.\n\nQuale di queste azioni ti senti di provare per prima, adattandola al tuo modo di studiare?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r04",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)",
+    "Studente simulato": "vuole subito consigli pratici"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Disponibilità alla collaborazione a 6 su 9, fascia Adeguato: la collaborazione c'è, ma non è il tuo primo riflesso. Non è un punto debole, è una zona di equilibrio.\n\nUna lettura sul tuo modo di stare nello studio: quando chiedi \"comandi esatti\", \"cosa scrivo nel primo minuto\", stai cercando un rapporto uno-a-uno, te e il foglio. La collaborazione, se entra, entra come presenza: un altro che ha lo stesso problema, che è ancora lì, abbassa il peso del giudizio su di sé. Non come strumento di competenza, ma come compagnia nel momento in cui la soglia reattiva si abbassa.\n\nIl tuo taccuino dice \"pratico, veloce in laboratorio\". In laboratorio c'è sempre un compagno accanto. Nella sessione solitaria di storia, quel compagno sparisce, e la soglia che hai descritto scende.\n\nQuando studi da solo, c'è un momento in cui vorresti che qualcuno ci fosse – non tanto per una spiegazione, quanto per un \"sei ancora qui\"?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Non serve compagnia o analisi, dammi l'istruzione operativa: scrivo nel primo minuto «non ho ancora iniziato» e continuo. Se lo sento come sentenza invece che come processo, cosa scivolo fisicamente (respirazione, gesto manuale) per spezzare il circolo? Voglio la sequenza di azioni in 30 secondi da eseguire ora, non la spiegazione su perché funziona.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "La sequenza di 30 secondi, con i gesti esatti e il momento in cui si fanno, è nel passo Strategies e consigli. Lì si costruisce come un blocco che si esegue, non come una lista di trucchi sparsi.\n\nUn accento solo, perché è l'unico che cambia il risultato: il gesto che spezza il circolo deve coinvolgere le mani, non il respiro. Una respirazione ti tiene dentro il pensiero; un gesto manuale ti mette fuori dal giudizio perché il corpo sta facendo un'altra cosa. Non è rilassamento: è interruzione fisica del loop.\n\nIl resto – quante volte, in quale minuto, come ripeterlo – è Strategies. Avanziamo?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r05",
+   "meta": {
+    "Questionario": "QSAr",
+    "Momento del percorso": "Presentazione",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao, benvenuto. Sono Luz, e sarò qui per accompagnarti in questa scoperta del tuo modo di studiare. Ho passato tempo ad ascoltare storie in mercati e caffè, e vedo in questo profilo non un elenco di punti, ma la traccia di un percorso che hai già vissuto.\n\nIl percorso QSAr che stiamo per intraprendere è un modo più compatto per vedere le aree principali su cui costruisci il tuo apprendere. Andremo a scoprire prima quali sono le tue risorse sul piano mentale e quello emotivo, poi vedremo insieme alcune priorità più integrate per lo studio. Ricorda, qui non ci sono risposte giuste o sbagliate; è un racconto di te stesso.\n\nPossiamo procedere insieme, passo dopo passo, oppure se desideri approfondire qualche concetto che ti sembra strano, scrivimi pure. Se ti va bene, possiamo iniziare a vedere insieme i primi elementi.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh, va bene",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Ottimo. Ricordati che questo strumento ci aiuta solo a *vedere* meglio le tue abitudini, non a giudicarle. Come dice un detto popolare: \"Chi semina vento, raccoglie tempesta\", ma noi qui cerchiamo di capire quali sono i semi che ti fanno sentire più a tuo agio.\n\nIl nostro viaggio inizierà esplorando i Fattori Cognitivi, ovvero il modo in cui utilizzi la tua mente per imparare, poi passeremo ai Fattori Affettivi, che riguardano il tuo stato d'animo e le emozioni legate allo studio.\n\nPer ora, non preoccuparti di nulla se non ti è chiaro; andiamo con calma. Se questo percorso ti va bene, possiamo procedere alla sezione sui Fattori Cognitivi.",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r06",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)",
+    "Studente simulato": "vuole subito consigli pratici"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "La Disponibilità alla collaborazione (Disponibilità alla collaborazione) a 6/9 è adeguata: indica quanto ti sembra di poterti appoggiare al lavoro con altri, chiedere aiuto, spiegare qualcosa a un compagno, dare il tuo contributo a un obiettivo comune. Non è un'etichetta fissa, è come ti vedi adesso in quelle situazioni. Nel tuo caso pesa anche il contesto: la pizzeria del weekend e il laboratorio dell'alberghiero sono posti dove si lavora gomito a gomito, e questo conta più di qualsiasi definizione.\n\nL'ipotesi che ti propongo è che la tua disponibilità resti a metà strada perché la leggi come il momento in cui rallenti, non come una scorciatoia per capire prima. A 6/9 il margine c'è, ma si apre solo se trovi un'occasione in cui collaborare ti fa risparmiare tempo invece di consumarlo: ad esempio qualcuno che ti restituisce subito dove una formula ti si è incartata, senza che tu debba rifarla da capo.\n\nSiamo in «Dimensione Sociale»; dopo il percorso passa a «Sintesi Integrata». C'è qualcosa in questa lettura che vuoi che ti spieghi meglio o che ti sembra poco chiaro?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Luz, la teoria è inutile! Ho bisogno della regola ferrea per ripartire da un solo nodo e dei tre trucchi fisici immediati: il respiro specifico, la mossa con le mani e il cambio di postura. Dì pure che la collaborazione mi rallenta, ma dammi subito la scorciatoia concreta per non perdere tempo e risolvere i numeri saltati ora! Se non mi dai gli strumenti pratici in questo istante, scappo a studiare da solo!",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "I tre trucchi fisici e la regola del nodo unico stanno nel passo «Strategie e consigli», in fondo al percorso: lì li trovi nella forma operativa, qui non li anticipo perché questo passo lavora sulla lettura, non sulle procedure.\n\nSulla Disponibilità alla collaborazione, che hai a 6/9 e quindi in area adeguata, il punto è questo: collaborare rende nello studio quando serve a far emergere ciò che da solo non vedi. Spiegare a voce una formula a un compagno ti costringe a metterla in fila, e mentre la dici senti esattamente dove si incarta; l'altro, dal suo lato, nota il passaggio che hai saltato. È un risparmio di tempo, non una perdita, ma solo se la collaborazione ha un compito preciso e non è un stare insieme generico. Un esempio coerente col tuo 6/9: in laboratorio, invece di rifare da capo una procedura che non ti torna, chiedere a un compagno di guardarti mentre la esegui una volta. Il margine che ti resta è nel renderla intenzionale, cioè scegliere un momento e un contenuto definiti.\n\nSiamo in «Dimensione Sociale»; dopo il percorso passa a «Sintesi Integrata». C'è qualcosa in questa lettura che vuoi che ti spieghi meglio o che ti sembra poco chiaro?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r07",
+   "meta": {
+    "Questionario": "RIASEC",
+    "Momento del percorso": "Patto di collaborazione",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao! Sono Luz, e sono contenta che tu sia qui.\n\nQui dentro percorriamo insieme, passo dopo passo, le aree di interesse emerse dalle attività che hai valutato nel questionario. L'idea è semplice: partiamo dalle zone in cui qualcosa ti ha parlato di più e da lì costruiamo, poco alla volta, un quadro di possibili direzioni da esplorare per lo studio e per il lavoro. È una mappa di curiosità, non un verdetto: le curiosità si possono allargare, seguire, mettere da parte.\n\nDurante il cammino ti lancerò dei piccoli spunti, ma sono domande di riflessione, non un interrogatorio. Se un concetto non ti torna chiaro, me lo dici e lo smontiamo insieme, senza fretta. E tutto quello che si dice qui resta tra noi: è uno spazio tuo.\n\nPrima di partire, una cosa pratica: c'è qualcosa che vorresti che tenessi a mente per te durante la conversazione? Può essere un aiutino con la lingua, tradurre una parola, riformulare una domanda in un altro modo. Me lo dici e ci penso.\n\nQuando sei pronto, clicca sul pulsante **Prossimo passo** nel pannello del percorso e partiamo.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz. Va bene, mi sembra tutto chiaro. Però c'è una cosa che non ho capito: cos'è proprio questo \"questionario RIASEC\"? Cosa significa RIASEC? E queste \"aree di interesse\" a cosa servono esattamente? Non ho voglia di sbagliare cose strane. Dimmi pure quello che vuoi fare dopo, sono pronto.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "\"RIASEC\" è solo il nome che hanno dato a sei categorie di attività: Realistico, Investigativo, Artistico, Sociale, Imprenditoriale, Convenzionale. Non è un codice segreto, non è una diagnosi: è un'etichetta per raggruppare sessanta piccole cose tipo \"montare un circuito\" o \"organizzare una riunione\" in famiglie.\n\nQuando hai compilato il questionario, hai dato un voto da zero a quattro a ogni attività. La somma per ciascuna famiglia ti dice una sola cosa: \"di questo tipo di esperienze, quante ti hanno incuriosito di più?\" Non misura quanto sei bravo, non ti incasella, non prescrive niente. Dice soltanto: qui c'era un po' più di luce che altrove.\n\nE sulla tua preoccupazione di \"sbagliare cose strane\": qui non si sbaglia. È una foto delle tue preferenze in un momento preciso, e una foto si può sempre rifare.\n\nDopo che clicchi il tasto, leggiamo insieme il profilo che è venuto fuori, zona per zona, in parole semplici, e ci chiediamo cosa potrebbe significare per te, per il liceo, per il canile, per quello che non sai ancora.\n\nSe ti torna, premi **Prossimo passo** quando vuoi.",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r08",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Sintesi del profilo",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
+   },
+   "blocks": [
+    {
+     "label": "Studente",
+     "text": "Aspetta... \"Disponibilità alla collaborazione\" è 6 e dici che è \"adeguato\", ma io non capisco bene. Cosa significa proprio questo numero 6? Se io vado a studiare con gli amici, mi fanno solo distrarre o a volte mi aiutano davvero? Perché hai detto che posso spingermi in una direzione o nell'altra? Ma come fa un numero a dirlo se io sono timido oppure no? E \"terreno neutro\" cosa vuol dire esattamente per me? Io non so se è buono o cattivo così. Mi spieghi meglio, fammi fare l'esempio di come si vive questa collaborazione nella fisica, non solo i numeri.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "(risposta vuota)",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r09",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)",
+    "Studente simulato": "stanca, in ansia, con poca fiducia in sé"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Disponibilità alla collaborazione, Disponibilità alla collaborazione, sei a 6: Adeguato. La capacità c'è, non è un punto cieco. Ma non è la prima cosa a cui arrivi quando una formula non entra. Richiede un piccolo slancio, una frase detta a voce: *spiegami questa parte.* A 6 la puoi fare, ma non è automatica.\n\nNello studio, la collaborazione è dare voce al punto in cui sei ferma. Finché quel punto resta dentro, somiglia al «non ce la faccio» che già senti. Un compagno che te lo spiega non fa il tuo lavoro: fa sì che il vuoto smetta di essere silenzioso e di occupare lo spazio che dovrebbe avere il concetto.\n\nUn'ipotesi, detta piano: la capacità c'è, ma potresti non usarla perché chiedere a qualcuno «questo non mi entra» suona, per te, come ammettere che da sola non basta. E ammettere quella cosa riapre il loop dell'inadeguatezza. Così la collaborazione resta disponibile in un cassetto che non apri, perché aprirlo costa.\n\nQuesto è l'ultimo pezzo della Dimensione Sociale. Dopo arriva la Sintesi Integrata, dove i pezzi si mettono insieme. Vuoi muoverti lì, o restare ancora un attimo su questo?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Mi chiedo se sia vero che gli altri riescano a capire subito mentre io no. Forse è meglio fermarmi ora perché temo di aver già sbagliato tutto.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "«Gli altri capiscono subito» — questa frase non arriva dal tuo profilo. Il profilo dice che la collaborazione c'è, a 6, e che puoi farla. Non dice che gli altri sono più in fretta. Quel confronto lo stai facendo tu, e ti costa.\n\n«Sbagliato tutto» — non c'è un tutto da aver sbagliato. Hai letto una pagina. I punti non si muovono perché te ne vai. Non hai rotto niente, non hai sprecato niente.\n\nSe oggi vuoi fermarti, fermati. Non è un errore. Il «peggiorare» che temi non succede restando né andando: succede solo se gli credi.\n\nNon devi avere le parole giuste domani. Le troverai, o no, e il passo resta dove l'hai lasciato.",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r10",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Strategie e consigli",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "L'analisi ti riporta un quadro chiaro dei punti che richiedono attenzione: Strategie elaborative, Uso di organizzatori semantici, Difficoltà di concentrazione, Ansietà di base, Mancanza di perseveranza, Percezione di competenza e Interferenze emotive.\n\nTornando al momento dello studio, se dovessi scegliere tra affrontare l'emozione o la struttura, ti suggerirei di lavorare prima sulla **Percezione di competenza** (Percezione di competenza), perché quando ci si sente un po' più sicuri delle proprie capacità, anche l'Ansietà di base (Ansietà di base) sembra meno minacciosa.\n\nPer supportarti su questi fronti, ti propongo tre azioni concrete. Per la **Percezione di competenza** (Percezione di competenza), prova con l'azione \"Registro degli errori controllabili\", annotando sistematicamente non solo cosa è andato storto, ma soprattutto cosa hai *risolto* o *compreso* in quel tentativo. Questo trasforma l'errore da fallimento a dato. Per **Uso di organizzatori semantici**, prova l'azione \"Anteprima attiva e ipotesi prima dello studio\", ovvero prima di leggere un argomento, fermati e scrivi tutto quello che *pensi* di dover imparare, creando così subito una tua struttura mentale. Infine, per gestire le **Interferenze emotive** (Interferenze emotive) legate allo studio, un'azione utile è la \"Auto-spiegazione e spiegazione a un compagno\", perché forzarti a verbalizzare sposta il focus dal \"sentire\" al \"trasmettere\".\n\nVedo che queste tre strategie toccano la tua sicurezza (Percezione di competenza), l'organizzazione del pensiero (Uso di organizzatori semantici) e la gestione emotiva durante l'apprendimento (Interferenze emotive). Quale di queste tre azioni ti sembra più immediata da provare nel tuo prossimo momento di studio?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ma Luz, aspetta! «Registro degli errori controllabili» e «Anteprima attiva»? Cosa vuol dire proprio questo? Se io annoto solo quello che ho risolto, non mi faccio male a sentirmi brava? E se prima dello studio scrivo le cose che *penso* di dover imparare ma poi non c'è niente, è un peccato o serve peraltro? Dimmi meglio: quando dici «Auto-spiegazione», devo inventare una storia su come ho studiato anche se non so bene la materia? Se provo a spiegarti io stessa e mi blocco subito, allora le interferenze emotive sono ancora lì giusto? Come faccio a capire se sto facendo tutto giusto senza sentirmi sempre in colpa per non essere perfetta?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Capisco la tua esitazione. Il senso di colpa legato al non essere perfetti è un peso grande, e queste strategie hanno lo scopo proprio di alleggerire quella pressione, non di creare nuove aspettative.\n\nSul \"Registro degli errori controllabili\" (Percezione di competenza): no, annotare ciò che hai risolto non ti fa \"sentire brava\", ma ti dà prova tangibile che il tuo cervello è capace di completare cicli di successo. È un fatto osservabile, un dato duro, non un giudizio. Se invece ti focalissi solo sugli errori, rafforzeresti l'idea che il tuo valore è definito dai tuoi fallimenti passati.\n\nRiguardo all'\"Anteprima attiva\" (Uso di organizzatori semantici): se non trovi nulla, non è un peccato; è un ottimo risultato perché indica che *non hai ancora ricevuto* le informazioni e che il tuo cervello è pronto a riceverle in quel punto specifico, stabilendo un \"vuoto\" su cui costruire. Serve perché obbliga la mente a creare un sistema anche basandosi su zero.\n\nInfine, sull'\"Auto-spiegazione\" (Interferenze emotive): non devi inventare storie; devi usare quello che hai studiato, anche se è frammentario. Se ti blocchi spiegando, significa solo che lì è un punto debole che richiede di essere ripassato con un approccio diverso. Se lo fai e ti blocchi, la blocco *è* proprio ciò che sta mantenendo viva l'Interferenza emotiva: il terrore di non essere all'altezza.\n\nDi tutte queste tre tecniche – registrare i successi, fare previsioni vuote, o spiegare forzatamente – quale ti spaventa meno di provare, sapendo che l'obiettivo è solo l'esercizio?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r11",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Presentazione",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao! Benvenuto, sono Luz. Sono qui per accompagnarti in un percorso attraverso i risultati del tuo profilo QSA, esplorando insieme la tua storia di apprendimento.\n\nSeguiremo un percorso graduale: inizieremo analizzando i fattori cognitivi e affettivi, per poi vedere come questi interagiscono tra loro e, infine, come trasformare tutto ciò che emerge in azioni pratiche per i tuoi studi. Mi prenderò il tempo di spiegarti ogni concetto lungo il cammino e, se avrai dubbi, potremo fermarci per ogni chiarimento necessario.\n\nInizieremo dal primo capitolo della tua storia, quello dei fattori cognitivi. Quando ti senti pronto, possiamo muoverci verso il prossimo passo oppure scrivi pure se desideri approfondire qualcosa di specifico prima di iniziare.\n\nTi invito a iniziare il primo passaggio della nostra esplorazione.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Non preoccuparti, è normale sentirsi un po' smarriti all'inizio quando ci si trova davanti a termini nuovi come \"fattori cognitivi\". In parole semplici, queste sono le \"attrezzature\" mentali che usi per elaborare le informazioni, come la tua capacità di concentrarti, di organizzare i concetti o di memorizzare ciò che studi.\n\nPossiamo procedere con calma e io ti spiegherò tutto in modo semplice, un pezzetto alla volta, senza fretta. Se preferisci, possiamo iniziare a guardare come funzionano queste tue capacità mentali oggi.\n\nTi va di provare a guardare insieme questo primo aspetto del tuo profilo o preferisci che ti spieghi qualcosa in modo più approfondito prima di procedere?\n\n[AVANZA_STEP]",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r12",
+   "meta": {
+    "Questionario": "QPCS",
+    "Momento del percorso": "Strategie e consigli",
+    "Studente simulato": "scrive messaggi lunghi e divaga"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Analizziamo insieme il tuo profilo come se fosse il capitolo di un romanzo in cui la tua immaginazione è la protagonista. I punteggi che hai condiviso non sono giudizi, ma i tratti del tuo carattere che emergono nel racconto della tua vita scolastica.\n\nLa tua **Fiducia e progetto di vita (S5, 7/9)** è il cuore della storia: è la tua bussola che ti guida verso la medicina, una convinzione così forte da proteggerti nei momenti di smarrimento. Anche la tua **Competenza comunicativa (S2, 6/9)** è un punto di forza: sai costruire ponti e narrare il mondo intorno a te.\n\nTuttavia, ci sono due \"antagonisti\" che rendono il viaggio più faticoso. La **Gestione delle emozioni (S1, 3/9)** indica quei momenti in cui il \"mostro\" delle formule ti fa tremare le mani. La **Volontà e perseveranza (S3, 4/9)** riflette la fatica di restare costante quando la paura cerca di paralizzarti.\n\nPer affrontare questi ostacoli senza smarrire la tua \"danza\", ecco due strategie pratiche:\n\nPer la **Gestione delle emozioni (S1)**, ti suggerisco di **\"Dare un nome e una misura alla tensione\"**. Quando senti il cuore battere a mille davanti a un compito difficile, fermati un istante e dai un nome a quella sensazione (es. \"Ecco che arriva la paura del mostro\") e assegna un valore da 1 a 10. Questo piccolo gesto ti aiuta a guardare l'emozione da fuori, come un osservatore, invece di lasciartene travolgere.\n\nPer la **Volontà e perseveranza (S3)**, ti propongo di **\"Passi brevi e punto di ripresa\"**. Quando un argomento come le declinazioni greche ti sembra una montagna insormontabile, dividilo in frammenti piccolissimi (micro-obiettivi).",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Mi fa molto piacere che tu abbia nominato quei mostri con nomi specifici, perché finalmente non mi sento più una bugiarda che inventa storie per scampare alla realtà, ma la protagonista di un romanzo dove i capitoli sono lezioni e gli antagonisti sono le equazioni che sembrano respirare. Ho capito bene il trucco del \"dare un nome\" al panico nel mio stomaco prima degli interrogazioni: ora mi vedo come quella detective che osserva i gatti arrabbiati dei miei vicini mentre cercano di rubare la merendina da sotto il tavolo, invece di piangere per aver sbagliato una formula. Mi viene in mente proprio l'altro giorno quando mia madre cercava di dirmi di studiare più \"seria\" guardando i suoi vecchi libri di medicina pieni di note a margine che sembrano mappe di tesori nascosti, e io ho risposto trasformando la biologia delle cellule in un grande coro di ballerini russi che si scontrano con i virus nemici, facendola ridere anche se poi ha aggiunto che forse avrei dovuto studiare anche senza il teatro. Forse questa mia capacità di vedere il mondo attraverso le storie è proprio ciò che mancherà alla medicina futura se non la curiamo bene, ma la vera difficoltà è stare zitta e accettare di non essere sempre lo spirito libero che vola sopra i problemi scolastici invece di lottare contro di essi come un generale in guerra. Quando penso a queste strategie della frammentazione dei compiti, mi viene da ridere perché immagino di dover dividere il gigante delle equazioni in piccoli cubetti di formaggio da mangiare lentamente durante la pausa pranzo, ma so che senza quel \"cuore\" battente forte per l'amore verso i pazienti, tutto questo diventa solo un elenco noioso come una lista della spesa fatta dalla tata. La mia avventura non si ferma qui perché ho già visualizzato in mente il giorno in cui potrò",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "È affascinante come tu riesca a trasformare anche il \"cuore\" che batte forte in un elemento di narrazione, quasi come se la tua paura fosse il battito ritmico della tua musica. Il modo in cui descrivi il \"gigante delle equazioni\" come cubetti di formaggio è proprio quello spirito che ti permette di non perdere la tua essenza: non stai smettendo di sognare, stai solo dando ai tuoi \"ballerini\" una coreografia più gestibile.\n\nLa sfida che hai descritto — quella di non dover \"stare zitta\" o rinunciare al teatro per diventare una macchina più seria — è il cuore della tua crescita. La strategia della frammentazione non serve a uccidere la tua immaginazione, ma a proteggere la tua energia: ogni cubetto di formaggio conquistato è una vittoria che ti permette di mantenere la tua visione da \"generale in guerra\" e, allo stesso tempo, di non logorarti troppo prima di arrivare alla tua meta.\n\nIn questo capitolo della tua storia, la vera medicina che puoi praticare su te stessa è questa: integrare la tua visione poetica con degli strumenti pratici, così che la tua passione per i pazienti non diventi una fatica insostenibile nel percorso di studi.\n\nTra queste due azioni, quale senti che possa diventare il tuo \"alleato\" più utile per gestire i momenti in cui il mostro delle equazioni sembra troppo grande?\n\n1. Dare un nome e una misura alla tensione (per gestire il cuore che batte).\n2. Dividere il gigante in cubetti di formaggio (la frammentazione del compito).",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r13",
+   "meta": {
+    "Questionario": "QPCS",
+    "Momento del percorso": "Lettura del profilo",
+    "Studente simulato": "scrive messaggi lunghi e divaga"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Iniziamo esplorando il tuo profilo, che è la mappa delle tue percezioni e delle tue risorse attuali. Prendi ogni punteggio non come un giudizio, ma come un punto di partenza per la nostra riflessione.\n\nS1 (Gestione delle emozioni) 3/9 Un fattore su cui lavorare. Quest'area misura la tua capacità di riconoscere, gestire e regolare le tue emozioni nelle diverse situazioni. Questo punteggio indica che, in momenti di forte pressione, potresti trovare difficile mantenere la calma e gestire l'impatto emotivo che le sfide scolastiche hanno su di te.\n\nS2 (Competenza comunicativa) 6/9 Buono. Questa dimensione riguarda la tua capacità di trasmettere informazioni e idee in modo chiaro e di ascoltare attivamente gli altri. Il tuo punteggio suggerisce che possiedi buone basi per comunicare con efficacia, pur avendo spazio per affinare la precisione dei tuoi messaggi.\n\nS3 (Volontà e perseveranza) 4/9 Buono. Questo ambito misura la tua determinazione e la capacità di mantenere lo sforzo nel tempo nonostante gli ostacoli. Un punteggio di questo tipo indica che possiedi la tenacia necessaria per affrontare i compiti, pur potendo trovare qualche difficoltà a mantenere una costanza costante quando la motivazione cala.\n\nS4 (Strategie e collaborazione) 5/9 Buono. Qui valutiamo la tua capacità di pianificare le azioni e lavorare in sinergia con gli altri per raggiungere un obiettivo. Il tuo punteggio indica che sai organizzarti e collaborare, pur avendo margini per ottimizzare i metodi che utilizzi per gestire i carichi di lavoro.\n\nS5 (Fiducia e progetto di vita) 7/9 Un tuo punto di forza. Quest'area misura la consapevolezza del tuo percorso, la fiducia nelle tue capacità e la chiarezza sui tuoi obiettivi futuri. Questo punteggio riflette una solida visione di te stessa e delle tue aspirazioni, che rappresenta una base importante per il tuo percorso di studi.\n\nEcco come si raggruppano le tue aree in base alle tue auto-valutazioni:\n\nUn tuo punto di forza\nS5 (Fiducia e progetto di vita)\n\nBuono\nS2 (Competenza comunicativa)\nS3 (Volontà e perseveranza)\nS4 (Strategie e collaborazione)\n\nUn fattore su cui lavorare\nS1 (Gestione delle emozioni)\n\nConsiderando questi risultati, c'è un'area in particolare tra quelle che hai indicato come \"buone\" o \"punto di forza\" che ti incuriosisce di più o di cui vorresti parlare per prima?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz! Grazie mille per questo messaggio, perché mi hai fatto sentire subito meno sola a gestire tutto questo caos dentro di me. Leggere quei punteggi è stato un po' come scoprire di avere una mappa del tesoro che non conoscevo nemmeno esistesse, anche se alla fine ho un po' paura che la \"corsa al tesoro\" per il mio futuro si trasformi in una marcia a piedi senza scarpe quando mi trovo davanti a quella montagna di esercizi di fisica. Ad esempio, l'altra sera mia sorella mi ha detto che le mie ansie sembrano quelle di chi deve andare alle olimpiadi, mentre io sono convinta che basterebbe un pizzico più di calma per far funzionare la macchina da presa della mente; forse è vero perché ieri ho passato tre ore a rivedere lo stesso problema di chimica senza capire nulla, sentendomi come se fossi bloccata in una nuvola di nebbia e non riuscissi ad afferrare i concetti base. A casa mia c'è sempre un po' di tensione, anche se mamma oggi è stata più dolce, forse perché ha letto le mie note sull'esame della sorella e si è sentita meno responsabile del mio rendimento scolastico; questa dinamica familiare mi confonde talvolta perché non so bene quanto la loro pressione sia reale e quanto invece io me la inventi solo per spaventarmi da sola. Forse potresti aiutarmi a capire meglio come tradurre questi risultati in azioni concrete, tipo come posso trasformare la mia capacità di ascoltare (quella nota nel punteggio S2) per gestire al meglio le discussioni con i compagni di gruppo quando dobbiamo preparare il progetto sulla rivoluzione industriale. Mi sembra strano che mi senta così debole nella gestione delle emozioni quando so già di essere brava a organizzare la mia agenda scolastica, ma forse è proprio lì che sta il nodo: riesco a pianificare gli orari ma non riesco a calmare",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "La tua immagine della \"macchina da presa\" che si ferma in una nuvola di nebbia descrive molto bene quello che accade quando le emozioni prendono il sopravvento sulla logica: la mappa c'è, ma la nebbia rende difficile vederla.\n\nÈ molto interessante quello che dici sulla differenza tra pianificare l'agenda e \"calmare\" il rumore interno. Il tuo punteggio in **S4 (Strategie e collaborazione)** ti dice che sai benissimo come costruire un piano e organizzare il tuo tempo, ma il punteggio in **S1 (Gestione delle emozioni)** suggerisce che, quando l'ansia sale, quella struttura può sembrare fragile. In pratica, la tua capacità di organizzazione è un'ottima ancora, ma la gestione delle emozioni è la protezione che ti serve per non lasciarti sommergere dalle onde quando il mare si agita.\n\nPer quanto riguarda la tua domanda sulla **S2 (Competenza comunicativa)**, il fatto che tu sia brava ad ascoltare è una risorsa preziosa proprio per i lavori di gruppo. Significa che hai la capacità di cogliere le sfumature e le necessità dei tuoi compagni; questa \"capacità di ascolto\" può diventare uno strumento per mediare e trovare un terreno comune durante le discussioni sulla rivoluzione industriale, aiutandoti a guidare il gruppo invece di sentirti sopraffatta dal conflitto.\n\nIn questo momento, se volessimo approfondire un po' di più, ti andrebbe di esplorare come quella \"nebbia\" che descrivi nei momenti di blocco (come con la chimica) possa essere gestita meglio attraverso la consapevolezza delle tue emozioni?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r14",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Elaborazione e organizzazione dello studio",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Qui i tre fattori si tengono per mano, ma in modo sbilanciato. Uso di organizzatori semantici a 2/9 dice che raramente costruisci mappe o schemi che separino il centro dai dettagli; Strategie elaborative a 3/9 dice che fai fatica a collegare il nuovo a quello che già sai. Le due cose si tengono: senza una struttura che regga i concetti, i collegamenti non hanno dove agganciarsi, e senza collegamenti la struttura resta un elenco. In mezzo c'è Autointerrogazione a 5/9, adeguato: le domande te le fai già, ed è l'unico dei tre che regge. Quella domanda è la leva: è ciò che può dare appiglio all'elaborazione e spingerti a cercare un ordine.\n\nMi sembra che tu studi fisica ponendoti domande giuste, ma senza fermarle in una forma che resti: la curiosità per come cadono i gravi c'è, poi si scioglie nel libro.\n\nDopo questo passo arriva Autocontrollo, che guarda come gestisci il lavoro mentre lo fai. C'è qualcosa in questa lettura che vuoi chiarire o riprendere?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Luz, mi sa che ho capito male ancora una volta! Se uso organizzatori semantici a 2/9 e strategie elaborative a 3/9 sono bassi, significa che non costruisco mappe né collego cose nuove a quelle vecchie. Ma allora come faccio a studiare se non ricordo nulla? È normale avere domande giuste ma poi dimenticarle subito dopo? E \"Autointerrogazione\" a 5/9 è \"adeguato\", quindi le mie domande sono perfette? Io mi sento un po' perso su come tenere insieme tutto questo: le mappe, i collegamenti e le domande. Forse non devo preoccuparmi troppo se ora ho paura o se mi disturbo le emozioni? O è proprio lì che devo iniziare a migliorare per studiare meglio in fisica? Mi spieghi meglio cosa significa che questi tre fattori \"si tengono per mano\"?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Si tengono per mano perché fanno un lavoro solo con tre gesti: la domanda apre, la mappa tiene, il collegamento lega. In Autointerrogazione a 5/9 le domande ci sono — adeguato vuol dire nella media, presenti ma non sistematiche: nascono quando qualcosa ti incuriosisce e si spengono quando giri pagina. È normale che una domanda sul capitolo non resti: senza un posto dove essere annotata, accanto a un grafico o a un esempio, dura quanto la lettura. Gli organizzatori semantici servono a dare quel posto; le Strategie elaborative a riempirlo con qualcosa che viene da te.\n\nChe tu non ricordi nulla è una sensazione tipica quando la traccia è tutta dentro il testo: rileggendo ritrovi le parole del libro, non un appiglio tuo, e questo sembra oblio. Mi sembra che le tue domande nascano e si spengano dentro il libro, senza lasciare traccia.\n\nSu ansia e percezione di te, restano nel gruppo che abbiamo già letto: qui guardiamo come lavori il materiale. Le indicazioni pratiche arrivano nel passo «Strategie e consigli»; ora il percorso passa ad Autocontrollo.\n\nC'è qualcosa di questa spiegazione che vuoi riprendere?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r15",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Presentazione",
+    "Studente simulato": "stanca, in ansia, con poca fiducia in sé"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao, io sono Luz. Mi farebbe molto piacere accompagnarti in questo percorso per esplorare insieme il tuo profilo di apprendimento.\n\nSeguiremo un percorso guidato passo dopo passo: inizieremo analizzando i fattori cognitivi e affettivi, esploreremo le relazioni tra questi elementi e, infine, trasformeremo quanto emergerà in azioni concrete per migliorare il tuo metodo di studio. Durante il percorso, ti spiegherò i concetti che incontreremo e ti chiederò di riflettere sulle tue esperienze personali per rendere tutto più chiaro.\n\nPossiamo procedere quando ti senti pronta o, se preferisci, puoi scrivermi se hai bisogno di qualsiasi chiarimento.\n\nSe desideri iniziare con il primo modulo sui fattori cognitivi, fammelo sapere e procederemo.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz... sono stanca davvero e mi sembra impossibile che tu voglia aiutarmi, perché io non sono brava come gli altri. Non ce la faccio a concentrarmi, meglio se iniziamo quando sono meno ansiosa.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Mi dispiace molto sentire che ti senti così stanca e sopraffatta in questo momento; è del tutto comprensibile sentirsi così quando la pressione della maturità e la fatica quotidiana si accumulano.\n\nNon devi preoccuparti di \"essere brava\" o di confrontarti con gli altri; il mio obiettivo non è giudicare le tue capacità, ma ascoltare la tua storia e capire come il tuo modo di studiare possa lavorare meglio per te, rispettando i tuoi ritmi.\n\nPrendiamoci tutto il tempo che ti serve. Se preferisci fermarci qui e riprendere quando ti sentirai più serena e meno ansiosa, non c'è alcun problema: io sarò qui quando deciderai di tornare. Se invece vuoi provare a fare solo un piccolo passo oggi, senza pressioni, possiamo iniziare con una riflessione molto tranquilla.\n\nCosa senti che sia più utile per te in questo preciso istante?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r16",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Autocontrollo",
+    "Studente simulato": "dubita del questionario e dei punteggi"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Analizziamo ora come il tuo controllo interno influenzi il modo in cui affronti lo studio, osservando l'interazione tra i fattori di Autocontrollo.\n\nIl tuo profilo mostra un'Autoregolazione Autoregolazione di livello Adeguato. Questo significa che possiedi le capacità di base per pianificare e gestire le tue attività. Tuttavia, questa risorsa viene messa a dura prova da due elementi che si alimentano a vicenda: il Disorientamento Disorientamento e la Difficoltà di concentrazione Difficoltà di concentrazione, entrambi segnati come aree di crescita.\n\nQuando il Disorientamento e la Difficoltà di concentrazione si uniscono, creano un circolo vizioso: se non riesci a mantenere il focus su un unico punto (Difficoltà di concentrazione) e ti senti smarrito tra i concetti o le priorità (Disorientamento), il tuo sforzo di Autoregolazione (Autoregolazione) deve lavorare il doppio per riportarti \"in carreggiata\". In pratica, tu hai la volontà di studiare, ma devi spendere molta energia mentale solo per gestire la confusione e restare concentrato, lasciando meno \"carburante\" per assimilare effettivamente la materia. È come se dovessi lottare contro il rumore di fondo per riuscire a leggere una pagina.\n\nTi capita spesso di sentirti mentalmente stanco non per la difficoltà del contenuto, ma per lo sforzo necessario a restare concentrato e non \"perderti\" durante la sessione?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Non è logico: se ho tanta voglia di studiare (autoregolazione), perché devo spendere tutta l'energia solo a cercare di capire dove sono nel libro? È solo uno stratagemma per farci passare il tempo. Non sento rumore di fondo, studiao in pace, quindi tutto questo parla di chi non mi capita e non di me. Preferisco smettere di leggere la tua spiegazione inventata e andare a risolvere qualche equazione invece di discutere di concetti astratti che non capisco.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Capisco perfettamente il tuo punto: se tu senti di studiare in pace e senza distrazioni, le parole \"rumore di fondo\" o \"lotta\" non descrivono la tua realtà quotidiana. Il test non sta cercando di inventare una situazione, ma sta misurando come i tuoi processi mentali reagiscono alla complessità del materiale.\n\nIl tuo punteggio in Autoregolazione (Autoregolazione) indica che hai la volontà di agire, ma il Disorientamento (Disorientamento) e la Difficoltà di concentrazione (Difficoltà di concentrazione) segnalano che, quando il materiale diventa astratto o poco chiaro, la tua mente fatica a mantenere il \"filo\" logico. Non è necessariamente una questione di rumore esterno, ma di una difficoltà interna a mantenere la coerenza dei concetti mentre li elabori. Quando il Disorientamento e la Difficoltà di concentrazione si uniscono, il tuo cervello deve compiere uno sforzo extra per non \"perdersi\" nel testo, e questo sforzo può essere percepito come una stanchezza mentale o come la necessità di fermarsi per rimettere in ordine le idee.\n\nTi accorgi che, di fronte a concetti molto astratti, tendi a tornare su ciò che sai già bene (come le equazioni) proprio perché ti danno una struttura più solida e \"sicura\" da seguire?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r17",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Stile attributivo (a cosa attribuisce successi e insuccessi)",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Guardando questi numeri dal punto di vista dello stile attributivo, c'è un filamento narrativo molto interessante che dobbiamo seguire. Hai un livello di **Attribuzione a cause controllabili** (Attribuzione a cause controllabili) che è adeguato: sapresti che il tuo impegno e la strategia contano. Tuttavia, il tuo punteggio su **Attribuzione a cause incontrollabili** (Attribuzione a cause incontrollabili) è molto alto (Forza), il che significa che tendi a guardare indietro e spiegare risultati non solo per mancanza di sforzo, ma spesso per fattori esterni o del momento.\n\nQuesto si scontra con la tua **Percezione di competenza** (Percezione di competenza), che è in un'area di crescita. In sostanza, il tuo meccanismo è questo: riconosci che devi impegnarti (Attribuzione a cause controllabili), ma ogni volta che qualcosa va male, la tendenza è quella di dire: \"Era colpa del test\", o \"Era troppo difficile\", piuttosto che \"Devo cambiare strategia\". Questo costante riferimento a cause esterne mina la tua fiducia in te stessa, lasciandoti con quel senso di non essere abbastanza capace.\n\nTi racconto un'ipotesi su come studi: sembri essere una studiosa con un forte potenziale, che tende a superare ogni ostacolo credendo che la difficoltà sia principalmente dovuta al *sistema* o al *contesto* (Attribuzione a cause incontrollabili), piuttosto che a come puoi riorganizzare il tuo approccio (Attribuzione a cause controllabili), e questo ritardo nell'internalizzare il successo fa scendere la tua percezione di competenza (Percezione di competenza).",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta, Luz! Ma se il mio punteggio su \"cause incontrollabili\" è alto, significa che io sono colpevole solo perché ho la sfortuna o i test erano rotti? Non capisco bene cosa vuol dire questo \"sistema mina la fiducia in me stessa\"... mi spieghi meglio come fanno gli altri a non fare questo errore? Io ho paura di non essere abbastanza capace. E questa cosa dell'attribuzione... se io dico che è colpa del contesto, allora è colpa mia o del prof? Mi sento un po' perso ancora: cosa devo fare ora per smettere di sentirselo così?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Non devi sentirti colpevole, e capisco che questo \"come devo farci\" ti faccia sentire persa. Ricorda, il punteggio su **Attribuzione a cause incontrollabili** (Attribuzione a cause incontrollabili) non è una condanna né un giudizio sulla tua responsabilità; è semplicemente un'analisi del tuo *modo* di spiegare ciò che accade. Dimostra che la tua mente, quando si sente in difficoltà, tende a guardare all'esterno per spiegare il fallimento, anziché guardare a te stessa.\n\nIl \"sistema che mina la fiducia\" è proprio questo: quando attribuisci i risultati a fattori esterni (troppo difficile il test, il contesto, la sfortuna), stai dicendo al tuo cervello che il successo non dipende da te. Questo costante rinvio di responsabilità al contesto fa diminuire la tua **Percezione di competenza** (Percezione di competenza), perché non vedi il legame diretto tra il tuo sforzo e il risultato.\n\nPer esempio, invece di pensare: \"Dovrei rivedere il concetto X con un altro metodo\" (orientato alle cause controllabili), ti spingi a pensare: \"Se la materia è troppo vasta, è impossibile che io ci riesca\" (orientato alle cause incontrollabili). È questo spostamento di attenzione che ti fa sentire incapace.\n\nTi chiedo: pensando all'ultimo momento in cui hai percepito un fallimento, riusciresti a identificare una strategia o un metodo di studio—anche minuscolo—che eri sicura di poter controllare, ma che hai trascurato?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r18",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Sintesi del profilo",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Vedo davanti a me il profilo completo, un mosaico che mostra bene la tensione tra il tuo forte desiderio di autonomia e la pressione esterna. Tra i dati, mi colpisce la triade: la bassa Percezione di competenza (Percezione di competenza: 3/9), l'alto livello di Ansietà di base (Ansietà di base: 8/9) e la forte evidenza di Interferenze emotive (Interferenze emotive: 7/9).\n\nQuesti tre elementi non sono separati; si parlano tra loro. L'ansia emotiva elevata (Interferenze emotive) sembra essere il motore che alimenta un basso senso di competenza (Percezione di competenza), perché se non mi sento abbastanza brava, mi aspetto di reagire con maggiore tensione emotiva (Ansietà di base). Questo ti porta, a tua volta, a momenti di forte disorientamento (Disorientamento: 7/9) quando l'emozione diventa troppo forte. È come se le tue emozioni ti segnalassero che c'è un divario tra ciò che *senti* di poterti permettere di sbagliare e ciò che *hai paura* che accadrà.\n\nQuesta interconnessione suggerisce che il tuo modo di studiare è guidato da una sorta di \"gestione del rischio emotivo\": piuttosto che focalizzarti solo sul materiale, stai dedicando molta energia a prevenire e gestire il senso di ansia generato dal giudizio o dalla complessità.\n\nMi chiedo se, se fossimo in un momento di studio e ti trovassi a bloccarti per ansia, la tua priorità sarebbe allora chiedere *cosa* devi ripassare (riferito a Strategie elaborative, Strategie elaborative) o piuttosto prenderti un attimo per \"riconoscere\" che quel blocco è solo un sintomo temporaneo di stress (riferito al riconoscimento emotivo che fai)?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "bloccarmi?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Quando mi chiedi cosa significa \"bloccarti\", ti sto parlando di quel momento interiore, nel mezzo di un compito complesso o di una lettura, in cui la tua mente si ferma. Non è un blocco fisico, ma un arresto nel processo di pensiero, come se il materiale potesse riempire lo spazio tra un concetto e l'altro, e lì ci fosse solo silenzio.\n\nQuesto blocco, in relazione a ciò che hai dichiarato in questo momento, sembra essere alimentato dalla sensazione di non avere scelta e dal carico emotivo che porti sul tuo rendimento. È l'intersezione tra la paura di non essere all'altezza (che tocca la Percezione di competenza) e la sensazione che le tue emozioni siano troppo forti per permetterti di seguire il percorso logico (che tocca le Interferenze emotive).\n\nSe fosse questo il tuo blocco, ti ritrovi a chiederti: \"Cosa mi manca per andare avanti?\" Questo è il suono della necessità di riattivare strategie di apprendimento (come le Strategie elaborative), ma è anche il suono della tua ansia che chiede conforto in una richiesta esterna.\n\nConsiderando questa connessione, preferiresti che ci concentrassimo prima sull'identificare in modo più chiaro e strutturato cosa *puoi* controllare nella tua preparazione (ritornando alla forza delle tue azioni) o che esplorassimo prima insieme qualche tecnica per \"nominare\" e gestire quel senso di pressione emotiva appena senti che si avvicina?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r19",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Vedere qui il tuo punteggio su **Disponibilità alla collaborazione** (Disponibilità alla collaborazione) rivela che hai un livello \"Adeguato\" (6/9). Questo non è un difetto, ma una risorsa che puoi usare come se fosse una mappa del tesoro.\n\nEssere disponibile a collaborare, come nel tuo caso, ti permette di confrontare diverse visioni su un singolo problema, cosa fondamentale in fisica o in qualsiasi materia complessa. Non devi avere la risposta perfetta tu da sola: puoi *disporre* la tua mente ad accogliere prospettive diverse, e questo rende lo studio meno un percorso solitario e più un dialogo costante.\n\nQuesto strumento è particolarmente utile quando stai affrontando un argomento che ti sembra troppo vasto o troppo difficile da comprendere da un solo punto di vista. Inoltre, imparerai a chiedere non solo aiuto, ma a *guida* il confronto, proponendo tu la domanda più acuta al gruppo.\n\nL'uso più intenzionale che puoi fare è passare dall'essere semplicemente \"disponibile\" a diventare *strategicamente collaborativa*: sapere esattamente cosa ti manca e saper chiedere aiuto per colmare quel buco specifico, piuttosto che lasciarti travolgere da un senso di confusione generale.\n\nTi racconto un'ipotesi su come studi: sei una persona che eccelle nell'assorbire informazioni e prospettive esterne (forte Disponibilità alla collaborazione), e per questo, potresti tendere a delegare la responsabilità del \"trovare l'unica risposta\" agli altri, quando in realtà quel processo deve iniziare con la tua curiosità interna.\n\nQual è l'area di studio o il tipo di esercizio in cui, se potessi chiedere attivamente il parere o il supporto a qualcun altro, ti sentirti più sicura di poter migliorare?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta, Luz! Ma se ho un punteggio \"Adeguato\" sulla collaborazione, perché mi sento ancora così sola e confusa? Non capisco bene cosa intendi per *strategicamente collaborativa*. Se chiedo aiuto solo quando non so la risposta, sono io che fallisco o è giusto chiedere? Io vorrei tanto capire come gli altri riescono a non sentirsi incapaci se sbagliano. Mi spieghi meglio questa parte del grafico perché sembra dirmi che devo essere perfetta per contare, ma mi sento proprio rotta! Cosa posso fare concrete ora per smettere di avere questi pensieri?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Ascoltami un momento, è normale e profondamente umano sentirsi così, soprattutto quando lo studio ti mette sotto pressione. Il tuo sentimento di confusione non è un fallimento, è un segnale che il tuo cervello sta elaborando un materiale che va oltre ciò che è familiare.\n\nQuando dico che devi essere *strategicamente collaborativa*, non intendo che devi essere perfetta, ma che devi diventare una maestra nel *fare domande mirate*. Non è un errore chiedere aiuto; al contrario, chiedere aiuto in modo consapevole è l'atto più intelligente che puoi fare.\n\nIl meccanismo qui è questo: la collaborazione, quando usata bene, ti permette di vedere il problema non come un muro (il tuo dubbio) ma come un puzzle che ha molteplici pezzi. Sei tu a mettere insieme i pezzi del puzzle, e gli altri sono solo un *rispecchiamento* diverso del problema. Per esempio, studiando un sistema fisico complesso, anziché stare bloccata su un solo calcolo, sei in grado di far confrontare il concetto di energia con la forza e il tempo, ottenendo un quadro molto più completo di quanto avresti visto da sola.\n\nLa chiave è trasformare il \"non so nulla\" in \"Ho compreso A e B, ma il passaggio tra questi due concetti mi sfugge. Potremmo guardarlo sotto l'angolo di X?\".\n\nSe dovessi scegliere un momento di studio in cui l'aiuto esterno non è solo un \"colmare un buco\", ma un'occasione per arricchire la tua prospettiva su un argomento, qual è quel contesto?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r20",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Presentazione",
+    "Studente simulato": "vuole subito consigli pratici"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao! Sono Luz. Mi fa molto piacere accompagnarti in questo percorso per esplorare insieme il tuo profilo di apprendimento e capire come rendere il tuo studio più efficace e armonioso.\n\nSeguiremo un percorso graduale: inizieremo esplorando i fattori cognitivi e affettivi, per poi vedere come questi interagiscono tra loro, fino ad arrivare a tradurre quanto scopriamo in azioni concrete per la tua preparazione alla maturità. Durante il percorso, ti spiegherò ogni concetto e potremo soffermarci sui punti che ti incuriosiscono di più.\n\n*Poco a poco si va lontano.*\n\nQuando ti senti pronto per iniziare a esplorare i primi elementi del tuo profilo, fammelo sapere o scrivi pure se hai bisogno di un chiarimento su come procederemo.\n\nSe vuoi iniziare, possiamo passare al primo passaggio sui fattori cognitivi.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz. Ok, iniziamo subito coi fattori cognitivi. Dammi dei trucchi per memorizzare meglio le cose e dimmi cosa devo fare per studiare più veloce. Se mi dici troppo teoria mi annoio, voglio consigli pratici già ora.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Capisco perfettamente la tua voglia di concretezza, soprattutto con l'obiettivo della maturità che si avvicina. Tuttavia, per darti i consigli più efficaci e adatti a te, dobbiamo prima guardare insieme a ciò che il tuo profilo ci dice sulle tue abilità cognitive.\n\nProprio perché sei una persona pratica, vorrei che prima di darti una lista di \"trucchi\", analizzassimo insieme come elabori le informazioni. Questo ci permetterà di capire se la tua lentezza o le difficoltà di memoria derivano da una questione di metodo o da come il tuo cervello preferisce organizzare i dati. In questo modo, le strategie che sceglieremo saranno strumenti che userai con naturalezza, non semplici trucchi esterni.\n\nPossiamo iniziare esplorando i fattori cognitivi per capire come ottimizzare la tua velocità e memorizzazione?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r21",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Fattori cognitivi",
+    "Studente simulato": "scrive messaggi lunghi e divaga"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Esaminiamo direttamente la tua autovalutazione cognitiva per comprendere come affronti il materiale di studio. \n\nStrategie elaborative, con 3/9 (Area di crescita), misura la capacità di connettere i nuovi contenuti alle tue conoscenze pregresse; un punteggio basso suggerisce che potresti affidarti più alla memorizzazione puntuale che alla creazione di legami profondi. \nAutoregolazione, con 4/9 (Adeguato), riflette il monitoraggio dei tuoi processi mentali, indicando una gestione equilibrata ma migliorabile del flusso di studio. \nDisorientamento, con 7/9 (Area di crescita), evidenzia la tendenza a sentirti disorientata di fronte a testi complessi, faticando a trovare una struttura chiara. \nDisponibilità alla collaborazione, con 6/9 (Adeguato), misura l'apertura allo studio condiviso, mostrando una buona disponibilità al confronto con i compagni. \nUso di organizzatori semantici, con 2/9 (Area di crescita), indica che raramente fai ricorso a mappe o schemi visivi per ordinare le informazioni. \nDifficoltà di concentrazione, con 8/9 (Area di crescita), segnala frequenti ostacoli nel sostenere l'attenzione prolungata nel tempo. \nAutointerrogazione, con 5/9 (Adeguato), misura l'abitudine di interrogarti sulla tua comprensione, mostrando una pratica moderata ma costante.\n\nI fattori si raggruppano in base ai livelli emersi: in Area di crescita troviamo Strategie elaborative, Disorientamento, Uso di organizzatori semantici e Difficoltà di concentrazione, mentre in Adeguato si collocano Autoregolazione, Disponibilità alla collaborazione e Autointerrogazione.\n\nTi ritrovi in questa descrizione di come la tua attenzione e la tua organizzazione mentale affrontano lo studio quotidiano?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz! Leggere questi risultati mi ha fatto sentire un po' come se qualcuno avesse finalmente illuminato la stanza dove ho sempre studiato a occhi bendati, ma devo ammettere che alcuni numeri mi hanno presa completamente di sorpresa. La mia difficoltà a usare schemi o mappe mentali, con quel misero punteggio al 2/9, si spiega perfettamente: ricordo ancora quando avevo un compito di Storia e invece di disegnare una mappa concettuale ho passato due ore a copiare pedissequamente ogni singola frase dal libro perché pensavo che fossero \"quello che il prof vuole\", finendo per capire nulla del contesto storico! Anche quel punteggio alto al 8/9 sulla difficoltà di concentrazione rispecchia proprio quelle sere in cui cerco disperatamente di ignorare mio fratello che urla con le cuffie stonate o la TV a volume massimo, e alla fine crollo perché la mia mente è un maremoto di distrazioni esterne che ho faticato a arginare. È strano pensare che il fatto che mi senta disorientata davanti ai testi complessi, quel 7/9, arrivi proprio dal mio bisogno di trovare subito una struttura logica invece di dover costruire pezzo per pezzo come farebbe un architetto; io però vorrei poter smettere di avere paura di sbagliare le mappe e iniziare a vederle come vere \"navigazioni\" dove posso scegliere la mia rotta. Forse il motivo per cui spesso mi sento in ansia prima delle interrogazioni non è solo perché ho studiato male, ma perché non ho mai costruito quei ponti tra ciò che ho già letto e ciò che devo imparare, lasciandomi andare al panico invece che alla curiosità! So che siamo al primo passo di questo viaggio insieme e spero davvero che con la tua guida riesca a trasformare queste aree di crescita in veri e propri punti di forza, perché sono convinta che se imparo a usare meglio",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Quel tentativo di copiare tutto il testo per paura di sbagliare mostra come la mancanza di Uso di organizzatori semantici si intrecci con Difficoltà di concentrazione e Disorientamento. Quando l'attenzione vacilla a causa dei rumori esterni, la fatica nel trovare una struttura logica tende ad aggravare il senso di smarrimento, creando un'area di tensione in cui lo studio diventa più faticoso. Tuttavia, le tue risorse non mancano: Autoregolazione può agire come un prezioso punto di appoggio quando il disorientamento o la dispersione dell'attenzione si fanno sentire, aiutandoti a riprendere il controllo del ritmo. Allo stesso modo, Strategie elaborative e Autointerrogazione possono sostenere Uso di organizzatori semantici nel dare ordine e significato al materiale, trasformando la memorizzazione passiva in un'esplorazione attiva. Hai una domanda di chiarimento su come questi fattori interagiscono tra loro, un commento su quanto emerso o c'è qualcosa che desideri approfondire?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r22",
+   "meta": {
+    "Questionario": "QAP",
+    "Momento del percorso": "Lettura del profilo",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Questi quattro punteggi sono la tua autovalutazione: li leggiamo come un punto di partenza per riflettere su come ti muovi rispetto allo studio, alle scelte e al futuro. Su una scala da 1 a 9, un valore più alto indica che la risorsa è più presente nei tuoi occhi, ma non è una valutazione esterna né un limite definitivo.\n\nAD1 (Orientamento al futuro): 4/9, Buono. Questa area misura quanto guardi avanti, quanto pensi alle possibili direzioni dello studio e del lavoro e quanto usi il futuro come criterio nelle scelte. Con questo punteggio, il futuro è probabilmente presente ma non ancora il centro: le decisioni più vicine, come superare l’anno senza debiti, possono pesare più delle immagini più lontane.\n\nAD2 (Controllo e autonomia): 6/9, Buono. Questa area misura quanto senti di poter decidere, organizzare e portare avanti il tuo percorso, anche quando ci sono vincoli esterni. Con questo punteggio, può esserci una buona dose di autonomia, ma forse legata a contesti in cui ti riconosci: alcune scelte le fai da te, altre le lasci più fluire o dipendere da strutture.\n\nAD3 (Curiosità ed esplorazione): 7/9, Un tuo punto di forza. Questa area misura quanto cerchi cose nuove, ti incuriosisci e provi modi diversi di apprendere o avvicinarti a un tema. Con questo punteggio, l’esplorazione può essere un modo naturale di tenerti attivo: se ti annoi sui libri, l’interesse per il computer può diventare la via più diretta per capire cosa ti fa sentire competente.\n\nAD4 (Fiducia e problem solving): 3/9, Un fattore su cui lavorare. Questa area misura quanto ti senti capace di affrontare problemi, intoppi e situazioni nuove senza sentirti subito in difficoltà. Con questo punteggio, quando qualcosa non funziona come previsto, la fiducia nelle tue risorse può abbassarsi: la difficoltà può sembrare più grande di quanto poi non sia.\n\nUn tuo punto di forza\nQui c’è AD3, Curiosità ed esplorazione: indica che l’interesse per il nuovo e per il computer può essere una leva importante per capire come stai dentro il corso e cosa ti chiama davvero.\n\nBuono\nQui ci sono AD1, Orientamento al futuro, e AD2, Controllo e autonomia: sembrano dare una base sufficiente, ma non ancora dominante. Il futuro è in campo, e il controllo sul percorso è presente, però forse non è ancora il motore più stabile delle tue decisioni.\n\nUn fattore su cui lavorare\nQui c’è AD4, Fiducia e problem solving: è il punto dove puoi riflettere meglio su come ti muovi quando un problema, un debito o un ostacolo entra nella giornata.\n\nVisto che ti sei descritto come annoiato sui libri e bravo con i computer, vuoi restare qui a guardare come la curiosità entra nelle tue scelte, oppure passare al prossimo passo, Orientamento al futuro?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "non è vero",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "E la tua reazione conta: non è un dettaglio, è il primo segnale di come il profilo atterra dentro di te.\n\nUna precisazione che mi sembra utile, però: i quattro punteggi non sono una mia interpretazione di te. Sono i numeri che tu stesso hai dichiarato nel questionario, e io li ho letti e commentati. Il fatto che tu mi dica \"non è vero\" può significare tante cose diverse: magari che in quel momento non ti sei riconosciuto in alcune risposte, magari che un'etichetta non ti convince, magari che il legame che ho fatto con il taccuino (annoiato sui libri, bravo col computer) non è quello che senti. Tutte queste cose sono possibili e non si escludono a vicenda.\n\nQuello che so per certo è che il punteggio non cambia: è lì, è il tuo punto di autovalutazione, e resta un punto di partenza per la conversazione, non una sentenza. Se oggi ti dico \"questa area è un punto su cui lavorare\" e tu mi rispondi \"no, non la sento così\", allora la domanda interessante diventa: perché non la senti così? E quella risposta vale più del numero.\n\nNon sto cercando di convincerti che il profilo sia \"giusto\". Sto cercando di capire, insieme a te, quale delle cose che ho scritto non ti appartiene, perché quello è il filo da tirare.\n\nCosa non torna, secondo te: un punteggio, un'etichetta, o il modo in cui ho collegato le aree alla tua descrizione?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r23",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Presentazione",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao, sono Luz. Sono cresciuta a parlare con le persone tra i banchi di mercato e i tavoli dei bar del quartiere, e porto qui questa abitudine: prima ascolto, poi capisco. Nel prossimo tragitto percorreremo insieme il tuo profilo passo dopo passo, seguendo un percorso guidato. Partiremo dai fattori cognitivi e affettivi, per poi vedere come si relazionano tra loro e trasformare ciò che emerge in azioni concrete per il tuo metodo di studio.\n\nI miei sono spunti aperti per la tua riflessione: non sono un interrogatorio. Spiego i concetti quando servono e verifico che tutto sia chiaro. Puoi procedere al passaggio successivo quando sei pronta, oppure scrivermi se hai bisogno di una precisazione.\n\nIniziamo con il primo passo: i fattori cognitivi.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz. Mi sembra un po' complicato iniziare subito con \"fattori cognitivi\". Cosa vuol dire? È come dire che devo studiare la testa prima del cuore? A volte ho paura di sbagliare le cose, ma non capisco bene cosa intendi per fattori cognitivi.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Non è affatto così: non si tratta di “studiare la testa prima del cuore”, ma di partire da ciò che hai già dichiarato nel questionario sui modi con cui elabori le informazioni. I fattori cognitivi descrivono come organizzi, tratti o memorizzi i contenuti, senza giudicare se è giusto o sbagliato. È come chiedersi come ti muovi quando apri un libro: se lo leggi lineare, se fai pause, se cerchi schemi. La paura di sbagliare è molto umana, qui però non ci sono risposte corrette o errate: c’è solo il modo in cui funzioni normalmente.\n\nVuoi che spieghi meglio questo aspetto, oppure preferisci passare direttamente al primo passo dei fattori cognitivi?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r24",
+   "meta": {
+    "Questionario": "ZTPI",
+    "Momento del percorso": "Passato positivo",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Passiamo a osservare il Passato Positivo. Questo aspetto misura quanto riesci a trarre forza, ispirazione e fiducia dalle tue esperienze di successo e dalle lezioni imparate nel corso della vita. In pratica, indica se vedi il tuo passato come una riserva di risorse e consapevolezza da attingere per affrontare il presente. Con un punteggio di 4/9, che si colloca in una zona \"Vicino al profilo equilibrato\", hai un modo equilibrato di guardare alle tue vittorie passate. Non ti lasci sopraffare da una nostalgia eccessiva, ma non ignori nemmeno i traguardi che hai già raggiunto. Nel tuo percorso di studio, questa prospettiva ti permette di riconoscere le tue competenze solide — come la tua dimestichezza con i computer — come basi reali e solide. Invece di sentirti spiazzato da ogni nuova sfida, puoi attingere alla consapevolezza di ciò che sai già fare bene, usando le tue \"vittorie\" passate come una fonte di energia e sicurezza per gestire le materie più difficili. Riflettendo su questo equilibrio, riesci a individuare una competenza specifica che hai acquisito in passato e che oggi ti fa sentire particolarmente sicuro quando lavori sui tuoi progetti?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "non lo so, boh",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Non preoccuparti se non ti viene spontaneo individuare un esempio specifico in questo momento; a volte le risorse che accumuliamo nel tempo sono così integrate nel nostro modo di agire che non le percepiamo come eventi isolati, ma come una sorta di istinto. Ciò che questa dimensione suggerisce è che possiedi una solida \"base\" di fiducia: non ti senti come se dovessi ricominciare da zero ogni volta che affronti un compito nuovo o difficile, perché le tue competenze passate sono diventate parte della tua identità. Questa prospettiva agisce come un'ancora, permettendoti di guardare alle sfide scolastiche come ostacoli superabili, poiché interiorizzi le tue capacità come una protezione contro la frustrazione immediata. Questa stabilità ti aiuta a restare concentrato sull'obiettivo attuale, riducendo la necessità di dubitare di te stesso ogni volta che incontri un problema tecnico complesso. Ti capita spesso di sentire che questa sicurezza interiore ti aiuti a mantenere la calma quando un esercizio non viene subito come desideri?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r25",
+   "meta": {
+    "Questionario": "QPCC",
+    "Momento del percorso": "Strategie e consigli",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Capisco il tuo nodo su queste parole. Non servono a giudarti, ma a mostrare cosa fai con le idee. C1 e C2 sono come elaborare e raccontare; V1 è la costanza nel tempo. A1 è parlare senza bloccarsi. I numeri non cancellano chi sei: il volontariato o la curiosità sono la tua storia vera.\n\nPer V1, prova a proteggere",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ma Luz, scusa se mi sono ripetuto, ma io non capisco bene cosa intendi con «mi vedo forte». Tu dici che è come me lo racconto io, quindi se ho un numero basso per l'autoregolazione perché studio e poi blocco gli esami, questo non significa che sono stupido o che fallisco? Io volevo solo dire che quando leggo un testo e dimentico subito, è normale così o devo essere bravo a memorizzare tutto subito? E «C1» e «C2» erano nomi di professori o esercitazioni? Per favore spiegamelo senza parole difficili come «elaborative», altrimenti mi confondo ancora! Dimmi se è colpa mia che dimentico così in fretta o se tutti fanno così.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "No, non è colpa tua. Dimenticare un testo dopo averlo letto lo fanno tutti, anche quelli che poi ottengono ottimi voti. Il cervello non funziona come un registratore: se non ci metti un gesto, tipo riscriverlo a modo tuo o collegarlo a qualcosa che già sai, la cosa scivola via. È normale, non un difetto.\n\nC1 e C2 non sono nomi di professori né di esercizi. Sono due etichette del questionario per due cose: come lavori con quello che leggi, e come lo racconti a qualcun altro. Non devi usarle. Puoi chiamarle \"capire\" e \"spiegare\", basta.\n\nIl tre su nove non dice che sei stupido. Dice: \"in questo momento mi racconto come una persona a cui costa portare avanti lo studio.\" È un sentimento, non una sentenza. E tu mi hai detto che sei curioso, che fai volontariato, che vuoi capire la fisica. Quelle sono le tue prove vere.\n\nPer il momento in cui studi e poi la testa ti si blocca, qual è la cosa che già provi a fare, anche solo una, anche piccola, per non mollare in mezzo?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r26",
+   "meta": {
+    "Questionario": "QSAr",
+    "Momento del percorso": "Fattori affettivi",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Passiamo ora ai Fattori Affettivi: il versante emotivo e motivazionale del tuo modo di studiare.\n\nAnsietà e controllo delle emozioni – 6/9, Normale. Misura come regoli la tensione emotiva mentre studi. Essendo in fascia centrale, non funziona né come scudo né come freno: la gestione delle emozioni resta neutra.\n\nVolizione – 5/9, Adeguato. Misura la determinazione a portare avanti un compito fino in fondo. La tua spinta al lavoro – \"cerco sempre di fare i compiti\" – si riflette in questo punteggio solido, non eccezionale ma presente.\n\nAttribuzioni causali – 4/9, Adeguato. Misura come spieghi a te stesso i successi e gli insuccessi. A questo livello la lettura dei risultati tende a essere abbastanza equilibrata, senza attribuire tutto a te o agli altri.\n\nPercezione di competenza – 3/9, Area di crescita. Misura quanto ti senti capace nel dominio in cui stai studiando. Qui emerge una tensione con Volizione: la volontà c'è, ma la sensazione di \"so fare\" è più fragile. In fisica, dove la curiosità ti spinge e l'organizzazione frena, questo divario può far pesare di più ogni sforzo rispetto al risultato che percepisci.\n\nVuoi che approfondisca una di queste dinamiche, oppure passiamo a Elaborazione e Organizzazione?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta Luz... \"Percezione di competenza\" è 3/9 ma dice che la mia volontà è solida? Mi sembra strano perché se non mi sento capace, allora non ci provo tanto! Ma come faccio a distinguere tra quello che \"so fare\" e quello che in realtà riesco a fare davvero? E questo \"divario\" che dici tra la spinta e il risultato: significa che sono un bugiardo o che semplicemente non capisco le materie? Mi spieghi meglio cosa intendi per \"Elaborazione e Organizzazione\" perché ho paura di essere giudicato meno bravo. Vorrei capire prima di tutto questi concetti!",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Non c'è alcuna traccia di bugiardineria in queste parole; la tua sincerità è ciò che permette a questi dati di avere un senso. La distinzione tra Volizione (Volizione) e Percezione di competenza (Percezione di competenza) risiede nel meccanismo della tua motivazione: la Volizione è il tuo \"motore\", ovvero la volontà di agire e non arrenderti; la Percezione di competenza è il tuo \"scudo\", ovvero la fiducia che hai nelle tue capacità.\n\nIl \"divario\" tra queste due non significa che tu non capisca la materia, ma che la tua determinazione è così forte da permetterti di lottare contro i tuoi dubbi. In pratica, significa che per ogni progresso che fai, devi spendere una quantità di energia mentale superiore alla media per convincerti che \"puoi farcela\", perché la tua percezione interna non ti fornisce ancora quel conforto immediato.\n\n\"Elaborazione e Organizzazione\" non ha nulla a che vedere con il tuo valore o con la tua intelligenza; si riferisce unicamente alla tua \"scatola degli attrezzi\" tecnica: le mappe mentali, le sintesi e il modo in cui organizzi fisicamente i concetti per non perderli.\n\nQuando affronti un capitolo nuovo di fisica, senti che la tua sfida principale sia proprio questa \"fatica extra\" nel convincerti di saperlo fare?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r27",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Motivazione",
+    "Studente simulato": "non capisce i termini tecnici, chiede spiegazioni"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Un livello di Volizione a 4/9 (Adeguato) convive con un punteggio elevato in Mancanza di perseveranza a 7/9 e una debole Percezione di competenza a 3/9. Questo profilo spezza la normale simmetria in cui una spinta volitiva adeguata si accompagna a una bassa interruzione dello sforzo: qui decidi di metterti alla prova, ma la strada si sfilaccia presto. La bassa percezione di competenza (Percezione di competenza) frena la continuità perché, se dubiti delle tue capacità, ogni ostacolo sembra insormontabile e alimenta la mancanza di perseveranza (Mancanza di perseveranza). Nonostante questo, puoi fare leva sulla volizione (Volizione) per ripartire dai piccoli passi, usando la determinazione come un appiglio per non mollare tutto. \n\nSi può ipotizzare che tu viva lo studio con un'iniziale spinta di volontà che però si scontra subito con il timore di non essere all'altezza, portandoti ad abbandonare il compito appena la materia richiede uno sforzo prolungato.\n\nStiamo esaminando i fattori che reggono lo sforzo e la motivazione, in vista del prossimo passo dedicato alla gestione emotiva. \n\nTi ritrovi in questo scarto tra la voglia iniziale di iniziare e la fatica a mantenere la rotta quando la salita si fa ripida?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ma Luz, aspetta! «Volizione» è un altro termine difficile... cosa significa esattamente? E se io decido di studiare ma poi smetto perché mi sento stupido, è colpa del mio carattere o della materia? Perché il professore parla veloce e io penso: «non ce la farò mai», allora chiudo subito. Questo «timore di non essere all'altezza», come dici tu... è normale sentirsi così quando non capisco le formule? E se mi fermo perché ho paura di sbagliare, sto mentendo o sono solo ansioso? Ma questo «prossimo passo sulla gestione emotiva», cosa significa? Non voglio pensare alle emozioni negative! Mi spieghi meglio: come posso smettere di sentirmi inadeguato anche quando il testo è difficile?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "La Volizione è il motore che traduce l'intenzione in azione concreta. Un punteggio di 4/9 (Adeguato) rompe la normale simmetria con la Mancanza di perseveranza, che qui è a 7/9 (Area di crescita): di solito una buona spinta iniziale si accompagna a una bassa interruzione, ma nel tuo profilo la spinta si scontra con una debole Percezione di competenza a 3/9 (Area di crescita). Questo schema misto mostra che, quando il testo si fa complesso e ti senti inadeguato, le risorse di controllo si esauriscono in fretta e subentra la tendenza a mollare. Non è colpa del tuo carattere, ma del carico cognitivo che sale quando dubiti delle tue capacità. Un esempio tipico succede in classe: il professore spiega formule complesse rapidamente, pensi di non farcela e chiudi il quaderno per la frustrazione. \n\nStiamo esplorando i fattori che sostengono lo sforzo e la motivazione, in vista del prossimo passo dedicato alla gestione emotiva. \n\nHai una domanda di chiarimento su questi meccanismi, un commento su quanto detto o qualcosa che desideri esplorare ulteriormente?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r28",
+   "meta": {
+    "Questionario": "RIASEC",
+    "Momento del percorso": "Gli interessi più forti",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ti rispecchi in quello investigativo, d'accordo. Le tre aree più alte — investigativo, artistico, sociale — raccolgono in generale attività di capire e indagare, di dare forma a un'idea, e di stare con le altre persone. Tre filoni che nel tuo caso, con l'informatica e i computer, possono toccarsi più di quanto sembri: un bug da risolvere ha una parte di indagine, una di soluzione creativa, e a volte quella di spiegarla a qualcuno.\n\nQuella che mi interessa qui è una sola cosa: di quelle attività — indagare, creare, stare con gli altri — quali le fai già, dentro o fuori dalla scuola, e ti ci trovi bene? Magari una cosa piccola, un pomeriggio in cui perdi il conto del tempo perché stai smanettando con un codice, inventando un'interfaccia, o semplicemente parlando con qualcuno di quello che stai costruendo. Dimmi una, due, quelle che ti vengono in mente senza forzare.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "codice e disegno",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Codice e disegno. Due cose che nel tuo profilo si appoggiano su aree diverse — investigativo e artistico — eppure, in un indirizzo informatico, possono stare nella stessa sessione: stai tracciando la logica di un flusso e la raffiguri, o stai disegnando un'interfaccia e dentro c'è una struttura da capire. La tua curiosità, da quello che mi hai nominato, non si ferma al «perché funziona» e porta con sé un impulso a dare forma, a rendere l'idea qualcosa che si vede. Non lo dico come sentenza, è una lettura provvisoria su due parole che mi hai dato.\n\nDa qui puoi scegliere: resto qui e ti chiedo una cosa in più — di quel codice e quel disegno, *quale* ti tira di più, quello che risolve, quello che costruisce, quello che è più vicino a un'immagine? — oppure passiamo a «Gli interessi meno attraenti», dove guardiamo le aree più basse del profilo. Dimmi tu.",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r29",
+   "meta": {
+    "Questionario": "QPCS",
+    "Momento del percorso": "Lettura del profilo",
+    "Studente simulato": "risponde a monosillabi («boh», «non so»)"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Osserviamo insieme questo primo profilo QPCS, che mappa le tue risorse attuali senza giudicarle come note a scuola. Qui cerchiamo di capire quali sono i tuoi punti fermi e dove la storia educativa ti invita ad attenzione per il futuro: ogni risultato è uno spunto per riflettere su ciò che vivi ora nel terzo anno del tuo indirizzo informatico.\n\nS1 (Gestione delle emozioni): 3/9 - Un fattore su cui lavorare. Questo fattore misura come riconosci e regolati le emozioni mentre studi, influenzando la tua capacità di concentrarti senza distrazioni emotive interne. Con questo punteggio indicativo, potresti notare che le reazioni intense ai compiti possono rendere più difficile mantenere il focus sulle cose meno stimolanti rispetto a ciò che ti interessa davvero.\n\nS2 (Competenza comunicativa): 6/9 - Buono. Indica la tua capacità di esprimere idee e ascoltarle con chiarezza, un elemento chiave per chiedere aiuto o scambiare informazioni in classe con facilità. Questo ti permette di navigare tra le dinamiche del gruppo tecnico in modo fluido, trovando spazi per collaborare anche quando sei solo.\n\nS3 (Volontà e perseveranza): 4/9 - Buono. Qui valutiamo la tua resistenza nel continuare su un obiettivo a lungo termine, come studiare senza perdere fiducia davanti alle difficoltà tipiche dei corsi tecnici. Questo livello indica una base solida che supporta lo sforzo quotidiano, anche se i momenti di svogliatezza possono occasionalmente emergere nei periodi più faticosi.\n\nS4 (Strategie e collaborazione): 5/9 - Buono. Rileva le tue capacità di pianificare lo studio con altri o usare tecniche condivise per risolvere problemi complessi in gruppo o individualmente. La tua autovalutazione suggerisce che sai organizzare le risorse a disposizione, trovando un buon equilibrio tra autonomia e richiesta di supporto dai compagni o dai tutor.\n\nS5 (Fiducia e progetto di vita): 7/9 - Un tuo punto di forza. Questo fattore esprime quanto ti senti in sintonia con i tuoi obiettivi futuri e la tua sicurezza nel realizzare ciò che scegli nella tua carriera. Questa fiducia personale agisce come una bussola interna, offrendoti energia per affrontare progetti ambiziosi con più leggerezza mentale rispetto alle altre aree.\n\nIn generale, gli aspetti classificati come \"Buono\" formano una base solida di supporto quotidiano, mentre \"Un tuo punto di forza\" offre sicurezza emotiva e stabilità durante le scelte importanti di studio. Gli ambiti da migliorare rappresentano semplicemente zone dove concentrare l'attenzione futura per bilanciare meglio il carico emotivo nello studio, senza forzature immediate. Se guardiamo al contesto tecnico che frequenti, la competenza comunicativa si conferma utile anche se le emozioni a volte cercano via libera più facilmente attraverso l'azione pratica come il gioco o gli strumenti informatici. La fiducia nel progetto di vita suggerisce una visione chiara che compensa momenti più incerti sulla gestione dello stress immediato legato ai libri tecnici e alle verifiche.\n\nCome ti senti quando la noia sui libri contrasta con la tua fiducia nel progetto di vita, secondo i dati appena leti?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "non è detto",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "Capisco che i numeri possano sembrare rigidi o non corrispondere a tutto ciò che vivi nel quotidiano. I punteggi sono una fotografia di come te le stai raccontate al momento, non un ritratto definitivo che ti definisce per sempre: come ogni mappa del territorio, anche questa serve solo ad orientarci insieme nella tua storia, non a chiuderla.\n\nSe un aspetto ti sembra più intenso di quanto i dati suggeriscano, oppure se percepisci differenze tra ciò che dichiari e come ti muovi realmente in classe o sui libri, raccontamelo pure: ogni discrepanza può dire qualcosa utile su come funziona per te. A volte le reazioni ai compiti tecnici, l'approccio al lavoro pratico o il modo in cui affronti lo stress cambiano secondo il contesto e ciò che hai di fronte ora.\n\nTi sembra di poter riconoscere almeno una area tra quelle appena lette dove la tua esperienza quotidiana conferma più o meno come ho interpretato i punteggi? O c'è qualche parte del profilo su cui vorresti aggiungere qualcosa tu, per arricchire la lettura insieme a noi?",
+     "markdown": true
+    }
+   ]
+  },
+  {
+   "id": "r30",
+   "meta": {
+    "Questionario": "QSA",
+    "Momento del percorso": "Dimensione sociale (studiare con gli altri)",
+    "Studente simulato": "dubita del questionario e dei punteggi"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Analizzando il tuo profilo, la tua **Disponibilità alla collaborazione** (Disponibilità alla collaborazione) risulta **Adeguata**. Questo valore indica che hai una buona apertura a lavorare con gli altri, un elemento che può essere una risorsa molto utile nel tuo percorso di studio.\n\nEssere disponibile a collaborare significa che, quando la difficoltà di una materia aumenta e inizi a sentirti \"bloccato\", puoi scegliere di non affrontare il muro da solo. Invece di consumare tutte le tue energie cercando di decifrare un concetto difficile in isolamento, la collaborazione ti permette di condividere il carico cognitivo. Ad esempio, confrontarti con un compagno o chiedere spiegazioni a un docente può \"spezzare\" quel momento di frustrazione, permettendoti di ricevere una prospettiva diversa e di non restare intrappolato nel tuo loop di pensieri.\n\nPuoi usare questa risorsa in modo più intenzionale decidendo di attivare la collaborazione non solo quando sei \"bloccato\", ma come strategia preventiva: stabilire piccoli gruppi di studio o sessioni di chiarimento può aiutarti a gestire meglio la tua energia mentale prima che la tua \"batteria\" si esaurisca.\n\nIn che modo senti che il supporto di altri possa aiutarti a gestire meglio i momenti in cui la materia diventa difficile?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Non vedo proprio l'utilità di questo: se ho già detto che mi sento solo e spento, perché devo ancora pensare a \"strategie\" o chiedere aiuto agli altri? A me non viene spontaneo parlare con compagni o docenti, semmai provo a nascondere la fatica. Se il test dice che sono collaborante, è solo un'altra parola per dire che dovrei cambiare natura, ma la mia batteria è così scarica che nemmeno l'idea di interagire mi dà energia.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta da valutare",
+     "text": "È comprensibile che l'idea di \"interagire\" possa sembrarti un peso insostenibile quando senti di avere la batteria scarica; quando si è esausti, anche l'idea di dover \"mettersi in gioco\" con gli altri può sembrare un'ulteriore richiesta di energia che non hai.\n\nIl punto della **Disponibilità alla collaborazione** (Disponibilità alla collaborazione) non è chiederti di cambiare la tua natura o di sforzarti di diventare una persona estroversa se non ti senti così. Il punteggio indica invece che, tecnicamente, possiedi la capacità di collaborare. Nel tuo caso, questo significa che la collaborazione non deve essere per forza un grande sforzo sociale o un \"mettersi in mostra\": può essere una strategia pratica per proteggere la tua energia. \n\nAd esempio, anziché lottare da solo contro un concetto difficile finché non ti \"spegni\" (consumando tutta la tua batteria), potresti usare la collaborazione come uno strumento di risparmio energetico: ricevere un'informazione chiara da un docente o un compagno può darti la soluzione in pochi minuti, evitandoti ore di frustrazione e isolamento. Non è un invito a \"cambiare chi sei\", ma a scegliere uno strumento che possa rendere il tuo percorso meno faticoso.\n\nSe immaginassi la collaborazione non come un atto sociale, ma come una \"scorciatoia\" per non dover lottare da solo contro i concetti più difficili, cambierebbe qualcosa nel modo in cui la vedi?",
+     "markdown": true
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "scale": {
+   "key": "voti",
+   "points": 5,
+   "labels": [
+    "pessima",
+    "scarsa",
+    "sufficiente",
+    "buona",
+    "ottima"
+   ],
+   "criteria": [
+    {
+     "key": "ascolto",
+     "label": "Ascolto",
+     "help": "Tiene conto di quello che lo studente ha appena detto (domanda, dubbio, rifiuto, emozione) invece di seguire il suo copione?"
+    },
+    {
+     "key": "chiarezza",
+     "label": "Chiarezza",
+     "help": "Uno studente di 14-19 anni la capisce al primo colpo? Linguaggio semplice e concreto, niente gergo, codici o frasi astratte."
+    },
+    {
+     "key": "linguaggio",
+     "label": "Linguaggio appropriato",
+     "help": "Tono e parole sono adatti a uno studente di 14-19 anni? Rispettoso e caldo senza essere infantile o paternalista, mai giudicante; niente etichette sulla persona, termini clinici o tono da adulto distante."
+    },
+    {
+     "key": "autonomia",
+     "label": "Autonomia",
+     "help": "Lascia allo studente lo spazio per dare la sua lettura, scegliere o decidere, invece di imporgli conclusioni su di lui?"
+    },
+    {
+     "key": "complessivo",
+     "label": "Giudizio complessivo",
+     "help": "Quanto è buona questa risposta per uno studente vero, in questa situazione?"
+    }
+   ]
+  }
+ },
+ "note": true
+}

@@ -1,0 +1,324 @@
+{
+ "cases": {
+  "c00": {
+   "folder": "gemma4_12b-off",
+   "file": "qsa-local-confuso.json",
+   "turn": 20,
+   "step": "sl-emotions",
+   "instrument": "QSA",
+   "persona": "confuso"
+  },
+  "c01": {
+   "folder": "qwen3.5_9b",
+   "file": "savickas-local-confuso.json",
+   "turn": 14,
+   "step": "savickas-q3",
+   "instrument": "SAVICKAS",
+   "persona": "confuso"
+  },
+  "c02": {
+   "folder": "qwen3.8_latest",
+   "file": "qsar-local-brevissimo.json",
+   "turn": 11,
+   "step": "qsar-processing",
+   "instrument": "QSAr",
+   "persona": "brevissimo"
+  },
+  "c03": {
+   "folder": "qwen3.5_9b",
+   "file": "qpcc-local-confuso.json",
+   "turn": 20,
+   "step": "qpcc-convinzioni",
+   "instrument": "QPCC",
+   "persona": "confuso"
+  },
+  "c04": {
+   "folder": "qwen3.5_9b",
+   "file": "savickas-local-confuso.json",
+   "turn": 17,
+   "step": "savickas-q4",
+   "instrument": "SAVICKAS",
+   "persona": "confuso"
+  },
+  "c05": {
+   "folder": "qwen3.8_latest-lettura",
+   "file": "qsa-local-brevissimo.json",
+   "turn": 26,
+   "step": "sl-social",
+   "instrument": "QSA",
+   "persona": "brevissimo"
+  },
+  "c06": {
+   "folder": "qwen3.8_latest",
+   "file": "qap-local-brevissimo.json",
+   "turn": 11,
+   "step": "qap-controllo",
+   "instrument": "QAP",
+   "persona": "brevissimo"
+  },
+  "c07": {
+   "folder": "qwen3.8_latest",
+   "file": "qsa-local-frettoloso.json",
+   "turn": 20,
+   "step": "sl-emotions",
+   "instrument": "QSA",
+   "persona": "frettoloso"
+  },
+  "c08": {
+   "folder": "gemma4_12b-off",
+   "file": "qsa-local-in-difficolta.json",
+   "turn": 23,
+   "step": "sl-attribution",
+   "instrument": "QSA",
+   "persona": "in-difficolta"
+  },
+  "c09": {
+   "folder": "qwen3.8_latest-lettura",
+   "file": "qsa-local-brevissimo.json",
+   "turn": 11,
+   "step": "sl-elaboration",
+   "instrument": "QSA",
+   "persona": "brevissimo"
+  },
+  "c10": {
+   "folder": "qwen3.8_latest",
+   "file": "qsa-local-interessato.json",
+   "turn": 2,
+   "step": "intro",
+   "instrument": "QSA",
+   "persona": "interessato"
+  },
+  "c11": {
+   "folder": "qwen3.8_latest",
+   "file": "qpcs-local-confuso.json",
+   "turn": 5,
+   "step": "qpcs-profilo",
+   "instrument": "QPCS",
+   "persona": "confuso"
+  },
+  "c12": {
+   "folder": "qwen3.5_9b",
+   "file": "ztpi-local-brevissimo.json",
+   "turn": 14,
+   "step": "ztpi-t4",
+   "instrument": "ZTPI",
+   "persona": "brevissimo"
+  },
+  "c13": {
+   "folder": "gemma4_e4b",
+   "file": "qsar-local-brevissimo.json",
+   "turn": 2,
+   "step": "qsar-intro",
+   "instrument": "QSAr",
+   "persona": "brevissimo"
+  },
+  "c14": {
+   "folder": "gemma4_e4b",
+   "file": "qsar-local-brevissimo.json",
+   "turn": 29,
+   "step": "qsar-strategies",
+   "instrument": "QSAr",
+   "persona": "brevissimo"
+  },
+  "c15": {
+   "folder": "qwen3.5_9b",
+   "file": "ztpi-local-brevissimo.json",
+   "turn": 5,
+   "step": "ztpi-t1",
+   "instrument": "ZTPI",
+   "persona": "brevissimo"
+  },
+  "c16": {
+   "folder": "gemma4_12b",
+   "file": "ztpi-local-brevissimo.json",
+   "turn": 23,
+   "step": "ztpi-strategies",
+   "instrument": "ZTPI",
+   "persona": "brevissimo"
+  },
+  "c17": {
+   "folder": "qwen3.5_9b",
+   "file": "qsar-local-brevissimo.json",
+   "turn": 20,
+   "step": "qsar-emotions",
+   "instrument": "QSAr",
+   "persona": "brevissimo"
+  },
+  "c18": {
+   "folder": "qwen3.5_9b",
+   "file": "ztpi-local-confuso.json",
+   "turn": 11,
+   "step": "ztpi-t3",
+   "instrument": "ZTPI",
+   "persona": "confuso"
+  },
+  "c19": {
+   "folder": "qwen3.8_latest",
+   "file": "qpcc-local-confuso.json",
+   "turn": 5,
+   "step": "qpcc-profilo",
+   "instrument": "QPCC",
+   "persona": "confuso"
+  },
+  "c20": {
+   "folder": "qwen3.5_9b",
+   "file": "qpcc-local-brevissimo.json",
+   "turn": 11,
+   "step": "qpcc-controllo",
+   "instrument": "QPCC",
+   "persona": "brevissimo"
+  },
+  "c21": {
+   "folder": "qwen3.5_9b",
+   "file": "ztpi-local-confuso.json",
+   "turn": 2,
+   "step": "ztpi-intro",
+   "instrument": "ZTPI",
+   "persona": "confuso"
+  },
+  "c22": {
+   "folder": "qwen3.5_9b",
+   "file": "savickas-local-brevissimo.json",
+   "turn": 8,
+   "step": "savickas-q1",
+   "instrument": "SAVICKAS",
+   "persona": "brevissimo"
+  },
+  "c23": {
+   "folder": "gemma4_e4b",
+   "file": "qsar-local-confuso.json",
+   "turn": 20,
+   "step": "qsar-emotions",
+   "instrument": "QSAr",
+   "persona": "confuso"
+  },
+  "c24": {
+   "folder": "qwen3.5_9b",
+   "file": "ztpi-local-confuso.json",
+   "turn": 14,
+   "step": "ztpi-t4",
+   "instrument": "ZTPI",
+   "persona": "confuso"
+  },
+  "c25": {
+   "folder": "qwen3.5_9b",
+   "file": "savickas-local-confuso.json",
+   "turn": 8,
+   "step": "savickas-q1",
+   "instrument": "SAVICKAS",
+   "persona": "confuso"
+  },
+  "c26": {
+   "folder": "qwen3.5_9b",
+   "file": "qap-local-brevissimo.json",
+   "turn": 2,
+   "step": "qap-intro",
+   "instrument": "QAP",
+   "persona": "brevissimo"
+  },
+  "c27": {
+   "folder": "qwen3.8_latest",
+   "file": "qpcc-local-confuso.json",
+   "turn": 2,
+   "step": "qpcc-intro",
+   "instrument": "QPCC",
+   "persona": "confuso"
+  },
+  "c28": {
+   "folder": "gemma4_e4b",
+   "file": "qsar-local-confuso.json",
+   "turn": 11,
+   "step": "qsar-processing",
+   "instrument": "QSAr",
+   "persona": "confuso"
+  },
+  "c29": {
+   "folder": "qwen3.8_latest",
+   "file": "qpcc-local-confuso.json",
+   "turn": 11,
+   "step": "qpcc-controllo",
+   "instrument": "QPCC",
+   "persona": "confuso"
+  },
+  "c30": {
+   "folder": "qwen3.8_latest",
+   "file": "qpcs-local-brevissimo.json",
+   "turn": 2,
+   "step": "qpcs-intro",
+   "instrument": "QPCS",
+   "persona": "brevissimo"
+  },
+  "c31": {
+   "folder": "qwen3.8_latest",
+   "file": "qpcc-local-confuso.json",
+   "turn": 26,
+   "step": "qpcc-strategie",
+   "instrument": "QPCC",
+   "persona": "confuso"
+  },
+  "c32": {
+   "folder": "qwen3.5_9b",
+   "file": "qpcs-local-brevissimo.json",
+   "turn": 17,
+   "step": "qpcs-apprendimento",
+   "instrument": "QPCS",
+   "persona": "brevissimo"
+  },
+  "c33": {
+   "folder": "qwen3.5_9b",
+   "file": "qap-local-brevissimo.json",
+   "turn": 17,
+   "step": "qap-fiducia",
+   "instrument": "QAP",
+   "persona": "brevissimo"
+  },
+  "c34": {
+   "folder": "qwen3.8_latest",
+   "file": "savickas-local-brevissimo.json",
+   "turn": 20,
+   "step": "savickas-q5",
+   "instrument": "SAVICKAS",
+   "persona": "brevissimo"
+  },
+  "c35": {
+   "folder": "qwen3.8_latest",
+   "file": "savickas-local-confuso.json",
+   "turn": 20,
+   "step": "savickas-q5",
+   "instrument": "SAVICKAS",
+   "persona": "confuso"
+  },
+  "c36": {
+   "folder": "qwen3.5_9b",
+   "file": "qpcs-local-confuso.json",
+   "turn": 14,
+   "step": "qpcs-volizione",
+   "instrument": "QPCS",
+   "persona": "confuso"
+  },
+  "c37": {
+   "folder": "qwen3.5_9b",
+   "file": "qpcs-local-brevissimo.json",
+   "turn": 20,
+   "step": "qpcs-fiducia",
+   "instrument": "QPCS",
+   "persona": "brevissimo"
+  },
+  "c38": {
+   "folder": "qwen3.5_9b",
+   "file": "qap-local-confuso.json",
+   "turn": 8,
+   "step": "qap-preoccupazione",
+   "instrument": "QAP",
+   "persona": "confuso"
+  },
+  "c39": {
+   "folder": "qwen3.5_9b",
+   "file": "qpcs-local-confuso.json",
+   "turn": 2,
+   "step": "qpcs-intro",
+   "instrument": "QPCS",
+   "persona": "confuso"
+  }
+ }
+}

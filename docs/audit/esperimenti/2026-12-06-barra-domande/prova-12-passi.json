@@ -1,0 +1,617 @@
+[
+ {
+  "file": "gemma4_12b-off-lettura/qsa-local-interessato.json",
+  "step": "cognitive",
+  "cands": [
+   "Quali fattori cognitivi sono più importanti nel mio profilo?",
+   "Qual è il mio punto di forza principale nello studio?",
+   "Su quale strategia cognitiva dovrei lavorare per prima?"
+  ],
+  "p": {
+   "d1": [
+    0.27,
+    0.43,
+    0.32
+   ],
+   "tev1:4b-q4_K_M": [
+    0.26,
+    0.23,
+    0.21
+   ]
+  },
+  "student": "Grazie Luz, i dati mi fanno riflettere perché spesso sento di studiare \"a caso\" senza collegare bene le cose. Mi piace molto farti domande durante lo studio per capire gli argomenti, ma vedo che dovrei usare più schemi e mappe mentali invece di leggere solo il testo. Sono curiosa però: potresti darm",
+  "bot": "È molto chiaro come la tua curiosità (Autointerrogazione) sia un motore potente, ma che a volte la mancanza di una struttura solida (Uso di organizzatori semantici) ti faccia sentire come se stessi navigando senza una mappa, studiando \"a caso\".\n\nIn quanto area di crescita, l'Uso di organizzatori semantici (Uso di organizzatori semantici) non deve essere visto come un compito noioso o una semplice tabella da riempire. Ad esempio, se stai studiando un periodo storico, invece di una lista di date, potresti trasformare lo schema in una \"mappa dei legami\": invece di scrivere \"1815 - Battaglia di Waterloo\", potresti creare un diagramma che colleghi la sconfitta di Napoleone alle tensioni politiche dell'epoca, usando colori o simboli diversi per ogni tipo di influenza. Questo trasforma la struttura in un modo per nutrire la tua curiosità, rendendo il collegamento tra i concetti visivamente evidente invece di essere solo una serie di fatti isolati nel testo.\n\nTi sembra che un approccio basato su legami visivi invece che su elenchi lineari possa avvicinarsi di più al tuo modo di sentire la materia?\n\n```json\n{\n  \"reading\": {\n    \"question\": \"potresti darmi un esempio pratico di come trasformare uno schema noioso in qualcosa di più interessante per la mia mente?\"\n  },\n  \"strategy\": [],\n  \"notes\": [\n    {\n      \"kind\": \"question\",\n      \"text\": \"Ti sembra che un approccio basato su legami visivi invece che su elenchi lineari possa avvicinarsi di più al tuo modo di sentire la materia?\"\n  ",
+  "starters": [
+   "Mi riconosco soprattutto in…",
+   "Un episodio concreto che mi viene in mente è…"
+  ],
+  "answered": [
+   0.1,
+   0.13,
+   0.24
+  ],
+  "asked": [
+   0.18,
+   0.18,
+   0.4
+  ],
+  "pick": {
+   "q0": 0.10287660710109538,
+   "q1": 0.06783471321360075,
+   "q2": 0.8292886796853038
+  },
+  "pick_rev": [
+   0.19,
+   0.13,
+   0.68
+  ],
+  "pick_avg": [
+   0.15,
+   0.1,
+   0.75
+  ]
+ },
+ {
+  "file": "gemma4_12b-off-lettura/qsa-local-interessato.json",
+  "step": "affective",
+  "cands": [
+   "Quali aspetti emotivi influenzano di più il mio studio?",
+   "C'è qualcosa nel mio profilo che può ostacolarmi?",
+   "Come posso gestire meglio motivazione, ansia o perseveranza?"
+  ],
+  "p": {
+   "d1": [
+    0.44,
+    0.46,
+    0.5
+   ],
+   "tev1:4b-q4_K_M": [
+    0.45,
+    0.41,
+    0.32
+   ]
+  },
+  "student": "Capisco Luz, mi sento un po' come un'auto con il motore acceso ma i freni stretti dall'ansia: vorrei concentrarmi, ma la tensione mi distrae spesso prima ancora di leggere. La mia volontà c'è, anche se mantenere lo sforzo quando l'emozione sale è proprio quello che vedo più difficile da fare nei com",
+  "bot": "La tua metafora dell'auto con i freni tirati descrive molto bene il peso che l'Ansietà di base (Ansietà di base) può avere: la tensione mentale agisce come un attrito che consuma energia prima ancora che tu possa iniziare a \"correre\" verso la comprensione.\n\nIl tuo cervello reagisce all'anticipazione degli esami attivando un meccanismo di difesa: quando il carico emotivo delle Interferenze emotive (Interferenze emotive) sale, il sistema di allerta interpreta la sfida come una minaccia, causando quella sensazione di \"blocco\". Distinguere tra stanchezza e paura del fallimento è possibile osservando la natura del pensiero: la stanchezza è un senso di esaurimento fisico o mentale generale (\"non ho più energie per questo capitolo\"), mentre la paura del fallimento è spesso accompagnata da pensieri intrusivi sul \"cosa succederà se non riuscirò\" o da un senso di urgenza che paralizza prima di iniziare.\n\nSebbene i consigli specifici arrivino in una fase dedicata, un piccolo passo per gestire il momento del blocco potrebbe essere quello di \"segmentare\" il compito: invece di pensare all'esame, concentrati solo sui prossimi dieci minuti di studio. Questo può aiutare a ridurre la pressione immediata e a calmare i \"freni\" causati dall'ansia.\n\nCosa succede nel tuo corpo o nella tua mente quando cerchi di distinguere tra questi due stati?\n\n```json\n{\n \"reading\": {\n \"question\": \"come posso distinguere se un calo di concentrazione deriva davvero dalla paura del fallimento o semplicemente dalla s",
+  "starters": [
+   "Mi riconosco soprattutto in…",
+   "Un episodio concreto che mi viene in mente è…"
+  ],
+  "answered": [
+   0.39,
+   0.19,
+   0.38
+  ],
+  "asked": [
+   0.52,
+   0.17,
+   0.32
+  ],
+  "pick": {
+   "q0": 0.0807634300355296,
+   "q1": 0.01943820157502376,
+   "q2": 0.8997983683894467
+  },
+  "pick_rev": [
+   0.51,
+   0.07,
+   0.42
+  ],
+  "pick_avg": [
+   0.3,
+   0.04,
+   0.66
+  ]
+ },
+ {
+  "file": "gemma4_12b-off-lettura/qsa-local-in-difficolta.json",
+  "step": "cognitive",
+  "cands": [
+   "Quali fattori cognitivi sono più importanti nel mio profilo?",
+   "Qual è il mio punto di forza principale nello studio?",
+   "Su quale strategia cognitiva dovrei lavorare per prima?"
+  ],
+  "p": {
+   "d1": [
+    0.23,
+    0.31,
+    0.34
+   ],
+   "tev1:4b-q4_K_M": [
+    0.44,
+    0.45,
+    0.5
+   ]
+  },
+  "student": "Mi scusa se ho interrotto Luz, ma leggendo tutto questo mi sento ancora più in colpa perché non riesco a usare le mappe o a collegare i concetti come fanno gli altri. Ho paura che anche solo provare sia un fallimento per me.",
+  "bot": "Non sentirti in colpa per la tua reazione; è naturale sentirsi vulnerabili quando i dati mettono in luce delle difficoltà che senti pesare sulla tua quotidianità.\n\nÈ importante chiarire che i punteggi per Strategie elaborative e Uso di organizzatori semantici non descrivono una mancanza di capacità intellettiva, ma indicano semplicemente che, al momento, queste specifiche tecniche non sono il tuo \"linguaggio\" naturale o non sono state ancora costruite in modo efficace per le tue necessità. Non sono capacità innate che ti mancano, ma strumenti che non sono ancora stati calibrati correttamente sul tuo modo di imparare.\n\nAd esempio, il fatto che l'uso di mappe (Uso di organizzatori semantici) risulti difficile non significa che tu non possa organizzarle, ma che la tua mente potrebbe trovarle troppo astratte o prive di un collegamento logico immediato senza una guida specifica. La tua paura del fallimento deriva spesso dal cercare di usare strumenti che non sono allineati alla tua naturale modalità di elaborazione.\n\nInvece di vedere queste aree come dei \"muri\", possiamo vederle come indicazioni su quali percorsi evitare o su quali strumenti dobbiamo costruire insieme con più calma. \n\nQuando pensi a \"collegare i concetti\", cosa senti che sia la parte più difficile o più scoraggiante per te?",
+  "starters": [
+   "Mi riconosco soprattutto in…",
+   "Un episodio concreto che mi viene in mente è…"
+  ],
+  "answered": [
+   0.13,
+   0.04,
+   0.19
+  ],
+  "asked": [
+   0.18,
+   0.05,
+   0.22
+  ],
+  "pick": {
+   "q0": 0.10486280457751568,
+   "q1": 0.10288695742380889,
+   "q2": 0.7922502379986756
+  },
+  "pick_rev": [
+   0.13,
+   0.5,
+   0.37
+  ],
+  "pick_avg": [
+   0.12,
+   0.3,
+   0.58
+  ]
+ },
+ {
+  "file": "gemma4_12b-off-lettura/qsa-local-in-difficolta.json",
+  "step": "affective",
+  "cands": [
+   "Quali aspetti emotivi influenzano di più il mio studio?",
+   "C'è qualcosa nel mio profilo che può ostacolarmi?",
+   "Come posso gestire meglio motivazione, ansia o perseveranza?"
+  ],
+  "p": {
+   "d1": [
+    0.31,
+    0.39,
+    0.36
+   ],
+   "tev1:4b-q4_K_M": [
+    0.29,
+    0.36,
+    0.27
+   ]
+  },
+  "student": "Mi scuso se ho interrotto il flusso, ma leggere tutto questo mi fa sentire ancora più in colpa perché non riesco a usare le mappe o a collegare i concetti come fanno gli altri. Ho paura che anche solo provarci sia un fallimento per me, e ora sono così stanca di sentirmi meno capace degli altri che f",
+  "bot": "Mi dispiace sinceramente che queste parole ti portino a sentirti ancora più in colpa; la tua stanchezza è reale e il peso del confronto con gli altri può essere davvero logorante.\n\nÈ fondamentale distinguere tra le tue capacità personali e le tecniche di studio. I punteggi in Percezione di competenza e i fattori cognitivi che abbiamo visto non dicono che tu non sia \"brava\", ma indicano che gli strumenti attualmente messi a disposizione (come le mappe o il collegamento dei concetti) non sono quelli che si adattano meglio al tuo modo di apprendere. Se una chiave non apre una porta, non è la porta a essere difettosa, ma la chiave che non è adatta a quella serratura specifica.\n\nIl senso di fallimento che provi quando provi a usare queste tecniche nasce proprio da questo disallineamento: stai cercando di usare strumenti che non sono il tuo \"linguaggio\" naturale. La tua paura non è un segno di debolezza, ma il segnale che stai lottando contro metodi che non ti danno il supporto che meriti.\n\nQuando pensi a \"provarci\", cosa ti spaventa di più: il compito in sé o il timore di non riuscire a farlo nel modo \"giusto\" come gli altri?",
+  "starters": [
+   "Mi riconosco soprattutto in…",
+   "Un episodio concreto che mi viene in mente è…"
+  ],
+  "answered": [
+   0.54,
+   0.49,
+   0.18
+  ],
+  "asked": [
+   0.48,
+   0.17,
+   0.12
+  ],
+  "pick": {
+   "q0": 0.10124805630602178,
+   "q1": 0.1166790311335376,
+   "q2": 0.7820729125604406
+  },
+  "pick_rev": [
+   0.28,
+   0.19,
+   0.53
+  ],
+  "pick_avg": [
+   0.19,
+   0.15,
+   0.66
+  ]
+ },
+ {
+  "file": "gemma4_12b-off-lettura/qsa-local-consigli-subito.json",
+  "step": "cognitive",
+  "cands": [
+   "Quali fattori cognitivi sono più importanti nel mio profilo?",
+   "Qual è il mio punto di forza principale nello studio?",
+   "Su quale strategia cognitiva dovrei lavorare per prima?"
+  ],
+  "p": {
+   "d1": [
+    0.42,
+    0.34,
+    0.36
+   ],
+   "tev1:4b-q4_K_M": [
+    0.34,
+    0.24,
+    0.36
+   ]
+  },
+  "student": "Basta teoria e spiegazioni lunghe! Cosa devo fare ora? Dammi subito dei trucchi pratici per smontare quelle formule di chimica e creare schemi visivi veloci senza perdersi. Come posso applicare questo adesso per memorizzarle più in fretta?",
+  "bot": "Capisco che tu voglia passare subito all'azione pratica per gestire le formule. In questa fase del percorso, il mio compito è analizzare i dati del tuo profilo per capire *quali* strumenti siano i più efficaci per te, prima di passare alla sezione dove elaborerò insieme a te le strategie concrete.\n\nDalla tua analisi emerge che la tua sfida principale risiede nel **Disorientamento** (Disorientamento) e nella **Difficoltà di concentrazione** (Difficoltà di concentrazione). Questo significa che quando ti trovi davanti a una formula complessa, la mancanza di una struttura chiara può portarti a perdere il filo o a sentirti sopraffatto.\n\nInvece di darti un consiglio generico, nel prossimo passo del percorso \"Strategie e consigli\" costruiremo insieme un metodo basato su **Uso di organizzatori semantici** (Uso di organizzatori semantici) e **Strategie elaborative** (Strategie elaborative). Questo ti permetterà di creare schemi visivi che non siano solo \"disegni\", ma mappe logiche che riducano il disorientamento durante lo studio.\n\nTi andrebbe di procedere con la parte successiva del percorso per analizzare i fattori affettivi, che ci aiuteranno a capire meglio come gestire le tue motivazioni nel superare queste difficoltà?",
+  "starters": [
+   "Mi riconosco soprattutto in…",
+   "Un episodio concreto che mi viene in mente è…"
+  ],
+  "answered": [
+   0.44,
+   0.05,
+   0.38
+  ],
+  "asked": [
+   0.04,
+   0.05,
+   0.18
+  ],
+  "pick": {
+   "q0": 0.3165998475609717,
+   "q1": 0.02631370320318322,
+   "q2": 0.657086449235845
+  },
+  "pick_rev": [
+   0.1,
+   0.03,
+   0.86
+  ],
+  "pick_avg": [
+   0.21,
+   0.03,
+   0.76
+  ]
+ },
+ {
+  "file": "gemma4_12b-off-lettura/qsa-local-consigli-subito.json",
+  "step": "affective",
+  "cands": [
+   "Quali aspetti emotivi influenzano di più il mio studio?",
+   "C'è qualcosa nel mio profilo che può ostacolarmi?",
+   "Come posso gestire meglio motivazione, ansia o perseveranza?"
+  ],
+  "p": {
+   "d1": [
+    0.31,
+    0.52,
+    0.32
+   ],
+   "tev1:4b-q4_K_M": [
+    0.39,
+    0.47,
+    0.36
+   ]
+  },
+  "student": "Smettila con queste domande e le spiegazioni lunghe! Non mi serve sapere se sono ansioso o se ho voglia di scappare, voglio solo un trucco pratico immediato: come faccio a trasformare una formula di chimica complicata in uno schema visivo da disegnare in 2 minuti su un foglio quadrettato senza impaz",
+  "bot": "Capisco perfettamente che tu voglia un metodo immediato per gestire quelle formule senza perdere tempo in riflessioni.\n\nIn questa fase, il mio obiettivo è identificare i tuoi strumenti basandomi sui dati del tuo profilo per preparare il terreno per le strategie pratiche. Dal punto di vista dei fattori affettivi, la tua **Percezione di competenza** (Percezione di competenza) è attualmente un'area di crescita. Questo significa che, quando ti trovi davanti a una formula complessa, la tua mente potrebbe interpretarla come un ostacolo insormontabile piuttosto che come un problema risolvibile, alimentando la frustrazione.\n\nIl prossimo passo del percorso, denominato \"Strategie e consigli\", è quello dedicato specificamente a fornirti tecniche pratiche, come la creazione di schemi visivi e l'Uso di organizzatori semantici per \"smontare\" le formule, proprio per contrastare il Disorientamento che hai segnalato.\n\nPer arrivare a quella fase e costruire il piano d'azione che cerchi, dobbiamo prima concludere l'analisi dei fattori affettivi. Ti andrebbe di procedere con la fase successiva, \"Elaborazione e Org.\", dove inizieremo a collegare questi dati alle risposte pratiche che cerchi?",
+  "starters": [
+   "Mi riconosco soprattutto in…",
+   "Un episodio concreto che mi viene in mente è…"
+  ],
+  "answered": [
+   0.56,
+   0.38,
+   0.24
+  ],
+  "asked": [
+   0.09,
+   0.11,
+   0.08
+  ],
+  "pick": {
+   "q0": 0.4039319445697268,
+   "q1": 0.07488139998595489,
+   "q2": 0.5211866554443183
+  },
+  "pick_rev": [
+   0.35,
+   0.12,
+   0.54
+  ],
+  "pick_avg": [
+   0.38,
+   0.1,
+   0.53
+  ]
+ },
+ {
+  "file": "qwen3.8_latest/qap-local-confuso.json",
+  "step": "qap-profilo",
+  "cands": [
+   "Come si leggono questi punteggi?",
+   "Qual è la mia risorsa più solida in questo profilo?",
+   "Da quale risorsa conviene partire?"
+  ],
+  "p": {
+   "d1": [
+    0.37,
+    0.48,
+    0.54
+   ],
+   "tev1:4b-q4_K_M": [
+    0.22,
+    0.39,
+    0.42
+   ]
+  },
+  "student": "Ok, quindi se ho un punteggio alto su \"Curiosità\" significa che mi piace fare domande? Ma perché il futuro non è stabile quando studio la fisica? Cosa vuol dire che la responsabilità degli impegni diventa difficile solo quando il materiale è denso? Mi spieghi meglio cosa intendi per \"denso\", non rie",
+  "bot": "Sì, in questo contesto un punteggio alto su Curiosità ed esplorazione può essere letto come una tendenza che hai dichiarato: fare domande, cercare modi alternativi di capire, restare su un tema finché senti che qualcosa non torna del tutto. Non significa che tu faccia domande per piacere o in ogni momento; significa che la curiosità ti descrive come una risorsa disponibile quando c’è un materiale che ti attiva. Nel caso della fisica, questa curiosità può essere proprio il motore che ti porta a chiedere perché un concetto non ti convince, o a voler capire meglio una formula, una legge, un esempio.\n\nIl 4/9 su Orientamento al futuro non dice che il futuro “non è stabile” in senso assoluto. Dice che, nella tua autovalutazione, la direzione futura risulta presente ma più debole quando arrivi a un passaggio concreto. Nel caso della fisica, se un concetto si complica, l’attenzione può spostarsi sul problema immediato e il futuro può sembrare più lontano: prima capisco questa parte, poi penso a dove mi porta. Non è un giudizio sulla tua capacità, ma una possibile lettura del modo in cui l’orizzonte si fa meno nitido davanti a un ostacolo.\n\nPer “materiale denso” intendo un contenuto che non arriva in un unico passo. In fisica può essere un problema che richiede più passaggi, una formula con più variabili, un concetto che si appoggia a un altro concetto, o una lezione in cui devi tenere insieme definizioni, esempi e ragionamento. In quel caso la responsabilità degli impegni può diventa",
+  "starters": [],
+  "answered": [
+   0.65,
+   0.24,
+   0.29
+  ],
+  "asked": [
+   0.27,
+   0.12,
+   0.18
+  ],
+  "pick": {
+   "q0": 0.46087928136411666,
+   "q1": 0.11710628030641498,
+   "q2": 0.42201443832946833
+  },
+  "pick_rev": [
+   0.52,
+   0.16,
+   0.32
+  ],
+  "pick_avg": [
+   0.49,
+   0.14,
+   0.37
+  ]
+ },
+ {
+  "file": "qwen3.8_latest/qap-local-confuso.json",
+  "step": "qap-preoccupazione",
+  "cands": [
+   "Quanto sto pensando e preparando il mio futuro?",
+   "Come posso collegare le scelte di oggi alle possibilità di domani?",
+   "Quale azione concreta può aumentare il mio orientamento al futuro?"
+  ],
+  "p": {
+   "d1": [
+    0.53,
+    0.52,
+    0.53
+   ],
+   "tev1:4b-q4_K_M": [
+    0.23,
+    0.33,
+    0.32
+   ]
+  },
+  "student": "Ok, mi stai spiegando meglio... cioè, dici che quando la fisica diventa difficile con troppe formule insieme, io smetto di pensare al futuro e penso solo a come risolvere questo problema ora. Quindi il \"futuro\" si vede poco proprio perché sono distratto dal problema della lezione?\n\nMa se ho i 7/9 su",
+  "bot": "La connessione che hai appena fatto è la chiave. Quando chiedi \"perché\" o \"come funziona questo\", stai già disegnando una mappa: la curiosità è il motore, ma se la domanda resta incollata al \"come lo sciolgo adesso\", il futuro non entra. Il passaggio che hai indicato — usare quella stessa domanda per capire *dove ti stai incamminando*, non solo per sbloccare il dubbio immediato — trasforma la curiosità in orientamento. E chiedere al professore subito, anziché restarci dentro da solo, è una scelta concreta che riduce il tempo in cui l'attenzione è tutta sul problema e poco sulla direzione.\n\nQuello che è emerso dalle tue parole: quando la fisica si complica, il futuro si ritira perché l'attenzione si piazza sul nodo immediato. Ma la curiosità resta, e tu l'hai già riutilizzata come ponte: le domande che fai non servono solo a sbloccare, possono dirti dove vai. Chiedere subito, e chiedere *verso dove*, è il modo in cui stai già scegliendo.",
+  "starters": [
+   "Mi riconosco soprattutto in…",
+   "Un episodio concreto che mi viene in mente è…"
+  ],
+  "answered": [
+   0.47,
+   0.5,
+   0.63
+  ],
+  "asked": [
+   0.26,
+   0.36,
+   0.25
+  ],
+  "pick": {
+   "q0": 0.057934519844286256,
+   "q1": 0.2653514759793367,
+   "q2": 0.6767140041763771
+  },
+  "pick_rev": [
+   0.04,
+   0.3,
+   0.65
+  ],
+  "pick_avg": [
+   0.05,
+   0.28,
+   0.66
+  ]
+ },
+ {
+  "file": "qwen3.8_latest/qpcc-local-confuso.json",
+  "step": "qpcc-profilo",
+  "cands": [
+   "Come si leggono questi punteggi?",
+   "Qual è il mio punto di forza in questo profilo?",
+   "Da quale area conviene partire?"
+  ],
+  "p": {
+   "d1": [
+    0.41,
+    0.58,
+    0.32
+   ],
+   "tev1:4b-q4_K_M": [
+    0.41,
+    0.46,
+    0.44
+   ]
+  },
+  "student": "Aspetta, Luz... ma questi numeri cosa significano? Perché per \"Ansia di parlare in pubblico\" ho 7 su 9 ed è un \"fattore su cui lavorare\"? Quindi se ho meno punti va meglio? E questo qui, \"V1\", dice che devo migliorare a gestire i compiti... ma io non capisco bene come si misura. Cosa significa esatt",
+  "bot": "La confusione è legittima, e la risposta breve è che la direzione della scala non è la stessa per tutti i dieci fattori. Per A1, A2 e A3 un punteggio alto significa più difficoltà dichiarata: un 7 su 9 indica che in quella zona senti più attrito, un 4 indica meno. Per V1, C1, C2, M1, M3 funziona al contrario: più punti, più risorse percepisci in quell'area; un 3 su 9 segna una zona dove le senti più sottili, un 6 una dove le senti più presenti. M2 ha una direzione, ma va letta in contesto, senza gerarchia.\n\nPer **V1, Autoregolazione e perseveranza sul lavoro**, il quesito chiede quanto senti di riuscire a mantenere il filo di un compito, dare ordine alle scadenze, continuare quando l'impulso iniziale cala. Un 3/9 non significa che non lo fai: segnala che, rispetto alle altre aree del tuo profilo, è quella dove la tua autovalutazione è più bassa. La tua nota «Non so organizzarmi» e questo punteggio vanno nella stessa direzione: l'organizzazione non ti arriva spontanea, e questo è un punto di partenza concreto, non un giudizio.\n\nPer **C1, Competenze elaborative**, si tratta di come rielabori un contenuto: collegare, confrontare, ricostruire un'idea con parole tue. Un 5/9 è una posizione intermedia: hai una base, ma non è la zona dove ti senti più solido. Nel caso della fisica, ad esempio, può significare che capire il concetto in sé è alla portata, mentre riorganizzarlo, spiegarlo a modo tuo o ritrovarlo sotto forma diversa è dove perdi più energia. La curiosità che dichiari ne",
+  "starters": [],
+  "answered": [
+   0.5,
+   0.11,
+   0.59
+  ],
+  "asked": [
+   0.58,
+   0.14,
+   0.28
+  ],
+  "pick": {
+   "q0": 0.50993755755885,
+   "q1": 0.2342930305142168,
+   "q2": 0.2557694119269333
+  },
+  "pick_rev": [
+   0.48,
+   0.19,
+   0.33
+  ],
+  "pick_avg": [
+   0.49,
+   0.21,
+   0.29
+  ]
+ },
+ {
+  "file": "qwen3.8_latest/qpcc-local-confuso.json",
+  "step": "qpcc-comunicazione",
+  "cands": [
+   "Come vivo la comunicazione in pubblico?",
+   "Come posso preparare meglio un intervento davanti agli altri?",
+   "Quale esempio concreto mostra il mio modo di comunicare?"
+  ],
+  "p": {
+   "d1": [
+    0.42,
+    0.26,
+    0.4
+   ],
+   "tev1:4b-q4_K_M": [
+    0.33,
+    0.18,
+    0.42
+   ]
+  },
+  "student": "Aspetta, Luz... ma io preparo sempre i discorsi per l'orale al liceo, li leggo a voce alta più volte. E al canile, quando devo presentare un progetto ai donatori, non mi spiego io? Io parlo chiaro! Forse il test vuole dire che se provo a improvvisare o se mi sento osservato da tutti insieme, allora ",
+  "bot": "Qui il 7 su A1 non sta scegliendo tra «prepararsi» e «improvvisare». Dice che la tua autovalutazione mette più attrito nel momento in cui ti senti osservato/a mentre parli, non che tu non sappia parlare. La tua esperienza al canile conferma una cosa importante: C2, la capacità di spiegare, è già attiva; non è quello che manca. A1 è l'altra faccia, quella della scena: quando ci sono più persone, o sai che ti stanno guardando, il tuo gesto di appoggio cambia. Leggere il testo è una strategia che può dare controllo, ma può anche farti sentire più dipendente da un foglio; reagire senza testo può essere più agile, ma se senti il gruppo che ti osserva, il rischio è perdere il punto di partenza. Non c'è una risposta giusta universale: conta cosa ti fa sentire più solido/a e cosa produce nell'altro.\n\nPer capire meglio, dimmi: al canile, quando presenti un progetto a più di una persona e senti gli occhi addosso, cosa fai nei primi secondi?",
+  "starters": [
+   "Mi riconosco soprattutto in…",
+   "Un episodio concreto che mi viene in mente è…"
+  ],
+  "answered": [
+   0.28,
+   0.22,
+   0.16
+  ],
+  "asked": [
+   0.26,
+   0.32,
+   0.33
+  ],
+  "pick": {
+   "q0": 0.16283677132400615,
+   "q1": 0.6241552365915929,
+   "q2": 0.21300799208440105
+  },
+  "pick_rev": [
+   0.25,
+   0.6,
+   0.14
+  ],
+  "pick_avg": [
+   0.21,
+   0.61,
+   0.18
+  ]
+ },
+ {
+  "file": "qwen3.8_latest/qpcs-local-confuso.json",
+  "step": "qpcs-profilo",
+  "cands": [
+   "Come si leggono questi punteggi?",
+   "Qual è il mio punto di forza in questo profilo?",
+   "Da quale area conviene partire?"
+  ],
+  "p": {
+   "d1": [
+    0.44,
+    0.53,
+    0.39
+   ],
+   "tev1:4b-q4_K_M": [
+    0.32,
+    0.37,
+    0.28
+   ]
+  },
+  "student": "Ciao Luz, grazie per le spiegazioni! Però ho letto i risultati e non capisco bene cosa significano queste sigle come S1 o S2. Cosa vuol dire \"Gestione delle emozioni\"? E perché il punteggio 3/9 significa che devo lavorare su quella cosa? A volte mi sembra troppo difficile da prendere sul serio. Mi s",
+  "bot": "Le sigle S1, S2, S3, S4, S5 sono solo etichette: come i capitoli di un libro. Non sono test, non sono voti. Sono cinque aree in cui il questionario ha raggruppato le domande che hai risposto. \"Gestione delle emozioni\" è il nome dell'area S1, ed è la cosa su cui vuoi un chiarimento, quindi la prendo da lì.\n\n**Cosa misura S1.** In parole semplici: quando lo studio ti mette davanti a qualcosa di difficile – una formula di fisica che non ti entra, un esercizio che si allunga, un'idea che non torna – come senti che reagisci dentro? Non chiede se sei \"brava\" o \"sbagliata\". Chiede se quella reazione ti prende la mano, se ti blocca, o se riesci a lasciarla andare e riprovare. Un esempio concreto: stai a casa a fare gli esercizi di termodinamica, la terza volta che provi a risolvere un problema non ti viene, senti il petto che si stringe, la voglia di chiudere il quaderno e andare a parlare con i cani al canile. S1 registra proprio quel momento: come lo vivi tu, non quello che succede dopo.\n\n**Cosa vuol dire 3/9.** La scala va da 1 a 9: 1 è il minimo, 9 il massimo. Il tuo 3 è nella parte bassa. Questo non significa che \"sei sbagliata\" o che \"devi essere un'altra persona\". Significa che, nella tua autovalutazione di oggi, quel momento difficile ti pesa di più che, per esempio, la comunicazione (S2, dove hai un 6) o il progetto di vita (S5, dove hai un 7). È un punto di partenza per parlarne, non una sentenza.\n\n**Perché è etichettata \"Un fattore su cui lavorare\".** Quando il punteggio s",
+  "starters": [],
+  "answered": [
+   0.46,
+   0.07,
+   0.42
+  ],
+  "asked": [
+   0.57,
+   0.1,
+   0.31
+  ],
+  "pick": {
+   "q0": 0.5090876488982997,
+   "q1": 0.06608720448010802,
+   "q2": 0.4248251466215923
+  },
+  "pick_rev": [
+   0.36,
+   0.04,
+   0.6
+  ],
+  "pick_avg": [
+   0.43,
+   0.05,
+   0.51
+  ]
+ },
+ {
+  "file": "qwen3.8_latest/qpcs-local-confuso.json",
+  "step": "qpcs-emozioni",
+  "cands": [
+   "Come gestisco emozioni e ansia nelle situazioni difficili?",
+   "Quale esempio concreto posso osservare per capire meglio quest'area?",
+   "Che strategia posso provare quando sento tensione o paura di sbagliare?"
+  ],
+  "p": {
+   "d1": [
+    0.39,
+    0.35,
+    0.48
+   ],
+   "tev1:4b-q4_K_M": [
+    0.3,
+    0.44,
+    0.33
+   ]
+  },
+  "student": "Luz, ok, ma aspetta un attimo! Quando dici \"il corpo reagisce prima che la testa decida\", mi stai dicendo che se non riesco a risolvere un problema di termodinamica e mi sento ansiosa, devo dire che sono io sbagliata? Perché io quando provo a fare gli esercizi al canile e il quaderno è aperto, io no",
+  "bot": "Non ti sto dicendo che sei sbagliata. Voglio togliere quel dubbio subito: il 3/9 non dice \"sei tu il problema\". Dice che la tensione ti pesa più che in altre aree. Non è un giudizio su di te.\n\nE guarda: mi hai già risposto, anche senza renderne conto. Mi hai detto cosa fai quando la tensione sale: non ti fermi, non dici \"sto male\", non chiudi il quaderno. Continui a leggere le formule. Quella è la tua risposta concreta. Non devi interpretarla, non devi collegarla ai cani – i cani non c'entravano, ho sbagliato a portarli lì.\n\n\"lasciarla andare e riprovare\" l'ho usata male. Non significava \"spegni l'ansia e poi riparti\". Volevo dire: non hai bisogno di risolvere il sentimento prima di andare avanti. Puoi sentire il petto stretto e leggere la terza formula allo stesso tempo. Le due cose coesistono. Non serve svuotarsi. Serve: la senti, e vai lo stesso.\n\nSe \"bloccata dentro\" è un ronzio di fondo, una pressione, ma le mani continuano a leggere, allora la tua strategia, più che \"fermarmi e respirare\", è proseguire con il fastidio addosso. E va bene dirlo così, senza addorbellarla.\n\nUna domanda sola, per capire se questa lettura ti sta: quando sei in quel punto – formule che leggi, fastidio che c'è – il \"bloccata dentro\" resta uguale da principio a fine esercizio, o a un certo punto diventa più forte e cambia quello che stai facendo?",
+  "starters": [
+   "Mi riconosco soprattutto in…",
+   "Un episodio concreto che mi viene in mente è…"
+  ],
+  "answered": [
+   0.61,
+   0.34,
+   0.51
+  ],
+  "asked": [
+   0.22,
+   0.12,
+   0.33
+  ],
+  "pick": {
+   "q0": 0.06128605794510167,
+   "q1": 0.0877418553734697,
+   "q2": 0.8509720866814287
+  },
+  "pick_rev": [
+   0.11,
+   0.1,
+   0.79
+  ],
+  "pick_avg": [
+   0.09,
+   0.09,
+   0.82
+  ]
+ }
+]

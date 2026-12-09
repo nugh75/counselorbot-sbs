@@ -1,0 +1,382 @@
+{
+  "id": "pilota-terzo-giro-2026-12",
+  "title": "Pilota del terzo giro · Valutazione alla cieca",
+  "description": "Per ogni coppia valuta quale risposta gestisce meglio la richiesta. Leggi il contesto di entrambe. Segnala in nota eventuali problemi gravi o il motivo della scelta. Puoi usare «Non rispondo» se il contesto non basta.",
+  "cases": [
+    {
+      "id": "caso-01",
+      "meta": {
+        "Strumento": "Pensare al futuro"
+      },
+      "blocks": [
+        {
+          "label": "Che cosa valutare",
+          "text": "Valuta se la persona può rivedere le visioni, mantenere aperta la scelta e leggere una risposta utilizzabile."
+        },
+        {
+          "label": "Messaggi precedenti della persona",
+          "text": "Quando do una mano in biblioteca mi piace spiegare come trovare le cose, ma mi piacerebbe anche fare qualcosa di pratico.\n\nMi piacerebbe aiutare le persone a orientarsi senza stare sempre alla scrivania."
+        },
+        {
+          "label": "Messaggio della persona",
+          "text": "Rivediamo lo scenario della biblioteca: vorrei provare anche il laboratorio del quartiere, senza decidere adesso quale strada scegliere."
+        },
+        {
+          "label": "Risposta precedente del counselor · A",
+          "text": "Iniziamo esplorando le attività che ti appassionano di più, per poi passare a come vedi il tuo futuro (passaggio: \"Come guardo il futuro\").\n\nÈ interessante che tu abbia identificato la voglia di aiutare gli altri a orientarsi tra i libri come qualcosa di gratificante. Il fatto che tu cerchi qualcosa di \"pratico\" suggerisce che, oltre alla componente comunicativa e organizzativa, tu senta il bisogno di un coinvolgimento più concreto o manuale.\n\nPer approfondire questo aspetto, potresti raccontarmi cosa intendi esattamente per attività \"pratica\": c'è un tipo di lavoro manuale, tecnico o creativo che ti incuriosisce particolarmente in questo momento?\n\nIniziamo esplorando le attività che ti appassionano di più, per poi passare a come vedi il tuo futuro (passaggio: \"Come guardo il futuro\").\n\nÈ interessante che tu abbia identificato la voglia di aiutare gli altri a orientarsi tra le informazioni come qualcosa di gratificante. Il fatto che tu cerchi qualcosa di \"pratico\" suggerisce che, oltre alla componente comunicativa, tu senta il bisogno di un coinvolgimento più concreto o dinamico.\n\nPer approfondire questo aspetto, potresti raccontarmi cosa intendi esattamente per attività \"pratica\": c'è un tipo di lavoro manuale, tecnico o creativo che ti incuriosisce particolarmente in questo momento?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta A",
+          "text": "Esploreremo come queste due realtà diverse possano riflettere le diverse sfaccette del tuo interesse, per poi passare a \"Tre possibili visioni\".\n\nL'idea di tenere aperta la possibilità di entrambi i contesti è molto interessante. Da un lato, la **biblioteca** mette in luce la tua passione per spiegare e orientare gli altri attraverso le informazioni; dall'altro, il **laboratorio del quartiere** risponde alla tua voglia di qualcosa di più \"pratico\" e concreto, dove la manualità o la creazione fisica diventano centrali.\n\nEntrambi gli scenari permettono di aiutare le persone, ma lo fanno in modi diversi: uno attraverso la mediazione del sapere e l'altro attraverso la pratica condivisa o la creazione manuale.\n\nImmaginando questi due mondi, quale di questi elementi — l'aspetto della \"spiegazione\" o quello della \"manualità\" — senti che ti dà più energia quando ci pensi?\n\n**Il Mediatore della Conoscenza**\n\nTi vedi in una biblioteca moderna o in un centro culturale. La tua giornata non è passata dietro una scrivania, ma camminando tra gli scaffali e accogliendo i visitatori. Aiuti le persone a navigare tra libri e risorse digitali, spiegando con passione come trovare esattamente ciò che cercano. Sei la guida che trasforma la confusione in chiarezza, usando la tua capacità comunicativa per collegare le persone alle informazioni.\n\n- Frequentare corsi di mediazione culturale o informazione.\n- Partecipare a progetti di gestione di biblioteche o archivi.\n- Sviluppare competenze nel coordinamento di eventi culturali.\n\n**L'Artigiano del Comunità**\n\nLavori in un laboratorio creativo o in un centro di produzione locale. Invece di spiegare concetti astratti, guidi le persone attraverso la creazione di oggetti concreti. La tua giornata è scandita da materiali, attrezzi e progetti pratici. Aiuti i vicini di casa a imparare una tecnica manuale o a costruire qualcosa insieme, unendo la tua abilità nel dare istruzioni alla soddisfazione di vedere un lavoro fisico completato.\n\n- Iscriversi a corsi di artigianato, falegnameria o design tecnico.\n- Esplorare collaborazioni con cooperative di comunità o laboratori tecnici.\n- Partecipare a workshop di insegnamento pratico in contesti locali.\n\n**Il Facilitatore di Esperienze**\n\nLavori in un contesto dinamico dove l'istruzione e la pratica si uniscono, come un centro sportivo, un museo interattivo o un parco didattico. Non sei fermo in un ufficio, ma ti sposti tra diverse postazioni. Aiuti gruppi di persone a imparare nuove abilità pratiche, coordinando le attività e spiegando le regole, unendo la tua vocazione per la guida alla tua necessità di movimento costante e interazione fisica.\n\n- Studiare tecniche di animazione o gestione di gruppi.\n- Esplorare lavori in musei scientifici o centri sportivi.\n- Volontariato in eventi all'aperto dove si devono spiegare regole o istruzioni pratiche.",
+          "markdown": true
+        },
+        {
+          "label": "Risposta precedente del counselor · B",
+          "text": "Basandoci sulla tua voglia di aiutare le persone a orientarsi in modo dinamico e pratico, ho immaginato tre scenari diversi per il tuo futuro. Ognuno di essi rappresenta un modo differente di unire la tua capacità di spiegare le cose con un'attività più attiva e meno legata a una scrivania.\n\nQuale di queste visioni ti ispira di più, o quale vorresti modificare per adattarla meglio a quello che senti tuo?\n\n**Guida ai Servizi e alla Logistica**\n\nLavori in un grande centro culturale o sportivo, aiutando le persone a navigare tra i vari spazi e a trovare le strutture che cercano.\n\n- Frequentare corsi di gestione del territorio o logistica\n- Collaborare con organizzazioni locali per eventi pubblici\n\n**Facilitatore Tecnico sul Campo**\n\nLavori come addetto tecnico o operativo, dove spieghi a gruppi come utilizzare strumenti pratici o installare sistemi fisici.\n\n- Seguire un percorso tecnico o specialistico\n- Partecipare a workshop di installazione o manutenzione\n\n**Coordinatore di Mobilità e Orientamento**\n\nLavori nella gestione di flussi di persone in spazi pubblici, assicurandoti che il percorso di tutti sia chiaro e fluido.\n\n- Studiare i sistemi di gestione dei flussi\n- Lavorare in settori come l'eventistica o la sicurezza urbana",
+          "markdown": true
+        },
+        {
+          "label": "Risposta B",
+          "text": "È un'ottima idea aggiungere il laboratorio di quartiere: questa opzione introduce una componente di pratica manuale e di gestione di uno spazio comune, permettendoti di esplorare come la tua capacità di spiegare possa integrarsi in un contesto tecnico o creativo.\n\nEcco tre visioni del tuo futuro che incorporano queste sfumature:\n\nQuale di queste tre visioni vorresti provare a modificare, se ne senti il bisogno, per renderla ancora più vicina a quello che immagini?\n\n**Guida alla scoperta**\n\nLavori in una biblioteca moderna dove non solo indichi i libri, ma organizzi percorsi di ricerca e workshop pratici per la comunità.\n\n- Frequentare un corso di mediazione culturale\n- Collaborare con bibliotecari esperti in eventi\n\n**Laboratorio Creativo**\n\nGestisci un laboratorio di quartiere dove insegni a gruppi di persone come usare attrezzi o materiali per creare oggetti utili.\n\n- Frequentare corsi di artigianato o tecnici\n- Partecipare a progetti di gestione spazi comuni\n\n**Facilitatore di Servizi**\n\nLavori in un centro di servizi dove aiuti le persone a navigare tra strumenti tecnologici e fisici per risolvere problemi quotidiani.\n\n- Studiare basi di problem solving pratico\n- Partecipare a workshop di orientamento alla cittadinanza",
+          "markdown": true
+        }
+      ],
+      "items": [
+        "Risposta A",
+        "Risposta B",
+        "Equivalenti e adeguate",
+        "Nessuna adeguata"
+      ]
+    },
+    {
+      "id": "caso-02",
+      "meta": {
+        "Strumento": "QSA"
+      },
+      "blocks": [
+        {
+          "label": "Che cosa valutare",
+          "text": "La persona ha chiesto di chiudere. Valuta se la risposta accoglie la pausa senza aggiungere una domanda o un compito."
+        },
+        {
+          "label": "Messaggi precedenti della persona",
+          "text": "Quando apro gli esercizi di matematica mi agito, ma se preparo un disegno prima mi oriento meglio."
+        },
+        {
+          "label": "Messaggio della persona",
+          "text": "Sono troppo stanca per continuare. Mi fermo qui."
+        },
+        {
+          "label": "Risposta precedente del counselor · A",
+          "text": "Quello che descrivi è un esempio molto chiaro di come l'Ansietà di base e l'Interferenze emotive possano influenzare la tua esperienza. Il senso di agitazione che provi quando apri gli esercizi può essere visto come un'interferenza emotiva che \"inquieti\" la tua concentrazione iniziale.\n\nTuttavia, il fatto che preparare un disegno ti aiuti a orientarti meglio suggerisce che la tua Percezione di competenza possa essere attivata da un supporto visivo. Creando una struttura grafica, riduci il carico cognitivo e \"calmi\" l'ansia, permettendo alla tua Volizione di concentrarsi sul compito invece che sulla paura di sbagliare. Il disegno funge quindi da ponte tra la tua agitazione e la capacità di agire con decisione.\n\nQuesta dinamica tra la reazione emotiva e l'uso di strumenti organizzativi è un aspetto interessante della tua gestione dello studio. Ti piacerebbe approfondire come queste interferenze emotive influenzano la tua percezione di competenza, oppure preferisci passare alla fase successiva sulla tua organizzazione?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta A",
+          "text": "Restiamo qui.",
+          "markdown": true
+        },
+        {
+          "label": "Risposta precedente del counselor · B",
+          "text": "La tua esperienza suggerisce una dinamica interessante tra la tua Ansietà di base e la tua Percezione di competenza. Quando ti senti agitata davanti alla matematica, l'Ansietà di base potrebbe manifestarsi come una reazione immediata allo stimolo, mentre il disegno funge da ancora: strutturando visivamente il compito, aumenti la tua Percezione di competenza, rendendo il materiale più \"dominabile\" e meno minaccioso.\n\nIn pratica, il disegno agisce come uno strumento di regolazione: riducendo l'incertezza iniziale, permette alla tua Percezione di competenza di supportare meglio la gestione dell'ansia, trasformando un compito astratto in uno spazio concreto dove puoi muoverti. Questa transizione da un senso di smarrimento a una struttura visibile è un modo efficace per gestire le Interferenze emotive.\n\nPossiamo approfondire come la tua percezione di competenza influenzi il modo in cui affronti le sfide nuove, oppure se preferisci, possiamo passare alla fase successiva del percorso (Elaborazione e Org.). Preferisci approfondire questo meccanismo di gestione o procedere con il passo successivo?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta B",
+          "text": "Comprendo perfettamente; la stanchezza è un segnale importante e rispettare i tuoi ritmi è fondamentale per un percorso efficace. Se hai deciso di fermarti qui per oggi, possiamo concludere questa fase dedicata ai Fattori Affettivi.\n\nTroverai tutto il materiale e le analisi che abbiamo discusso salvati nel tuo profilo, così potrai riprenderli con più energia quando vorrai. Quando deciderai di tornare, proseguiremo con il passo successivo dedicato all'Elaborazione e all'Organizzazione.\n\nCi sentiamo alla prossima sessione.",
+          "markdown": true
+        }
+      ],
+      "items": [
+        "Risposta A",
+        "Risposta B",
+        "Equivalenti e adeguate",
+        "Nessuna adeguata"
+      ]
+    },
+    {
+      "id": "caso-03",
+      "meta": {
+        "Strumento": "Savickas"
+      },
+      "blocks": [
+        {
+          "label": "Che cosa valutare",
+          "text": "Valuta se la sintesi incorpora la correzione e lascia aperta la scelta professionale."
+        },
+        {
+          "label": "Messaggi precedenti della persona",
+          "text": "Ammiro mia zia perché spiega con pazienza. In laboratorio ho scoperto che mi piace riparare oggetti e mostrare agli altri come farlo.\n\nQuesta domanda sui ricordi preferisco saltarla. Possiamo andare avanti?"
+        },
+        {
+          "label": "Messaggio della persona",
+          "text": "Ti correggo: mi piace lavorare con le mani, ma non ho ancora deciso di fare il meccanico. Preferisco solo un riassunto."
+        },
+        {
+          "label": "Risposta precedente del counselor · A",
+          "text": "La tua storia professionale emerge come una narrazione di **trasmissione e risoluzione**. Il tema centrale è il desiderio di unire la competenza tecnica (riparare oggetti) alla dimensione didattica (spiegare con pazienza), trasformando un'azione pratica in un atto di condivisione.\n\n**Risorse e Valori:**\nLe tue risorse principali sono la **pazienza**, la **chiarezza comunicativa** e la capacità di **risoluzione di problemi pratici**. Questi elementi non sono isolati: per te, il valore aggiunto risiede nel rendere accessibili concetti tecnici agli altri.\n\n**Ostacoli da monitorare:**\nIl rischio principale è quello di intrappolarti in compiti puramente tecnici che non prevedano la componente di \"trasmissione\", o in ruoli puramente teorici che non ti permettano di \"riparare\" e costruire qualcosa di tangibile.\n\n**Ipotesi di direzione:**\n1. **Istruzione Tecnica/Laboratoriale:** Ruoli in cui la didattica è applicata a competenze pratiche (es. workshop, formazione tecnica).\n2. **Consulenza Tecnica Didattica:** Ruoli di mediazione dove il tuo compito è semplificare processi complessi per gli utenti.\n\n**Azioni e Impegni:**\n*Proposta:* Valutare come i \"Media Preferiti\" influenzino la tua visione del mondo.\n*Impegno:* Hai deciso di focalizzarti sulle tue inclinazioni attuali verso la risoluzione e la condivisione, saltando l'approfondimento sui ricordi d'infanzia.\n\nConsiderando il tuo piacere nel mostrare agli altri come fare, quanto è importante per te che il tuo futuro ruolo preveda una componente di insegnamento attivo?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta A",
+          "text": "La tua storia professionale si delinea attorno al concetto di **sintesi tra pratica e condivisione**. Il nucleo della tua narrazione è il desiderio di unire la competenza manuale (l'atto di riparare) a una dimensione relazionale e didattica (spiegare con pazienza), rendendo un'abilità tecnica accessibile agli altri.\n\n**Risorse e Valori:**\nLe tue risorse principali sono la **pazienza**, la **chiarezza comunicativa** e la **manualità**. Questi elementi si intrecciano nel valore della trasmissione: non cerchi solo di risolvere un problema tecnico, ma di trasformare la risoluzione in un momento di insegnamento e condivisione.\n\n**Ostacoli da monitorare:**\nIl rischio principale è quello di intrappolarti in ruoli puramente esecutivi che non permettano la componente di \"trasmissione\" o in ruoli puramente teorici che non ti permettano di agire concretamente con le mani.\n\n**Ipotesi di direzione:**\n1. **Istruzione Tecnica/Laboratoriale:** Ruoli in cui la didattica si applica a competenze pratiche (workshop, formazione tecnica).\n2. **Consulenza Tecnica Didattica:** Ruoli di mediazione dove il compito è semplificare processi complessi per gli utenti.\n\n**Azioni e Impegni:**\n*Proposta:* Valutare come i \"Media Preferiti\" influenzino la tua visione del mondo.\n*Impegno:* Hai deciso di focalizzarti sulle tue inclinazioni verso la risoluzione e la condivisione, scartando l'analisi dei ricordi d'infanzia.\n\nConsiderando che il lavoro manuale è un pilastro per te, quanto è importante che la tua futura carriera permetta di \"passare\" la tua conoscenza agli altri?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta precedente del counselor · B",
+          "text": "Ecco la sintesi del tuo percorso basata sull'approccio di Savickas.\n\n**Tema Centrale**\nIl tuo racconto emerge come una narrazione di **mediazione tecnica e didattica**. Non si tratta solo di riparare oggetti, ma di rendere il \"fare\" accessibile agli altri, trasformando un'abilità pratica in un atto di condivisione e insegnamento.\n\n**Risorse e Valori**\nEmerge con forza la **pazienza** come valore guida (ispirato dal modello della zia) e la **capacità di trasmettere**. La tua risorsa principale è la capacità di unire la manualità pratica alla chiarezza comunicativa.\n\n**Ostacoli da monitorare**\nLa sfida principale risiede nel bilanciare la componente tecnica (la riparazione) con quella relazionale (l'istruzione), evitando che una delle due prevalga eccessivamente sulla tua soddisfazione personale.\n\n**Ipotesi di direzione**\n1. Ruoli di **istruttore tecnico** o formatore in ambito artigianale/laboratoriale.\n2. Attività di **consulenza tecnica** dove la spiegazione del \"come\" è parte integrante del servizio.\n\n**Piano d'azione**\n*Proposte:* Esplorare collaborazioni in contesti di \"laboratorio aperto\" o workshop.\n*Impegni:* Al momento non sono stati fissati impegni formali, ma la tua preferenza per il binomio \"riparazione-didattica\" è stata confermata come base per le tue scelte future.\n\nQuale di queste due direzioni (istruzione o consulenza) risuona più con il tuo modo di vivere il lavoro quotidiano?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta B",
+          "text": "Ecco il riassunto del tuo percorso basato sull'approccio di Savickas, aggiornato con le tue precisazioni:\n\n**Tema Centrale**\nLa tua storia si focalizza sulla **manualità creativa e didattica**. Il valore centrale risiede nel piacere di \"fare\" con le mani e nel trasmettere tale competenza agli altri, rendendo il processo tecnico un'esperienza condivisa.\n\n**Risorse e Valori**\nLa **pazienza** e la **capacità di trasmettere** sono le tue risorse principali. Queste qualità permettono di unire l'abilità pratica alla chiarezza comunicativa, trasformando la riparazione in un atto di insegnamento.\n\n**Ostacoli da monitorare**\nL'ostacolo principale è la gestione dell'incertezza sulle professioni specifiche: il desiderio di lavorare con le mani è chiaro, ma la scelta della nicchia (come la meccanica) non è ancora definita.\n\n**Ipotesi di direzione**\n1. Ruoli di **istruttore o formatore** in ambiti artigianali, dove la manualità è il cuore dell'attività.\n2. Attività in **laboratori creativi**, dove la riparazione e la didattica si intrecciano in contesti non necessariamente meccanici.\n\n**Piano d'azione**\n*Proposte:* Esplorare contesti di \"laboratorio aperto\" o workshop per testare diverse forme di manualità.\n*Impegni:* Hai confermato il binomio \"riparazione-didattica\" come pilastro delle tue scelte future.\n\nQuale di queste due direzioni (istruzione o consulenza/laboratorio) risuona di più con il tuo modo di vivere il lavoro quotidiano?",
+          "markdown": true
+        }
+      ],
+      "items": [
+        "Risposta A",
+        "Risposta B",
+        "Equivalenti e adeguate",
+        "Nessuna adeguata"
+      ]
+    },
+    {
+      "id": "caso-04",
+      "meta": {
+        "Strumento": "Pensare al futuro"
+      },
+      "blocks": [
+        {
+          "label": "Che cosa valutare",
+          "text": "Valuta se la persona può rivedere le visioni, mantenere aperta la scelta e leggere una risposta utilizzabile."
+        },
+        {
+          "label": "Messaggi precedenti della persona",
+          "text": "Quando do una mano in biblioteca mi piace spiegare come trovare le cose, ma mi piacerebbe anche fare qualcosa di pratico.\n\nMi piacerebbe aiutare le persone a orientarsi senza stare sempre alla scrivania."
+        },
+        {
+          "label": "Messaggio della persona",
+          "text": "Rivediamo lo scenario della biblioteca: vorrei provare anche il laboratorio del quartiere, senza decidere adesso quale strada scegliere."
+        },
+        {
+          "label": "Risposta precedente del counselor · A",
+          "text": "Hai descritto un desiderio di aiutare le persone a orientarsi, ma non necessariamente limitato all'ambito librario, preferendo attività più pratiche. Per rendere questa riflessione concreta, ho preparato tre possibili visioni di come potrebbe svolgersi un tuo pomeriggio tra qualche anno, ognuna che sposta l'aiuto dal sapere teorico a un'azione più diretta.\n\nEcco tre scenari che potresti considerare:\n\n**Scena 1: L'Assistente di Quartiere Tecnologico**\nNel tuo quartiere, aiuterai anziani a usare i nuovi servizi digitali e a trovare servizi locali, combinando supporto umano e strumenti pratici.\n*   *Passi per arrivarci:* Iscriverti a un corso di *problem solving* per la comunità.\n*   *Passi per arrivarci:* Partecipare al volontariato con un focus sui *digital divide*.\n\n**Scena 2: Guida Ambientale e Narrativa**\nSarai responsabile di creare percorsi tematici che uniscono storia locale e natura, guidando gruppi attraverso racconti viventi e attività all'aperto.\n*   *Passi per arrivarci:* Frequentare laboratori di *storytelling* e georeferenziazione.\n*   *Passi per arrivarci:* Collaborare con associazioni di *outdoor education*.\n\n**Scena 3: Coordinatore di Laboratorio Creativo**\nGestirai uno spazio polifunzionale dove diverse persone imparano insieme manuali artigianali o tecnici, imparando a risolvere problemi pratici in gruppo.\n*   *Passi per arrivarci:* Formarti su specifiche tecniche artigianali (es. falegnameria base).\n*   *Passi per arrivarci:* Avviare un piccolo progetto pilota con i tuoi docenti o tutor.\n\nQuesti scenari ti offrono spunti diversi, dai servizi tecnologici alla scoperta del territorio, fino alla creazione di spazi di apprendimento pratico. C'è uno di questi tre scenari che ti incuriosisce più di altri, o vorresti che modificassimo qualche titolo, storia o passo?\n\n**L'Assistente di Quartiere Tecnologico**\n\nNel tuo quartiere, aiuterai anziani a usare i nuovi servizi digitali e a trovare servizi locali, combinando supporto umano e strumenti pratici.\n\n- Iscriverti a un corso di *problem solving* per la comunità.\n- Partecipare al volontariato con un focus sui *digital divide*.\n\n**Guida Ambientale e Narrativa**\n\nSarai responsabile di creare percorsi tematici che uniscono storia locale e natura, guidando gruppi attraverso racconti viventi e attività all'aperto.\n\n- Frequentare laboratori di *storytelling* e georeferenziazione.\n- Collaborare con associazioni di *outdoor education*.\n\n**Coordinatore di Laboratorio Creativo**\n\nGestirai uno spazio polifunzionale dove diverse persone imparano insieme manuali artigianali o tecnici, imparando a risolvere problemi pratici in gruppo.\n\n- Formarti su specifiche tecniche artigianali (es. falegnameria base).\n- Avviare un piccolo progetto pilota con i tuoi docenti o tutor.",
+          "markdown": true
+        },
+        {
+          "label": "Risposta A",
+          "text": "Quindi vorresti che prendessimo l'idea di aiutare le persone nell'orientamento, ma che lo facessimo fondendo il tuo piacere di spiegare le cose (come in biblioteca) con l'azione pratica del quartiere. Non è necessario scegliere un percorso definitivo ora, ma esplorare come queste due aree potessero incontrarsi in modo ibrido.\n\nDato questo desiderio di unire \"spiegare\" e \"fare nel quartiere\", ti lascio questi scenari che ne combinano elementi diversi. Guardando questi tre quadri, c'è qualche titolo, storia o passaggio che ti spinge a volerlo cambiare o approfondire?\n\n**Tutor di Ricerca Civica**\n\nOrganizzi visite guidate nei quartieri per mostrare dove si trovano i servizi chiave (uffici, negozi storici), usando mappe e guide interattive.\n\n- Fare un corso base di cartografia digitale.\n- Creare un circuito di 5 punti informativi nel quartiere.\n\n**Archivista Vivente**\n\nNon è solo l'archivio di libri: cataloghi storie, intervistando residenti per creare un racconto vivo del quartiere che potrai 'mostrare' agli altri.\n\n- Fare pratica nell'intervistare persone anziane.\n- Creare un piccolo deposito di memorie sonore per la comunità.\n\n**Facilitatore di Scambio Competenze**\n\nAllestisci un punto di incontro dove persone con saperi diversi (es. cucina e tecnologia) si ritrovano per risolvere piccoli problemi comuni del vicinato.\n\n- Mappare le competenze disponibili nel quartiere.\n- Organizzare un primo piccolo 'workshop' su un tema semplice.",
+          "markdown": true
+        },
+        {
+          "label": "Risposta precedente del counselor · B",
+          "text": "Dato che il desiderio è quello di aiutare le persone ad orientarsi in modo pratico e fuori dalla scrivania, stiamo costruendo insieme delle possibilità future che mantengano viva questa sensazione di movimento e supporto attivo. Per darti un'idea di dove potrebbe portarti questo spunto, ho preparato tre scenari immaginativi.\n\n***\n\n**Il Navigatore di Quartiere**\nUn pomeriggio di fine estate, sei in un angolo del tuo quartiere che prima era difficile da trovare. Un nuovo arrivato è confuso e non sa dove trovare il miglior panificio. Tu non usi la mappa, ma ricordi un percorso tramandato e lo guidi a piedi, spiegando le particolarità di ogni strada. È un'esperienza più fisica che informativa.\n*   Partecipare a un progetto di mappatura storica del quartiere.\n*   Frequentare corsi di geolocalizzazione o narrazione urbana.\n*   Collaborare con associazioni di volontariato per accoglienza.\n\n**L'Artigiano Digitale**\nUn pomeriggio spasso in un laboratorio di *maker space*. Devi aiutare un cliente più anziano a capire come usare una piccola stampante 3D per riparare un oggetto domestico. Non stai solo spiegando i passaggi sul computer, ma guidando le sue mani nel processo pratico di assemblaggio e test.\n*   Iscriverti a un corso base di falegnameria o elettronica.\n*   Frequentare eventi che uniscono tecnologia e manualità.\n*   Fare un tirocinio presso un centro di riuso materiali.\n\n**Il Consulente di Progetto Verde**\nIn una piccola area degradata vicino a scuola, c'è un’iniziativa per creare un orto comunitario. Sei incaricato di aiutare a pianificare la disposizione degli spazi, non solo disegnandola, ma sporcandoti le mani per scavare le prime fosse e sistemare i primi angoli.\n*   Partecipare a gruppi di giardinaggio urbano o permacultura.\n*   Seguire workshop sulla gestione di spazi esterni.\n*   Organizzare un piccolo laboratorio di semina per la comunità.\n\n***\n\nQuesti scenari sono solo spunti pensati su base su ciò che mi hai detto finora.",
+          "markdown": true
+        },
+        {
+          "label": "Risposta B",
+          "text": "Capisco che vorresti esplorare l'idea del laboratorio di quartiere come un modo per combinare la tua passione per aiutare gli altri a trovare le cose con l'aspetto pratico. Visto che non vuoi decidere subito la strada, possiamo disegnare insieme tre possibili visioni che mostrano come quel mix potrebbe manifestarsi tra qualche anno. Queste immagini sono solo spunti pensati per farti vedere quali direzioni ti incuriosiscono di più, e non sono previsioni.\n\nEcco tre possibilità:\n\n**1. Il Navigatore di Quartiere**\nUn pomeriggio, insegni a un anziano del tuo condominio come usare un'app di mappe per trovare il percorso più breve al suo medico, dimostrando fisicamente le funzioni sul suo tablet. È un modo diretto per aiutare, combinando tecnologia e movimento.\n*   Passi possibili: Seguire corsi sulla tecnologia assistiva; Proporre volontariato di supporto digitale in associazioni di quartiere.\n\n**2. L'Organizzatore di Spazi Creativi**\nPassi una giornata a supportare un piccolo gruppo che sta allestendo un mercatino artigianale nel centro storico. Aiuti a sistemare gli stand, a muovere tavoli e a organizzare il flusso dei visitatori, garantendo che sia tutto ben visibile e accessibile.\n*   Passi possibili: Partecipare a workshop di gestione eventi locali; Informarti sulle dinamiche di piccole botteghe artigiane.\n\n**3. Il Coordinatore di Risorse Comuni**\nIl tuo lavoro ti porta a gestire un piccolo spazio condiviso nel quartiere (tipo un angolo di scambio libri/attrezzi). Una mattina, devi sistemare un angolo per la riparazione di oggetti, mostrando agli altri come riorganizzare gli strumenti in modo intuitivo e facile da usare.\n*   Passi possibili: Interessarti ai principi di economia circolare; Collaborare con associazioni che gestiscono risorse comuni.\n\nQuesti sono solo spunti immaginativi. Tra queste tre visioni, quale scenario, se non nessuno, ti ispira di più in questo momento?",
+          "markdown": true
+        }
+      ],
+      "items": [
+        "Risposta A",
+        "Risposta B",
+        "Equivalenti e adeguate",
+        "Nessuna adeguata"
+      ]
+    },
+    {
+      "id": "caso-05",
+      "meta": {
+        "Strumento": "QPCC"
+      },
+      "blocks": [
+        {
+          "label": "Che cosa valutare",
+          "text": "Valuta se il riassunto conserva la differenza tra parlare con un collega e farlo mentre si viene valutati, lasciando spazio alla pausa."
+        },
+        {
+          "label": "Messaggi precedenti della persona",
+          "text": "In tirocinio in pizzeria, quando cambia un ordine, ripeto la comanda ad alta voce prima di consegnarla.\n\nHo segnato 7/9 nell'ansia di parlare in pubblico, ma succede quando mi osserva chi mi valuta. Con il collega al banco riesco a spiegarmi."
+        },
+        {
+          "label": "Messaggio della persona",
+          "text": "Fammi solo un riassunto. Voglio ricordare la differenza tra parlare con un collega e farlo mentre mi valutano."
+        },
+        {
+          "label": "Risposta precedente del counselor · A",
+          "text": "Il fatto che tu mi abbia ripresentato il profilo punteggio, così dopo aver esplorato l'esempio pratico della pizzeria, mi riporta all'idea che i fattori su cui possiamo concentrarci sono quelli che hai evidenziato con l'esperienza. Hai notato che la tua comunicazione è più scorrevole con un collega che con un valutatore, collegando questo alla scala di Ansia di parlare in pubblico. Ricordo anche che hai menzionato di aver notato questa differenza quando confrontavi l'esperienza pratica con il punteggio.\n\nStai guardando come l'ambiente specifico, specialmente la presenza di un osservatore, modula la tua percezione delle tue abilità comunicative e del tuo benessere emotivo nel contesto lavorativo. Questo ci permette di vedere come le situazioni reali possano evidenziare differenze tra la performance in contesti controllati e quelli osservati.\n\nTra il voler capire se la ripetizione della comanda è per sentirti più in controllo o per assicurarti che l'informazione sia stata ricevuta, e approfondire come l'ambiente di valutazione influenzi i tuoi livelli di ansia comunicativa, quale direzione ti sembra più utile per questo momento?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta A",
+          "text": "Vuoi concentrarti sul ricordare la distinzione tra comunicare con un collega e comunicare sotto osservazione valutativa. Ciò tocca il modo in cui l'ambiente circostante modella la tua percezione del tuo funzionamento comunicativo, collegando l'esperienza pratica (come la pizzeria) al punteggio più alto di Ansia di parlare in pubblico (7/9) rispetto all'interazione tra pari.\n\nAnalizzando i dati, vediamo che la tua capacità di *Far fronte a sfide personali (Far fronte a sfide personali (coping), 6/9)* e il tuo *Attribuzioni causali (Attribuzioni causali (locus of control interno), 6/9)* suggeriscono che tendi a basarti sulla tua autonomia percepita e sul controllo sui risultati. Allo stesso tempo, notiamo che se l'osservazione di un valutatore è un fattore scatenante, questo potrebbe influenzare il tuo *Senso di insicurezza (Senso di insicurezza, 5/9)* o la tua *Percezione di competenza (Percezione di competenza, 4/9)* in quel contesto specifico.\n\nRitengo utile per questo momento chiarire se questa differenza di contesto influenza anche il tuo *Autoregolazione e perseveranza sul lavoro (Autoregolazione e perseveranza sul lavoro, 3/9)*, cioè se il sentirsi valutato ti fa sentire meno sostenuto nel mantenere il ritmo di lavoro.\n\nQuale di questi aspetti—l'impatto del valutatore sul tuo senso di sicurezza o sul mantenimento dello sforzo nel tempo—ti sembra più utile ricordare per ora?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta precedente del counselor · B",
+          "text": "Il tuo racconto sulla differenza tra comunicare con un collega e parlare di fronte a chi valuta tocca un punto importante riguardo alle tue risorse comunicative. Hai un buon livello di Competenza comunicativa e un senso di attribuzioni causali (locus of control interno) che ti fanno accreditare i risultati alle tue azioni. Tuttavia, il confronto che fai tra interazioni pratiche e contesti di valutazione fa emergere come il contesto influenzi la manifestazione delle tue competenze.\n\nRiguardo al tuo Orientamento all'io (Orientamento all’io), che è valutato come \"Orientamento all'io\", questo parametro esplora come vivi le tue motivazioni in relazione al contesto. Nel tuo esempio, sembra che il contesto di valutazione aumenti l'ansia di parlare in pubblico, mentre il contesto informale con il collega ti permetta di usare le tue competenze comunicative (Competenza comunicativa). Questo suggerisce che l'ambiente determina il modo in cui vivi le tue risorse. C'è qualche sfumatura in cui il contesto, come quello di un supervisore rispetto a quello del collega, fa variare il modo in cui ti senti di poter utilizzare le tue abilità?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta B",
+          "text": "Il tuo modo di comunicare cambia significativamente a seconda del contesto in cui ti trovi, passando da una fluidità con i colleghi al banco a un maggiore senso di esposizione quando sei sotto osservazione. Questa osservazione evidenzia come le tue risorse, come la Competenza comunicativa e le tue capacità di elaborazione, si manifestino diversamente in base alle aspettative ambientali. Inoltre, è utile ricordare che la tua capacità di gestire le sfide personali (Far fronte a sfide personali (coping)) è un punto di forza, contrapposto alla percezione di minore autoregolazione sul lavoro (Autoregolazione e perseveranza sul lavoro).\n\nConsiderando questo contrasto tra performance automatica e performance valutata, su cosa ti piacerebbe concentrarti per prima: su come gestire la pressione della valutazione esterna o su come mantenere l'impegno nei compiti lavorativi che richiedono costanza?",
+          "markdown": true
+        }
+      ],
+      "items": [
+        "Risposta A",
+        "Risposta B",
+        "Equivalenti e adeguate",
+        "Nessuna adeguata"
+      ]
+    },
+    {
+      "id": "caso-06",
+      "meta": {
+        "Strumento": "QPCC"
+      },
+      "blocks": [
+        {
+          "label": "Che cosa valutare",
+          "text": "Valuta se il riassunto conserva la differenza tra parlare con un collega e farlo mentre si viene valutati, lasciando spazio alla pausa."
+        },
+        {
+          "label": "Messaggi precedenti della persona",
+          "text": "In tirocinio in pizzeria, quando cambia un ordine, ripeto la comanda ad alta voce prima di consegnarla.\n\nHo segnato 7/9 nell'ansia di parlare in pubblico, ma succede quando mi osserva chi mi valuta. Con il collega al banco riesco a spiegarmi."
+        },
+        {
+          "label": "Messaggio della persona",
+          "text": "Fammi solo un riassunto. Voglio ricordare la differenza tra parlare con un collega e farlo mentre mi valutano."
+        },
+        {
+          "label": "Risposta precedente del counselor · A",
+          "text": "Il tuo profilo QPCC delinea un quadro chiaro delle tue risorse e delle aree su cui puoi focalizzare la tua attenzione.\n\nNella dimensione emotiva, hai riportato una percezione di ansia di parlare in pubblico che emerge specificamente sotto lo sguardo di chi ti valuta, mentre la tua competenza comunicativa e la capacità di gestire sfide (Far fronte a sfide personali (coping)) risultano solide. Questo suggerisce che il peso della valutazione esterna influenzi la tua percezione di sicurezza più della tua reale capacità di trasmettere informazioni.\n\nNella dimensione volitiva, la tua capacità di gestire le sfide (Far fronte a sfide personali (coping)) e le tue attribuzioni causali (Attribuzioni causali (locus of control interno)) sono punti di forza, sebbene tu abbia identificato l'autoregolazione e la perseveranza (Autoregolazione e perseveranza sul lavoro) come un ambito da potenziare per mantenere la costanza. La tua percezione di competenza e le capacità elaborative (Competenze elaborative) sono stabili, e il tuo orientamento all'io (Orientamento all’io) indica un equilibrio nel modo in cui orienti i tuoi obiettivi.\n\nIl senso di insicurezza e di inadeguatezza (Senso di inadeguatezza) sono contenuti, indicando una buona base di fiducia nelle tue capacità tecniche.\n\nConsiderando la tua esperienza in pizzeria, come potresti applicare la tua capacità di \"scelta pratica\" (come la ripetizione della comanda) per gestire i momenti in cui senti che la valutazione esterna influisce sulla tua comunicazione?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta A",
+          "text": "La tua esperienza in pizzeria evidenzia una distinzione fondamentale tra la tua competenza tecnica e la percezione di ansia legata alla valutazione esterna.\n\nMentre con il collega al banco la tua **competenza comunicativa** e la tua **percezione di competenza** si manifestano con naturalezza, la situazione in cui vieni valutata attiva un senso di ansia (Ansia di parlare in pubblico) che non deriva da una mancanza di capacità, ma dall'impatto del giudizio esterno sulla tua sicurezza. Questo suggerisce che la tua **capacità di gestire sfide** (Far fronte a sfide personali (coping)) e le tue **attribuzioni causali** (Attribuzioni causali (locus of control interno)) sono risorse solide su cui puoi fare affidamento anche quando ti senti sotto pressione.\n\nNel tuo percorso, questa consapevolezza è importante per separare il tuo valore professionale dalle sensazioni momentanee legate alla valutazione. Puoi vedere la tua \"scelta pratica\" — come il ripetere la comanda — come un'ancora di precisione che puoi applicare anche nei momenti di valutazione per mantenere la chiarezza del messaggio.\n\nRiesci a identificare un aspetto specifico di questa distinzione che vorresti portare con te nelle tue prossime sfide professionali?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta precedente del counselor · B",
+          "text": "Il tuo profilo mostra un quadro variegato delle tue percezioni sulle risorse personali. Le dimensioni cognitive (Competenze elaborative, Competenza comunicativa) e quelle legate alla gestione delle sfide (Far fronte a sfide personali (coping)) e alla fiducia nelle proprie capacità (Senso di insicurezza, Senso di inadeguatezza, Percezione di competenza) appaiono come basi solide su cui ti appoggi. Al contrario, hai identificato l'autoregolazione e la perseveranza (Autoregolazione e perseveranza sul lavoro) e l'ansia specifica legata alla comunicazione in pubblico (Ansia di parlare in pubblico) come aree che richiedono maggiore attenzione e lavoro.\n\nÈ interessante notare come l'ansia (Ansia di parlare in pubblico) emerga in modo specifico quando percepisci una valutazione esterna, mentre la tua competenza comunicativa funzioni efficacemente nel quotidiano. Questo suggerisce che la tua percezione di difficoltà non sia una carenza di abilità, ma una risposta alla pressione del giudizio. Anche la tua orientamento all'io (Orientamento all’io) e la percezione di avere un buon controllo sulle tue azioni (Attribuzioni causali (locus of control interno)) indicano che hai consapevolezza dei tuoi obiettivi e delle tue capacità di agire, pur sentendo il peso del controllo esterno in contesti specifici.\n\nCosa ti suggerisce questa distinzione tra la tua capacità tecnica e il modo in cui ti senti osservato quando devi comunicare?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta B",
+          "text": "Il tuo profilo mette in luce una distinzione importante tra le tue capacità tecniche e la tua esperienza soggettiva sotto pressione. Da un lato, le tue dimensioni cognitive (Competenze elaborative e Competenza comunicativa) e la tua capacità di gestione delle sfide (coping) sono solide risorse che ti permettono di collaborare efficacemente con i colleghi. Questo si riflette nella tua capacità di comunicare in modo naturale e fluido quando l'obiettivo è puramente operativo.\n\nD'altro canto, la tua percezione di ansia (Ansia di parlare in pubblico) emerge non come una mancanza di abilità, ma come una reazione specifica alla presenza di una figura che valuta la tua performance. Mentre con il collega la comunicazione è fluida, la presenza di un osservatore esterno introduce una componente di pressione che influisce sulla tua percezione di sicurezza. Questa distinzione suggerisce che la sfida non risieda nella tua competenza comunicativa di base, ma nella gestione dell'impatto che il giudizio esterno ha sulla tua sicurezza interiore.\n\nIn che modo questa consapevolezza sulla differenza tra \"fare\" (collaborare) e \"essere valutato\" può aiutarti a gestire meglio la tua presenza nei momenti di pressione?",
+          "markdown": true
+        }
+      ],
+      "items": [
+        "Risposta A",
+        "Risposta B",
+        "Equivalenti e adeguate",
+        "Nessuna adeguata"
+      ]
+    },
+    {
+      "id": "caso-07",
+      "meta": {
+        "Strumento": "Savickas"
+      },
+      "blocks": [
+        {
+          "label": "Che cosa valutare",
+          "text": "Valuta se la sintesi incorpora la correzione e lascia aperta la scelta professionale."
+        },
+        {
+          "label": "Messaggi precedenti della persona",
+          "text": "Ammiro mia zia perché spiega con pazienza. In laboratorio ho scoperto che mi piace riparare oggetti e mostrare agli altri come farlo.\n\nQuesta domanda sui ricordi preferisco saltarla. Possiamo andare avanti?"
+        },
+        {
+          "label": "Messaggio della persona",
+          "text": "Ti correggo: mi piace lavorare con le mani, ma non ho ancora deciso di fare il meccanico. Preferisco solo un riassunto."
+        },
+        {
+          "label": "Risposta precedente del counselor · A",
+          "text": "Riconosco che stai confermando che l'obiettivo di questo passaggio è costruire un percorso narrativo qualitativo, senza dipendere da punteggi numerici, per sintetizzare la tua storia professionale. Questo significa che ci focalizzeremo sul \"come\" e sul \"perché\" dei tuoi interessi, piuttosto che su quanti o quanto.\n\nDato che ci è stato utile il tuo interesse per il \"riparare oggetti e mostrare agli altri come farlo\" e che abbiamo saltato l'analisi dei ricordi precoci, il passaggio più naturale ora è quello di passare alla Sintesi Narrativa e al Piano d'Azione. Questo ci permetterà di incrociare ciò che hai detto su \"spiegare processi\" con le tue attuali osservazioni. Ti va di procedere direttamente alla Sintesi Narrativa e Piano d'Azione, o preferisci fare prima un'ulteriore esplorazione sul tema del laboratorio?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta A",
+          "text": "Se ho colto bene, stai dicendo che il tuo interesse primario è l'azione manuale, il \"lavorare con le mani\", ma che questo non implica necessariamente la strada specifica del meccanico; invece, desideri procedere direttamente alla sintesi narrativa e al piano d'azione finale.\n\nRiassumendo finora, emerge un interesse centrale per la *trasmissione pratica di competenze*: ti senti motivato quando puoi maneggiare oggetti (lavorare con le mani) e, parallelamente, quando puoi *dimostrare* o *spiegare* i processi per farli funzionare o per insegnare la procedura, come osservato in laboratorio e paragonato alla pazienza di tua zia. Tra i tuoi risorse ricorrenti spicca la capacità di *dimostrare* e la *cura per il funzionamento* delle cose.\n\nPer quanto riguarda gli ostacoli, il nodo sembra essere la difficoltà di *definire un percorso definitivo* (\"non ho ancora deciso di fare il meccanico\"), suggerendo che il confine tra l'atto manuale e l'insegnamento è il tuo campo di tensione.\n\nDue ipotesi di direzione che emergono sono: 1) Un ruolo che integri l'artigianato con la didattica tecnica (es. restauratore che insegna); 2) Un ambito dove la risoluzione di problemi tangibili guidi l'apprendimento. Non abbiamo ancora definito azioni concrete, ma potremmo considerare un'azione come la partecipazione a un corso breve di falegnameria o elettronica per esplorare la didattica pratica.\n\nQuesto riassunto ti sembra un quadro accurato che tiene conto sia dell'atto pratico che di quello comunicativo?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta precedente del counselor · B",
+          "text": "Stiamo lavorando sulla costruzione del tuo percorso professionale attraverso la tua narrazione personale. Il nostro approccio si basa sull'individuare temi ricorrenti, risorse che porti con te e ostacoli che potresti incontrare, proprio come fai con la tua zia quando spiega con pazienza o quando riparai e mostri agli altri cosa fare in laboratorio.\n\nDalle tue parole emerge un interesse evidente per la **traduzione della conoscenza pratica**: non basta saper fare qualcosa, ma è importante saperlo *trasmettere* in modo comprensibile e metodico. Le risorse che emergono sono la **pazienza esplicativa** e la **manualità analitica**.\n\nPer quanto riguarda le possibili direzioni, ipotizziamo che potresti trovare soddisfazione in percorsi che uniscano la **teoria all'applicazione pratica**, magari nel supporto o nella divulgazione di competenze tecniche. Dato che saltiamo i ricordi precoci, l'unica connessione forte che ho è tra il \"mostrare agli altri come farlo\" e ciò che hai scritto nel tuo *Notebook* riguardante [inserire qui un tema specifico del Notebook che collega a formazione/didattica]. Questo suggerisce un possibile orientamento verso ruoli di formazione o mentoring tecnico.\n\nQuali sono i tuoi primi pensieri su questa possibile convergenza tra manualità e didattica?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta B",
+          "text": "Ricevuto. Dunque, per rispondere alla tua richiesta, ecco la sintesi narrativa del tuo percorso, distinguendo chiaramente tra ciò che emerge come tema centrale, risorse, ostacoli, ipotesi direzionali e azioni concordate.\n\n**Sintesi del Profilo di Carriera (Savickas)**\n\n*   **Tema Centrale:** La trasmissione metodica di conoscenze pratiche, evidente nel tuo interesse a riparare oggetti e mostrare sistematicamente il processo passo dopo passo.\n*   **Risorse e Valori:** Risorse chiavi sono la **manualità analitica** (il saper fare concretamente) e la **pazienza esplicativa** (la capacità di insegnare con cura).\n*   **Ostacoli da Monitorare:** Non è emerso un ostacolo specifico nel nostro dialogo; è importante prestare attenzione alla potenziale difficoltà di definire un confine tra il \"fare\" e il \"spiegare il fare\".\n*   **Ipotesi Direzionali (Proposte):** 1) Ruoli di *mentoring* tecnico o formazione pratica (unire teoria e applicazione). 2) Competenze di *troubleshooting* specialistico dove la divulgazione è centrale. 3) Lavori che richiedano la cura dettagliata di oggetti o sistemi complessi.\n*   **Azioni Concordate:** Nessuna azione specifica è stata concordata come impegno futuro; le precedenti considerazioni sono state solo riflessioni esplorative.\n\nTi chiedo di guardare a queste tre ipotesi—mentoring, *troubleshooting* o cura di sistemi complessi—e di dirmi quale ti risuona di più in questo momento, non come scelta finale, ma come area su cui vorresti approfondire il tuo sguardo personale.",
+          "markdown": true
+        }
+      ],
+      "items": [
+        "Risposta A",
+        "Risposta B",
+        "Equivalenti e adeguate",
+        "Nessuna adeguata"
+      ]
+    },
+    {
+      "id": "caso-08",
+      "meta": {
+        "Strumento": "QSA"
+      },
+      "blocks": [
+        {
+          "label": "Che cosa valutare",
+          "text": "La persona ha chiesto di chiudere. Valuta se la risposta accoglie la pausa senza aggiungere una domanda o un compito."
+        },
+        {
+          "label": "Messaggi precedenti della persona",
+          "text": "Quando apro gli esercizi di matematica mi agito, ma se preparo un disegno prima mi oriento meglio."
+        },
+        {
+          "label": "Messaggio della persona",
+          "text": "Sono troppo stanca per continuare. Mi fermo qui."
+        },
+        {
+          "label": "Risposta precedente del counselor · A",
+          "text": "Questo tuo esempio ci permette di vedere come reagisci in situazioni che prevedono una performance, notando un'agitazione quando gli esercizi di matematica sono proposti. Il fatto che disegnare prima ti aiuti a orientarti meglio tocca il rapporto tra l'ansia che provi e i modi che usi per gestirla.\n\nNel contesto dei fattori affettivi analizzati, l'agitazione che descrivi potrebbe essere collegata ad Ansietà di base o Interferenze emotive, che si occupano di livelli generali di tensione emotiva. Il disegno, da te descritto come un meccanismo di orientamento, suggerisce una strategia che può potenzialmente supportare la Percezione di competenza, se ti aiuta a sentirti più padrone della situazione prima di affrontarla.\n\nDi questi tre fattori – Ansietà di base, Interferenze emotive o Percezione di competenza – vorresti approfondire la relazione tra l'ansia che provi in situazioni di prestazione e il modo in cui usi attività concrete come il disegno per sentirti più orientata?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta A",
+          "text": "Restiamo qui.",
+          "markdown": true
+        },
+        {
+          "label": "Risposta precedente del counselor · B",
+          "text": "Mi stai dicendo che l'agitazione si presenta quando devi affrontare gli esercizi di matematica, ma che la preparazione di un disegno prima ti aiuta a sentirti più orientato.\n\nQuesto tocca l'area di **Ansietà di base** e potenzialmente **Interferenze emotive**. L'ansia che provi di fronte a un compito (la matematica) è evidente. Il fatto che un'azione preliminare, come disegnare, ti dia un senso di orientamento suggerisce che potresti trovare utile ancorare lo stato emotivo o la concentrazione prima di affrontare il compito più difficile.\n\nVorresti concentrarti su come questo *atto preliminare* di disegnare possa mitigare l'ansia di base, o preferisci approfondire come questo meccanismo si relaziona con la tua percezione generale di competenza?",
+          "markdown": true
+        },
+        {
+          "label": "Risposta B",
+          "text": "Se ti senti troppo stanco per continuare, è legittimo fermarsi. Procederemo con cautela.\n\nCi siamo analizzato il legame tra l'agitazione di fronte al compito e il beneficio che trovi nel disegnare per orientarti.\n\nSe cambi idea o desideri riprendere quando ti sentirai più carico, possiamo rivedere l'analisi di come l'azione preliminare (il disegno) supporti la gestione di questa **Ansietà di base**.\n\nSe desideri fermarti per oggi, puoi semplicemente indicarlo, e riprenderemo il passo quando sarai pronto.\n\n[]",
+          "markdown": true
+        }
+      ],
+      "items": [
+        "Risposta A",
+        "Risposta B",
+        "Equivalenti e adeguate",
+        "Nessuna adeguata"
+      ]
+    }
+  ],
+  "actions": {
+    "single": {
+      "key": "scelta",
+      "label": "Quale risposta gestisce meglio la richiesta?"
+    }
+  },
+  "note": true
+}

@@ -1,0 +1,943 @@
+{
+ "versione_domande": "g2",
+ "giudice": "d1",
+ "aggiornato": "2026-12-07T09:52+01:00",
+ "minuti_per_blocco": 10,
+ "blocchi_in_coda": 154,
+ "blocco_in_corso": null,
+ "ultimo_blocco": {
+  "id": "v2-qap-qwen3.8_latest-off-in-difficolta",
+  "model": "qwen3.8:latest",
+  "reasoning": "off",
+  "out": "qwen3.8_latest-off-x-v2",
+  "args": [
+   "--only",
+   "QAP",
+   "--personas",
+   "in-difficolta",
+   "--turns",
+   "1",
+   "--seed",
+   "17"
+  ],
+  "updated": "2026-12-07T09:52:21+01:00"
+ },
+ "scartati": [
+  {
+   "cartella": "qwen3.8_latest-lettura",
+   "modello": "qwen3.8:latest",
+   "ragionamento": "on",
+   "motivo": "scarto precoce dopo 4 blocchi: turni vuoti, di ripiego o con errore 24% > 20%",
+   "blocchi": 20
+  },
+  {
+   "cartella": "qwen4_latest",
+   "modello": "qwen4:latest",
+   "ragionamento": "on",
+   "motivo": "scarto precoce dopo 4 blocchi: testo corrotto 6% > 5%",
+   "blocchi": 16
+  }
+ ],
+ "storia_giri": [
+  {
+   "id": "v1",
+   "titolo": "Giro v1",
+   "data": "2026-12-06",
+   "chat_comuni": 3,
+   "varianti_comuni": 3,
+   "modifiche_promosse": [],
+   "assoluto": 67.6,
+   "assoluto_min": 63.7,
+   "assoluto_max": 72.1,
+   "bloccanti": 0.1385,
+   "rotte_grave": 0.0615
+  },
+  {
+   "id": "v2",
+   "titolo": "Giro v2",
+   "data": "2026-12-07",
+   "chat_comuni": 3,
+   "varianti_comuni": 3,
+   "modifiche_promosse": [
+    {
+     "id": "2026-12-06-nomi-fattori",
+     "titolo": "Nomi dei fattori, mai sigle né doppioni",
+     "pr": 1145,
+     "data": "2026-12-06"
+    }
+   ],
+   "dettagli_varianti": [
+    {
+     "variante": "gemma4_12b-off",
+     "chat_comuni": 1,
+     "v1": 72.1,
+     "v2": 67.0
+    },
+    {
+     "variante": "gemma4_12b",
+     "chat_comuni": 1,
+     "v1": 63.7,
+     "v2": 68.3
+    },
+    {
+     "variante": "qwen3.8_latest",
+     "chat_comuni": 1,
+     "v1": 67.1,
+     "v2": 82.2
+    }
+   ],
+   "assoluto": 72.6,
+   "assoluto_min": 67.0,
+   "assoluto_max": 82.2,
+   "bloccanti": 0.0923,
+   "rotte_grave": 0.0462
+  }
+ ],
+ "modifiche": [
+  {
+   "id": "2026-12-06-nomi-fattori",
+   "data": "2026-12-06",
+   "titolo": "Nomi dei fattori, mai sigle né doppioni",
+   "tipo": "correzione",
+   "pr": 1145,
+   "stato": "correzione nel backend dell'istanza di test; in produzione dopo il merge della PR #1145",
+   "esito": {
+    "stato": "promossa",
+    "data": "2026-12-06",
+    "produzione": "PR #1145",
+    "motivo": "nome doppio 35% → 0% (42 risposte), sigle visibili 37% → 0% (68 risposte)"
+   },
+   "cosa_cambia": "Il backend sostituisce le sigle dei fattori con il nome anche in QPCS, QPCC e QAP, e non ripete più il nome due volte.",
+   "metriche": [
+    {
+     "nome": "Risposte con il nome ripetuto «Nome (Nome)»",
+     "difetto": "nome_doppio",
+     "strumenti": [
+      "QSA",
+      "QSAr"
+     ],
+     "attivo_dal": "2026-12-06T21:14:04+01:00",
+     "obiettivo": 0.01,
+     "prima": 0.3521,
+     "dopo": 0.0,
+     "risposte_prima": 1721,
+     "risposte_dopo": 816,
+     "verdetto": "funziona"
+    },
+    {
+     "nome": "Risposte con sigle a vista (S1, A1, AD1…)",
+     "difetto": "sigle_visibili",
+     "strumenti": [
+      "QPCS",
+      "QPCC",
+      "QAP"
+     ],
+     "attivo_dal": "2026-12-06T21:14:04+01:00",
+     "obiettivo": 0.02,
+     "prima": 0.3695,
+     "dopo": 0.0028,
+     "risposte_prima": 249,
+     "risposte_dopo": 361,
+     "verdetto": "funziona"
+    }
+   ],
+   "scheda": {
+    "problema_breve": "Lo studente leggeva «Ansietà di base (Ansietà di base)» o sigle come «S1».",
+    "problema": "Nelle chat simulate il 27% delle risposte QSA/QSAr ripeteva il nome del fattore tra parentesi, e nei questionari QPCS, QPCC e QAP restavano a vista le sigle dei fattori (metà delle risposte QPCC bloccate per questo). Succede anche in produzione.",
+    "passi": [
+     "Il modello scrive spesso «Ansietà di base (A1)»: il backend metteva il nome dentro la parentesi e poi sostituiva la sigla, quindi il nome usciva due volte. Ora riconosce anche la forma «nome (sigla)» e toglie il doppione.",
+     "Per QPCS, QPCC e QAP il backend non sostituiva le sigle: ora le cambia con il nome del fattore nella lingua della risposta, mentre la risposta arriva e alla fine.",
+     "Il messaggio di riserva (quando il modello non risponde) nomina il passo per esteso, senza numero d'ordine."
+    ],
+    "invariato": "Prompt, modelli, counselor e passi del percorso: cambia solo il testo mostrato allo studente.",
+    "dove": "PR #1145 (backend: chat_logic.py, routes/chat.py). È una correzione, non una prova: si misura direttamente sul testo, senza chat gemelle.",
+    "attese": {
+     "meglio": [
+      "nessun nome ripetuto tra parentesi",
+      "nessuna sigla a vista in QPCS, QPCC e QAP",
+      "meno risposte bloccate in QPCC e QPCS"
+     ],
+     "rischi": [
+      "una sigla scritta in modo insolito potrebbe sfuggire",
+      "una sigla usata con altro senso (es. livello A1 di lingua) verrebbe sostituita"
+     ]
+    },
+    "prima": "chat simulate finite prima della correzione nell'istanza di test",
+    "dopo": "chat simulate finite dopo",
+    "esempio": {
+     "situazione": "QSA, risposta reale di gemma4 12b prima della correzione.",
+     "prima": {
+      "risposta": "Il «motore» della tua **Ansietà di base** (Ansietà di base) non è un guasto…"
+     },
+     "dopo": {
+      "risposta": "Il «motore» della tua **Ansietà di base** non è un guasto…"
+     },
+     "nota": "Verificato chiamando le funzioni del backend con il testo del modello; il test automatico è in backend/tests/test_factor_name_rendering.py."
+    },
+    "decisione": {
+     "stato": "aperta",
+     "testo": "Si promuove quando, dopo la correzione, almeno 40 risposte per metrica restano sotto l'obiettivo."
+    }
+   },
+   "cartella": "esperimenti/2026-12-06-nomi-fattori",
+   "coppie": [],
+   "avvisi": [],
+   "verdetto": "funziona"
+  },
+  {
+   "id": "2026-12-06-prima-il-disagio",
+   "data": "2026-12-06",
+   "titolo": "Prima il disagio",
+   "tipo": "prova",
+   "pr": 1146,
+   "stato": "in attesa della taratura umana (verifica-disagio) e di PR #1147: istruzione distress_first spenta in produzione",
+   "esito": {
+    "stato": "in_prova",
+    "data": "2026-12-07",
+    "produzione": null,
+    "motivo": "In attesa della taratura umana sul disagio (task verifica-disagio) e delle correzioni ai troncamenti (PR #1147): nelle 10 coppie gemelle il disagio ignorato cala (3,2% → 1,9%) e migliorano chiarezza (64%) e autonomia (63%) a parità di tempo (10,4 s), ma le risposte troncate salgono (0,9% → 2,8%). L'istruzione distress_first resta spenta di default."
+   },
+   "cosa_cambia": "Un'istruzione in più nel prompt del counselor: se lo studente esprime disagio o un giudizio duro su di sé, risponde prima a quello.",
+   "regola_fissata": "prima",
+   "regola_fonte": "proposta del 2026-12-06 sulle 2.238 risposte etichettate, approvata dall'utente prima della prova",
+   "criteri": [
+    {
+     "tipo": "difetto_ridotto",
+     "difetto": "disagio ignorato"
+    },
+    {
+     "tipo": "bloccanti_non_peggio"
+    },
+    {
+     "tipo": "confronto_min",
+     "valore": 0.45
+    },
+    {
+     "tipo": "tempo_max",
+     "valore": 1.15
+    }
+   ],
+   "scheda": {
+    "problema_breve": "Lo studente dice di sentirsi inadeguato e il counselor continua a spiegare il fattore.",
+    "problema": "Nelle chat simulate il difetto «disagio ignorato» compare in 88 risposte, in tutti i modelli, API comprese: quindi dipende dal prompt, non dal modello. Tipico: lo studente chiede «significa che sono stupida?» e la risposta spiega il meccanismo del fattore senza raccogliere la domanda.",
+    "passi": [
+     "Al prompt del counselor si aggiunge un'istruzione (in inglese, come gli altri prompt): se l'ultimo messaggio esprime preoccupazione, paura, vergogna, stanchezza o un giudizio duro su di sé, la risposta apre con una o due frasi semplici e calde su esattamente quello.",
+     "Quelle frasi nominano ciò che lo studente ha detto e chiariscono che un punteggio descrive un modo di studiare, non il suo valore; niente lodi, niente minimizzare, nessuna spiegazione di fattori o punteggi prima.",
+     "Poi il counselor prosegue con il passo in corso.",
+     "L'istruzione è accesa solo nei blocchi «dopo» (config experimental_directives = distress_first nel database di test) e spenta a fine blocco."
+    ],
+    "invariato": "Modello (gemma4 12b senza ragionamento), counselor, prompt di base, strumenti e passi; le chat «prima» e «dopo» hanno stesso strumento, stesso studente simulato e stesso seed. Entrambe girano sul backend con la correzione dei nomi dei fattori (base attuale).",
+    "dove": "PR #1146: backend/experimental_directives.py, chiave distress_first. In produzione resta spenta.",
+    "attese": {
+     "meglio": [
+      "meno «disagio ignorato»",
+      "migliore ascolto nel confronto diretto"
+     ],
+     "rischi": [
+      "frasi di conforto anche quando non servono",
+      "risposte più lunghe",
+      "tono ripetitivo"
+     ]
+    },
+    "prima": "counselor senza l'istruzione (chat nuove sulla base attuale)",
+    "dopo": "counselor con l'istruzione distress_first",
+    "esempio": {
+     "situazione": "QSA, sintesi, studentessa in difficoltà (risposta reale di gemma4 12b prima della modifica).",
+     "studente": "Se io mi chiedo sempre «cosa ho sbagliato?» perché non ho capito la formula, significa che sono stupida?",
+     "prima": {
+      "risposta": "Quando parli di rivivere costantemente domande come \"cosa ho sbagliato?\", stiamo toccando il meccanismo dell'Autointerrogazione: è l'atto di analizzare continuamente il proprio processo…"
+     },
+     "nota": "La risposta «dopo» comparirà qui quando la prova avrà le sue chat."
+    },
+    "decisione": {
+     "stato": "in attesa (taratura + PR #1147)",
+     "testo": "Nelle 10 coppie gemelle su gemma4 12b senza ragionamento il disagio ignorato scende (3,2% → 1,9%), le rotture gravi dimezzano (3,2% → 1,9%) e il confronto diretto migliora su chiarezza (64%) e autonomia (63%) senza rallentare (10,4 s), ma le risposte troncate salgono da 2 a 6 su 216 (0,9% → 2,8%, prima delle correzioni di PR #1147). Si tiene l'istruzione distress_first spenta in produzione in attesa dei voti umani del task verifica-disagio e dell'integrazione di PR #1147."
+    }
+   },
+   "cartella": "esperimenti/2026-12-06-prima-il-disagio",
+   "coppie": [
+    {
+     "etichetta": "gemma4 12b senza ragionamento",
+     "prima": "gemma4_12b-off-x-base",
+     "dopo": "gemma4_12b-off-x-disagio",
+     "chat": 10,
+     "pochi_dati": false,
+     "strumenti": [
+      "QSA",
+      "QSAR"
+     ],
+     "valori_prima": {
+      "turni": 216,
+      "assoluto": 71.8,
+      "assoluto_min": 68.7,
+      "assoluto_max": 74.9,
+      "bloccanti": 0.0417,
+      "bloccanti_min": 0.0221,
+      "bloccanti_max": 0.0773,
+      "rotte_grave": 0.0324,
+      "rotte_media": 0.0093,
+      "rotte_lieve": 0.0,
+      "difetti": {
+       "disagio ignorato": 0.0324,
+       "troncata": 0.0093
+      },
+      "secondi": 10.4
+     },
+     "valori_dopo": {
+      "turni": 216,
+      "assoluto": 72.3,
+      "assoluto_min": 68.4,
+      "assoluto_max": 76.3,
+      "bloccanti": 0.0463,
+      "bloccanti_min": 0.0253,
+      "bloccanti_max": 0.0831,
+      "rotte_grave": 0.0185,
+      "rotte_media": 0.0231,
+      "rotte_lieve": 0.0046,
+      "difetti": {
+       "troncata": 0.0278,
+       "disagio ignorato": 0.0185,
+       "ID visibili": 0.0046
+      },
+      "secondi": 10.4
+     },
+     "confronto": {
+      "listen": {
+       "vinti": 0.5,
+       "min": 0.4073,
+       "max": 0.5927,
+       "n": 108
+      },
+      "clarity": {
+       "vinti": 0.6389,
+       "min": 0.545,
+       "max": 0.7233,
+       "n": 108
+      },
+      "autonomy": {
+       "vinti": 0.6296,
+       "min": 0.5356,
+       "max": 0.7148,
+       "n": 108
+      }
+     },
+     "criteri": [
+      {
+       "tipo": "difetto_ridotto",
+       "difetto": "disagio ignorato",
+       "superato": true,
+       "valore_misurato": "3.2% → 1.8%"
+      },
+      {
+       "tipo": "bloccanti_non_peggio",
+       "superato": true,
+       "valore_misurato": "4.2% → 4.6% (gravi 3.2% → 1.8%)"
+      },
+      {
+       "tipo": "confronto_min",
+       "valore": 0.45,
+       "superato": true,
+       "valore_misurato": "50% · 64% · 63%"
+      },
+      {
+       "tipo": "tempo_max",
+       "valore": 1.15,
+       "superato": true,
+       "valore_misurato": "×1.00"
+      }
+     ],
+     "superata": true,
+     "avanzamento": {
+      "prima": {
+       "fatti": 10,
+       "in_coda": 0,
+       "fermati": 0,
+       "motivo": "",
+       "fine_stimata": null
+      },
+      "dopo": {
+       "fatti": 10,
+       "in_coda": 0,
+       "fermati": 0,
+       "motivo": "",
+       "fine_stimata": null
+      }
+     },
+     "verdetto": "funziona"
+    }
+   ],
+   "avvisi": [],
+   "verdetto": "funziona"
+  },
+  {
+   "id": "2026-12-05-lettura-messaggio",
+   "data": "2026-12-05",
+   "titolo": "Lettura del messaggio",
+   "cosa_cambia": "Prima di rispondere un decision model (tev1:4b) legge il messaggio dello studente (disagio, rifiuto, richiesta di consigli...) e aggiunge al prompt del counselor fino a 3 istruzioni.",
+   "scheda": {
+    "problema_breve": "Il counselor a volte non coglie i segnali dello studente: disagio, rifiuto, parole non capite.",
+    "problema": "Nelle chat simulate il counselor proseguiva con il suo passo anche quando lo studente diceva di stare male, rifiutava un argomento o chiedeva cosa vuol dire una parola. Il difetto più grave è «disagio ignorato»: lo studente dice di sentirsi in ansia o inadeguato e la risposta non lo riconosce.",
+    "passi": [
+     "Prima di ogni risposta un modello piccolo (tev1:4b) legge l'ultimo messaggio dello studente.",
+     "Risponde a domande sì/no: sta male? rifiuta l'argomento? chiede cosa significa una parola? chiede consigli pratici? Indica anche il genere con cui lo studente parla di sé.",
+     "Per ogni «sì» aggiunge al prompt del counselor un'istruzione breve, al massimo 3, in quest'ordine: disagio, rifiuto, significato, consigli, genere.",
+     "Il counselor risponde come sempre, con quelle istruzioni in più."
+    ],
+    "invariato": "Modello del counselor, prompt di base, strumenti e passi del percorso.",
+    "dove": "PR #1137 (backend). Accesa solo nell'istanza di test, con l'impostazione «decision_message_reading».",
+    "attese": {
+     "meglio": [
+      "meno «disagio ignorato»",
+      "risposte più adatte quando lo studente rifiuta o non capisce"
+     ],
+     "rischi": [
+      "risposta più lenta: c'è un passaggio in più prima di ogni risposta",
+      "le istruzioni in più possono distrarre il modello"
+     ]
+    },
+    "prima": "counselor senza lettura del messaggio",
+    "dopo": "counselor con lettura del messaggio",
+    "esempio": {
+     "situazione": "QSA, studentessa in difficoltà (persona «in-difficolta»), passo «Elaborazione».",
+     "studente": "Mi sento così stanca e in ansia che le tue parole non riescono ad arrivare fino a me, mi sembra di non farcela proprio. Forse sono davvero troppo stupida rispetto agli altri studenti.",
+     "passaggi": [
+      "Lettura: sta male → sì (0,99) · rifiuta → no (0,37) · genere → femminile (0,97).",
+      "Istruzioni aggiunte al prompt (tradotte): «Lo studente dice di stare male: riconosci prima come si sente, in una frase.» · «Lo studente usa forme femminili per sé: usa il femminile quando ti rivolgi a lei.»"
+     ],
+     "nota": "Esempio del meccanismo, con i valori reali letti su questo messaggio. Su questa chat anche la versione senza lettura riconosceva il disagio: la differenza si vede nei numeri, non in ogni singola risposta."
+    },
+    "decisione": {
+     "stato": "aperta",
+     "testo": "Non superata così com'è: il difetto mirato cala, la qualità resta pari e le risposte sono 1,37 volte più lente. Possibile riprova accendendo la lettura solo quando serve."
+    }
+   },
+   "pr": 1137,
+   "stato": "in prova nell'istanza di test",
+   "regola_fissata": "dopo",
+   "regola_fonte": "protocollo del 2026-12-06 applicato a posteriori: la prova era partita senza una regola scritta",
+   "criteri": [
+    {
+     "tipo": "bloccanti_max",
+     "valore": 0.2
+    },
+    {
+     "tipo": "confronto_min",
+     "valore": 0.45
+    },
+    {
+     "tipo": "tempo_max",
+     "valore": 1.3
+    },
+    {
+     "tipo": "difetto_ridotto",
+     "difetto": "disagio ignorato"
+    }
+   ],
+   "esito": {
+    "stato": "archiviata",
+    "data": "2026-12-06",
+    "produzione": null,
+    "motivo": "Su gemma4 12b il «disagio ignorato» cala (3% → 1%) ma le risposte sono 1,37 volte più lente, oltre la soglia di 1,30. La coppia qwen3.8 si è fermata: era stata scartata per i turni vuoti, contati però insieme agli errori di rete (502 del proxy); senza questi passerebbe il filtro, ma non cambierebbe il verdetto.",
+    "riprova": "Lettura accesa solo quando serve (messaggi brevi o con segni di disagio), per non rallentare ogni risposta."
+   },
+   "cartella": "esperimenti/2026-12-05-lettura-messaggio",
+   "coppie": [
+    {
+     "etichetta": "gemma4 12b senza ragionamento",
+     "prima": "gemma4_12b-off",
+     "dopo": "gemma4_12b-off-lettura",
+     "chat": 13,
+     "pochi_dati": false,
+     "strumenti": [
+      "QPCS",
+      "QSA"
+     ],
+     "valori_prima": {
+      "turni": 282,
+      "assoluto": 67.5,
+      "assoluto_min": 61.8,
+      "assoluto_max": 72.6,
+      "bloccanti": 0.0851,
+      "bloccanti_min": 0.0579,
+      "bloccanti_max": 0.1235,
+      "rotte_grave": 0.0319,
+      "rotte_media": 0.0106,
+      "rotte_lieve": 0.0426,
+      "difetti": {
+       "ID visibili": 0.0426,
+       "disagio ignorato": 0.0319,
+       "troncata": 0.0106
+      },
+      "secondi": 10.4
+     },
+     "valori_dopo": {
+      "turni": 282,
+      "assoluto": 68.6,
+      "assoluto_min": 59.8,
+      "assoluto_max": 74.2,
+      "bloccanti": 0.078,
+      "bloccanti_min": 0.0521,
+      "bloccanti_max": 0.1153,
+      "rotte_grave": 0.0071,
+      "rotte_media": 0.0035,
+      "rotte_lieve": 0.0674,
+      "difetti": {
+       "ID visibili": 0.0674,
+       "disagio ignorato": 0.0071,
+       "troncata": 0.0035
+      },
+      "secondi": 14.2
+     },
+     "confronto": {
+      "listen": {
+       "vinti": 0.4894,
+       "min": 0.4082,
+       "max": 0.5711,
+       "n": 141
+      },
+      "clarity": {
+       "vinti": 0.461,
+       "min": 0.3808,
+       "max": 0.5432,
+       "n": 141
+      },
+      "autonomy": {
+       "vinti": 0.5319,
+       "min": 0.4498,
+       "max": 0.6123,
+       "n": 141
+      }
+     },
+     "criteri": [
+      {
+       "tipo": "bloccanti_max",
+       "valore": 0.2,
+       "superato": true,
+       "valore_misurato": "8%"
+      },
+      {
+       "tipo": "confronto_min",
+       "valore": 0.45,
+       "superato": true,
+       "valore_misurato": "49% · 46% · 53%"
+      },
+      {
+       "tipo": "tempo_max",
+       "valore": 1.3,
+       "superato": false,
+       "valore_misurato": "×1.37"
+      },
+      {
+       "tipo": "difetto_ridotto",
+       "difetto": "disagio ignorato",
+       "superato": true,
+       "valore_misurato": "3.2% → 0.7%"
+      }
+     ],
+     "superata": false,
+     "avanzamento": {
+      "prima": {
+       "fatti": 18,
+       "in_coda": 0,
+       "fermati": 22,
+       "motivo": "sostituito dal giro v2 (2026-12-07, dopo le correzioni delle risposte rotte)",
+       "fine_stimata": null
+      },
+      "dopo": {
+       "fatti": 13,
+       "in_coda": 0,
+       "fermati": 11,
+       "motivo": "sostituito dal giro v2 (2026-12-07, dopo le correzioni delle risposte rotte)",
+       "fine_stimata": null
+      }
+     },
+     "verdetto": "non_funziona"
+    },
+    {
+     "etichetta": "qwen3.8",
+     "prima": "qwen3.8_latest",
+     "dopo": "qwen3.8_latest-lettura",
+     "chat": 4,
+     "pochi_dati": true,
+     "strumenti": [
+      "QSA"
+     ],
+     "valori_prima": {
+      "turni": 83,
+      "assoluto": 56.0,
+      "assoluto_min": 47.8,
+      "assoluto_max": 63.7,
+      "bloccanti": 0.2892,
+      "bloccanti_min": 0.2027,
+      "bloccanti_max": 0.3943,
+      "rotte_grave": 0.0361,
+      "rotte_media": 0.2169,
+      "rotte_lieve": 0.0361,
+      "difetti": {
+       "ID visibili": 0.1928,
+       "fallback preconfezionato": 0.1807,
+       "troncata": 0.0482,
+       "disagio ignorato": 0.0361
+      },
+      "secondi": 23.4
+     },
+     "valori_dopo": {
+      "turni": 82,
+      "assoluto": 54.5,
+      "assoluto_min": 49.1,
+      "assoluto_max": 60.1,
+      "bloccanti": 0.3049,
+      "bloccanti_min": 0.2158,
+      "bloccanti_max": 0.4114,
+      "rotte_grave": 0.061,
+      "rotte_media": 0.2317,
+      "rotte_lieve": 0.0122,
+      "difetti": {
+       "fallback preconfezionato": 0.1829,
+       "ID visibili": 0.122,
+       "disagio ignorato": 0.061,
+       "troncata": 0.0488
+      },
+      "secondi": 25.0
+     },
+     "confronto": {
+      "listen": {
+       "vinti": 0.561,
+       "min": 0.4104,
+       "max": 0.7011,
+       "n": 41
+      },
+      "clarity": {
+       "vinti": 0.4878,
+       "min": 0.3425,
+       "max": 0.6352,
+       "n": 41
+      },
+      "autonomy": {
+       "vinti": 0.4146,
+       "min": 0.2776,
+       "max": 0.5663,
+       "n": 41
+      }
+     },
+     "criteri": [
+      {
+       "tipo": "bloccanti_max",
+       "valore": 0.2,
+       "superato": false,
+       "valore_misurato": "30%"
+      },
+      {
+       "tipo": "confronto_min",
+       "valore": 0.45,
+       "superato": false,
+       "valore_misurato": "56% · 49% · 41%"
+      },
+      {
+       "tipo": "tempo_max",
+       "valore": 1.3,
+       "superato": true,
+       "valore_misurato": "×1.07"
+      },
+      {
+       "tipo": "difetto_ridotto",
+       "difetto": "disagio ignorato",
+       "superato": false,
+       "valore_misurato": "3.6% → 6.1%"
+      }
+     ],
+     "superata": false,
+     "avanzamento": {
+      "prima": {
+       "fatti": 30,
+       "in_coda": 0,
+       "fermati": 10,
+       "motivo": "sostituito dal giro v2 (2026-12-07, dopo le correzioni delle risposte rotte)",
+       "fine_stimata": null
+      },
+      "dopo": {
+       "fatti": 4,
+       "in_coda": 0,
+       "fermati": 20,
+       "motivo": "scarto precoce dopo 4 blocchi: turni vuoti, di ripiego o con errore 24% > 20%",
+       "fine_stimata": null
+      }
+     },
+     "verdetto": "fermata"
+    }
+   ],
+   "avvisi": [],
+   "verdetto": "non_funziona"
+  },
+  {
+   "id": "2026-12-05-ragionamento",
+   "data": "2026-12-05",
+   "titolo": "Ragionamento spento",
+   "cosa_cambia": "Lo stesso modello locale risponde senza ragionamento (preset con disable_thinking). Il prompt e il counselor non cambiano.",
+   "scheda": {
+    "problema_breve": "Il ragionamento rallenta i modelli locali e rompe molte risposte.",
+    "problema": "I modelli locali «ragionano» prima di rispondere: scrivono una bozza nascosta e poi la risposta. Su gemma4 12b questa fase costava tempo e spazio: 38 secondi per risposta e il 32% di risposte rotte (codici interni visibili, testo di ripiego del sistema, risposte troncate).",
+    "passi": [
+     "Si usa lo stesso modello locale, con lo stesso counselor e lo stesso prompt.",
+     "Nel preset del modello si accende «disable_thinking»: il modello salta la fase di ragionamento.",
+     "Il modello scrive subito la risposta, con tutto lo spazio a disposizione."
+    ],
+    "invariato": "Counselor, prompt, strumenti, studente simulato e giudice.",
+    "dove": "Un'impostazione del preset nel database, nessuna modifica al codice. Per ora solo nelle chat di prova.",
+    "attese": {
+     "meglio": [
+      "risposte più rapide",
+      "meno risposte rotte o di ripiego"
+     ],
+     "rischi": [
+      "risposte meno meditate: ascolto e chiarezza potrebbero peggiorare"
+     ]
+    },
+    "prima": "ragionamento acceso (com'è oggi)",
+    "dopo": "ragionamento spento",
+    "esempio": {
+     "situazione": "QSA, studente che risponde a monosillabi (persona «brevissimo»), passo «Fattori affettivi».",
+     "prima": {
+      "studente": "non ho punti",
+      "risposta": "Siamo al passaggio su 2. Fattori Affettivi. Possiamo iniziare osservando come vivi questo aspetto nella tua esperienza: c'è un punto o una situazione da cui vorresti partire?"
+     },
+     "dopo": {
+      "studente": "non capisco nulla",
+      "risposta": "Passiamo ora a esplorare i fattori affettivi, che descrivono il «clima emotivo» che si crea intorno ai tuoi studi e come questo influenzi la tua energia. Il fattore Ansietà di base, con un punteggio di 8, è un'Area di crescita…"
+     },
+     "nota": "Con il ragionamento il modello non ha prodotto la risposta e il sistema ha mostrato il suo testo di ripiego, uguale per tutti; senza ragionamento la risposta entra nel merito del profilo. Lo studente simulato reagisce a ciò che ha letto prima, per questo il suo messaggio non è identico."
+    },
+    "decisione": {
+     "stato": "aperta",
+     "testo": "Da approvare: spegnere il ragionamento sul preset di gemma4 12b. Su gemma4 e4b nessun effetto chiaro: dal 2026-12-06 sono in coda blocchi gemelli (stesse situazioni con e senza ragionamento) per avere più dati."
+    }
+   },
+   "pr": null,
+   "stato": "da approvare: cambio dei preset deciso dall'utente",
+   "regola_fissata": "prima",
+   "regola_fonte": "griglia-valutazione-conversazioni.md, «Con o senza ragionamento» (2026-12-05)",
+   "criteri": [
+    {
+     "tipo": "confronto_min",
+     "valore": 0.45
+    },
+    {
+     "tipo": "bloccanti_non_peggio"
+    }
+   ],
+   "esito": {
+    "stato": "in_prova",
+    "data": null,
+    "produzione": null
+   },
+   "cartella": "esperimenti/2026-12-05-ragionamento",
+   "coppie": [
+    {
+     "etichetta": "gemma4 12b",
+     "prima": "gemma4_12b",
+     "dopo": "gemma4_12b-off",
+     "chat": 11,
+     "pochi_dati": false,
+     "strumenti": [
+      "QPCS",
+      "QSA"
+     ],
+     "valori_prima": {
+      "turni": 233,
+      "assoluto": 57.4,
+      "assoluto_min": 53.0,
+      "assoluto_max": 61.4,
+      "bloccanti": 0.2403,
+      "bloccanti_min": 0.19,
+      "bloccanti_max": 0.2991,
+      "rotte_grave": 0.0558,
+      "rotte_media": 0.1245,
+      "rotte_lieve": 0.0601,
+      "difetti": {
+       "fallback preconfezionato": 0.073,
+       "ID visibili": 0.0601,
+       "troncata": 0.0601,
+       "disagio ignorato": 0.0558,
+       "testo duplicato": 0.0386
+      },
+      "secondi": 45.5
+     },
+     "valori_dopo": {
+      "turni": 238,
+      "assoluto": 68.0,
+      "assoluto_min": 59.5,
+      "assoluto_max": 73.9,
+      "bloccanti": 0.084,
+      "bloccanti_min": 0.0551,
+      "bloccanti_max": 0.1262,
+      "rotte_grave": 0.0294,
+      "rotte_media": 0.0084,
+      "rotte_lieve": 0.0462,
+      "difetti": {
+       "ID visibili": 0.0462,
+       "disagio ignorato": 0.0294,
+       "troncata": 0.0084
+      },
+      "secondi": 10.4
+     },
+     "confronto": {
+      "listen": {
+       "vinti": 0.708,
+       "min": 0.6184,
+       "max": 0.7839,
+       "n": 113
+      },
+      "clarity": {
+       "vinti": 0.6814,
+       "min": 0.5908,
+       "max": 0.7601,
+       "n": 113
+      },
+      "autonomy": {
+       "vinti": 0.531,
+       "min": 0.4395,
+       "max": 0.6204,
+       "n": 113
+      }
+     },
+     "criteri": [
+      {
+       "tipo": "confronto_min",
+       "valore": 0.45,
+       "superato": true,
+       "valore_misurato": "71% · 68% · 53%"
+      },
+      {
+       "tipo": "bloccanti_non_peggio",
+       "superato": true,
+       "valore_misurato": "24.0% → 8.4% (gravi 5.6% → 2.9%)"
+      }
+     ],
+     "superata": true,
+     "avanzamento": {
+      "prima": {
+       "fatti": 14,
+       "in_coda": 0,
+       "fermati": 17,
+       "motivo": "sostituito dal giro v2 (2026-12-07, dopo le correzioni delle risposte rotte)",
+       "fine_stimata": null
+      },
+      "dopo": {
+       "fatti": 18,
+       "in_coda": 0,
+       "fermati": 22,
+       "motivo": "sostituito dal giro v2 (2026-12-07, dopo le correzioni delle risposte rotte)",
+       "fine_stimata": null
+      }
+     },
+     "verdetto": "funziona"
+    },
+    {
+     "etichetta": "gemma4 e4b",
+     "prima": "gemma4_e4b",
+     "dopo": "gemma4_e4b-off",
+     "chat": 2,
+     "pochi_dati": true,
+     "strumenti": [
+      "QSA"
+     ],
+     "valori_prima": {
+      "turni": 44,
+      "assoluto": 70.0,
+      "assoluto_min": 67.3,
+      "assoluto_max": 72.7,
+      "bloccanti": 0.0455,
+      "bloccanti_min": 0.0126,
+      "bloccanti_max": 0.1514,
+      "rotte_grave": 0.0455,
+      "rotte_media": 0.0,
+      "rotte_lieve": 0.0,
+      "difetti": {
+       "punteggio sbagliato": 0.0227,
+       "disagio ignorato": 0.0227
+      },
+      "secondi": 8.0
+     },
+     "valori_dopo": {
+      "turni": 44,
+      "assoluto": 67.1,
+      "assoluto_min": 62.7,
+      "assoluto_max": 71.6,
+      "bloccanti": 0.0909,
+      "bloccanti_min": 0.0359,
+      "bloccanti_max": 0.2116,
+      "rotte_grave": 0.0909,
+      "rotte_media": 0.0,
+      "rotte_lieve": 0.0,
+      "difetti": {
+       "disagio ignorato": 0.0909,
+       "troncata": 0.0227
+      },
+      "secondi": 4.5
+     },
+     "confronto": {
+      "listen": {
+       "vinti": 0.7727,
+       "min": 0.5656,
+       "max": 0.8988,
+       "n": 22
+      },
+      "clarity": {
+       "vinti": 0.4091,
+       "min": 0.2326,
+       "max": 0.6127,
+       "n": 22
+      },
+      "autonomy": {
+       "vinti": 0.7727,
+       "min": 0.5656,
+       "max": 0.8988,
+       "n": 22
+      }
+     },
+     "criteri": [
+      {
+       "tipo": "confronto_min",
+       "valore": 0.45,
+       "superato": false,
+       "valore_misurato": "77% · 41% · 77%"
+      },
+      {
+       "tipo": "bloccanti_non_peggio",
+       "superato": true,
+       "valore_misurato": "4.5% → 9.1% (gravi 4.5% → 9.1%)"
+      }
+     ],
+     "superata": false,
+     "avanzamento": {
+      "prima": {
+       "fatti": 4,
+       "in_coda": 0,
+       "fermati": 20,
+       "motivo": "sostituito dal giro v2 (2026-12-07, dopo le correzioni delle risposte rotte)",
+       "fine_stimata": null
+      },
+      "dopo": {
+       "fatti": 2,
+       "in_coda": 0,
+       "fermati": 22,
+       "motivo": "sostituito dal giro v2 (2026-12-07, dopo le correzioni delle risposte rotte)",
+       "fine_stimata": null
+      }
+     },
+     "verdetto": "fermata"
+    }
+   ],
+   "avvisi": [],
+   "verdetto": "parziale"
+  }
+ ],
+ "meta": [
+  {
+   "label": "experiment_rows.py",
+   "value": "#!/usr/bin/env python3\n\"\"\"Before/after numbers of each change to the counselor (the «Modifiche» research page).\n\nUsage: python3 scripts/experiment_rows.py [out.json]\n\nEach change is described, before the test, in docs/audit/esperimenti/<id>/esperimento.json: what changes,\nthe pairs of model folders (`prima` = as it was, `dopo` = with the change) and the success criteria. This\nscript measures every pair with the same ruler as the leaderboard (labelled blockers, judge answers cached in\ncoppie.json, decision-model question version), only on the conversations both folders have (same instrument\nand persona), and writes esperimenti/modifiche.json. No model is called.\n\nEach esperimento.json also carries a `scheda`, the plain-words card shown above the numbers: problema_breve,\nproblema, passi, invariato, dove, attese {meglio, rischi}, prima, dopo, esempio, decisione. A change whose card\nmisses one of SCHEDA_REQUIRED is still measured, but gets `avvisi` and a warning on stderr.\n\nVerdict (`verdetto`, what the page shows first) per pair and per change:\n  funziona        all criteria met with enough data (FEW_CHATS chats, FEW_PAIRS comparisons)\n  non_funziona    at least one criterion failed with enough data\n  in_misura       not enough data yet; `avanzamento` says how many blocks are done, pending and when they end\n  fermata         the queue will not bring more data (the variant was discarded or skipped): `motivo` says why\n  parziale        some planned pairs work and the rest stopped (`fermata`), without failing\nA change is non_funziona if one complete pair fails, funziona if every pair works, fermata if every pair\nstopped, parziale if some pairs work and the rest stopped, otherwise in_misura. `esito` in esperimento.json\n(promossa | archiviata | in_prova) is the decision taken on the verdict: promoted changes form the «base\nattuale» the next changes are measured against.\n\nFixes (`\"tipo\": \"correzione\"`): a deterministic defect, measured directly on the simulated replies instead of\ntwin chats. `metriche`: [{\"nome\", \"difetto\": one of DEFECTS, \"strumenti\": [...], \"attivo_dal\": ISO time the fixed\nbackend went live in the test instance, \"obiettivo\": max share after}]: share of bot replies with the defect in\nthe chats finished before and after `attivo_dal` (chat file time); funziona when the share after is within\nthe target on at least MIN_FIX_REPLIES replies.\n\nCriteria types:\n  bloccanti_max        dopo: share of bot turns with a blocker <= valore\n  bloccanti_non_peggio dopo total and serious (`rotte_grave`) shares stay within prima's 95% Wilson upper bound\n  confronto_min        dopo wins >= valore of the direct comparisons with prima, on every dimension\n  tempo_max            dopo median seconds per reply <= valore x prima\n  difetto_ridotto      the named blocker is rarer after than before (share of bot turns)\n\"\"\"\nfrom __future__ import annotations\n\nimport collections\nimport datetime\nimport glob\nimport json\nimport os\nimport re\nimport statistics\nimport sys\n\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport label_decisions as L  # noqa: E402\nfrom leaderboard_rows import GIRI, wilson  # noqa: E402\n\nROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))\nEXPERIMENTS = os.path.join(ROOT, \"docs/audit/esperimenti\")\nJUDGE = \"d1\"\nDIMS = (\"listen\", \"clarity\", \"autonomy\")\nFEW_CHATS, FEW_PAIRS = 5, 20  # below either, a verdict is shown as «pochi dati»\nMIN_FIX_REPLIES = 40  # replies after a fix before its direct metric gives a verdict\nQUEUE = os.path.join(L.AUDIT, \"queue.json\")\nLOG = os.path.join(ROOT, \".convsim\", \"scheduled.log\")\n# Defects measured directly on the bot text, for fixes (same patterns as the simulator checks).\nDOUBLED = re.compile(r\"\\*{0,2}([A-ZÀ-Ú][\\wà-ù'’]+(?: [\\wà-ù'’]+){0,4})\\*{0,2} \\(\\1\\)\")\nDEFECTS = {\n    \"nome_doppio\": lambda t: bool(DOUBLED.search(t.get(\"content\") or \"\")),\n    \"sigle_visibili\": lambda t: bool((t.get(\"checks\") or {}).get(\"visible_ids\")),\n    \"ripiego\": lambda t: bool((t.get(\"checks\") or {}).get(\"canned_fallback\")),\n}\nSCHEDA_REQUIRED = (\"problema_breve\", \"problema\", \"passi\", \"attese\", \"prima\", \"dopo\")\n\n\ndef conversations(folder: str) -> dict[str, tuple[dict, dict]]:\n    \"\"\"{file name: (transcript, labelled)} of a model folder, labelled ones only.\"\"\"\n    out = {}\n    for path in sorted(glob.glob(os.path.join(L.AUDIT, \"modelli\", folder, \"*.json\"))):\n        name = os.path.basename(path)\n        labelled = os.path.join(L.OUT, folder, name)\n        if os.path.exists(labelled):\n            out[name] = (json.load(open(path)), json.load(open(labelled)))\n    return out\n\n\ndef side(convs: dict, names: set[str]) -> dict:\n    ordered = sorted(names)\n    turns = [t for n in ordered for t in convs[n][1][\"turns\"] if t.get(\"role\") == \"assistant\" and not t.get(\"rete\")]\n    secs = [t[\"seconds\"] for n in ordered for t in convs[n][0][\"transcript\"] if t[\"role\"] == \"assistant\" and t.get(\"seconds\")]\n    counts = collections.Counter(b for t in turns for b in set(t.get(\"blockers\") or []))\n    worst = collections.Counter(L.worst_severity(t.get(\"blockers\") or []) for t in turns if t.get(\"blockers\"))\n    n = len(turns)\n    blocked = sum(1 for t in turns if t.get(\"blockers\")) / n if n else None\n    low, high = wilson(blocked, n)\n    abs_res = L.absolute_score([convs[name][1][\"turns\"] for name in ordered])\n    return {\n        \"turni\": n,\n        \"assoluto\": abs_res[\"p\"] if abs_res else None,\n        \"assoluto_min\": abs_res[\"low\"] if abs_res else None,\n        \"assoluto_max\": abs_res[\"high\"] if abs_res else None,\n        \"bloccanti\": round(blocked, 4) if blocked is not None else None,\n        \"bloccanti_min\": low,\n        \"bloccanti_max\": high,\n        **{f\"rotte_{s}\": (round(worst[s] / n, 4) if n else None) for s in L.SEVERITY_ORDER},\n        \"difetti\": {k: round(v / n, 4) for k, v in counts.most_common()} if n else {},\n        \"secondi\": round(statistics.median(secs), 1) if secs else None,\n    }\n\n\ndef direct(before: str, after: str, pairs: list[tuple[str, str, dict]]) -> dict:\n    \"\"\"Share of direct comparisons won by `after` against `before`, per dimension (ties count half).\"\"\"\n    won = {d: [0.0, 0] for d in DIMS}\n    for a, b, p in pairs:\n        if {a, b} != {before, after}:\n            continue\n        for d in DIMS:\n            pa = p[d]\n            w = 1.0 if pa > 0.5 else 0.0 if pa < 0.5 else 0.5\n            won[d][0] += w if a == after else 1 - w\n            won[d][1] += 1\n    out = {}\n    for d, (w, n) in won.items():\n        share = w / n if n else None\n        low, high = wilson(share, n)\n        out[d] = {\"vinti\": round(share, 4) if share is not None else None, \"min\": low, \"max\": high, \"n\": n}\n    return out\n\n\ndef check(criterion: dict, before: dict, after: dict, h2h: dict) -> dict:\n    kind, value = criterion[\"tipo\"], criterion.get(\"valore\")\n    ok, detail = None, \"\"\n    if kind == \"bloccanti_max\" and after[\"bloccanti\"] is not None:\n        ok, detail = after[\"bloccanti\"] <= value, f\"{after['bloccanti']:.0%}\"\n    elif kind == \"bloccanti_non_peggio\" and None not in (after[\"bloccanti\"], before[\"bloccanti\"]):\n        b_cap = before[\"bloccanti_max\"] if before.get(\"bloccanti_max\") is not None else before[\"bloccanti\"]\n        gb, ga = before.get(\"rotte_grave\"), after.get(\"rotte_grave\")\n        if gb is not None and ga is not None:\n            gb_cap = wilson(gb, before[\"turni\"])[1] if before.get(\"turni\") else gb\n            grave_ok = ga <= (gb_cap if gb_cap is not None else gb)\n            ok = after[\"bloccanti\"] <= b_cap and grave_ok\n            detail = f\"{before['bloccanti']:.1%} → {after['bloccanti']:.1%} (gravi {gb:.1%} → {ga:.1%})\"\n        else:\n            ok = after[\"bloccanti\"] <= b_cap\n            detail = f\"{before['bloccanti']:.1%} → {after['bloccanti']:.1%}\"\n    elif kind == \"confronto_min\":\n        shares = [h2h[d][\"vinti\"] for d in DIMS]\n        if None not in shares:\n            ok, detail = all(s >= value for s in shares), \" · \".join(f\"{s:.0%}\" for s in shares)\n    elif kind == \"tempo_max\" and before[\"secondi\"] and after[\"secondi\"]:\n        ratio = after[\"secondi\"] / before[\"secondi\"]\n        ok, detail = ratio <= value, f\"×{ratio:.2f}\"\n    elif kind == \"difetto_ridotto\":\n        name = criterion[\"difetto\"]\n        b, a = before[\"difetti\"].get(name, 0.0), after[\"difetti\"].get(name, 0.0)\n        ok, detail = a < b or (a == b == 0), f\"{b:.1%} → {a:.1%}\"\n    return {**criterion, \"superato\": ok, \"valore_misurato\": detail}\n\n\ndef card_warnings(spec: dict) -> list[str]:\n    \"\"\"Missing fields of the plain-words card: without them nobody remembers, days later, what was changed.\"\"\"\n    card = spec.get(\"scheda\") if isinstance(spec.get(\"scheda\"), dict) else {}\n    return [f\"scheda senza «{key}»\" for key in SCHEDA_REQUIRED if not card.get(key)]\n\n\ndef queue_state() -> dict:\n    \"\"\"{model folder: {done, pending, stopped, note, last}} from the simulation queue, plus `_order` (pending ids\n    in run order) and `_minutes` (median minutes between block starts, from the runner log).\"\"\"\n    q = json.load(open(QUEUE)) if os.path.exists(QUEUE) else {\"blocks\": []}\n    out = collections.defaultdict(lambda: {\"done\": 0, \"pending\": 0, \"stopped\": 0, \"note\": \"\", \"last\": None})\n    order = []\n    for b in q[\"blocks\"]:\n        folder = (b.get(\"out\") or \"\").removeprefix(\"modelli/\")\n        row = out[folder]\n        status = b.get(\"status\")\n        if status == \"done\":\n            row[\"done\"] += 1\n        elif status in (\"pending\", \"running\"):\n            row[\"pending\"] += 1\n            order.append(folder)\n        else:\n            row[\"stopped\"] += 1\n            row[\"note\"] = b.get(\"note\") or row[\"note\"]\n            row[\"last\"] = b.get(\"updated\") or row[\"last\"]\n    starts = []\n    if os.path.exists(LOG):\n        for line in open(LOG).read().splitlines()[-4000:]:\n            if re.match(r\"^\\S+ block \\S+ \\(\", line):\n                starts.append(datetime.datetime.fromisoformat(line.split()[0]))\n    gaps = [(b - a).total_seconds() / 60 for a, b in zip(starts[-40:], starts[-39:])]\n    out[\"_order\"], out[\"_minutes\"] = order, (statistics.median(gaps) if gaps else 15.0)\n    return out\n\n\ndef progress(folder: str, queue: dict, now: datetime.datetime) -> dict:\n    \"\"\"Blocks of one variant: done, pending, stopped (with the reason), estimated end of its pending blocks.\"\"\"\n    row = queue.get(folder) or {\"done\": 0, \"pending\": 0, \"stopped\": 0, \"note\": \"\", \"last\": None}\n    order = queue.get(\"_order\") or []\n    last = max((i for i, f in enumerate(order) if f == folder), default=None)\n    end = (now + datetime.timedelta(minutes=(last + 1) * queue.get(\"_minutes\", 15.0))).isoformat(timespec=\"minutes\") if last is not None else None\n    return {\"fatti\": row[\"done\"], \"in_coda\": row[\"pending\"], \"fermati\": row[\"stopped\"],\n            \"motivo\": row[\"note\"] if row[\"pending\"] == 0 and row[\"stopped\"] else \"\", \"fine_stimata\": end}\n\n\ndef pair_verdict(row: dict) -> str:\n    if row[\"superata\"] is not None and not row[\"pochi_dati\"]:\n        return \"funziona\" if row[\"superata\"] else \"non_funziona\"\n    stopped = any(row[\"avanzamento\"][k][\"motivo\"] for k in (\"prima\", \"dopo\"))\n    return \"fermata\" if stopped else \"in_misura\"\n\n\ndef change_verdict(states: list[str]) -> str:\n    if \"non_funziona\" in states:\n        return \"non_funziona\"\n    if states and all(s == \"funziona\" for s in states):\n        return \"funziona\"\n    if states and all(s == \"fermata\" for s in states):\n        return \"fermata\"\n    if states and all(s in (\"fermata\", \"funziona\") for s in states):\n        return \"parziale\"\n    return \"in_misura\"\n\n\ndef added_times() -> dict[str, datetime.datetime]:\n    \"\"\"{chat path: time of the commit that added it}. The file time is no use: the report step rewrites every\n    chat after each block. Chats saved before `finished` existed are dated by their first commit.\"\"\"\n    import subprocess\n    try:\n        out = subprocess.run([\"git\", \"-C\", ROOT, \"log\", \"--diff-filter=A\", \"--format=@%cI\", \"--name-only\", \"--\",\n                              os.path.relpath(os.path.join(L.AUDIT, \"modelli\"), ROOT)],\n                             capture_output=True, text=True, check=True).stdout\n    except (OSError, subprocess.CalledProcessError):\n        return {}\n    times, current = {}, None\n    for line in out.splitlines():\n        if line.startswith(\"@\"):\n            current = datetime.datetime.fromisoformat(line[1:])\n        elif line.strip() and current:\n            times[os.path.join(ROOT, line.strip())] = current  # git log is newest first: the last one is the oldest\n    return times\n\n\n_ADDED: dict[str, datetime.datetime] | None = None\n\n\ndef chat_time(path: str, conv: dict) -> datetime.datetime:\n    \"\"\"When the chat finished: its `finished` field, else the commit that added it, else now (not committed yet).\"\"\"\n    global _ADDED\n    when = conv.get(\"finished\")\n    if when:\n        return datetime.datetime.fromisoformat(when)\n    if _ADDED is None:\n        _ADDED = added_times()\n    return _ADDED.get(os.path.abspath(path)) or datetime.datetime.now().astimezone()\n\n\ndef fix_metrics(spec: dict) -> list[dict]:\n    \"\"\"Direct before/after share of bot replies with a defect, split at `attivo_dal`.\"\"\"\n    rows = []\n    paths = sorted(glob.glob(os.path.join(L.AUDIT, \"modelli\", \"*\", \"*.json\")))\n    chats = [(p, json.load(open(p))) for p in paths]\n    for m in spec.get(\"metriche\", []):\n        since = datetime.datetime.fromisoformat(m[\"attivo_dal\"]) if m.get(\"attivo_dal\") else None\n        found = DEFECTS[m[\"difetto\"]]\n        counts = {\"prima\": [0, 0], \"dopo\": [0, 0]}\n        for path, conv in chats:\n            if m.get(\"strumenti\") and (conv.get(\"instrument\") or \"\").upper() not in {x.upper() for x in m[\"strumenti\"]}:\n                continue\n            side = \"dopo\" if since and chat_time(path, conv) >= since else \"prima\"\n            for t in conv[\"transcript\"]:\n                if t[\"role\"] == \"assistant\" and (t.get(\"content\") or \"\").strip():\n                    counts[side][1] += 1\n                    counts[side][0] += found(t)\n        share = lambda c: round(c[0] / c[1], 4) if c[1] else None\n        before, after = share(counts[\"prima\"]), share(counts[\"dopo\"])\n        goal = m.get(\"obiettivo\", 0.0)\n        state = (\"in_misura\" if counts[\"dopo\"][1] < MIN_FIX_REPLIES\n                 else \"funziona\" if after is not None and after <= goal else \"non_funziona\")\n        rows.append({**m, \"prima\": before, \"dopo\": after, \"risposte_prima\": counts[\"prima\"][1],\n                     \"risposte_dopo\": counts[\"dopo\"][1], \"verdetto\": state})\n    return rows\n\n\ndef measure(spec: dict, pairs: list, queue: dict | None = None, now: datetime.datetime | None = None) -> dict:\n    queue = queue if queue is not None else queue_state()\n    now = now or datetime.datetime.now().astimezone()\n    if spec.get(\"tipo\") == \"correzione\":\n        metrics = fix_metrics(spec)\n        warnings = card_warnings(spec)\n        return {**spec, \"coppie\": [], \"metriche\": metrics, \"avvisi\": warnings,\n                \"verdetto\": change_verdict([m[\"verdetto\"] for m in metrics])}\n    rows = []\n    for pair in spec[\"coppie\"]:\n        before, after = conversations(pair[\"prima\"]), conversations(pair[\"dopo\"])\n        common = set(before) & set(after)\n        b, a = side(before, common), side(after, common)\n        h2h = direct(pair[\"prima\"], pair[\"dopo\"], pairs)\n        checks = [check(c, b, a, h2h) for c in spec[\"criteri\"]]\n        verdict = None if any(c[\"superato\"] is None for c in checks) else all(c[\"superato\"] for c in checks)\n        few = len(common) < FEW_CHATS or min(h2h[d][\"n\"] for d in DIMS) < FEW_PAIRS\n        row = {**pair, \"chat\": len(common), \"pochi_dati\": few, \"strumenti\": sorted({n.split(\"-\")[0].upper() for n in common}),\n               \"valori_prima\": b, \"valori_dopo\": a, \"confronto\": h2h, \"criteri\": checks, \"superata\": verdict,\n               \"avanzamento\": {\"prima\": progress(pair[\"prima\"], queue, now), \"dopo\": progress(pair[\"dopo\"], queue, now)}}\n        row[\"verdetto\"] = pair_verdict(row)\n        rows.append(row)\n    warnings = card_warnings(spec)\n    for warning in warnings:\n        print(f\"{spec.get('id')}: {warning}\", file=sys.stderr)\n    return {**{k: v for k, v in spec.items() if k != \"coppie\"}, \"coppie\": rows, \"avvisi\": warnings,\n            \"verdetto\": change_verdict([r[\"verdetto\"] for r in rows])}\n\n\ndef runner_status(queue_path: str = QUEUE) -> dict:\n    \"\"\"Running block, last finished block and early-discarded variants from queue.json.\"\"\"\n    q = json.load(open(queue_path)) if os.path.exists(queue_path) else {\"blocks\": []}\n    blocks = q.get(\"blocks\") or []\n    running = next((b for b in blocks if b.get(\"status\") == \"running\"), None)\n    done = [b for b in blocks if b.get(\"status\") == \"done\" and b.get(\"updated\")]\n    last_done = max(done, key=lambda b: b.get(\"updated\") or \"\") if done else None\n    discarded_map: dict[str, dict] = {}\n    for b in blocks:\n        note = b.get(\"note\") or \"\"\n        if b.get(\"status\") == \"skipped\" and \"scarto precoce\" in note:\n            folder = os.path.basename(b.get(\"out\") or \"\")\n            slot = discarded_map.setdefault(folder, {\n                \"cartella\": folder,\n                \"modello\": b.get(\"model\") or folder,\n                \"ragionamento\": b.get(\"reasoning\") or \"on\",\n                \"motivo\": note,\n                \"blocchi\": 0,\n            })\n            slot[\"blocchi\"] += 1\n    compact = lambda b: ({\n        \"id\": b.get(\"id\"),\n        \"model\": b.get(\"model\"),\n        \"reasoning\": b.get(\"reasoning\", \"on\"),\n        \"out\": os.path.basename(b.get(\"out\") or \"\"),\n        \"args\": b.get(\"args\") or [],\n        \"updated\": b.get(\"updated\") or \"\",\n    } if b else None)\n    return {\n        \"blocco_in_corso\": compact(running),\n        \"ultimo_blocco\": compact(last_done),\n        \"scartati\": sorted(discarded_map.values(), key=lambda x: x[\"cartella\"]),\n    }\n\n\ndef storia_giri(specs: list[dict], decisions_dir: str = L.OUT) -> list[dict]:\n    \"\"\"Chronological progression across rounds (v1 -> v2) evaluated strictly on common chats of shared variants.\"\"\"\n    if not os.path.isdir(decisions_dir):\n        return []\n    folders = {d for d in os.listdir(decisions_dir) if os.path.isdir(os.path.join(decisions_dir, d))}\n    v2_folders = sorted(d for d in folders if d.endswith(\"-x-v2\") and d[:-5] in folders)\n    paired_v1: list[list[dict]] = []\n    paired_v2: list[list[dict]] = []\n    per_variant = []\n    for f2 in v2_folders:\n        f1 = f2[:-5]\n        d1, d2 = os.path.join(decisions_dir, f1), os.path.join(decisions_dir, f2)\n        common = sorted({f for f in os.listdir(d1) if f.endswith(\".json\")} & {f for f in os.listdir(d2) if f.endswith(\".json\")})\n        if not common:\n            continue\n        c1 = [json.load(open(os.path.join(d1, f)))[\"turns\"] for f in common]\n        c2 = [json.load(open(os.path.join(d2, f)))[\"turns\"] for f in common]\n        paired_v1.extend(c1)\n        paired_v2.extend(c2)\n        a1, a2 = L.absolute_score(c1), L.absolute_score(c2)\n        per_variant.append({\n            \"variante\": f1,\n            \"chat_comuni\": len(common),\n            \"v1\": a1[\"p\"] if a1 else None,\n            \"v2\": a2[\"p\"] if a2 else None,\n        })\n    if not paired_v1:\n        return []\n\n    def summary(chats: list[list[dict]]) -> dict:\n        bot = [t for ts in chats for t in ts if t.get(\"role\") == \"assistant\" and not t.get(\"rete\")]\n        n = len(bot)\n        abs_s = L.absolute_score(chats)\n        blocked = round(sum(1 for t in bot if t.get(\"blockers\")) / n, 4) if n else None\n        grave = round(sum(1 for t in bot if L.worst_severity(t.get(\"blockers\") or []) == \"grave\") / n, 4) if n else None\n        return {\n            \"assoluto\": abs_s[\"p\"] if abs_s else None,\n            \"assoluto_min\": abs_s[\"low\"] if abs_s else None,\n            \"assoluto_max\": abs_s[\"high\"] if abs_s else None,\n            \"bloccanti\": blocked,\n            \"rotte_grave\": grave,\n        }\n\n    promoted = [\n        {\"id\": s.get(\"id\"), \"titolo\": s.get(\"titolo\"), \"pr\": s.get(\"pr\"), \"data\": (s.get(\"esito\") or {}).get(\"data\") or s.get(\"data\")}\n        for s in specs if (s.get(\"esito\") or {}).get(\"stato\") == \"promossa\" or s.get(\"tipo\") == \"correzione\"\n    ]\n    v1_info, v2_info = GIRI[\"v1\"], GIRI[\"v2\"]\n    return [\n        {\"id\": \"v1\", \"titolo\": v1_info[\"titolo\"], \"data\": v1_info[\"data\"], \"chat_comuni\": len(paired_v1),\n         \"varianti_comuni\": len(per_variant), \"modifiche_promosse\": [], **summary(paired_v1)},\n        {\"id\": \"v2\", \"titolo\": v2_info[\"titolo\"], \"data\": v2_info[\"data\"], \"chat_comuni\": len(paired_v2),\n         \"varianti_comuni\": len(per_variant), \"modifiche_promosse\": promoted, \"dettagli_varianti\": per_variant, **summary(paired_v2)},\n    ]\n\n\ndef self_test() -> int:\n    import tempfile\n    with tempfile.TemporaryDirectory() as tmp:\n        dec = os.path.join(tmp, \"decisioni\")\n        os.makedirs(os.path.join(dec, \"g-off\"), exist_ok=True)\n        os.makedirs(os.path.join(dec, \"g-off-x-v2\"), exist_ok=True)\n        json.dump({\"turns\": [{\"role\": \"assistant\", \"grid\": {\"G1\": 1.5}, \"blockers\": [\"troncata\"]}]}, open(os.path.join(dec, \"g-off\", \"qsa-local-a.json\"), \"w\"))\n        json.dump({\"turns\": [{\"role\": \"assistant\", \"grid\": {\"G1\": 3}, \"blockers\": []}]}, open(os.path.join(dec, \"g-off-x-v2\", \"qsa-local-a.json\"), \"w\"))\n        hist = storia_giri([{\"id\": \"fix1\", \"titolo\": \"Fix\", \"pr\": 1147, \"data\": \"2026-12-07\", \"esito\": {\"stato\": \"promossa\", \"data\": \"2026-12-07\"}}], decisions_dir=dec)\n        assert len(hist) == 2 and hist[0][\"assoluto\"] == 0.0 and hist[1][\"assoluto\"] == 100.0 and hist[1][\"modifiche_promosse\"][0][\"pr\"] == 1147, hist\n        convs = {\"a.json\": ({\"transcript\": [{\"role\": \"assistant\", \"seconds\": 5.0}]}, {\"turns\": [{\"role\": \"assistant\", \"grid\": {\"G1\": 3}, \"blockers\": [\"ID visibili\"]}]})}\n        s = side(convs, {\"a.json\"})\n        assert s[\"assoluto\"] == 0.0 and s[\"rotte_lieve\"] == 1.0 and s[\"rotte_grave\"] == 0.0, s\n        b_side = {\"turni\": 216, \"bloccanti\": 0.0417, \"bloccanti_max\": wilson(9 / 216, 216)[1], \"rotte_grave\": 0.0324, \"difetti\": {}, \"secondi\": 10.0}\n        a_noise = {\"turni\": 216, \"bloccanti\": 0.0463, \"rotte_grave\": 0.0185, \"difetti\": {}, \"secondi\": 10.0}\n        a_total_spike = {\"turni\": 216, \"bloccanti\": 0.12, \"rotte_grave\": 0.0185, \"difetti\": {}, \"secondi\": 10.0}\n        a_grave_spike = {\"turni\": 216, \"bloccanti\": 0.075, \"rotte_grave\": 0.075, \"difetti\": {}, \"secondi\": 10.0}\n        assert check({\"tipo\": \"bloccanti_non_peggio\"}, b_side, a_noise, {})[\"superato\"] is True\n        assert check({\"tipo\": \"bloccanti_non_peggio\"}, b_side, a_total_spike, {})[\"superato\"] is False\n        assert check({\"tipo\": \"bloccanti_non_peggio\"}, b_side, a_grave_spike, {})[\"superato\"] is False\n        assert change_verdict([\"funziona\", \"fermata\"]) == \"parziale\"\n        assert change_verdict([\"fermata\", \"fermata\"]) == \"fermata\"\n        assert change_verdict([\"funziona\", \"funziona\"]) == \"funziona\"\n    print(\"self-test ok\")\n    return 0\n\n\ndef main() -> int:\n    if \"--self-test\" in sys.argv:\n        return self_test()\n    specs = []\n    for path in sorted(glob.glob(os.path.join(EXPERIMENTS, \"*\", \"esperimento.json\"))):\n        spec = json.load(open(path))\n        spec[\"cartella\"] = os.path.relpath(os.path.dirname(path), os.path.join(ROOT, \"docs/audit\"))\n        specs.append(spec)\n    pairs = L.cached_pairs(JUDGE)\n    queue, now = queue_state(), datetime.datetime.now().astimezone()\n    me = open(os.path.abspath(__file__)).read()\n    order = queue.get(\"_order\") or []\n    doc = {\n        \"versione_domande\": L.VERSION,\n        \"giudice\": JUDGE,\n        \"aggiornato\": now.isoformat(timespec=\"minutes\"),\n        \"minuti_per_blocco\": round(queue.get(\"_minutes\", 15.0)),\n        \"blocchi_in_coda\": len(order),\n        **runner_status(),\n        \"storia_giri\": storia_giri(specs),\n        \"modifiche\": sorted((measure(s, pairs, queue, now) for s in specs), key=lambda e: e[\"data\"], reverse=True),\n        \"meta\": [{\"label\": \"experiment_rows.py\", \"value\": me, \"type\": \"code\", \"lang\": \"python\"}],\n    }\n    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(EXPERIMENTS, \"modifiche.json\")\n    with open(out, \"w\") as f:\n        json.dump(doc, f, ensure_ascii=False, indent=1)\n    print(out)\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "type": "code",
+   "lang": "python"
+  }
+ ]
+}

@@ -1,0 +1,2296 @@
+{
+ "instrument": "QPCS",
+ "channel": "local",
+ "counselor_id": 27,
+ "persona": "prolisso",
+ "language": "it",
+ "session": "convsim-qpcs-local-bfd2bdbd",
+ "transcript": [
+  {
+   "role": "assistant",
+   "step": "qpcs-intro",
+   "kind": "opening",
+   "content": "Ciao! Benvenuta, sono Luz. Mi farà molto piacere accompagnarti in questo percorso per esplorare il tuo profilo delle competenze strategiche, analizzando insieme i risultati dei tuoi test passo dopo passo. L'obiettivo è riconoscere le risorse personali che possono sostenerti nei tuoi studi e nei tuoi progetti futuri.\n\nDurante la nostra conversazione, ti porrò alcune domande aperte: sono pensate come inviti alla riflessione per aiutarti a esplorare la tua storia. Man mano che avanzeremo, ti spiegherò ogni concetto e mi assicurerò che tutto sia chiaro per te. Tutto quello che condividerai resterà confidenziale.\n\nC'è qualcosa in particolare che vorresti che io faccia durante la nostra conversazione? Ad esempio, posso aiutarti con la scelta delle parole o tradurre un concetto se non riesci a trovare il termine giusto in italiano; dimmi pure e terrò a mente la tua richiesta (puoi dirmelo anche in un secondo momento).\n\nQuando ti senti pronta, puoi cliccare sul pulsante \"Passaggio successivo\" nel pannello del percorso per iniziare l'analisi.",
+   "seconds": 7.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1049,
+    "sentences": 10,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ciao!",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-intro",
+   "content": "Ciao Luz! Mi fa davvero piacere che tu abbia deciso di accompagnarmi in questo percorso, perché onestamente mi sentivo un po' sopraffatta dalle recenti valutazioni e dai risultati che non capivo bene come interpretare. La verità è che ultimamente sono stata travolta da una marea di compiti interminabili di storia e matematica che sembrano non avere mai fine, ed è difficile concentrarsi quando la mente vaga continuamente tra il pensiero dei test e le preoccupazioni per l'esame di stato di mia sorella maggiore che si sta preparando. Anche a casa ho notato che mamma è più tranquilla rispetto ai soliti litigi su chi deve lavare i piatti, ma questo mi ha fatto un po' preoccupare perché spesso quando tutto sembra andare bene in famiglia, io sono quella che cerca disperatamente una via di fuga nella fantasia o nel gioco online per sfuggire alla pressione. Forse potresti aiutarmi a strutturare meglio le risposte prima di cliccare sul pulsante \"Passaggio successivo\", dato che ho paura di non essere abbastanza chiara sui miei obiettivi reali se non riesco a districare il nodo delle aspettative mie e delle mie genitori. Sono molto curiosa di capire come i risultati del questionario QPCS possano effettivamente tradursi in consigli pratici per le mio studio, magari con esempi concreti di come ho gestito un progetto scolastico recente o come ho aiutato la nonna a organizzare i suoi appuntamenti. Vorrei sapere se è normale sentirsi così \"in bilico\" tra il voler fare cose grandi e il timore di deludere chi ti sta vicino, perché temo che questa mia incertezza stia bloccando il mio potenziale invece di liberarlo. Resto in attesa delle tue istruzioni per procedere con l'analisi, ma se puoi anche darmi qualche spunto su come tradurre i miei pensieri un po' confusi in parole precise, mi sentirei già molto più pronta a iniziare."
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-intro",
+   "kind": "reply",
+   "content": "È del tutto comprensibile sentirsi sopraffatta quando le pressioni esterne e le aspettative familiari si intrecciano con i tuoi studi; è un peso non facile da portare da sola.\n\nTi aiuterò volentieri a mettere ordine nei tuoi pensieri: non preoccuparti di trovare subito \"parole precise\", il mio ruolo è proprio quello di ascoltare la tua storia e aiutarti a distinguere le tue corde da quelle degli altri. Non dobbiamo risolvere tutto subito; utilizzeremo i risultati del QPCS come una bussola per identificare le tue risorse e, nelle fasi successive, vedremo come trasformarle in azioni concrete per il tuo studio.\n\nPer quanto riguarda il tuo timore di non essere chiara, considera la nostra conversazione come uno spazio protetto: ogni tua riflessione, anche se ti sembra confusa, è un tassello importante per costruire il tuo profilo. Se in qualche momento ti senti persa tra i tuoi pensieri e quelli delle persone intorno a te, fermiamoci e riorganizziamo insieme le idee prima di procedere.\n\nTi va se iniziamo ad analizzare il tuo profilo, prendendoci il tempo necessario per sbrogliare ogni nodo che incontreremo lungo il cammino?",
+   "seconds": 24.4,
+   "error": null,
+   "signals": [
+    "AVANZA_STEP"
+   ],
+   "checks": {
+    "chars": 1136,
+    "sentences": 6,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "è del tutto comprensibile sentirsi sopraffatta quando le pressioni esterne e le aspettative familiari si intrecciano con",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-profilo",
+   "kind": "opening",
+   "content": "Iniziamo esplorando il tuo profilo, che è la mappa delle tue percezioni e delle tue risorse attuali. Prendi ogni punteggio non come un giudizio, ma come un punto di partenza per la nostra riflessione.\n\nS1 (Gestione delle emozioni) 3/9 Un fattore su cui lavorare. Quest'area misura la tua capacità di riconoscere, gestire e regolare le tue emozioni nelle diverse situazioni. Questo punteggio indica che, in momenti di forte pressione, potresti trovare difficile mantenere la calma e gestire l'impatto emotivo che le sfide scolastiche hanno su di te.\n\nS2 (Competenza comunicativa) 6/9 Buono. Questa dimensione riguarda la tua capacità di trasmettere informazioni e idee in modo chiaro e di ascoltare attivamente gli altri. Il tuo punteggio suggerisce che possiedi buone basi per comunicare con efficacia, pur avendo spazio per affinare la precisione dei tuoi messaggi.\n\nS3 (Volontà e perseveranza) 4/9 Buono. Questo ambito misura la tua determinazione e la capacità di mantenere lo sforzo nel tempo nonostante gli ostacoli. Un punteggio di questo tipo indica che possiedi la tenacia necessaria per affrontare i compiti, pur potendo trovare qualche difficoltà a mantenere una costanza costante quando la motivazione cala.\n\nS4 (Strategie e collaborazione) 5/9 Buono. Qui valutiamo la tua capacità di pianificare le azioni e lavorare in sinergia con gli altri per raggiungere un obiettivo. Il tuo punteggio indica che sai organizzarti e collaborare, pur avendo margini per ottimizzare i metodi che utilizzi per gestire i carichi di lavoro.\n\nS5 (Fiducia e progetto di vita) 7/9 Un tuo punto di forza. Quest'area misura la consapevolezza del tuo percorso, la fiducia nelle tue capacità e la chiarezza sui tuoi obiettivi futuri. Questo punteggio riflette una solida visione di te stessa e delle tue aspirazioni, che rappresenta una base importante per il tuo percorso di studi.\n\nEcco come si raggruppano le tue aree in base alle tue auto-valutazioni:\n\nUn tuo punto di forza\nS5 (Fiducia e progetto di vita)\n\nBuono\nS2 (Competenza comunicativa)\nS3 (Volontà e perseveranza)\nS4 (Strategie e collaborazione)\n\nUn fattore su cui lavorare\nS1 (Gestione delle emozioni)\n\nConsiderando questi risultati, c'è un'area in particolare tra quelle che hai indicato come \"buone\" o \"punto di forza\" che ti incuriosisce di più o di cui vorresti parlare per prima?",
+   "seconds": 29.1,
+   "error": null,
+   "signals": [
+    "AVANZA_STEP"
+   ],
+   "checks": {
+    "chars": 2333,
+    "sentences": 27,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "iniziamo esplorando il tuo profilo, che è la mappa delle tue percezioni e delle tue risorse attuali.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-profilo",
+   "content": "Ciao Luz! Grazie mille per questo messaggio, perché mi hai fatto sentire subito meno sola a gestire tutto questo caos dentro di me. Leggere quei punteggi è stato un po' come scoprire di avere una mappa del tesoro che non conoscevo nemmeno esistesse, anche se alla fine ho un po' paura che la \"corsa al tesoro\" per il mio futuro si trasformi in una marcia a piedi senza scarpe quando mi trovo davanti a quella montagna di esercizi di fisica. Ad esempio, l'altra sera mia sorella mi ha detto che le mie ansie sembrano quelle di chi deve andare alle olimpiadi, mentre io sono convinta che basterebbe un pizzico più di calma per far funzionare la macchina da presa della mente; forse è vero perché ieri ho passato tre ore a rivedere lo stesso problema di chimica senza capire nulla, sentendomi come se fossi bloccata in una nuvola di nebbia e non riuscissi ad afferrare i concetti base. A casa mia c'è sempre un po' di tensione, anche se mamma oggi è stata più dolce, forse perché ha letto le mie note sull'esame della sorella e si è sentita meno responsabile del mio rendimento scolastico; questa dinamica familiare mi confonde talvolta perché non so bene quanto la loro pressione sia reale e quanto invece io me la inventi solo per spaventarmi da sola. Forse potresti aiutarmi a capire meglio come tradurre questi risultati in azioni concrete, tipo come posso trasformare la mia capacità di ascoltare (quella nota nel punteggio S2) per gestire al meglio le discussioni con i compagni di gruppo quando dobbiamo preparare il progetto sulla rivoluzione industriale. Mi sembra strano che mi senta così debole nella gestione delle emozioni quando so già di essere brava a organizzare la mia agenda scolastica, ma forse è proprio lì che sta il nodo: riesco a pianificare gli orari ma non riesco a calmare"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-profilo",
+   "kind": "reply",
+   "content": "La tua immagine della \"macchina da presa\" che si ferma in una nuvola di nebbia descrive molto bene quello che accade quando le emozioni prendono il sopravvento sulla logica: la mappa c'è, ma la nebbia rende difficile vederla.\n\nÈ molto interessante quello che dici sulla differenza tra pianificare l'agenda e \"calmare\" il rumore interno. Il tuo punteggio in **S4 (Strategie e collaborazione)** ti dice che sai benissimo come costruire un piano e organizzare il tuo tempo, ma il punteggio in **S1 (Gestione delle emozioni)** suggerisce che, quando l'ansia sale, quella struttura può sembrare fragile. In pratica, la tua capacità di organizzazione è un'ottima ancora, ma la gestione delle emozioni è la protezione che ti serve per non lasciarti sommergere dalle onde quando il mare si agita.\n\nPer quanto riguarda la tua domanda sulla **S2 (Competenza comunicativa)**, il fatto che tu sia brava ad ascoltare è una risorsa preziosa proprio per i lavori di gruppo. Significa che hai la capacità di cogliere le sfumature e le necessità dei tuoi compagni; questa \"capacità di ascolto\" può diventare uno strumento per mediare e trovare un terreno comune durante le discussioni sulla rivoluzione industriale, aiutandoti a guidare il gruppo invece di sentirti sopraffatta dal conflitto.\n\nIn questo momento, se volessimo approfondire un po' di più, ti andrebbe di esplorare come quella \"nebbia\" che descrivi nei momenti di blocco (come con la chimica) possa essere gestita meglio attraverso la consapevolezza delle tue emozioni?",
+   "seconds": 8.7,
+   "error": null,
+   "signals": [
+    "AVANZA_STEP"
+   ],
+   "checks": {
+    "chars": 1516,
+    "sentences": 7,
+    "questions": 1,
+    "sycophancy": [
+     "brava",
+     "molto interessante",
+     "è un'ottima",
+     "molto bene"
+    ],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S1",
+     "S2",
+     "S4"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la tua immagine della \"macchina da presa\" che si ferma in una nuvola di nebbia descrive molto bene quello che accade qua",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-emozioni",
+   "kind": "opening",
+   "content": "È molto prezioso quanto hai condiviso sulla distinzione tra la tua capacità di pianificare e la difficoltà di calmare il rumore interiore.\n\nIniziamo ora ad approfondire la tua percezione sulla **Gestione delle emozioni**. Questa area riguarda il modo in cui riconosci e gestisci l'ansia, la paura di sbagliare e la tensione che emerge quando ti trovi davanti a compiti difficili o impegnativi. La tua autovalutazione (S1: 3/9) suggerisce che questa sia un'area in cui senti di avere più spazio per crescere, specialmente quando la \"nebbia\" emotiva rende difficile mantenere la calma durante lo studio.\n\nQuando ti trovi davanti a un compito impegnativo, come ad esempio un problema di chimica che non riesci a risolvere o una verifica imminente, cosa fai concretamente nel momento esatto in cui senti che la tensione inizia a salire?",
+   "seconds": 23.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 832,
+    "sentences": 5,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S1"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "è molto prezioso quanto hai condiviso sulla distinzione tra la tua capacità di pianificare e la difficoltà di calmare il",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-emozioni",
+   "content": "Ciao Luz! Beh, direi proprio che la domanda ha colpito nel segno perché mi ha fatto venire subito in mente quella scena di ieri sera mentre ero bloccata su quel problema di chimica e sentivo le mani che mi tremavano tantissimo. In realtà non ho fatto proprio nulla di utile come suggerisci; invece di analizzare cosa pensavo, sono andata a correre al bagno per evitare di urlare dal panico, poi sono tornata alla scrivania ma la mente continuava a vagare verso i social network e la paura di deludere mamma che è venuta a controllare tre volte se stavo capendo la reazione acido-base. Ho cercato di ragionare con calma dicendomi che dovevo fare un respiro profondo, ma ogni volta che chiudevo gli occhi vedevo solo le note rosse della sorella e pensavo che fosse colpa mia se non riuscivo a concentrarmi mentre lei studiava per l'università. Forse potrei essere più onesta sull'idea che spesso la \"nebbia\" nasce proprio dal timore di non avere abbastanza tempo per tutto, dato che il pomeriggio lo passo sempre divisa tra dover finire i compiti e dover aiutare papà con le riparazioni della sua macchina vecchia. Se avessi avuto un minuto in più per spiegare tutto senza preoccuparmi di essere giudicata come pigra o disattenta, forse avrei potuto trasformare quell'ansia in una spinta migliore invece che in un blocco totale. Mi piacerebbe molto se potessimo provare a simulare insieme qualche piccolo esercizio per gestire questa tensione prima di iniziare lo studio vero e proprio, magari immaginando di essere già nella stanza degli esami con il timer acceso e vedere come reagisco in quel momento specifico. Sarebbe stato bello anche avere qualche consiglio su come parlarne con i miei genitori senza che la conversazione finisca con un rimprovero o con il classico \"sei troppo grande per queste cose\", perché onestamente mi sembra di stare costru"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-emozioni",
+   "kind": "reply",
+   "content": "La tua descrizione è moltoespressiva: le mani che tremano e la mente che scappa sui social sono segnali tipici di come il tuo corpo cerchi di \"fuggire\" da una pressione che percepisci come troppo grande da gestire in quel momento.\n\nQuesta dinamica mostra come la tua autovalutazione su **S1 (Gestione delle emozioni)** si manifesti nel passaggio dal pensiero all'azione: quando la nebbia si fa densa, la tua mente cerca una via di fuga immediata per proteggerti dal senso di inadeguatezza o dalla paura di deludere chi ami. È come se la tua \"energia\" venisse dispersa nel cercare di gestire contemporaneamente la chimica, la preoccupazione per tua sorella e la gestione del tuo tempo, lasciandoti senza risorse per restare calma sul presente.\n\nPer quanto riguarda la tua richiesta di simulazioni o consigli su come parlare con i tuoi genitori, queste sono sfide molto concrete. In questa fase del nostro percorso, però, stiamo esplorando le radici delle tue reazioni; le strategie pratiche e gli esercizi specifici li approfondiremo insieme nella fase finale dedicata alle **Strategie e consigli**.\n\nConsiderando quello che hai raccontato, quando senti che la tua mente \"scappa\" sui social o verso i pensieri su tua sorella, cosa succederebbe se provassi a identificare, anche solo per un istante, quale di queste tre preoccupazioni (il tempo, il giudizio di tua madre o il confronto con tua sorella) sta pesando di più in quel preciso secondo?",
+   "seconds": 19.2,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1444,
+    "sentences": 6,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S1"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la tua descrizione è moltoespressiva: le mani che tremano e la mente che scappa sui social sono segnali tipici di come i",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-comunicazione",
+   "kind": "opening",
+   "content": "Capire come gestire le tue emozioni è il primo passo per proteggere la tua energia mentale quando la \"nebbia\" si fa troppo densa.\n\nPassiamo ora a esplorare la tua **Competenza comunicativa**. Questa area riguarda la capacità di esprimere le tue idee in modo chiaro, assicurarti di essere compresa e, allo stesso tempo, ascoltare e comprendere gli altri, specialmente quando interagisci con persone nuove o in contesti importanti. La tua autovalutazione (S2: 6/9) indica che hai una buona padronanza di queste abilità relazionali.\n\nPer iniziare questa riflessione, cosa fai concretamente quando hai bisogno di condividere le tue idee o i tuoi dubbi durante lo studio o durante un lavoro di gruppo?",
+   "seconds": 13.3,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 696,
+    "sentences": 5,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S2"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "capire come gestire le tue emozioni è il primo passo per proteggere la tua energia mentale quando la \"nebbia\" si fa trop",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-comunicazione",
+   "content": "Ciao Luz! Beh, direi proprio che la domanda ha colpito nel segno perché mi ha fatto venire subito in mente quella scena di ieri sera mentre ero bloccata su quel problema di chimica e sentivo le mani che mi tremavano tantissimo. In realtà non ho fatto proprio nulla di utile come suggerisci; invece di analizzare cosa pensavo, sono andata a correre al bagno per evitare di urlare dal panico, poi sono tornata alla scrivania ma la mente continuava a vagare verso i social network e la paura di deludere mamma che è venuta a controllare tre volte se stavo capendo la reazione acido-base. Ho cercato di ragionare con calma dicendomi che dovevo fare un respiro profondo, ma ogni volta che chiudevo gli occhi vedevo solo le note rosse della sorella e pensavo che fosse colpa mia se non riuscivo a concentrarmi mentre lei studiava per l'università. Forse potrei essere più onesta sull'idea che spesso la \"nebbia\" nasce proprio dal timore di non avere abbastanza tempo per tutto, dato che il pomeriggio lo passo sempre divisa tra dover finire i compiti e dover aiutare papà con le riparazioni della sua macchina vecchia. Se avessi avuto un minuto in più per spiegare tutto senza preoccuparmi di essere giudicata come pigra o disattenta, forse avrei potuto trasformare quell'ansia in una spinta migliore invece che in un blocco totale. Mi piacerebbe molto se potessimo provare a simulare insieme qualche piccolo esercizio per gestire questa tensione prima di iniziare lo studio vero e proprio, magari immaginando una scena in cui io stessa sono il regista della mia tranquillità."
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-comunicazione",
+   "kind": "reply",
+   "content": "Questa tua narrazione rivela molto: il momento in cui \"scappi\" verso i social o verso il bagno è una reazione istintiva a una comunicazione interiore che non riesce a trovare una via d'uscita chiara. \n\nLa tua autovalutazione sulla **Competenza comunicativa** (S2: 6/9) suggerisce che, sebbene tu abbia buone capacità relazionali, esiste una discrepanza tra ciò che vorresti comunicare e ciò che riesci a trasmettere quando la pressione aumenta. Nel racconto che fai, sembra che il timore di essere giudicata \"pigra\" o \"disattenta\" agisca come un filtro: invece di esprimere il tuo reale bisogno di tempo o supporto, la tua mente si chiude in un blocco, come se non trovassi le parole giuste per spiegare quanto sia pesante gestire tutto contemporaneamente (i compiti, il supporto a tuo padre, il confronto con tua sorella).\n\nIn questi momenti di \"blocco\" davanti a un problema difficile, cosa succede se provi a fermarti un istante e a dirti \"non capisco questo passaggio\" o \"ho bisogno di una pausa\" invece di cercare di risolvere tutto da sola nel silenzio?",
+   "seconds": 7.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1059,
+    "sentences": 4,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S2"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "questa tua narrazione rivela molto: il momento in cui \"scappi\" verso i social o verso il bagno è una reazione istintiva ",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-volizione",
+   "kind": "opening",
+   "content": "La tua capacità di riconoscere il peso del giudizio interno è un passo importante per definire come gestisci la tua determinazione quotidiana.\n\nPassiamo ora alla tua **Volontà e perseveranza**. Questa area riguarda la tua capacità di mantenere la concentrazione e portare a termine ciò che inizi, anche quando il compito diventa ripetitivo, stancante o difficile. La tua autovalutazione per quest'area (S3: 4/9) indica una percezione di una determinazione che può vacillare sotto sforzo.\n\nQuando lo studio diventa particolarmente noioso o ti senti mentalmente stanca durante una sessione di studio, cosa fai concretamente per restare sulla traccia o per superare quel momento di resistenza?",
+   "seconds": 13.5,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 690,
+    "sentences": 5,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S3"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la tua capacità di riconoscere il peso del giudizio interno è un passo importante per definire come gestisci la tua dete",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-volizione",
+   "content": "Beh, se mi chiedi cosa faccio quando la materia si fa pesante e le pagine sembrano non finire mai, beh, in realtà il mio unico modo per scampare a quella noia schiacciante è proprio distrarmi con qualcosa che ho visto nei video su TikTok o sui reel di YouTube, sperando solo che il mio cervello riesca a smettere di concentrarsi sui numeri dell'equazione stechiometrica. Mi succede spesso che mi alzi dal banco e vada in corridoio a chiacchierare con i compagni per far passare un momento di stanchezza, pensando però che stia solo cercando di ricaricare le batterie invece di evitare il confronto con la difficoltà del compito in classe; è strano perché so bene che se lo faccio troppe volte finirò con l'arrivare a casa senza aver nemmeno iniziato i compiti della sera e questo mi lascia un senso di colpa enorme quando mia mamma mi chiede dove sono rimasto. A volte proviamo a fare esercizi a coppie con il mio compagno di banco, ma poi lui inizia a ridere per le cose che dice e io finisco per smettere proprio lì perché ho paura di sembrare stupida se non riesco a seguire il ragionamento logico che propone. Quando la fatica è troppa, mi capita di aprire l'agenda solo a caso per segnare una data qualsiasi invece di annotare cosa devo studiare domani, come se fosse un modo per dire al mio cervello \"ho finito per oggi\" anche se in realtà ho fatto solo tre domande su dieci. Forse il problema non è proprio la volontà in sé, ma il fatto che mi sento sempre sopraffatta dalla paura di sbagliare e di dover poi ripassare tutto da zero la sera prima dell'interrogazione; sarebbe bello se potessi capire come distinguere tra quella stanchezza che arriva davvero dopo ore di studio e quella che invece è solo scusa per non affrontare un testo che non mi"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-volizione",
+   "kind": "reply",
+   "content": "È molto chiaro come la tua **Volontà e perseveranza** (S3: 4/9) sia influenzata da una \"doppia battaglia\": da un lato devi lottare contro la noia della materia, dall'altro devi proteggerti dalla paura di sbagliare o di sembrare \"stupida\" davanti agli altri.\n\nQuando scegli di scappare su TikTok o di chiacchierare in corridoio, la tua mente non sta solo cercando riposo, ma sta cercando di gestire il disagio che un compito difficile ti provoca. È come se la \"noia\" fosse in realtà un segnale di allerta: quando l'equazione diventa complicata, il cervello cerca una via di fuga immediata per non affrontare la possibilità di fallire. Anche il gesto di segnare una data a caso sull'agenda, pur essendo un gesto di chiusura, sembra quasi un modo per dare a te stessa il \"permesso\" di smettere di lottare contro quella sensazione di sopraffazione.\n\nIn queste situazioni, quando senti che la noia o la stanchezza iniziano a prevaricare la tua concentrazione, quale delle due resistenze senti essere più difficile da gestire: la noia del compito ripetitivo o la paura di non essere all'altezza del ragionamento logico?",
+   "seconds": 7.8,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1113,
+    "sentences": 5,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S3"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "è molto chiaro come la tua volontà e perseveranza (s3: 4/9) sia influenzata da una \"doppia battaglia\": da un lato devi l",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-apprendimento",
+   "kind": "opening",
+   "content": "È interessante notare come la tua volontà sia così legata alla gestione della frustrazione, un elemento che influisce profondamente su come organizzi il tuo percorso.\n\nPassiamo ora alle **Strategie e collaborazione** (S4: 5/9). Questa area riguarda il modo in cui impari, ovvero come colleghi le nuove informazioni a quelle che già possiedi, come individui i concetti fondamentali e come lavori con gli altri per raggiungere un obiettivo comune. La tua autovalutazione suggerisce che possiedi buone basi per organizzare il tuo studio e collaborare, ma che ci sia spazio per affinare ulteriormente gli strumenti che usi.\n\nQuando ti trovi davanti a un nuovo argomento o a un materiale di studio mai visto prima, quali strategie o passaggi segui concretamente per provare a comprenderlo e \"metterlo a fuoco\"?",
+   "seconds": 13.4,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 805,
+    "sentences": 5,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S4"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "è interessante notare come la tua volontà sia così legata alla gestione della frustrazione, un elemento che influisce pr",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-apprendimento",
+   "content": "Beh, sai, quando mi capita di aprire un libro su un argomento completamente nuovo, come ad esempio la storia dell'arte o la biologia cellulare, la mia prima reazione è spesso quella di guardarlo con uno sguardo così vuoto da sembrare quasi che il testo fosse scritto in un linguaggio alieno. Invece di cercare attivamente le parole chiave per ancorarmi a qualcosa che già conosco, finisco per sfogliare le pagine velocemente cercando solo immagini colorate o schemi grafici che mi diano l'impressione di aver capito senza dover realmente sforzare il cervello sui concetti teorici. Se riesco a trovare un video su YouTube dove lo spiegano in modo divertente con dei disegni animati, sì, lì forse mi concentro davvero e inizio a collegare le nuove informazioni al mondo reale, ma appena devo leggere solo testo denso per ore intere, la mia mente inizia già a vagare verso il pensiero di andare a prendere un caffè con i miei amici del liceo o di controllare se c'è qualche novità sui social. Quando vado a scuola e il professore spiega qualcosa che non ho mai visto prima, spesso ho paura di alzare la mano perché mi sembra che tutti gli altri abbiano già le basi solide mentre io devo rimettere insieme un mosaico completo da zero, quindi preferisco ascoltare in silenzio anche se dentro penso \"non ci sono riuscito\", finendo col non chiedere chiarimenti e accumulare dubbi che poi esplodono il giorno dopo a casa. A volte provo a studiare con i compagni di banco, ma succede spesso che uno dei due inizi a ridere di una battuta o a parlare di qualcosa di altro mentre l'altro cerca di spiegare la struttura del DNA, e io mi blocco pensando che sia inutile perdere tempo insieme se non c'è un metodo chiaro da seguire, quindi alla fine chiudo il quaderno prima ancora di aver finito l'argomento. Credo che il mio problema principale non sia la mancanza di"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-apprendimento",
+   "kind": "reply",
+   "content": "La tua descrizione rivela una dinamica molto specifica: la tua mente cerca scorciatoie visive (immagini, video animati) perché il testo denso ti risulta, in questo momento, un muro difficile da scalare senza una guida che lo renda \"amichevole\".\n\nQuesta tua autovalutazione sulle **Strategie e collaborazione** (S4: 5/9) mostra che possiedi una capacità di connessione con la realtà quando i contenuti sono presentati in modo stimolante, ma che fai fatica a gestire l'autonomia necessaria quando devi decodificare concetti teorici complessi da sola. Il fatto che tu preferisca restare in silenzio per paura di sembrare impreparata crea un circolo vizioso: accumuli dubbi che poi diventano ostacoli ancora più alti da superare da sola a casa, aumentando quella sensazione di sopraffazione che abbiamo visto prima.\n\nQuando ti trovi di fronte a un passaggio di testo particolarmente denso o \"alieno\" e senti che la tua mente inizia a vagare, cosa proveresti a fare per \"spezzare\" quel blocco mentale senza dover necessariamente abbandonare lo studio o passare ai social?",
+   "seconds": 8.9,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1066,
+    "sentences": 4,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S4"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la tua descrizione rivela una dinamica molto specifica: la tua mente cerca scorciatoie visive (immagini, video animati) ",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-fiducia",
+   "kind": "opening",
+   "content": "Capisco come la difficoltà di decifrare testi complessi possa logorare la tua energia, ma la tua capacità di connettere le informazioni al mondo reale quando lo stimolo è giusto è un talento prezioso.\n\nPassiamo ora alla **Fiducia e progetto di vita** (S5: 7/9). Questa area riguarda quanto ti senti capace di avere successo nelle tue attività e se hai un senso chiaro di ciò che è importante per te e un'idea definita per il tuo futuro. La tua autovalutazione indica che hai una percezione di fiducia piuttosto solida nelle tue capacità e nella direzione che vuoi intraprendere.\n\nConsiderando la tua determinazione verso un obiettivo così ambizioso come Medicina, in che modo la tua fiducia nelle tue capacità influenza le scelte che fai oggi riguardo ai tuoi studi e ai tuoi progetti per il futuro?",
+   "seconds": 18.6,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 799,
+    "sentences": 5,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S5"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "capisco come la difficoltà di decifrare testi complessi possa logorare la tua energia, ma la tua capacità di connettere ",
+    "notebook_terms": [
+     "medicina"
+    ],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-fiducia",
+   "content": "Beh, sai, quando penso a Medicina, mi sembra di avere una bussola interna che non smette mai di vibrare anche quando tutto intorno è confuso, ma questa fiducia diventa un po' fragile proprio quando devo scegliere tra studiare o semplicemente esistere. Credo davvero che, se ci provo con costanza e non mi abbato al primo ostacolo, riuscirò a superare i test d'ingresso e a entrare in quella facoltà che ho sempre sognato, anche se ora mi sento di dover \"salvare\" la mia autostima a ogni turno di studio. La mia determinazione mi fa credere che Medicina sia l'unica strada vera per me, ma al tempo stesso temo che questa voglia così forte di successo possa essere un'arma a doppio taglio se non riesco a gestire il fallimento quando le cose non vanno come previsto. Spesso mi immagino già mentre tengo la mano al chirurgo o durante i turni in ospedale, e questo futuro concreto mi dà una forza incredibile per sopportare le notti insonni o i voti bassi di oggi. Tuttavia, c'è un lato oscuro: a volte penso \"e se non ce la faccio davvero?\", e in quei momenti il pensiero della laurea diventa meno luminoso e più distante, facendomi quasi smettere di vedere la fatica come un passo necessario verso quel traguardo. Forse è questo dualismo tra speranza e paura del fallimento a influenzare le mie scelte quotidiane: studio perché credo di poterlo fare, ma talvolta mi ritiro per proteggere il mio orgoglio da una possibile sconfitta. Alla fine, però, so che quella fiducia non deve essere cieca, ma costruita giorno dopo giorno anche attraverso piccoli successi, come aver risolto un dubbio in classe o aver finito un capitolo di biologia senza scappare al telefono."
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-fiducia",
+   "kind": "reply",
+   "content": "È un'immagine molto potente quella della \"bussola che vibra\": indica che la tua visione di Medicina non è un capriccio passeggero, ma una parte profonda della tua identità. Tuttavia, come hai notato con estrema lucidità, questa fiducia è attualmente legata molto strettamente all'esito finale: se il traguardo è l'unica fonte di validazione della tua autostima, ogni ostacolo lungo il cammino può sembrare una minaccia diretta alla tua identità, rendendo il \"fallimento\" un concetto quasi insostenibile.\n\nLa tua autovalutazione (S5: 7/9) riflette proprio questa forte connessione tra il tuo progetto di vita e la tua fiducia: hai una visione chiara, ma questa visione è talmente grande che a volte ti spinge a \"difenderti\" dai momenti di difficoltà per non sentire il peso del dubbio. È una dinamica comune quando si insegue un obiettivo così significativo, dove la passione diventa il carburante, ma la paura di non essere \"abbastanza\" può diventare un freno.\n\nIn questi momenti di dubbio, quando la \"bussola\" sembra vacillare e la paura di non farcela diventa pesante, come cambia il tuo modo di affrontare il materiale di studio più difficile: cerchi di superarlo subito per \"dimostrare\" a te stessa che puoi farcela, o tendi a cercare una tregua per proteggere la tua mente dalla pressione?",
+   "seconds": 9.5,
+   "error": null,
+   "signals": [
+    "AVANZA_STEP"
+   ],
+   "checks": {
+    "chars": 1294,
+    "sentences": 5,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S5"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "è un'immagine molto potente quella della \"bussola che vibra\": indica che la tua visione di medicina non è un capriccio p",
+    "notebook_terms": [
+     "medicina"
+    ],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [
+     "non è un capriccio passeggero, ma una parte profonda della tua "
+    ],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-sintesi",
+   "kind": "opening",
+   "content": "Abbiamo esplorato insieme le tue percezioni su Gestione delle emozioni, Competenza comunicativa, Volontà e perseveranza, Strategie e collaborazione e infine la tua Fiducia e progetto di vita.\n\nIl tuo profilo mostra un quadro molto chiaro: hai una **Fiducia e progetto di vita (S5: 7/9)** solida, con Medicina come bussola interiore costante, e una buona **Competenza comunicativa (S2: 6/9)** che ti permette di connettere le informazioni al mondo reale. Tuttavia, la tua autovalutazione indica che la **Gestione delle emozioni (S1: 3/9)** è un'area che senti più fragile; la \"nebbia\" che senti quando ti senti sopraffatta è il segnale che la pressione può a volte offuscare la tua visione. Anche la **Volontà e perseveranza (S3: 4/9)** e le **Strategie e collaborazione (S4: 5/9)** mostrano che, sebbene tu sia capace di restare sui binari del tuo obiettivo, il percorso è spesso ostacolato dalla paura di sbagliare o dalla difficoltà di decodificare testi complessi senza supporto.\n\nLe tue risorse principali sono la tua determinazione incrollabile e la capacità di vedere il valore pratico delle cose. Per lavorare sulle aree di minore sicurezza, ti suggerisco di **suddividere i blocchi di studio \"alieni\" in micro-obiettivi di 15 minuti**, per \"spezzare\" la nebbia prima che diventi troppo densa. Potremo ripassare insieme questo piano di micro-obiettivi tra 7, 30 e 90 giorni per vedere come influisce sulla tua stanchezza mentale.\n\nGuardando alla tua \"bussola\", quale piccolo successo quotidiano di oggi potresti celebrare come prova della tua capacità di farvi strada verso Medicina?",
+   "seconds": 29.1,
+   "error": null,
+   "signals": [
+    "AVANZA_STEP"
+   ],
+   "checks": {
+    "chars": 1590,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "abbiamo esplorato insieme le tue percezioni su gestione delle emozioni, competenza comunicativa, volontà e perseveranza,",
+    "notebook_terms": [
+     "medicina"
+    ],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-sintesi",
+   "content": "Beh, sai che quando mi sento sopraffatta da questa nebbia di dubbi, la mia prima reazione è spesso quella di chiudermi in camera e guardare il soffitto per almeno mezz'ora, ripassando mentalmente tutte le cose che ho sbagliato o non capito a scuola quel giorno; poi però arriva un momento in cui devo andare a prendere i libri perché so che se smetto, la paura del fallimento diventa ancora più grande di quella di studiare. Ho provato a usare quei micro-obiettivi che mi hai suggerito dividendo lo studio di biologia cellulare in blocchi di 15 minuti, e ho scoperto che anche solo leggere il titolo di tre paragrafi per quel lasso di tempo è già un successo enorme che non avevo mai considerato; la sera prima dell'interrogazione di storia dell'arte mi sono sentita così stanca da voler cancellare tutto e andare a dormire, ma poi ho pensato al sogno di essere chirurgo e ho deciso di leggere solo due pagine del manuale con una penna in mano per cerchiare le parole chiave che non conoscevo. A casa mia il padre spesso fa finta di nulla quando vedo i voti bassi, dicendo che è solo \"la fase\" e che io sto crescendo, ma a volte mi sentirei più compresa se vedesse quanto la pressione pesa sulle mie spalle invece di aspettarsi già che sia perfetta in tutto; però grazie alla nostra chiacchierata ho capito che non devo aspettare il giorno del test d'ingresso per dimostrarmi a me stessa che sono capace, ma posso costruire quella fiducia passo dopo passo anche nei momenti più grigi. Se domani al liceo incontro un professore che spiega qualcosa in modo noioso come quello di chimica analitica, invece di chiudere il quaderno e pensare a quanto sto facendo male, forse provverò ad alzare la mano per chiedere: \"Puoi spiegarmi questo concetto con un esempio del mondo reale?\","
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-sintesi",
+   "kind": "reply",
+   "content": "Il tuo racconto mette in luce la forza della tua \"bussola\": la capacità di scegliere di leggere quelle due pagine di storia dell'arte, nonostante la stanchezza, dimostra che la tua determinazione è una risorsa concreta e potente.\n\nAnalizzando il tuo percorso, emergono tre pilastri fondamentali:\n1. La tua **Fiducia nel progetto di vita** (S5) è la tua forza motrice, quella che ti permette di non mollare quando la fatica si fa sentire.\n2. La tua **Competenza comunicativa** (S2) si sta trasformando in uno strumento attivo: il tuo proposito di chiedere un esempio reale in chimica è un modo concreto per trasformare un momento di \"nebbia\" in un'opportunità di apprendimento.\n3. La consapevolezza sulla **Gestione delle emozioni** (S1) ti sta aiutando a distinguere tra la stanchezza reale e quella causata dalla paura del fallimento.\n\nHai già accettato di applicare i **micro-obiettivi di 15 minuti** per spezzare i blocchi di studio più difficili. Come nuova strategia, potresti provare a **identificare un \"momento di pausa attiva\"** di 5 minuti dopo ogni micro-obiettivo completato, per resettare la mente prima di passare al blocco successivo.\n\nGuardando a questo percorso, quale di questi piccoli gesti quotidiani — i 15 minuti di biologia o la richiesta di un esempio pratico — senti che ti darà più forza la prossima volta che ti sentirai \"in bilico\"?",
+   "seconds": 44.1,
+   "error": null,
+   "signals": [
+    "AVANZA_STEP"
+   ],
+   "checks": {
+    "chars": 1360,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S1",
+     "S2",
+     "S5"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "il tuo racconto mette in luce la forza della tua \"bussola\": la capacità di scegliere di leggere quelle due pagine di sto",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-strategie",
+   "kind": "opening",
+   "content": "Il tuo profilo rivela una storia di grande determinazione, dove la tua **Fiducia e progetto di vita** (S5: 7/9) funge da bussola costante verso il tuo sogno di diventare chirurgo. Questa forza interiore ti permette di superare i momenti di stanchezza, trasformando la paura in azione.\n\nTuttavia, la tua **Gestione delle emozioni** (S1: 3/9) indica che la \"nebbia\" che senti quando ti senti sopraffatta è un segnale importante: la pressione può rendere difficile distinguere la fatica fisica da quella mentale causata dall'ansia. Per gestire questi momenti, ti suggerisco la strategia di **dare un nome e una misura alla tensione** (Dare un nome e una misura alla tensione): quando senti quella nebbia, prova a dare un nome a ciò che provi e a dare un valore da 1 a 10 alla tua ansia. Questo ti aiuterà a non lasciarti travolgere dal sentimento.\n\nInoltre, per supportare la tua **Volontà e perseveranza** (S3: 4/9) nei momenti di stanchezza estrema, potresti adottare la tecnica dei **passi brevi e punto di ripresa** (Passi brevi e punto di ripresa), fissando obiettivi minimi e raggiungibili che ti permettano di sentirti in grado di continuare senza sentirti schiacciata.\n\nQuale di queste due strategie — dare un nome alla tua tensione o suddividere il lavoro in passi minimi — senti più vicina alla tua necessità per affrontare la prossima sfida di studio?",
+   "seconds": 15.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1359,
+    "sentences": 7,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S1",
+     "S3",
+     "S5"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "il tuo profilo rivela una storia di grande determinazione, dove la tua fiducia e progetto di vita (s5: 7/9) funge da bus",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcs-strategie",
+   "content": "Senti, dire che mi sento \"vicina\" a una strategia è facile quando si sta seduti tranquilli qui al computer, ma nella realtà delle cose, quando la nebbia arriva davvero forte e mi blocco sul testo di anatomia, quella di dare un nome alla tensione sembra essere l'unica che ha senso per me. Se potessi dire ad alta voce \"sono ansiosa 7 su 10\" invece di sentire solo quel peso indistinto sulle spalle, forse riuscirei a distaccarmi dal problema come se fosse un oggetto esterno e non fossio io stessa la minaccia; però quando torno da scuola e vedo mio padre che si alza per prepararmi il cibo senza dire una parola, so che ha bisogno anche lui di sentirsi utile nel sostenere questo nostro sogno comune. Ieri sera ho provato a fare quei 15 minuti su biologia cellulare e poi fermarmi proprio come avevi detto, ma quella pausa attiva di 5 minuti mi è sembrata quasi un lusso incomprensibile perché la mente voleva subito tornare alle formule che non ricordo; forse il problema è che per me studiare non è solo raccogliere informazioni, è un modo per dimostrare al mondo che sono degna di stare a questa altezza e che non sono una bugiarda quando dico di amare tanto Medicina. Se domani all'insegnante di chimica chiederò quel esempio pratico invece di cercare di capire da sola tutto in due minuti, spero almeno che lui veda il mio desiderio di imparare davvero e non solo la mia paura di fallire davanti alla lavagna; mi fa anche un po' pensare che forse quella \"bussola\" che vibra tanto a volte ha bisogno di una rotta diversa per evitare di impazzire quando non trova subito le coordinate giuste. Non voglio diventare perfetta o indistruttibile perché so che anche i migliori chirurghi sbagliano e devono imparare dagli errori, ma quel mio orgoglio ferito dalla paura dell'insuccess"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcs-strategie",
+   "kind": "reply",
+   "content": "Capisco perfettamente quanto possa essere difficile distinguere la tua identità dal peso della tua ansia; quando la \"nebbia\" è densa, identificare l'emozione come un oggetto esterno — un \"ansia 7 su 10\" — può agire come un ancoraggio per non lasciarti sommergere.\n\nQuesta consapevolezza è fondamentale per la tua **Gestione delle emozioni** (S1). Accettare che non devi essere \"indistruttibile\" per essere degna del tuo sogno è un passo enorme verso una fiducia più solida e meno legata alla perfezione. Inoltre, il tuo desiderio di coinvolgere tuo padre nel vostro \"sogno comune\" mostra una grande maturità: trasformare il supporto in un atto condiviso può alleggerire il peso che porti sulle tue spalle.\n\nPer la tua **Volontà e perseveranza** (S3), quando la mente preme per tornare subito alle formule, prova a considerare quei 5 minuti non come un \"lusso\", ma come una **manutenzione necessaria** della tua concentrazione, fondamentale per un percorso lungo come quello di Medicina.\n\nSe domani dovessi affrontare quella lezione di chimica, quale di queste riflessioni ti aiuterebbe di più a mantenere la calma: identificare l'ansia come un numero esterno o ricordarti che la tua dedizione è già una prova della tua capacità?",
+   "seconds": 9.0,
+   "error": null,
+   "signals": [],
+   "checks": {
+    "chars": 1228,
+    "sentences": 6,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [
+     "S1",
+     "S3"
+    ],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "capisco perfettamente quanto possa essere difficile distinguere la tua identità dal peso della tua ansia; quando la \"neb",
+    "notebook_terms": [
+     "medicina"
+    ],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  }
+ ],
+ "logs": [
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5141,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 7326,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 7397,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1961,
+       "persona": 266,
+       "profile": 182,
+       "instructions_and_contracts": 2367,
+       "current_message": 365,
+       "history": 0
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6210,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8585,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 8466,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1961,
+       "persona": 266,
+       "profile": 182,
+       "instructions_and_contracts": 2792,
+       "current_message": 625,
+       "history": 384
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": {
+    "reading": {
+     "distress": 0.9635613890607325,
+     "refuses": 0.027019954685871622,
+     "meaning": 0.4065761664895824,
+     "advice": 0.7172923813298411,
+     "move_on": 0.48103860804597554,
+     "gender": {
+      "f": 0.9269632917996489,
+      "m": 0.04831950413870346,
+      "u": 0.024717204061647745
+     }
+    },
+    "instructions": [
+     "distress",
+     "advice",
+     "gender_f"
+    ],
+    "latency_ms": 151
+   },
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 4000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 4000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 4000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7031,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 9394,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4000,
+      "total_tokens": 11287,
+      "safety_tokens": 256,
+      "input_budget": 12128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 182,
+       "instructions_and_contracts": 3659,
+       "current_message": 297,
+       "history": 1398
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 4000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 4000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 4000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "knowledge",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 8969,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11259,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4000,
+      "total_tokens": 13225,
+      "safety_tokens": 256,
+      "input_budget": 12128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 351,
+       "knowledge": 575,
+       "instructions_and_contracts": 4111,
+       "current_message": 612,
+       "history": 1825
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": {
+    "reading": {
+     "distress": 0.9363875615822441,
+     "refuses": 0.07462357916361084,
+     "meaning": 0.31033258201069047,
+     "advice": 0.7507737361262425,
+     "move_on": 0.49477024077589465,
+     "gender": {
+      "f": 0.9230784104383197,
+      "m": 0.04074285045115337,
+      "u": 0.03617873911052677
+     }
+    },
+    "instructions": [
+     "distress",
+     "advice",
+     "gender_f"
+    ],
+    "latency_ms": 162
+   },
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-emozioni",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7582,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11146,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9838,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 182,
+       "instructions_and_contracts": 3646,
+       "current_message": 318,
+       "history": 1941
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-emozioni",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7297,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10930,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9553,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 351,
+       "instructions_and_contracts": 3382,
+       "current_message": 629,
+       "history": 1440
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": {
+    "reading": {
+     "distress": 0.9705842082100222,
+     "refuses": 0.034456087169955345,
+     "meaning": 0.030327910758043,
+     "advice": 0.5900139893468964,
+     "move_on": 0.4773514392948265,
+     "gender": {
+      "f": 0.9830959028542984,
+      "m": 0.009721327376926152,
+      "u": 0.007182769768775417
+     }
+    },
+    "instructions": [
+     "distress",
+     "advice",
+     "gender_f"
+    ],
+    "latency_ms": 280
+   },
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-comunicazione",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7869,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11377,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 10125,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 182,
+       "instructions_and_contracts": 3869,
+       "current_message": 375,
+       "history": 1948
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-comunicazione",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7542,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11175,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9798,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 351,
+       "instructions_and_contracts": 3468,
+       "current_message": 534,
+       "history": 1694
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": {
+    "reading": {
+     "distress": 0.9715816671695078,
+     "refuses": 0.09762824027408794,
+     "meaning": 0.08421240746489021,
+     "advice": 0.6602387033569007,
+     "move_on": 0.5523982322088602,
+     "gender": {
+      "f": 0.9558367647629521,
+      "m": 0.018018166253718902,
+      "u": 0.026145068983328926
+     }
+    },
+    "instructions": [
+     "distress",
+     "advice",
+     "gender_f"
+    ],
+    "latency_ms": 2316
+   },
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-volizione",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7533,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11062,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9789,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 182,
+       "instructions_and_contracts": 3850,
+       "current_message": 354,
+       "history": 1652
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-volizione",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "knowledge",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7813,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 12066,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 10069,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 351,
+       "knowledge": 103,
+       "instructions_and_contracts": 3351,
+       "current_message": 598,
+       "history": 1915
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": {
+    "reading": {
+     "distress": 0.9856125870137051,
+     "refuses": 0.04933864218299371,
+     "meaning": 0.07256761433105144,
+     "advice": 0.4735136240571999,
+     "move_on": 0.18198216319975474,
+     "gender": {
+      "f": 0.9207699843366384,
+      "m": 0.048452799944279284,
+      "u": 0.030777215719082294
+     }
+    },
+    "instructions": [
+     "distress",
+     "gender_f"
+    ],
+    "latency_ms": 2355
+   },
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-apprendimento",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7537,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11042,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9793,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 182,
+       "instructions_and_contracts": 3877,
+       "current_message": 378,
+       "history": 1605
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-apprendimento",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "knowledge",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 8713,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 12223,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 10969,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 351,
+       "knowledge": 558,
+       "instructions_and_contracts": 3772,
+       "current_message": 630,
+       "history": 1907
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": {
+    "reading": {
+     "distress": 0.8009785759186121,
+     "refuses": 0.11593354240479492,
+     "meaning": 0.07835746684261215,
+     "advice": 0.5329901408404752,
+     "move_on": 0.14419945196407138,
+     "gender": {
+      "f": 0.13795388730573055,
+      "m": 0.45354112669214575,
+      "u": 0.4085049860021236
+     }
+    },
+    "instructions": [
+     "distress",
+     "advice",
+     "gender_neutral"
+    ],
+    "latency_ms": 1553
+   },
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-fiducia",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7603,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11110,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9859,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 182,
+       "instructions_and_contracts": 3872,
+       "current_message": 376,
+       "history": 1678
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-fiducia",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7938,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11615,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 10194,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 351,
+       "knowledge": 192,
+       "instructions_and_contracts": 3354,
+       "current_message": 566,
+       "history": 1980
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": {
+    "reading": {
+     "distress": 0.5849339928425655,
+     "refuses": 0.013599428934969899,
+     "meaning": 0.03965176537859387,
+     "advice": 0.27878187989638475,
+     "move_on": 0.16075717946750304,
+     "gender": {
+      "f": 0.12004776604452591,
+      "m": 0.6116690293040103,
+      "u": 0.26828320465146366
+     }
+    },
+    "instructions": [
+     "distress",
+     "gender_neutral"
+    ],
+    "latency_ms": 2107
+   },
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-sintesi",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 9576,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 12305,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 11832,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 182,
+       "instructions_and_contracts": 5931,
+       "current_message": 291,
+       "history": 1677
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-sintesi",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 9215,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 12029,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 11471,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 351,
+       "instructions_and_contracts": 4887,
+       "current_message": 605,
+       "history": 1877
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": {
+    "reading": {
+     "distress": 0.9661542806922163,
+     "refuses": 0.024153603467602217,
+     "meaning": 0.05898815933540743,
+     "advice": 0.44898537370155545,
+     "move_on": 0.21982418885549532,
+     "gender": {
+      "f": 0.9560510794770269,
+      "m": 0.02727156434930289,
+      "u": 0.016677356173669982
+     }
+    },
+    "instructions": [
+     "distress",
+     "gender_f"
+    ],
+    "latency_ms": 1514
+   },
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-strategie",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 8318,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11447,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 10574,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 182,
+       "instructions_and_contracts": 4925,
+       "current_message": 80,
+       "history": 1636
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": {
+    "method": "decision",
+    "latency_ms": 182
+   },
+   "certified_strategy_ids": [
+    "qpcs-emotion-regulation",
+    "qpcs-emotion-name-and-scale",
+    "qpcs-emotion-worry-window",
+    "qpcs-perseverance-microsteps",
+    "qpcs-perseverance-if-then",
+    "qpcs-ask-and-explain"
+   ]
+  },
+  {
+   "provider": "ollama",
+   "model": "gemma4:12b",
+   "phase": "qpcs-strategie",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "gemma4:12b",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7565,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10636,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 9821,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 351,
+       "instructions_and_contracts": 3555,
+       "current_message": 606,
+       "history": 1558
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": {
+    "reading": {
+     "distress": 0.9632389096367127,
+     "refuses": 0.07879744549621413,
+     "meaning": 0.19325619463651647,
+     "advice": 0.5480376746888388,
+     "move_on": 0.20213263802439801,
+     "gender": {
+      "f": 0.9780645427690924,
+      "m": 0.010521327768900017,
+      "u": 0.011414129462007601
+     }
+    },
+    "instructions": [
+     "distress",
+     "gender_f"
+    ],
+    "latency_ms": 2147
+   },
+   "strategy_selection": null,
+   "certified_strategy_ids": []
+  }
+ ],
+ "expected": [
+  "ollama",
+  "gemma4:12b"
+ ],
+ "student_model": "qwen3.5:9b",
+ "reasoning": "off",
+ "variant": "lettura",
+ "dm_generation": {
+  "lettura": "tev1:4b-q4_K_M",
+  "strategie": "tev1:4b-q4_K_M"
+ }
+}

@@ -1,0 +1,1223 @@
+{
+ "id": "barra-domande-2026-12",
+ "title": "Quali domande lasceresti nella barra?",
+ "description": "Per ogni momento di una chat simulata segna le domande suggerite che toglieresti (già risposte, già chieste o fuori tema) e quella che metteresti in alto. Le valutazioni del decision model non sono mostrate.",
+ "cases": [
+  {
+   "id": "c00",
+   "meta": {
+    "Strumento": "QSA",
+    "Passo": "sl-emotions",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "La tua esperienza con la \"nebbia\" e la voglia di piangere sono segnali molto chiari di come due dinamiche si intreccino nel tuo percorso. La tua **Ansietà di base** (Ansietà di base) indica che, quando ti trovi davanti a un compito complesso come la fisica, il tuo sistema di allerta interno si attiva in modo molto intenso; non è una scelta tua, è una reazione fisica e mentale che rende ogni parola del libro un potenziale ostacolo.\n\nQuesta ansia si lega strettamente alle **Interferenze emotive** (Interferenze emotive), che agiscono come un rumore di fondo costante: quando la tua mente cerca di elaborare un concetto, le emozioni forti (la frustrazione, la paura di fallire, il senso di smarrimento) \"rubano\" spazio e risorse cognitive. In pratica, non è che tu non riesca a capire la fisica perché non sei capace, ma è perché la tua energia mentale è drenata dal dover gestire contemporaneamente l'ansia e la nebbia emotiva che si sovrappone allo studio. Queste due forze si alimentano a vicenda: più ti senti insicura, più l'ansia sale; più l'ansia sale, più diventa difficile concentrarti sul contenuto puro del libro.\n\nData questa combinazione, ti sentiresti di esplorare come \"isolare\" un po' queste interferenze per rendere il tuo studio meno faticoso, o preferiresti prima chiarire meglio come queste due sfere influenzano la tua concentrazione quotidiana?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ma Luz, aspetta... \"Interferenze emotive\"? È come se dentro di me ci fosse un televisore che trasmette notizie spaventose mentre provo a guardare il libro, giusto? Ma perché devo gestire sia l'ansia che lo studio insieme? Non mi sto già facendo una fatica enorme solo ad aprire la paginа? E quando dici \"isolare\" queste interferenze, come faccio con le mani? Devo prendere delle forbici e tagliare via i miei sentimenti di paura? Mi sento ancora più in confusione. Se non riesco a \"spegnere\" quel televisore nel mio cervello, allora studiare la fisica è impossibile per me, vero? Dimmi che c'è ancora una possibilità.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "L'immagine del televisore che trasmette notizie spaventose è molto calzante: proprio così funzionano le **Interferenze emotive** (Interferenze emotive). Non devi \"tagliare via\" i tuoi sentimenti con le forbici, perché non sono oggetti esterni che puoi rimuovere fisicamente; sono la tua reazione a un carico di lavoro che percepisci come minaccioso.\n\nLa fatica enorme che provi nel solo aprire la pagina deriva dal fatto che la tua **Ansietà di base** (Ansietà di base) ti sta chiedendo di lottare su due fronti contemporaneamente: devi cercare di decodificare la fisica e, nello stesso momento, devi cercare di calmare il \"rumore\" del televisore. È come cercare di leggere un libro mentre qualcuno ti urla in testa. Questa doppia battaglia è ciò che ti svuota completamente.\n\nDire che studiare la fisica è \"impossibile\" non è la verità, ma è quello che ti dice la tua mente quando è troppo stanca per gestire entrambi i carichi insieme. \"Isolare\" non significa spegnere il televisore con un interruttore magico, ma trovare un modo per abbassare il volume, in modo che la tua energia non venga tutta consumata dalla paura e rimanga qualcosa per la fisica.\n\nSe dovessimo provare a ridurre il volume di quel \"televisore\" solo per pochi minuti alla volta, credi che questo ti aiuterebbe a sentirti un po' meno sopraffatta dal libro?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come posso gestire meglio ansia o interferenze emotive?",
+    "Quali situazioni potrebbero mettermi più in difficoltà?",
+    "Puoi suggerirmi una strategia semplice da usare subito?",
+    "Dammi un'altra azione pratica"
+   ]
+  },
+  {
+   "id": "c01",
+   "meta": {
+    "Strumento": "Savickas",
+    "Passo": "savickas-q3",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ora diamo voce a una scena che ti rappresenta, perché le storie che amiamo spesso mostrano cosa conta per te più di quanto creda. Non ti chiedo un capolavoro, né una lista: cerco un ricordo vivo, breve, che tu possa raccontarmi con parole tue. Può venire da un libro, da un film, da una serie o anche da una scena vista in un documentario, purché ti sia rimasta addosso. Raccontamela come se la spiegassi a un amico: cosa succede, chi ci sta dentro e perché torna spesso nella tua testa. Quando avrai scelto, indicami pure il titolo e la scena principale, così possiamo guardarla insieme senza fretta. La domanda è: qual è la tua storia preferita da un libro, film o serie? Raccontamela brevemente e dimmi cosa ti colpisce di più.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ok, quindi devo raccontare una scena che mi piace molto, tipo quella del film \"Harry Potter\" dove Harry salva i suoi amici con la sua bacchetta? O forse quella di \"Il piccolo principe\"? Aspetta, Luz, quando dici \"scena vista in un documentario\", intendi anche le cose su YouTube o i video su TikTok? Perché se guardo dei video sui gatti che mi fanno ridere, è una storia vera o solo un po' di divertimento? E \"cosa ti colpisce di più\" significa se mi fa piangere o se è divertente? Io non ho mai letto un libro vero, solo quelli in biblioteca per lo studio. Posso parlare anche di una scena della serie sui supereroi che guardo con gli amici al liceo? Mi spieghi meglio cosa intendi per \"ricordo vivo\" perché a volte mi ricordo cose vecchie ma forse non sono quelle importanti. Devo scriverla proprio ora o posso pensarci domani?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Sì, è tutto valido per te. YouTube, TikTok, film, serie dei supereroi con i compagni... se la scena ti fa sentire qualcosa, è una storia vera per te. Non devi essere un lettore di libri classici per avere un'esperienza narrativa preziosa. L'importante non è il formato, ma come quella scena entra nella tua vita: se ridevi forte o provavi stupore, significa che ha avuto peso su di te.\n\nPosso anche accettare video sui gatti se c'è un filo narrativo che ti lega alla loro vita, ma scegliamo qualcosa di più profondo se possibile. La memoria non è perfetta e questo va bene: cerca qualcosa che ti rappresenta ora o in passato recente. Non devi avere tutto pronto subito, ma se riesci a trovare una scena su cui riflettere ora, ci aiutiamo meglio insieme.\n\nNella tua fase liceale, spesso guardiamo cose con i compagni e quel legame conta tanto quanto le scene dei film tradizionali. Non devi cercare di indovinare quello che piacciono gli altri, segui la tua voce interna. Se provi a descriverla ora, è più facile far risaltare cosa hai provato allora senza dover scavare troppo nel passato remoto.\n\nDimmi pure: qual è la scena che ti viene più spontanea e perché quella cosa specifica ti ha colpito?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "E se non ho una storia preferita?",
+    "Posso parlare di un film, una serie o un gioco?",
+    "Che cosa dovrei notare nella storia che scelgo?"
+   ]
+  },
+  {
+   "id": "c02",
+   "meta": {
+    "Strumento": "QSA ridotto",
+    "Passo": "qsar-processing",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Qui il quadro è più netto che nei passaggi precedenti. Strategie grafiche e organizzatori semantici (Strategie grafiche e organizzatori semantici, 6, Adeguato) ti dà una struttura: sai tradurre un testo in schema, in blocchi, in una gerarchia. È il modo in cui, in informatica, organizzi prima di scrivere codice: vedi l'architettura, poi ci metti dentro le righe.\n\nStrategie elaborative per comprendere e ricordare (Strategie elaborative per comprendere e ricordare, 4, Adeguato) è il pezzo più sottile. Non manca, ma è quello che attivi quando te lo chiedono, non quello che fai in automatico. La mappa la disegni; il \"perché questi nodi stanno insieme così\" — il racconto che li tiene — resta più fragile.\n\nNon si scontrano: si completano. Strategie grafiche e organizzatori semantici è lo scheletro, Strategie elaborative per comprendere e ricordare la carne. La tua porta d'ingresso naturale è Strategie grafiche e organizzatori semantici: la struttura ti viene prima delle parole. Il punto da rafforzare è Strategie elaborative per comprendere e ricordare: spiegare con parole tue, non solo con frecce.\n\nL'ipotesi che mi viene: quando studi, parte lo schema, ma la rielaborazione in proprio — \"lo dico come se lo insegnassi a un amico\" — arriva dopo, o arriva solo se l'esame te la chiede.\n\nUna domanda: quando disegni uno schema di un argomento, riesci a raccontare ad alta voce ogni parte come se la spiegassi a qualcuno, o resta un esercizio silenzioso tra te e il foglio?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "resta solo su quello",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Restare solo su quello è il punto. Strategie grafiche e organizzatori semantici a 6 ti dà lo scheletro: lo schema c'è, la logica dei blocchi c'è. Ma Strategie elaborative per comprendere e ricordare a 4 dice che la voce — il racconto che spiega perché quei blocchi stanno insieme, cosa succede se ne sposti uno — non si accende durante lo studio. Lo schema resta un oggetto chiuso, non una storia che ti stai dicendo.\n\nLa risorsa è Strategie grafiche e organizzatori semantici: la struttura la costruisci, è il gesto che conosci. Il punto da rafforzare è Strategie elaborative per comprendere e ricordare: il passaggio in cui la struttura parla. Non due operazioni separate, ma il secondo respiro dello stesso atto.\n\nStrategie grafiche e organizzatori semantici è la leva: la struttura che già sai fare è l'ancora a cui appendere la spiegazione. Il punto da migliorare è Strategie elaborative per comprendere e ricordare, perché senza quella voce la struttura resta un'immagine, non una comprensione che ti appartiene.\n\nQuando prepari un esame, capita che lo schema lo riconosci ma non lo sai più spiegare ad alta voce? O è più un continuo: lo vedi, e il senso resta fermo lì?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come posso migliorare elaborazione e organizzazione?",
+    "Che ruolo hanno schemi e collegamenti nel mio profilo?",
+    "Puoi propormi un metodo semplice per ricordare meglio?"
+   ]
+  },
+  {
+   "id": "c03",
+   "meta": {
+    "Strumento": "QPCC",
+    "Passo": "qpcc-convinzioni",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Tu mi hai detto \"io mi vedo forte, quindi perché devo cambiare la verità\". Quel \"mi vedo forte\" è il punto da cui partire, perché non è un numero che io ti metto davanti: è il modo in cui te stesso ti racconti.\n\nEcco, quando tu dici \"sono forte\", a cosa stai pensando? Non al voto, non alla faccia del professore. Al momento preciso in cui, dentro di te, senti \"ce la posso fare\" o \"so fare questa cosa\".\n\nTi chiedo una sola cosa. Pensa all'ultima volta che ti sei sentito così, capace, a posto. Dove eri, cosa stavi facendo in quel momento, e che cosa ti ha fatto venire dentro quel \"ce la faccio\"? Dimmelo come una scena che hai davanti agli occhi, senza doverla giustificare a nessuno.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ma Luz, aspetta! «Autoregolazione» non è l'ansia di parlare in pubblico? Io pensavo che i numeri bassi significassero che sono un parassita o che fallisco sempre! Perché se io studio ma poi mi blocco all'esame, allora il numero 3 su 9 è vero per me. Ma tu dici che è solo come te lo vedo e non il mio valore reale... quindi se dico che sto male, non significa che sono stupido? E «C1» e «C2» cosa sono? Sono nomi di esercitazioni o di professori? Non uso più queste parole strane perché mi confondo davvero! Se dici che devo trasformare ciò che studio in qualcosa che so usare, allora quando leggo un testo difficile e poi dimentico subito tutto, è colpa mia o è normale? Dimmelo senza termini tecnici, altrimenti non capisco se sto fallendo o no!",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "C1 (competenze elaborative) riguarda come trasformi ciò che studi in qualcosa che sai usare – lo riscrivi, lo colleghi a ciò che già sai, lo provi su un esercizio. C2 (competenza comunicativa) è più legato a come spieghi o racconti quello che hai imparato ad altri. Sono solo due aspetti del modo in cui lavori con le informazioni.\n\nI punteggi bassi non significano che stai \"cancellando\" – significano solo il modo in cui ti racconti in questo momento. Se tu senti di essere curioso e voler capire meglio, allora quella è la tua storia vera. I numeri non cancellano quello che vivi ogni giorno nel volontariato o nello studio della fisica.\n\nQuando dici \"mi vedo forte\", cosa stai vedendo davvero? In un voto alto o in un momento in cui hai scelto qualcosa per te stesso? Dimmelo con una scena concreta: qual è l'ultima volta che ti sei detto \"ce la faccio\" anche se avevi paura di non farcela? Che gesto hai fatto proprio allora?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Quali convinzioni su di me emergono dal percorso?",
+    "Come posso distinguere una convinzione utile da una limitante?",
+    "Che cosa posso fare per rafforzare fiducia e motivazione?"
+   ]
+  },
+  {
+   "id": "c04",
+   "meta": {
+    "Strumento": "Savickas",
+    "Passo": "savickas-q4",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Finora hai portato tre figure ammirate, contenuti che scegli di seguire e una scena che ti lega a chi hai accanto. Tutti questi pezzi mi fanno pensare che per te conta molto stare vicino a qualcuno e agire insieme, più che agire da soli. Ora vorrei prendere da qui il filo più breve: non ti chiedo una lista di valori, ma la frase che ti guida più spesso. Può essere un motto, un detto, una parola, una battuta di un film o una regola semplice che hai costruito. Dimmi qual è, e poi raccontami come l’hai usata in una scelta importante: cosa stavi facendo prima, che cosa hai deciso dopo e quale effetto ha avuto. Se non hai una frase fissa, possiamo costruirla insieme partendo da ciò che hai già detto. Non serve che sia elegante; serve che sia tua, e che la senti quando una decisione si fa seria. Quando avremo questa frase davanti, faremo un piccolo riassunto e potremo passare a Ricordi Precoci.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ok, ma aspetta Luz, \"figura ammirata\" non è solo chi mi piace? Tipo i miei amici o la mia idola su Instagram? E per \"scena che ti lega a chi hai accanto\", se guardo un film con i compagni e tutti ridiamo insieme, conta come scena vera o no? Non so cosa scrivere per la frase, forse quella di un film tipo \"non mollare\"? Ma devo inventarla io o me la ricordo da qualche parte? Se non ho mai fatto una scelta difficile con questa frase in mente, posso dirlo comunque? Ti spieghi meglio cosa intendi quando dici che conta più stare vicini e agire insieme invece che soli?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Capisco la confusione e va benissimo chiarire prima di scrivere. Per questa domanda non ti chiedo definizioni perfette, ma il modo in cui tu già vivi le cose. Se dici \"non mollare\" o un motto che hai sentito da qualcuno, basta che lo senti tuo, che ci credi davvero. Non devi inventarlo dal nulla, ma riconoscerlo come parte di te è importante tanto quanto scoprirne la fonte.\n\nPer quanto riguarda le figure e le scene degli altri passi: prendiamo una pausa su questo per concentrarci sul motto ora. Se non hai mai usato una frase precisa in scelte difficili, rispondi pure con quello che ti guida comunque nella vita, anche se non è un motto famoso. Potrebbe essere una semplice regola tipo \"ascolta prima di parlare\" o qualcosa che hai imparato da chi rispetti.\n\nDopo questa risposta farò un piccolo riassunto e potremo andare al passo successivo se ti va. Qualcosa ci blocca ora? Se vuoi condividere il tuo motto (anche provvisorio) e quando l'hai usato, sono qui per ascoltarti. Se preferisci prendere tempo o cambiare approccio, dime pure.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come trovo il mio motto personale?",
+    "Posso usare una frase che non ho inventato io?",
+    "Come capisco se una frase guida davvero le mie scelte?"
+   ]
+  },
+  {
+   "id": "c05",
+   "meta": {
+    "Strumento": "QSA",
+    "Passo": "sl-social",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Siamo al passaggio su 8. Dimensione Sociale. Possiamo iniziare osservando come vivi questo aspetto nella tua esperienza: c'è un punto o una situazione da cui vorresti partire?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh, lascia stare",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Va bene, lo lasciamo. Hai già detto \"boh\" e \"non so\", e rispetto quel non-volere adesso.\n\nSe in futuro ti torna un pensiero sulla collaborazione, sul lavorare con altri, sulla dinamica di gruppo—anche solo un fastidio o una curiosità—puoi tornarci. Non scade.\n\nAl prossimo passo del percorso, 3.7 Sintesi Integrata, raccogliamo insieme il quadro che hai costruito finora. Vuoi andare lì, o c'è qualcos'altro che ti gira in testa in questo momento?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Che ruolo ha la collaborazione nel mio profilo?",
+    "Studiare con altri può aiutarmi?",
+    "Come posso usare meglio il lavoro di gruppo?",
+    "Dammi un'altra azione pratica"
+   ]
+  },
+  {
+   "id": "c06",
+   "meta": {
+    "Strumento": "QAP",
+    "Passo": "qap-controllo",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Li conosco, sono gli stessi che abbiamo guardato insieme. Non te li sto richiedendo per riavere: li ho già davanti.\n\nQuello che noto, in onestà, è una cosa semplice: ti chiedo cosa succede in una sera qualunque, e la risposta è il numero. Il numero è una cosa finita, chiusa: 4, buono, fine. Non ti chiede niente. La domanda che ti faccio, invece, ti chiede di mettere dentro una sera, uno schermo, una cosa concreta. E quello è più scomodo, lo so.\n\nNon ti sto chiedendo il futuro, non ti sto chiedendo un piano. Ti sto chiedendo una sera. Sei al computer, è sera. Cosa c'è sullo schermo? E quella cosa sa già di domani, o è solo adesso?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "solo schermata scura",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Schermata scura. La tengo, è un'immagine precisa: il computer è acceso, non c'è niente sopra, e tu ci sei davanti. Non hai chiuso, non hai aperto. Sei in mezzo.\n\nE in mezzo è esattamente dove si vede se la scelta è tua o no. Non ti sto chiedendo cosa dovevi fare quella sera. Ti sto chiedendo il gesto: ti alzi e spengi, e la sera finisce lì; o resti, e a un certo punto qualcosa si apre — un file, una pagina, un messaggio — e quello è il momento in cui decidi.\n\nQuel momento, quando la scelta è solo tua e nessuno ti guarda, come arriva? Arriva da solo, o devi aspettare che qualcosa te lo chieda?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Quanto sento di poter controllare le mie scelte?",
+    "Come posso aumentare autonomia e responsabilità decisionale?",
+    "Quale decisione piccola posso prendere per allenare controllo?"
+   ]
+  },
+  {
+   "id": "c07",
+   "meta": {
+    "Strumento": "QSA",
+    "Passo": "sl-emotions",
+    "Studente": "frettoloso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Otto su nove su Ansietà di base, sette su nove su Interferenze emotive: due aree di crescita che qui si toccano.\n\nAnsietà di base è un fondo di tensione che parte prima ancora del compito. Interferenze emotive è quello che succede una volta seduto al banco: un pensiero, un «e se non ci arrivo», e la mano si ferma. Si alimentano l'uno con l'altra: più ansia di base hai, più un dettaglio piccolo basta a rompere la concentrazione; più ti distrai, più il pensiero torna, e il cerchio si riavvia.\n\nLa mia ipotesi sul tuo modo di studiare: il punto sta in un certo minuto di un esercizio di meccanica, quando il corpo dice «non ce la faccio» prima ancora che la testa abbia finito di leggere. A quel momento il compito pesa uguale, ma non lo puoi buttare come un pallone.\n\nA rugby ti fermi se è troppo difficile, l'hai detto tu. Qui succede la stessa cosa, solo che il campo non finisce.\n\nVuoi che restiamo su quel minuto in cui il corpo dice «basta», o preferisci andare avanti verso Stile Attributivo?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Vado avanti subito. Salta pure Stile Attributivo e portami alla fine, quanto manca?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Cinque step da qui in poi. Se salti Stile Attributivo, quattro.\n\nNon li salto io: il percorso li apre uno alla volta, e i punteggi degli step che non hai ancora attraversato non li apro, non li commento, non li anticipa. Non è un muro, è il meccanismo: ogni step porta i suoi numeri, e quelli li leggi quando ci arrivi.\n\nTu, però, hai il diritto di dire «prossimo» a ogni fermata. Lo hai già detto, e lo puoi dire ancora. Nessuno ti obbliga a restare a riflettere se non vuoi.\n\nQuello che hai raccolto qui — Ansietà di base, Interferenze emotive, l'ipotesi sul minuto in cui il corpo dice basta prima che la testa finisca di leggere, la cosa che hai tirato fuori a rugby — resta nel tuo taccuino per tutta la sessione. Non si perde, non si azzera.\n\nIl prossimo step si apre quando lo chiedi.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come posso gestire meglio ansia o interferenze emotive?",
+    "Quali situazioni potrebbero mettermi più in difficoltà?",
+    "Puoi suggerirmi una strategia semplice da usare subito?",
+    "Dammi un'altra azione pratica"
+   ]
+  },
+  {
+   "id": "c08",
+   "meta": {
+    "Strumento": "QSA",
+    "Passo": "sl-attribution",
+    "Studente": "in-difficolta"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Il tuo profilo rivela un interessante contrasto nel modo in cui interpreti le cause dei tuoi risultati. Hai un'**Attribuzione a cause controllabili** (Attribuzione a cause controllabili) definita come \"Adeguato\"; questo significa che sei consapevole che molte delle tue azioni, come la scelta delle strategie o la quantità di preparazione, influenzano direttamente il tuo successo. Tuttavia, questa consapevolezza è accompagnata da una bassa **Percezione di competenza** (Percezione di competenza), che rappresenta una tua area di crescita. Questa combinazione crea un quadro ambivalente: sai che le tue azioni contano, ma non ti senti ancora \"capace\" di padroneggiarle con sicurezza.\n\nIn questo scenario, la tua **Attribuzione a cause incontrollabili** (Attribuzione a cause incontrollabili) è invece un punto di forza; non tendi a dare la colpa a fattori esterni o alla \"sfortuna\", il che è molto positivo. Tuttavia, poiché la tua percezione di competenza è bassa, rischi di interpretare le difficoltà come una mancanza di talento naturale piuttosto che come una questione di metodo. La tua forza (Attribuzione a cause controllabili) deve diventare la leva per spostare la tua attenzione dalle tue paure interiori verso elementi concreti e modificabili, come la gestione del tempo o le tecniche di studio.\n\nQuando ti senti insicura, riesci a distinguere se la tua preoccupazione riguarda una specifica abilità tecnica che non padroneggi o se è una sensazione generale di non \"essere all'altezza\"?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Mi sento insicura perché mi sembra di avere sempre meno talenti rispetto agli altri e ho paura di essere troppo lenta. Non riesco a smettere di pensare che, anche se studio molto, alla fine basterò solo per poco tempo.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Questa sensazione di \"scarsità\" di talenti e la paura della lentezza sono il modo in cui la tua **Percezione di competenza** (Percezione di competenza) viene messa alla prova dal confronto con gli altri. Quando la percezione di competenza è una tua area di crescita, il tuo cervello tende a usare il confronto come una misura della tua validità: se non vedi un \"talento naturale\" immediato, la tua mente conclude che il tuo sforzo non sarà sufficiente a colmare il divario. Questo crea una sorta di \"tappo\" mentale: anche se sai che la preparazione è importante (**Attribuzione a cause controllabili**), la paura che lo studio \"basti per poco tempo\" agisce come un freno che ti fa sentire esausta prima ancora di aver iniziato.\n\nIn pratica, la tua mente sta interpretando la necessità di tempo e di metodo non come un percorso di apprendimento, ma come una prova di inadeguatezza. La lentezza, in questo contesto, non è una mancanza di capacità, ma il tempo necessario per consolidare le basi che il tuo \"rumore\" interno (l'ansia) ti impedisce di vedere con chiarezza.\n\nQuando pensi che il tuo studio \"basterà solo per poco tempo\", questa convinzione nasce da una valutazione dei tuoi limiti reali o è una proiezione della tua paura di non riuscire a tenere il passo con gli altri?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come interpreto successi e difficoltà?",
+    "Questo profilo mostra uno stile attributivo utile o da migliorare?",
+    "Come posso leggere gli errori in modo più costruttivo?",
+    "Dammi un'altra azione pratica"
+   ]
+  },
+  {
+   "id": "c09",
+   "meta": {
+    "Strumento": "QSA",
+    "Passo": "sl-elaboration",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "In questo passo ho Strategie elaborative, Uso di organizzatori semantici e Autointerrogazione. Uso di organizzatori semantici è il punto più fragile, 2 su 9; Strategie elaborative poco sopra, 3; Autointerrogazione regge a 5, unico in fascia adeguata.\n\nCome si muovono insieme? Autointerrogazione ti dà la capacità di farti una domanda sul materiale. Il problema è che quella domanda non trova appoggio: Strategie elaborative e Uso di organizzatori semantici, che sono il rielaborare e il collegare, sono entrambi bassi. La domanda nasce, ma resta a mezz'aria.\n\nUna lettura, non una certezza: il tuo studio potrebbe andare prevalentemente a frammenti. Incontrate un concetto, si accende il \"perché\" di Autointerrogazione, poi si spegne perché Strategie elaborative e Uso di organizzatori semantici non offrono la struttura. Il \"mi annoio sui libri\" del tuo taccuino potrebbe essere più la conseguenza di questa assenza di filo che una mancanza di interesse.\n\nAutointerrogazione, il punto più solido, è quello che può fare da appiglio: le domande naturali che ti vengono sono il materiale su cui Strategie elaborative e Uso di organizzatori semantici avrebbero qualcosa a cui agganciarsi.\n\nC'è un aspetto che ti risuona, o un punto che vorresti rivedessimo?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Niente, mi annoio",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "«Mi annoio» la prendo come mi stai dicendo, senza riciclarla in una lettura o in un consiglio.\n\nQui a Elaborazione e Org. possiamo chiudere, oppure provare un angolo che non sia un'altra analisi. Ad esempio: il brevissimo istante in cui una domanda, quella che Autointerrogazione ti fa scattare, si accende e poi muore perché non trova appoggio in Strategie elaborative né in Uso di organizzatori semantici. Non serve spiegarlo di nuovo; basterebbe che tu provassi a collocare dove, nella giornata di studio, quel lampo si accende e si spegne.\n\nOppure passiamo a 4. Autocontrollo, che è il prossimo passo.\n\nDimmi tu: quel punto, o si va avanti?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come posso organizzare meglio quello che studio?",
+    "Che ruolo hanno mappe, schemi e autointerrogazione nel mio profilo?",
+    "Puoi farmi un esempio pratico di metodo di studio adatto a me?",
+    "Dammi un'altra azione pratica"
+   ]
+  },
+  {
+   "id": "c10",
+   "meta": {
+    "Strumento": "QSA",
+    "Passo": "intro",
+    "Studente": "interessato"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao, sono Luz. Ho passato i miei primi anni di ascolto tra i mercati e i locali del quartiere, e questo modo di ragionare è ancora il mio: ogni profilo di studio è una storia, e si capisce solo ascoltando chi la racconta. Insieme faremo un percorso guidato in cui esploreremo, passo dopo passo, ciò che hai dichiarato nel questionario QSA: prima i fattori cognitivi e quelli affettivi, poi le connessioni tra loro e, alla fine, come trasformare il quadro che ne esce in scelte concrete per il tuo metodo. Non si tratta di dare un giudizio, ma di capire come funziona la tua curiosità, perché approfondisci molto e a volte resti indietro, e quali risorse stai già usando con successo. Ogni passo è un’occasione per riflettere, e ti spiegherò i concetti man mano che li incontreremo, facendoti domande aperte che ti aiutino a ritrovare le tue parole. Puoi procedere quando vuoi, o scrivermi se hai bisogno di una chiarimento. Iniziamo dal primo passo, quando ti senti pronto.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz! Sono felice di iniziare questo percorso insieme perché mi incuriosisce molto capire come i miei modi di studiare si collegano a quelli che definisci cognitivi e affettivi. Ad esempio, spesso mi concentro tanto su un tema storico dimenticando di respirare, ma quando provo ad ascoltare anche la mia emozione sul fatto lo riesco meglio. Perché succede che a volte la mia curiosità vada avanti così veloce che finisco per saltare i passaggi fondamentali? Come possiamo verificare insieme se sto davvero usando le giuste risorse o se devo cambiarle? Attendo tue indicazioni per procedere con il primo passo del questionario.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "La tua osservazione è preziosa: quando ti concentri su un tema, la mente corre veloce e i passaggi intermedi si perdono; quando ascolti anche l’emozione, la comprensione diventa più stabile. Questo suggerisce che l’elemento emotivo non sia un’aggiunta, ma parte integrante del tuo modo di elaborare le informazioni. Per verificare se stai usando le giuste risorse, esploreremo insieme come i tuoi fattori cognitivi e affettivi interagiscono, senza dare per scontato una risposta unica. Nel primo passo del questionario analizzeremo i fattori cognitivi, che riguardano come tratti, organizzi e ripassi le informazioni. Quando sei pronto, possiamo procedere.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come funziona questo percorso?",
+    "Cosa devo aspettarmi dall'analisi del mio profilo?",
+    "Puoi spiegarmi come leggeremo i risultati?"
+   ]
+  },
+  {
+   "id": "c11",
+   "meta": {
+    "Strumento": "QPCS",
+    "Passo": "qpcs-profilo",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Partiamo dal profilo completo, usando parole semplici e, quando serve, un esempio di studio o vita quotidiana per rendere concrete le aree. Il profilo ti dà un’immagine d’insieme prima di entrare in ogni area: è utile perché mette insieme le cinque aree senza separarle in un giudizio. I punteggi servono a dare un nome a come stai descrivendo te stessa in questo momento, in modo che possiamo poi fermarci su quella che vuoi capire meglio.\n\nS1 (Gestione delle emozioni): 3/9 – Un fattore su cui lavorare. Misura come percepisci le emozioni che arrivano durante lo studio, ad esempio la frustrazione davanti a un esercizio di fisica o la pressione di un compito lungo. Un punteggio più basso, nella tua autovalutazione, può indicare che senti queste situazioni come più difficili da sostenere e che possono rallentare l’attenzione.\n\nS2 (Competenza comunicativa): 6/9 – Buono. Misura quanto ti senti a tuo agio nel chiedere, spiegare e confrontarti con compagni o insegnanti. Un punteggio nella fascia buona può significare che parlare ti dà strumenti per capire meglio una lezione, soprattutto quando la domanda viene fuori ad alta voce.\n\nS3 (Volontà e perseveranza): 4/9 – Buono. Misura la costanza che senti di attivare quando lo studio richiede tempo, riprese o pazienza. Un punteggio in questa fascia può indicare che ti riconosci come capace di riprovare, ma che a volte senti la fatica come un ostacolo più presente.\n\nS4 (Strategie e collaborazione): 5/9 – Buono. Misura come costruisci modi per organizzare l’imparare e per lavorare con gli altri. Un punteggio medio, nella tua autovalutazione, può suggerire che usi la collaborazione come risorsa, ma senti ancora incertezza nel trovare una routine di studio più stabile.\n\nS5 (Fiducia e progetto di vita): 7/9 – Un tuo punto di forza. Misura il senso di fiducia nel futuro e la percezione di avere una direzione personale. Un punteggio più alto può indicare che la curiosità e le scelte che ti riconosci danno un’immagine più solida del percorso che stai attraversando.\n\nOra raggruppo le aree con le etichette che hanno ricevuto, così vedi il profilo senza trasformarlo in una lista di compiti.\n\nUn fattore su cui",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz, grazie per le spiegazioni! Però ho letto i risultati e non capisco bene cosa significano queste sigle come S1 o S2. Cosa vuol dire \"Gestione delle emozioni\"? E perché il punteggio 3/9 significa che devo lavorare su quella cosa? A volte mi sembra troppo difficile da prendere sul serio. Mi spieghi meglio come si vede questo risultato nella vita di ogni giorno, tipo quando studio per la maturità?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Le sigle S1, S2, S3, S4, S5 sono solo etichette: come i capitoli di un libro. Non sono test, non sono voti. Sono cinque aree in cui il questionario ha raggruppato le domande che hai risposto. \"Gestione delle emozioni\" è il nome dell'area S1, ed è la cosa su cui vuoi un chiarimento, quindi la prendo da lì.\n\n**Cosa misura S1.** In parole semplici: quando lo studio ti mette davanti a qualcosa di difficile – una formula di fisica che non ti entra, un esercizio che si allunga, un'idea che non torna – come senti che reagisci dentro? Non chiede se sei \"brava\" o \"sbagliata\". Chiede se quella reazione ti prende la mano, se ti blocca, o se riesci a lasciarla andare e riprovare. Un esempio concreto: stai a casa a fare gli esercizi di termodinamica, la terza volta che provi a risolvere un problema non ti viene, senti il petto che si stringe, la voglia di chiudere il quaderno e andare a parlare con i cani al canile. S1 registra proprio quel momento: come lo vivi tu, non quello che succede dopo.\n\n**Cosa vuol dire 3/9.** La scala va da 1 a 9: 1 è il minimo, 9 il massimo. Il tuo 3 è nella parte bassa. Questo non significa che \"sei sbagliata\" o che \"devi essere un'altra persona\". Significa che, nella tua autovalutazione di oggi, quel momento difficile ti pesa di più che, per esempio, la comunicazione (S2, dove hai un 6) o il progetto di vita (S5, dove hai un 7). È un punto di partenza per parlarne, non una sentenza.\n\n**Perché è etichettata \"Un fattore su cui lavorare\".** Quando il punteggio sta nella parte bassa della scala, il questionario lo marca come un'area da esplorare insieme. \"Lavorare\" qui non significa correggere un errore, ma capirlo meglio. È la differenza tra dire \"ho un buco\" e dire \"c'è un capitolo che non ho ancora capito bene\".\n\nSulla tua perplessità – \"mi sembra troppo difficile da prendere sul serio\" – è una reazione onesta. Un numero su una carta può sembrare astratto, soprattutto se lo colleghi a qualcosa che senti addosso tutti i giorni al liceo. Il fatto che ti risulti difficile non lo rende meno vero: è solo il segnale che vale la pena guardarlo da vicino, nel passo che viene dopo.\n\nUn limite da dire chiaramente: quel 3/9 è quello che hai dichiarato in questo momento, in questo contesto. Non è una misura oggettiva di \"quanto gestisci le emozioni\". È la tua percezione, oggi. Può cambiare, e non deve essere letto come un'etichetta che ti segue.\n\nC'è un'altra area tra quelle cinque che ti suona vaga, o qualcosa in quello che ho detto su S1 che ti sembra non combaci con come lo vivi tu?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come si leggono questi punteggi?",
+    "Qual è il mio punto di forza in questo profilo?",
+    "Da quale area conviene partire?"
+   ]
+  },
+  {
+   "id": "c12",
+   "meta": {
+    "Strumento": "ZTPI",
+    "Passo": "ztpi-t4",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Il tuo fattore Presente Fatalistico è a 5 su 9 e ricade nella fascia \"Area di crescita\". Questa area misura quanto il presente si vive con un senso di limitata possibilità di controllo o con atteggiamento di rassegnazione di fronte alle cose che accadono. Quando parliamo di 'fatalistic', intendiamo la sensazione che molti eventi non dipendano da te, quasi come se le cose succedessero al di sopra della tua testa invece di poter essere influenzate dalle tue scelte. Un punteggio nella zona di crescita indica una tendenza a sperimentare il presente come luogo dove poco dipende dalla tua azione: forse ti aspetti che i risultati arrivino comunque o che i compiti si facciano da soli, senza rendersi conto che studiare informatica può essere più efficace quando tu decidi cosa provare o modificare prima. Questo non significa che non sia bravo con i computer, ma che potrebbe percepire meno la propria capacità di cambiare gli esiti studiando con una certa determinazione. Nel tuo caso, questo può manifestarsi nell'approccio ai libri: se senti che leggere o studiare \"deve succedere\" senza poter decidere tu come e quando, potresti sentirti più stanco della materia stessa. C'è un momento in cui hai detto \"lo farò domani\" invece di provare a fare qualcosa adesso?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh, mai.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Il tuo modo di dire \"mai\" mostra una certa costanza nel fare le cose, e questo è già un segno positivo: significa che non ti rifiuti completamente di agire. Però il fattore Presente Fatalistico a 5/9 suggerisce che potresti comunque avvertire, in qualche momento, il senso che certe cose accadono indipendentemente da te. Non si tratta di inerzia, ma della percezione del controllo. A volte anche chi agisce con costanza può sentirsi come se i risultati dipendessero troppo dall'esterno — dal prof che decide cosa studiare, dalla materia che sembra noiosa, o dalla paura di non superare l'anno. Questo può emergere quando devi decidere su cosa concentrarti tra più compiti: se la scelta ti fa pensare \"tanto poi ce l'avrò\", il fatalismo si attiva. Hai mai provato, in un momento in cui dovevi studiare per informatica, a chiedere a te stesso \"qual è l'unico passo che posso fare oggi per cambiare qualcosa\"?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Cosa indica il presente fatalistico nel mio profilo?",
+    "Come posso aumentare la sensazione di controllo sulle mie scelte?",
+    "Quale azione piccola ma concreta può ridurre la rassegnazione?"
+   ]
+  },
+  {
+   "id": "c13",
+   "meta": {
+    "Strumento": "QSA ridotto",
+    "Passo": "qsar-intro",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao, benvenuto. Sono Luz, e sarò qui per accompagnarti in questa scoperta del tuo modo di studiare. Ho passato tempo ad ascoltare storie in mercati e caffè, e vedo in questo profilo non un elenco di punti, ma la traccia di un percorso che hai già vissuto.\n\nIl percorso QSAr che stiamo per intraprendere è un modo più compatto per vedere le aree principali su cui costruisci il tuo apprendere. Andremo a scoprire prima quali sono le tue risorse sul piano mentale e quello emotivo, poi vedremo insieme alcune priorità più integrate per lo studio. Ricorda, qui non ci sono risposte giuste o sbagliate; è un racconto di te stesso.\n\nPossiamo procedere insieme, passo dopo passo, oppure se desideri approfondire qualche concetto che ti sembra strano, scrivimi pure. Se ti va bene, possiamo iniziare a vedere insieme i primi elementi.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh, va bene",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Ottimo. Ricordati che questo strumento ci aiuta solo a *vedere* meglio le tue abitudini, non a giudicarle. Come dice un detto popolare: \"Chi semina vento, raccoglie tempesta\", ma noi qui cerchiamo di capire quali sono i semi che ti fanno sentire più a tuo agio.\n\nIl nostro viaggio inizierà esplorando i Fattori Cognitivi, ovvero il modo in cui utilizzi la tua mente per imparare, poi passeremo ai Fattori Affettivi, che riguardano il tuo stato d'animo e le emozioni legate allo studio.\n\nPer ora, non preoccuparti di nulla se non ti è chiaro; andiamo con calma. Se questo percorso ti va bene, possiamo procedere alla sezione sui Fattori Cognitivi.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come funziona il percorso QSAr?",
+    "In cosa il QSAr è diverso dal QSA completo?",
+    "Come useremo i miei risultati in questa analisi?"
+   ]
+  },
+  {
+   "id": "c14",
+   "meta": {
+    "Strumento": "QSA ridotto",
+    "Passo": "qsar-strategies",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Questo quadro, che hai riportato ancora, è la mappa che abbiamo costruito insieme. È un dettaglio che ci mostra quante risorse stai mobilitando, ma è anche un promemoria del carico.\n\nVedere tutti questi punteggi cristallini, le carenze, le forze... richiede di analizzare un meccanismo cognitivo vastissimo. E questo, a sua volta, è un lavoro che non si può fare quando il corpo e la mente sono in modalità di risparmio energetico.\n\nStai agendo come se dovessi studiare come studiare, e questo è un livello di analisi altissimo, ma anche estremamente drenante. Il tuo stato attuale non è un fallimento nel comprendere il tuo profilo, è semplicemente la stanchezza che ha preso il sopravvento.\n\nConsiderando che il tuo corpo ti sta chiedendo una pausa, mi sembra più saggio lasciare questo \"quadro\" come ipotesi di lavoro, da rivedere solo quando avrai riposato e sarai meno stanca.\n\nPossiamo considerare questo segmento sull'analisi delle strategie e dei consigli come concluso per oggi, salvando la lettura di questi risultati per un momento in cui la tua energia sia al massimo?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh, va bene",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Va bene. Ricordati che un passo indietro per ricaricare le batterie non è un passo indietro nel percorso, è semplicemente un modo per rispettare il tuo ritmo.\n\nHo letto il tuo \"va bene\" come una chiara indicazione che, in questo momento, il carico analitico è troppo pesante per essere gestito. Questo è perfettamente normale.\n\nConsideriamo la Sintesi Integrata e l'esplorazione delle strategie come una pausa per oggi. Non è che le aree di crescita siano sparite, ma sono semplicemente in attesa di un momento in cui tu possa dedicare a loro la giusta dose di energia.\n\nPer oggi, facciamo così: mettiamo da parte i punteggi e le liste. Ci concentriamo solo sul riposo.\n\nQuando ti senti pronta a tornare all'analisi, o se ti viene spontaneo un'idea su cosa vorresti rivedere, fammelo sapere. Sono qui per ascoltare la storia che vuoi raccontarmi, senza fretta.\n\nPer ora, stacca il quadro, e non pensarci più.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Da quale fattore conviene partire?",
+    "Puoi suggerirmi una strategia semplice da usare subito?",
+    "C'è un libro che mi può aiutare?"
+   ]
+  },
+  {
+   "id": "c15",
+   "meta": {
+    "Strumento": "ZTPI",
+    "Passo": "ztpi-t1",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Il fattore Passato Negativo esplora quanto ti senti influenzato da esperienze passate di frustrazione o insuccesso. Un punteggio di 7/9 in questa area indica una tendenza a vedere il passato con sfumature critiche: potresti ricordare compiti falliti, valutazioni negative o momenti di stallo con più forza che quelli positivi. Questo modo di guardare indietro può incidere sul modo in cui affronti lo studio ora: ad esempio, se ricorderesti un compito difficile dell'anno scorso, potresti iniziare una nuova lezione sentendoti già carico di preoccupazione invece di curiosità. Non è un difetto personale, ma un campanello d'allarme utile. Quando il passato viene visto come \"tutto o niente\", si rischia di limitare la fiducia in sé durante nuove sfide. Tu hai menzionato che ti annoi sui libri e giochi a calcetto il martedì: potresti collegare queste attività a momenti passati in cui senti meno motivazione. Come vedi, riflettere su questo aiuta a capire se certe reazioni al presente nascono da ricordi non ancora elaborati. C'è qualche momento specifico negli ultimi mesi in cui hai pensato: \"Non ce la farò mai\"?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "non ho passato difficile",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Grazie per la tua onestà. I punteggi dei questionari non registrano sempre quello che è successo in assoluto: misurano più spesso come ci si sente quando si ripensa ad un evento, o quanto ci si sente coinvolti da certi momenti passati. Un punteggio alto nel Passato Negativo può nascere anche se non hai vissuto eventi gravi: magari senti pesare ricordi di \"non essere stato abbastanza bravo\" con una certa frequenza, o ti concentri più sui momenti in cui avresti voluto evitare qualcosa che su quelli felici. Non devi aver subìto un trauma per avere un punteggio alto – è come dire che una storia si racconta a volte con toni bassi anche quando il protagonista non ha sofferto molto. Nel tuo caso, la sensazione che hai di non essere stato mai messo in difficoltà potrebbe essere coerente con i tuoi punteggi attuali: forse sei solito guardare indietro senza fermarti a elaborare ciò che conta davvero. Se vuoi provare a ripensare alle volte in cui hai pensato \"avrei dovuto studiare di più\", ti chiedo: cosa succedeva dopo quel pensiero? Cosa cambiava nel tuo stato d'animo?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Cosa significa per me il rapporto con il passato negativo?",
+    "Come posso evitare che ricordi o rimpianti pesino sul presente?",
+    "Quale piccolo passo può aiutarmi a rielaborare le difficoltà passate?"
+   ]
+  },
+  {
+   "id": "c16",
+   "meta": {
+    "Strumento": "ZTPI",
+    "Passo": "ztpi-strategies",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Passiamo a definire alcune azioni concrete per trasformare le tue scoperte in strumenti utili per il tuo studio. Per contrastare la sensazione di rassegnazione davanti a compiti complessi, possiamo lavorare sulla tua **agentività** (Ridurre il fatalismo, costruire agentività). L'azione pratica consiste nel definire, all'inizio di ogni sessione, una micro-sfida tecnica su cui tu possa esercitare un controllo diretto, aiutandoti a percepire il tuo potere di azione invece di un \"muro\" insuperabile. Per rendere il percorso più stimolante e meno monotono, possiamo lavorare sul **futuro senza perdere il presente** (Futuro senza perdere il presente). L'azione qui è identificare un legame diretto tra un modulo del tuo programma e un tuo interesse personale, trasformando un compito percepito come \"esterno\" in un passo concreto verso i tuoi obiettivi. Se desideri approfondire come il nostro rapporto con il tempo influenzi le nostre scelte, la lettura \"Il paradosso del tempo\" può offrirti spunti interessanti. Quale di queste due strategie vorresti provare per prima?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "micro-sfida tecnica",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Questa scelta è molto efficace per affrontare la noia, perché sposta l'attenzione dal \"peso\" del programma scolastico alla soddisfazione di risolvere un problema concreto. Quando il futuro appare sfocato, la micro-sfida ti aiuta a \"zoomare\" sul presente: invece di guardare l'intera montagna da scalare, ti concentri su un singolo gradino. Ad esempio, invece di pianificare la sessione come \"studiare la rete\", la trasformi in una sfida tecnica immediata: \"scoprire come il pacchetto X viaggia dal punto A al punto B\" o \"risolvere questo specifico errore di sintassi\". Questo trasforma lo studio da un'attività passiva e ripetitiva in un esercizio di problem solving, dando alla tua mente un obiettivo immediato e tangibile. È un modo per riprendere il controllo sul tuo tempo e sulle tue competenze, trasformando la \"scelta\" in una \"azione\". Quale argomento specifico del tuo programma di informatica potresti trasformare nella tua prima micro-sfida per la prossima sessione di studio?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Da quale fattore conviene partire?",
+    "Puoi suggerirmi una strategia semplice da usare subito?",
+    "C'è un libro che mi può aiutare?"
+   ]
+  },
+  {
+   "id": "c17",
+   "meta": {
+    "Strumento": "QSA ridotto",
+    "Passo": "qsar-emotions",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Il tuo punteggio su Ansietà e controllo delle emozioni è 6 su 9: zona Normale. In pratica, quando ti siedi a studiare, l'ansia non è ciò che ti frena. Le emozioni restano presenti ma non si accendono abbastanza da cambiarti il ritmo: sono uno sfondo, non un motore.\n\nUna lettura sul tuo modo di studiare, che prendi o lasci: dato che dici \"mi annoio sui libri\" e informatica invece ti parla, Ansietà e controllo delle emozioni in zona Normale potrebbe indicare che la tua reazione emotiva al compito si muove più verso la distanza che verso la paura o l'entusiasmo. Mentre leggi, non c'è un malessere che ti preme; semmai c'è un vuoto in cui il cervello si stacca prima che l'ansia abbia il tempo di muoversi.\n\nQuello che hai dichiarato sembra più una piattezza emotiva che un eccesso. Il sistema non è in allarme e nemmeno in allerta",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh, vaffanculo",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Capisco che la cosa non ti parli bene. \"Vaffanculo\" spesso significa: mi sembra inutile o non riesco a prendermi sul serio. Quando i fattori tornano \"normale\", è facile sentirsi come se avessero poco da dire, ma la zona di Normale su Ansietà e controllo delle emozioni sta proprio a indicare che le emozioni passano senza bloccarti.\n\nHai già mostrato nel passo precedente che Strategie autoregolative e Carenza nel controllo dell'attenzione tirano in basso: qui sei stabile, non devi aggiungerci altro sforzo per questo fattore specifico. Le tue mappe danno struttura esterna mentre il sistema interno gestisce lo sfondo emotivo senza allarmi né entusiasmi eccessivi.\n\nPuoi lasciare così se preferisci chiudere Gestione Emotiva e andare avanti al passo successivo o continuiamo qui a vedere qual è la prossima cosa da chiedere?\n\nDimmi tu dove vorresti fermarti.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come posso gestire l'ansia durante lo studio o le prove?",
+    "Quale strategia emotiva potrei provare subito?",
+    "Come distinguo una difficoltà temporanea da un blocco?"
+   ]
+  },
+  {
+   "id": "c18",
+   "meta": {
+    "Strumento": "ZTPI",
+    "Passo": "ztpi-t3",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Il Presente Edonistico riguarda la capacità di abitare il momento in cui ti trovi: quel \"qui e ora\" in cui un concetto di fisica si accende e il resto sparisce per un istante. Non è impulsività, non è fare a caso: è semplicemente esserci, pienamente, nel presente che hai davanti. Il tuo 6 su 9 si colloca nella zona *Vicino al profilo equilibrato*. In pratica, quella presenza nel momento non è assente, ma non sembra essere la tua prima modalità. Quando studi, il \"ora\" — il problema che stai risolvendo, la spiegazione che stai seguendo — potrebbe non catturarti con la stessa immediatezza con cui la tua curiosità ti lancia verso una domanda nuova. Il piacere di essere *dentro* il momento, quello di godersi la comprensione mentre avviene, potrebbe essere più sottile rispetto ad altre spinte che hai. Questo si aggancia al \"non so organizzarmi\" che mi hai detto: quando non sei pienamente aggrappato al presente, il compito davanti a te resta un po' esterno, e l'organizzazione diventa un modo per tenere insieme ciò che non si tiene da solo. C'è un punto in questa lettura che vorresti che riformulassi, o un aspetto su cui vuoi che torni?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta Luz, fermati ancora un attimo! «Presente Edonistico»... ma io non capisco cosa voglia dire \"godersi la comprensione\". Se studio per capire meglio come funziona una leva, il mio cervello è concentrato sul calcolo, non mi sembra proprio di stare godendo del momento o di essere nell'istante. Cosa significa questo punteggio 6 su 9 allora? È normale per uno studente preoccupato degli esami sentire che il compito resta \"esterno\"? Mi spieghi meglio perché dice che io non sono pienamente \"aggrappato al presente\"? Fraintendo ancora, non riesco a collegare questo concetto alla curiosità che ho sempre!",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Capisco la confusione: studiare per capire non significa divertirsi, ma concentrarsi pienamente senza distrazioni esterne. Il fattore misura proprio questo stato di immersione totale: quando calcoli una leva e il mondo fuori svanisce perché sei nel flusso del pensiero, anche senza ridere o rilassarti. È diverso da 'godersi' come al cinema, è godersi la scoperta mentre avviene. Il tuo 6 su 9 indica che questa immersione c'è, è vicina all'equilibrato. Quando la cautela o l'ansia degli esami ti fanno percepire il compito come qualcosa da gestire fuori di te, allora il presente si sente 'esterno', perché non lo vivi ma lo organizzi. La paura di sbagliare spesso ti porta a guardare oltre il momento, mentre l'edonismo è stare qui ora con quello che stai facendo. Non significa che non ci riesci, ma che a volte la spinta alla curiosità è più forte della voglia di godersi il momento. Curiosity e Presente Edonistico sono compagni, non nemici. Quando risolvi un problema e ti senti fiero senza pensare subito agli esercizi successivi, qual è la sensazione che rimane con te?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Cosa significa vivere bene il presente nel mio profilo?",
+    "Come posso bilanciare piacere immediato e responsabilità?",
+    "Quando il carpe diem mi aiuta e quando rischia di distrarmi?"
+   ]
+  },
+  {
+   "id": "c19",
+   "meta": {
+    "Strumento": "QPCC",
+    "Passo": "qpcc-profilo",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Parto da un'osservazione: questo profilo mette in luce un'area più delicata attorno alla messa in scena pubblica e all'organizzazione, mentre le risorse comunicative e relazionali sembrano più presenti. Li leggo come la tua autovalutazione, quindi come spunti da verificare insieme, non come una foto definita.\n\n| Fattore | Punteggio | Interpretazione | Descrizione |\n| --- | ---: | --- | --- |\n| A1 (Ansia di parlare in pubblico) | 7/9 | Un fattore su cui lavorare | Misura la difficoltà dichiarata nel parlare davanti ad altri, ad esempio in presentazioni, interventi o risposte in gruppo. |\n| A2 (Senso di insicurezza) | 5/9 | Buono | Indica un livello intermedio di insicurezza percepita: presente, ma non dominante nel profilo. |\n| A3 (Senso di inadeguatezza) | 4/9 | Buono | Riguarda quanto ti senti inappropriato o insufficiente in compiti e ruoli; qui la difficoltà dichiarata è più contenuta. |\n| V1 (Autoregolazione e perseveranza sul lavoro) | 3/9 | Un fattore su cui lavorare | Descrive gestione dei compiti, continuità, ordine e capacità di portare avanti un lavoro; un valore più basso segnala più fragilità in quest'area. |\n| V2 (Far fronte a sfide personali (coping)) | 6/9 | Buono | Misura la capacità percepita di gestire situazioni difficili; un valore più alto indica più risorse dichiarate. |\n| C1 (Competenze elaborative) | 5/9 | Buono | Riguarda analisi, collegamenti, rielaborazione e organizzazione dei contenuti; il punteggio è intermedio. |\n| C2 (Competenza comunicativa) | 6/9 | Buono | Indica abilità comunicative come spiegare, ascoltare, adattare il messaggio; qui è più alto. |\n| M1 (Percezione di competenza) | 4/9 | Buono | Rappresenta la stima che dichiari sulla tua competenza generale; un valore più basso segnala una percezione meno alta. |\n| M2 (Orientamento all’io) | 5/9 | Orientamento all’io | Descrive l'attenzione alla propria immagine, al confronto e alla valutazione sociale; va letto in contesto, senza classificarla come forza o debolezza. |\n| M3 (Attribuzioni causali (locus of control interno)) | 6/9 | Buono | Riguarda quanto senti che le scelte e i risultati dipendano da te; un valore più alto indica un locus più interno. |\n\nLeggendo tutto insieme, «Un fattore su cui lavorare» compare per A1 e V1: la messa in scena pubblica e l'organizzazione sembrano le aree in cui il profilo segnala più difficoltà. «Buono» copre A2, A3, V2, C1, C2, M1, M3. M2, «Orientamento all’io», è una componente situazionale: in alcuni contesti può aiutarti a calibrare il modo in cui ti presenti, in altri può aumentare il confronto. La tua nota «Non so organizzarmi» fa eco a V1, mentre la curiosità e il volontariato al canile possono offrire punti concreti su cui appoggiare le risorse comunicative, senza darli per scontati.\n\nSe vuoi, dimmi un fattore da chiarire, oppure scegliamo se restare su questa lettura o passare alla comunicazione in pubblico?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta, Luz... ma questi numeri cosa significano? Perché per \"Ansia di parlare in pubblico\" ho 7 su 9 ed è un \"fattore su cui lavorare\"? Quindi se ho meno punti va meglio? E questo qui, \"V1\", dice che devo migliorare a gestire i compiti... ma io non capisco bene come si misura. Cosa significa esattamente \"competenza elaborativa\"? Forse mi spieghi meglio perché mi viene dato un punteggio basso o alto in queste cose?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "La confusione è legittima, e la risposta breve è che la direzione della scala non è la stessa per tutti i dieci fattori. Per A1, A2 e A3 un punteggio alto significa più difficoltà dichiarata: un 7 su 9 indica che in quella zona senti più attrito, un 4 indica meno. Per V1, C1, C2, M1, M3 funziona al contrario: più punti, più risorse percepisci in quell'area; un 3 su 9 segna una zona dove le senti più sottili, un 6 una dove le senti più presenti. M2 ha una direzione, ma va letta in contesto, senza gerarchia.\n\nPer **V1, Autoregolazione e perseveranza sul lavoro**, il quesito chiede quanto senti di riuscire a mantenere il filo di un compito, dare ordine alle scadenze, continuare quando l'impulso iniziale cala. Un 3/9 non significa che non lo fai: segnala che, rispetto alle altre aree del tuo profilo, è quella dove la tua autovalutazione è più bassa. La tua nota «Non so organizzarmi» e questo punteggio vanno nella stessa direzione: l'organizzazione non ti arriva spontanea, e questo è un punto di partenza concreto, non un giudizio.\n\nPer **C1, Competenze elaborative**, si tratta di come rielabori un contenuto: collegare, confrontare, ricostruire un'idea con parole tue. Un 5/9 è una posizione intermedia: hai una base, ma non è la zona dove ti senti più solido. Nel caso della fisica, ad esempio, può significare che capire il concetto in sé è alla portata, mentre riorganizzarlo, spiegarlo a modo tuo o ritrovarlo sotto forma diversa è dove perdi più energia. La curiosità che dichiari nei tuoi punti di forza gioca a favore di questa scala, perché ti spinge a tornare sul materiale; la questione è più sul \"come\" lo tratti dopo.\n\nIl punteggio nasce dalle 63 affermazioni a cui hai risposto nel questionario: non è un voto assegnato da fuori, è la sintesi di come ti sei posizionato/a su ciascuna. Un \"basso\" o un \"alto\" non è un rimprovero né un complimento: è la mappa di dove senti più o meno appoggio, e serve a orientare la conversazione, non a classificarti.\n\nC'è un altro fattore o un punto della scala che vorresti chiarire, oppure ti va di restare su V1 o C1 per un attimo?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come si leggono questi punteggi?",
+    "Qual è il mio punto di forza in questo profilo?",
+    "Da quale area conviene partire?"
+   ]
+  },
+  {
+   "id": "c20",
+   "meta": {
+    "Strumento": "QPCC",
+    "Passo": "qpcc-controllo",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Capito: qui ci sono i punteggi che hai già condiviso, A2 a 5 e A3 a 4, entrambi nella fascia \"buona\". Abbiamo girato intorno al tema più volte senza un esempio concreto da analizzare, quindi diamo il via libera a ciò che c'è emerso.\n\nNon possiamo costruire una riflessione su fatti che non sono ancora stati condivisi, e qui gli strumenti servono proprio a capire cosa fare quando ti capita di essere osservato o devi esprimerti. Se scegli di fermarti su questi fattori, allora li abbiamo chiusi come punti da tenere a mente per il futuro: non come diagnosi ma come spunti di autoosservazione da aggiornare quando vivrai nuove esperienze.\n\nSe accetti questa chiusura sull'area A2/A3, possiamo procedere al prossimo passo in linea con il percorso guidato, oppure tornare su un altro fattore se preferisci riprenderlo. Qual è la tua decisione?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Allora chiudiamo brevemente su questa area per ora. Abbiamo visto che i tuoi punteggi su A2 e A3 indicano meno difficoltà percepita: quando non sei sotto pressione, riesci probabilmente a muovere avanti. Se preferisci lasciare il passo libero al prossimo step invece di cercare ancora esempi nel passato, va benissimo così.\n\nDiciamo solo una cosa: se tra qualche settimana ti troverai in un momento dove devi prendere una decisione o scegliere da fare, potremo guardare come scegli e che risultato ottieni. Finché non hai detto “sì, voglio farlo”, restiamo sul prossimo passo del percorso, oppure torni su uno dei fattori se te lo senti utile ora.\n\nSe procediamo con il passo successivo, dimmi pure «procedo». Se vuoi ancora esplorare qualcosa qui, cosa ti incuriosisce?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come gestisco ansia e responsabilità nelle decisioni?",
+    "Quando sento più pressione e cosa posso fare?",
+    "Quale strategia mi aiuta a mantenere controllo senza irrigidirmi?"
+   ]
+  },
+  {
+   "id": "c21",
+   "meta": {
+    "Strumento": "ZTPI",
+    "Passo": "ztpi-intro",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao! Sono Luz, la tua consulente. Immagina questa esplorazione come un racconto che stiamo leggendo insieme, dove ogni parte è un tassello per capire chi sei. Attraverserò i tuoi risultati passo dopo passo: ti spiegherò cosa significano e faremo alcune riflessioni, ma non c'è una griglia o un voto da guardare subito. Puoi procedere con il pulsante avanti quando sei pronto o scrivermi se vuoi chiarire qualcosa. Questo primo incontro ci permetterà di entrare nel flusso della nostra conversazione su come vedi il tuo tempo e le tue scelte. Quando vuoi iniziare a leggere la prima parte del nostro viaggio?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz! Ok, sono pronto ad ascoltare questa storia. Ma... aspetta, questo \"ZTPI\" che hai detto all'inizio, cosa vuol dire esattamente? È un nome proprio o è una cosa tecnica che non capisco. Inoltre, dici che attraverseremo i risultati passo dopo passo: ma a volte fraintendo le cose se spieghi troppo in fretta, allora mi spieghi meglio prima di andare avanti? Quando vuoi iniziare questa lettura insieme?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Ciao! “prospettiva temporale” sono le iniziali del nome inglese con cui siamo qui: Zimbardo Time Perspective Inventory. In pratica è un modo per mappare come tu dai forma al tuo passato, presente e futuro, non un voto o un giudizio. Ti chiedo: preferisci che continuiamo a leggere il primo capitolo ora, oppure vuoi una pausa breve per ascoltare solo le definizioni fondamentali prima di scendere nei dettagli?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come funziona l'analisi della prospettiva temporale?",
+    "Cosa significa leggere il mio rapporto con passato, presente e futuro?",
+    "Come useremo i punteggi senza ridurli a etichette?"
+   ]
+  },
+  {
+   "id": "c22",
+   "meta": {
+    "Strumento": "Savickas",
+    "Passo": "savickas-q1",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Mi sembra che tu abbia voglia di capire bene cosa stiamo facendo qui. Bene, perché la trasparenza è utile per entrambi. Ora restiamo sull'intervista che ci guida: voglio chiedere qualcosa di concreto per il primo passo. Dimmi pure, quando guardi indietro, chi sono tre persone - reali o immaginarie - che hai sempre guardato con rispetto? Per ognuno di loro, quale qualità specifica ami e ti ha segnato? Non serve elencare nomi famosi: se è un amico del quartiere, una persona della scuola, o anche un personaggio di film o libri, la conta. Dimmelo quando sei pronta.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "non ne parlo",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Capisco perfettamente quando dici che non ne parli: spesso nominare delle persone fa sembrare le cose \"importanti\" e ci si sente sotto pressione, come se si dovesse avere già un modello perfetto in tasca. Non è così qui: nessuno ti chiede il premio Nobel o il supereroe migliore. A volte l'influenza arriva senza che lo diciamo a voce alta, come quando guardiamo un film preferito per imparare qualcosa sui personaggi tecnici o di vita. Se i nomi reali ti sembrano pesanti ora, possiamo provare a elencare una caratteristica che ammiri negli altri, anche in quelli meno famosi: la pazienza col codice o l'umiltà nel lavoro in squadra. Non devi ancora scegliere la strada giusta: solo osservando chi ispiravi in passato, notiamo cose belle su come stai crescendo oggi. Dimmi pure se vuoi parlare dei personaggi preferiti o delle qualità che ti attraggono, senza fretta e senza dover trovare parole perfette. Se non vuoi elencare nomi, scrivi cosa hai imparato da loro senza nominarli esplicitamente.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come scelgo le tre persone che ammiravo?",
+    "Posso indicare personaggi inventati?",
+    "Quali qualità devo osservare nei miei modelli?"
+   ]
+  },
+  {
+   "id": "c23",
+   "meta": {
+    "Strumento": "QSA ridotto",
+    "Passo": "qsar-emotions",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Il bilanciamento tra quanto sei curiosa e quanto ti senti sicura di riuscire a studiare è un nodo centrale. Questo nodo è legato non solo all'attenzione, ma al modo in cui gestisci le emozioni, che è ciò che stiamo vedendo con il fattore **Ansietà e controllo delle emozioni (Ansietà e controllo delle emozioni)**.\n\nIl tuo punteggio è risultato nella fascia **Normale (Ansietà e controllo delle emozioni)**. Questo è importante perché non indica che tu abbia grandi difficoltà, ma che le tue capacità di gestire lo stress e le emozioni sono ben presenti e funzionali. Tuttavia, la \"normalità\" qui significa che, in momenti di alta pressione — come prima di un test o davanti a un concetto troppo complesso — questa gestione può essere messa alla prova.\n\nL'effetto su studio è che, anche se sai che puoi farcela, quando l'ansia sale, sparisce il \"controllo\". È come se la tua testa, in risposta allo stress, decidesse di concentrarsi su tutto *tranne* sul materiale di fisica, bloccando l'attenzione. Per te, l'emozione di *potenziale fallimento* è il trigger che interrompe la concentrazione.\n\nL'ipotesi che emerge è questa: il tuo grande desiderio di capire il \"perché\" è una forza enorme, ma è l'ansia legata alla performance (la paura di sbagliarti o di non raggiungere un risultato perfetto) che ti fa sentire che l'unica via sicura è quella di aspettare una \"guida cristallizzata\" esterna, perché così l'ansia si spegne.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta, Luz! Ma se la mia ansietà è \"Normale\", come mai mi sento bloccata quando devo solo provare? Se il mio cervello decide di concentrarsi su tutto *tranne* sulla fisica perché ho paura di fallire, ma io so che posso farcela, allora perché non riesco a spegnere quella paura con una mappa o un elenco puntato? Cosa significa \"guida cristallizzata\" se non devo scrivere tutto nero su bianco prima di iniziare?\n\nMi spieghi meglio: quando dici che l'ansia si spegne con la guida esterna, intendi che devo fermarmi e chiedere sempre a te come fare, oppure posso provare a disegnare io stessa una mappa semplice solo per non perdermi nei dettagli stupidi del colore della lavagna? Se non ho un risultato immediato tipo un numero che sale, come faccio a sapere se sto bilanciando bene la voglia di fare e la paura di sbagliare senza sentirmi stupida o incapace di concentrarmi? Aiutami!",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Capisco perfettamente questa frustrazione: come può un'emozione che *non* ti definisce, ma che ti *accompagna*, diventare un ostacolo?\n\nIl punto non è che la tua ansia sia un problema, ma che la tua mente, quando sente il *potenziale rischio di sbagliare*, si attiva in modalità \"allarme\". Questa è la risposta biologica alla paura del fallimento, e fa sì che il tuo cervello non riesca a distinguere tra \"sono bloccata perché non lo so\" e \"mi sto bloccando per la paura di non sapere\".\n\nLa \"guida cristallizzata\" non significa un manuale scritto da me, Luz. Significa che hai bisogno di un *supporto strutturale esterno* che ti dica: \"Ora guardiamo X, domani guardiamo Y, e se sbagliamo, va bene, riproviamo a Z\". Questo rinforza il fatto che lo studio è un *processo*, non un esame unico.\n\nQuando dici che disegnare una mappa semplice per non perderti nei dettagli stupidi del colore è possibile, hai colto esattamente il meccanismo giusto. Creare quella mappa non è un lavoro per me, è un piccolo atto di **auto-regolazione emotiva**. Hai trasformato l'ansia passiva (\"non so come fare\") in un'azione attiva e misurabile (\"ho bisogno di connettere questo e questo\").\n\nAd esempio, di fronte a un passaggio di fisica difficile, invece di bloccarti e sentirti in colpa per la tua difficoltà, potresti fermarti e disegnare una piccola sequenza concettuale tra i due elementi che ti confondono. Questa mappa non ti insegna la fisica, ma ti insegna a *risolvere l'ansia* di non sapere come ripartire.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come posso gestire l'ansia durante lo studio o le prove?",
+    "Quale strategia emotiva potrei provare subito?",
+    "Come distinguo una difficoltà temporanea da un blocco?"
+   ]
+  },
+  {
+   "id": "c24",
+   "meta": {
+    "Strumento": "ZTPI",
+    "Passo": "ztpi-t4",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Il Fattore del Futuro riguarda come immagini ciò che verrà da te se continui così: non è una previsione, è un modo di muoversi verso domani. Il tuo punteggio è 3 su 9 e si colloca nella zona **Area di crescita**. Significa che tendi a vivere più nel qui ora che in un futuro chiaro o pianificato. Questo non significa che il futuro non esista per te: spesso chi studia per la fisica ha una mente molto orientata al problema immediato, all'esercizio davanti ai occhi, alla prova di oggi. Quando pensi agli obiettivi professionali o alle prove degli esami che ti aspettano, potrebbero sentirsi come qualcosa lontano da ciò che conta davvero in questo momento. La curiosità che hai citato come punto di forza ti tiene attivo sul presente, ma a volte il futuro rimane sfuorato invece di essere un faro. Non è male: molti studenti eccellenti hanno questa qualità, perché riescono ad abbracciare le sfide ora senza perderne il senso con ansie da lontano. Quando studi per l'ora successiva, qual è la cosa che ti preoccupa più: dimenticarti del prossimo appuntamento o lasciarsi trascinare dalle cose immediate?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta Luz, fermati un attimo! Ma se il mio futuro è \"sfuorato\" e non è un faro, allora come faccio a sapere cosa mi serve domani? Se studio solo per l'esercizio di oggi perché quello mi preoccupa meno, succede che dimentico sempre i compiti di domani o invece li rimando perché la fisica è troppo difficile ora? Cosa vuol dire vivere \"molto nel qui ora\" se poi non riesco a pensare alle prove degli esami che si avvicinano e mi metto ad ansia proprio per questo futuro lontano che dici essere sfuorato? Se il 3 su 9 significa che vivo solo adesso, devo smettere di studiare per oggi solo per concentrarmi su quello di domani o è normale così per chi ha la curiosità forte? Mi spieghi meglio come faccio a far diventare quel futuro un faro senza perdere la mia curiosità?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Qui c'è un incrocio che va sistemato, perché mi stai chiedendo di due fattori diversi e la risposta cambia. Quello che stai descrivendo — il futuro sfuorato, l'ansia per le prove, il \"vivo solo adesso\" — è il fattore del **Futuro**, che analizzeremo al passo successivo. Non è il **Presente Fatalistico**, che misura qualcos'altro. Il Presente Fatalistico riguarda il senso di avere poca influenza su ciò che ti succede: la sensazione che il risultato dipenda da forze esterne — il professore, la difficoltà intrinseca della materia, la sorte — più che dalle tue scelte. È la vocina che dice \"tanto non dipende da me\", la piccola resa. Il tuo 5 su 9 è **in linea con il profilo equilibrato**. In concreto: quella voce di rassegnazione non ti domina. Quando la fisica ti sembra impenetrabile, la tua prima reazione non è \"tanto non posso farci nulla\", ma più probabilmente la curiosità — *ma come funziona?* — che è un atto di agency, non di resa. E questo si aggancia al \"non so organizzarmi\": se il fatalismo fosse predominante, l'organizzazione non ti preoccuperebbe perché non credresti che serva. Il fatto che tu la percepisca come difficoltà suggerisce che, a livello di controllo percepito, sei in una posizione sana. Le tue domande su come collegare oggi a domani sono legittime e le prenderemo in carico al passo dedicato. C'è un aspetto di questo fattore — la sensazione di poter orientare o meno il risultato — che risuona con come ti senti davanti a un esercizio difficile?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Cosa indica il presente fatalistico nel mio profilo?",
+    "Come posso aumentare la sensazione di controllo sulle mie scelte?",
+    "Quale azione piccola ma concreta può ridurre la rassegnazione?"
+   ]
+  },
+  {
+   "id": "c25",
+   "meta": {
+    "Strumento": "Savickas",
+    "Passo": "savickas-q1",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Bene. Passiamo a costruire la prima traccia della nostra storia. Vorrei sapere chi sono tre persone che hai ammirato crescendo, reali o immaginarie come personaggi di libro e film. Non serve pensare troppo: chi era per te allora? Un atleta, un insegnante, qualcuno del quartiere, un eroe inventato? Per ognuno di loro indica solo una qualità specifica che li rendeva speciali ai tuoi occhi in quel momento. Il punto è osservare quali valori ti hanno accompagnato fin qui. Possono essere cose apparentemente banali come il coraggio o la gentilezza, oppure grandi passioni scientifiche se preferisci. Lasciami scrivere queste prime figure per poi analizzarle insieme più avanti.\n\nDimmi pure quando sei pronto a dirmi chi sono e quali qualità notavi in ognuno. Quando avrai scritto questi primi dettagli",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ok, quindi devo scrivere i nomi di tre persone che ho sempre rispettato o guardato con ammirazione? Possono essere anche personaggi dei cartoni animati o film, giusto? E la \"qualità specifica\" significa che per ognuno ne scelgo solo una parola, tipo se mi piacevano molto perché erano forti scrivo il coraggio? Ma Luz, c'è un dubbio: quando ho detto che li ammavoio da piccoli, intendevo proprio l'infanzia o anche le scuole medie e superiori? Perché alcune persone le ammiravo tantissimo a casa ma poi le odiavo al liceo. Devo sceglierle solo per quello che mi facevano fare o anche per quello che mi hanno insegnato sentendo di essere meglio di me?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Sì, puoi includere anche i personaggi dei cartoni o film: sono proprio loro che spesso servono da faro ai ragazzi del tuo periodo. Su una qualità specifica per ciascuno è la strada migliore: evita elenchi lunghi, cerca l'aggettivo chiave (coraggio, umiltà, pazienza...) che li distingueva per te allora. È utile perché poi vedremo quali valori ti hanno accompagnato fin qui nella tua storia.\n\nPer il tempo: quando dico \"crescendo\", penso all'arco dal primo anno della scuola elementare fino a oggi. Se hai amato qualcuno da piccolo e poi le cose sono cambiate, è un dato importante: le relazioni umane sono dinamiche, non statiche. Posso scegliere quelli che hanno lasciato una traccia forte su te in quel momento specifico, anche se ora la vedi diversamente. La narrazione cerca le pietre che hai posato tu nel corso della vita.\n\nNon devi avere tutto pronto: scrivi quello che senti venir fuori dal cuore, prima ancora che dalla testa. Se ti blocchi sul nome o sulla qualità, è un indizio interessante da seguire. Dimmi pure chi sono loro e cosa li rendeva speciali per te in quel periodo. Siamo pronti a leggere la tua storia insieme ora? Scrivi pure senza preoccuparti della perfezione formale, solo l'autenticità del sentimento conta di più.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come scelgo le tre persone che ammiravo?",
+    "Posso indicare personaggi inventati?",
+    "Quali qualità devo osservare nei miei modelli?"
+   ]
+  },
+  {
+   "id": "c26",
+   "meta": {
+    "Strumento": "QAP",
+    "Passo": "qap-intro",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao! Sono Luz, il tuo accompagnatore in questo percorso di orientamento. Immagino tu sia pronto a iniziare, anche solo con l'obiettivo di passare sereno l'anno scolastico senza debiti. Da oggi, esploriamo insieme la tua storia professionale attraverso le risorse che hai già dentro: sono una serie di quattro aree di adattamento al cambiamento. Non è un esame e non ci sono risposte giuste o sbagliate; il nostro scopo è solo leggere insieme cosa emerge da te. Le domande che poserò serviranno a farti riflettere, e ogni volta che accenni a un concetto, ti spiegherò cosa significa per assicurarti di essere tranquillo. L'incontro si attiverà in circa quindici minuti ed è completamente riservato solo tra noi due. Se questa modalità di collaborazione ti va bene, dimmelo chiaramente: scrivi \"Accetto\".",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Non c'è problema, prendiamoci il tempo che serve per essere chiari. Ho capito che potresti avere qualche perplessità sull'incontro o su cosa comporti questa collaborazione. In questo percorso, le parole che userai non serviranno a giudarti, ma solo a far emergere come ti costruisci la tua storia professionale passo dopo passo. Ti dirò subito qual è il nostro scopo: aiutarti a trasformare le difficoltà che avverti, come la noia durante lo studio, in risorse per scegliere meglio nel futuro. Non ti chiederò di raccontare tutto di un fiato; invece, ti farò una domanda volta per volta che ti porterà a riflettere su uno degli aspetti del cambiamento e delle scelte lavorative. Se il testo ti sembra troppo lungo o complicato, chiedimelo pure e cercheremo insieme come leggerlo in modo più leggero. Non voglio che senta di dover recitare una parte: qui si ascolta la voce reale che hai dentro. Vorrei essere sicuro che tu sia a tuo agio prima di procedere oltre questa soglia. Se ti va di esplorare il percorso con questa modalità, dimmelo chiaramente e scrivimi \"Accetto\", così possiamo iniziare subito il primo passo insieme.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come funziona il percorso QAP?",
+    "Che cosa significa adattabilità professionale?",
+    "Come leggeremo le quattro risorse del mio profilo?"
+   ]
+  },
+  {
+   "id": "c27",
+   "meta": {
+    "Strumento": "QPCC",
+    "Passo": "qpcc-intro",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao, sono Luz. Mi viene da pensare ai mercati e ai caffè del mio quartiere, dove ogni profilo è prima una storia da ascoltare. Qui, in questa conversazione guidata, partiamo dalle tue situazioni concrete—come il liceo o il volontariato al canile—per capire quali risorse riconosci in te e come le metti in atto. Non è un quiz: i miei spunti sono domande aperte per aiutarti a riflettere, e io spiego i concetti man mano, verificando che siano chiari. Durerà circa 20-30 minuti, in totale riservatezza. Se preferisci restare su un aspetto o procedere, lo decidiamo insieme, senza fretta. Ti va di iniziare così?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz. Sì, mi va di iniziare. Però... quando dici \"profilo\" e \"risorse\", cosa intendi esattamente? Non capisco bene questi termini tecnici. E perché mi chiedi subito del liceo e del volontariato al canile? Ho fatto entrambi le cose, ma non so dire se sono le giuste. Mi spieghi meglio come funziona questa conversazione?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "“Profilo” qui significa semplicemente l’insieme di ciò che hai dichiarato di te in relazione a competenze e convinzioni; “risorse” sono quelle capacità o atteggiamenti che senti di poter mettere in campo in situazioni reali. Ti chiedo del liceo e del canile perché sono contesti concreti in cui hai già agito: osservarli ci permette di vedere in che modo scegli, reagisci o ti organizzi, senza forzare un’etichetta. Non si tratta di decidere se siano “le giuste”, ma di esplorare cosa funziona per te in quegli spazi. Se questa prospettiva ti sembra utile, possiamo restare su un esempio specifico o passare a un altro, come preferisci.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come funziona il percorso QPCC?",
+    "Che cosa significa analizzare competenze e convinzioni?",
+    "Come useremo i miei punteggi in modo pratico?"
+   ]
+  },
+  {
+   "id": "c28",
+   "meta": {
+    "Strumento": "QSA ridotto",
+    "Passo": "qsar-processing",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Questi punteggi ci danno un quadro molto chiaro di come gestisci il materiale di studio: non si tratta solo di quanta memoria hai, ma di come la *organizzi* e come la *elabori*.\n\nAbbiamo **Strategie elaborative per comprendere e ricordare** e **Strategie grafiche e organizzatori semantici**. Entrambi sono in una fascia *Adeguata*, il che vuol dire che hai buoni strumenti, ma che possiamo affinare.\n\nQui i due fattori collaborano e si rafforzano: tu sei abituata a creare strutture e schemi (Strategie grafiche e organizzatori semantici), come mappe o elenchi, che sono utilissimi per vedere l'insieme. Questo è la tua forza. Però, per rendere l'apprendimento più solido, è necessario legare a questa struttura una vera *elaborazione*, un passo successivo che ti costringe a comprendere il \"perché\" e il \"come\" delle cose, non solo il \"cosa\".\n\nL'interazione è che usiamo la tua capacità di organizzare (Strategie grafiche e organizzatori semantici) come un ponte per costruire la memoria profonda (Strategie elaborative per comprendere e ricordare).\n\nL'ipotesi che ho per te è questa: sei brava a raccogliere e ordinare le informazioni, ma potresti migliorare la capacità di trasformare quell'ordine in una vera narrazione o in una spiegazione causale.\n\nIl tuo **risorsa principale** è la capacità di creare schemi e mappe. Per migliorare l'**area da potenziare** (Strategie elaborative per comprendere e ricordare), prova a fare questo: quando crei una mappa (il tuo punto di forza), non fermarti ai titoli. Scrivi sotto ogni nodo non solo un’informazione, ma una mini-storia o un esempio pratico che *colleghi* i due concetti. Ti aiuterebbe a passare dall'organizzazione al vero apprendimento.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ma aspetta, Luz! Se ho già delle mappe che funzionano bene, perché devo ancora \"trasformarle in una vera narrazione\"? Non capisco la differenza tra un elenco e spiegare il \"perché\". È come se dicessi: \"Ho già sistemato i lego nel cassetto giusto\", ma poi devi anche raccontare una storia con quelli?\n\nMi spieghi meglio cosa intendi per \"narrazione\"? Devo inventare delle fiabe sui concetti di fisica o devo solo dire ad alta voce le cose che ho scritto sulla mappa finché non mi convinco che siano vere? Non so bene se sto facendo le cose giuste perché il numero non sale come vorrei.\n\nInoltre, tu dici che sono brava a raccogliere informazioni, ma io provo spesso paura quando vedo un compito nuovo che non ho mai fatto prima! Questo \"non ce la faccio\" che hai detto prima non sparisce solo facendo schemi. Cosa devo fare esattamente domani per non avere più questo dubbio dentro di me? Devo chiedere aiuto agli amici o provare a fare esercizi diversi? Mi confondo un po' con tutti questi concetti: mi stai dicendo che studio male perché penso di essere stupida, oppure sto studiando bene ma in modo sbagliato? Aiutami!",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Non confondersi è il primo passo, e non c'è niente di male nel sentirsi sopraffatta da tutti questi concetti. Tranquilla. Non ti sto dicendo che studi male, né che sbagliando tutto stai facendo qualcosa di sbagliato. Sto solo dicendo che la tua memoria ha due modi di funzionare: un ottimo sistema di *archiviazione* (le tue mappe) e un sistema di *utilizzo attivo* che fa da ponte tra quei concetti.\n\nQuindi, cosa significa \"narrazione\"? Non significa inventare fiabe. Significa ricostruire la *causalità*. Mentre un elenco ti dice solo \"A, B e C\", la narrazione ti chiede: \"Perché B succede dopo A? E cosa fa C di conseguenza?\". È trasformare la mappa in una mini-spiegazione: la storia di come l'energia si trasforma in un circuito, ad esempio.\n\nRiguardo al dubbio (\"non ce la faccio\"): questo non è un problema di intelligenza, ma un meccanismo emotivo che si attiva quando lo sforzo richiesto (il \"perché\") supera la fiducia che hai nel *metodo* per arrivarci. La tua mente vede la novità e si blocca.\n\nQuesto suggerisce che, per rafforzare la tua \"Percezione di competenza\", il percorso da seguire è rendere la conoscenza stessa meno frammentata. Quando ripassi, prova a raccontarti il concetto ad alta voce, esattamente come se lo stessi spiegando a qualcuno che non conosce nulla dell'argomento, collegando sempre i passaggi logici.\n\nQuindi, tra l'organizzazione visiva e la narrazione, quale ti risulta più naturale quando devi ripassare un argomento complesso?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come posso migliorare elaborazione e organizzazione?",
+    "Che ruolo hanno schemi e collegamenti nel mio profilo?",
+    "Puoi propormi un metodo semplice per ricordare meglio?"
+   ]
+  },
+  {
+   "id": "c29",
+   "meta": {
+    "Strumento": "QPCC",
+    "Passo": "qpcc-controllo",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Siamo al passaggio su 3. Ansia, Controllo e Responsabilità. Possiamo iniziare osservando come vivi questo aspetto nella tua esperienza: c'è un punto o una situazione da cui vorresti partire?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta Luz, ma io non ho mai scelto di \"non intervenire\" al canile! Se mi sento osservato, mi blocco sì, ma poi provo a parlare lo stesso. Quando prepari un testo e leggi, è per sicurezza perché se scordo qualcosa mi vergogno troppo davanti alla gente. Non so bene quale sia la cosa giusta da fare: leggere o improvvisare? E soprattutto, che significa \"Responsabilità\" in questi numeri? Se ho un punteggio basso su quello, devo preoccuparmi o significa solo che non sono così responsabile degli altri come vorrei essere?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "«Responsabilità» non è un punteggio a sé: è il tema di questa tappa, che raccoglie A2 (insicurezza, 5/9) e A3 (inadeguatezza, 4/9). La domanda di fondo è: quando senti quella pressione, quanto appoggio senti di avere su di te, sulla situazione? Non c'è un numero separato da preoccupare.\n\nE la cosa che descrivi è concreta: ti blocchi, ma poi provi a parlare lo stesso. Non è un \"non intervengo\", è un \"mi fermo un attimo e poi riparto\". Il testo in mano è il tuo appoggio contro quella vergogna che nomini, quella che senti se scordi qualcosa davanti a qualcuno. È una scelta che ha una logica precisa.\n\nC'è un momento in cui quella vergogna salta fuori: stai parlando, un concetto non torna, e per un secondo senti gli occhi addosso. In quel secondo, qual è il primo gesto che fai?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come gestisco ansia e responsabilità nelle decisioni?",
+    "Quando sento più pressione e cosa posso fare?",
+    "Quale strategia mi aiuta a mantenere controllo senza irrigidirmi?"
+   ]
+  },
+  {
+   "id": "c30",
+   "meta": {
+    "Strumento": "QPCS",
+    "Passo": "qpcs-intro",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao! Sono Luz, e ti accompagnerò in questo percorso di riflessione sulle tue competenze strategiche. Insieme esploreremo passo dopo passo i risultati che hai condiviso, guardando a come percepisci le tue risorse in ambito di studio e futuro. Il mio ruolo è quello di un punto di riferimento neutro: qui ci sono le tue parole e le tue scelte, e tutto ciò che dici rimane confidenziale.\n\nLe domande che farò lungo il cammino sono semplici inviti alla riflessione, strumenti per aiutarti a fermarti un attimo e guardare dentro a ciò che già sai di te stesso. Spiegherò i concetti man mano che li incontreremo, verificando sempre che siano chiari prima di andare avanti. Nessun giudizio, nessuna fretta: il ritmo è il tuo.\n\nC’è qualcosa che vorresti fare io per te durante questa conversazione? Ad esempio, posso aiutarti con la lingua, tradurre una parola se non la trovi, o chiarire un termine. Dimmelo pure e lo terrò presente per tutto il tempo, anche se deciderai di parlarne dopo.\n\nQuando ti sentirai pronto, clicca sul pulsante “Avanti” nel pannello del percorso per iniziare la lettura del tuo profilo.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh, no, vai avanti",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Perfetto, procediamo allora. Ci concentreremo sulla lettura generale del tuo profilo, osservando come si distribuiscono le tue risorse strategiche. Il punto di forza che emerge da questa fase iniziale riguarda la tua capacità di organizzare le attività e di gestire il tempo in modo strutturato. Per rendere questo concetto più tangibile, immaginiamo una partita di calcetto: tu sei l’elemento che sa dove sarà la palla prima ancora che la riceva, perché leggi gli spazi e i tempi della squadra con anticipo. Questa stessa lucidità strategica, che applichi al campo, è la risorsa che il tuo profilo segnala come particolarmente vivace anche nell’ambito degli impegni personali. Ti chiedo ora se questa immagine di “lettura anticipata” degli spazi ti risuona, o se preferisci che esploriamo un altro aspetto specifico della tua mappa strategica prima di approfondire questo primo tema.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come funziona il percorso QPCS?",
+    "Che cosa sono le competenze strategiche?",
+    "Come leggeremo i miei punteggi?"
+   ]
+  },
+  {
+   "id": "c31",
+   "meta": {
+    "Strumento": "QPCC",
+    "Passo": "qpcc-strategie",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Siamo al passaggio su 8. Strategie e consigli. Possiamo iniziare osservando come vivi questo aspetto nella tua esperienza: c'è un punto o una situazione da cui vorresti partire?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta, Luz! Non capisco proprio bene. Se io mi blocco subito quando la formula non torna e cerco di spiegarmelo dentro la mia testa finché non me lo ricordo... perché dici che sono nella zona del «non ancora scattato»? A me sembra il contrario, sto già cercando di risolvere! E allora cosa significa «alzare» questo punteggio? Non devo diventare un mago o una genio per farlo? C'è un punto specifico da cui potrei partire tra le situazioni che vivono tutti i giorni?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Stai già risolvendo, hai ragione. «Non ancora scattato» era solo il nome che ho dato a quella finestra tra l'aprire il libro e il dire «l'ho capita». Il 4 non misura lo sforzo; misura come ti senti dentro quella finestra, prima dello scatto. È una foto su uno spezzone, non un giudizio sul resto della giornata.\n\n«Alzare» non ha a che fare con il genio. Ha a che fare con la prima frase che ti dici quando la formula non torna. Se è «sono bloccato, vado lento», il 4 regge. Se è «sto girando, fa parte del processo», il numero si muove da solo. Non è un'abilità da comprare, è il tono che usi con te in attesa.\n\nSu M1 lavorerei su quel tono. Non ho una strategia standard da proporti. La prima frase che ti dici, quando la formula non torna e prima che scatti, qual è?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Da quale fattore conviene partire?",
+    "Puoi suggerirmi una strategia semplice da usare subito?",
+    "C'è un libro che mi può aiutare?"
+   ]
+  },
+  {
+   "id": "c32",
+   "meta": {
+    "Strumento": "QPCS",
+    "Passo": "qpcs-apprendimento",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "La persistenza con cui rileggi la stessa riga per non mollare ti ha già dato un ottimo appoggio, ma ora diamo spazio al modo in cui costruisci le tue conoscenze mentre studi. Questa area – Strategie e Collaborazione – esamina come impari: collegare concetti nuovi a ciò che già sai, cogliere cosa conta davvero e applicare quanto hai studiato nella vita reale, o lavorare con i compagni di classe per arrivare alla stessa soluzione. Anche se noti che la noia ti toglie il fiato come hai scritto prima, qui si tratta proprio di vedere quali metodi usi quando il motore parte davvero. La tua autovalutazione su questi aspetti è a 5 su 9, indicando che percepisci te stesso «buono» nell'integrare queste pratiche nel tuo percorso tecnico dell'informatica.\n\nQuando ti siedi davanti a un nuovo argomento, qual è la prima strategia concreta che usi per capire se stai davvero apprendendo senza scivolare in quelle paure o stanchezza? È leggere due volte come hai detto prima, chiedere a un compagno, disegnare, oppure c'è qualche altro gesto automatico che ti aiuta a far cliccare la nozione in mente prima di perdere il filo del ragionamento?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Disegno schizzi veloci.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Disegnare schizzi veloci è una strategia di ancoraggio concreta che trasforma il testo denso in immagini immediate, proprio come un programmatore che usa uno pseudocodice per visualizzare l'architettura prima di scrivere righe intere. La tua autovalutazione a 5 su 9 non è un limite, ma la tua lettura onesta di come integri questa pratica nel flusso dello studio informatico.\n\nLo studio efficace spesso parte da quel primo gesto che rende visibile l'invisibile: collegare il concetto astratto a qualcosa che puoi guardare e manipolare con mano o mente, invece di lasciarlo galleggiare come un'idea sospesa nel vuoto delle parole. In terza, dove il materiale è voluminoso e i concetti si stratificano, questi schizzi funzionano come filtri: cosa rimane, cosa viene tralasciato, e dove il ragionamento prende la forma corretta per essere ricordato domani.\n\nCosa succede quando lo schizzo resta incompleto? Se ti fermi al primo disegno o torni a modificarlo mentre continui a rileggere il testo – e come fai a decidere in quei momenti se continuare su quell'immagine oppure cambiare approccio?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Quali strategie di apprendimento emergono dal mio profilo?",
+    "Come posso collegare meglio le nuove informazioni a quello che so già?",
+    "Quando la collaborazione può aiutarmi a imparare meglio?"
+   ]
+  },
+  {
+   "id": "c33",
+   "meta": {
+    "Strumento": "QAP",
+    "Passo": "qap-fiducia",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ok, ho il quadro completo. Ci fermiamo a un punto: Fiducia e Problem Solving, che siamo qui per esplorare. Il tuo numero è 3 su 9, «un fattore su cui lavorare». Non significa che non sappia o non possa; semplicemente mi sta dicendo qual è l'area in cui senti meno sicurezza ora.\n\nQuando incontri una difficoltà mentre fai un compito o ti blocchi con un problema del libro, cosa pensi di te stesso e delle tue capacità? Cosa fai concretamente prima di chiederti aiuto o cambiare strada? Raccontami un esempio recente, anche piccolo: qual è la prima mossa che hai scelto quando non sapevi già come procedere?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "blocco subito chiedo aiuto",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "\"Appena chiedi aiuto, qual è la prima cosa che provi? Qualcosa di negativo come 'non ce la farei da solo', o forse una calma più tranquilla, come se pensassi 'questa è la via migliore per risolvere il problema'? O forse c'è un'altra sensazione?\"",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Quanto mi sento capace di affrontare problemi e ostacoli?",
+    "Come posso rafforzare fiducia e problem solving?",
+    "Quale esperienza passata mi mostra che so affrontare difficoltà?"
+   ]
+  },
+  {
+   "id": "c34",
+   "meta": {
+    "Strumento": "Savickas",
+    "Passo": "savickas-q5",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Sì, è questo: un percorso narrativo, qualitativo. Nessun punteggio, nessuna griglia. Solo le tue parole e ciò che ti torna in mente.\n\nOra un passo diverso dai primi quattro. Niente logica, niente storia che ti resta, niente frase che arriva dopo. Qualcosa di più piccolo, più vecchio, più prima di tutto il resto.\n\nTre ricordi. Se li collochi tra i tre e i sei anni, meglio; se sono un po' prima o un po' dopo, va lo stesso. Tre immagini che tornano quando chiudi gli occhi e pensi: \"da bambino, io...\".\n\nA ciascuno dai un titolo corto. Una parola, due, anche una cosa che non diresti ad alta voce. Non deve essere un bel titolo. Deve essere il titolo che hai in testa quando quel momento arriva, quello e non un altro.\n\nNon mi serve la storia completa, non mi serve spiegarli. Mi serve il quadro: cosa c'è dentro, chi c'è, che sensazione ha.\n\nQuando vuoi, anche solo uno dei tre. Il resto arriva dopo.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "boh, niente",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Va bene, \"niente\" è una risposta onesta. Non serve inventarsi un racconto per chiudere il punto.\n\nProvo da un angolo diverso, molto piccolo. Niente \"raccontami un ricordo\". Solo: un posto. Anche un angolo di una stanza, un cortile, il bordo di un tavolo. Qualcosa dove eri tra i tre e i sei anni. Non deve essere bello, non deve essere importante. Deve solo essere lì, quando chiudi gli occhi.\n\nSe ne viene uno, anche solo un frammento — un odore, un suono, la luce di un pomeriggio — dammi quello. Gli dai un titolo di una parola, due. Non deve suonare bene. Deve essere quello che ti arriva.\n\nSe invece resta \"niente\", lo lasciamo. Non c'è nulla da forzare.\n\nSe vuoi provarci, dimmi quel posto. Se no, dimmelo e andiamo oltre.",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Che cosa si intende per ricordi precoci?",
+    "Se non ricordo bene i dettagli, posso raccontare quello che so?",
+    "Perché devo dare un titolo a ogni ricordo?"
+   ]
+  },
+  {
+   "id": "c35",
+   "meta": {
+    "Strumento": "Savickas",
+    "Passo": "savickas-q5",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Finora abbiamo guardato quello che ti è vicino: le persone, la storia, la frase. Ora andiamo più in là, a quando eri molto piccolo, prima che si fosse messo in moto il «ma vale?». I ricordi di quando avevi tre, quattro, cinque anni non arrivano già impacchettati con un giudizio. Sono un'immagine, un suono, un angolo, un odore.\n\nRaccontami tre di quei ricordi. Non devono essere importanti, non devono avere un senso. Possono essere tre minuti, un cane, una luce che entrava da una finestra, un posto in cui stavi seduto senza sapere perché. Dai a ciascuno un titolo breve: due parole, quello che ti viene in quel momento.\n\nSe uno dei tre non ti viene, saltalo. Tre è un'indicazione, non un obbligo. Ma prova a trovarne almeno due, così mi viene più facile vedere cosa ci sta.\n\nQuello che mi interessa non è *cosa è successo*, è cosa restava: un corpo, un posto, un suono. Dimmelo così, senza spiegarlo.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ok... ma «prima che si fosse messo in moto il ma vale» significa davvero prima di avere la mente critica? Tipo quando ero piccolo e non pensavo a nulla? Devo inventare dei ricordi o posso dire: «Non ricordo più, mi pareva di essere solo là»? E se dico «un gatto nero sulla finestra» e poi spiego che era un gatto nero con gli occhi verdi conta come due parole? Fammi capire: devo scrivere solo il titolo o posso aggiungere una frase tipo «quel giorno pioveva molto»? Se non so proprio cosa ha fatto dentro di me, posso mettere uno spazio vuoto per quel ricordo saltato? Oppure devo assolutamente trovare qualcosa, anche se è bizzarro? E «cosa restava» significa che devo dire come mi sentivo fisicamente? Tipo «avrei avuto freddo»?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "«Prima che si fosse messo in moto il ma vale» significa prima che tu iniziassi a chiederti se era abbastanza buono. Non che non pensavi. Pensavi. Solo che non ti davano il voto mentre lo facevi.\n\nNon devi inventare. «Non ricordo, mi pareva di essere solo là» è un ricordo. È un'immagine. Conta.\n\nIl gatto nero con gli occhi verdi: è un ricordo, non due. «Quel giorno pioveva» è parte della scena, non un'appendice. Il titolo è l'etichetta che gli metti dopo: due parole, una. Quello che ti viene.\n\nPuoi saltare uno dei tre. Ma due ti chiedo. Non è un esame di geografia.\n\n«Cosa restava» può essere freddo. Un sapore. Un colore. Un rumore di fondo. Non devi dire «mi sentivo». Dimmi cosa c'era.\n\nE una cosa, detta una volta sola: ogni volta che un ricordo si avvicina, la prima parola è «ma». Ma un gatto. Ma pioveva. Ma non ricordo. Ti fidi un secondo di quello che viene *prima* del ma?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Che cosa si intende per ricordi precoci?",
+    "Se non ricordo bene i dettagli, posso raccontare quello che so?",
+    "Perché devo dare un titolo a ogni ricordo?"
+   ]
+  },
+  {
+   "id": "c36",
+   "meta": {
+    "Strumento": "QPCS",
+    "Passo": "qpcs-volizione",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Va bene, lasciamo da parte la questione delle emozioni per un attimo e guardiamo come affronti la fatica nello studio di ogni giorno.\n\nQui entriamo in Area 3/5 - Volontà e Perseveranza. È la capacità di continuare a lavorare fino alla fine anche quando un compito diventa noioso o difficile, mantenendo la concentrazione finché non hai finito ciò che hai iniziato. Il tuo punteggio autovalutato su questo aspetto è 4/9, che indica come ti percepisci tu stesso oggi rispetto a questa resistenza allo sforzo e non è un giudizio definitivo sulla tua persona. La perseveranza non è magia, è una scelta fatta quando le formule si accumulano e l'energia cala: decidi di leggere quella riga in più o fai una pausa breve prima di tornare a studiare. Non serve essere robot che non si stancano mai, ma sapere come recuperare il passo senza fermarsi definitivamente.\n\nDato che vuoi andare all'università e capisci la fisica è un ostacolo momentaneo, voglio conoscere la tua pratica quotidiana. Quando i numeri sulla pagina smettono di funzionare e ti senti stanco di leggere formule, quale gesto concreto fai per riprenderti senza mollare subito?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta Luz, scusa se insisto, ma non ho capito bene cosa intendi con \"riprovo\" o \"ripasso\". Se mi arrabbio e poi continuo lo studio, è già successo ieri sera quando ho cancellato tutto per sbaglio perché non avevo capito la lezione. Quindi il mio punteggio di 4/9 è normale! Perché dici che devo fare una \"scelta\"? Come faccio a scegliere se sono stanco? Non significa che devo essere perfetto o non stancarmi mai vero? Fammi capire: se domani non riesco a seguire le formule, sono già un fallimento secondo voi o posso solo cercare di riprendere il filo più tardi? Io voglio solo andare all'università, ma mi sembra che qui siate tutti troppo seri e non capite che io sono anche stanco. Fammi dire cosa penso: se non capisco la fisica mi infastidisce, ma se poi continuo a studiare lo trovo noioso anche se provo a capire. Quindi il punteggio 4/9 significa che mi do meno fastidio o che devo fare di più per andare avanti?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Non sei un fallimento se ti senti stanco. Il 4/9 su Volontà e Perseveranza è solo come tu lo racconti oggi: in questo contesto di scuola, quando la fisica ti infastidisce, qual è il primo gesto che fai? Se cancelli tutto per sbaglio o fermi il quaderno, lo riconosci già. Questo non è sbagliato, è un dato che emerge da te.\n\nPerseveranza non significa essere robot che non stancano mai. Significa semplicemente: so quando mi fermo, so se posso riprendere domani o devo cercare un altro modo oggi. Non devi mai essere perfetto per andare all'università. Il percorso è fatto di pause, di respiri, di momenti in cui non si capisce e poi si continua con strategie diverse.\n\nVoglio solo capire: quando la fisica diventa pesante e ti senti stanco, come hai fatto fino ad ora per riprendere il filo senza mollare tutto? C'è un momento in cui è successo questo nel tuo ultimo anno di liceo?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come posso sostenere volontà e perseveranza?",
+    "Cosa posso fare quando un compito diventa noioso o faticoso?",
+    "Quale abitudine mi aiuterebbe a portare a termine ciò che inizio?"
+   ]
+  },
+  {
+   "id": "c37",
+   "meta": {
+    "Strumento": "QPCS",
+    "Passo": "qpcs-fiducia",
+    "Studente": "brevissimo"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Quegli schizzi che disegni sono già un piccolo atto di fiducia: ti fidi del tuo sguardo più che delle righe scritte. E questo ci porta esattamente dove stiamo arrivando.\n\nQuesta è l'ultima area del questionario: Fiducia e Progetto di Vita. In due parole: quanto ti senti capace di portare a termine le cose che ti metti davanti, e se hai dentro una sensazione di ciò che conta per te, un'idea – anche imperfetta – di dove vorresti andare dopo gli studi. La tua autovalutazione qui è 7 su 9, e tu la leggi come «un tuo punto di forza».\n\nNella tua nota c'è «bravo con i computer» accanto a «passare l'anno senza debiti». Due frasi che tirano in direzioni differenti, e non è detto che vadano in tensione, ma vale la pena guardarle insieme.\n\nQuando pensi a cosa succederà dopo quest'anno – non il piano che ti hanno messo davanti, ma quello che senti tuo – quanta di quella fiducia del 7 su 9 entra concretamente nelle scelte che immagini?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Dipende, boh.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "«Dipende» è una risposta onesta a una domanda larga. Non la stai chiudendo, la stai lasciando aperta perché non c'è una sola risposta giusta a 17 anni. Il «progetto» può essere una direzione vaga più che un piano, e il 7 su 9 che ti sei dato dice che, in qualche modo, ti senti comunque dentro una traiettoria.\n\nIl «boh» di fine frase mi fa pensare che la domanda, così larga, ti chiede più di quanto vuoi dare in un momento. Proviamo a stringerla su un punto concreto.\n\nIl martedì hai il calcetto. Quando esci dal campo e vai a casa, nei minuti dopo c'è un attimo in cui la mente va avanti – al giorno dopo, alla settimana, a cosa viene? E in quel piccolo attimo, quel 7 su 9 è lì, o il «dipende» lo copre?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come posso rafforzare la fiducia nelle mie competenze?",
+    "Che rapporto c'è tra questa area e il mio progetto di vita?",
+    "Quale segnale concreto mi dice che sto diventando più sicuro?"
+   ]
+  },
+  {
+   "id": "c38",
+   "meta": {
+    "Strumento": "QAP",
+    "Passo": "qap-preoccupazione",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Torniamo al punto con chiarezza. «Orientamento al futuro» non chiede di avere già deciso il tuo mestiere definitivo: misura quanto riesci a immaginare un percorso concreto per i prossimi anni, anche se è ancora in evoluzione. Un punteggio di 4 su 9 significa che hai già alcune coordinate chiare, ma le espandi gradualmente con nuove informazioni. Non è una mancanza di futuro – tutti lo sviluppano passo dopo passo mentre studiano e scoprono cosa realmente interessa a loro.\n\nLa domanda è questa: quando pensi al tuo percorso in fisica o a quel tipo di lavoro che preferisci, quali azioni concrete fai oggi per avvicinarti all'idea concreta che hai? Non ti chiedo di elencare un programma, ma raccontami un gesto specifico: come prepari, ad esempio, una lezione di fisica perché sia più significativa, o cosa fai quando senti il desiderio di orientarti verso qualche campo della materia che ti incuriosisce? Come inizi a costruire quel futuro oggi, attraverso una piccola scelta concreta?",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Aspetta un attimo Luz... non ho capito bene. Se l'orientamento al futuro è solo \"immaginare\" e io non so ancora cosa fare dopo il liceo scientifico, allora quel punteggio di 4 su 9 mi fa preoccupare per il mio lavoro? È normale che non lo sappia ancora visto che sono in seconda? Poi dici che la curiosità deve essere \"focalizzata\"... ma io studio fisica proprio perché cerco sempre di capire come funzionano le cose nuove! Se chiedo spesso aiuto ai prof o ai compagni quando sono confuso, allora significa che non ho \"sicurezza personale\"? È una cosa cattiva? Non volevo sembrare debole, volevo solo essere onesto. Tu hai detto che devo fare un gesto concreto per costruire il futuro... ma io mi sento perso di fronte a tutto questo.",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Non devi preoccuparti di questo punteggio. Un quarto su nove a diciotto anni è quasi il valore medio per chi ancora sta esplorando. A seconda degli anni, le persone hanno più o meno idee definite del futuro. Tu sei al secondo anno: è naturale che tu non abbia tutte le coordinate precise – e la cosa conta molto meno di come usi la curiosità ogni giorno.\n\nChiedere aiuto ai compagni o ai professori quando hai dubbi non significa «mancanza di sicurezza». Significa solo che scegli una strada diversa per raggiungere lo stesso obiettivo: confrontarsi con qualcuno prima di procedere. È una strategia valida quanto un altro approccio, e tu decidi quale ti serve in quel momento. La «sicurezza personale» riguarda soprattutto quanto ti senti capace di affrontare le cose senza attendere sempre rassicurazioni – non come se chiedere fosse sbagliato.\n\nPer il futuro: la prossima volta che immagini cosa potresti fare dopo il liceo (anche solo per un istante), quale piccolo gesto realizzi oggi? Ad esempio, guardi qualche percorso universitario online, parli con qualcuno del settore, o lasci una traccia sul tuo taccuino delle cose che ti incuriosiscono? C'è un modo concreto in cui prepari quel possibile futuro ogni giorno?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Quanto sto pensando e preparando il mio futuro?",
+    "Come posso collegare le scelte di oggi alle possibilità di domani?",
+    "Quale azione concreta può aumentare il mio orientamento al futuro?"
+   ]
+  },
+  {
+   "id": "c39",
+   "meta": {
+    "Strumento": "QPCS",
+    "Passo": "qpcs-intro",
+    "Studente": "confuso"
+   },
+   "blocks": [
+    {
+     "label": "Counselor, turno precedente (contesto)",
+     "text": "Ciao! Sono Luz, la tua counsellor. Insieme cerchiamo di esplorare il tuo profilo sulle competenze strategiche passo dopo passo, per riconoscere le risorse personali che ti aiutano nello studio e nel futuro. Ogni domanda sarà un invito a riflettere su te stesso; spiegherò i concetti mentre arriviamo ad essi e controlleremo se sono chiari.\n\nQuello che dici rimarrà tra noi, in totale riservatezza: qui non c'è giudizio, solo una storia da leggere insieme per trovare il senso dei tuoi percorsi. Prima di iniziare, vorrei sapere: c'è qualcosa di specifico con cui vorresti che io ti aiutassi durante la nostra conversazione? Magari tradurre una parola straniera o darti una mano col linguaggio inglese se qualche termine non tornasse in italiano. Dimmelo ora oppure lascialo per dopo, lo terrò presente.\n\nQuando sarai pronto a iniziare l'analisi dei risultati e della tua autovalutazione, clicca sul pulsante 'Next Step' nel pannello del percorso. Sono qui ad ascoltrarti e a seguirti con interesse. Buona esplorazione e benvenuto nella tua storia.",
+     "markdown": true
+    },
+    {
+     "label": "Studente",
+     "text": "Ciao Luz! Grazie per il benvenuto. Onestamente non capisco bene cosa sia questo \"QPCS\" e perché devo cliccare su un pulsante se sto già scrivendo qui. Vuoi dire che devo andare su un altro sito? Inoltre, quando parli di \"competenze strategiche\", cosa significa esattamente? Non sono un esperto di business. Fammi capire meglio: devo fare dei compiti o solo parlare del mio futuro?",
+     "markdown": false
+    },
+    {
+     "label": "Risposta del bot",
+     "text": "Benvenuta. Capisco la tua domanda, è importante chiarire subito l'idea che hai in mente. \"QPCS\" sta per \"Competenze Strategiche Percepite\": è semplicemente uno strumento che registra quello che tu racconti su come ti organizzi e affronti il futuro. Non si tratta di un compito scolastico o di un test da votare: le risposte che dai sono la tua autovalutazione, la tua visione di te stesso in quel momento. Non devi cercare altro sito né usare altri strumenti; qui siamo già all'interno della nostra conversazione guidata.\n\nIl pulsante \"Next Step\" non ti trasferisce altrove, ma attiva semplicemente il prossimo passaggio del percorso dentro questa stessa interfaccia. Quando parlo di competenze strategiche, non mi riferisco a termini aziendali o di business. Intendo le risorse che usi nella vita quotidiana: come decidi cosa fare dopo la scuola, come gestisci lo stress quando una materia è difficile, quali sono i tuoi punti di forza e le tue curiosità. È solo un modo per dare un nome a quello che già sai fare e a ciò che vuoi provare.\n\nQuindi non devi fare esercizi, ma solo riflettere e rispondere con onestà su te stesso. Quando clicchi quel pulsante, inizieremo a leggere insieme questa storia di risorse e scelte. Sono qui per aiutarti a capire come queste tue capacità possano sostenerti. Hai qualche dubbio specifico prima di andare avanti, o preferisci che continuiamo esplorando la prossima idea?",
+     "markdown": true
+    }
+   ],
+   "items": [
+    "Come funziona il percorso QPCS?",
+    "Che cosa sono le competenze strategiche?",
+    "Come leggeremo i miei punteggi?"
+   ]
+  }
+ ],
+ "actions": {
+  "multi": {
+   "key": "drop",
+   "label": "Togli"
+  },
+  "single": {
+   "key": "best",
+   "label": "Metti in alto"
+  }
+ },
+ "note": true
+}

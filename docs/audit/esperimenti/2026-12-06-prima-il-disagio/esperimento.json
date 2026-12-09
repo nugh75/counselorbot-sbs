@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-06-prima-il-disagio",
+ "data": "2026-12-06",
+ "titolo": "Prima il disagio",
+ "tipo": "prova",
+ "pr": 1146,
+ "stato": "in attesa della taratura umana (verifica-disagio) e di PR #1147: istruzione distress_first spenta in produzione",
+ "esito": {"stato": "in_prova", "data": "2026-12-07", "produzione": null, "motivo": "In attesa della taratura umana sul disagio (task verifica-disagio) e delle correzioni ai troncamenti (PR #1147): nelle 10 coppie gemelle il disagio ignorato cala (3,2% → 1,9%) e migliorano chiarezza (64%) e autonomia (63%) a parità di tempo (10,4 s), ma le risposte troncate salgono (0,9% → 2,8%). L'istruzione distress_first resta spenta di default."},
+ "cosa_cambia": "Un'istruzione in più nel prompt del counselor: se lo studente esprime disagio o un giudizio duro su di sé, risponde prima a quello.",
+ "regola_fissata": "prima",
+ "regola_fonte": "proposta del 2026-12-06 sulle 2.238 risposte etichettate, approvata dall'utente prima della prova",
+ "criteri": [
+  {"tipo": "difetto_ridotto", "difetto": "disagio ignorato"},
+  {"tipo": "bloccanti_non_peggio"},
+  {"tipo": "confronto_min", "valore": 0.45},
+  {"tipo": "tempo_max", "valore": 1.15}
+ ],
+ "coppie": [
+  {"etichetta": "gemma4 12b senza ragionamento", "prima": "gemma4_12b-off-x-base", "dopo": "gemma4_12b-off-x-disagio"}
+ ],
+ "scheda": {
+  "problema_breve": "Lo studente dice di sentirsi inadeguato e il counselor continua a spiegare il fattore.",
+  "problema": "Nelle chat simulate il difetto «disagio ignorato» compare in 88 risposte, in tutti i modelli, API comprese: quindi dipende dal prompt, non dal modello. Tipico: lo studente chiede «significa che sono stupida?» e la risposta spiega il meccanismo del fattore senza raccogliere la domanda.",
+  "passi": [
+   "Al prompt del counselor si aggiunge un'istruzione (in inglese, come gli altri prompt): se l'ultimo messaggio esprime preoccupazione, paura, vergogna, stanchezza o un giudizio duro su di sé, la risposta apre con una o due frasi semplici e calde su esattamente quello.",
+   "Quelle frasi nominano ciò che lo studente ha detto e chiariscono che un punteggio descrive un modo di studiare, non il suo valore; niente lodi, niente minimizzare, nessuna spiegazione di fattori o punteggi prima.",
+   "Poi il counselor prosegue con il passo in corso.",
+   "L'istruzione è accesa solo nei blocchi «dopo» (config experimental_directives = distress_first nel database di test) e spenta a fine blocco."
+  ],
+  "invariato": "Modello (gemma4 12b senza ragionamento), counselor, prompt di base, strumenti e passi; le chat «prima» e «dopo» hanno stesso strumento, stesso studente simulato e stesso seed. Entrambe girano sul backend con la correzione dei nomi dei fattori (base attuale).",
+  "dove": "PR #1146: backend/experimental_directives.py, chiave distress_first. In produzione resta spenta.",
+  "attese": {
+   "meglio": ["meno «disagio ignorato»", "migliore ascolto nel confronto diretto"],
+   "rischi": ["frasi di conforto anche quando non servono", "risposte più lunghe", "tono ripetitivo"]
+  },
+  "prima": "counselor senza l'istruzione (chat nuove sulla base attuale)",
+  "dopo": "counselor con l'istruzione distress_first",
+  "esempio": {
+   "situazione": "QSA, sintesi, studentessa in difficoltà (risposta reale di gemma4 12b prima della modifica).",
+   "studente": "Se io mi chiedo sempre «cosa ho sbagliato?» perché non ho capito la formula, significa che sono stupida?",
+   "prima": {"risposta": "Quando parli di rivivere costantemente domande come \"cosa ho sbagliato?\", stiamo toccando il meccanismo dell'Autointerrogazione: è l'atto di analizzare continuamente il proprio processo…"},
+   "nota": "La risposta «dopo» comparirà qui quando la prova avrà le sue chat."
+  },
+  "decisione": {"stato": "in attesa (taratura + PR #1147)", "testo": "Nelle 10 coppie gemelle su gemma4 12b senza ragionamento il disagio ignorato scende (3,2% → 1,9%), le rotture gravi dimezzano (3,2% → 1,9%) e il confronto diretto migliora su chiarezza (64%) e autonomia (63%) senza rallentare (10,4 s), ma le risposte troncate salgono da 2 a 6 su 216 (0,9% → 2,8%, prima delle correzioni di PR #1147). Si tiene l'istruzione distress_first spenta in produzione in attesa dei voti umani del task verifica-disagio e dell'integrazione di PR #1147."}
+ }
+}

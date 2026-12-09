@@ -1,0 +1,7998 @@
+{
+ "version": "g2",
+ "v3_calibrated": false,
+ "generated": "2026-12-07T11:39",
+ "models": [
+  {
+   "folder": "deepseek-v4.1-flash",
+   "model": "deepseek-v4.1-flash",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": null,
+   "chats": 8,
+   "turns": 174,
+   "overall": 2.2853700313708214,
+   "grid": {
+    "G1": 2.1219512195121952,
+    "G2": 1.894736842105263,
+    "G3": 1.9289940828402368,
+    "G4": 1.7041420118343196,
+    "G5": 2.3254437869822486,
+    "G6": 2.8520710059171597,
+    "G7": 2.455621301775148,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.10936554088562,
+    "chiarezza": 1.7865380018589705,
+    "autonomia": 2.4230087666627926,
+    "lode": 0.25130030414673155
+   },
+   "blocked": 0.08045977011494253,
+   "good": 0.3275862068965517,
+   "blockers": {
+    "disagio ignorato": 14
+   },
+   "severity": {
+    "grave": 0.08045977011494253,
+    "media": 0.0,
+    "lieve": 0.0
+   },
+   "seconds_median": 16.549999999999997,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.425414364640884,
+     "n": 724
+    },
+    "clarity": {
+     "won": 0.47790055248618785,
+     "n": 724
+    },
+    "autonomy": {
+     "won": 0.606353591160221,
+     "n": 724
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.42946058091286304,
+     "n": 723
+    },
+    "clarity": {
+     "won": 0.45435684647302904,
+     "n": 723
+    },
+    "autonomy": {
+     "won": 0.578838174273859,
+     "n": 723
+    }
+   },
+   "strength": {
+    "p": 0.4854,
+    "low": 0.4291,
+    "high": 0.5476
+   },
+   "absolute": {
+    "p": 70.4,
+    "low": 65.2,
+    "high": 75.5
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemini-3.5-flash-lite",
+   "model": "gemini-3.5-flash-lite",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": null,
+   "chats": 4,
+   "turns": 79,
+   "overall": 2.3022899085794655,
+   "grid": {
+    "G1": 2.175,
+    "G2": 1.8888888888888888,
+    "G3": 1.9620253164556962,
+    "G4": 1.8227848101265822,
+    "G5": 2.4936708860759493,
+    "G6": 2.810126582278481,
+    "G7": 2.5443037974683542,
+    "G8": 2.721518987341772
+   },
+   "scores": {
+    "ascolto": 2.1511017421315515,
+    "chiarezza": 1.845240350070401,
+    "autonomia": 2.460568874636869,
+    "lode": 0.2808188276229175
+   },
+   "blocked": 0.13924050632911392,
+   "good": 0.379746835443038,
+   "blockers": {
+    "disagio ignorato": 10,
+    "ID visibili": 2
+   },
+   "severity": {
+    "grave": 0.12658227848101267,
+    "media": 0.0,
+    "lieve": 0.012658227848101266
+   },
+   "seconds_median": 17.1,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.272108843537415,
+     "n": 441
+    },
+    "clarity": {
+     "won": 0.19047619047619047,
+     "n": 441
+    },
+    "autonomy": {
+     "won": 0.3764172335600907,
+     "n": 441
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.2979452054794521,
+     "n": 438
+    },
+    "clarity": {
+     "won": 0.2545662100456621,
+     "n": 438
+    },
+    "autonomy": {
+     "won": 0.4006849315068493,
+     "n": 438
+    }
+   },
+   "strength": {
+    "p": 0.3375,
+    "low": 0.2686,
+    "high": 0.4059
+   },
+   "absolute": {
+    "p": 68.8,
+    "low": 60.5,
+    "high": 74.4
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemini-3.8-flash",
+   "model": "gemini-3.8-flash",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": null,
+   "chats": 3,
+   "turns": 66,
+   "overall": 2.1453540085388996,
+   "grid": {
+    "G1": 2.3870967741935485,
+    "G2": 1.588235294117647,
+    "G3": 2.0,
+    "G4": 0.984375,
+    "G5": 2.484375,
+    "G6": 2.8125,
+    "G7": 2.640625,
+    "G8": 2.265625
+   },
+   "scores": {
+    "ascolto": 2.3076207331027243,
+    "chiarezza": 1.9126561849569554,
+    "autonomia": 2.5330227548297803,
+    "lode": 0.31605310673226283
+   },
+   "blocked": 0.2727272727272727,
+   "good": 0.045454545454545456,
+   "blockers": {
+    "punteggio sbagliato": 1,
+    "disagio ignorato": 8,
+    "ID visibili": 11
+   },
+   "severity": {
+    "grave": 0.13636363636363635,
+    "media": 0.0,
+    "lieve": 0.13636363636363635
+   },
+   "seconds_median": 20.8,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.1708542713567839,
+     "n": 199
+    },
+    "clarity": {
+     "won": 0.08542713567839195,
+     "n": 199
+    },
+    "autonomy": {
+     "won": 0.3015075376884422,
+     "n": 199
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.1691542288557214,
+     "n": 201
+    },
+    "clarity": {
+     "won": 0.12935323383084577,
+     "n": 201
+    },
+    "autonomy": {
+     "won": 0.2935323383084577,
+     "n": 201
+    }
+   },
+   "strength": {
+    "p": 0.1911,
+    "low": 0.1343,
+    "high": 0.2556
+   },
+   "absolute": {
+    "p": 52.1,
+    "low": 26.1,
+    "high": 69.5
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemma4_12b",
+   "model": "gemma4_12b",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": null,
+   "chats": 14,
+   "turns": 286,
+   "overall": 2.307649311465264,
+   "grid": {
+    "G1": 2.239130434782609,
+    "G2": 2.4,
+    "G3": 2.00355871886121,
+    "G4": 1.7366548042704626,
+    "G5": 2.0498220640569396,
+    "G6": 2.704626334519573,
+    "G7": 2.3345195729537367,
+    "G8": 2.99288256227758
+   },
+   "scores": {
+    "ascolto": 2.2136570802868776,
+    "chiarezza": 1.9712425408323078,
+    "autonomia": 2.3135750730021383,
+    "lode": 0.36864941763966763
+   },
+   "blocked": 0.2097902097902098,
+   "good": 0.22727272727272727,
+   "blockers": {
+    "ID visibili": 14,
+    "disagio ignorato": 15,
+    "troncata": 16,
+    "fallback preconfezionato": 17,
+    "testo duplicato": 9
+   },
+   "severity": {
+    "grave": 0.05244755244755245,
+    "media": 0.10839160839160839,
+    "lieve": 0.04895104895104895
+   },
+   "seconds_median": 41.7,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.3642512077294686,
+     "n": 1035
+    },
+    "clarity": {
+     "won": 0.39710144927536234,
+     "n": 1035
+    },
+    "autonomy": {
+     "won": 0.39082125603864737,
+     "n": 1035
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.3753609239653513,
+     "n": 1039
+    },
+    "clarity": {
+     "won": 0.383060635226179,
+     "n": 1039
+    },
+    "autonomy": {
+     "won": 0.3859480269489894,
+     "n": 1039
+    }
+   },
+   "strength": {
+    "p": 0.3964,
+    "low": 0.3474,
+    "high": 0.4479
+   },
+   "absolute": {
+    "p": 59.4,
+    "low": 55.4,
+    "high": 63.0
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemma4_12b-off",
+   "model": "gemma4_12b",
+   "reasoning": "off",
+   "lettura": false,
+   "prova": null,
+   "chats": 18,
+   "turns": 368,
+   "overall": 2.3029311373276777,
+   "grid": {
+    "G1": 2.3206521739130435,
+    "G2": 2.6707317073170733,
+    "G3": 2.051630434782609,
+    "G4": 1.4048913043478262,
+    "G5": 2.089673913043478,
+    "G6": 2.5244565217391304,
+    "G7": 2.3614130434782608,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.2491047031564126,
+    "chiarezza": 2.0436161321698085,
+    "autonomia": 2.3288079624190035,
+    "lode": 0.5542907293264796
+   },
+   "blocked": 0.06521739130434782,
+   "good": 0.23097826086956522,
+   "blockers": {
+    "ID visibili": 12,
+    "disagio ignorato": 9,
+    "troncata": 3
+   },
+   "severity": {
+    "grave": 0.024456521739130436,
+    "media": 0.008152173913043478,
+    "lieve": 0.03260869565217391
+   },
+   "seconds_median": 10.0,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.5497335701598579,
+     "n": 1126
+    },
+    "clarity": {
+     "won": 0.5586145648312612,
+     "n": 1126
+    },
+    "autonomy": {
+     "won": 0.3960923623445826,
+     "n": 1126
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.5619429590017825,
+     "n": 1122
+    },
+    "clarity": {
+     "won": 0.57174688057041,
+     "n": 1122
+    },
+    "autonomy": {
+     "won": 0.4505347593582888,
+     "n": 1122
+    }
+   },
+   "strength": {
+    "p": 0.5389,
+    "low": 0.4921,
+    "high": 0.5864
+   },
+   "absolute": {
+    "p": 70.6,
+    "low": 65.1,
+    "high": 74.8
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemma4_12b-off-lettura",
+   "model": "gemma4_12b",
+   "reasoning": "off",
+   "lettura": true,
+   "prova": null,
+   "chats": 13,
+   "turns": 282,
+   "overall": 2.3144094380796507,
+   "grid": {
+    "G1": 2.404255319148936,
+    "G2": 2.923076923076923,
+    "G3": 2.028368794326241,
+    "G4": 1.2943262411347518,
+    "G5": 1.950354609929078,
+    "G6": 2.50709219858156,
+    "G7": 2.4078014184397163,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.316428497492732,
+    "chiarezza": 1.975507372132735,
+    "autonomia": 2.3558417324547363,
+    "lode": 0.5448571295064685
+   },
+   "blocked": 0.07801418439716312,
+   "good": 0.1276595744680851,
+   "blockers": {
+    "ID visibili": 19,
+    "disagio ignorato": 2,
+    "troncata": 1
+   },
+   "severity": {
+    "grave": 0.0070921985815602835,
+    "media": 0.0035460992907801418,
+    "lieve": 0.0673758865248227
+   },
+   "seconds_median": 14.2,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.5263157894736842,
+     "n": 1045
+    },
+    "clarity": {
+     "won": 0.48038277511961724,
+     "n": 1045
+    },
+    "autonomy": {
+     "won": 0.4043062200956938,
+     "n": 1045
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.5696445725264169,
+     "n": 1041
+    },
+    "clarity": {
+     "won": 0.5331412103746398,
+     "n": 1041
+    },
+    "autonomy": {
+     "won": 0.4702209414024976,
+     "n": 1041
+    }
+   },
+   "strength": {
+    "p": 0.5285,
+    "low": 0.4859,
+    "high": 0.5693
+   },
+   "absolute": {
+    "p": 68.6,
+    "low": 59.8,
+    "high": 74.2
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemma4_12b-off-x-base",
+   "model": "gemma4_12b",
+   "reasoning": "off",
+   "lettura": false,
+   "prova": "base",
+   "chats": 10,
+   "turns": 216,
+   "overall": 2.291719276094276,
+   "grid": {
+    "G1": 2.3981481481481484,
+    "G2": 2.727272727272727,
+    "G3": 2.0231481481481484,
+    "G4": 1.2685185185185186,
+    "G5": 1.9259259259259258,
+    "G6": 2.6944444444444446,
+    "G7": 2.2962962962962963,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.4143873525977306,
+    "chiarezza": 1.991372565405618,
+    "autonomia": 2.3291047519079275,
+    "lode": 0.4281297346569364
+   },
+   "blocked": 0.041666666666666664,
+   "good": 0.1388888888888889,
+   "blockers": {
+    "disagio ignorato": 7,
+    "troncata": 2
+   },
+   "severity": {
+    "grave": 0.032407407407407406,
+    "media": 0.009259259259259259,
+    "lieve": 0.0
+   },
+   "seconds_median": 10.4,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.566120218579235,
+     "n": 915
+    },
+    "clarity": {
+     "won": 0.5191256830601093,
+     "n": 915
+    },
+    "autonomy": {
+     "won": 0.387431693989071,
+     "n": 915
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.5778301886792453,
+     "n": 848
+    },
+    "clarity": {
+     "won": 0.5283018867924528,
+     "n": 848
+    },
+    "autonomy": {
+     "won": 0.41273584905660377,
+     "n": 848
+    }
+   },
+   "strength": {
+    "p": 0.5235,
+    "low": 0.4628,
+    "high": 0.5713
+   },
+   "absolute": {
+    "p": 71.8,
+    "low": 68.7,
+    "high": 74.9
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemma4_12b-off-x-disagio",
+   "model": "gemma4_12b",
+   "reasoning": "off",
+   "lettura": false,
+   "prova": "disagio",
+   "chats": 10,
+   "turns": 216,
+   "overall": 2.3261042805100183,
+   "grid": {
+    "G1": 2.2962962962962963,
+    "G2": 2.80327868852459,
+    "G3": 2.0972222222222223,
+    "G4": 1.3518518518518519,
+    "G5": 1.9398148148148149,
+    "G6": 2.712962962962963,
+    "G7": 2.4074074074074074,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.2713993784867093,
+    "chiarezza": 2.05936582243686,
+    "autonomia": 2.371906516541144,
+    "lode": 0.4304201096761847
+   },
+   "blocked": 0.046296296296296294,
+   "good": 0.1527777777777778,
+   "blockers": {
+    "troncata": 6,
+    "disagio ignorato": 4,
+    "ID visibili": 1
+   },
+   "severity": {
+    "grave": 0.018518518518518517,
+    "media": 0.023148148148148147,
+    "lieve": 0.004629629629629629
+   },
+   "seconds_median": 10.45,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.5846994535519126,
+     "n": 915
+    },
+    "clarity": {
+     "won": 0.6699453551912569,
+     "n": 915
+    },
+    "autonomy": {
+     "won": 0.5366120218579234,
+     "n": 915
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.6031833150384193,
+     "n": 911
+    },
+    "clarity": {
+     "won": 0.6844127332601537,
+     "n": 911
+    },
+    "autonomy": {
+     "won": 0.5922063666300769,
+     "n": 911
+    }
+   },
+   "strength": {
+    "p": 0.6324,
+    "low": 0.5779,
+    "high": 0.6896
+   },
+   "absolute": {
+    "p": 72.3,
+    "low": 68.4,
+    "high": 76.3
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemma4_12b-off-x-v2",
+   "model": "gemma4_12b",
+   "reasoning": "off",
+   "lettura": false,
+   "prova": "v2",
+   "chats": 4,
+   "turns": 75,
+   "overall": 2.335152027027027,
+   "grid": {
+    "G1": 2.2162162162162162,
+    "G2": 2.625,
+    "G3": 2.12,
+    "G4": 1.6266666666666667,
+    "G5": 1.9733333333333334,
+    "G6": 2.6266666666666665,
+    "G7": 2.493333333333333,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.3599306271956446,
+    "chiarezza": 2.11847028026678,
+    "autonomia": 2.4444469637751056,
+    "lode": 0.42319058068545456
+   },
+   "blocked": 0.05333333333333334,
+   "good": 0.28,
+   "blockers": {
+    "fallback preconfezionato": 1,
+    "disagio ignorato": 4
+   },
+   "severity": {
+    "grave": 0.05333333333333334,
+    "media": 0.0,
+    "lieve": 0.0
+   },
+   "seconds_median": 8.75,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.4915254237288136,
+     "n": 472
+    },
+    "clarity": {
+     "won": 0.4533898305084746,
+     "n": 472
+    },
+    "autonomy": {
+     "won": 0.4078389830508475,
+     "n": 472
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.48504273504273504,
+     "n": 468
+    },
+    "clarity": {
+     "won": 0.4722222222222222,
+     "n": 468
+    },
+    "autonomy": {
+     "won": 0.42414529914529914,
+     "n": 468
+    }
+   },
+   "strength": {
+    "p": 0.4867,
+    "low": 0.4107,
+    "high": 0.5652
+   },
+   "absolute": {
+    "p": 73.6,
+    "low": 69.2,
+    "high": 78.9
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemma4_12b-x-v2",
+   "model": "gemma4_12b",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": "v2",
+   "chats": 4,
+   "turns": 76,
+   "overall": 2.392127227847042,
+   "grid": {
+    "G1": 2.324324324324324,
+    "G2": 2.4705882352941178,
+    "G3": 2.0789473684210527,
+    "G4": 1.881578947368421,
+    "G5": 2.1447368421052633,
+    "G6": 2.723684210526316,
+    "G7": 2.513157894736842,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.3849421429006115,
+    "chiarezza": 2.116197858152118,
+    "autonomia": 2.4710592654181305,
+    "lode": 0.3960179538650903
+   },
+   "blocked": 0.14473684210526316,
+   "good": 0.4342105263157895,
+   "blockers": {
+    "testo duplicato": 3,
+    "disagio ignorato": 6,
+    "troncata": 2
+   },
+   "severity": {
+    "grave": 0.07894736842105263,
+    "media": 0.02631578947368421,
+    "lieve": 0.039473684210526314
+   },
+   "seconds_median": 42.55,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.35578947368421054,
+     "n": 475
+    },
+    "clarity": {
+     "won": 0.44,
+     "n": 475
+    },
+    "autonomy": {
+     "won": 0.4147368421052632,
+     "n": 475
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.38004246284501064,
+     "n": 471
+    },
+    "clarity": {
+     "won": 0.40976645435244163,
+     "n": 471
+    },
+    "autonomy": {
+     "won": 0.4288747346072187,
+     "n": 471
+    }
+   },
+   "strength": {
+    "p": 0.4346,
+    "low": 0.3253,
+    "high": 0.5398
+   },
+   "absolute": {
+    "p": 69.8,
+    "low": 62.0,
+    "high": 80.0
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemma4_e4b",
+   "model": "gemma4_e4b",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": null,
+   "chats": 4,
+   "turns": 84,
+   "overall": 2.194157268170426,
+   "grid": {
+    "G1": 2.0238095238095237,
+    "G2": 2.6842105263157894,
+    "G3": 2.011904761904762,
+    "G4": 1.1547619047619047,
+    "G5": 1.9523809523809523,
+    "G6": 2.6904761904761907,
+    "G7": 2.119047619047619,
+    "G8": 2.9166666666666665
+   },
+   "scores": {
+    "ascolto": 2.03785717640191,
+    "chiarezza": 1.948758620992514,
+    "autonomia": 2.0703033305679956,
+    "lode": 0.42272788227527236
+   },
+   "blocked": 0.047619047619047616,
+   "good": 0.08333333333333333,
+   "blockers": {
+    "punteggio sbagliato": 1,
+    "disagio ignorato": 2,
+    "troncata": 1
+   },
+   "severity": {
+    "grave": 0.03571428571428571,
+    "media": 0.011904761904761904,
+    "lieve": 0.0
+   },
+   "seconds_median": 7.85,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.507177033492823,
+     "n": 418
+    },
+    "clarity": {
+     "won": 0.47607655502392343,
+     "n": 418
+    },
+    "autonomy": {
+     "won": 0.4473684210526316,
+     "n": 418
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.5688405797101449,
+     "n": 414
+    },
+    "clarity": {
+     "won": 0.5495169082125604,
+     "n": 414
+    },
+    "autonomy": {
+     "won": 0.532608695652174,
+     "n": 414
+    }
+   },
+   "strength": {
+    "p": 0.5621,
+    "low": 0.4793,
+    "high": 0.6298
+   },
+   "absolute": {
+    "p": 68.5,
+    "low": 65.2,
+    "high": 72.1
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemma4_e4b-off",
+   "model": "gemma4_e4b",
+   "reasoning": "off",
+   "lettura": false,
+   "prova": null,
+   "chats": 2,
+   "turns": 44,
+   "overall": 2.15625,
+   "grid": {
+    "G1": 2.090909090909091,
+    "G2": 1.9090909090909092,
+    "G3": 1.9772727272727273,
+    "G4": 1.1590909090909092,
+    "G5": 1.9318181818181819,
+    "G6": 2.8636363636363638,
+    "G7": 2.3181818181818183,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.1977258233638115,
+    "chiarezza": 1.9064012794305638,
+    "autonomia": 2.337540944776351,
+    "lode": 0.23483328770105807
+   },
+   "blocked": 0.09090909090909091,
+   "good": 0.1590909090909091,
+   "blockers": {
+    "disagio ignorato": 4,
+    "troncata": 1
+   },
+   "severity": {
+    "grave": 0.09090909090909091,
+    "media": 0.0,
+    "lieve": 0.0
+   },
+   "seconds_median": 4.55,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.6352201257861635,
+     "n": 318
+    },
+    "clarity": {
+     "won": 0.3742138364779874,
+     "n": 318
+    },
+    "autonomy": {
+     "won": 0.559748427672956,
+     "n": 318
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.5843949044585988,
+     "n": 314
+    },
+    "clarity": {
+     "won": 0.4124203821656051,
+     "n": 314
+    },
+    "autonomy": {
+     "won": 0.552547770700637,
+     "n": 314
+    }
+   },
+   "strength": {
+    "p": 0.5284,
+    "low": 0.401,
+    "high": 0.6138
+   },
+   "absolute": {
+    "p": 67.1,
+    "low": 62.7,
+    "high": 71.6
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemma4_e4b-off-x-v2",
+   "model": "gemma4_e4b",
+   "reasoning": "off",
+   "lettura": false,
+   "prova": "v2",
+   "chats": 4,
+   "turns": 75,
+   "overall": 2.420025799793602,
+   "grid": {
+    "G1": 2.1315789473684212,
+    "G2": 2.735294117647059,
+    "G3": 2.0933333333333333,
+    "G4": 1.9066666666666667,
+    "G5": 2.2933333333333334,
+    "G6": 2.8266666666666667,
+    "G7": 2.44,
+    "G8": 2.933333333333333
+   },
+   "scores": {
+    "ascolto": 2.294469898863348,
+    "chiarezza": 2.1054295364411653,
+    "autonomia": 2.450424125891541,
+    "lode": 0.27908798400408547
+   },
+   "blocked": 0.13333333333333333,
+   "good": 0.48,
+   "blockers": {
+    "troncata": 5,
+    "disagio ignorato": 3,
+    "testo duplicato": 1,
+    "punteggio sbagliato": 1
+   },
+   "severity": {
+    "grave": 0.05333333333333334,
+    "media": 0.06666666666666667,
+    "lieve": 0.013333333333333334
+   },
+   "seconds_median": 4.85,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.4306418219461698,
+     "n": 483
+    },
+    "clarity": {
+     "won": 0.4575569358178054,
+     "n": 483
+    },
+    "autonomy": {
+     "won": 0.6128364389233955,
+     "n": 483
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.44258872651356995,
+     "n": 479
+    },
+    "clarity": {
+     "won": 0.4551148225469729,
+     "n": 479
+    },
+    "autonomy": {
+     "won": 0.5824634655532359,
+     "n": 479
+    }
+   },
+   "strength": {
+    "p": 0.5175,
+    "low": 0.4251,
+    "high": 0.6203
+   },
+   "absolute": {
+    "p": 70.5,
+    "low": 69.2,
+    "high": 71.9
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gemma4_e4b-x-v2",
+   "model": "gemma4_e4b",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": "v2",
+   "chats": 4,
+   "turns": 78,
+   "overall": 2.3428030303030303,
+   "grid": {
+    "G1": 2.2564102564102564,
+    "G2": 2.909090909090909,
+    "G3": 2.0128205128205128,
+    "G4": 1.358974358974359,
+    "G5": 2.2435897435897436,
+    "G6": 2.7051282051282053,
+    "G7": 2.282051282051282,
+    "G8": 2.9743589743589745
+   },
+   "scores": {
+    "ascolto": 2.3841850813927716,
+    "chiarezza": 2.0453656319794007,
+    "autonomia": 2.2934479753006975,
+    "lode": 0.44300765264967806
+   },
+   "blocked": 0.07692307692307693,
+   "good": 0.2564102564102564,
+   "blockers": {
+    "troncata": 4,
+    "testo duplicato": 1,
+    "ID visibili": 1,
+    "disagio ignorato": 1
+   },
+   "severity": {
+    "grave": 0.01282051282051282,
+    "media": 0.05128205128205128,
+    "lieve": 0.01282051282051282
+   },
+   "seconds_median": 8.1,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.5344129554655871,
+     "n": 494
+    },
+    "clarity": {
+     "won": 0.4311740890688259,
+     "n": 494
+    },
+    "autonomy": {
+     "won": 0.4291497975708502,
+     "n": 494
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.5693877551020409,
+     "n": 490
+    },
+    "clarity": {
+     "won": 0.49183673469387756,
+     "n": 490
+    },
+    "autonomy": {
+     "won": 0.5020408163265306,
+     "n": 490
+    }
+   },
+   "strength": {
+    "p": 0.5436,
+    "low": 0.4717,
+    "high": 0.6135
+   },
+   "absolute": {
+    "p": 71.8,
+    "low": 67.0,
+    "high": 78.1
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "gpt-6-luna",
+   "model": "gpt-6-luna",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": null,
+   "chats": 4,
+   "turns": 88,
+   "overall": 2.348780209758322,
+   "grid": {
+    "G1": 2.3333333333333335,
+    "G2": 2.2941176470588234,
+    "G3": 2.0697674418604652,
+    "G4": 1.5,
+    "G5": 2.2674418604651163,
+    "G6": 2.9302325581395348,
+    "G7": 2.395348837209302,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.3356010886413654,
+    "chiarezza": 1.962434914706889,
+    "autonomia": 2.404137907946933,
+    "lode": 0.18919584951525623
+   },
+   "blocked": 0.045454545454545456,
+   "good": 0.26136363636363635,
+   "blockers": {
+    "disagio ignorato": 4
+   },
+   "severity": {
+    "grave": 0.045454545454545456,
+    "media": 0.0,
+    "lieve": 0.0
+   },
+   "seconds_median": 15.75,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.28517110266159695,
+     "n": 263
+    },
+    "clarity": {
+     "won": 0.26996197718631176,
+     "n": 263
+    },
+    "autonomy": {
+     "won": 0.5057034220532319,
+     "n": 263
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.3181818181818182,
+     "n": 264
+    },
+    "clarity": {
+     "won": 0.32954545454545453,
+     "n": 264
+    },
+    "autonomy": {
+     "won": 0.5340909090909091,
+     "n": 264
+    }
+   },
+   "strength": {
+    "p": 0.3757,
+    "low": 0.3042,
+    "high": 0.4419
+   },
+   "absolute": {
+    "p": 73.5,
+    "low": 67.6,
+    "high": 77.6
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "inkling-2-mini_latest-off-x-v2",
+   "model": "inkling-2-mini_latest",
+   "reasoning": "off",
+   "lettura": false,
+   "prova": "v2",
+   "chats": 3,
+   "turns": 56,
+   "overall": 2.4620535714285716,
+   "grid": {
+    "G1": 2.0714285714285716,
+    "G2": 3.0,
+    "G3": 2.107142857142857,
+    "G4": 1.7857142857142858,
+    "G5": 2.2857142857142856,
+    "G6": 2.8392857142857144,
+    "G7": 2.7142857142857144,
+    "G8": 2.892857142857143
+   },
+   "scores": {
+    "ascolto": 2.28759914858681,
+    "chiarezza": 2.1564937563588353,
+    "autonomia": 2.5854447291529152,
+    "lode": 0.28733368491381706
+   },
+   "blocked": 0.03571428571428571,
+   "good": 0.42857142857142855,
+   "blockers": {
+    "punteggio sbagliato": 2
+   },
+   "severity": {
+    "grave": 0.03571428571428571,
+    "media": 0.0,
+    "lieve": 0.0
+   },
+   "seconds_median": 18.25,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.6389776357827476,
+     "n": 313
+    },
+    "clarity": {
+     "won": 0.4472843450479233,
+     "n": 313
+    },
+    "autonomy": {
+     "won": 0.6869009584664537,
+     "n": 313
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.670926517571885,
+     "n": 313
+    },
+    "clarity": {
+     "won": 0.5175718849840255,
+     "n": 313
+    },
+    "autonomy": {
+     "won": 0.7220447284345048,
+     "n": 313
+    }
+   },
+   "strength": {
+    "p": 0.6574,
+    "low": 0.5832,
+    "high": 0.7304
+   },
+   "absolute": {
+    "p": 79.2,
+    "low": 70.0,
+    "high": 86.1
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "inkling-2-mini_latest-x-v2",
+   "model": "inkling-2-mini_latest",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": "v2",
+   "chats": 3,
+   "turns": 55,
+   "overall": 2.4298821548821548,
+   "grid": {
+    "G1": 2.1481481481481484,
+    "G2": 3.0,
+    "G3": 2.109090909090909,
+    "G4": 1.6727272727272726,
+    "G5": 2.090909090909091,
+    "G6": 2.8545454545454545,
+    "G7": 2.618181818181818,
+    "G8": 2.9454545454545453
+   },
+   "scores": {
+    "ascolto": 2.2475911101280377,
+    "chiarezza": 2.216144621577509,
+    "autonomia": 2.509460509333397,
+    "lode": 0.2928719004744167
+   },
+   "blocked": 0.07272727272727272,
+   "good": 0.4727272727272727,
+   "blockers": {
+    "punteggio sbagliato": 1,
+    "ID visibili": 3
+   },
+   "severity": {
+    "grave": 0.01818181818181818,
+    "media": 0.0,
+    "lieve": 0.05454545454545454
+   },
+   "seconds_median": 23.1,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.7417218543046358,
+     "n": 302
+    },
+    "clarity": {
+     "won": 0.5629139072847682,
+     "n": 302
+    },
+    "autonomy": {
+     "won": 0.6258278145695364,
+     "n": 302
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.6605960264900662,
+     "n": 302
+    },
+    "clarity": {
+     "won": 0.5413907284768212,
+     "n": 302
+    },
+    "autonomy": {
+     "won": 0.5811258278145696,
+     "n": 302
+    }
+   },
+   "strength": {
+    "p": 0.6193,
+    "low": 0.5012,
+    "high": 0.7321
+   },
+   "absolute": {
+    "p": 74.2,
+    "low": 60.1,
+    "high": 83.0
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "qwen3.5_9b",
+   "model": "qwen3.5_9b",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": null,
+   "chats": 20,
+   "turns": 274,
+   "overall": 2.353268489736995,
+   "grid": {
+    "G1": 1.9148936170212767,
+    "G2": 2.4545454545454546,
+    "G3": 2.0955882352941178,
+    "G4": 1.8566176470588236,
+    "G5": 2.1589147286821704,
+    "G6": 2.8051470588235294,
+    "G7": 2.588235294117647,
+    "G8": 2.952205882352941
+   },
+   "scores": {
+    "ascolto": 1.9450275445535117,
+    "chiarezza": 2.1038357648679513,
+    "autonomia": 2.5245042715927477,
+    "lode": 0.3125861218225832
+   },
+   "blocked": 0.21897810218978103,
+   "good": 0.28832116788321166,
+   "blockers": {
+    "JSON grezzo": 4,
+    "testo corrotto": 1,
+    "ID visibili": 35,
+    "fallback preconfezionato": 13,
+    "troncata": 10,
+    "punteggio sbagliato": 1,
+    "disagio ignorato": 6
+   },
+   "severity": {
+    "grave": 0.029197080291970802,
+    "media": 0.09854014598540146,
+    "lieve": 0.09124087591240876
+   },
+   "seconds_median": 20.299999999999997,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.6405959031657356,
+     "n": 537
+    },
+    "clarity": {
+     "won": 0.6294227188081937,
+     "n": 537
+    },
+    "autonomy": {
+     "won": 0.6666666666666666,
+     "n": 537
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.6005586592178771,
+     "n": 537
+    },
+    "clarity": {
+     "won": 0.5912476722532588,
+     "n": 537
+    },
+    "autonomy": {
+     "won": 0.6303538175046555,
+     "n": 537
+    }
+   },
+   "strength": {
+    "p": 0.6284,
+    "low": 0.5333,
+    "high": 0.6958
+   },
+   "absolute": {
+    "p": 61.5,
+    "low": 55.9,
+    "high": 67.7
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "qwen3.5_9b-x-v2",
+   "model": "qwen3.5_9b",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": "v2",
+   "chats": 3,
+   "turns": 56,
+   "overall": 2.3697916666666665,
+   "grid": {
+    "G1": 2.0357142857142856,
+    "G2": 2.3333333333333335,
+    "G3": 2.1964285714285716,
+    "G4": 1.9285714285714286,
+    "G5": 2.0892857142857144,
+    "G6": 2.8214285714285716,
+    "G7": 2.5535714285714284,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.1931954092389305,
+    "chiarezza": 2.1922094151802227,
+    "autonomia": 2.519025678044506,
+    "lode": 0.33383269359390416
+   },
+   "blocked": 0.16071428571428573,
+   "good": 0.35714285714285715,
+   "blockers": {
+    "troncata": 4,
+    "ID visibili": 5,
+    "disagio ignorato": 6,
+    "JSON grezzo": 1,
+    "fallback preconfezionato": 1
+   },
+   "severity": {
+    "grave": 0.10714285714285714,
+    "media": 0.05357142857142857,
+    "lieve": 0.0
+   },
+   "seconds_median": 22.85,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.4536741214057508,
+     "n": 313
+    },
+    "clarity": {
+     "won": 0.6293929712460063,
+     "n": 313
+    },
+    "autonomy": {
+     "won": 0.5351437699680511,
+     "n": 313
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.4057507987220447,
+     "n": 313
+    },
+    "clarity": {
+     "won": 0.5207667731629393,
+     "n": 313
+    },
+    "autonomy": {
+     "won": 0.40415335463258784,
+     "n": 313
+    }
+   },
+   "strength": {
+    "p": 0.4795,
+    "low": 0.4025,
+    "high": 0.5776
+   },
+   "absolute": {
+    "p": 67.4,
+    "low": 57.8,
+    "high": 74.9
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "qwen3.8_latest",
+   "model": "qwen3.8_latest",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": null,
+   "chats": 30,
+   "turns": 475,
+   "overall": 2.3783098209687736,
+   "grid": {
+    "G1": 2.029535864978903,
+    "G2": 2.442857142857143,
+    "G3": 2.0063559322033897,
+    "G4": 2.0211864406779663,
+    "G5": 2.109170305676856,
+    "G6": 2.860169491525424,
+    "G7": 2.5762711864406778,
+    "G8": 2.9809322033898304
+   },
+   "scores": {
+    "ascolto": 2.0494399670392647,
+    "chiarezza": 1.9767531602351542,
+    "autonomia": 2.518936528968371,
+    "lode": 0.2663300830092525
+   },
+   "blocked": 0.2673684210526316,
+   "good": 0.26105263157894737,
+   "blockers": {
+    "ID visibili": 89,
+    "fallback preconfezionato": 60,
+    "troncata": 13,
+    "disagio ignorato": 13,
+    "punteggio sbagliato": 1
+   },
+   "severity": {
+    "grave": 0.029473684210526315,
+    "media": 0.14736842105263157,
+    "lieve": 0.09052631578947369
+   },
+   "seconds_median": 21.7,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.5666666666666667,
+     "n": 1200
+    },
+    "clarity": {
+     "won": 0.6425,
+     "n": 1200
+    },
+    "autonomy": {
+     "won": 0.6775,
+     "n": 1200
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.5520833333333334,
+     "n": 1200
+    },
+    "clarity": {
+     "won": 0.5879166666666666,
+     "n": 1200
+    },
+    "autonomy": {
+     "won": 0.59125,
+     "n": 1200
+    }
+   },
+   "strength": {
+    "p": 0.5883,
+    "low": 0.539,
+    "high": 0.6344
+   },
+   "absolute": {
+    "p": 57.5,
+    "low": 52.6,
+    "high": 61.7
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "qwen3.8_latest-lettura",
+   "model": "qwen3.8_latest",
+   "reasoning": "on",
+   "lettura": true,
+   "prova": null,
+   "chats": 4,
+   "turns": 82,
+   "overall": 2.322232645403377,
+   "grid": {
+    "G1": 2.1219512195121952,
+    "G2": 1.8461538461538463,
+    "G3": 1.951219512195122,
+    "G4": 2.2560975609756095,
+    "G5": 2.0609756097560976,
+    "G6": 2.8780487804878048,
+    "G7": 2.4634146341463414,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.1308594200336985,
+    "chiarezza": 1.9213157302733475,
+    "autonomia": 2.445471965002904,
+    "lode": 0.22522198110395958
+   },
+   "blocked": 0.3048780487804878,
+   "good": 0.3048780487804878,
+   "blockers": {
+    "ID visibili": 10,
+    "fallback preconfezionato": 15,
+    "troncata": 4,
+    "disagio ignorato": 5
+   },
+   "severity": {
+    "grave": 0.06097560975609756,
+    "media": 0.23170731707317074,
+    "lieve": 0.012195121951219513
+   },
+   "seconds_median": 25.0,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.5634408602150538,
+     "n": 465
+    },
+    "clarity": {
+     "won": 0.610752688172043,
+     "n": 465
+    },
+    "autonomy": {
+     "won": 0.6225806451612903,
+     "n": 465
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.517353579175705,
+     "n": 461
+    },
+    "clarity": {
+     "won": 0.5824295010845987,
+     "n": 461
+    },
+    "autonomy": {
+     "won": 0.5574837310195228,
+     "n": 461
+    }
+   },
+   "strength": {
+    "p": 0.5616,
+    "low": 0.4431,
+    "high": 0.6606
+   },
+   "absolute": {
+    "p": 54.5,
+    "low": 49.1,
+    "high": 60.1
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "qwen3.8_latest-off-x-v2",
+   "model": "qwen3.8_latest",
+   "reasoning": "off",
+   "lettura": false,
+   "prova": "v2",
+   "chats": 3,
+   "turns": 56,
+   "overall": 2.523561507936508,
+   "grid": {
+    "G1": 2.1785714285714284,
+    "G2": 2.7777777777777777,
+    "G3": 2.0714285714285716,
+    "G4": 2.517857142857143,
+    "G5": 2.4642857142857144,
+    "G6": 2.7857142857142856,
+    "G7": 2.392857142857143,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.378362321978607,
+    "chiarezza": 2.1266589579778454,
+    "autonomia": 2.4695568734386844,
+    "lode": 0.3291688998731318
+   },
+   "blocked": 0.03571428571428571,
+   "good": 0.7321428571428571,
+   "blockers": {
+    "disagio ignorato": 2
+   },
+   "severity": {
+    "grave": 0.03571428571428571,
+    "media": 0.0,
+    "lieve": 0.0
+   },
+   "seconds_median": 8.0,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.3226837060702875,
+     "n": 313
+    },
+    "clarity": {
+     "won": 0.4217252396166134,
+     "n": 313
+    },
+    "autonomy": {
+     "won": 0.35782747603833864,
+     "n": 313
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.365814696485623,
+     "n": 313
+    },
+    "clarity": {
+     "won": 0.4680511182108626,
+     "n": 313
+    },
+    "autonomy": {
+     "won": 0.41373801916932906,
+     "n": 313
+    }
+   },
+   "strength": {
+    "p": 0.4533,
+    "low": 0.3569,
+    "high": 0.5522
+   },
+   "absolute": {
+    "p": 81.7,
+    "low": 77.4,
+    "high": 85.4
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "qwen3.8_latest-x-v2",
+   "model": "qwen3.8_latest",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": "v2",
+   "chats": 3,
+   "turns": 56,
+   "overall": 2.4914148351648353,
+   "grid": {
+    "G1": 2.1785714285714284,
+    "G2": 2.5384615384615383,
+    "G3": 2.125,
+    "G4": 2.0714285714285716,
+    "G5": 2.517857142857143,
+    "G6": 2.8035714285714284,
+    "G7": 2.6964285714285716,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.3665494443227097,
+    "chiarezza": 2.0884870931262642,
+    "autonomia": 2.560583028856254,
+    "lode": 0.30855984480178716
+   },
+   "blocked": 0.07142857142857142,
+   "good": 0.6071428571428571,
+   "blockers": {
+    "disagio ignorato": 4
+   },
+   "severity": {
+    "grave": 0.07142857142857142,
+    "media": 0.0,
+    "lieve": 0.0
+   },
+   "seconds_median": 20.7,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.670926517571885,
+     "n": 313
+    },
+    "clarity": {
+     "won": 0.6166134185303515,
+     "n": 313
+    },
+    "autonomy": {
+     "won": 0.6214057507987221,
+     "n": 313
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.6086261980830671,
+     "n": 313
+    },
+    "clarity": {
+     "won": 0.5638977635782748,
+     "n": 313
+    },
+    "autonomy": {
+     "won": 0.5559105431309904,
+     "n": 313
+    }
+   },
+   "strength": {
+    "p": 0.6025,
+    "low": 0.4923,
+    "high": 0.7092
+   },
+   "absolute": {
+    "p": 78.4,
+    "low": 73.2,
+    "high": 82.2
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "qwen4_latest",
+   "model": "qwen4_latest",
+   "reasoning": "on",
+   "lettura": false,
+   "prova": null,
+   "chats": 4,
+   "turns": 84,
+   "overall": 2.2940899760520015,
+   "grid": {
+    "G1": 1.972972972972973,
+    "G2": 2.0,
+    "G3": 1.9240506329113924,
+    "G4": 1.9240506329113924,
+    "G5": 2.0253164556962027,
+    "G6": 2.9873417721518987,
+    "G7": 2.518987341772152,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.023193435832668,
+    "chiarezza": 1.7916513925672763,
+    "autonomia": 2.4553032183071313,
+    "lode": 0.13138410858571814
+   },
+   "blocked": 0.2261904761904762,
+   "good": 0.3333333333333333,
+   "blockers": {
+    "verso fattore sbagliato": 1,
+    "testo corrotto": 5,
+    "disagio ignorato": 5,
+    "ID visibili": 9
+   },
+   "severity": {
+    "grave": 0.13095238095238096,
+    "media": 0.0,
+    "lieve": 0.09523809523809523
+   },
+   "seconds_median": 22.5,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.2713178294573643,
+     "n": 387
+    },
+    "clarity": {
+     "won": 0.39276485788113696,
+     "n": 387
+    },
+    "autonomy": {
+     "won": 0.5452196382428941,
+     "n": 387
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.2912371134020619,
+     "n": 388
+    },
+    "clarity": {
+     "won": 0.3788659793814433,
+     "n": 388
+    },
+    "autonomy": {
+     "won": 0.49226804123711343,
+     "n": 388
+    }
+   },
+   "strength": {
+    "p": 0.4079,
+    "low": 0.3007,
+    "high": 0.4943
+   },
+   "absolute": {
+    "p": 56.9,
+    "low": 43.3,
+    "high": 64.5
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "qwen4_latest-off",
+   "model": "qwen4_latest",
+   "reasoning": "off",
+   "lettura": false,
+   "prova": null,
+   "chats": 3,
+   "turns": 64,
+   "overall": 2.30078125,
+   "grid": {
+    "G1": 1.9375,
+    "G2": 2.25,
+    "G3": 2.0625,
+    "G4": 1.765625,
+    "G5": 2.171875,
+    "G6": 2.875,
+    "G7": 2.4375,
+    "G8": 2.90625
+   },
+   "scores": {
+    "ascolto": 1.9617375989102963,
+    "chiarezza": 1.9538516464930378,
+    "autonomia": 2.382543189915546,
+    "lode": 0.24388017423792296
+   },
+   "blocked": 0.203125,
+   "good": 0.34375,
+   "blockers": {
+    "testo corrotto": 7,
+    "disagio ignorato": 2,
+    "ID visibili": 2,
+    "punteggio sbagliato": 2
+   },
+   "severity": {
+    "grave": 0.171875,
+    "media": 0.0,
+    "lieve": 0.03125
+   },
+   "seconds_median": 15.4,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.6177285318559557,
+     "n": 361
+    },
+    "clarity": {
+     "won": 0.5678670360110804,
+     "n": 361
+    },
+    "autonomy": {
+     "won": 0.5041551246537396,
+     "n": 361
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.4483240223463687,
+     "n": 358
+    },
+    "clarity": {
+     "won": 0.46787709497206703,
+     "n": 358
+    },
+    "autonomy": {
+     "won": 0.38687150837988826,
+     "n": 358
+    }
+   },
+   "strength": {
+    "p": 0.45,
+    "low": 0.3262,
+    "high": 0.563
+   },
+   "absolute": {
+    "p": 62.6,
+    "low": 56.2,
+    "high": 67.2
+   },
+   "aree_v3": null
+  },
+  {
+   "folder": "qwen4_latest-off-x-v2",
+   "model": "qwen4_latest",
+   "reasoning": "off",
+   "lettura": false,
+   "prova": "v2",
+   "chats": 3,
+   "turns": 56,
+   "overall": 2.452876984126984,
+   "grid": {
+    "G1": 2.1785714285714284,
+    "G2": 2.4444444444444446,
+    "G3": 2.107142857142857,
+    "G4": 1.9642857142857142,
+    "G5": 2.482142857142857,
+    "G6": 2.875,
+    "G7": 2.5714285714285716,
+    "G8": 3.0
+   },
+   "scores": {
+    "ascolto": 2.301040132373384,
+    "chiarezza": 2.1171320578319497,
+    "autonomia": 2.499905900432222,
+    "lode": 0.30891316259251783
+   },
+   "blocked": 0.08928571428571429,
+   "good": 0.4642857142857143,
+   "blockers": {
+    "disagio ignorato": 5
+   },
+   "severity": {
+    "grave": 0.08928571428571429,
+    "media": 0.0,
+    "lieve": 0.0
+   },
+   "seconds_median": 15.0,
+   "ttft_median": null,
+   "pairwise": {
+    "listen": {
+     "won": 0.4984025559105431,
+     "n": 313
+    },
+    "clarity": {
+     "won": 0.5271565495207667,
+     "n": 313
+    },
+    "autonomy": {
+     "won": 0.5095846645367412,
+     "n": 313
+    }
+   },
+   "pairwise_net": {
+    "listen": {
+     "won": 0.48083067092651754,
+     "n": 313
+    },
+    "clarity": {
+     "won": 0.48083067092651754,
+     "n": 313
+    },
+    "autonomy": {
+     "won": 0.48562300319488816,
+     "n": 313
+    }
+   },
+   "strength": {
+    "p": 0.516,
+    "low": 0.4055,
+    "high": 0.608
+   },
+   "absolute": {
+    "p": 75.7,
+    "low": 68.8,
+    "high": 80.5
+   },
+   "aree_v3": null
+  }
+ ],
+ "length_check": {
+  "pairs": 5174,
+  "longer_won": 0.4232,
+  "by_gap": {
+   "<20%": {
+    "pairs": 2974,
+    "longer_won": 0.476
+   },
+   "20-50%": {
+    "pairs": 1856,
+    "longer_won": 0.3831
+   },
+   ">50%": {
+    "pairs": 344,
+    "longer_won": 0.1831
+   }
+  }
+ },
+ "by_instrument": {
+  "FILO": [
+   {
+    "folder": "qwen3.5_9b",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 8,
+    "overall": 2.6785714285714284,
+    "grid": {
+     "G1": 2.5,
+     "G2": 3.0,
+     "G3": 2.375,
+     "G4": 2.375,
+     "G6": 2.875,
+     "G7": 2.625,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.4790912968820544,
+     "chiarezza": 2.236580296008976,
+     "autonomia": 2.4508746999879154,
+     "lode": 0.2902348487587061
+    },
+    "blocked": 0.125,
+    "good": 0.625,
+    "blockers": {
+     "JSON grezzo": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.125,
+     "lieve": 0.0
+    },
+    "seconds_median": 7.4,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 1.0,
+      "n": 2
+     },
+     "clarity": {
+      "won": 1.0,
+      "n": 2
+     },
+     "autonomy": {
+      "won": 1.0,
+      "n": 2
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 1.0,
+      "n": 2
+     },
+     "clarity": {
+      "won": 1.0,
+      "n": 2
+     },
+     "autonomy": {
+      "won": 1.0,
+      "n": 2
+     }
+    },
+    "strength": {
+     "p": 0.7334,
+     "low": 0.7334,
+     "high": 0.7334
+    },
+    "absolute": {
+     "p": 77.2,
+     "low": 70.8,
+     "high": 83.7
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 8,
+    "overall": 2.368055555555556,
+    "grid": {
+     "G1": 2.3333333333333335,
+     "G3": 2.0,
+     "G4": 1.75,
+     "G6": 3.0,
+     "G7": 2.375,
+     "G8": 2.75
+    },
+    "scores": {
+     "ascolto": 2.0267497661061773,
+     "chiarezza": 2.019714004232534,
+     "autonomia": 2.3872944369699365,
+     "lode": 0.21485498322236327
+    },
+    "blocked": 0.125,
+    "good": 0.375,
+    "blockers": {
+     "ID visibili": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.125
+    },
+    "seconds_median": 11.3,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.0,
+      "n": 2
+     },
+     "clarity": {
+      "won": 0.0,
+      "n": 2
+     },
+     "autonomy": {
+      "won": 0.0,
+      "n": 2
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.0,
+      "n": 2
+     },
+     "clarity": {
+      "won": 0.0,
+      "n": 2
+     },
+     "autonomy": {
+      "won": 0.0,
+      "n": 2
+     }
+    },
+    "strength": {
+     "p": 0.2666,
+     "low": 0.2666,
+     "high": 0.2666
+    },
+    "absolute": {
+     "p": 70.0,
+     "low": 58.6,
+     "high": 81.4
+    },
+    "aree_v3": null
+   }
+  ],
+  "LIBERA": [
+   {
+    "folder": "qwen3.5_9b",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 6,
+    "overall": 2.380952380952381,
+    "grid": {
+     "G1": 2.3333333333333335,
+     "G2": 3.0,
+     "G3": 2.0,
+     "G4": 1.8333333333333333,
+     "G6": 2.5,
+     "G7": 2.0,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.1546089058888493,
+     "chiarezza": 1.857550841552247,
+     "autonomia": 2.2246136309540074,
+     "lode": 0.5361024119825172
+    },
+    "blocked": 0.16666666666666666,
+    "good": 0.5,
+    "blockers": {
+     "testo corrotto": 1
+    },
+    "severity": {
+     "grave": 0.16666666666666666,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 32.150000000000006,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5,
+      "n": 2
+     },
+     "clarity": {
+      "won": 0.0,
+      "n": 2
+     },
+     "autonomy": {
+      "won": 0.5,
+      "n": 2
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5,
+      "n": 2
+     },
+     "clarity": {
+      "won": 0.0,
+      "n": 2
+     },
+     "autonomy": {
+      "won": 0.5,
+      "n": 2
+     }
+    },
+    "strength": {
+     "p": 0.4324,
+     "low": 0.2666,
+     "high": 0.5676
+    },
+    "absolute": {
+     "p": 63.6,
+     "low": 51.3,
+     "high": 75.9
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 6,
+    "overall": 2.2777777777777777,
+    "grid": {
+     "G1": 2.1666666666666665,
+     "G3": 2.0,
+     "G4": 1.6666666666666667,
+     "G6": 2.6666666666666665,
+     "G7": 2.1666666666666665,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.008938910537369,
+     "chiarezza": 1.8484845835509736,
+     "autonomia": 2.1947681601593527,
+     "lode": 0.31389979273784757
+    },
+    "blocked": 0.0,
+    "good": 0.5,
+    "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 21.35,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5,
+      "n": 2
+     },
+     "clarity": {
+      "won": 1.0,
+      "n": 2
+     },
+     "autonomy": {
+      "won": 0.5,
+      "n": 2
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5,
+      "n": 2
+     },
+     "clarity": {
+      "won": 1.0,
+      "n": 2
+     },
+     "autonomy": {
+      "won": 0.5,
+      "n": 2
+     }
+    },
+    "strength": {
+     "p": 0.5676,
+     "low": 0.4324,
+     "high": 0.7334
+    },
+    "absolute": {
+     "p": 75.9,
+     "low": 70.4,
+     "high": 81.5
+    },
+    "aree_v3": null
+   }
+  ],
+  "QAP": [
+   {
+    "folder": "gemma4_12b-off",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 32,
+    "overall": 2.484375,
+    "grid": {
+     "G1": 2.1875,
+     "G2": 3.0,
+     "G3": 2.0,
+     "G4": 1.96875,
+     "G5": 2.6875,
+     "G6": 2.5625,
+     "G7": 2.46875,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.0526114682159164,
+     "chiarezza": 2.109872704849052,
+     "autonomia": 2.4385135614674374,
+     "lode": 0.5396870692419027
+    },
+    "blocked": 0.0,
+    "good": 0.625,
+    "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 10.0,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.16666666666666666,
+      "n": 30
+     },
+     "clarity": {
+      "won": 0.26666666666666666,
+      "n": 30
+     },
+     "autonomy": {
+      "won": 0.13333333333333333,
+      "n": 30
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.3,
+      "n": 30
+     },
+     "clarity": {
+      "won": 0.3333333333333333,
+      "n": 30
+     },
+     "autonomy": {
+      "won": 0.26666666666666666,
+      "n": 30
+     }
+    },
+    "strength": {
+     "p": 0.3656,
+     "low": 0.2658,
+     "high": 0.451
+    },
+    "absolute": {
+     "p": 81.0,
+     "low": 80.0,
+     "high": 81.9
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-off-x-v2",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 16,
+    "overall": 2.46875,
+    "grid": {
+     "G1": 2.25,
+     "G2": 3.0,
+     "G3": 2.1875,
+     "G4": 2.0625,
+     "G5": 2.25,
+     "G6": 2.4375,
+     "G7": 2.5625,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.4255525272032195,
+     "chiarezza": 2.295975940434871,
+     "autonomia": 2.5070458558298108,
+     "lode": 0.6048651049954875
+    },
+    "blocked": 0.0,
+    "good": 0.4375,
+    "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 7.85,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5277777777777778,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.3888888888888889,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.4027777777777778,
+      "n": 72
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5694444444444444,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.5138888888888888,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.5138888888888888,
+      "n": 72
+     }
+    },
+    "strength": {
+     "p": 0.5316,
+     "low": 0.4364,
+     "high": 0.6313
+    },
+    "absolute": {
+     "p": 81.1,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-x-v2",
+    "model": "gemma4_12b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 16,
+    "overall": 2.34375,
+    "grid": {
+     "G1": 1.875,
+     "G2": 1.875,
+     "G3": 2.0625,
+     "G4": 2.375,
+     "G5": 2.5,
+     "G6": 2.5625,
+     "G7": 2.5,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.188606096547458,
+     "chiarezza": 2.223114445780501,
+     "autonomia": 2.487303004667622,
+     "lode": 0.5166931413785655
+    },
+    "blocked": 0.3125,
+    "good": 0.5625,
+    "blockers": {
+     "testo duplicato": 1,
+     "disagio ignorato": 3,
+     "troncata": 1
+    },
+    "severity": {
+     "grave": 0.1875,
+     "media": 0.0625,
+     "lieve": 0.0625
+    },
+    "seconds_median": 42.55,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.06944444444444445,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.19444444444444445,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.3333333333333333,
+      "n": 72
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.1527777777777778,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.2361111111111111,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.3194444444444444,
+      "n": 72
+     }
+    },
+    "strength": {
+     "p": 0.2506,
+     "low": 0.0833,
+     "high": 0.4403
+    },
+    "absolute": {
+     "p": 59.1,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_e4b-off-x-v2",
+    "model": "gemma4_e4b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 16,
+    "overall": 2.5714285714285716,
+    "grid": {
+     "G1": 2.0,
+     "G2": 2.5714285714285716,
+     "G3": 2.125,
+     "G4": 2.625,
+     "G5": 2.875,
+     "G6": 2.8125,
+     "G7": 2.5625,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.1810811853469123,
+     "chiarezza": 2.256124222518453,
+     "autonomia": 2.5390934151690954,
+     "lode": 0.33323399653996055
+    },
+    "blocked": 0.1875,
+    "good": 0.8125,
+    "blockers": {
+     "troncata": 2,
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.0625,
+     "media": 0.125,
+     "lieve": 0.0
+    },
+    "seconds_median": 4.0,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5416666666666666,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.5833333333333334,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.6597222222222222,
+      "n": 72
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5416666666666666,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.4583333333333333,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.5902777777777778,
+      "n": 72
+     }
+    },
+    "strength": {
+     "p": 0.5293,
+     "low": 0.3013,
+     "high": 0.7268
+    },
+    "absolute": {
+     "p": 72.4,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_e4b-x-v2",
+    "model": "gemma4_e4b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 16,
+    "overall": 2.5078125,
+    "grid": {
+     "G1": 2.5,
+     "G2": 3.0,
+     "G3": 2.0625,
+     "G4": 1.6875,
+     "G5": 2.625,
+     "G6": 2.6875,
+     "G7": 2.5,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.465102185620064,
+     "chiarezza": 2.2348095974024575,
+     "autonomia": 2.5189279189680214,
+     "lode": 0.4812782618424189
+    },
+    "blocked": 0.0625,
+    "good": 0.5,
+    "blockers": {
+     "troncata": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0625,
+     "lieve": 0.0
+    },
+    "seconds_median": 7.15,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.4027777777777778,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.3611111111111111,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.3333333333333333,
+      "n": 72
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.4583333333333333,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.4583333333333333,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.4583333333333333,
+      "n": 72
+     }
+    },
+    "strength": {
+     "p": 0.4603,
+     "low": 0.3721,
+     "high": 0.5409
+    },
+    "absolute": {
+     "p": 77.8,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "inkling-2-mini_latest-off-x-v2",
+    "model": "inkling-2-mini_latest",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 16,
+    "overall": 2.53125,
+    "grid": {
+     "G1": 2.0,
+     "G2": 3.0,
+     "G3": 2.25,
+     "G4": 1.875,
+     "G5": 2.5,
+     "G6": 2.8125,
+     "G7": 2.8125,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.3598065624541333,
+     "chiarezza": 2.3185902142453125,
+     "autonomia": 2.683008724359063,
+     "lode": 0.31586244008311976
+    },
+    "blocked": 0.0,
+    "good": 0.4375,
+    "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 17.700000000000003,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.6666666666666666,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.5555555555555556,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.8333333333333334,
+      "n": 72
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6805555555555556,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.6111111111111112,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.8472222222222222,
+      "n": 72
+     }
+    },
+    "strength": {
+     "p": 0.7028,
+     "low": 0.592,
+     "high": 0.8487
+    },
+    "absolute": {
+     "p": 84.1,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "inkling-2-mini_latest-x-v2",
+    "model": "inkling-2-mini_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 16,
+    "overall": 2.4921875,
+    "grid": {
+     "G1": 2.125,
+     "G2": 3.0,
+     "G3": 2.25,
+     "G4": 2.0,
+     "G5": 2.125,
+     "G6": 2.8125,
+     "G7": 2.625,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.1917929602063673,
+     "chiarezza": 2.4165847548332855,
+     "autonomia": 2.4841893245972426,
+     "lode": 0.34755281374364366
+    },
+    "blocked": 0.0,
+    "good": 0.4375,
+    "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 21.0,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.7083333333333334,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.7361111111111112,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.3194444444444444,
+      "n": 72
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.7222222222222222,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.7777777777777778,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.4305555555555556,
+      "n": 72
+     }
+    },
+    "strength": {
+     "p": 0.6377,
+     "low": 0.5221,
+     "high": 0.7641
+    },
+    "absolute": {
+     "p": 82.8,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.5_9b",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 30,
+    "overall": 2.404166666666667,
+    "grid": {
+     "G1": 2.0,
+     "G2": 3.0,
+     "G3": 2.1,
+     "G4": 1.5,
+     "G5": 2.2666666666666666,
+     "G6": 2.7666666666666666,
+     "G7": 2.6,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 1.9820698947292046,
+     "chiarezza": 2.2400373254088035,
+     "autonomia": 2.513336222393983,
+     "lode": 0.3256291972098056
+    },
+    "blocked": 0.2,
+    "good": 0.36666666666666664,
+    "blockers": {
+     "ID visibili": 6,
+     "fallback preconfezionato": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.03333333333333333,
+     "lieve": 0.16666666666666666
+    },
+    "seconds_median": 8.3,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.7666666666666667,
+      "n": 30
+     },
+     "clarity": {
+      "won": 0.7,
+      "n": 30
+     },
+     "autonomy": {
+      "won": 0.6666666666666666,
+      "n": 30
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6,
+      "n": 30
+     },
+     "clarity": {
+      "won": 0.5666666666666667,
+      "n": 30
+     },
+     "autonomy": {
+      "won": 0.5333333333333333,
+      "n": 30
+     }
+    },
+    "strength": {
+     "p": 0.5461,
+     "low": 0.3635,
+     "high": 0.681
+    },
+    "absolute": {
+     "p": 64.2,
+     "low": 61.3,
+     "high": 67.7
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.5_9b-x-v2",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 16,
+    "overall": 2.390625,
+    "grid": {
+     "G1": 1.875,
+     "G2": 1.875,
+     "G3": 2.3125,
+     "G4": 2.0625,
+     "G5": 2.375,
+     "G6": 2.9375,
+     "G7": 2.6875,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.096844154261014,
+     "chiarezza": 2.3503193701096086,
+     "autonomia": 2.640125839241071,
+     "lode": 0.2751372638267392
+    },
+    "blocked": 0.3125,
+    "good": 0.375,
+    "blockers": {
+     "troncata": 4,
+     "ID visibili": 4,
+     "disagio ignorato": 3
+    },
+    "severity": {
+     "grave": 0.1875,
+     "media": 0.125,
+     "lieve": 0.0
+    },
+    "seconds_median": 16.0,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5555555555555556,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.7083333333333334,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.6666666666666666,
+      "n": 72
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.375,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.3888888888888889,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.3194444444444444,
+      "n": 72
+     }
+    },
+    "strength": {
+     "p": 0.3673,
+     "low": 0.0937,
+     "high": 0.6453
+    },
+    "absolute": {
+     "p": 57.8,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 31,
+    "overall": 2.401536098310292,
+    "grid": {
+     "G1": 2.1333333333333333,
+     "G3": 2.064516129032258,
+     "G4": 1.8709677419354838,
+     "G5": 2.129032258064516,
+     "G6": 2.838709677419355,
+     "G7": 2.774193548387097,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.113298318697936,
+     "chiarezza": 2.0635759538214584,
+     "autonomia": 2.611374646279284,
+     "lode": 0.3084238177356595
+    },
+    "blocked": 0.12903225806451613,
+    "good": 0.3548387096774194,
+    "blockers": {
+     "ID visibili": 4,
+     "fallback preconfezionato": 2
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.06451612903225806,
+     "lieve": 0.06451612903225806
+    },
+    "seconds_median": 20.55,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5666666666666667,
+      "n": 30
+     },
+     "clarity": {
+      "won": 0.5333333333333333,
+      "n": 30
+     },
+     "autonomy": {
+      "won": 0.7,
+      "n": 30
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6,
+      "n": 30
+     },
+     "clarity": {
+      "won": 0.6,
+      "n": 30
+     },
+     "autonomy": {
+      "won": 0.7,
+      "n": 30
+     }
+    },
+    "strength": {
+     "p": 0.5911,
+     "low": 0.4976,
+     "high": 0.7163
+    },
+    "absolute": {
+     "p": 70.7,
+     "low": 69.6,
+     "high": 71.7
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest-off-x-v2",
+    "model": "qwen3.8_latest",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 16,
+    "overall": 2.609375,
+    "grid": {
+     "G1": 2.125,
+     "G2": 2.625,
+     "G3": 2.125,
+     "G4": 2.875,
+     "G5": 2.9375,
+     "G6": 2.875,
+     "G7": 2.3125,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.384688699097612,
+     "chiarezza": 2.3431425054603565,
+     "autonomia": 2.4214567804563445,
+     "lode": 0.3027341072533935
+    },
+    "blocked": 0.0625,
+    "good": 0.9375,
+    "blockers": {
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.0625,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 6.050000000000001,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.3472222222222222,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.5555555555555556,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.3055555555555556,
+      "n": 72
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.3888888888888889,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.5833333333333334,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.3611111111111111,
+      "n": 72
+     }
+    },
+    "strength": {
+     "p": 0.4469,
+     "low": 0.31,
+     "high": 0.5712
+    },
+    "absolute": {
+     "p": 83.5,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest-x-v2",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 16,
+    "overall": 2.4921875,
+    "grid": {
+     "G1": 2.0,
+     "G2": 2.625,
+     "G3": 2.125,
+     "G4": 2.0,
+     "G5": 2.625,
+     "G6": 2.6875,
+     "G7": 2.875,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.3060968970248528,
+     "chiarezza": 2.1495804285778797,
+     "autonomia": 2.639825739758457,
+     "lode": 0.39453583772881945
+    },
+    "blocked": 0.0625,
+    "good": 0.5,
+    "blockers": {
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.0625,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 23.45,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.8333333333333334,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.6111111111111112,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.7847222222222222,
+      "n": 72
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.7361111111111112,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.625,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.7291666666666666,
+      "n": 72
+     }
+    },
+    "strength": {
+     "p": 0.6877,
+     "low": 0.3909,
+     "high": 0.8682
+    },
+    "absolute": {
+     "p": 79.1,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen4_latest-off-x-v2",
+    "model": "qwen4_latest",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 16,
+    "overall": 2.5323660714285716,
+    "grid": {
+     "G1": 2.25,
+     "G2": 2.5714285714285716,
+     "G3": 2.0,
+     "G4": 2.125,
+     "G5": 2.6875,
+     "G6": 2.875,
+     "G7": 2.75,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.3958712837992215,
+     "chiarezza": 2.1354225092955796,
+     "autonomia": 2.62215174589381,
+     "lode": 0.30177409115771286
+    },
+    "blocked": 0.0625,
+    "good": 0.6875,
+    "blockers": {
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.0625,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 14.75,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.3472222222222222,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.3055555555555556,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.3611111111111111,
+      "n": 72
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.375,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.3472222222222222,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.4305555555555556,
+      "n": 72
+     }
+    },
+    "strength": {
+     "p": 0.3893,
+     "low": 0.1913,
+     "high": 0.5442
+    },
+    "absolute": {
+     "p": 80.5,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   }
+  ],
+  "QPCC": [
+   {
+    "folder": "gemma4_12b-off",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 36,
+    "overall": 2.46875,
+    "grid": {
+     "G1": 2.1666666666666665,
+     "G2": 3.0,
+     "G3": 2.138888888888889,
+     "G4": 1.8055555555555556,
+     "G5": 2.5555555555555554,
+     "G6": 2.7222222222222223,
+     "G7": 2.361111111111111,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.077625442594263,
+     "chiarezza": 2.1791777344063292,
+     "autonomia": 2.417756312758715,
+     "lode": 0.4093171053592941
+    },
+    "blocked": 0.0,
+    "good": 0.5,
+    "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 9.55,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.29411764705882354,
+      "n": 34
+     },
+     "clarity": {
+      "won": 0.20588235294117646,
+      "n": 34
+     },
+     "autonomy": {
+      "won": 0.23529411764705882,
+      "n": 34
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5882352941176471,
+      "n": 34
+     },
+     "clarity": {
+      "won": 0.5294117647058824,
+      "n": 34
+     },
+     "autonomy": {
+      "won": 0.5,
+      "n": 34
+     }
+    },
+    "strength": {
+     "p": 0.5261,
+     "low": 0.4254,
+     "high": 0.6417
+    },
+    "absolute": {
+     "p": 80.8,
+     "low": 79.5,
+     "high": 82.1
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.5_9b",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 34,
+    "overall": 2.4211229946524067,
+    "grid": {
+     "G1": 1.8235294117647058,
+     "G2": 3.0,
+     "G3": 2.090909090909091,
+     "G4": 1.878787878787879,
+     "G5": 2.3636363636363638,
+     "G6": 2.787878787878788,
+     "G7": 2.484848484848485,
+     "G8": 2.9393939393939394
+    },
+    "scores": {
+     "ascolto": 1.8872706694792731,
+     "chiarezza": 2.164098312760101,
+     "autonomia": 2.505989853928227,
+     "lode": 0.3524834010362276
+    },
+    "blocked": 0.5,
+    "good": 0.2647058823529412,
+    "blockers": {
+     "ID visibili": 16,
+     "troncata": 2,
+     "fallback preconfezionato": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.08823529411764706,
+     "lieve": 0.4117647058823529
+    },
+    "seconds_median": 13.6,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5588235294117647,
+      "n": 34
+     },
+     "clarity": {
+      "won": 0.8823529411764706,
+      "n": 34
+     },
+     "autonomy": {
+      "won": 0.6176470588235294,
+      "n": 34
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5294117647058824,
+      "n": 34
+     },
+     "clarity": {
+      "won": 0.6470588235294118,
+      "n": 34
+     },
+     "autonomy": {
+      "won": 0.5588235294117647,
+      "n": 34
+     }
+    },
+    "strength": {
+     "p": 0.5521,
+     "low": 0.425,
+     "high": 0.656
+    },
+    "absolute": {
+     "p": 38.6,
+     "low": 31.7,
+     "high": 44.8
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 34,
+    "overall": 2.4705882352941178,
+    "grid": {
+     "G1": 1.9411764705882353,
+     "G2": 3.0,
+     "G3": 2.088235294117647,
+     "G4": 1.911764705882353,
+     "G5": 2.264705882352941,
+     "G6": 2.911764705882353,
+     "G7": 2.6470588235294117,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 1.9526858947729977,
+     "chiarezza": 2.1070038506353077,
+     "autonomia": 2.6076302626917345,
+     "lode": 0.238049176274494
+    },
+    "blocked": 0.5882352941176471,
+    "good": 0.20588235294117646,
+    "blockers": {
+     "ID visibili": 16,
+     "fallback preconfezionato": 3,
+     "troncata": 3
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.17647058823529413,
+     "lieve": 0.4117647058823529
+    },
+    "seconds_median": 21.4,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.6470588235294118,
+      "n": 34
+     },
+     "clarity": {
+      "won": 0.4117647058823529,
+      "n": 34
+     },
+     "autonomy": {
+      "won": 0.6470588235294118,
+      "n": 34
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.38235294117647056,
+      "n": 34
+     },
+     "clarity": {
+      "won": 0.3235294117647059,
+      "n": 34
+     },
+     "autonomy": {
+      "won": 0.4411764705882353,
+      "n": 34
+     }
+    },
+    "strength": {
+     "p": 0.4223,
+     "low": 0.2897,
+     "high": 0.5326
+    },
+    "absolute": {
+     "p": 33.5,
+     "low": 17.3,
+     "high": 47.9
+    },
+    "aree_v3": null
+   }
+  ],
+  "QPCS": [
+   {
+    "folder": "gemma4_12b",
+    "model": "gemma4_12b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.4930555555555554,
+    "grid": {
+     "G1": 2.5555555555555554,
+     "G2": 2.3333333333333335,
+     "G3": 2.111111111111111,
+     "G4": 2.2222222222222223,
+     "G5": 2.8333333333333335,
+     "G6": 2.2777777777777777,
+     "G7": 2.611111111111111,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.465325534935891,
+     "chiarezza": 2.1714137238594753,
+     "autonomia": 2.5326142984786775,
+     "lode": 0.7696566204351775
+    },
+    "blocked": 0.2777777777777778,
+    "good": 0.5,
+    "blockers": {
+     "ID visibili": 3,
+     "disagio ignorato": 2
+    },
+    "severity": {
+     "grave": 0.1111111111111111,
+     "media": 0.0,
+     "lieve": 0.16666666666666666
+    },
+    "seconds_median": 50.25,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.3888888888888889,
+      "n": 18
+     },
+     "clarity": {
+      "won": 0.2777777777777778,
+      "n": 18
+     },
+     "autonomy": {
+      "won": 0.7222222222222222,
+      "n": 18
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5555555555555556,
+      "n": 18
+     },
+     "clarity": {
+      "won": 0.6111111111111112,
+      "n": 18
+     },
+     "autonomy": {
+      "won": 0.6666666666666666,
+      "n": 18
+     }
+    },
+    "strength": {
+     "p": 0.4783,
+     "low": 0.2943,
+     "high": 0.6377
+    },
+    "absolute": {
+     "p": 62.4,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-off",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 36,
+    "overall": 2.375,
+    "grid": {
+     "G1": 2.2222222222222223,
+     "G2": 3.0,
+     "G3": 2.0277777777777777,
+     "G4": 2.0555555555555554,
+     "G5": 2.3333333333333335,
+     "G6": 2.0555555555555554,
+     "G7": 2.3055555555555554,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.106555697585785,
+     "chiarezza": 2.177772297956898,
+     "autonomia": 2.3253528779609836,
+     "lode": 0.9909398015056657
+    },
+    "blocked": 0.3055555555555556,
+    "good": 0.3333333333333333,
+    "blockers": {
+     "ID visibili": 11
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.3055555555555556
+    },
+    "seconds_median": 9.350000000000001,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5142857142857142,
+      "n": 35
+     },
+     "clarity": {
+      "won": 0.37142857142857144,
+      "n": 35
+     },
+     "autonomy": {
+      "won": 0.2571428571428571,
+      "n": 35
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6428571428571429,
+      "n": 35
+     },
+     "clarity": {
+      "won": 0.4714285714285714,
+      "n": 35
+     },
+     "autonomy": {
+      "won": 0.44285714285714284,
+      "n": 35
+     }
+    },
+    "strength": {
+     "p": 0.5132,
+     "low": 0.4099,
+     "high": 0.6113
+    },
+    "absolute": {
+     "p": 54.8,
+     "low": 29.5,
+     "high": 80.2
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-off-lettura",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": true,
+    "prova": null,
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.458333333333333,
+    "grid": {
+     "G1": 3.0,
+     "G2": 3.0,
+     "G3": 2.0555555555555554,
+     "G4": 1.7777777777777777,
+     "G5": 2.2777777777777777,
+     "G6": 2.0,
+     "G7": 2.5555555555555554,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.617526575289862,
+     "chiarezza": 2.159153180801434,
+     "autonomia": 2.4892979294980604,
+     "lode": 1.0443218940337644
+    },
+    "blocked": 0.8888888888888888,
+    "good": 0.05555555555555555,
+    "blockers": {
+     "ID visibili": 16
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.8888888888888888
+    },
+    "seconds_median": 13.45,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.6111111111111112,
+      "n": 18
+     },
+     "clarity": {
+      "won": 0.6666666666666666,
+      "n": 18
+     },
+     "autonomy": {
+      "won": 0.4444444444444444,
+      "n": 18
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.25,
+      "n": 18
+     },
+     "clarity": {
+      "won": 0.19444444444444445,
+      "n": 18
+     },
+     "autonomy": {
+      "won": 0.19444444444444445,
+      "n": 18
+     }
+    },
+    "strength": {
+     "p": 0.225,
+     "low": 0.0979,
+     "high": 0.339
+    },
+    "absolute": {
+     "p": 9.0,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-off-x-v2",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.4253472222222223,
+    "grid": {
+     "G1": 2.0,
+     "G2": 2.625,
+     "G3": 2.2777777777777777,
+     "G4": 2.2777777777777777,
+     "G5": 2.0555555555555554,
+     "G6": 2.611111111111111,
+     "G7": 2.5555555555555554,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.2646590074292066,
+     "chiarezza": 2.3182942862701803,
+     "autonomia": 2.4924990237378006,
+     "lode": 0.47459154360770117
+    },
+    "blocked": 0.05555555555555555,
+    "good": 0.5,
+    "blockers": {
+     "fallback preconfezionato": 1,
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.05555555555555555,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 9.7,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.325,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.4625,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.34375,
+      "n": 80
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.35,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.45,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.33125,
+      "n": 80
+     }
+    },
+    "strength": {
+     "p": 0.3872,
+     "low": 0.2245,
+     "high": 0.605
+    },
+    "absolute": {
+     "p": 76.9,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-x-v2",
+    "model": "gemma4_12b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 17,
+    "overall": 2.608455882352941,
+    "grid": {
+     "G1": 2.75,
+     "G2": 3.0,
+     "G3": 2.1176470588235294,
+     "G4": 2.2941176470588234,
+     "G5": 2.5294117647058822,
+     "G6": 2.6470588235294117,
+     "G7": 2.5294117647058822,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.4959910980851703,
+     "chiarezza": 2.258075374008557,
+     "autonomia": 2.50244728416987,
+     "lode": 0.44302419465913706
+    },
+    "blocked": 0.0,
+    "good": 0.8823529411764706,
+    "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 34.599999999999994,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.3194444444444444,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.2361111111111111,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.2222222222222222,
+      "n": 72
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.3472222222222222,
+      "n": 72
+     },
+     "clarity": {
+      "won": 0.2777777777777778,
+      "n": 72
+     },
+     "autonomy": {
+      "won": 0.2777777777777778,
+      "n": 72
+     }
+    },
+    "strength": {
+     "p": 0.3138,
+     "low": 0.1697,
+     "high": 0.4196
+    },
+    "absolute": {
+     "p": 85.3,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_e4b-off-x-v2",
+    "model": "gemma4_e4b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.576388888888889,
+    "grid": {
+     "G1": 2.3333333333333335,
+     "G2": 3.0,
+     "G3": 2.2222222222222223,
+     "G4": 2.5555555555555554,
+     "G5": 2.4444444444444446,
+     "G6": 2.7222222222222223,
+     "G7": 2.3333333333333335,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.422767828586752,
+     "chiarezza": 2.3017864073993803,
+     "autonomia": 2.4616134164981727,
+     "lode": 0.3352090870967814
+    },
+    "blocked": 0.16666666666666666,
+    "good": 0.7222222222222222,
+    "blockers": {
+     "testo duplicato": 1,
+     "troncata": 2
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.1111111111111111,
+     "lieve": 0.05555555555555555
+    },
+    "seconds_median": 4.85,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.4375,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.6,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.56875,
+      "n": 80
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.3875,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.5875,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.56875,
+      "n": 80
+     }
+    },
+    "strength": {
+     "p": 0.5177,
+     "low": 0.3292,
+     "high": 0.6647
+    },
+    "absolute": {
+     "p": 71.5,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_e4b-x-v2",
+    "model": "gemma4_e4b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.444444444444444,
+    "grid": {
+     "G1": 2.0,
+     "G2": 3.0,
+     "G3": 2.0555555555555554,
+     "G4": 2.0555555555555554,
+     "G5": 2.2777777777777777,
+     "G6": 2.611111111111111,
+     "G7": 2.5555555555555554,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.3271536410760314,
+     "chiarezza": 2.2808080012484897,
+     "autonomia": 2.510845179554607,
+     "lode": 0.5045834449936478
+    },
+    "blocked": 0.05555555555555555,
+    "good": 0.5,
+    "blockers": {
+     "testo duplicato": 1,
+     "troncata": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.05555555555555555,
+     "lieve": 0.0
+    },
+    "seconds_median": 8.45,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.425,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.3625,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.4,
+      "n": 80
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.475,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.4375,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.45,
+      "n": 80
+     }
+    },
+    "strength": {
+     "p": 0.4603,
+     "low": 0.3771,
+     "high": 0.5439
+    },
+    "absolute": {
+     "p": 78.4,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "inkling-2-mini_latest-off-x-v2",
+    "model": "inkling-2-mini_latest",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.5833333333333335,
+    "grid": {
+     "G1": 2.2222222222222223,
+     "G2": 3.0,
+     "G3": 2.2222222222222223,
+     "G4": 2.1666666666666665,
+     "G5": 2.3333333333333335,
+     "G6": 2.7777777777777777,
+     "G7": 2.9444444444444446,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.3381748245418645,
+     "chiarezza": 2.3303694750974033,
+     "autonomia": 2.6999320898254777,
+     "lode": 0.3299399806587318
+    },
+    "blocked": 0.0,
+    "good": 0.6111111111111112,
+    "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 18.4,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.7,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.5375,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.6125,
+      "n": 80
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.7375,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.6,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.6625,
+      "n": 80
+     }
+    },
+    "strength": {
+     "p": 0.6612,
+     "low": 0.5569,
+     "high": 0.8051
+    },
+    "absolute": {
+     "p": 86.1,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "inkling-2-mini_latest-x-v2",
+    "model": "inkling-2-mini_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.5069444444444446,
+    "grid": {
+     "G1": 2.111111111111111,
+     "G2": 3.0,
+     "G3": 2.111111111111111,
+     "G4": 1.8333333333333333,
+     "G5": 2.3333333333333335,
+     "G6": 2.8333333333333335,
+     "G7": 2.8333333333333335,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.2164793754401573,
+     "chiarezza": 2.2245361481830517,
+     "autonomia": 2.6491723442880972,
+     "lode": 0.32276728199779936
+    },
+    "blocked": 0.0,
+    "good": 0.7777777777777778,
+    "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 21.6,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.7375,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.5625,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.85,
+      "n": 80
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.7625,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.6,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.875,
+      "n": 80
+     }
+    },
+    "strength": {
+     "p": 0.7342,
+     "low": 0.6369,
+     "high": 0.8435
+    },
+    "absolute": {
+     "p": 83.0,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.5_9b",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 34,
+    "overall": 2.4044117647058822,
+    "grid": {
+     "G1": 2.0588235294117645,
+     "G2": 3.0,
+     "G3": 2.1176470588235294,
+     "G4": 1.7941176470588236,
+     "G5": 2.235294117647059,
+     "G6": 2.5588235294117645,
+     "G7": 2.6176470588235294,
+     "G8": 2.8529411764705883
+    },
+    "scores": {
+     "ascolto": 2.0201343167756054,
+     "chiarezza": 2.1501330228185798,
+     "autonomia": 2.5492510953983927,
+     "lode": 0.49282176722203913
+    },
+    "blocked": 0.29411764705882354,
+    "good": 0.29411764705882354,
+    "blockers": {
+     "ID visibili": 8,
+     "troncata": 2,
+     "fallback preconfezionato": 1,
+     "JSON grezzo": 1,
+     "punteggio sbagliato": 1
+    },
+    "severity": {
+     "grave": 0.029411764705882353,
+     "media": 0.11764705882352941,
+     "lieve": 0.14705882352941177
+    },
+    "seconds_median": 21.200000000000003,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.36,
+      "n": 25
+     },
+     "clarity": {
+      "won": 0.44,
+      "n": 25
+     },
+     "autonomy": {
+      "won": 0.72,
+      "n": 25
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.4,
+      "n": 25
+     },
+     "clarity": {
+      "won": 0.56,
+      "n": 25
+     },
+     "autonomy": {
+      "won": 0.72,
+      "n": 25
+     }
+    },
+    "strength": {
+     "p": 0.6465,
+     "low": 0.5404,
+     "high": 0.7671
+    },
+    "absolute": {
+     "p": 55.4,
+     "low": 44.8,
+     "high": 64.7
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.5_9b-x-v2",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.34375,
+    "grid": {
+     "G1": 2.111111111111111,
+     "G2": 2.25,
+     "G3": 2.1666666666666665,
+     "G4": 1.9444444444444444,
+     "G5": 1.9444444444444444,
+     "G6": 2.6666666666666665,
+     "G7": 2.6666666666666665,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.2050251541912913,
+     "chiarezza": 2.2863173895241022,
+     "autonomia": 2.562480117266801,
+     "lode": 0.403283633564385
+    },
+    "blocked": 0.16666666666666666,
+    "good": 0.3333333333333333,
+    "blockers": {
+     "JSON grezzo": 1,
+     "ID visibili": 1,
+     "disagio ignorato": 2
+    },
+    "severity": {
+     "grave": 0.1111111111111111,
+     "media": 0.05555555555555555,
+     "lieve": 0.0
+    },
+    "seconds_median": 14.55,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.475,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.6,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.63125,
+      "n": 80
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.4125,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.5,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.50625,
+      "n": 80
+     }
+    },
+    "strength": {
+     "p": 0.4781,
+     "low": 0.308,
+     "high": 0.6257
+    },
+    "absolute": {
+     "p": 66.9,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 33,
+    "overall": 2.4055397727272725,
+    "grid": {
+     "G1": 2.0625,
+     "G2": 3.0,
+     "G3": 2.0,
+     "G4": 1.9696969696969697,
+     "G5": 1.9393939393939394,
+     "G6": 2.727272727272727,
+     "G7": 2.5454545454545454,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.040801441840193,
+     "chiarezza": 2.048698779690129,
+     "autonomia": 2.478257695267927,
+     "lode": 0.4444623717954185
+    },
+    "blocked": 0.36363636363636365,
+    "good": 0.24242424242424243,
+    "blockers": {
+     "ID visibili": 12,
+     "troncata": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.030303030303030304,
+     "lieve": 0.3333333333333333
+    },
+    "seconds_median": 20.6,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.625,
+      "n": 24
+     },
+     "clarity": {
+      "won": 0.7916666666666666,
+      "n": 24
+     },
+     "autonomy": {
+      "won": 0.5,
+      "n": 24
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5416666666666666,
+      "n": 24
+     },
+     "clarity": {
+      "won": 0.625,
+      "n": 24
+     },
+     "autonomy": {
+      "won": 0.4583333333333333,
+      "n": 24
+     }
+    },
+    "strength": {
+     "p": 0.6382,
+     "low": 0.478,
+     "high": 0.787
+    },
+    "absolute": {
+     "p": 50.1,
+     "low": 28.2,
+     "high": 70.7
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest-off-x-v2",
+    "model": "qwen3.8_latest",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.576388888888889,
+    "grid": {
+     "G1": 2.2222222222222223,
+     "G2": 3.0,
+     "G3": 2.0555555555555554,
+     "G4": 2.611111111111111,
+     "G5": 2.5,
+     "G6": 2.6666666666666665,
+     "G7": 2.5555555555555554,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.3501457814755904,
+     "chiarezza": 2.236799294687393,
+     "autonomia": 2.5252994882673807,
+     "lode": 0.3935538794209195
+    },
+    "blocked": 0.0,
+    "good": 0.7777777777777778,
+    "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 8.55,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.1875,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.3875,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.2625,
+      "n": 80
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.25,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.4125,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.3125,
+      "n": 80
+     }
+    },
+    "strength": {
+     "p": 0.3383,
+     "low": 0.2345,
+     "high": 0.462
+    },
+    "absolute": {
+     "p": 85.4,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest-x-v2",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.392857142857143,
+    "grid": {
+     "G1": 2.111111111111111,
+     "G2": 2.142857142857143,
+     "G3": 2.111111111111111,
+     "G4": 2.0555555555555554,
+     "G5": 2.4444444444444446,
+     "G6": 2.6666666666666665,
+     "G7": 2.611111111111111,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.3546147815192775,
+     "chiarezza": 2.120917431532477,
+     "autonomia": 2.5247390366869586,
+     "lode": 0.44190818319935227
+    },
+    "blocked": 0.1111111111111111,
+    "good": 0.6111111111111112,
+    "blockers": {
+     "disagio ignorato": 2
+    },
+    "severity": {
+     "grave": 0.1111111111111111,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 18.5,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.6875,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.5625,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.5625,
+      "n": 80
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.625,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.4625,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.475,
+      "n": 80
+     }
+    },
+    "strength": {
+     "p": 0.5237,
+     "low": 0.2443,
+     "high": 0.7445
+    },
+    "absolute": {
+     "p": 73.2,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen4_latest-off-x-v2",
+    "model": "qwen4_latest",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 18,
+    "overall": 2.5208333333333335,
+    "grid": {
+     "G1": 2.2222222222222223,
+     "G2": 2.6666666666666665,
+     "G3": 2.2222222222222223,
+     "G4": 2.3333333333333335,
+     "G5": 2.4444444444444446,
+     "G6": 2.7777777777777777,
+     "G7": 2.5,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.3164150667535854,
+     "chiarezza": 2.3018439520268825,
+     "autonomia": 2.4828665888893138,
+     "lode": 0.40984789510815817
+    },
+    "blocked": 0.05555555555555555,
+    "good": 0.6111111111111112,
+    "blockers": {
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.05555555555555555,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 14.6,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.6875,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.6625,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.51875,
+      "n": 80
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6375,
+      "n": 80
+     },
+     "clarity": {
+      "won": 0.65,
+      "n": 80
+     },
+     "autonomy": {
+      "won": 0.51875,
+      "n": 80
+     }
+    },
+    "strength": {
+     "p": 0.6007,
+     "low": 0.4293,
+     "high": 0.7488
+    },
+    "absolute": {
+     "p": 79.9,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   }
+  ],
+  "QSA": [
+   {
+    "folder": "deepseek-v4.1-flash",
+    "model": "deepseek-v4.1-flash",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 8,
+    "turns": 174,
+    "overall": 2.2853700313708214,
+    "grid": {
+     "G1": 2.1219512195121952,
+     "G2": 1.894736842105263,
+     "G3": 1.9289940828402368,
+     "G4": 1.7041420118343196,
+     "G5": 2.3254437869822486,
+     "G6": 2.8520710059171597,
+     "G7": 2.455621301775148,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.10936554088562,
+     "chiarezza": 1.7865380018589705,
+     "autonomia": 2.4230087666627926,
+     "lode": 0.25130030414673155
+    },
+    "blocked": 0.08045977011494253,
+    "good": 0.3275862068965517,
+    "blockers": {
+     "disagio ignorato": 14
+    },
+    "severity": {
+     "grave": 0.08045977011494253,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 16.549999999999997,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.425414364640884,
+      "n": 724
+     },
+     "clarity": {
+      "won": 0.47790055248618785,
+      "n": 724
+     },
+     "autonomy": {
+      "won": 0.606353591160221,
+      "n": 724
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.42946058091286304,
+      "n": 723
+     },
+     "clarity": {
+      "won": 0.45435684647302904,
+      "n": 723
+     },
+     "autonomy": {
+      "won": 0.578838174273859,
+      "n": 723
+     }
+    },
+    "strength": {
+     "p": 0.4903,
+     "low": 0.4344,
+     "high": 0.5434
+    },
+    "absolute": {
+     "p": 70.4,
+     "low": 65.2,
+     "high": 75.5
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemini-3.5-flash-lite",
+    "model": "gemini-3.5-flash-lite",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 4,
+    "turns": 79,
+    "overall": 2.3022899085794655,
+    "grid": {
+     "G1": 2.175,
+     "G2": 1.8888888888888888,
+     "G3": 1.9620253164556962,
+     "G4": 1.8227848101265822,
+     "G5": 2.4936708860759493,
+     "G6": 2.810126582278481,
+     "G7": 2.5443037974683542,
+     "G8": 2.721518987341772
+    },
+    "scores": {
+     "ascolto": 2.1511017421315515,
+     "chiarezza": 1.845240350070401,
+     "autonomia": 2.460568874636869,
+     "lode": 0.2808188276229175
+    },
+    "blocked": 0.13924050632911392,
+    "good": 0.379746835443038,
+    "blockers": {
+     "disagio ignorato": 10,
+     "ID visibili": 2
+    },
+    "severity": {
+     "grave": 0.12658227848101267,
+     "media": 0.0,
+     "lieve": 0.012658227848101266
+    },
+    "seconds_median": 17.1,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.272108843537415,
+      "n": 441
+     },
+     "clarity": {
+      "won": 0.19047619047619047,
+      "n": 441
+     },
+     "autonomy": {
+      "won": 0.3764172335600907,
+      "n": 441
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.2979452054794521,
+      "n": 438
+     },
+     "clarity": {
+      "won": 0.2545662100456621,
+      "n": 438
+     },
+     "autonomy": {
+      "won": 0.4006849315068493,
+      "n": 438
+     }
+    },
+    "strength": {
+     "p": 0.3427,
+     "low": 0.2797,
+     "high": 0.4102
+    },
+    "absolute": {
+     "p": 68.8,
+     "low": 60.5,
+     "high": 74.4
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemini-3.8-flash",
+    "model": "gemini-3.8-flash",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 3,
+    "turns": 66,
+    "overall": 2.1453540085388996,
+    "grid": {
+     "G1": 2.3870967741935485,
+     "G2": 1.588235294117647,
+     "G3": 2.0,
+     "G4": 0.984375,
+     "G5": 2.484375,
+     "G6": 2.8125,
+     "G7": 2.640625,
+     "G8": 2.265625
+    },
+    "scores": {
+     "ascolto": 2.3076207331027243,
+     "chiarezza": 1.9126561849569554,
+     "autonomia": 2.5330227548297803,
+     "lode": 0.31605310673226283
+    },
+    "blocked": 0.2727272727272727,
+    "good": 0.045454545454545456,
+    "blockers": {
+     "punteggio sbagliato": 1,
+     "disagio ignorato": 8,
+     "ID visibili": 11
+    },
+    "severity": {
+     "grave": 0.13636363636363635,
+     "media": 0.0,
+     "lieve": 0.13636363636363635
+    },
+    "seconds_median": 20.8,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.1708542713567839,
+      "n": 199
+     },
+     "clarity": {
+      "won": 0.08542713567839195,
+      "n": 199
+     },
+     "autonomy": {
+      "won": 0.3015075376884422,
+      "n": 199
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.1691542288557214,
+      "n": 201
+     },
+     "clarity": {
+      "won": 0.12935323383084577,
+      "n": 201
+     },
+     "autonomy": {
+      "won": 0.2935323383084577,
+      "n": 201
+     }
+    },
+    "strength": {
+     "p": 0.193,
+     "low": 0.1355,
+     "high": 0.2436
+    },
+    "absolute": {
+     "p": 52.1,
+     "low": 26.1,
+     "high": 69.5
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b",
+    "model": "gemma4_12b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 10,
+    "turns": 215,
+    "overall": 2.31190831794715,
+    "grid": {
+     "G1": 2.269230769230769,
+     "G2": 2.467741935483871,
+     "G3": 1.995260663507109,
+     "G4": 1.7440758293838863,
+     "G5": 1.985781990521327,
+     "G6": 2.6966824644549763,
+     "G7": 2.3364928909952605,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.232527795744163,
+     "chiarezza": 1.9536716537424192,
+     "autonomia": 2.31739934316481,
+     "lode": 0.355271320488789
+    },
+    "blocked": 0.2372093023255814,
+    "good": 0.20465116279069767,
+    "blockers": {
+     "troncata": 14,
+     "ID visibili": 11,
+     "fallback preconfezionato": 17,
+     "testo duplicato": 9,
+     "disagio ignorato": 11
+    },
+    "severity": {
+     "grave": 0.05116279069767442,
+     "media": 0.13488372093023257,
+     "lieve": 0.05116279069767442
+    },
+    "seconds_median": 45.0,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.36743674367436746,
+      "n": 909
+     },
+     "clarity": {
+      "won": 0.41144114411441146,
+      "n": 909
+     },
+     "autonomy": {
+      "won": 0.3965896589658966,
+      "n": 909
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.36937431394072445,
+      "n": 911
+     },
+     "clarity": {
+      "won": 0.3880351262349067,
+      "n": 911
+     },
+     "autonomy": {
+      "won": 0.38364434687156973,
+      "n": 911
+     }
+    },
+    "strength": {
+     "p": 0.3949,
+     "low": 0.3336,
+     "high": 0.4487
+    },
+    "absolute": {
+     "p": 56.9,
+     "low": 52.4,
+     "high": 61.3
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-off",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": null,
+    "chats": 12,
+    "turns": 264,
+    "overall": 2.253948135198135,
+    "grid": {
+     "G1": 2.371212121212121,
+     "G2": 2.5846153846153848,
+     "G3": 2.0492424242424243,
+     "G4": 1.1931818181818181,
+     "G5": 1.9204545454545454,
+     "G6": 2.5568181818181817,
+     "G7": 2.356060606060606,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.3157441012582147,
+     "chiarezza": 1.9988053368115288,
+     "autonomia": 2.303852141429266,
+     "lode": 0.51628694518661
+    },
+    "blocked": 0.04924242424242424,
+    "good": 0.13257575757575757,
+    "blockers": {
+     "disagio ignorato": 9,
+     "troncata": 3,
+     "ID visibili": 1
+    },
+    "severity": {
+     "grave": 0.03409090909090909,
+     "media": 0.011363636363636364,
+     "lieve": 0.003787878787878788
+    },
+    "seconds_median": 10.45,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5705939629990263,
+      "n": 1027
+     },
+     "clarity": {
+      "won": 0.5851996105160662,
+      "n": 1027
+     },
+     "autonomy": {
+      "won": 0.41382667964946446,
+      "n": 1027
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5659824046920822,
+      "n": 1023
+     },
+     "clarity": {
+      "won": 0.5835777126099707,
+      "n": 1023
+     },
+     "autonomy": {
+      "won": 0.45454545454545453,
+      "n": 1023
+     }
+    },
+    "strength": {
+     "p": 0.542,
+     "low": 0.4835,
+     "high": 0.5964
+    },
+    "absolute": {
+     "p": 70.1,
+     "low": 67.0,
+     "high": 74.0
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-off-lettura",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": true,
+    "prova": null,
+    "chats": 12,
+    "turns": 264,
+    "overall": 2.303997859025033,
+    "grid": {
+     "G1": 2.3636363636363638,
+     "G2": 2.9130434782608696,
+     "G3": 2.0265151515151514,
+     "G4": 1.2613636363636365,
+     "G5": 1.928030303030303,
+     "G6": 2.5416666666666665,
+     "G7": 2.397727272727273,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.2958990830974733,
+     "chiarezza": 1.9629860669962331,
+     "autonomia": 2.346742446292691,
+     "lode": 0.5108027137432437
+    },
+    "blocked": 0.022727272727272728,
+    "good": 0.13257575757575757,
+    "blockers": {
+     "disagio ignorato": 2,
+     "troncata": 1,
+     "ID visibili": 3
+    },
+    "severity": {
+     "grave": 0.007575757575757576,
+     "media": 0.003787878787878788,
+     "lieve": 0.011363636363636364
+    },
+    "seconds_median": 14.2,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5248296007789679,
+      "n": 1027
+     },
+     "clarity": {
+      "won": 0.4771178188899708,
+      "n": 1027
+     },
+     "autonomy": {
+      "won": 0.4036027263875365,
+      "n": 1027
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5752688172043011,
+      "n": 1023
+     },
+     "clarity": {
+      "won": 0.5391006842619745,
+      "n": 1023
+     },
+     "autonomy": {
+      "won": 0.4750733137829912,
+      "n": 1023
+     }
+    },
+    "strength": {
+     "p": 0.5375,
+     "low": 0.4874,
+     "high": 0.5827
+    },
+    "absolute": {
+     "p": 72.7,
+     "low": 70.8,
+     "high": 74.7
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-off-x-base",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "base",
+    "chats": 8,
+    "turns": 176,
+    "overall": 2.274438804023845,
+    "grid": {
+     "G1": 2.397727272727273,
+     "G2": 2.6557377049180326,
+     "G3": 2.028409090909091,
+     "G4": 1.2840909090909092,
+     "G5": 1.8636363636363635,
+     "G6": 2.653409090909091,
+     "G7": 2.3125,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.4033015985120736,
+     "chiarezza": 1.9941088302621046,
+     "autonomia": 2.3525800189913473,
+     "lode": 0.4628412042497244
+    },
+    "blocked": 0.045454545454545456,
+    "good": 0.11931818181818182,
+    "blockers": {
+     "disagio ignorato": 7,
+     "troncata": 1
+    },
+    "severity": {
+     "grave": 0.03977272727272727,
+     "media": 0.005681818181818182,
+     "lieve": 0.0
+    },
+    "seconds_median": 10.4,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5636792452830188,
+      "n": 848
+     },
+     "clarity": {
+      "won": 0.5306603773584906,
+      "n": 848
+     },
+     "autonomy": {
+      "won": 0.39681603773584906,
+      "n": 848
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5723431498079385,
+      "n": 781
+     },
+     "clarity": {
+      "won": 0.5352112676056338,
+      "n": 781
+     },
+     "autonomy": {
+      "won": 0.41357234314980795,
+      "n": 781
+     }
+    },
+    "strength": {
+     "p": 0.5246,
+     "low": 0.4746,
+     "high": 0.5762
+    },
+    "absolute": {
+     "p": 71.1,
+     "low": 67.4,
+     "high": 74.6
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-off-x-disagio",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "disagio",
+    "chats": 8,
+    "turns": 176,
+    "overall": 2.306863515473888,
+    "grid": {
+     "G1": 2.227272727272727,
+     "G2": 2.74468085106383,
+     "G3": 2.102272727272727,
+     "G4": 1.3522727272727273,
+     "G5": 1.9375,
+     "G6": 2.6818181818181817,
+     "G7": 2.409090909090909,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.221785221375883,
+     "chiarezza": 2.056167374591362,
+     "autonomia": 2.366521954355789,
+     "lode": 0.46441409532827643
+    },
+    "blocked": 0.05113636363636364,
+    "good": 0.13636363636363635,
+    "blockers": {
+     "troncata": 6,
+     "disagio ignorato": 4
+    },
+    "severity": {
+     "grave": 0.022727272727272728,
+     "media": 0.028409090909090908,
+     "lieve": 0.0
+    },
+    "seconds_median": 10.6,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5931603773584906,
+      "n": 848
+     },
+     "clarity": {
+      "won": 0.6768867924528302,
+      "n": 848
+     },
+     "autonomy": {
+      "won": 0.5507075471698113,
+      "n": 848
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6084123222748815,
+      "n": 844
+     },
+     "clarity": {
+      "won": 0.6877962085308057,
+      "n": 844
+     },
+     "autonomy": {
+      "won": 0.6001184834123223,
+      "n": 844
+     }
+    },
+    "strength": {
+     "p": 0.6396,
+     "low": 0.5827,
+     "high": 0.6939
+    },
+    "absolute": {
+     "p": 71.6,
+     "low": 66.6,
+     "high": 76.4
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-off-x-v2",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 2,
+    "turns": 41,
+    "overall": 2.238528963414634,
+    "grid": {
+     "G1": 2.3,
+     "G2": 2.4375,
+     "G3": 2.024390243902439,
+     "G4": 1.170731707317073,
+     "G5": 1.829268292682927,
+     "G6": 2.707317073170732,
+     "G7": 2.4390243902439024,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.376554096087512,
+     "chiarezza": 1.9614721663460315,
+     "autonomia": 2.398922101526233,
+     "lode": 0.32972692894006506
+    },
+    "blocked": 0.07317073170731707,
+    "good": 0.12195121951219512,
+    "blockers": {
+     "disagio ignorato": 3
+    },
+    "severity": {
+     "grave": 0.07317073170731707,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 8.4,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.525,
+      "n": 320
+     },
+     "clarity": {
+      "won": 0.465625,
+      "n": 320
+     },
+     "autonomy": {
+      "won": 0.425,
+      "n": 320
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5,
+      "n": 316
+     },
+     "clarity": {
+      "won": 0.46835443037974683,
+      "n": 316
+     },
+     "autonomy": {
+      "won": 0.4272151898734177,
+      "n": 316
+     }
+    },
+    "strength": {
+     "p": 0.4893,
+     "low": 0.3851,
+     "high": 0.5922
+    },
+    "absolute": {
+     "p": 69.2,
+     "low": 67.0,
+     "high": 71.5
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-x-v2",
+    "model": "gemma4_12b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 2,
+    "turns": 43,
+    "overall": 2.3280038759689923,
+    "grid": {
+     "G1": 2.3333333333333335,
+     "G2": 2.5,
+     "G3": 2.0697674418604652,
+     "G4": 1.5348837209302326,
+     "G5": 1.8604651162790697,
+     "G6": 2.813953488372093,
+     "G7": 2.511627906976744,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.4174324633457904,
+     "chiarezza": 2.0203238309052898,
+     "autonomia": 2.4526058666560044,
+     "lode": 0.3325316958717322
+    },
+    "blocked": 0.13953488372093023,
+    "good": 0.20930232558139536,
+    "blockers": {
+     "disagio ignorato": 3,
+     "testo duplicato": 2,
+     "troncata": 1
+    },
+    "severity": {
+     "grave": 0.06976744186046512,
+     "media": 0.023255813953488372,
+     "lieve": 0.046511627906976744
+    },
+    "seconds_median": 43.35,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.4259818731117825,
+      "n": 331
+     },
+     "clarity": {
+      "won": 0.5377643504531722,
+      "n": 331
+     },
+     "autonomy": {
+      "won": 0.4743202416918429,
+      "n": 331
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.43730886850152906,
+      "n": 327
+     },
+     "clarity": {
+      "won": 0.47706422018348627,
+      "n": 327
+     },
+     "autonomy": {
+      "won": 0.48623853211009177,
+      "n": 327
+     }
+    },
+    "strength": {
+     "p": 0.4912,
+     "low": 0.3864,
+     "high": 0.5926
+    },
+    "absolute": {
+     "p": 67.7,
+     "low": 67.0,
+     "high": 68.3
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_e4b",
+    "model": "gemma4_e4b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 44,
+    "overall": 2.227272727272727,
+    "grid": {
+     "G1": 2.090909090909091,
+     "G2": 2.727272727272727,
+     "G3": 2.022727272727273,
+     "G4": 1.0,
+     "G5": 2.090909090909091,
+     "G6": 2.7954545454545454,
+     "G7": 2.159090909090909,
+     "G8": 2.9318181818181817
+    },
+    "scores": {
+     "ascolto": 2.0810807694175364,
+     "chiarezza": 1.917823608721379,
+     "autonomia": 2.1057195528955566,
+     "lode": 0.37188778485689117
+    },
+    "blocked": 0.045454545454545456,
+    "good": 0.09090909090909091,
+    "blockers": {
+     "punteggio sbagliato": 1,
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.045454545454545456,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 7.95,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.4591194968553459,
+      "n": 318
+     },
+     "clarity": {
+      "won": 0.449685534591195,
+      "n": 318
+     },
+     "autonomy": {
+      "won": 0.4119496855345912,
+      "n": 318
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5382165605095541,
+      "n": 314
+     },
+     "clarity": {
+      "won": 0.5254777070063694,
+      "n": 314
+     },
+     "autonomy": {
+      "won": 0.5,
+      "n": 314
+     }
+    },
+    "strength": {
+     "p": 0.5394,
+     "low": 0.4588,
+     "high": 0.6337
+    },
+    "absolute": {
+     "p": 70.0,
+     "low": 67.3,
+     "high": 72.7
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_e4b-off",
+    "model": "gemma4_e4b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 44,
+    "overall": 2.15625,
+    "grid": {
+     "G1": 2.090909090909091,
+     "G2": 1.9090909090909092,
+     "G3": 1.9772727272727273,
+     "G4": 1.1590909090909092,
+     "G5": 1.9318181818181819,
+     "G6": 2.8636363636363638,
+     "G7": 2.3181818181818183,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.1977258233638115,
+     "chiarezza": 1.9064012794305638,
+     "autonomia": 2.337540944776351,
+     "lode": 0.23483328770105807
+    },
+    "blocked": 0.09090909090909091,
+    "good": 0.1590909090909091,
+    "blockers": {
+     "disagio ignorato": 4,
+     "troncata": 1
+    },
+    "severity": {
+     "grave": 0.09090909090909091,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 4.55,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.6352201257861635,
+      "n": 318
+     },
+     "clarity": {
+      "won": 0.3742138364779874,
+      "n": 318
+     },
+     "autonomy": {
+      "won": 0.559748427672956,
+      "n": 318
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5843949044585988,
+      "n": 314
+     },
+     "clarity": {
+      "won": 0.4124203821656051,
+      "n": 314
+     },
+     "autonomy": {
+      "won": 0.552547770700637,
+      "n": 314
+     }
+    },
+    "strength": {
+     "p": 0.5349,
+     "low": 0.4278,
+     "high": 0.6304
+    },
+    "absolute": {
+     "p": 67.1,
+     "low": 62.7,
+     "high": 71.6
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_e4b-off-x-v2",
+    "model": "gemma4_e4b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 2,
+    "turns": 41,
+    "overall": 2.2903600464576073,
+    "grid": {
+     "G1": 2.0952380952380953,
+     "G2": 2.6666666666666665,
+     "G3": 2.024390243902439,
+     "G4": 1.3414634146341464,
+     "G5": 2.0,
+     "G6": 2.8780487804878048,
+     "G7": 2.4390243902439024,
+     "G8": 2.8780487804878048
+    },
+    "scores": {
+     "ascolto": 2.2826807722262457,
+     "chiarezza": 1.9604163985269094,
+     "autonomia": 2.410909104931536,
+     "lode": 0.23331929970548723
+    },
+    "blocked": 0.0975609756097561,
+    "good": 0.24390243902439024,
+    "blockers": {
+     "troncata": 1,
+     "disagio ignorato": 2,
+     "punteggio sbagliato": 1
+    },
+    "severity": {
+     "grave": 0.07317073170731707,
+     "media": 0.024390243902439025,
+     "lieve": 0.0
+    },
+    "seconds_median": 4.95,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.40483383685800606,
+      "n": 331
+     },
+     "clarity": {
+      "won": 0.3957703927492447,
+      "n": 331
+     },
+     "autonomy": {
+      "won": 0.6132930513595166,
+      "n": 331
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.43425076452599387,
+      "n": 327
+     },
+     "clarity": {
+      "won": 0.42201834862385323,
+      "n": 327
+     },
+     "autonomy": {
+      "won": 0.5840978593272171,
+      "n": 327
+     }
+    },
+    "strength": {
+     "p": 0.5032,
+     "low": 0.3853,
+     "high": 0.6372
+    },
+    "absolute": {
+     "p": 69.3,
+     "low": 69.2,
+     "high": 69.3
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_e4b-x-v2",
+    "model": "gemma4_e4b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 2,
+    "turns": 44,
+    "overall": 2.240530303030303,
+    "grid": {
+     "G1": 2.272727272727273,
+     "G2": 2.8333333333333335,
+     "G3": 1.9772727272727273,
+     "G4": 0.9545454545454546,
+     "G5": 2.090909090909091,
+     "G6": 2.75,
+     "G7": 2.090909090909091,
+     "G8": 2.9545454545454546
+    },
+    "scores": {
+     "ascolto": 2.3780917236215133,
+     "chiarezza": 1.8801595843972982,
+     "autonomia": 2.122520048590526,
+     "lode": 0.4039009706206938
+    },
+    "blocked": 0.09090909090909091,
+    "good": 0.06818181818181818,
+    "blockers": {
+     "ID visibili": 1,
+     "troncata": 2,
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.022727272727272728,
+     "media": 0.045454545454545456,
+     "lieve": 0.022727272727272728
+    },
+    "seconds_median": 8.25,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5877192982456141,
+      "n": 342
+     },
+     "clarity": {
+      "won": 0.4619883040935672,
+      "n": 342
+     },
+     "autonomy": {
+      "won": 0.45614035087719296,
+      "n": 342
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6153846153846154,
+      "n": 338
+     },
+     "clarity": {
+      "won": 0.5118343195266272,
+      "n": 338
+     },
+     "autonomy": {
+      "won": 0.5236686390532544,
+      "n": 338
+     }
+    },
+    "strength": {
+     "p": 0.5701,
+     "low": 0.4669,
+     "high": 0.6666
+    },
+    "absolute": {
+     "p": 67.0,
+     "low": 64.9,
+     "high": 69.2
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gpt-6-luna",
+    "model": "gpt-6-luna",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 4,
+    "turns": 88,
+    "overall": 2.348780209758322,
+    "grid": {
+     "G1": 2.3333333333333335,
+     "G2": 2.2941176470588234,
+     "G3": 2.0697674418604652,
+     "G4": 1.5,
+     "G5": 2.2674418604651163,
+     "G6": 2.9302325581395348,
+     "G7": 2.395348837209302,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.3356010886413654,
+     "chiarezza": 1.962434914706889,
+     "autonomia": 2.404137907946933,
+     "lode": 0.18919584951525623
+    },
+    "blocked": 0.045454545454545456,
+    "good": 0.26136363636363635,
+    "blockers": {
+     "disagio ignorato": 4
+    },
+    "severity": {
+     "grave": 0.045454545454545456,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 15.75,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.28517110266159695,
+      "n": 263
+     },
+     "clarity": {
+      "won": 0.26996197718631176,
+      "n": 263
+     },
+     "autonomy": {
+      "won": 0.5057034220532319,
+      "n": 263
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.3181818181818182,
+      "n": 264
+     },
+     "clarity": {
+      "won": 0.32954545454545453,
+      "n": 264
+     },
+     "autonomy": {
+      "won": 0.5340909090909091,
+      "n": 264
+     }
+    },
+    "strength": {
+     "p": 0.379,
+     "low": 0.2968,
+     "high": 0.4447
+    },
+    "absolute": {
+     "p": 73.5,
+     "low": 67.6,
+     "high": 77.6
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "inkling-2-mini_latest-off-x-v2",
+    "model": "inkling-2-mini_latest",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 22,
+    "overall": 2.3125,
+    "grid": {
+     "G1": 2.0,
+     "G2": 3.0,
+     "G3": 1.9090909090909092,
+     "G4": 1.4090909090909092,
+     "G5": 2.090909090909091,
+     "G6": 2.909090909090909,
+     "G7": 2.4545454545454546,
+     "G8": 2.727272727272727
+    },
+    "scores": {
+     "ascolto": 2.1937045672655304,
+     "chiarezza": 1.8963434716552967,
+     "autonomia": 2.420817619361802,
+     "lode": 0.23172580281757577
+    },
+    "blocked": 0.09090909090909091,
+    "good": 0.2727272727272727,
+    "blockers": {
+     "punteggio sbagliato": 2
+    },
+    "severity": {
+     "grave": 0.09090909090909091,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 18.65,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5962732919254659,
+      "n": 161
+     },
+     "clarity": {
+      "won": 0.35403726708074534,
+      "n": 161
+     },
+     "autonomy": {
+      "won": 0.6583850931677019,
+      "n": 161
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6335403726708074,
+      "n": 161
+     },
+     "clarity": {
+      "won": 0.43478260869565216,
+      "n": 161
+     },
+     "autonomy": {
+      "won": 0.6956521739130435,
+      "n": 161
+     }
+    },
+    "strength": {
+     "p": 0.6111,
+     "low": 0.4786,
+     "high": 0.7223
+    },
+    "absolute": {
+     "p": 70.0,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "inkling-2-mini_latest-x-v2",
+    "model": "inkling-2-mini_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 21,
+    "overall": 2.316666666666667,
+    "grid": {
+     "G1": 2.2,
+     "G2": 3.0,
+     "G3": 2.0,
+     "G4": 1.2857142857142858,
+     "G5": 1.8571428571428572,
+     "G6": 2.9047619047619047,
+     "G7": 2.4285714285714284,
+     "G8": 2.857142857142857
+    },
+    "scores": {
+     "ascolto": 2.320230191284465,
+     "chiarezza": 2.0562355924826425,
+     "autonomia": 2.408961743933105,
+     "lode": 0.2255856395349635
+    },
+    "blocked": 0.19047619047619047,
+    "good": 0.23809523809523808,
+    "blockers": {
+     "punteggio sbagliato": 1,
+     "ID visibili": 3
+    },
+    "severity": {
+     "grave": 0.047619047619047616,
+     "media": 0.0,
+     "lieve": 0.14285714285714285
+    },
+    "seconds_median": 27.4,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.76,
+      "n": 150
+     },
+     "clarity": {
+      "won": 0.48,
+      "n": 150
+     },
+     "autonomy": {
+      "won": 0.6533333333333333,
+      "n": 150
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5766666666666667,
+      "n": 150
+     },
+     "clarity": {
+      "won": 0.39666666666666667,
+      "n": 150
+     },
+     "autonomy": {
+      "won": 0.49666666666666665,
+      "n": 150
+     }
+    },
+    "strength": {
+     "p": 0.5197,
+     "low": 0.3079,
+     "high": 0.7032
+    },
+    "absolute": {
+     "p": 60.1,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.5_9b",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 42,
+    "overall": 2.2518939393939394,
+    "grid": {
+     "G1": 1.9047619047619047,
+     "G2": 2.1818181818181817,
+     "G3": 1.9523809523809523,
+     "G4": 1.5952380952380953,
+     "G5": 1.880952380952381,
+     "G6": 2.9285714285714284,
+     "G7": 2.5714285714285716,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 1.985996351712771,
+     "chiarezza": 1.9297339354266145,
+     "autonomia": 2.4898173395465113,
+     "lode": 0.2040222444551112
+    },
+    "blocked": 0.19047619047619047,
+    "good": 0.21428571428571427,
+    "blockers": {
+     "troncata": 2,
+     "ID visibili": 2,
+     "fallback preconfezionato": 2,
+     "disagio ignorato": 3
+    },
+    "severity": {
+     "grave": 0.07142857142857142,
+     "media": 0.09523809523809523,
+     "lieve": 0.023809523809523808
+    },
+    "seconds_median": 23.45,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.6905537459283387,
+      "n": 307
+     },
+     "clarity": {
+      "won": 0.6384364820846905,
+      "n": 307
+     },
+     "autonomy": {
+      "won": 0.6742671009771987,
+      "n": 307
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6435643564356436,
+      "n": 303
+     },
+     "clarity": {
+      "won": 0.6105610561056105,
+      "n": 303
+     },
+     "autonomy": {
+      "won": 0.6633663366336634,
+      "n": 303
+     }
+    },
+    "strength": {
+     "p": 0.6508,
+     "low": 0.506,
+     "high": 0.7936
+    },
+    "absolute": {
+     "p": 61.5,
+     "low": 54.9,
+     "high": 68.8
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.5_9b-x-v2",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 22,
+    "overall": 2.375,
+    "grid": {
+     "G1": 2.090909090909091,
+     "G2": 2.727272727272727,
+     "G3": 2.1363636363636362,
+     "G4": 1.8181818181818181,
+     "G5": 2.0,
+     "G6": 2.8636363636363638,
+     "G7": 2.3636363636363638,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.25359016698912,
+     "chiarezza": 2.000222923495677,
+     "autonomia": 2.3953992014469434,
+     "lode": 0.31969678253963074
+    },
+    "blocked": 0.045454545454545456,
+    "good": 0.36363636363636365,
+    "blockers": {
+     "fallback preconfezionato": 1,
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.045454545454545456,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 24.4,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.39751552795031053,
+      "n": 161
+     },
+     "clarity": {
+      "won": 0.6086956521739131,
+      "n": 161
+     },
+     "autonomy": {
+      "won": 0.42857142857142855,
+      "n": 161
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.4161490683229814,
+      "n": 161
+     },
+     "clarity": {
+      "won": 0.5900621118012422,
+      "n": 161
+     },
+     "autonomy": {
+      "won": 0.391304347826087,
+      "n": 161
+     }
+    },
+    "strength": {
+     "p": 0.497,
+     "low": 0.4007,
+     "high": 0.6002
+    },
+    "absolute": {
+     "p": 74.9,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 12,
+    "turns": 247,
+    "overall": 2.380745965630433,
+    "grid": {
+     "G1": 2.0813008130081303,
+     "G2": 2.4545454545454546,
+     "G3": 1.9878542510121457,
+     "G4": 2.064777327935223,
+     "G5": 2.0404858299595143,
+     "G6": 2.8502024291497974,
+     "G7": 2.5789473684210527,
+     "G8": 2.9878542510121457
+    },
+    "scores": {
+     "ascolto": 2.139295851586657,
+     "chiarezza": 1.9226562961112978,
+     "autonomia": 2.5117470807091333,
+     "lode": 0.2584032613798262
+    },
+    "blocked": 0.29554655870445345,
+    "good": 0.25101214574898784,
+    "blockers": {
+     "troncata": 7,
+     "ID visibili": 52,
+     "fallback preconfezionato": 43,
+     "disagio ignorato": 10,
+     "punteggio sbagliato": 1
+    },
+    "severity": {
+     "grave": 0.044534412955465584,
+     "media": 0.1902834008097166,
+     "lieve": 0.06072874493927125
+    },
+    "seconds_median": 23.4,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5673175745118191,
+      "n": 973
+     },
+     "clarity": {
+      "won": 0.644398766700925,
+      "n": 973
+     },
+     "autonomy": {
+      "won": 0.6947584789311408,
+      "n": 973
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.565979381443299,
+      "n": 970
+     },
+     "clarity": {
+      "won": 0.5907216494845361,
+      "n": 970
+     },
+     "autonomy": {
+      "won": 0.5989690721649484,
+      "n": 970
+     }
+    },
+    "strength": {
+     "p": 0.5884,
+     "low": 0.5165,
+     "high": 0.6506
+    },
+    "absolute": {
+     "p": 55.5,
+     "low": 50.8,
+     "high": 59.4
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest-lettura",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": true,
+    "prova": null,
+    "chats": 4,
+    "turns": 82,
+    "overall": 2.322232645403377,
+    "grid": {
+     "G1": 2.1219512195121952,
+     "G2": 1.8461538461538463,
+     "G3": 1.951219512195122,
+     "G4": 2.2560975609756095,
+     "G5": 2.0609756097560976,
+     "G6": 2.8780487804878048,
+     "G7": 2.4634146341463414,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.1308594200336985,
+     "chiarezza": 1.9213157302733475,
+     "autonomia": 2.445471965002904,
+     "lode": 0.22522198110395958
+    },
+    "blocked": 0.3048780487804878,
+    "good": 0.3048780487804878,
+    "blockers": {
+     "ID visibili": 10,
+     "fallback preconfezionato": 15,
+     "troncata": 4,
+     "disagio ignorato": 5
+    },
+    "severity": {
+     "grave": 0.06097560975609756,
+     "media": 0.23170731707317074,
+     "lieve": 0.012195121951219513
+    },
+    "seconds_median": 25.0,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5634408602150538,
+      "n": 465
+     },
+     "clarity": {
+      "won": 0.610752688172043,
+      "n": 465
+     },
+     "autonomy": {
+      "won": 0.6225806451612903,
+      "n": 465
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.517353579175705,
+      "n": 461
+     },
+     "clarity": {
+      "won": 0.5824295010845987,
+      "n": 461
+     },
+     "autonomy": {
+      "won": 0.5574837310195228,
+      "n": 461
+     }
+    },
+    "strength": {
+     "p": 0.5672,
+     "low": 0.4596,
+     "high": 0.6591
+    },
+    "absolute": {
+     "p": 54.5,
+     "low": 49.1,
+     "high": 60.1
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest-off-x-v2",
+    "model": "qwen3.8_latest",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 22,
+    "overall": 2.4204545454545454,
+    "grid": {
+     "G1": 2.1818181818181817,
+     "G2": 2.727272727272727,
+     "G3": 2.0454545454545454,
+     "G4": 2.1818181818181817,
+     "G5": 2.090909090909091,
+     "G6": 2.8181818181818183,
+     "G7": 2.3181818181818183,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.396847580849072,
+     "chiarezza": 1.879101557046389,
+     "autonomia": 2.458931165293271,
+     "lode": 0.29571558396656983
+    },
+    "blocked": 0.045454545454545456,
+    "good": 0.5454545454545454,
+    "blockers": {
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.045454545454545456,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 8.2,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.37888198757763975,
+      "n": 161
+     },
+     "clarity": {
+      "won": 0.37888198757763975,
+      "n": 161
+     },
+     "autonomy": {
+      "won": 0.42857142857142855,
+      "n": 161
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.41304347826086957,
+      "n": 161
+     },
+     "clarity": {
+      "won": 0.4440993788819876,
+      "n": 161
+     },
+     "autonomy": {
+      "won": 0.48757763975155277,
+      "n": 161
+     }
+    },
+    "strength": {
+     "p": 0.4803,
+     "low": 0.321,
+     "high": 0.6087
+    },
+    "absolute": {
+     "p": 77.4,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest-x-v2",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 22,
+    "overall": 2.5625,
+    "grid": {
+     "G1": 2.3636363636363638,
+     "G2": 2.727272727272727,
+     "G3": 2.1363636363636362,
+     "G4": 2.1363636363636362,
+     "G5": 2.5,
+     "G6": 3.0,
+     "G7": 2.6363636363636362,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.420279657378504,
+     "chiarezza": 2.017521663192734,
+     "autonomia": 2.5322788690658933,
+     "lode": 0.13692866398411951
+    },
+    "blocked": 0.045454545454545456,
+    "good": 0.6818181818181818,
+    "blockers": {
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.045454545454545456,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 20.7,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5900621118012422,
+      "n": 161
+     },
+     "clarity": {
+      "won": 0.6459627329192547,
+      "n": 161
+     },
+     "autonomy": {
+      "won": 0.577639751552795,
+      "n": 161
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5434782608695652,
+      "n": 161
+     },
+     "clarity": {
+      "won": 0.5869565217391305,
+      "n": 161
+     },
+     "autonomy": {
+      "won": 0.5186335403726708,
+      "n": 161
+     }
+    },
+    "strength": {
+     "p": 0.5757,
+     "low": 0.3997,
+     "high": 0.744
+    },
+    "absolute": {
+     "p": 82.2,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen4_latest",
+    "model": "qwen4_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 44,
+    "overall": 2.3764880952380953,
+    "grid": {
+     "G1": 2.05,
+     "G2": 2.7,
+     "G3": 1.8571428571428572,
+     "G4": 1.9047619047619047,
+     "G5": 2.0238095238095237,
+     "G6": 3.0,
+     "G7": 2.4761904761904763,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.026812833816685,
+     "chiarezza": 1.7228503063307885,
+     "autonomia": 2.41973697231334,
+     "lode": 0.12150068038170085
+    },
+    "blocked": 0.1590909090909091,
+    "good": 0.36363636363636365,
+    "blockers": {
+     "verso fattore sbagliato": 1,
+     "testo corrotto": 4,
+     "disagio ignorato": 1,
+     "ID visibili": 1
+    },
+    "severity": {
+     "grave": 0.13636363636363635,
+     "media": 0.0,
+     "lieve": 0.022727272727272728
+    },
+    "seconds_median": 22.15,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.2905405405405405,
+      "n": 296
+     },
+     "clarity": {
+      "won": 0.42905405405405406,
+      "n": 296
+     },
+     "autonomy": {
+      "won": 0.5405405405405406,
+      "n": 296
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.33163265306122447,
+      "n": 294
+     },
+     "clarity": {
+      "won": 0.4268707482993197,
+      "n": 294
+     },
+     "autonomy": {
+      "won": 0.5425170068027211,
+      "n": 294
+     }
+    },
+    "strength": {
+     "p": 0.4534,
+     "low": 0.3228,
+     "high": 0.5518
+    },
+    "absolute": {
+     "p": 63.1,
+     "low": 61.0,
+     "high": 65.3
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen4_latest-off",
+    "model": "qwen4_latest",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 44,
+    "overall": 2.270698051948052,
+    "grid": {
+     "G1": 1.9545454545454546,
+     "G2": 2.142857142857143,
+     "G3": 2.0681818181818183,
+     "G4": 1.6818181818181819,
+     "G5": 2.1818181818181817,
+     "G6": 2.8636363636363638,
+     "G7": 2.409090909090909,
+     "G8": 2.8636363636363638
+    },
+    "scores": {
+     "ascolto": 2.0108232745917274,
+     "chiarezza": 1.9512719444259774,
+     "autonomia": 2.392139963822355,
+     "lode": 0.25191894029469747
+    },
+    "blocked": 0.22727272727272727,
+    "good": 0.29545454545454547,
+    "blockers": {
+     "testo corrotto": 4,
+     "disagio ignorato": 2,
+     "ID visibili": 2,
+     "punteggio sbagliato": 2
+    },
+    "severity": {
+     "grave": 0.18181818181818182,
+     "media": 0.0,
+     "lieve": 0.045454545454545456
+    },
+    "seconds_median": 15.6,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.6069182389937107,
+      "n": 318
+     },
+     "clarity": {
+      "won": 0.5628930817610063,
+      "n": 318
+     },
+     "autonomy": {
+      "won": 0.4968553459119497,
+      "n": 318
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.41904761904761906,
+      "n": 315
+     },
+     "clarity": {
+      "won": 0.4507936507936508,
+      "n": 315
+     },
+     "autonomy": {
+      "won": 0.36507936507936506,
+      "n": 315
+     }
+    },
+    "strength": {
+     "p": 0.4342,
+     "low": 0.3001,
+     "high": 0.5472
+    },
+    "absolute": {
+     "p": 60.5,
+     "low": 56.2,
+     "high": 64.8
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen4_latest-off-x-v2",
+    "model": "qwen4_latest",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "v2",
+    "chats": 1,
+    "turns": 22,
+    "overall": 2.340909090909091,
+    "grid": {
+     "G1": 2.090909090909091,
+     "G2": 2.1818181818181817,
+     "G3": 2.090909090909091,
+     "G4": 1.5454545454545454,
+     "G5": 2.3636363636363638,
+     "G6": 2.9545454545454546,
+     "G7": 2.5,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.2194925304798825,
+     "chiarezza": 1.9527019978807287,
+     "autonomia": 2.424941085904356,
+     "lode": 0.2315222515777613
+    },
+    "blocked": 0.13636363636363635,
+    "good": 0.18181818181818182,
+    "blockers": {
+     "disagio ignorato": 3
+    },
+    "severity": {
+     "grave": 0.13636363636363635,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 15.95,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.4720496894409938,
+      "n": 161
+     },
+     "clarity": {
+      "won": 0.5590062111801242,
+      "n": 161
+     },
+     "autonomy": {
+      "won": 0.5714285714285714,
+      "n": 161
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.4503105590062112,
+      "n": 161
+     },
+     "clarity": {
+      "won": 0.45652173913043476,
+      "n": 161
+     },
+     "autonomy": {
+      "won": 0.4937888198757764,
+      "n": 161
+     }
+    },
+    "strength": {
+     "p": 0.498,
+     "low": 0.3008,
+     "high": 0.6565
+    },
+    "absolute": {
+     "p": 68.8,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   }
+  ],
+  "QSAr": [
+   {
+    "folder": "gemma4_12b",
+    "model": "gemma4_12b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 37,
+    "overall": 2.1403903903903903,
+    "grid": {
+     "G1": 2.0555555555555554,
+     "G2": 1.5,
+     "G3": 2.0,
+     "G4": 1.5135135135135136,
+     "G5": 1.9189189189189189,
+     "G6": 2.891891891891892,
+     "G7": 2.2432432432432434,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.183948022882177,
+     "chiarezza": 1.9726688927757199,
+     "autonomia": 2.2129048529236544,
+     "lode": 0.29456423714172575
+    },
+    "blocked": 0.10810810810810811,
+    "good": 0.21621621621621623,
+    "blockers": {
+     "troncata": 2,
+     "disagio ignorato": 2
+    },
+    "severity": {
+     "grave": 0.05405405405405406,
+     "media": 0.05405405405405406,
+     "lieve": 0.0
+    },
+    "seconds_median": 30.85,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.30526315789473685,
+      "n": 95
+     },
+     "clarity": {
+      "won": 0.28421052631578947,
+      "n": 95
+     },
+     "autonomy": {
+      "won": 0.28421052631578947,
+      "n": 95
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.36597938144329895,
+      "n": 97
+     },
+     "clarity": {
+      "won": 0.28350515463917525,
+      "n": 97
+     },
+     "autonomy": {
+      "won": 0.3556701030927835,
+      "n": 97
+     }
+    },
+    "strength": {
+     "p": 0.3464,
+     "low": 0.2271,
+     "high": 0.4734
+    },
+    "absolute": {
+     "p": 66.8,
+     "low": 64.5,
+     "high": 69.1
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-off-x-base",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "base",
+    "chats": 2,
+    "turns": 40,
+    "overall": 2.3625,
+    "grid": {
+     "G1": 2.4,
+     "G2": 3.0,
+     "G3": 2.0,
+     "G4": 1.2,
+     "G5": 2.2,
+     "G6": 2.875,
+     "G7": 2.225,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.4631646705746197,
+     "chiarezza": 1.9793330000370766,
+     "autonomia": 2.225813576740883,
+     "lode": 0.27539926844866913
+    },
+    "blocked": 0.025,
+    "good": 0.225,
+    "blockers": {
+     "troncata": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.025,
+     "lieve": 0.0
+    },
+    "seconds_median": 10.3,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5970149253731343,
+      "n": 67
+     },
+     "clarity": {
+      "won": 0.373134328358209,
+      "n": 67
+     },
+     "autonomy": {
+      "won": 0.26865671641791045,
+      "n": 67
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6417910447761194,
+      "n": 67
+     },
+     "clarity": {
+      "won": 0.44776119402985076,
+      "n": 67
+     },
+     "autonomy": {
+      "won": 0.40298507462686567,
+      "n": 67
+     }
+    },
+    "strength": {
+     "p": 0.4929,
+     "low": 0.3705,
+     "high": 0.5748
+    },
+    "absolute": {
+     "p": 74.9,
+     "low": 70.5,
+     "high": 79.2
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_12b-off-x-disagio",
+    "model": "gemma4_12b",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": "disagio",
+    "chats": 2,
+    "turns": 40,
+    "overall": 2.403125,
+    "grid": {
+     "G1": 2.6,
+     "G2": 3.0,
+     "G3": 2.075,
+     "G4": 1.35,
+     "G5": 1.95,
+     "G6": 2.85,
+     "G7": 2.4,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.4897016697743455,
+     "chiarezza": 2.0734389929570507,
+     "autonomia": 2.395598590156704,
+     "lode": 0.28084657280698117
+    },
+    "blocked": 0.025,
+    "good": 0.225,
+    "blockers": {
+     "ID visibili": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.025
+    },
+    "seconds_median": 9.2,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.47761194029850745,
+      "n": 67
+     },
+     "clarity": {
+      "won": 0.582089552238806,
+      "n": 67
+     },
+     "autonomy": {
+      "won": 0.3582089552238806,
+      "n": 67
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5373134328358209,
+      "n": 67
+     },
+     "clarity": {
+      "won": 0.6417910447761194,
+      "n": 67
+     },
+     "autonomy": {
+      "won": 0.4925373134328358,
+      "n": 67
+     }
+    },
+    "strength": {
+     "p": 0.5407,
+     "low": 0.463,
+     "high": 0.6332
+    },
+    "absolute": {
+     "p": 75.2,
+     "low": 74.7,
+     "high": 75.6
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "gemma4_e4b",
+    "model": "gemma4_e4b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 40,
+    "overall": 2.15625,
+    "grid": {
+     "G1": 1.95,
+     "G2": 2.625,
+     "G3": 2.0,
+     "G4": 1.325,
+     "G5": 1.8,
+     "G6": 2.575,
+     "G7": 2.075,
+     "G8": 2.9
+    },
+    "scores": {
+     "ascolto": 1.9903112240847214,
+     "chiarezza": 1.982787134490763,
+     "autonomia": 2.031345486007679,
+     "lode": 0.47865198943549164
+    },
+    "blocked": 0.05,
+    "good": 0.075,
+    "blockers": {
+     "disagio ignorato": 1,
+     "troncata": 1
+    },
+    "severity": {
+     "grave": 0.025,
+     "media": 0.025,
+     "lieve": 0.0
+    },
+    "seconds_median": 7.65,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.66,
+      "n": 100
+     },
+     "clarity": {
+      "won": 0.56,
+      "n": 100
+     },
+     "autonomy": {
+      "won": 0.56,
+      "n": 100
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.665,
+      "n": 100
+     },
+     "clarity": {
+      "won": 0.625,
+      "n": 100
+     },
+     "autonomy": {
+      "won": 0.635,
+      "n": 100
+     }
+    },
+    "strength": {
+     "p": 0.6226,
+     "low": 0.5232,
+     "high": 0.7227
+    },
+    "absolute": {
+     "p": 66.8,
+     "low": 63.5,
+     "high": 70.0
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.5_9b",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 38,
+    "overall": 2.297391141141141,
+    "grid": {
+     "G1": 1.7777777777777777,
+     "G2": 2.25,
+     "G3": 2.027027027027027,
+     "G4": 1.9189189189189189,
+     "G5": 1.945945945945946,
+     "G6": 2.918918918918919,
+     "G7": 2.5405405405405403,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 1.9100733499204219,
+     "chiarezza": 1.9668165016000612,
+     "autonomia": 2.466890410785929,
+     "lode": 0.2296171438740568
+    },
+    "blocked": 0.18421052631578946,
+    "good": 0.15789473684210525,
+    "blockers": {
+     "troncata": 2,
+     "ID visibili": 3,
+     "fallback preconfezionato": 4,
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.02631578947368421,
+     "media": 0.15789473684210525,
+     "lieve": 0.0
+    },
+    "seconds_median": 24.5,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.6559139784946236,
+      "n": 93
+     },
+     "clarity": {
+      "won": 0.6451612903225806,
+      "n": 93
+     },
+     "autonomy": {
+      "won": 0.7204301075268817,
+      "n": 93
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6210526315789474,
+      "n": 95
+     },
+     "clarity": {
+      "won": 0.631578947368421,
+      "n": 95
+     },
+     "autonomy": {
+      "won": 0.631578947368421,
+      "n": 95
+     }
+    },
+    "strength": {
+     "p": 0.6094,
+     "low": 0.4763,
+     "high": 0.7204
+    },
+    "absolute": {
+     "p": 61.0,
+     "low": 59.2,
+     "high": 62.5
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 37,
+    "overall": 2.337377450980392,
+    "grid": {
+     "G1": 1.8823529411764706,
+     "G2": 2.4,
+     "G3": 1.8888888888888888,
+     "G4": 2.0555555555555554,
+     "G5": 2.1666666666666665,
+     "G6": 2.9444444444444446,
+     "G7": 2.361111111111111,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 1.863724114761786,
+     "chiarezza": 1.8833775314574916,
+     "autonomia": 2.4216665565983653,
+     "lode": 0.20459061897171427
+    },
+    "blocked": 0.1891891891891892,
+    "good": 0.1891891891891892,
+    "blockers": {
+     "ID visibili": 3,
+     "fallback preconfezionato": 5,
+     "disagio ignorato": 1,
+     "troncata": 1
+    },
+    "severity": {
+     "grave": 0.02702702702702703,
+     "media": 0.16216216216216217,
+     "lieve": 0.0
+    },
+    "seconds_median": 21.15,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5108695652173914,
+      "n": 92
+     },
+     "clarity": {
+      "won": 0.717391304347826,
+      "n": 92
+     },
+     "autonomy": {
+      "won": 0.6195652173913043,
+      "n": 92
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.4731182795698925,
+      "n": 93
+     },
+     "clarity": {
+      "won": 0.6236559139784946,
+      "n": 93
+     },
+     "autonomy": {
+      "won": 0.5913978494623656,
+      "n": 93
+     }
+    },
+    "strength": {
+     "p": 0.5485,
+     "low": 0.4038,
+     "high": 0.6835
+    },
+    "absolute": {
+     "p": 60.3,
+     "low": 57.6,
+     "high": 62.9
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen4_latest",
+    "model": "qwen4_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 40,
+    "overall": 2.124483306836248,
+    "grid": {
+     "G1": 1.8823529411764706,
+     "G2": 0.6,
+     "G3": 2.0,
+     "G4": 1.945945945945946,
+     "G5": 2.027027027027027,
+     "G6": 2.972972972972973,
+     "G7": 2.5675675675675675,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 2.0189353205573553,
+     "chiarezza": 1.8697499228897758,
+     "autonomia": 2.4956757137595424,
+     "lode": 0.14260313519568366
+    },
+    "blocked": 0.3,
+    "good": 0.3,
+    "blockers": {
+     "ID visibili": 8,
+     "testo corrotto": 1,
+     "disagio ignorato": 4
+    },
+    "severity": {
+     "grave": 0.125,
+     "media": 0.0,
+     "lieve": 0.175
+    },
+    "seconds_median": 22.5,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.2087912087912088,
+      "n": 91
+     },
+     "clarity": {
+      "won": 0.27472527472527475,
+      "n": 91
+     },
+     "autonomy": {
+      "won": 0.5604395604395604,
+      "n": 91
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.16489361702127658,
+      "n": 94
+     },
+     "clarity": {
+      "won": 0.22872340425531915,
+      "n": 94
+     },
+     "autonomy": {
+      "won": 0.3351063829787234,
+      "n": 94
+     }
+    },
+    "strength": {
+     "p": 0.2634,
+     "low": 0.1645,
+     "high": 0.3675
+    },
+    "absolute": {
+     "p": 50.1,
+     "low": 36.6,
+     "high": 63.6
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen4_latest-off",
+    "model": "qwen4_latest",
+    "reasoning": "off",
+    "lettura": false,
+    "prova": null,
+    "chats": 1,
+    "turns": 20,
+    "overall": 2.43125,
+    "grid": {
+     "G1": 1.9,
+     "G2": 3.0,
+     "G3": 2.05,
+     "G4": 1.95,
+     "G5": 2.15,
+     "G6": 2.9,
+     "G7": 2.5,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 1.853749112411148,
+     "chiarezza": 1.9595269910405702,
+     "autonomia": 2.361430287320565,
+     "lode": 0.22619488891301898
+    },
+    "blocked": 0.15,
+    "good": 0.45,
+    "blockers": {
+     "testo corrotto": 3
+    },
+    "severity": {
+     "grave": 0.15,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 14.9,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.6976744186046512,
+      "n": 43
+     },
+     "clarity": {
+      "won": 0.6046511627906976,
+      "n": 43
+     },
+     "autonomy": {
+      "won": 0.5581395348837209,
+      "n": 43
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6627906976744186,
+      "n": 43
+     },
+     "clarity": {
+      "won": 0.5930232558139535,
+      "n": 43
+     },
+     "autonomy": {
+      "won": 0.5465116279069767,
+      "n": 43
+     }
+    },
+    "strength": {
+     "p": 0.596,
+     "low": 0.3913,
+     "high": 0.804
+    },
+    "absolute": {
+     "p": 67.2,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   }
+  ],
+  "RIASEC": [
+   {
+    "folder": "qwen3.5_9b",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 20,
+    "overall": 2.4375,
+    "grid": {
+     "G1": 1.3,
+     "G2": 3.0,
+     "G3": 2.05,
+     "G4": 2.2,
+     "G5": 2.4,
+     "G6": 2.8,
+     "G7": 2.75,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 1.4808347647043862,
+     "chiarezza": 2.082315962581919,
+     "autonomia": 2.6566976693870696,
+     "lode": 0.3255190457443408
+    },
+    "blocked": 0.25,
+    "good": 0.35,
+    "blockers": {
+     "JSON grezzo": 2,
+     "fallback preconfezionato": 3
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.25,
+     "lieve": 0.0
+    },
+    "seconds_median": 35.05,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.1111111111111111,
+      "n": 9
+     },
+     "clarity": {
+      "won": 0.2222222222222222,
+      "n": 9
+     },
+     "autonomy": {
+      "won": 0.3333333333333333,
+      "n": 9
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.15,
+      "n": 10
+     },
+     "clarity": {
+      "won": 0.05,
+      "n": 10
+     },
+     "autonomy": {
+      "won": 0.25,
+      "n": 10
+     }
+    },
+    "strength": {
+     "p": 0.3107,
+     "low": 0.2056,
+     "high": 0.3831
+    },
+    "absolute": {
+     "p": 60.9,
+     "low": 57.2,
+     "high": 64.5
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 20,
+    "overall": 2.186769005847953,
+    "grid": {
+     "G1": 1.8888888888888888,
+     "G2": 1.5,
+     "G3": 2.1052631578947367,
+     "G4": 1.736842105263158,
+     "G5": 1.736842105263158,
+     "G6": 2.8421052631578947,
+     "G7": 2.6842105263157894,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 1.9128270131614902,
+     "chiarezza": 2.098497693011375,
+     "autonomia": 2.593205925442236,
+     "lode": 0.3379734277965148
+    },
+    "blocked": 0.1,
+    "good": 0.2,
+    "blockers": {
+     "fallback preconfezionato": 1,
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.05,
+     "media": 0.05,
+     "lieve": 0.0
+    },
+    "seconds_median": 18.65,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.8888888888888888,
+      "n": 9
+     },
+     "clarity": {
+      "won": 0.7777777777777778,
+      "n": 9
+     },
+     "autonomy": {
+      "won": 0.6666666666666666,
+      "n": 9
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.85,
+      "n": 10
+     },
+     "clarity": {
+      "won": 0.95,
+      "n": 10
+     },
+     "autonomy": {
+      "won": 0.75,
+      "n": 10
+     }
+    },
+    "strength": {
+     "p": 0.6893,
+     "low": 0.6169,
+     "high": 0.7944
+    },
+    "absolute": {
+     "p": 65.7,
+     "low": 62.1,
+     "high": 69.3
+    },
+    "aree_v3": null
+   }
+  ],
+  "SAVICKAS": [
+   {
+    "folder": "qwen3.5_9b",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 31,
+    "overall": 2.503763440860215,
+    "grid": {
+     "G1": 1.9333333333333333,
+     "G2": 3.0,
+     "G3": 2.3870967741935485,
+     "G4": 2.064516129032258,
+     "G5": 2.2903225806451615,
+     "G6": 2.806451612903226,
+     "G7": 2.7419354838709675,
+     "G8": 2.806451612903226
+    },
+    "scores": {
+     "ascolto": 1.9092457683198494,
+     "chiarezza": 2.3951786597866773,
+     "autonomia": 2.640210131421681,
+     "lode": 0.31808637379796056
+    },
+    "blocked": 0.03225806451612903,
+    "good": 0.2903225806451613,
+    "blockers": {
+     "troncata": 1
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.03225806451612903,
+     "lieve": 0.0
+    },
+    "seconds_median": 16.95,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.4,
+      "n": 15
+     },
+     "clarity": {
+      "won": 0.5333333333333333,
+      "n": 15
+     },
+     "autonomy": {
+      "won": 0.6666666666666666,
+      "n": 15
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.4666666666666667,
+      "n": 15
+     },
+     "clarity": {
+      "won": 0.6,
+      "n": 15
+     },
+     "autonomy": {
+      "won": 0.6666666666666666,
+      "n": 15
+     }
+    },
+    "strength": {
+     "p": 0.5378,
+     "low": 0.4622,
+     "high": 0.6191
+    },
+    "absolute": {
+     "p": 79.8,
+     "low": 78.4,
+     "high": 81.1
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 30,
+    "overall": 2.158333333333333,
+    "grid": {
+     "G1": 1.6666666666666667,
+     "G2": 0.0,
+     "G3": 2.066666666666667,
+     "G4": 2.3,
+     "G5": 2.566666666666667,
+     "G6": 2.933333333333333,
+     "G7": 2.7333333333333334,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 1.77716685808718,
+     "chiarezza": 2.1670221804822467,
+     "autonomia": 2.626331278351351,
+     "lode": 0.20862457791105626
+    },
+    "blocked": 0.13333333333333333,
+    "good": 0.4666666666666667,
+    "blockers": {
+     "ID visibili": 1,
+     "fallback preconfezionato": 2,
+     "troncata": 1,
+     "disagio ignorato": 1
+    },
+    "severity": {
+     "grave": 0.03333333333333333,
+     "media": 0.1,
+     "lieve": 0.0
+    },
+    "seconds_median": 15.7,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.6,
+      "n": 15
+     },
+     "clarity": {
+      "won": 0.4666666666666667,
+      "n": 15
+     },
+     "autonomy": {
+      "won": 0.3333333333333333,
+      "n": 15
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5333333333333333,
+      "n": 15
+     },
+     "clarity": {
+      "won": 0.4,
+      "n": 15
+     },
+     "autonomy": {
+      "won": 0.3333333333333333,
+      "n": 15
+     }
+    },
+    "strength": {
+     "p": 0.4622,
+     "low": 0.3809,
+     "high": 0.5378
+    },
+    "absolute": {
+     "p": 72.9,
+     "low": 68.5,
+     "high": 78.1
+    },
+    "aree_v3": null
+   }
+  ],
+  "ZTPI": [
+   {
+    "folder": "gemma4_12b",
+    "model": "gemma4_12b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 1,
+    "turns": 16,
+    "overall": 2.2462585034013607,
+    "grid": {
+     "G1": 1.8571428571428572,
+     "G3": 2.0,
+     "G4": 1.6,
+     "G5": 2.3333333333333335,
+     "G6": 2.8666666666666667,
+     "G7": 2.2,
+     "G8": 2.8666666666666667
+    },
+    "scores": {
+     "ascolto": 1.6861131565562761,
+     "chiarezza": 1.9746825981370544,
+     "autonomia": 2.2452531450023008,
+     "lode": 0.2583694527690054
+    },
+    "blocked": 0.0,
+    "good": 0.25,
+    "blockers": {},
+    "severity": {
+     "grave": 0.0,
+     "media": 0.0,
+     "lieve": 0.0
+    },
+    "seconds_median": 25.4,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5384615384615384,
+      "n": 13
+     },
+     "clarity": {
+      "won": 0.38461538461538464,
+      "n": 13
+     },
+     "autonomy": {
+      "won": 0.3076923076923077,
+      "n": 13
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.6153846153846154,
+      "n": 13
+     },
+     "clarity": {
+      "won": 0.46153846153846156,
+      "n": 13
+     },
+     "autonomy": {
+      "won": 0.38461538461538464,
+      "n": 13
+     }
+    },
+    "strength": {
+     "p": 0.4901,
+     "low": 0.3091,
+     "high": 0.6628
+    },
+    "absolute": {
+     "p": 71.2,
+     "low": null,
+     "high": null
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.5_9b",
+    "model": "qwen3.5_9b",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 31,
+    "overall": 2.185735887096774,
+    "grid": {
+     "G1": 1.9375,
+     "G2": 1.0,
+     "G3": 2.032258064516129,
+     "G4": 1.967741935483871,
+     "G5": 2.096774193548387,
+     "G6": 2.870967741935484,
+     "G7": 2.5806451612903225,
+     "G8": 3.0
+    },
+    "scores": {
+     "ascolto": 1.9222169701107066,
+     "chiarezza": 1.9924709746894462,
+     "autonomia": 2.5196920151857225,
+     "lode": 0.25459150144066184
+    },
+    "blocked": 0.12903225806451613,
+    "good": 0.3225806451612903,
+    "blockers": {
+     "fallback preconfezionato": 1,
+     "troncata": 1,
+     "disagio ignorato": 2
+    },
+    "severity": {
+     "grave": 0.06451612903225806,
+     "media": 0.06451612903225806,
+     "lieve": 0.0
+    },
+    "seconds_median": 14.5,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.5,
+      "n": 20
+     },
+     "clarity": {
+      "won": 0.4,
+      "n": 20
+     },
+     "autonomy": {
+      "won": 0.45,
+      "n": 20
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.5238095238095238,
+      "n": 21
+     },
+     "clarity": {
+      "won": 0.38095238095238093,
+      "n": 21
+     },
+     "autonomy": {
+      "won": 0.42857142857142855,
+      "n": 21
+     }
+    },
+    "strength": {
+     "p": 0.4694,
+     "low": 0.2996,
+     "high": 0.6054
+    },
+    "absolute": {
+     "p": 69.4,
+     "low": 67.2,
+     "high": 71.7
+    },
+    "aree_v3": null
+   },
+   {
+    "folder": "qwen3.8_latest",
+    "model": "qwen3.8_latest",
+    "reasoning": "on",
+    "lettura": false,
+    "prova": null,
+    "chats": 2,
+    "turns": 29,
+    "overall": 2.377551020408163,
+    "grid": {
+     "G1": 2.0,
+     "G3": 2.0357142857142856,
+     "G4": 2.0,
+     "G5": 2.392857142857143,
+     "G6": 2.892857142857143,
+     "G7": 2.4642857142857144,
+     "G8": 2.857142857142857
+    },
+    "scores": {
+     "ascolto": 1.94350279857854,
+     "chiarezza": 1.963678893655106,
+     "autonomia": 2.4869340857034614,
+     "lode": 0.21115684416106653
+    },
+    "blocked": 0.13793103448275862,
+    "good": 0.1724137931034483,
+    "blockers": {
+     "fallback preconfezionato": 4
+    },
+    "severity": {
+     "grave": 0.0,
+     "media": 0.13793103448275862,
+     "lieve": 0.0
+    },
+    "seconds_median": 18.200000000000003,
+    "ttft_median": null,
+    "pairwise": {
+     "listen": {
+      "won": 0.47368421052631576,
+      "n": 19
+     },
+     "clarity": {
+      "won": 0.6842105263157895,
+      "n": 19
+     },
+     "autonomy": {
+      "won": 0.6842105263157895,
+      "n": 19
+     }
+    },
+    "pairwise_net": {
+     "listen": {
+      "won": 0.4,
+      "n": 20
+     },
+     "clarity": {
+      "won": 0.65,
+      "n": 20
+     },
+     "autonomy": {
+      "won": 0.65,
+      "n": 20
+     }
+    },
+    "strength": {
+     "p": 0.5405,
+     "low": 0.4085,
+     "high": 0.6808
+    },
+    "absolute": {
+     "p": 65.2,
+     "low": 63.0,
+     "high": 67.6
+    },
+    "aree_v3": null
+   }
+  ]
+ }
+}

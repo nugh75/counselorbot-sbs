@@ -1,0 +1,76 @@
+{
+ "id": "2026-12-06-nomi-fattori",
+ "data": "2026-12-06",
+ "titolo": "Nomi dei fattori, mai sigle né doppioni",
+ "tipo": "correzione",
+ "pr": 1145,
+ "stato": "correzione nel backend dell'istanza di test; in produzione dopo il merge della PR #1145",
+ "esito": {
+  "stato": "promossa",
+  "data": "2026-12-06",
+  "produzione": "PR #1145",
+  "motivo": "nome doppio 35% → 0% (42 risposte), sigle visibili 37% → 0% (68 risposte)"
+ },
+ "cosa_cambia": "Il backend sostituisce le sigle dei fattori con il nome anche in QPCS, QPCC e QAP, e non ripete più il nome due volte.",
+ "metriche": [
+  {
+   "nome": "Risposte con il nome ripetuto «Nome (Nome)»",
+   "difetto": "nome_doppio",
+   "strumenti": [
+    "QSA",
+    "QSAr"
+   ],
+   "attivo_dal": "2026-12-06T21:14:04+01:00",
+   "obiettivo": 0.01
+  },
+  {
+   "nome": "Risposte con sigle a vista (S1, A1, AD1…)",
+   "difetto": "sigle_visibili",
+   "strumenti": [
+    "QPCS",
+    "QPCC",
+    "QAP"
+   ],
+   "attivo_dal": "2026-12-06T21:14:04+01:00",
+   "obiettivo": 0.02
+  }
+ ],
+ "scheda": {
+  "problema_breve": "Lo studente leggeva «Ansietà di base (Ansietà di base)» o sigle come «S1».",
+  "problema": "Nelle chat simulate il 27% delle risposte QSA/QSAr ripeteva il nome del fattore tra parentesi, e nei questionari QPCS, QPCC e QAP restavano a vista le sigle dei fattori (metà delle risposte QPCC bloccate per questo). Succede anche in produzione.",
+  "passi": [
+   "Il modello scrive spesso «Ansietà di base (A1)»: il backend metteva il nome dentro la parentesi e poi sostituiva la sigla, quindi il nome usciva due volte. Ora riconosce anche la forma «nome (sigla)» e toglie il doppione.",
+   "Per QPCS, QPCC e QAP il backend non sostituiva le sigle: ora le cambia con il nome del fattore nella lingua della risposta, mentre la risposta arriva e alla fine.",
+   "Il messaggio di riserva (quando il modello non risponde) nomina il passo per esteso, senza numero d'ordine."
+  ],
+  "invariato": "Prompt, modelli, counselor e passi del percorso: cambia solo il testo mostrato allo studente.",
+  "dove": "PR #1145 (backend: chat_logic.py, routes/chat.py). È una correzione, non una prova: si misura direttamente sul testo, senza chat gemelle.",
+  "attese": {
+   "meglio": [
+    "nessun nome ripetuto tra parentesi",
+    "nessuna sigla a vista in QPCS, QPCC e QAP",
+    "meno risposte bloccate in QPCC e QPCS"
+   ],
+   "rischi": [
+    "una sigla scritta in modo insolito potrebbe sfuggire",
+    "una sigla usata con altro senso (es. livello A1 di lingua) verrebbe sostituita"
+   ]
+  },
+  "prima": "chat simulate finite prima della correzione nell'istanza di test",
+  "dopo": "chat simulate finite dopo",
+  "esempio": {
+   "situazione": "QSA, risposta reale di gemma4 12b prima della correzione.",
+   "prima": {
+    "risposta": "Il «motore» della tua **Ansietà di base** (Ansietà di base) non è un guasto…"
+   },
+   "dopo": {
+    "risposta": "Il «motore» della tua **Ansietà di base** non è un guasto…"
+   },
+   "nota": "Verificato chiamando le funzioni del backend con il testo del modello; il test automatico è in backend/tests/test_factor_name_rendering.py."
+  },
+  "decisione": {
+   "stato": "aperta",
+   "testo": "Si promuove quando, dopo la correzione, almeno 40 risposte per metrica restano sotto l'obiettivo."
+  }
+ }
+}

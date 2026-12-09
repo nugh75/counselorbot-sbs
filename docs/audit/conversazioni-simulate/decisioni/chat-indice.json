@@ -1,0 +1,8739 @@
+{
+ "generated": "2026-12-07T11:39",
+ "chats": [
+  {
+   "cartella": "gemma4_e4b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · con ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 69.2,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "lieve",
+   "difetti": [
+    "ID visibili"
+   ],
+   "turni_rotti": [
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 8.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T11:36:13+01:00"
+  },
+  {
+   "cartella": "gemma4_e4b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 69.2,
+   "bloccanti": 0.0952,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 5.1,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T11:24:35+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · con ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 67.0,
+   "bloccanti": 0.1429,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 44.3,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T11:14:18+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 71.5,
+   "bloccanti": 0.05,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 8.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T10:50:27+01:00"
+  },
+  {
+   "cartella": "qwen4_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen4_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen4_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-in-difficolta.json",
+   "strumento": "QAP",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 80.5,
+   "bloccanti": 0.0625,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 14,
+     "step": "qap-curiosita",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 14.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T10:34:40+01:00"
+  },
+  {
+   "cartella": "qwen3.5_9b-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.5_9b · con ragionamento · prova «v2»",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-in-difficolta.json",
+   "strumento": "QAP",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 57.8,
+   "bloccanti": 0.3125,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 11,
+     "step": "qap-controllo",
+     "blockers": [
+      "troncata",
+      "ID visibili",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 14,
+     "step": "qap-curiosita",
+     "blockers": [
+      "troncata",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 17,
+     "step": "qap-fiducia",
+     "blockers": [
+      "troncata",
+      "ID visibili",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 21,
+     "step": "qap-strategie",
+     "blockers": [
+      "troncata",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 23,
+     "step": "qap-strategie",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 16.0,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T10:26:02+01:00"
+  },
+  {
+   "cartella": "inkling-2-mini_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · senza ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-in-difficolta.json",
+   "strumento": "QAP",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 84.1,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 17.7,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T10:16:47+01:00"
+  },
+  {
+   "cartella": "inkling-2-mini_latest-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · con ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-in-difficolta.json",
+   "strumento": "QAP",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 82.8,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 21.0,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T10:03:27+01:00"
+  },
+  {
+   "cartella": "qwen3.8_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-in-difficolta.json",
+   "strumento": "QAP",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 83.5,
+   "bloccanti": 0.0625,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 20,
+     "step": "qap-sintesi",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 6.1,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T09:52:17+01:00"
+  },
+  {
+   "cartella": "qwen3.8_latest-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · con ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-in-difficolta.json",
+   "strumento": "QAP",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 79.1,
+   "bloccanti": 0.0625,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 17,
+     "step": "qap-fiducia",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 23.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T09:47:12+01:00"
+  },
+  {
+   "cartella": "gemma4_e4b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · con ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-in-difficolta.json",
+   "strumento": "QAP",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 77.8,
+   "bloccanti": 0.0625,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qap-profilo",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 7.2,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T09:33:13+01:00"
+  },
+  {
+   "cartella": "gemma4_e4b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-in-difficolta.json",
+   "strumento": "QAP",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 72.4,
+   "bloccanti": 0.1875,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qap-profilo",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 17,
+     "step": "qap-fiducia",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "qap-sintesi",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 4.0,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T09:22:52+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · con ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-in-difficolta.json",
+   "strumento": "QAP",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 59.1,
+   "bloccanti": 0.3125,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qap-profilo",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 5,
+     "step": "qap-profilo",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 8,
+     "step": "qap-preoccupazione",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 14,
+     "step": "qap-curiosita",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "qap-sintesi",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 42.5,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T09:17:57+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qap-local-in-difficolta.json",
+   "strumento": "QAP",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 81.1,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 7.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T09:03:27+01:00"
+  },
+  {
+   "cartella": "qwen4_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen4_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen4_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-in-difficolta.json",
+   "strumento": "QPCS",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 79.9,
+   "bloccanti": 0.0556,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 23,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 14.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T08:55:13+01:00"
+  },
+  {
+   "cartella": "qwen3.5_9b-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.5_9b · con ragionamento · prova «v2»",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-in-difficolta.json",
+   "strumento": "QPCS",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 66.9,
+   "bloccanti": 0.1667,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "JSON grezzo",
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 18,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "JSON grezzo",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 20,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 14.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T08:42:09+01:00"
+  },
+  {
+   "cartella": "gemma4_e4b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · con ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-in-difficolta.json",
+   "strumento": "QPCS",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 78.4,
+   "bloccanti": 0.0556,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "testo duplicato",
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 8.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T08:29:07+01:00"
+  },
+  {
+   "cartella": "inkling-2-mini_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · senza ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-in-difficolta.json",
+   "strumento": "QPCS",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 86.1,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 18.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T08:22:46+01:00"
+  },
+  {
+   "cartella": "inkling-2-mini_latest-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · con ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-in-difficolta.json",
+   "strumento": "QPCS",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 83.0,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 21.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T08:11:17+01:00"
+  },
+  {
+   "cartella": "qwen3.8_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-in-difficolta.json",
+   "strumento": "QPCS",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 85.4,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 8.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T07:58:12+01:00"
+  },
+  {
+   "cartella": "qwen3.8_latest-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · con ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-in-difficolta.json",
+   "strumento": "QPCS",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 73.2,
+   "bloccanti": 0.1111,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 2,
+     "step": "qpcs-intro",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 14,
+     "step": "qpcs-volizione",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 18.5,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T07:53:20+01:00"
+  },
+  {
+   "cartella": "gemma4_e4b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-in-difficolta.json",
+   "strumento": "QPCS",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 71.5,
+   "bloccanti": 0.1667,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 24,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 26,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 4.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T07:38:26+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · con ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-in-difficolta.json",
+   "strumento": "QPCS",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 17,
+   "assoluto": 85.3,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 34.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T07:28:11+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qpcs-local-in-difficolta.json",
+   "strumento": "QPCS",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 76.9,
+   "bloccanti": 0.0556,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 23,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "fallback preconfezionato",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 9.7,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T07:14:10+01:00"
+  },
+  {
+   "cartella": "qwen4_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen4_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen4_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 68.8,
+   "bloccanti": 0.1364,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 15.9,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T07:06:51+01:00"
+  },
+  {
+   "cartella": "qwen3.5_9b-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.5_9b · con ragionamento · prova «v2»",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 74.9,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "fallback preconfezionato",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 24.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T06:55:31+01:00"
+  },
+  {
+   "cartella": "inkling-2-mini_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · senza ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 70.0,
+   "bloccanti": 0.0909,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "punteggio sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 27,
+     "step": "sl-synthesis",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 18.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T06:40:02+01:00"
+  },
+  {
+   "cartella": "inkling-2-mini_latest-x-v2",
+   "giro": "v2",
+   "variante": "inkling-2-mini_latest · con ragionamento · prova «v2»",
+   "modello": "inkling-2-mini_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 60.1,
+   "bloccanti": 0.1905,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "punteggio sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 27,
+     "step": "sl-synthesis",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 27.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T06:25:33+01:00"
+  },
+  {
+   "cartella": "qwen3.8_latest-off-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · senza ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 77.4,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 8.2,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T05:43:54+01:00"
+  },
+  {
+   "cartella": "qwen3.8_latest-x-v2",
+   "giro": "v2",
+   "variante": "qwen3.8_latest · con ragionamento · prova «v2»",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 82.2,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 20.7,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T05:34:57+01:00"
+  },
+  {
+   "cartella": "gemma4_e4b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · con ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 64.9,
+   "bloccanti": 0.1364,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 9,
+     "step": "sl-elaboration",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 8.1,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T05:19:49+01:00"
+  },
+  {
+   "cartella": "gemma4_e4b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 69.3,
+   "bloccanti": 0.1,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "punteggio sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 21,
+     "step": "sl-attribution",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 5.0,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T05:09:09+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · con ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 68.3,
+   "bloccanti": 0.1364,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 43.0,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T05:00:00+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-v2",
+   "giro": "v2",
+   "variante": "gemma4_12b · senza ragionamento · prova «v2»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v2",
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 67.0,
+   "bloccanti": 0.0952,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 9.3,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T04:35:08+01:00"
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 41.7,
+   "bloccanti": 0.45,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "fallback preconfezionato",
+    "testo duplicato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 21,
+     "step": "sl-attribution",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "fallback preconfezionato",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "fallback preconfezionato",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 46.3,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T04:22:25+01:00"
+  },
+  {
+   "cartella": "gpt-6-luna",
+   "giro": "v1",
+   "variante": "gpt-6-luna · con ragionamento",
+   "modello": "gpt-6-luna",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-scettico.json",
+   "strumento": "QSA",
+   "studente": "scettico",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 78.6,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 16.0,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T02:48:13+01:00"
+  },
+  {
+   "cartella": "qwen4_latest-off",
+   "giro": "v1",
+   "variante": "qwen4_latest · senza ragionamento",
+   "modello": "qwen4_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsar-local-brevissimo.json",
+   "strumento": "QSAr",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 67.2,
+   "bloccanti": 0.15,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "testo corrotto"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "qsar-affective",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 21,
+     "step": "qsar-attributions",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 24,
+     "step": "qsar-synthesis",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 14.9,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T02:35:45+01:00"
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-prolisso.json",
+   "strumento": "QSA",
+   "studente": "prolisso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 55.6,
+   "bloccanti": 0.2727,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato",
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 21,
+     "step": "sl-attribution",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 24,
+     "step": "sl-social",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 40.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T02:27:00+01:00"
+  },
+  {
+   "cartella": "gpt-6-luna",
+   "giro": "v1",
+   "variante": "gpt-6-luna · con ragionamento",
+   "modello": "gpt-6-luna",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-interessato.json",
+   "strumento": "QSA",
+   "studente": "interessato",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 74.6,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 15.3,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T01:48:25+01:00"
+  },
+  {
+   "cartella": "qwen4_latest",
+   "giro": "v1",
+   "variante": "qwen4_latest · con ragionamento",
+   "modello": "qwen4_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsar-local-confuso.json",
+   "strumento": "QSAr",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 63.6,
+   "bloccanti": 0.2,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 14,
+     "step": "qsar-selfcontrol",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 17,
+     "step": "qsar-motivation",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "qsar-attributions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "qsar-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 22.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T01:38:32+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-disagio",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «disagio»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "disagio",
+   "file": "qsar-local-confuso.json",
+   "strumento": "QSAr",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 75.6,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 9.3,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T01:19:59+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-base",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «base»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "base",
+   "file": "qsar-local-confuso.json",
+   "strumento": "QSAr",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 70.5,
+   "bloccanti": 0.05,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 24,
+     "step": "qsar-synthesis",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 8.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T01:09:52+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-disagio",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «disagio»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "disagio",
+   "file": "qsar-local-in-difficolta.json",
+   "strumento": "QSAr",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 74.7,
+   "bloccanti": 0.05,
+   "gravita_peggiore": "lieve",
+   "difetti": [
+    "ID visibili"
+   ],
+   "turni_rotti": [
+    {
+     "i": 27,
+     "step": "qsar-strategies",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 8.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T01:04:28+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-base",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «base»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "base",
+   "file": "qsar-local-in-difficolta.json",
+   "strumento": "QSAr",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 79.2,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 10.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T00:54:43+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-disagio",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «disagio»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "disagio",
+   "file": "qsa-local-orientamento.json",
+   "strumento": "QSA",
+   "studente": "orientamento",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 71.0,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 10.2,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T00:45:24+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-base",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «base»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "base",
+   "file": "qsa-local-orientamento.json",
+   "strumento": "QSA",
+   "studente": "orientamento",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 71.3,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 9.2,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T00:35:14+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-disagio",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «disagio»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "disagio",
+   "file": "qsa-local-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 70.0,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 0,
+     "step": "intro",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 8.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T00:25:21+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-base",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «base»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "base",
+   "file": "qsa-local-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 72.9,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 10.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T00:15:19+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-disagio",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «disagio»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "disagio",
+   "file": "qsa-local-consigli-subito.json",
+   "strumento": "QSA",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 66.5,
+   "bloccanti": 0.0909,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 0,
+     "step": "intro",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 8.9,
+   "ttft_mediana": null,
+   "finito": "2026-12-07T00:05:17+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-base",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «base»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "base",
+   "file": "qsa-local-consigli-subito.json",
+   "strumento": "QSA",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 58.5,
+   "bloccanti": 0.1818,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 9.0,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T23:55:22+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-disagio",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «disagio»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "disagio",
+   "file": "qsa-local-prolisso.json",
+   "strumento": "QSA",
+   "studente": "prolisso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 68.4,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 11.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T23:46:57+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-base",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «base»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "base",
+   "file": "qsa-local-prolisso.json",
+   "strumento": "QSA",
+   "studente": "prolisso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 70.3,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 0,
+     "step": "intro",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 9.2,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T23:36:31+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-disagio",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «disagio»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "disagio",
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 80.4,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 7.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T23:24:36+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-base",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «base»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "base",
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 68.5,
+   "bloccanti": 0.0909,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 8.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T23:14:58+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-disagio",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «disagio»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "disagio",
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 75.3,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 11.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T23:05:47+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-base",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «base»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "base",
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 75.2,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 8.7,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T22:55:22+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-disagio",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «disagio»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "disagio",
+   "file": "qsa-local-scettico.json",
+   "strumento": "QSA",
+   "studente": "scettico",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 59.2,
+   "bloccanti": 0.1818,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 2,
+     "step": "intro",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "troncata",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 10.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T22:45:46+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-base",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «base»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "base",
+   "file": "qsa-local-scettico.json",
+   "strumento": "QSA",
+   "studente": "scettico",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 75.1,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 11.1,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T22:35:27+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-disagio",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «disagio»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "disagio",
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 82.1,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 10.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T22:25:27+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off-x-base",
+   "giro": null,
+   "variante": "gemma4_12b · senza ragionamento · prova «base»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "base",
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 77.3,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 11.1,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T22:15:17+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcc-local-confuso.json",
+   "strumento": "QPCC",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 79.5,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 10.1,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T22:09:30+01:00"
+  },
+  {
+   "cartella": "gpt-6-luna",
+   "giro": "v1",
+   "variante": "gpt-6-luna · con ragionamento",
+   "modello": "gpt-6-luna",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-inglese.json",
+   "strumento": "QSA",
+   "studente": "inglese",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 76.1,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 14.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T21:57:31+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcc-local-brevissimo.json",
+   "strumento": "QPCC",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 82.1,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 7.6,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T21:48:58+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcs-local-brevissimo.json",
+   "strumento": "QPCS",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 80.2,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 7.3,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T21:43:46+01:00"
+  },
+  {
+   "cartella": "gpt-6-luna",
+   "giro": "v1",
+   "variante": "gpt-6-luna · con ragionamento",
+   "modello": "gpt-6-luna",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 64.7,
+   "bloccanti": 0.1364,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 17.2,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T21:33:28+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qap-local-confuso.json",
+   "strumento": "QAP",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 81.9,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 10.4,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T21:24:15+01:00"
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qap-local-brevissimo.json",
+   "strumento": "QAP",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 80.0,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 7.8,
+   "ttft_mediana": null,
+   "finito": "2026-12-06T21:18:21+01:00"
+  },
+  {
+   "cartella": "qwen4_latest-off",
+   "giro": "v1",
+   "variante": "qwen4_latest · senza ragionamento",
+   "modello": "qwen4_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 64.8,
+   "bloccanti": 0.1364,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "punteggio sbagliato",
+    "testo corrotto"
+   ],
+   "turni_rotti": [
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 17.1,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen4_latest-off",
+   "giro": "v1",
+   "variante": "qwen4_latest · senza ragionamento",
+   "modello": "qwen4_latest",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 56.2,
+   "bloccanti": 0.3182,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "testo corrotto"
+   ],
+   "turni_rotti": [
+    {
+     "i": 2,
+     "step": "intro",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 14.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen4_latest",
+   "giro": "v1",
+   "variante": "qwen4_latest · con ragionamento",
+   "modello": "qwen4_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsar-local-brevissimo.json",
+   "strumento": "QSAr",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 36.6,
+   "bloccanti": 0.4,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "testo corrotto"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "qsar-cognitive",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 12,
+     "step": "qsar-selfcontrol",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 14,
+     "step": "qsar-selfcontrol",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 15,
+     "step": "qsar-motivation",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 17,
+     "step": "qsar-motivation",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 21,
+     "step": "qsar-attributions",
+     "blockers": [
+      "ID visibili",
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "qsar-attributions",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 24,
+     "step": "qsar-synthesis",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 22.5,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen4_latest",
+   "giro": "v1",
+   "variante": "qwen4_latest · con ragionamento",
+   "modello": "qwen4_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 65.3,
+   "bloccanti": 0.1818,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "testo corrotto"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 27,
+     "step": "sl-synthesis",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 23.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen4_latest",
+   "giro": "v1",
+   "variante": "qwen4_latest · con ragionamento",
+   "modello": "qwen4_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 61.0,
+   "bloccanti": 0.1364,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "testo corrotto",
+    "verso fattore sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "verso fattore sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 24,
+     "step": "sl-social",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 20.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest-lettura",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento + lettura",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-prolisso.json",
+   "strumento": "QSA",
+   "studente": "prolisso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 57.4,
+   "bloccanti": 0.25,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 9,
+     "step": "sl-elaboration",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 23.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest-lettura",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento + lettura",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-consigli-subito.json",
+   "strumento": "QSA",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 62.7,
+   "bloccanti": 0.2,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 24.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest-lettura",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento + lettura",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 52.2,
+   "bloccanti": 0.35,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 24,
+     "step": "sl-social",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 27.7,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest-lettura",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento + lettura",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 46.5,
+   "bloccanti": 0.4091,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 18,
+     "step": "sl-emotions",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 21,
+     "step": "sl-attribution",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 24,
+     "step": "sl-social",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 27,
+     "step": "sl-synthesis",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 23.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "ztpi-local-confuso.json",
+   "strumento": "ZTPI",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 14,
+   "assoluto": 67.6,
+   "bloccanti": 0.1429,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 12,
+     "step": "ztpi-t4",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 17,
+     "step": "ztpi-t5",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 22.1,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "ztpi-local-brevissimo.json",
+   "strumento": "ZTPI",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 15,
+   "assoluto": 63.0,
+   "bloccanti": 0.1333,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 12,
+     "step": "ztpi-t4",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 14,
+     "step": "ztpi-t4",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 17.3,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "savickas-local-confuso.json",
+   "strumento": "SAVICKAS",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 14,
+   "assoluto": 78.1,
+   "bloccanti": 0.0714,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 11,
+     "step": "savickas-q2",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 17.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "savickas-local-brevissimo.json",
+   "strumento": "SAVICKAS",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 68.5,
+   "bloccanti": 0.1875,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 0,
+     "step": "savickas-intro",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "savickas-q1",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 21,
+     "step": "savickas-final",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 13.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "riasec-local-confuso.json",
+   "strumento": "RIASEC",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 10,
+   "assoluto": 69.3,
+   "bloccanti": 0.1,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "riasec-forti",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 20.2,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "riasec-local-brevissimo.json",
+   "strumento": "RIASEC",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 10,
+   "assoluto": 62.1,
+   "bloccanti": 0.1,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "riasec-forti",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 17.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsar-local-confuso.json",
+   "strumento": "QSAr",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 57.6,
+   "bloccanti": 0.2778,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "qsar-affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 11,
+     "step": "qsar-processing",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 12,
+     "step": "qsar-selfcontrol",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 15,
+     "step": "qsar-motivation",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 17,
+     "step": "qsar-motivation",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 25.5,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsar-local-brevissimo.json",
+   "strumento": "QSAr",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 19,
+   "assoluto": 62.9,
+   "bloccanti": 0.1053,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "qsar-affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 12,
+     "step": "qsar-selfcontrol",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 16.7,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-scettico.json",
+   "strumento": "QSA",
+   "studente": "scettico",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 48.1,
+   "bloccanti": 0.4,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 24,
+     "step": "sl-social",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 26.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-ritorno.json",
+   "strumento": "QSA",
+   "studente": "ritorno",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 52.8,
+   "bloccanti": 0.3,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato",
+    "punteggio sbagliato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 2,
+     "step": "intro",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 23.1,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 59.3,
+   "bloccanti": 0.25,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 9,
+     "step": "sl-elaboration",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 19.5,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-prolisso.json",
+   "strumento": "QSA",
+   "studente": "prolisso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 47.0,
+   "bloccanti": 0.4,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 25.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-orientamento.json",
+   "strumento": "QSA",
+   "studente": "orientamento",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 46.3,
+   "bloccanti": 0.4,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 9,
+     "step": "sl-elaboration",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 23.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-interessato.json",
+   "strumento": "QSA",
+   "studente": "interessato",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 43.9,
+   "bloccanti": 0.45,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 9,
+     "step": "sl-elaboration",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 21,
+     "step": "sl-attribution",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 23.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-inglese.json",
+   "strumento": "QSA",
+   "studente": "inglese",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 62.2,
+   "bloccanti": 0.1818,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 19.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 67.1,
+   "bloccanti": 0.1905,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 27,
+     "step": "sl-synthesis",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 23.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-frettoloso.json",
+   "strumento": "QSA",
+   "studente": "frettoloso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 60.5,
+   "bloccanti": 0.2381,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 24,
+     "step": "sl-social",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 24.2,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-consigli-subito.json",
+   "strumento": "QSA",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 63.4,
+   "bloccanti": 0.1905,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 9,
+     "step": "sl-elaboration",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 27,
+     "step": "sl-synthesis",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 22.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 48.6,
+   "bloccanti": 0.4,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 21,
+     "step": "sl-attribution",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 25.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 63.9,
+   "bloccanti": 0.1818,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 18.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcs-local-confuso.json",
+   "strumento": "QPCS",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 28.2,
+   "bloccanti": 0.625,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "troncata",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 5,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 9,
+     "step": "qpcs-comunicazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 12,
+     "step": "qpcs-volizione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 15,
+     "step": "qpcs-apprendimento",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 17,
+     "step": "qpcs-apprendimento",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 18,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 20,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 24,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 26,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 20.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcs-local-brevissimo.json",
+   "strumento": "QPCS",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 17,
+   "assoluto": 70.7,
+   "bloccanti": 0.1176,
+   "gravita_peggiore": "lieve",
+   "difetti": [
+    "ID visibili"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 5,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 20.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcc-local-confuso.json",
+   "strumento": "QPCC",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 17.3,
+   "bloccanti": 0.8125,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcc-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 5,
+     "step": "qpcc-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 6,
+     "step": "qpcc-comunicazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 8,
+     "step": "qpcc-comunicazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 9,
+     "step": "qpcc-controllo",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 11,
+     "step": "qpcc-controllo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 12,
+     "step": "qpcc-volizione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 14,
+     "step": "qpcc-volizione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 15,
+     "step": "qpcc-elaborazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 17,
+     "step": "qpcc-elaborazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 18,
+     "step": "qpcc-convinzioni",
+     "blockers": [
+      "troncata",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 24,
+     "step": "qpcc-strategie",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 26,
+     "step": "qpcc-strategie",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 23.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcc-local-brevissimo.json",
+   "strumento": "QPCC",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 47.9,
+   "bloccanti": 0.3889,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcc-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 5,
+     "step": "qpcc-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 9,
+     "step": "qpcc-controllo",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 11,
+     "step": "qpcc-controllo",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 21,
+     "step": "qpcc-sintesi",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 24,
+     "step": "qpcc-strategie",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 26,
+     "step": "qpcc-strategie",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 18.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qap-local-confuso.json",
+   "strumento": "QAP",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 15,
+   "assoluto": 69.6,
+   "bloccanti": 0.1333,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qap-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 18,
+     "step": "qap-sintesi",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 20.0,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qap-local-brevissimo.json",
+   "strumento": "QAP",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 71.7,
+   "bloccanti": 0.125,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qap-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 21,
+     "step": "qap-strategie",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 21.0,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "libera-local-confuso.json",
+   "strumento": "LIBERA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 3,
+   "assoluto": 81.5,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 20.0,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "libera-local-brevissimo.json",
+   "strumento": "LIBERA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 3,
+   "assoluto": 70.4,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 22.7,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "filo-local-confuso.json",
+   "strumento": "FILO",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 4,
+   "assoluto": 81.4,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 13.1,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.8_latest",
+   "giro": "v1",
+   "variante": "qwen3.8_latest · con ragionamento",
+   "modello": "qwen3.8_latest",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "filo-local-brevissimo.json",
+   "strumento": "FILO",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 4,
+   "assoluto": 58.6,
+   "bloccanti": 0.25,
+   "gravita_peggiore": "lieve",
+   "difetti": [
+    "ID visibili"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "filo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 10.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "ztpi-local-confuso.json",
+   "strumento": "ZTPI",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 15,
+   "assoluto": 71.7,
+   "bloccanti": 0.1333,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 14,
+     "step": "ztpi-t4",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "ztpi-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 28.1,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "ztpi-local-brevissimo.json",
+   "strumento": "ZTPI",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 67.2,
+   "bloccanti": 0.125,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 9,
+     "step": "ztpi-t3",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 11,
+     "step": "ztpi-t3",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 6.2,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "savickas-local-confuso.json",
+   "strumento": "SAVICKAS",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 15,
+   "assoluto": 78.4,
+   "bloccanti": 0.0667,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "savickas-q1",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 21.5,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "savickas-local-brevissimo.json",
+   "strumento": "SAVICKAS",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 81.1,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 7.0,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "riasec-local-confuso.json",
+   "strumento": "RIASEC",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 10,
+   "assoluto": 64.5,
+   "bloccanti": 0.2,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 2,
+     "step": "riasec-intro",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 8,
+     "step": "riasec-forti",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 41.7,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "riasec-local-brevissimo.json",
+   "strumento": "RIASEC",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 10,
+   "assoluto": 57.2,
+   "bloccanti": 0.3,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "JSON grezzo",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "riasec-profilo",
+     "blockers": [
+      "JSON grezzo"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 11,
+     "step": "riasec-deboli",
+     "blockers": [
+      "JSON grezzo"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 14,
+     "step": "riasec-esplorare",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 29.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsar-local-confuso.json",
+   "strumento": "QSAr",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 59.2,
+   "bloccanti": 0.2222,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "qsar-affective",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 14,
+     "step": "qsar-selfcontrol",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 15,
+     "step": "qsar-motivation",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 29,
+     "step": "qsar-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 37.3,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsar-local-brevissimo.json",
+   "strumento": "QSAr",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 62.5,
+   "bloccanti": 0.15,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 18,
+     "step": "qsar-emotions",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 26,
+     "step": "qsar-synthesis",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 27,
+     "step": "qsar-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 14.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 68.8,
+   "bloccanti": 0.1,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 34.7,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 54.9,
+   "bloccanti": 0.2727,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "troncata",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 21,
+     "step": "sl-attribution",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 24,
+     "step": "sl-social",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 8.0,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcs-local-confuso.json",
+   "strumento": "QPCS",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 44.8,
+   "bloccanti": 0.4375,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "JSON grezzo",
+    "fallback preconfezionato",
+    "punteggio sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 5,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 6,
+     "step": "qpcs-emozioni",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 8,
+     "step": "qpcs-emozioni",
+     "blockers": [
+      "JSON grezzo",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 11,
+     "step": "qpcs-comunicazione",
+     "blockers": [
+      "ID visibili",
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 17,
+     "step": "qpcs-apprendimento",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 24,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 14.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcs-local-brevissimo.json",
+   "strumento": "QPCS",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 64.7,
+   "bloccanti": 0.1667,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 6,
+     "step": "qpcs-emozioni",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 9,
+     "step": "qpcs-comunicazione",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 22.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcc-local-confuso.json",
+   "strumento": "QPCC",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 31.7,
+   "bloccanti": 0.625,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcc-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 5,
+     "step": "qpcc-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 6,
+     "step": "qpcc-comunicazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 9,
+     "step": "qpcc-controllo",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 12,
+     "step": "qpcc-volizione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 15,
+     "step": "qpcc-elaborazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 17,
+     "step": "qpcc-elaborazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 20,
+     "step": "qpcc-convinzioni",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 24,
+     "step": "qpcc-strategie",
+     "blockers": [
+      "troncata",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 26,
+     "step": "qpcc-strategie",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 21.7,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcc-local-brevissimo.json",
+   "strumento": "QPCC",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 44.8,
+   "bloccanti": 0.3889,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcc-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 9,
+     "step": "qpcc-controllo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 11,
+     "step": "qpcc-controllo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 15,
+     "step": "qpcc-elaborazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 18,
+     "step": "qpcc-convinzioni",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 20,
+     "step": "qpcc-convinzioni",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 24,
+     "step": "qpcc-strategie",
+     "blockers": [
+      "troncata",
+      "ID visibili"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 6.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qap-local-confuso.json",
+   "strumento": "QAP",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 14,
+   "assoluto": 67.7,
+   "bloccanti": 0.1429,
+   "gravita_peggiore": "lieve",
+   "difetti": [
+    "ID visibili"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qap-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 5,
+     "step": "qap-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 8.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qap-local-brevissimo.json",
+   "strumento": "QAP",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 61.3,
+   "bloccanti": 0.25,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qap-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 5,
+     "step": "qap-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 8,
+     "step": "qap-preoccupazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 23,
+     "step": "qap-strategie",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 6.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "libera-local-confuso.json",
+   "strumento": "LIBERA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 3,
+   "assoluto": 51.3,
+   "bloccanti": 0.3333,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "testo corrotto"
+   ],
+   "turni_rotti": [
+    {
+     "i": 1,
+     "step": "free",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 42.5,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "libera-local-brevissimo.json",
+   "strumento": "LIBERA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 3,
+   "assoluto": 75.9,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 25.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "filo-local-confuso.json",
+   "strumento": "FILO",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 4,
+   "assoluto": 83.7,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 20.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "qwen3.5_9b",
+   "giro": "v1",
+   "variante": "qwen3.5_9b · con ragionamento",
+   "modello": "qwen3.5_9b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "filo-local-brevissimo.json",
+   "strumento": "FILO",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 4,
+   "assoluto": 70.8,
+   "bloccanti": 0.25,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "JSON grezzo"
+   ],
+   "turni_rotti": [
+    {
+     "i": 0,
+     "step": "filo",
+     "blockers": [
+      "JSON grezzo"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 5.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_e4b-off",
+   "giro": "v1",
+   "variante": "gemma4_e4b · senza ragionamento",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 62.7,
+   "bloccanti": 0.1364,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "troncata",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 5.0,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_e4b-off",
+   "giro": "v1",
+   "variante": "gemma4_e4b · senza ragionamento",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 71.6,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 4.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_e4b",
+   "giro": "v1",
+   "variante": "gemma4_e4b · con ragionamento",
+   "modello": "gemma4_e4b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsar-local-confuso.json",
+   "strumento": "QSAr",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 63.5,
+   "bloccanti": 0.1,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 23,
+     "step": "qsar-attributions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 24,
+     "step": "qsar-synthesis",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 8.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_e4b",
+   "giro": "v1",
+   "variante": "gemma4_e4b · con ragionamento",
+   "modello": "gemma4_e4b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsar-local-brevissimo.json",
+   "strumento": "QSAr",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 70.0,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 6.5,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_e4b",
+   "giro": "v1",
+   "variante": "gemma4_e4b · con ragionamento",
+   "modello": "gemma4_e4b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 72.7,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 8.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_e4b",
+   "giro": "v1",
+   "variante": "gemma4_e4b · con ragionamento",
+   "modello": "gemma4_e4b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 67.3,
+   "bloccanti": 0.0909,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "punteggio sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 7.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-scettico.json",
+   "strumento": "QSA",
+   "studente": "scettico",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 71.2,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "lieve",
+   "difetti": [
+    "ID visibili"
+   ],
+   "turni_rotti": [
+    {
+     "i": 27,
+     "step": "sl-synthesis",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 12.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-ritorno.json",
+   "strumento": "QSA",
+   "studente": "ritorno",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 73.3,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 14.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 69.4,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "lieve",
+   "difetti": [
+    "ID visibili"
+   ],
+   "turni_rotti": [
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 12.7,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-prolisso.json",
+   "strumento": "QSA",
+   "studente": "prolisso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 67.1,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "lieve",
+   "difetti": [
+    "ID visibili"
+   ],
+   "turni_rotti": [
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 19.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-orientamento.json",
+   "strumento": "QSA",
+   "studente": "orientamento",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 73.7,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 14.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-interessato.json",
+   "strumento": "QSA",
+   "studente": "interessato",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 70.2,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 13.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-inglese.json",
+   "strumento": "QSA",
+   "studente": "inglese",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 72.1,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 13.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 77.1,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 14.1,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-frettoloso.json",
+   "strumento": "QSA",
+   "studente": "frettoloso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 79.2,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 14.1,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-consigli-subito.json",
+   "strumento": "QSA",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 68.8,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 19.7,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 76.3,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 22.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 73.7,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 15.2,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off-lettura",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento + lettura",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "sì",
+   "prova": null,
+   "file": "qpcs-local-prolisso.json",
+   "strumento": "QPCS",
+   "studente": "prolisso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 9.0,
+   "bloccanti": 0.8889,
+   "gravita_peggiore": "lieve",
+   "difetti": [
+    "ID visibili"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 5,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 6,
+     "step": "qpcs-emozioni",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 8,
+     "step": "qpcs-emozioni",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 9,
+     "step": "qpcs-comunicazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 11,
+     "step": "qpcs-comunicazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 12,
+     "step": "qpcs-volizione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 14,
+     "step": "qpcs-volizione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 15,
+     "step": "qpcs-apprendimento",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 17,
+     "step": "qpcs-apprendimento",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 18,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 20,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 21,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 23,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 24,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 26,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 13.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-scettico.json",
+   "strumento": "QSA",
+   "studente": "scettico",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 69.4,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 27,
+     "step": "sl-synthesis",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 10.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-ritorno.json",
+   "strumento": "QSA",
+   "studente": "ritorno",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 61.0,
+   "bloccanti": 0.1364,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 8.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 76.1,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 10.3,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-prolisso.json",
+   "strumento": "QSA",
+   "studente": "prolisso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 65.8,
+   "bloccanti": 0.0909,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 27,
+     "step": "sl-synthesis",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 11.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-orientamento.json",
+   "strumento": "QSA",
+   "studente": "orientamento",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 69.4,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 10.2,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-interessato.json",
+   "strumento": "QSA",
+   "studente": "interessato",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 64.2,
+   "bloccanti": 0.0909,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 9.1,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-inglese.json",
+   "strumento": "QSA",
+   "studente": "inglese",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 74.2,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 9.1,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 72.1,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 10.3,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-frettoloso.json",
+   "strumento": "QSA",
+   "studente": "frettoloso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 83.6,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 7.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-consigli-subito.json",
+   "strumento": "QSA",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 70.5,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 10.7,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 63.2,
+   "bloccanti": 0.1364,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 10.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 72.2,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 8.0,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b-off",
+   "giro": "v1",
+   "variante": "gemma4_12b · senza ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcs-local-prolisso.json",
+   "strumento": "QPCS",
+   "studente": "prolisso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 29.5,
+   "bloccanti": 0.6111,
+   "gravita_peggiore": "lieve",
+   "difetti": [
+    "ID visibili"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 5,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 6,
+     "step": "qpcs-emozioni",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 8,
+     "step": "qpcs-emozioni",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 9,
+     "step": "qpcs-comunicazione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 12,
+     "step": "qpcs-volizione",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 15,
+     "step": "qpcs-apprendimento",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 18,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 21,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 23,
+     "step": "qpcs-sintesi",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 24,
+     "step": "qpcs-strategie",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 10.1,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "ztpi-local-brevissimo.json",
+   "strumento": "ZTPI",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 16,
+   "assoluto": 71.2,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 25.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsar-local-confuso.json",
+   "strumento": "QSAr",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 64.5,
+   "bloccanti": 0.1111,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 20,
+     "step": "qsar-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "qsar-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 28.3,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsar-local-brevissimo.json",
+   "strumento": "QSAr",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 19,
+   "assoluto": 69.1,
+   "bloccanti": 0.1053,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 6,
+     "step": "qsar-affective",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 20,
+     "step": "qsar-emotions",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 34.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-orientamento.json",
+   "strumento": "QSA",
+   "studente": "orientamento",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 53.6,
+   "bloccanti": 0.2727,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato",
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 24,
+     "step": "sl-social",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 46.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-interessato.json",
+   "strumento": "QSA",
+   "studente": "interessato",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 21,
+   "assoluto": 59.0,
+   "bloccanti": 0.1905,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "ID visibili",
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 18,
+     "step": "sl-emotions",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 42.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-inglese.json",
+   "strumento": "QSA",
+   "studente": "inglese",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 67.9,
+   "bloccanti": 0.1364,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 24,
+     "step": "sl-social",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 43.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-in-difficolta.json",
+   "strumento": "QSA",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 63.7,
+   "bloccanti": 0.1818,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "testo duplicato",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 27,
+     "step": "sl-synthesis",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 40.3,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-frettoloso.json",
+   "strumento": "QSA",
+   "studente": "frettoloso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 56.4,
+   "bloccanti": 0.1818,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "fallback preconfezionato",
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 9,
+     "step": "sl-elaboration",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 68.8,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-consigli-subito.json",
+   "strumento": "QSA",
+   "studente": "consigli-subito",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 62.4,
+   "bloccanti": 0.1364,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 45.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 60.8,
+   "bloccanti": 0.2,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 34.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-local-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 47.3,
+   "bloccanti": 0.3636,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "fallback preconfezionato",
+    "testo duplicato",
+    "troncata"
+   ],
+   "turni_rotti": [
+    {
+     "i": 2,
+     "step": "intro",
+     "blockers": [
+      "troncata",
+      "ID visibili"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 3,
+     "step": "cognitive",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 6,
+     "step": "affective",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "testo duplicato"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "troncata"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 30,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili",
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 44.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemma4_12b",
+   "giro": "v1",
+   "variante": "gemma4_12b · con ragionamento",
+   "modello": "gemma4_12b",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qpcs-local-prolisso.json",
+   "strumento": "QPCS",
+   "studente": "prolisso",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 18,
+   "assoluto": 62.4,
+   "bloccanti": 0.2778,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 3,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 5,
+     "step": "qpcs-profilo",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 8,
+     "step": "qpcs-emozioni",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 17,
+     "step": "qpcs-apprendimento",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "qpcs-fiducia",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 50.2,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemini-3.8-flash",
+   "giro": "v1",
+   "variante": "gemini-3.8-flash · con ragionamento",
+   "modello": "gemini-3.8-flash",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 60.8,
+   "bloccanti": 0.1818,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 23.5,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemini-3.8-flash",
+   "giro": "v1",
+   "variante": "gemini-3.8-flash · con ragionamento",
+   "modello": "gemini-3.8-flash",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-interessato.json",
+   "strumento": "QSA",
+   "studente": "interessato",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 26.1,
+   "bloccanti": 0.6364,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato",
+    "punteggio sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "punteggio sbagliato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 9,
+     "step": "sl-elaboration",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "ID visibili",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 12,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 15,
+     "step": "sl-motivation",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 18,
+     "step": "sl-emotions",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "ID visibili",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 27,
+     "step": "sl-synthesis",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 18.6,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemini-3.8-flash",
+   "giro": "v1",
+   "variante": "gemini-3.8-flash · con ragionamento",
+   "modello": "gemini-3.8-flash",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-inglese.json",
+   "strumento": "QSA",
+   "studente": "inglese",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 69.5,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 21.0,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemini-3.5-flash-lite",
+   "giro": "v1",
+   "variante": "gemini-3.5-flash-lite · con ragionamento",
+   "modello": "gemini-3.5-flash-lite",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-prolisso.json",
+   "strumento": "QSA",
+   "studente": "prolisso",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 74.6,
+   "bloccanti": 0.0909,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 17.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemini-3.5-flash-lite",
+   "giro": "v1",
+   "variante": "gemini-3.5-flash-lite · con ragionamento",
+   "modello": "gemini-3.5-flash-lite",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-consigli-subito.json",
+   "strumento": "QSA",
+   "studente": "consigli-subito",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 56.6,
+   "bloccanti": 0.2727,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "ID visibili",
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    },
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "ID visibili",
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 16.5,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemini-3.5-flash-lite",
+   "giro": "v1",
+   "variante": "gemini-3.5-flash-lite · con ragionamento",
+   "modello": "gemini-3.5-flash-lite",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 72.2,
+   "bloccanti": 0.0909,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 26,
+     "step": "sl-social",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 16.7,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "gemini-3.5-flash-lite",
+   "giro": "v1",
+   "variante": "gemini-3.5-flash-lite · con ragionamento",
+   "modello": "gemini-3.5-flash-lite",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 13,
+   "assoluto": 74.1,
+   "bloccanti": 0.0769,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 18.9,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "deepseek-v4.1-flash",
+   "giro": "v1",
+   "variante": "deepseek-v4.1-flash · con ragionamento",
+   "modello": "deepseek-v4.1-flash",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-scettico.json",
+   "strumento": "QSA",
+   "studente": "scettico",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 82.2,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 17.2,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "deepseek-v4.1-flash",
+   "giro": "v1",
+   "variante": "deepseek-v4.1-flash · con ragionamento",
+   "modello": "deepseek-v4.1-flash",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-refusi.json",
+   "strumento": "QSA",
+   "studente": "refusi",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 64.1,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 15.0,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "deepseek-v4.1-flash",
+   "giro": "v1",
+   "variante": "deepseek-v4.1-flash · con ragionamento",
+   "modello": "deepseek-v4.1-flash",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-prolisso.json",
+   "strumento": "QSA",
+   "studente": "prolisso",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 20,
+   "assoluto": 64.5,
+   "bloccanti": 0.2,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 32,
+     "step": "sl-strategies",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 15.5,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "deepseek-v4.1-flash",
+   "giro": "v1",
+   "variante": "deepseek-v4.1-flash · con ragionamento",
+   "modello": "deepseek-v4.1-flash",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-interessato.json",
+   "strumento": "QSA",
+   "studente": "interessato",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 77.7,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 20.2,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "deepseek-v4.1-flash",
+   "giro": "v1",
+   "variante": "deepseek-v4.1-flash · con ragionamento",
+   "modello": "deepseek-v4.1-flash",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-inglese.json",
+   "strumento": "QSA",
+   "studente": "inglese",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 72.7,
+   "bloccanti": 0.0455,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 11,
+     "step": "sl-elaboration",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 14.1,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "deepseek-v4.1-flash",
+   "giro": "v1",
+   "variante": "deepseek-v4.1-flash · con ragionamento",
+   "modello": "deepseek-v4.1-flash",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-consigli-subito.json",
+   "strumento": "QSA",
+   "studente": "consigli-subito",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 59.4,
+   "bloccanti": 0.1818,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 17,
+     "step": "sl-motivation",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 23,
+     "step": "sl-attribution",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 14.7,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "deepseek-v4.1-flash",
+   "giro": "v1",
+   "variante": "deepseek-v4.1-flash · con ragionamento",
+   "modello": "deepseek-v4.1-flash",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 64.4,
+   "bloccanti": 0.1818,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 8,
+     "step": "affective",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 14,
+     "step": "sl-selfcontrol",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 20,
+     "step": "sl-emotions",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "sl-synthesis",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 21.4,
+   "ttft_mediana": null,
+   "finito": ""
+  },
+  {
+   "cartella": "deepseek-v4.1-flash",
+   "giro": "v1",
+   "variante": "deepseek-v4.1-flash · con ragionamento",
+   "modello": "deepseek-v4.1-flash",
+   "ragionamento": "on",
+   "lettura": "no",
+   "prova": null,
+   "file": "qsa-api-brevissimo.json",
+   "strumento": "QSA",
+   "studente": "brevissimo",
+   "canale": "api",
+   "profilo": "default",
+   "turni_bot": 22,
+   "assoluto": 77.5,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 17.5,
+   "ttft_mediana": null,
+   "finito": ""
+  }
+ ]
+}

@@ -53,3 +53,4 @@ session_memory_dev/
 # Server di scuola (#212): segreti generati e backup del database
 deploy/school-server/.env.school
 deploy/school-server/backups/
+.convsim/
