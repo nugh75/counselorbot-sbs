@@ -1,6 +1,29 @@
 {
- "generated": "2026-12-09T05:32",
+ "generated": "2026-12-09T05:38",
  "chats": [
+  {
+   "cartella": "gemma4_12b-off-x-v3",
+   "giro": "v3",
+   "variante": "gemma4_12b · senza ragionamento · prova «v3»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3",
+   "file": "savickas-local-ritorno.json",
+   "strumento": "SAVICKAS",
+   "studente": "ritorno",
+   "canale": "local",
+   "profilo": "invertiti_bassi",
+   "turni_bot": 5,
+   "assoluto": 83.7,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 10.1,
+   "ttft_mediana": 10.01,
+   "finito": "2026-12-09T05:36:15+01:00"
+  },
   {
    "cartella": "gemma4_e4b-off-x-v3",
    "giro": "v3",
