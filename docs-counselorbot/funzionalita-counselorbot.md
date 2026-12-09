@@ -3278,6 +3278,33 @@ documentali, registri, costi e strumenti di audit. Il ruolo docente non concede
 questi permessi. Le credenziali di sistema dei provider sono gestite centralmente in ai4educ
 Console; CounselorBot mostra stato e controlli senza consentire di modificarle.
 
+### Ricerca: Valutazioni (#1140, dicembre 2026)
+
+Il menu ha una sezione **Ricerca**, visibile solo dove l’istanza la accende
+(`RESEARCH_PAGES=true`, oggi l’istanza di test; spenta di default e in produzione) e solo a
+docenti, ricercatori e amministratori. Studenti e ospiti non la vedono e le sue pagine
+rispondono come inesistenti. Sul desktop compare accanto al selettore «Area»; sotto i
+1024 px è un gruppo «Ricerca» del pannello «Menu».
+
+La prima voce è **Valutazioni** (`/ricerca/valutazioni`): docenti e ricercatori danno il
+loro giudizio su casi presi dalle chat simulate, per tarare i modelli di decisione (prima
+prova: quali domande suggerite togliere dalla barra laterale e quale mettere in alto).
+L’elenco mostra le prove con l’avanzamento personale («3 segnati su 10») e il pulsante
+Apri o Riprendi, che riparte dal primo caso non segnato.
+
+Si lavora un caso alla volta. A sinistra i dati del caso (strumento, turno e simili) e i
+blocchi di testo, per esempio il messaggio dello studente e la risposta del bot; a destra le
+voci da giudicare, ognuna con i due pulsanti della prova (es. «Togli» e «Metti in alto»: una
+voce non può averli entrambi), una nota facoltativa e **Segnato · avanti**, che segna il caso
+e passa al primo caso ancora da fare. Ogni scelta si salva da sola; i pallini in alto
+mostrano i casi segnati, iniziati o da fare e portano a un caso, le frecce ← → (anche da
+tastiera) scorrono i casi. Pagina in italiano e in inglese; le altre lingue leggono
+l’inglese.
+
+Ognuno vede solo le proprie risposte. Le prove sono file `valutazione.json` del diario
+degli esperimenti, non dati della piattaforma; le risposte finiscono su GitHub solo in forma
+anonima, con un identificativo del valutatore che non contiene nomi né email.
+
 ## Esportazioni e limiti
 
 Sono disponibili report di sessione e Libretti in PDF, risultati salvati e sintesi

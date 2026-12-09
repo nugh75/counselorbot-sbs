@@ -1,0 +1,202 @@
+"""Research evaluation page (#1140): access gate, own answers only, anonymous export.
+
+Synthetic PostgreSQL only; tasks are written to a temporary RESEARCH_DOCS_DIR.
+"""
+import json
+
+import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from backend import auth, database, models
+from backend import research_evaluations as evaluations
+from backend.routes import research as research_routes
+from backend.tests.artifact_database import artifact_session
+
+TEACHER = dict(username="teacher", name="Teacher", email="t@example.org", authenticated=True, is_admin=False,
+               groups=["docenti"])
+RESEARCHER = dict(username="researcher", name="R", authenticated=True, is_admin=False, is_researcher=True,
+                  groups=["ricercatori"])
+ADMIN = dict(username="admin", name="A", authenticated=True, is_admin=True, groups=["admins"])
+STUDENT = dict(username="student", name="S", authenticated=True, is_admin=False, groups=["studenti"])
+GUEST = dict(username="", name="", authenticated=False, is_admin=False, groups=[])
+
+TASK = {
+    "id": "domande-laterali",
+    "title": "Domande suggerite",
+    "description": "Quali togliere, quale in alto",
+    "cases": [
+        {
+            "id": "c1",
+            "meta": {"strumento": "QSA", "turno": 3},
+            "blocks": [{"label": "Studente", "text": "Ciao", "markdown": False},
+                       {"label": "Bot", "text": "**Ciao**", "markdown": True}],
+            "items": ["Domanda A", "Domanda B", "Domanda C"],
+        },
+        {"id": "c2", "meta": {}, "blocks": [], "items": ["Domanda D"]},
+    ],
+    "actions": {"multi": {"key": "drop", "label": "Togli"}, "single": {"key": "best", "label": "Metti in alto"}},
+    "note": True,
+}
+
+
+def write_task(root, folder, data):
+    path = root / "esperimenti" / folder
+    path.mkdir(parents=True, exist_ok=True)
+    (path / "valutazione.json").write_text(json.dumps(data), encoding="utf-8")
+
+
+@pytest.fixture
+def api(tmp_path, monkeypatch):
+    monkeypatch.setenv("RESEARCH_PAGES", "true")
+    monkeypatch.setenv("RESEARCH_DOCS_DIR", str(tmp_path))
+    write_task(tmp_path, "2026-12-domande", TASK)
+    with artifact_session() as db:
+        identity = dict(TEACHER)
+        app = FastAPI()
+        app.include_router(research_routes.router)
+        app.dependency_overrides[database.get_db] = lambda: db
+        app.dependency_overrides[auth.get_identity] = lambda: dict(identity)
+        with TestClient(app) as client:
+            yield client, db, identity, tmp_path, monkeypatch
+
+
+def as_user(identity, user):
+    identity.clear()
+    identity.update(user)
+
+
+ROUTES = [
+    ("get", "/research", None),
+    ("get", "/research/evaluations", None),
+    ("get", "/research/evaluations/domande-laterali", None),
+    ("put", "/research/evaluations/domande-laterali/c1", {"drop": []}),
+]
+
+
+def call(client, method, url, body):
+    return client.put(url, json=body) if method == "put" else client.get(url)
+
+
+@pytest.mark.parametrize("method,url,body", ROUTES)
+def test_flag_off_hides_every_route(api, method, url, body):
+    client, _db, _identity, _root, monkeypatch = api
+    monkeypatch.delenv("RESEARCH_PAGES")
+    assert call(client, method, url, body).status_code == 404
+    monkeypatch.setenv("RESEARCH_PAGES", "false")
+    assert call(client, method, url, body).status_code == 404
+
+
+@pytest.mark.parametrize("user", [STUDENT, GUEST])
+@pytest.mark.parametrize("method,url,body", ROUTES)
+def test_students_and_guests_get_404(api, user, method, url, body):
+    client, _db, identity, _root, _mp = api
+    as_user(identity, user)
+    assert call(client, method, url, body).status_code == 404
+
+
+@pytest.mark.parametrize("user", [TEACHER, RESEARCHER, ADMIN])
+def test_teachers_researchers_and_admins_see_the_sections(api, user):
+    client, _db, identity, _root, _mp = api
+    as_user(identity, user)
+    response = client.get("/research")
+    assert response.status_code == 200
+    assert response.json() == {"sections": ["evaluations"]}
+
+
+def test_list_shows_tasks_with_my_progress(api):
+    client, _db, _identity, root, _mp = api
+    write_task(root, "broken", {"id": "rotto", "cases": []})
+    assert client.get("/research/evaluations").json() == [{
+        "id": "domande-laterali", "title": "Domande suggerite", "description": "Quali togliere, quale in alto",
+        "total": 2, "started": 0, "done": 0,
+    }]
+    client.put("/research/evaluations/domande-laterali/c1", json={"drop": ["Domanda A"], "done": True})
+    client.put("/research/evaluations/domande-laterali/c2", json={"drop": []})
+    summary = client.get("/research/evaluations").json()[0]
+    assert (summary["started"], summary["done"]) == (2, 1)
+
+
+def test_save_and_read_only_my_answers(api):
+    client, db, identity, _root, _mp = api
+    saved = client.put("/research/evaluations/domande-laterali/c1",
+                       json={"drop": ["Domanda C", "Domanda A"], "best": "Domanda B", "note": "  ok  ", "done": True})
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["payload"] == {"drop": ["Domanda A", "Domanda C"], "best": "Domanda B", "note": "ok",
+                                       "done": True}
+    # Autosave updates the same row.
+    client.put("/research/evaluations/domande-laterali/c1", json={"drop": ["Domanda A"], "best": None})
+    assert db.query(models.EvaluationAnswer).count() == 1
+
+    as_user(identity, RESEARCHER)
+    detail = client.get("/research/evaluations/domande-laterali").json()
+    assert detail["answers"] == {}
+    assert [case["id"] for case in detail["cases"]] == ["c1", "c2"]
+    assert detail["cases"][0]["blocks"][1] == {"label": "Bot", "text": "**Ciao**", "markdown": True}
+    client.put("/research/evaluations/domande-laterali/c1", json={"best": "Domanda C"})
+
+    as_user(identity, TEACHER)
+    answers = client.get("/research/evaluations/domande-laterali").json()["answers"]
+    assert answers == {"c1": {"drop": ["Domanda A"], "best": None, "note": None, "done": False}}
+    assert db.query(models.EvaluationAnswer).count() == 2
+
+
+@pytest.mark.parametrize("body", [
+    {"drop": ["Non esiste"]},
+    {"best": "Non esiste"},
+    {"drop": ["Domanda A"], "best": "Domanda A"},
+    {"other": 1},
+    {"note": 3},
+    {"note": "x" * 4001},
+    {"done": "yes"},
+    ["Domanda A"],
+])
+def test_invalid_answers_are_rejected(api, body):
+    client, db, _identity, _root, _mp = api
+    assert client.put("/research/evaluations/domande-laterali/c1", json=body).status_code == 422
+    assert db.query(models.EvaluationAnswer).count() == 0
+
+
+def test_unknown_task_or_case_is_404(api):
+    client, _db, _identity, _root, _mp = api
+    assert client.get("/research/evaluations/nope").status_code == 404
+    assert client.put("/research/evaluations/nope/c1", json={}).status_code == 404
+    assert client.put("/research/evaluations/domande-laterali/c9", json={}).status_code == 404
+
+
+def test_note_refused_when_the_task_has_none(api):
+    client, _db, _identity, root, _mp = api
+    write_task(root, "2026-12-domande", {**TASK, "note": False})
+    assert client.put("/research/evaluations/domande-laterali/c1", json={"note": "x"}).status_code == 422
+    assert client.put("/research/evaluations/domande-laterali/c1", json={"note": ""}).status_code == 200
+
+
+def test_parse_task_rejects_malformed_files():
+    with pytest.raises(evaluations.InvalidTask):
+        evaluations.parse_task({**TASK, "id": "../escape"})
+    with pytest.raises(evaluations.InvalidTask):
+        evaluations.parse_task({**TASK, "actions": {}})
+    with pytest.raises(evaluations.InvalidTask):
+        evaluations.parse_task({**TASK, "cases": [TASK["cases"][0], TASK["cases"][0]]})
+    assert evaluations.parse_task(TASK)["note"] is True
+
+
+def test_export_is_anonymous_and_stable(api):
+    client, db, identity, _root, _mp = api
+    client.put("/research/evaluations/domande-laterali/c1", json={"drop": ["Domanda A"], "done": True})
+    as_user(identity, RESEARCHER)
+    client.put("/research/evaluations/domande-laterali/c1", json={"best": "Domanda B"})
+    db.add(models.EvaluationAnswer(task_id="altra", case_id="c1", username="teacher", payload={}))
+    db.commit()
+
+    exported = evaluations.export_answers(db, "domande-laterali", "segreto")
+    text = json.dumps(exported)
+    for secret in ("teacher", "researcher", "t@example.org", "Teacher"):
+        assert secret not in text
+    assert exported["task_id"] == "domande-laterali" and exported["evaluators"] == 2
+    assert {a["evaluator"] for a in exported["answers"]} == {
+        evaluations.evaluator_id("teacher", "segreto"), evaluations.evaluator_id("researcher", "segreto")}
+    assert evaluations.evaluator_id("teacher", "segreto") != evaluations.evaluator_id("teacher", "altro")
+    assert all(set(a) == {"case_id", "evaluator", "payload", "created_at", "updated_at"} for a in exported["answers"])
+    with pytest.raises(ValueError):
+        evaluations.export_answers(db, "domande-laterali", "")

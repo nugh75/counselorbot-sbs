@@ -143,6 +143,7 @@ from .routes import prompt_usage as prompt_usage_routes
 from .routes import prompt_experiments as prompt_experiments_routes
 from .routes import rag_docs as rag_docs_routes
 from .routes import readings as readings_routes
+from .routes import research as research_routes
 from .routes import research_contacts as research_contacts_routes
 from .routes import site_chat as site_chat_routes
 from .routes import skills as skills_routes
@@ -274,6 +275,7 @@ import_module("backend.migrations.20261116_class_data_integrity").migrate(databa
 import_module("backend.migrations.20261129_drop_orientation_recommendations").migrate(database.engine)
 import_module("backend.migrations.20261129_group_share_role").migrate(database.engine)
 import_module("backend.migrations.20261129_group_invitation_kind_role").migrate(database.engine)
+import_module("backend.migrations.20261206_evaluation_answers").migrate(database.engine)
 
 
 @asynccontextmanager
@@ -2285,4 +2287,5 @@ app.include_router(path_templates_routes.router)
 app.include_router(class_meetings_routes.router)
 app.include_router(class_council_routes.router)
 app.include_router(thread_guard_routes.router)
+app.include_router(research_routes.router)
 

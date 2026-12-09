@@ -1,0 +1,335 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { Callout } from '@/components/ui/Callout';
+import { ChatMarkdown } from '@/components/ui/ChatMarkdown';
+import { Textarea } from '@/components/ui/Field';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { SkeletonEntryList } from '@/components/ui/Skeleton';
+import { apiFetch } from '@/lib/auth';
+import { useI18n } from '@/lib/i18n-context';
+import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
+import {
+    caseState,
+    firstOpenCase,
+    multiChoice,
+    nextCaseIndex,
+    singleChoice,
+    toggleMulti,
+    toggleSingle,
+    type EvaluationAnswer,
+    type EvaluationTask,
+    type EvaluationTaskSummary,
+} from '@/lib/research-evaluations';
+import { cn } from '@/lib/utils';
+
+type Load = 'loading' | 'ready' | 'unavailable' | 'error';
+type Save = 'idle' | 'saving' | 'saved' | 'error';
+
+// Valutazioni (#1140): docenti, ricercatori e admin giudicano casi presi dalle
+// chat simulate. Un caso alla volta, salvataggio automatico di ogni scelta;
+// il backend risponde 404 quando le pagine di ricerca sono spente.
+export default function ResearchEvaluationsPage() {
+    const { lang } = useI18n();
+    const text = useCallback((key: ResearchTextKey, values?: Record<string, string | number>) => researchText(lang, key, values), [lang]);
+    const [load, setLoad] = useState<Load>('loading');
+    const [tasks, setTasks] = useState<EvaluationTaskSummary[]>([]);
+    const [task, setTask] = useState<EvaluationTask | null>(null);
+    const [index, setIndex] = useState(0);
+
+    const loadTasks = useCallback(async () => {
+        setLoad('loading');
+        try {
+            const res = await apiFetch('/api/research/evaluations');
+            if (res.status === 404) return setLoad('unavailable');
+            if (!res.ok) return setLoad('error');
+            setTasks(await res.json());
+            setLoad('ready');
+        } catch {
+            setLoad('error');
+        }
+    }, []);
+
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- first load of the page data
+        void loadTasks();
+    }, [loadTasks]);
+
+    const openTask = async (id: string) => {
+        setLoad('loading');
+        try {
+            const res = await apiFetch(`/api/research/evaluations/${encodeURIComponent(id)}`);
+            if (!res.ok) return setLoad(res.status === 404 ? 'unavailable' : 'error');
+            const detail = (await res.json()) as EvaluationTask;
+            setTask(detail);
+            setIndex(firstOpenCase(detail));
+            setLoad('ready');
+        } catch {
+            setLoad('error');
+        }
+    };
+
+    const closeTask = () => {
+        setTask(null);
+        void loadTasks();
+    };
+
+    return (
+        <div className="min-h-screen bg-surface-sunken">
+            <section className="page-wide space-y-6 px-4 py-8">
+                <PageHeader
+                    title={task ? task.title : text('evaluations.title')}
+                    subtitle={task ? task.description || undefined : text('evaluations.subtitle')}
+                    onBack={task ? closeTask : undefined}
+                    backLabel={text('evaluations.back')}
+                />
+                {load === 'loading' && <SkeletonEntryList rows={3} />}
+                {load === 'unavailable' && <Callout>{text('evaluations.unavailable')}</Callout>}
+                {load === 'error' && (
+                    <Callout variant="danger">
+                        <p>{text('evaluations.loadError')}</p>
+                        <Button variant="secondary" size="sm" className="mt-2" onClick={() => (task ? openTask(task.id) : loadTasks())}>
+                            {text('evaluations.retry')}
+                        </Button>
+                    </Callout>
+                )}
+                {load === 'ready' && !task && <TaskList tasks={tasks} text={text} onOpen={openTask} />}
+                {load === 'ready' && task && (
+                    <TaskRunner key={task.id} task={task} setTask={setTask} index={index} setIndex={setIndex} text={text} lang={lang} />
+                )}
+            </section>
+        </div>
+    );
+}
+
+type Text = (key: ResearchTextKey, values?: Record<string, string | number>) => string;
+
+function TaskList({ tasks, text, onOpen }: { tasks: EvaluationTaskSummary[]; text: Text; onOpen: (id: string) => void }) {
+    if (tasks.length === 0) return <Callout>{text('evaluations.empty')}</Callout>;
+    return (
+        <ul className="grid gap-4 md:grid-cols-2">
+            {tasks.map((item) => (
+                <li key={item.id} className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4 shadow-card">
+                    <h2 className="text-lg font-semibold text-ink">{item.title}</h2>
+                    {item.description && <p className="text-sm text-ink-muted">{item.description}</p>}
+                    <div className="mt-auto flex items-center gap-4 pt-2">
+                        <span className="text-sm text-ink-muted">{text('evaluations.progress', { done: item.done, total: item.total })}</span>
+                        <Button className="ml-auto" variant={item.started ? 'accent' : 'primary'} onClick={() => onOpen(item.id)}>
+                            {item.started ? text('evaluations.resume') : text('evaluations.open')}
+                        </Button>
+                    </div>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
+    task: EvaluationTask;
+    setTask: (task: EvaluationTask) => void;
+    index: number;
+    setIndex: (index: number) => void;
+    text: Text;
+    lang: string;
+}) {
+    const [save, setSave] = useState<Save>('idle');
+    // Salvataggi in fila: l'ultima scelta arriva sempre per ultima.
+    const queue = useRef<Promise<unknown>>(Promise.resolve());
+    const noteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const latest = useRef(task);
+    useEffect(() => { latest.current = task; }, [task]);
+
+    const current = task.cases[index];
+    const answer = task.answers[current.id];
+    const { multi, single } = task.actions;
+    const done = task.cases.filter((item) => caseState(task.answers[item.id]) === 'done').length;
+
+    const persist = useCallback((caseId: string, payload: EvaluationAnswer) => {
+        setSave('saving');
+        queue.current = queue.current.then(async () => {
+            try {
+                const res = await apiFetch(`/api/research/evaluations/${encodeURIComponent(task.id)}/${encodeURIComponent(caseId)}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                setSave(res.ok ? 'saved' : 'error');
+            } catch {
+                setSave('error');
+            }
+        });
+    }, [task.id]);
+
+    const update = useCallback((payload: EvaluationAnswer, { debounce = false } = {}) => {
+        const caseId = current.id;
+        setTask({ ...latest.current, answers: { ...latest.current.answers, [caseId]: payload } });
+        if (noteTimer.current) clearTimeout(noteTimer.current);
+        if (debounce) {
+            setSave('saving');
+            noteTimer.current = setTimeout(() => persist(caseId, payload), 600);
+        } else {
+            persist(caseId, payload);
+        }
+    }, [current.id, persist, setTask]);
+
+    const flushNote = () => {
+        if (!noteTimer.current) return;
+        clearTimeout(noteTimer.current);
+        noteTimer.current = null;
+        persist(current.id, latest.current.answers[current.id] ?? {});
+    };
+
+    const go = useCallback((target: number) => {
+        if (target < 0 || target >= task.cases.length) return;
+        if (noteTimer.current) {
+            clearTimeout(noteTimer.current);
+            noteTimer.current = null;
+            persist(current.id, latest.current.answers[current.id] ?? {});
+        }
+        setIndex(target);
+    }, [current.id, persist, setIndex, task.cases.length]);
+
+    const markAndNext = () => {
+        const marked = { ...answer, done: true };
+        update(marked);
+        const next = { ...task, answers: { ...task.answers, [current.id]: marked } };
+        setIndex(nextCaseIndex(next, index));
+    };
+
+    // Frecce della tastiera fuori dai campi di testo.
+    useEffect(() => {
+        const onKey = (event: KeyboardEvent) => {
+            const target = event.target as HTMLElement | null;
+            if (target?.closest('textarea, input, select, [contenteditable="true"]')) return;
+            if (event.key === 'ArrowLeft') go(index - 1);
+            if (event.key === 'ArrowRight') go(index + 1);
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [go, index]);
+
+    const dropped = multiChoice(answer, multi);
+    const best = singleChoice(answer, single);
+    const note = typeof answer?.note === 'string' ? answer.note : '';
+    const allDone = done === task.cases.length;
+
+    return (
+        <div className="space-y-4">
+            <nav aria-label={text('evaluations.cases')} className="flex flex-wrap items-center gap-2">
+                <Button variant="secondary" size="sm" onClick={() => go(index - 1)} disabled={index === 0} aria-label={text('evaluations.previous')}>
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </Button>
+                <ol className="flex flex-wrap items-center gap-1">
+                    {task.cases.map((item, n) => {
+                        const state = caseState(task.answers[item.id]);
+                        return (
+                            <li key={item.id}>
+                                <button
+                                    type="button"
+                                    onClick={() => go(n)}
+                                    aria-current={n === index ? 'step' : undefined}
+                                    aria-label={text('evaluations.caseDot', { n: n + 1, state: text(`evaluations.state.${state}`) })}
+                                    title={item.id}
+                                    className="flex h-control w-7 items-center justify-center"
+                                >
+                                    <span className={cn(
+                                        'block h-3 w-3 rounded-full border-2',
+                                        state === 'done' ? 'border-indigo-600 bg-indigo-600' : state === 'draft' ? 'border-indigo-600 bg-indigo-100' : 'border-line-strong bg-surface',
+                                        n === index && 'ring-2 ring-ochre-500 ring-offset-2',
+                                    )} />
+                                </button>
+                            </li>
+                        );
+                    })}
+                </ol>
+                <Button variant="secondary" size="sm" onClick={() => go(index + 1)} disabled={index === task.cases.length - 1} aria-label={text('evaluations.next')}>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+                <span className="ml-auto text-sm text-ink-muted">
+                    {text('evaluations.case', { n: index + 1, total: task.cases.length })} · {text('evaluations.progress', { done, total: task.cases.length })}
+                </span>
+            </nav>
+
+            {allDone && <Callout variant="success">{text('evaluations.allDone')}</Callout>}
+
+            <div className="grid gap-4 lg:grid-cols-12">
+                <article aria-label={text('evaluations.context')} className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card lg:col-span-7">
+                    {Object.keys(current.meta).length > 0 && (
+                        <dl className="flex flex-wrap gap-2 text-xs">
+                            {Object.entries(current.meta).map(([key, value]) => (
+                                <div key={key} className="rounded-control border border-line bg-surface-raised px-2 py-1">
+                                    <dt className="inline font-semibold text-ink-muted">{key}: </dt>
+                                    <dd className="inline text-ink-body">{String(value ?? '')}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    )}
+                    {current.blocks.map((block, n) => (
+                        <section key={n} className="space-y-1">
+                            {block.label && <h3 className="text-sm font-semibold text-ink">{block.label}</h3>}
+                            {block.markdown
+                                ? <ChatMarkdown content={block.text} locale={lang} errorMessage={text('evaluations.loadError')} />
+                                : <p className="whitespace-pre-wrap text-sm text-ink-body">{block.text}</p>}
+                        </section>
+                    ))}
+                </article>
+
+                <section aria-label={text('evaluations.items')} className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card lg:col-span-5">
+                    <ul className="space-y-2">
+                        {current.items.map((item) => {
+                            const isDropped = dropped.includes(item);
+                            const isBest = best === item;
+                            return (
+                                <li key={item} className={cn(
+                                    'space-y-2 rounded-control border p-2',
+                                    isBest ? 'border-ochre-500 bg-ochre-50' : 'border-line',
+                                )}>
+                                    <p className={cn('text-sm', isDropped ? 'text-ink-muted line-through' : 'text-ink-body')}>{item}</p>
+                                    <div className="flex flex-wrap gap-2">
+                                        {multi && (
+                                            <Button size="sm" variant={isDropped ? 'primary' : 'secondary'} aria-pressed={isDropped}
+                                                onClick={() => update(toggleMulti(task, answer, item))}>
+                                                {multi.label}
+                                            </Button>
+                                        )}
+                                        {single && (
+                                            <Button size="sm" variant={isBest ? 'accent' : 'secondary'} aria-pressed={isBest}
+                                                onClick={() => update(toggleSingle(task, answer, item))}>
+                                                {single.label}
+                                            </Button>
+                                        )}
+                                    </div>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                    {task.note && (
+                        <label className="block space-y-1">
+                            <span className="text-sm font-semibold text-ink">{text('evaluations.note')}</span>
+                            <Textarea
+                                value={note}
+                                maxLength={4000}
+                                rows={3}
+                                onChange={(event) => update({ ...answer, note: event.target.value }, { debounce: true })}
+                                onBlur={flushNote}
+                            />
+                        </label>
+                    )}
+                    <div className="flex flex-wrap items-center gap-2">
+                        <Button variant="accent" onClick={markAndNext}>
+                            <Check className="h-4 w-4" aria-hidden="true" />
+                            {text('evaluations.markNext')}
+                        </Button>
+                        <span role="status" className={cn('text-sm', save === 'error' ? 'text-red-700' : 'text-ink-muted')}>
+                            {save === 'saving' && text('evaluations.saving')}
+                            {save === 'saved' && text('evaluations.saved')}
+                            {save === 'error' && text('evaluations.saveError')}
+                        </span>
+                    </div>
+                </section>
+            </div>
+        </div>
+    );
+}

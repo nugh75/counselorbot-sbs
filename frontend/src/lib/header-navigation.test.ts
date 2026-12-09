@@ -20,6 +20,7 @@ const FIXTURE_ENTRY: Record<HeaderLink['key'], keyof typeof ENTRY_HREFS & keyof 
     profile: 'student',
     'teacher-panel': 'teacher',
     admin: 'admin',
+    'research-evaluations': 'evaluations',
 };
 const LINK_LABELS = Object.fromEntries(Object.entries(FIXTURE_ENTRY).map(([key, entry]) => [key, LABELS[entry]])) as Record<HeaderLink['key'], string>;
 const LINK_NAMES = new Set(Object.values(LINK_LABELS));
@@ -60,7 +61,7 @@ test('one description drives the bar, the Area selector and the menu at every wi
 });
 
 test('links keep their order, destinations and groups', () => {
-    assert.deepEqual(HEADER_LINKS.map((link: HeaderLink) => link.key), ['orientation', 'assistant', 'guide', 'presentation', 'profile', 'teacher-panel', 'admin']);
+    assert.deepEqual(HEADER_LINKS.map((link: HeaderLink) => link.key), ['orientation', 'assistant', 'guide', 'presentation', 'profile', 'teacher-panel', 'admin', 'research-evaluations']);
     for (const link of HEADER_LINKS as readonly HeaderLink[]) assert.equal(link.href, ENTRY_HREFS[FIXTURE_ENTRY[link.key]], link.key);
     // The «Area» selector of P4 reads this group: Studente, Docente, Amministrazione.
     assert.deepEqual(HEADER_LINKS.filter((link: HeaderLink) => link.group === 'area').map((link: HeaderLink) => link.key), ['presentation', 'profile', 'teacher-panel', 'admin']);

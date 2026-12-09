@@ -1384,6 +1384,30 @@ class ClassCouncilShare(Base):
     created_at = Column(UTCDateTime, server_default=func.now())
 
 
+class EvaluationAnswer(Base):
+    """One evaluator's judgement on one case of a research evaluation task (#1140).
+
+    Tasks and cases live in `RESEARCH_DOCS_DIR/esperimenti/*/valutazione.json`,
+    not in the database: `task_id` and `case_id` are the ids written there.
+    `payload` holds the action keys of the task (e.g. `drop`, `best`), the
+    optional `note` and `done`. Each evaluator reads only their own rows; the
+    export replaces usernames with an HMAC.
+    """
+
+    __tablename__ = "evaluation_answers"
+    __table_args__ = (
+        UniqueConstraint("task_id", "case_id", "username", name="uq_evaluation_answer_task_case_user"),
+    )
+
+    id = Column(Integer, primary_key=True, index=True)
+    task_id = Column(String(100), index=True, nullable=False)
+    case_id = Column(String(100), nullable=False)
+    username = Column(String(255), index=True, nullable=False)
+    payload = Column(JSON, nullable=False)
+    created_at = Column(UTCDateTime, server_default=func.now(), nullable=False)
+    updated_at = Column(UTCDateTime, server_default=func.now(), onupdate=func.now(), nullable=False)
+
+
 class TelegramAccountLink(Base):
     """Mapping verificato telegram_user_id -> username CounselorBot."""
 
