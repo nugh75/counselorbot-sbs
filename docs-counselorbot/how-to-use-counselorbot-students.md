@@ -65,7 +65,7 @@ conversation: the agreement, what lights you up, how you look at the future,
 whether you recognise yourself, the world you would like, three possible futures
 and one first step. There are no scores, labels or diagnoses, and every choice is
 reversible. At step 3 you can select the strength cards that feel like you; at
-step 5 you can choose one of three possible futures or edit its title, story and
+step 5 you get three complete possible futures and can choose one or edit its title, story and
 steps before sending it. At step 6 the chat proposes saving your first step as a
 personal goal, but it is saved only when you press «Salva come obiettivo».
 
@@ -80,6 +80,10 @@ step or moves forward. The three-dot menu beside the composer contains tools,
 response length and Freeze session. Replies can be read aloud and their message
 controls can request a diagram. Sessions with conversation progress save after
 replies; resume them from the home page or navigation. Freeze saves and closes.
+
+If you write that you want to stop here, the counselor acknowledges it briefly
+and the step stays open. If you ask only for a summary, you get just the summary.
+If you ask for the next step, you go there directly.
 
 The tools include activities, cards for thoughts, comparison of alternatives,
 Notebook and Timeline. Transfers between notes and tools require choosing the

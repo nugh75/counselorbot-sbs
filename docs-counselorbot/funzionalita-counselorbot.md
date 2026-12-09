@@ -390,7 +390,10 @@ linguaggio; i risultati dei questionari restano contesto implicito e non vengono
 riassunti. Al passo 3 il modello propone card private di punti di forza
 (reali, affini, opposti o distrattori) e al passo 5 tre scenari narrativi.
 Ogni visione appare in una scheda con un racconto breve e due passi possibili.
-La persona può scegliere e modificare le schede. Al passo 6 la chat
+Le schede arrivano complete: il testo visibile resta essenziale e i blocchi
+etichettati degli scenari (con fence o tag, `futuro_scenari`/`futuro_scenarios`)
+vengono letti e nascosti, senza residui nella chat. La persona può scegliere e
+modificare le schede. Al passo 6 la chat
 **propone** di salvare il primo passo come obiettivo personale, ma la scrittura
 avviene solo su azione esplicita con l'API degli obiettivi esistente. La lettura
 «Come pensa il futuro» è descrittiva, con citazioni verificate, visibile allo
@@ -1263,7 +1266,12 @@ Con una richiesta esplicita come «mi fermo qui», la chat conferma la pausa
 e lascia aperto il passo. Con «fammi solo un riassunto», il counselor
 riassume e il passo resta aperto. Anche una risposta interrotta lascia
 disponibile il passo corrente. La persona può riprendere dallo stesso
-punto o scegliere di passare al successivo.
+punto o scegliere di passare al successivo. Se chiede esplicitamente il passo
+successivo, la richiesta è rispettata senza altre domande. La frase di
+orientamento arriva all'apertura di un passo o quando cambia direzione, non in
+ogni risposta. Se la preparazione o la generazione falliscono con un 502, la
+risposta porta l'header diagnostico `X-Counselorbot-Chat-Stage` con la fase
+(`preparation`, `synthesis_context` o `generation`).
 
 La soglia configurata degli scambi ora richiama periodicamente questa scelta
 nel prompt, lasciando spazio all’approfondimento tra un richiamo e il successivo:
