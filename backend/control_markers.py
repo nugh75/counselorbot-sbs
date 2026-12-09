@@ -31,6 +31,31 @@ _MARKER_RE = re.compile(
 # Durante lo streaming un segnale arriva a pezzi: la coda `[[AVAN` non si mostra.
 _PARTIAL_TAIL_RE = re.compile(r"\[(?:\[[A-Za-z_\\\s]*\]?)?$")
 
+# Guard explicit requests. A description such as "mi fermo quando non
+# capisco" belongs to the conversation and is not a request about navigation.
+_HOLD_REQUEST = {
+    "it": (
+        r"(?:(?:forse )?è meglio (?:se )?)?(?:mi fermo qui|fermati qui|fermiamoci qui|basta così)"
+        r"|(?:ho bisogno solo di|preferisco|vorrei) fermarmi(?: qui)?"
+        r"|(?:fammi|mi fai|vorrei|preferisco) solo (?:un |il )?riassunto"
+        r"|solo (?:un |il )?riassunto"
+    ),
+    "en": r"(?:let['’]s|i(?: want to|'d rather)) stop here|stop here|(?:give me )?(?:just|only) (?:a |the )?summary",
+    "es": r"paremos aquí|prefiero parar aquí|(?:hazme )?solo un resumen",
+    "fr": r"arrêtons-nous ici|je préfère m['’]arrêter ici|(?:fais-moi )?(?:juste|seulement) un résumé",
+    "de": r"lass uns hier aufhören|ich möchte hier aufhören|(?:gib mir )?nur eine zusammenfassung",
+    "sv": r"vi stannar här|jag vill sluta här|(?:ge mig )?bara en sammanfattning",
+}
+
+
+def holds_guided_step(message: str, language: str) -> bool:
+    text = " ".join(message.lower().split())
+    return bool(re.search(
+        rf"(?:^|[.!?;]\s+)(?:per favore,? |please,? )?(?:{_HOLD_REQUEST.get(language, _HOLD_REQUEST['it'])})"
+        r"(?=$|[.!?,;]| (?:e|perché|grazie)\b)",
+        text,
+    ))
+
 
 def _tidy(text: str) -> str:
     text = re.sub(r"[ \t]+\n", "\n", text)

@@ -720,6 +720,13 @@ def _apply_revisit(db: Session, request: ChatRequest, identity: dict, session_id
     return item["slug"]
 
 
+def _hold_guided_step(request: ChatRequest) -> bool:
+    if not request.phase or request.internal_message or request.use_phase_prompt:
+        return False
+    message = request.memory_message if request.memory_message is not None else request.message
+    return control_markers.holds_guided_step(message, request.language or "it")
+
+
 @router.post("/chat")
 async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Session = Depends(get_db), identity: dict = Depends(auth.get_identity_view_as)):
     session_id = request.session_id or str(uuid.uuid4())
@@ -853,6 +860,9 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
     )
     response_content = _strip_generic_acknowledgement(response_content)
     response_content, truncated = _limit_visible_words(response_content, effective_response_length)
+    hold_step = _hold_guided_step(request)
+    if hold_step or truncated:
+        control_signals = []
     if truncated:
         recommended = recommendation_blocks.retain_visible(
             recommended, response_content, readings=reading_candidates, strategies=strategy_candidates,
@@ -860,13 +870,13 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
 
     if not response_content.strip() and not control_signals:
         is_entry = not bool((request.message or "").strip())
-        response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry)
+        response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry, hold_step=hold_step)
 
     if _should_sanitize_ztpi_text(request.mode, request.phase):
         step_label = _sanitize_ztpi_step_label(step_label, request.language)
 
     exploration_event, control_signals = exploration_transition(
-        request, control_signals if not truncated else [], title=localized(step, "label", request.language) if step else "", has_content=bool(response_content.strip()),
+        request, control_signals, title=localized(step, "label", request.language) if step else "", has_content=bool(response_content.strip()),
     )
     if request.exploration:
         booklet_draft = goal_draft_value = None
@@ -1040,6 +1050,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
     conversation_id = conversation_id_for(session_id, request.conversation_id)
     request.language = _normalize_language(request.language)
     revisit_slug = _apply_revisit(db, request, identity, session_id)
+    hold_step = _hold_guided_step(request)
 
     if request.preview and not bool(identity.get("is_admin")):
         raise HTTPException(status_code=403, detail="Solo gli amministratori possono utilizzare la modalità anteprima sandbox")
@@ -1377,6 +1388,8 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                 )
             response_content = strip_thinking(response_content)
             response_content, truncated = _limit_visible_words(response_content, effective_response_length)
+            if hold_step or truncated:
+                control_signals = []
             if truncated:
                 recommended = recommendation_blocks.retain_visible(
                     recommended, response_content, readings=reading_candidates, strategies=strategy_candidates,
@@ -1422,9 +1435,12 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                         required_codes=required_factor_codes,
                     )
                     retry = strip_thinking(retry)
-                    retry, _ = _limit_visible_words(retry, effective_response_length)
+                    retry, retry_truncated = _limit_visible_words(retry, effective_response_length)
+                    if hold_step or retry_truncated:
+                        control_signals = []
                     if retry.strip() or control_signals:
                         response_content, recommended = retry, retry_recommended
+                        truncated = retry_truncated
                         idea_revision_id = retry_revision_id or idea_revision_id
                         yield f"data: {_json.dumps({'display': response_content})}\n\n"
                 except Exception:
@@ -1432,7 +1448,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
 
                 if not response_content.strip() and not control_signals:
                     is_entry = not bool((request.message or "").strip())
-                    response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry)
+                    response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry, hold_step=hold_step)
                     yield f"data: {_json.dumps({'display': response_content, 'delta': response_content})}\n\n"
 
             is_profile_turn = (
@@ -1528,7 +1544,8 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
 
             if is_empty_response_error(e) and not visible_this_stream and not request.partial_response:
                 is_entry = not bool((request.message or "").strip())
-                response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry)
+                control_signals = []
+                response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry, hold_step=hold_step)
                 yield f"data: {_json.dumps({'display': response_content, 'delta': response_content})}\n\n"
                 if request.internal_message:
                     _transcript_user = ""
@@ -1574,7 +1591,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
             if visible_all and ("token limit" in err_str or "output token limit" in err_str or "interrotta" in err_str):
                 logger.warning(f"Stream chat session {session_id} interrotto con testo visibile presente ({len(visible_all)} car.): {e}")
                 response_content = visible_all
-                yield f"data: {_json.dumps({'done': True, 'incomplete': True, 'response': response_content, 'session_id': session_id, 'conversation_id': conversation_id, 'event_booklet': booklet_draft, 'goal_draft': goal_draft_value, 'futuro_cards': futuro_draft['cards'], 'futuro_scenarios': futuro_draft['scenarios'], 'control_signals': control_signals or []})}\n\n"
+                yield f"data: {_json.dumps({'done': True, 'incomplete': True, 'response': response_content, 'session_id': session_id, 'conversation_id': conversation_id, 'event_booklet': booklet_draft, 'goal_draft': goal_draft_value, 'futuro_cards': futuro_draft['cards'], 'futuro_scenarios': futuro_draft['scenarios'], 'control_signals': []})}\n\n"
                 return
             logger.error(f"Errore stream chat session {session_id}: {e}")
             yield f"data: {_json.dumps({'error': str(e), **({'error_code': e.code} if isinstance(e, AIError) and e.code else {})})}\n\n"
