@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-09T13:57",
+ "generated": "2026-12-09T14:04",
  "chats": [
+  {
+   "cartella": "qwen3.8_27B-off-x-v3-ripresa",
+   "giro": "v3-ripresa",
+   "variante": "qwen3.8_27B · senza ragionamento · prova «v3-ripresa»",
+   "modello": "qwen3.8_27B",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3-ripresa",
+   "file": "futuro-local-in-difficolta.json",
+   "strumento": "FUTURO",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 19,
+   "assoluto": 67.9,
+   "bloccanti": 0.2632,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "testo corrotto"
+   ],
+   "turni_rotti": [
+    {
+     "i": 0,
+     "step": "futuro-patto",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 11,
+     "step": "futuro-sguardo",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 19,
+     "step": "futuro-mondo",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 29,
+     "step": "futuro-passo",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 31,
+     "step": "futuro-passo",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 8.3,
+   "ttft_mediana": 8.23,
+   "finito": "2026-12-09T14:03:16+01:00"
+  },
   {
    "cartella": "gemma4_12b-off-x-v3-ripresa",
    "giro": "v3-ripresa",

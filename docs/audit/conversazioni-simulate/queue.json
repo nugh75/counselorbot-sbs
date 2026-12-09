@@ -971,9 +971,9 @@
       "out": "modelli/qwen3.8_27B-off-x-v3-ripresa",
       "model": "qwen3.8:27B",
       "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-09T14:03:24+01:00",
       "note": ""
     },
     {
