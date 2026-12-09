@@ -12,6 +12,7 @@ inserirlo in `CONTROL_MARKERS` qui e in `frontend/src/lib/control-markers.ts`
 (un test confronta i due elenchi), poi decidere nel client che cosa fa.
 """
 import re
+from typing import Literal
 
 CONTROL_MARKERS: tuple[str, ...] = ("AVANZA_STEP", "APRI_APPROFONDIMENTO", "TORNA_AL_PERCORSO")
 
@@ -30,6 +31,40 @@ _MARKER_RE = re.compile(
 )
 # Durante lo streaming un segnale arriva a pezzi: la coda `[[AVAN` non si mostra.
 _PARTIAL_TAIL_RE = re.compile(r"\[(?:\[[A-Za-z_\\\s]*\]?)?$")
+
+# Guard explicit requests. A description such as "mi fermo quando non
+# capisco" belongs to the conversation and is not a request about navigation.
+_PAUSE_REQUEST = {
+    "it": (
+        r"(?:(?:forse )?è meglio (?:se )?)?(?:mi fermo qui|fermati qui|fermiamoci qui|basta così)"
+        r"|(?:ho bisogno solo di|preferisco|vorrei) fermarmi(?: qui)?"
+        r"|non voglio (?:continuare|andare avanti)"
+    ),
+    "en": r"(?:let['’]s|i(?: want to|'d rather)) stop here|stop here",
+    "es": r"paremos aquí|prefiero parar aquí",
+    "fr": r"arrêtons-nous ici|je préfère m['’]arrêter ici",
+    "de": r"lass uns hier aufhören|ich möchte hier aufhören",
+    "sv": r"vi stannar här|jag vill sluta här",
+}
+_SUMMARY_REQUEST = {
+    "it": r"(?:(?:fammi|mi fai|vorrei|preferisco) )?solo (?:un |il )?riassunto",
+    "en": r"(?:give me )?(?:just|only) (?:a |the )?summary",
+    "es": r"(?:hazme )?solo un resumen",
+    "fr": r"(?:fais-moi )?(?:juste|seulement) un résumé",
+    "de": r"(?:gib mir )?nur eine zusammenfassung",
+    "sv": r"(?:ge mig )?bara en sammanfattning",
+}
+
+
+def guided_hold_intent(message: str, language: str) -> Literal["pause", "summary"] | None:
+    text = " ".join(message.lower().split())
+    for kind, by_language in (("summary", _SUMMARY_REQUEST), ("pause", _PAUSE_REQUEST)):
+        if re.search(
+            rf"(?:^|[.!?;]\s+)(?:per favore,? |please,? )?(?:{by_language.get(language, by_language['it'])})"
+            r"(?=$|[.!?,;]| (?:e|perché|grazie)\b)", text,
+        ):
+            return kind
+    return None
 
 
 def _tidy(text: str) -> str:

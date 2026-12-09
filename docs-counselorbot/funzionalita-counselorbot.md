@@ -1246,9 +1246,9 @@ alcuni fattori sono invertiti. Non si fanno diagnosi. La scheda di ciascuno stru
 (`/strumenti/<codice>`) ne spiega finalità, svolgimento e dati necessari.
 
 In tutte le chat guidate, comprese le conversazioni narrative, gli Obiettivi,
-IDEA, gli strumenti personalizzati e le varianti essenziali, ogni risposta del
-counselor include una breve cornice: dove si è, lo scopo attuale e cosa segue nel
-percorso reale. Prima di aprire un approfondimento, anche richiesto dalla persona,
+IDEA, gli strumenti personalizzati e le varianti essenziali, il counselor
+orienta la persona quando apre un passo o quando il dialogo cambia direzione.
+Prima di aprire un approfondimento, anche richiesto dalla persona,
 il counselor inquadra un tema e offre la scelta di soffermarsi o proseguire.
 L'assenso a una proposta precisa è già una scelta; una domanda puntuale riceve
 un chiarimento senza una conferma aggiuntiva. L'approfondimento esplora un aspetto
@@ -1257,6 +1257,12 @@ counselor fa il punto e offre di continuare o riprendere il percorso. Una rispos
 breve non vale come consenso. Chi prosegue lascia il tema senza giustificarsi e
 senza vederselo riproporre subito. La scelta occupa l'unica domanda principale
 del turno; patti iniziali e sintesi senza domande mantengono i loro vincoli.
+
+Con una richiesta esplicita come «mi fermo qui», la chat conferma la pausa
+e lascia aperto il passo. Con «fammi solo un riassunto», il counselor
+riassume e il passo resta aperto. Anche una risposta interrotta lascia
+disponibile il passo corrente. La persona può riprendere dallo stesso
+punto o scegliere di passare al successivo.
 
 La soglia configurata degli scambi ora richiama periodicamente questa scelta
 nel prompt, lasciando spazio all’approfondimento tra un richiamo e il successivo:

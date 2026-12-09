@@ -6,6 +6,11 @@ from .ai_service import AIError, failure_kind
 from .control_markers import strip_control_markers
 from .diagram_blocks import strip_for_speech
 
+
+class JourneyContextError(AIError):
+    """Whole-session evidence could not be prepared for the final synthesis."""
+
+
 SYNTHESIS_STEPS = {
     "sl-synthesis", "qsar-synthesis", "ztpi-btp", "savickas-final",
     "qpcs-sintesi", "qpcc-sintesi", "qap-sintesi", "idea-synthesis",
@@ -81,17 +86,17 @@ def journey_context(messages, lang, *, ai=None, provider=None, model=None, max_c
                 note = reduce_chunk(chunk, index, len(chunks), 600)
             except AIError as exc:
                 if failure_kind(exc) != "output_limit":
-                    raise
+                    raise JourneyContextError(str(exc), code=exc.code) from exc
                 try:
                     note = reduce_chunk(chunk, index, len(chunks), 1200)
                 except AIError as retry_exc:
                     if failure_kind(retry_exc) != "output_limit":
-                        raise
+                        raise JourneyContextError(str(retry_exc), code=retry_exc.code) from retry_exc
                     notes.append(f"[Part {index}/{len(chunks)}; verbatim fallback]\n{chunk}")
                     raw_fallback = True
                     continue
             if not (note or "").strip():
-                raise AIError("Impossibile ricostruire una parte della conversazione per la sintesi.")
+                raise JourneyContextError("Impossibile ricostruire una parte della conversazione per la sintesi.")
             notes.append(f"[Part {index}/{len(chunks)}]\n{note.strip()}")
         combined = "\n\n".join(notes)
         if raw_fallback:
@@ -99,8 +104,8 @@ def journey_context(messages, lang, *, ai=None, provider=None, model=None, max_c
             # while the coverage marker prevents exports from claiming full reduction.
             return combined, "raw_fallback"
         if len(combined) >= sum(map(len, chunks)):
-            raise AIError("Il modello non ha rispettato il limite delle note per la sintesi.")
+            raise JourneyContextError("Il modello non ha rispettato il limite delle note per la sintesi.")
         chunks = [combined[start:start + max_chars] for start in range(0, len(combined), max_chars)]
     if len(chunks) > 1:
-        raise AIError("La conversazione richiede un modello con maggiore capacita di sintesi.")
+        raise JourneyContextError("La conversazione richiede un modello con maggiore capacita di sintesi.")
     return chunks[0], "complete"

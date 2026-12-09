@@ -872,12 +872,21 @@ def strip_thinking(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", visible).strip()
 
 
-def reflective_empty_fallback(step_label: Optional[str] = None, language: Optional[str] = "it", is_entry: bool = False) -> str:
+def reflective_empty_fallback(step_label: Optional[str] = None, language: Optional[str] = "it", is_entry: bool = False, *, hold_step: bool = False) -> str:
     """Restituisce una risposta di fallback gentile, contestualizzata e riflessiva
     quando il modello restituisce una risposta vuota o solo reasoning."""
     lang = (language or "it").strip().lower()
     if lang not in {"it", "en", "es", "fr", "de", "sv"}:
         lang = "it"
+    if hold_step:
+        return {
+            "it": "Restiamo qui.",
+            "en": "We can stay here.",
+            "es": "Nos quedamos aquí.",
+            "fr": "Nous restons ici.",
+            "de": "Wir bleiben hier.",
+            "sv": "Vi stannar här.",
+        }[lang]
 
     raw_step = (step_label or "").strip()
     # Nel testo il passo si nomina senza numero d'ordine e senza il punto finale
