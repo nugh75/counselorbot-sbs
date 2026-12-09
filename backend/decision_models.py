@@ -11,6 +11,8 @@ import time
 
 import httpx
 
+from . import local_llm
+
 logger = logging.getLogger(__name__)
 
 CONFIG_DEFINITIONS = [
@@ -158,8 +160,7 @@ def prewarm(config: dict, counselor_model: str | None = None, counselor_options:
         try:
             # Senza prompt Ollama carica il modello e basta. Stesso num_ctx e
             # keep_alive della chat, altrimenti il primo turno lo ricaricherebbe.
-            httpx.post(f"{_base(config)}/api/generate", timeout=300,
-                       json={"model": counselor_model, "keep_alive": counselor_keep_alive or "5m",
-                             "options": counselor_options or {}})
+            local_llm.load_ollama_model(_base(config), counselor_model, counselor_keep_alive or "5m",
+                                        counselor_options)
         except Exception as exc:  # noqa: BLE001
             logger.debug("Pre-caricamento counselor %s fallito: %s", counselor_model, exc)
