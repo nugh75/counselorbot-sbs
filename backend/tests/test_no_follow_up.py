@@ -139,6 +139,21 @@ def test_custom_db_step_prompt_not_rewritten():
         assert db.query(models.GuidedStep).filter_by(id="sl-motivation").one().prompt == custom
 
 
+def test_guided_ui_texts_exposes_the_switch():
+    """Il client riceve la chiave: spenta di default, accesa dalla config."""
+    import asyncio
+
+    from backend.routes.chat import get_guided_ui_texts
+
+    with artifact_session() as db:
+        assert asyncio.run(get_guided_ui_texts(questionnaire_type="QSA", lang="it", db=db))["no_follow_up"] is False
+
+    with artifact_session() as db:
+        db.add(models.Config(key="experimental_directives", value="no_follow_up"))
+        db.flush()
+        assert asyncio.run(get_guided_ui_texts(questionnaire_type="QSA", lang="it", db=db))["no_follow_up"] is True
+
+
 def test_compact_variant_has_budget():
     """Anche la forma compatta riceve il blocco, all'apertura e nei turni successivi."""
     later = turn_contract(language="it", questionnaire_type="QSA", phase="sl-motivation",

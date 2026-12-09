@@ -447,6 +447,10 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
     // Tappe a scelta (F4): interruttore, tappe libere, coperte lato server e
     // selettore aperto. Spento = interfaccia di oggi.
     const [stageChoiceOn, setStageChoiceOn] = useState(false);
+    // F2 (#1160): interruttore `no_follow_up`, spento di default. Acceso, le
+    // tappe di QSA/QSAr/ZTPI/QPCS offrono le risposte rapide anche senza essere
+    // percorsi a intervista.
+    const [noFollowUpOn, setNoFollowUpOn] = useState(false);
     const [stageCovered, setStageCovered] = useState<string[]>([]);
     const [stageChoices, setStageChoices] = useState<string[] | null>(null);
     const [confirmSynthesis, setConfirmSynthesis] = useState(false);
@@ -777,6 +781,7 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
                 ];
                 setPhases(phaseOrder);
                 setStageChoiceOn(Boolean(data.stage_choice_ui));
+                setNoFollowUpOn(Boolean(data.no_follow_up));
                 const sessionScope = `${questionnaireType}:${sessionId}`;
                 const shouldRestoreSession = loadedSessionScopeRef.current !== sessionScope;
 
@@ -1769,7 +1774,7 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
         analysisStep: isAnalysisStep(currentPhase),
         suggestion: showAdvanceSuggestion,
         userMessages: userMessagesInPhase,
-    })).filter((reply) => reply.action !== 'advance' || hasNextPhase)
+    }, noFollowUpOn)).filter((reply) => reply.action !== 'advance' || hasNextPhase)
         .map(({ key, ...reply }) => ({ ...reply, label: t(key) }));
     // Annuncio per screen reader. Il trascritto è un role="log": va bene per
     // navigarlo, ma da solo non dice nulla mentre la risposta arriva. Un
