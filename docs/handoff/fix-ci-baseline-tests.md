@@ -1,34 +1,37 @@
 # Fix CI baseline tests (job `tests (postgres)`)
 
 ## Stato
-In corso — 4/6 test sistemati. Bloccato su 2 test forum_privacy (decisione privacy/prodotto).
+Completato — 6/6 test del compito verdi (decisione utente C sui forum_privacy).
 
 ## Fatto
-- `test_forum_import_graph...`: aggiunto `backend.request_context` all'insieme atteso
-  (contextvar stdlib introdotto con i tutor read-only in `group_visibility`).
+- `test_forum_import_graph…`: aggiunto `backend.request_context` all'insieme atteso
+  (contextvar stdlib introdotta dai tutor read-only via `group_visibility`).
 - `test_institute_auth::test_admin_updates_role_and_deactivates` e
   `::test_change_password_revokes_other_sessions_but_keeps_current`: causa vera = httpx>=0.29
-  non sostituisce più il cookie server (`testserver.local`) con `cookies.set`; aggiunto
-  helper `_use_session` (clear + set). Codice di prodotto invariato.
-- `test_smoke::test_idea_step_directive_reaches_the_turn_that_carries_its_label`: allineato
-  al contratto #60 (direttiva nel system prompt, `[STEP TRANSITION]` nel turno utente),
-  già coperto da `test_step_transition_60.py`.
+  non sostituisce più il cookie server (`testserver.local`) con `cookies.set`; helper
+  `_use_session` (clear + set). Codice di prodotto invariato.
+- `test_smoke::test_idea_step_directive…`: allineato al contratto #60 (direttiva nel
+  system prompt, `[STEP TRANSITION]` nel turno utente), già coperto da
+  `test_step_transition_60.py`.
+- Decisione C (forum): separata UI da prompt. `backend/orientation.py` non importa più
+  `resume`; la route calcola `build_resume` e lo passa (`resume_overview`).
+  `_resume_prompt` scarta le schede `kind="forum"`, quindi titoli/post/letture del forum
+  non entrano nel prompt né in contesti IA/RAG/PDF/export. Le schede forum restano in UI.
+- Gate stretti: `test_forum_privacy` ammette solo `resume.py` come lettore dei metadati
+  (oltre ai moduli forum/noticing già previsti), aggiorna l'insieme `reach` con
+  `resume` + `routes.orientation` (chat/AI/RAG/PDF restano in `forbidden`), e aggiunge
+  `test_resume_keeps_forum_in_the_ui_but_never_in_the_ai_prompt`.
+- Guida `docs-counselorbot/funzionalita-counselorbot.md`: una riga «il forum non arriva all'IA».
 
-## Verifiche
-- Riprodotto in venv con le dipendenze CI (`fastapi==0.165.0`, sqlalchemy 2.0.59,
-  starlette 1.10.0, httpx 0.29.0): i 2 test institute fallivano, ora passano.
-- 4 test verdi (forum import graph, 2 institute, smoke) con Postgres usa-e-getta e venv CI.
+## Verifiche (venv con dipendenze CI: fastapi 0.165.0, httpx 0.29, sqlalchemy 2.0.59)
+- 6 test del compito + `test_resume.py` + nuovo test forum: verdi.
+- `test_orientation.py`, `test_local_channel_budget.py`, `test_step_transition_60.py`,
+  `test_platform_guidance.py`, `test_prompt_ownership_775.py`: verdi.
 - `make guidance-check` verde.
 
 ## Prossimi passi
-- Decidere i 2 test forum_privacy (vedi Blocchi), poi completare e aprire PR.
+- Nessuno: PR aperta per la review/merge dell'utente.
 
 ## Blocchi e rischi
-- `test_no_non_forum_consumer_can_read_forum_models_or_tables` e
-  `test_forum_metadata_reader_is_isolated...`: `backend/resume.py` legge topic/post/read/mute
-  del forum (titoli propri dello studente) e importa `path_step_types` (→ `forum_completion`).
-  Il resume è voluto (docs/handoff/feature-primi-passi-filo.md) e alimenta ANCHE il prompt
-  della chat di orientamento. Opzioni: (A) togliere il forum dal resume (aggiorna test_resume,
-  regressione UX, richiede decoupling da `path_step_types`); (B) tenere il resume e aggiornare
-  i gate di architettura (indebolisce l'isolamento del metadata reader da chat/RAG/PDF).
-  Non scelto: decisione privacy/prodotto non ovvia.
+- Nessun blocco. Il decoupling route↔resume è il punto delicato: `prepare_turn`/
+  `analyze_turn` ricevono ora `resume_overview` dal chiamante (default vuoto).

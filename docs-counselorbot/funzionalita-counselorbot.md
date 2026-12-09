@@ -485,7 +485,10 @@ reindirizzamento permanente, così il ruolo viene risolto a ogni visita. La
 La presentazione offre quattro ingressi illustrati: **Primi passi / Riprendi il filo**, **Analisi
 questionari**, **Percorsi guidati**, **Area studente e strumenti**. La Primi passi / Riprendi il filo
 consiglia da quale strumento partire e non somministra questionari né produce
-punteggi; «Analisi questionari» apre il **taccuino** (`/profilo/taccuino`),
+punteggi; le schede di ripresa includono il forum non letto dello studente, ma i dati
+del forum (titoli, post, letture) restano nell'interfaccia e non entrano mai nel prompt
+della chat né in altri contesti IA, RAG, PDF o export;
+«Analisi questionari» apre il **taccuino** (`/profilo/taccuino`),
 «Percorsi guidati» la sezione omonima del catalogo (`/profilo#tools-guided`) e
 «Area studente e strumenti» il catalogo (`/profilo#profile-instrument-catalog`);
 il collegamento secondario «Vedi tutte le attività e i percorsi» apre l'Area
