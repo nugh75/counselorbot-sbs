@@ -701,6 +701,20 @@ def _student_requests(request: ChatRequest) -> list[dict]:
     return recommendation_blocks.question_sentences(request.message)
 
 
+def _guided_hold_intent(request: ChatRequest) -> Literal["pause", "summary"] | None:
+    if not request.phase or request.internal_message or request.use_phase_prompt:
+        return None
+    message = request.memory_message if request.memory_message is not None else request.message
+    return control_markers.guided_hold_intent(message, request.language or "it")
+
+
+def _preparation_failure(exc: AIError, request: ChatRequest, session_id: str) -> HTTPException:
+    stage = "synthesis_context" if isinstance(exc, JourneyContextError) else "preparation"
+    logger.warning("Chat failure: stage=%s phase=%s session=%s", stage, request.phase, session_id)
+    code = exc.code if exc.code in personal_api.CONNECTION_ERROR_CODES else "chat.errors.connection"
+    return HTTPException(502, detail={"error_code": code}, headers={"X-Counselorbot-Chat-Stage": stage})
+
+
 def _apply_revisit(db: Session, request: ChatRequest, identity: dict, session_id: str) -> str | None:
     """Turn a «Riprendi» click into the turn that takes up that one request.
 
@@ -719,20 +733,6 @@ def _apply_revisit(db: Session, request: ChatRequest, identity: dict, session_id
     request.internal_message = True
     request.use_phase_prompt = False
     return item["slug"]
-
-
-def _guided_hold_intent(request: ChatRequest) -> Literal["pause", "summary"] | None:
-    if not request.phase or request.internal_message or request.use_phase_prompt:
-        return None
-    message = request.memory_message if request.memory_message is not None else request.message
-    return control_markers.guided_hold_intent(message, request.language or "it")
-
-
-def _preparation_failure(exc: AIError, request: ChatRequest, session_id: str) -> HTTPException:
-    stage = "synthesis_context" if isinstance(exc, JourneyContextError) else "preparation"
-    logger.warning("Chat failure: stage=%s phase=%s session=%s", stage, request.phase, session_id)
-    code = exc.code if exc.code in personal_api.CONNECTION_ERROR_CODES else "chat.errors.connection"
-    return HTTPException(502, detail={"error_code": code}, headers={"X-Counselorbot-Chat-Stage": stage})
 
 
 @router.post("/chat")
