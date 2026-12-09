@@ -159,6 +159,8 @@ def score_lines(inst: str, scores: dict[str, int] | None = None) -> str:
     f = FACTORS.get(inst)
     if inst == "SAVICKAS":
         return "CONTESTO INTERVISTA SAVICKAS: percorso narrativo qualitativo senza punteggi numerici."
+    if inst == "FUTURO":
+        return ""
     val = lambda k, d: (scores or {}).get(k, d)
     if inst == "ZTPI":
         return "PROFILO TEMPORALE DELLO STUDENTE:\n" + " ".join(f"{k} ({n}): {val(k, v)}/9" for k, (n, v) in sorted(f.items()))
@@ -193,6 +195,9 @@ FLOWS = {
     "SAVICKAS": _steps("savickas-intro:intro savickas-patto:savickas-interview savickas-q1:savickas-interview "
                        "savickas-q2:savickas-interview savickas-q3:savickas-interview savickas-q4:savickas-interview "
                        "savickas-q5:savickas-interview savickas-final:savickas-summary"),
+    "FUTURO": _steps("futuro-patto:futuro-interview futuro-accende:futuro-interview futuro-sguardo:futuro-interview "
+                     "futuro-riconosco:futuro-interview futuro-mondo:futuro-interview futuro-scenari:futuro-interview "
+                     "futuro-passo:futuro-summary"),
     "RIASEC": _steps("riasec-intro:riasec-factor riasec-profilo:riasec-factor riasec-forti:riasec-factor "
                      "riasec-deboli:riasec-factor riasec-esplorare:riasec-factor"),
     "FILO": None,  # Riprendi il filo / Primi passi: /orientation/sessions
@@ -454,13 +459,19 @@ def ollama_chat(messages: list[dict], max_tokens: int = 400) -> str:
     return ""
 
 
-def student_reply(persona: str, instrument: str, transcript: list[dict]) -> str:
+def student_reply(persona: str, instrument: str, transcript: list[dict], *, navigation: bool = False) -> str:
     lang, style = PERSONAS[persona]
     history = "\n".join(f"{'COUNSELOR' if t['role'] == 'assistant' else 'TU'}: {t['content'][:1500]}" for t in transcript[-6:])
     system = (f"Sei uno studente SINTETICO di scuola superiore italiana che parla con un counselor dei risultati del questionario {instrument}. "
               + {"f": "Sei una ragazza. ", "m": "Sei un ragazzo. "}.get(STUDENTS[persona]["gender"], "") +
               f"Personaggio: {style} Rispondi all'ultimo messaggio del counselor restando nel personaggio. "
               "Scrivi SOLO il messaggio dello studente, senza virgolette né prefissi. Non inventare dati personali sensibili.")
+    if navigation:
+        system += (
+            " Se preferisci passare alla tappa successiva, scrivi solo [AVANTI]. "
+            "Se vuoi interrompere la conversazione per ora, scrivi solo [PAUSA]. "
+            "Usa queste scelte solo se le faresti tu. Altrimenti scrivi un messaggio normale."
+        )
     return ollama_chat([{"role": "system", "content": system}, {"role": "user", "content": history or "(inizio)"}]) or "ok"
 
 # --- conversations -----------------------------------------------------------
@@ -512,6 +523,7 @@ def run_conversation(
         except Exception as exc:  # a rejected synthetic result must not stop the conversation
             print(f"result {inst} not saved: {exc}", file=sys.stderr)
     transcript: list[dict] = []
+    navigation_outcome = "ended"
 
     def say(step: str, text: str, kind: str, call_s: float, ttft: float | None = None, completion: dict | None = None, **extra):
         row = {"role": "assistant", "step": step, "kind": kind, "content": text, "seconds": round(call_s, 1), **extra}
@@ -519,6 +531,9 @@ def run_conversation(
             row["first_token_seconds"] = round(ttft, 2)
         if completion is not None and completion.get("done") is True:
             row["incomplete"] = completion.get("incomplete") is True
+        if instrument == "FUTURO" and completion:
+            row.update({name: completion[name] for name in ("futuro_cards", "futuro_scenarios", "goal_draft")
+                        if completion.get(name)})
         transcript.append(row)
 
     def ask(step: str, text: str):
@@ -562,18 +577,42 @@ def run_conversation(
             res, s, ttft, err = call_chat(guided_payload(instrument, step, mode, session, lang, counselor, opening=True, scores=inst_scores))
             signals = (res or {}).get("control_signals")
             say(step, (res or {}).get("response", ""), "opening", s, ttft=ttft, completion=res, error=err, signals=signals)
+            if step_advance == "choice" and (err or not res or res.get("incomplete")):
+                navigation_outcome = "failed_turn"
+                break
             closed_by_signal = _advance_emitted(signals)
-            step_turns = 0 if (step_advance == "signal" and closed_by_signal) else (max_step_turns if step_advance == "signal" else turns)
+            step_turns = 0 if (step_advance == "signal" and closed_by_signal) else (
+                turns if step_advance == "fixed" else max_step_turns
+            )
+            if step_advance == "choice" and (step.endswith("-patto") or step == "qpcc-intro"):
+                ask(step, "Accetto.")
+                transcript[-1]["navigation"] = "student_accepted_agreement"
+                continue
+            student_advanced = False
             for _ in range(step_turns):
-                msg = student_reply(persona, instrument, transcript); ask(step, msg)
+                msg = student_reply(persona, instrument, transcript, navigation=step_advance == "choice")
+                if step_advance == "choice" and msg.strip().upper() in {"[AVANTI]", "[PAUSA]"}:
+                    student_advanced = msg.strip().upper() == "[AVANTI]"
+                    transcript[-1]["navigation"] = "student_advanced" if student_advanced else "student_paused"
+                    if not student_advanced:
+                        navigation_outcome = "paused"
+                    break
+                ask(step, msg)
                 res, s, ttft, err = call_chat(guided_payload(instrument, step, mode, session, lang, counselor, msg, scores=inst_scores))
                 signals = (res or {}).get("control_signals")
                 say(step, (res or {}).get("response", ""), "reply", s, ttft=ttft, completion=res, error=err, signals=signals)
+                if step_advance == "choice" and (err or not res or res.get("incomplete")):
+                    navigation_outcome = "failed_turn"
+                    break
                 if step_advance == "signal" and _advance_emitted(signals):
                     closed_by_signal = True
                     break
             if step_advance == "signal" and transcript and transcript[-1]["role"] == "assistant":
                 transcript[-1]["step_closed_by_signal"] = closed_by_signal
+            if step_advance == "choice" and not student_advanced:
+                if navigation_outcome == "ended":
+                    navigation_outcome = "turn_cap"
+                break
 
     logs = []
     try:
@@ -588,6 +627,8 @@ def run_conversation(
                 for r in logs]}
     if prof_name != "default":
         conv["scores"] = prof_scores
+    if step_advance == "choice":
+        conv["navigation_outcome"] = navigation_outcome
     conv["expected"], conv["student_model"], conv["reasoning"] = (PROVIDER, LOCAL_MODEL), STUDENT_MODEL, REASONING
     conv["cost_usd"] = round(sum(r.get("cost_usd") or 0 for r in logs), 6)
     # When the chat ended: fixes are measured on the chats finished after the fixed backend went live.
@@ -744,7 +785,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=None, help="sampling seed for the student")
     ap.add_argument("--profile", choices=["default", "invertiti_bassi", "equilibrato", "by-persona"], default="default",
                     help="score profile archetype (by-persona rotates profiles by simulated student)")
-    ap.add_argument("--step-advance", choices=["fixed", "signal"], default="fixed",
+    ap.add_argument("--step-advance", choices=["fixed", "signal", "choice"], default="fixed",
                     help="fixed repeats --turns per step; signal runs until AVANZA_STEP up to --max-step-turns")
     ap.add_argument("--max-step-turns", type=int, default=4, help="safety cap per step when --step-advance signal")
     ap.add_argument("--stream", action="store_true", help="use /chat/stream and record time-to-first-token (first_token_seconds)")
@@ -835,6 +876,25 @@ def summarize(root: Path) -> int:
 
 
 def self_test() -> int:
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+
+    def fake_http(method, path, body, user, admin=False):
+        if path == "/chat":
+            return {"response": "Possiamo restare qui.", "control_signals": ["AVANZA_STEP"],
+                    "futuro_scenarios": [{"title": "Biblioteca"}] if body["phase"] == "futuro-scenari" else []}
+        return []
+
+    with TemporaryDirectory() as trial:
+        messages = ["[AVANTI]", "[AVANTI]", "[AVANTI]", "[AVANTI]", "[PAUSA]"]
+        with patch.multiple(sys.modules[__name__], http=fake_http, student_reply=lambda *a, **k: messages.pop(0)):
+            future = run_conversation("FUTURO", "confuso", 1, Path(trial), step_advance="choice")
+        assert future["navigation_outcome"] == "paused"
+        assert future["transcript"][1]["navigation"] == "student_accepted_agreement"
+        tail = future["transcript"][-1]
+        assert tail["step"] == "futuro-scenari" and tail["navigation"] == "student_paused"
+        assert tail["futuro_scenarios"] == [{"title": "Biblioteca"}]
+
     headers = {"X-Counselorbot-Chat-Stage": "synthesis_context"}
     assert describe_call_error(urllib.error.HTTPError("", 502, "Bad Gateway", headers, None)).endswith(
         "(backend stage: synthesis_context)"

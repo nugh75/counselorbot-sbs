@@ -29,6 +29,9 @@ QUEUE = os.path.join(ROOT, "docs/audit/conversazioni-simulate/queue.json")
 # A folder «<variant>-x-<giro>» belongs to that round; folders without -x- are round v1; other -x- folders
 # are the twins of an experiment (Ricerca → Modifiche) and belong to no round.
 GIRI = {
+    "v3": {"titolo": "Giro v3", "data": "2026-12-09", "comparabile": True,
+           "descrizione": "Tre modelli locali di taglia diversa su QSA, QPCC, Savickas e Pensare al futuro, "
+                          "con passaggio di tappa scelto dallo studente simulato."},
     "v2": {"titolo": "Giro v2", "data": "2026-12-07", "comparabile": True,
            "descrizione": "Dopo le correzioni delle risposte rotte (PR #1147): solo modelli locali, le stesse 18 situazioni "
                           "(QSA, QPCS, QAP × 6 studenti simulati) per ogni variante."},
@@ -306,7 +309,8 @@ def main() -> int:
     # Per instrument: same rows, comparisons only between replies to that instrument.
     by_instrument = {ins: rows({"models": models}, ins) for ins, models in (data.get("by_instrument") or {}).items()}
     done = progress()
-    giri = [{"id": g, **info, "avanzamento": done.get(g, {})} for g, info in GIRI.items()]
+    giri = [{"id": g, **info, "avanzamento": done.get(g, {})} for g, info in GIRI.items()
+            if g != "v3" or g in done]
     v3_stato = {"tarata": bool(data.get("v3_calibrated")), "pesi": {"A": 2, "B": 2, "C": 1, "D": 1, "E": 1, "F": 1}}
     doc = {"rows": rows(data), "strumenti": by_instrument, "giri": giri, "v3_stato": v3_stato, "meta": [
         {"label": "leaderboard_rows.py", "value": me, "type": "code", "lang": "python"},
