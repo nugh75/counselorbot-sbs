@@ -3422,6 +3422,12 @@ Per le future app desktop il frontend stabilisce l'origine di ogni richiesta ver
 
 ### Sezioni della configurazione
 
+**Istruzioni di prova.** Un'istruzione nuova per il counselor si prova da sola
+prima di entrare nei prompt: ha una chiave (per ora `distress_first`, «prima il
+disagio») e si accende con la configurazione `experimental_directives`. Spenta,
+non cambia nulla; viene accesa solo nell'istanza di test, per misurarne l'effetto
+nella pagina Ricerca → Modifiche.
+
 In **Amministrazione → Configurazione & Prompt** la sezione si sceglie dal
 filtro **Sezione**, non da una fila di pulsanti. Il filtro raggruppa
 **Impostazioni** (Generale, Mappa dei prompt, Direttive Globali) e ha un campo di
