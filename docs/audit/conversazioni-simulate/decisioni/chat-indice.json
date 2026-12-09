@@ -1,6 +1,56 @@
 {
- "generated": "2026-12-09T08:38",
+ "generated": "2026-12-09T08:49",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-off-x-v3-ripresa",
+   "giro": "v3-ripresa",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v3-ripresa»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3-ripresa",
+   "file": "qpcc-local-in-difficolta.json",
+   "strumento": "QPCC",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 25,
+   "assoluto": 77.7,
+   "bloccanti": 0.12,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 9,
+     "step": "qpcc-comunicazione",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 16,
+     "step": "qpcc-controllo",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 31,
+     "step": "qpcc-convinzioni",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 5.2,
+   "ttft_mediana": 5.1,
+   "finito": "2026-12-09T08:44:53+01:00"
+  },
   {
    "cartella": "qwen3.8_27B-off-x-v3-ripresa",
    "giro": "v3-ripresa",
