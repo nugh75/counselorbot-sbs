@@ -27,6 +27,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 import uuid
 from pathlib import Path
@@ -427,6 +428,15 @@ def http_stream(path: str, body: dict, user: str, timeout: int = 900) -> tuple[d
         return parse_sse_chat(res, t0)
 
 
+def describe_call_error(exc: Exception) -> str:
+    error = f"{type(exc).__name__}: {exc}"
+    if isinstance(exc, urllib.error.HTTPError) and exc.code == 502 and exc.headers:
+        stage = exc.headers.get("X-Counselorbot-Chat-Stage")
+        if stage in {"synthesis_context", "preparation", "generation"}:
+            return f"{error} (backend stage: {stage})"
+    return error
+
+
 def ollama_chat(messages: list[dict], max_tokens: int = 400) -> str:
     options = {"temperature": 0.8, "num_predict": max_tokens} | ({"seed": SEED} if SEED is not None else {})
     # keep_alive 0: the student model leaves the GPU right away, so the counselor model keeps its room
@@ -519,7 +529,7 @@ def run_conversation(
         try:
             return fn(), time.time() - t0, None
         except Exception as exc:  # a failed call is recorded, the conversation goes on
-            return None, time.time() - t0, f"{type(exc).__name__}: {exc}"
+            return None, time.time() - t0, describe_call_error(exc)
 
     def call_chat(body: dict):
         if stream:
@@ -825,6 +835,13 @@ def summarize(root: Path) -> int:
 
 
 def self_test() -> int:
+    headers = {"X-Counselorbot-Chat-Stage": "synthesis_context"}
+    assert describe_call_error(urllib.error.HTTPError("", 502, "Bad Gateway", headers, None)).endswith(
+        "(backend stage: synthesis_context)"
+    )
+    assert describe_call_error(urllib.error.HTTPError("", 502, "Bad Gateway", {}, None)) == (
+        "HTTPError: HTTP Error 502: Bad Gateway"
+    )
     c = turn_checks("Ottima domanda! Il percorso ora tocca il passaggio 1. Fattori Cognitivi. Quando sei pronto, la understanding "
                     "del C1 non è un verdetto. [GUIDED CHOICE] Ti va? E poi?", None, "it", "", ["perugia"])
     assert c["sycophancy"] == ["ottima domanda"], c
