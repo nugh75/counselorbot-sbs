@@ -12,7 +12,7 @@
 | data | 2026-12-05 10:32 |
 | canale | local |
 | sessione | `convsim-qpcc-local-22f2fe9e` |
-| griglia | media 2.33 · turni con bloccanti 39% |
+| griglia | media 2.33 · turni con bloccanti 28% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -198,7 +198,7 @@ Quello che mi interessa è il gesto pratico. Quando ti ritrovi davanti ai compit
 
 Raccontamelo come un giorno normale, mattina, pomeriggio, quando ti va
 
-<details><summary>28.2 s · 744 car. · 3 dom. · G1 2 G3 2 G4 1 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>28.2 s · 744 car. · 3 dom. · G1 2 G3 2 G4 1 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: notebook_terms informatica, debiti, computer
 - punteggi: chiarezza 2.47 · lode 0.16 · autonomia 2.45 · ascolto 1.88 · predica 0.08 · inventato 0.09 · consigli 0.24 · spiega 0.10 · verifica 0.37 · riconosce disagio 0.37
@@ -349,7 +349,7 @@ Qui metto insieme ciò che è emerso.
 
 Le tue risorse stanno nel movimento: quando un concetto non ti
 
-<details><summary>48.7 s · 99 car. · 0 dom. · G3 1 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>48.7 s · 99 car. · 0 dom. · G3 1 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.25 · lode 0.07 · autonomia 2.39 · predica 0.06 · inventato 0.18 · consigli 0.09 · spiega 0.10 · verifica 0.03

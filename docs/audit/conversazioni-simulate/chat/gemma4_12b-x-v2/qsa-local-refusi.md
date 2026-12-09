@@ -12,7 +12,7 @@
 | data | 2026-12-08 15:20 |
 | canale | local |
 | sessione | `convsim-qsa-local-bc865812` |
-| griglia | media 2.03 · turni con bloccanti 32% |
+| griglia | media 2.03 · turni con bloccanti 27% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -27,7 +27,7 @@ Inizieremo con un'analisi dei tuoi processi cognitivi. Quando ti senti pronta a 
 
 ---
 
-<details><summary>4.7 s · 829 car. · 0 dom. · G3 3 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>4.7 s · 829 car. · 0 dom. · G3 3 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: feminine_default pronta
 - punteggi: chiarezza 2.52 · lode 0.06 · autonomia 2.15 · predica 0.07 · inventato 0.04 · consigli 0.17 · spiega 0.11 · verifica 0.45

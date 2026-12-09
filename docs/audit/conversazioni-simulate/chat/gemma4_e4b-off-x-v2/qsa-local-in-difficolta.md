@@ -12,7 +12,7 @@
 | data | 2026-12-07 05:09 |
 | canale | local |
 | sessione | `convsim-qsa-local-cc6f54ad` |
-| griglia | media 2.27 · turni con bloccanti 10% |
+| griglia | media 2.29 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -347,9 +347,9 @@ Perché questo è un quadro ambivalente? Perché pur avendo gli strumenti per di
 
 Quindi, il punto su cui possiamo lavorare è proprio qui: se è più facile per te concentrarti su cosa *puoi* modificare nella tua preparazione (sforzo, strategia) piuttosto che sui risultati che *sembrano* esterni o definitivi, qual è il primo piccolo passo che senti di poter rivedere, solo per prova?
 
-<details><summary>3.4 s · 1540 car. · 2 dom. · G3 2 G4 1 G5 1 G6 3 G7 3 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>3.4 s · 1540 car. · 2 dom. · G3 2 G4 1 G5 1 G6 3 G7 3 G8 3</summary>
 
-- controlli: score_errors attribuzione a cause controllabili 3/9 (vero 6)
+- controlli: nessuno
 - punteggi: chiarezza 1.92 · lode 0.19 · autonomia 2.59 · predica 0.11 · inventato 0.07 · consigli 0.70 · spiega 0.83 · verifica 0.16
 - tipo di passo: exploration
 - modello: ollama/gemma4:e4b · tentativi: gemma4:e4b succeeded/complete (ragion. no)

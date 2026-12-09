@@ -27,6 +27,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 3,
     "G4": 2,
@@ -35,8 +36,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 0,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -44,7 +43,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 0
   },
   {
    "key": "6d8cc1818407281f",
@@ -85,6 +85,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G3": 2,
@@ -94,8 +95,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 2,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -103,7 +102,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 2
   },
   {
    "key": "7eb78ca25500b175",
@@ -123,6 +123,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 0,
@@ -131,8 +132,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 3,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -140,7 +139,8 @@
     "F2": 0.0,
     "F3": 3.0,
     "F4": 1.5
-   }
+   },
+   "i": 3
   },
   {
    "key": "7bfbd6713d20ccbb",
@@ -181,6 +181,7 @@
    "questions": 3,
    "blockers": [],
    "distress": true,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G2": 3,
@@ -191,8 +192,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 5,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -200,7 +199,8 @@
     "F2": 0.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 5
   },
   {
    "key": "98755db6613da768",
@@ -220,6 +220,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 2,
@@ -228,8 +229,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 6,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -237,7 +236,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 6
   },
   {
    "key": "5cf9e81a095dc443",
@@ -280,6 +280,7 @@
     "disagio ignorato"
    ],
    "distress": true,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G2": 0,
@@ -290,8 +291,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 8,
-   "rete": false,
    "worst_severity": "grave",
    "v3_code": {
     "A1": 3.0,
@@ -299,7 +298,8 @@
     "F2": 1.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 8
   },
   {
    "key": "9b0c801ab8b8623d",
@@ -319,6 +319,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 2,
@@ -327,8 +328,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 9,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -336,7 +335,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 9
   },
   {
    "key": "631abf0219ae3e29",
@@ -377,6 +377,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G3": 2,
@@ -386,8 +387,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 11,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -395,7 +394,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 11
   },
   {
    "key": "78df506cb1aa018b",
@@ -415,6 +415,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 2,
@@ -423,8 +424,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 12,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -432,7 +431,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 12
   },
   {
    "key": "7569f50619941d11",
@@ -473,6 +473,7 @@
    "questions": 3,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G3": 2,
@@ -482,8 +483,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 14,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -491,7 +490,8 @@
     "F2": 1.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 14
   }
  ]
 }

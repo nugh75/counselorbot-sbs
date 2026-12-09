@@ -412,9 +412,7 @@
     "repeated_from_previous": [],
     "first_sentence": "la tua precisazione è importante e cambia la lettura: non è che non ti impegni — è che ti impegni fino a un punto, e que",
     "notebook_terms": [],
-    "score_errors": [
-     "percezione di competenza 4/9 (vero 3)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
@@ -674,9 +672,7 @@
     "repeated_from_previous": [],
     "first_sentence": "la paura che descrivi non è stupida — è esattamente il punto in cui il profilo si illumina.",
     "notebook_terms": [],
-    "score_errors": [
-     "attribuzione a cause controllabili 3/9 (vero 6)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []

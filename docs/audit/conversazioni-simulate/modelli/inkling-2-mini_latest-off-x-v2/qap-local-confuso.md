@@ -116,7 +116,7 @@ Capisco il filo che si perde: non c'è nulla di sbagliato nel sentirsi confuso. 
 
 Se passi alla Fiducia, cambia l'area che esploriamo: l'unica cosa che rimane è la domanda che sto per fare, non il contenuto. Resto con te o passo? Dimmi una volta in cui hai voluto provare un'opzione nuova: cosa hai fatto, cosa ti ha spinto, cosa hai ottenuto — e poi scegli restare o andare avanti.
 
-> controlli: `{"notebook_terms": ["canile"], "score_errors": ["curiosità ed esplorazione 3/9 (vero 7)"]}`
+> controlli: `{"notebook_terms": ["canile"]}`
 
 **Counselor [11]** (qap-fiducia, opening, 1101 car., 8 frasi, 2 domande, 18.4 s)
 
@@ -154,7 +154,7 @@ In sintesi, il tuo punto di forza è la voglia di esplorare, mentre la sfida pri
 
 Quale di queste sfide senti più urgente affrontare per sentirti più sereno nei tuoi studi?
 
-> controlli: `{"foreign_words": ["problem", "solving"], "notebook_terms": ["fisica"], "score_errors": ["controllo e autonomia 4/9 (vero 6)"]}`
+> controlli: `{"foreign_words": ["problem", "solving"], "notebook_terms": ["fisica"]}`
 
 **Studente** (qap-sintesi): Aspetta, scusa... «Organizzare la giornata»? Ma io non ho mai fatto una cosa del genere! Cosa significa proprio «gestire un ostacolo»? Se mi blocco su un problema, sono già fallito oppure è normale che succeda? E quel 3 su 9 per la fiducia: conta poco se poi alla fine riscontro comunque la soluzione? Perché hai detto che devo non fermarmi, ma io spesso chiedo aiuto subito! Devo solo dire «cerco» o davvero fare qualcosa che funziona? Non capisco bene quale sia l'obiettivo finale... cosa significa «gestire»?
 

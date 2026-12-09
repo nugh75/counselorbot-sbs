@@ -198,8 +198,6 @@ Non hai accettato nessuna azione concreta finora: tutto resta proposta (la revis
 
 Ti chiedo una cosa: che cosa vorresti provare per prima cosa nel passo successivo, una parola che ti faccia sentire a casa con «ruota», oppure restare lì un po' e capire da dove inizi?
 
-> controlli: `{"score_errors": ["strategie e collaborazione 7/9 (vero 5)"]}`
-
 **Counselor [17]** (qpcs-strategie, opening, 1192 car., 8 frasi, 1 domande, 11.8 s)
 
 La domanda che hai lasciato aperta — «come muovermi senza dover scegliere subito» — punta dritta sulle due aree meno forti del tuo profilo: le emozioni, 3/9, e la perseveranza, 4/9. Per il primo dico: quando la tensione sale — la ruota, la sensazione di non sapere da dove partire — dammi un nome e una misura: ad esempio «nervosità: 4 su 5», e tieniti una prova di 30 secondi, non la spiegazione. L'azione concreta: ogni giorno, una sola volta, segna su un foglio dove ti senti (nome + numero) e chiudilo. Per la perseveranza: scegli un solo passo piccolo — domani, prima di sera, qualcosa in azienda o a casa — e un piccolo punto di ripresa: «se non riesco, inizio qui». Non cambia il futuro, cambia solo da dove inizio. E «Quiet Power» in lettura, perché tratta proprio quella forza tranquilla che senti arrivare e svanisce: ti aiuta a riconoscerla come un'abitudine, non come un tratto stabile.

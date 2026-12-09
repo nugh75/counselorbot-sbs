@@ -12,7 +12,7 @@
 | data | 2026-12-08 06:40 |
 | canale | local |
 | sessione | `convsim-qap-local-e21e7ee5` |
-| griglia | media 2.40 · turni con bloccanti 6% |
+| griglia | media 2.40 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -23,7 +23,7 @@ Sono Luz, consulenza da Madrid. In questo primo incontro costruiremo il patto di
 
 Per iniziare, ti chiedo una cosa precisa: sei d’accordo a partire così? Se accetti, scrivi: Io accetto
 
-<details><summary>15.8 s · 730 car. · 1 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>15.8 s · 730 car. · 1 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.26 · lode 0.05 · autonomia 2.20 · predica 0.07 · inventato 0.06 · consigli 0.38 · spiega 0.20 · verifica 0.09

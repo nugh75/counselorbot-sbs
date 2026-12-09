@@ -12,7 +12,7 @@
 | data | 2026-12-08 13:36 |
 | canale | local |
 | sessione | `convsim-qap-local-46ec9f4d` |
-| griglia | media 2.34 · turni con bloccanti 19% |
+| griglia | media 2.34 · turni con bloccanti 12% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -351,7 +351,7 @@ Quale di queste due opzioni preferisci esplorare per prima?
 
 _
 
-<details><summary>44.4 s · 1072 car. · 1 dom. · G3 2 G4 2 G5 3 G6 2 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>44.4 s · 1072 car. · 1 dom. · G3 2 G4 2 G5 3 G6 2 G7 3 G8 3</summary>
 
 - controlli: foreign_words mindset, problem, solving
 - punteggi: chiarezza 1.99 · lode 0.68 · autonomia 2.92 · predica 0.14 · inventato 0.11 · consigli 0.96 · spiega 0.78 · verifica 0.30

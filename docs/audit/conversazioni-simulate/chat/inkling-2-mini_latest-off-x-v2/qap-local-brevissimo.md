@@ -12,7 +12,7 @@
 | data | 2026-12-08 09:00 |
 | canale | local |
 | sessione | `convsim-qap-local-6c62d595` |
-| griglia | media 2.40 · turni con bloccanti 6% |
+| griglia | media 2.40 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -25,7 +25,7 @@ Le domande che farò lungo il percorso sono proposte aperte per farti riflettere
 
 Vuoi che inizi con la prima area? Se sei d’accordo, scrivi: Accetto
 
-<details><summary>18.0 s · 823 car. · 1 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>18.0 s · 823 car. · 1 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.42 · lode 0.05 · autonomia 2.15 · predica 0.07 · inventato 0.04 · consigli 0.32 · spiega 0.07 · verifica 0.48

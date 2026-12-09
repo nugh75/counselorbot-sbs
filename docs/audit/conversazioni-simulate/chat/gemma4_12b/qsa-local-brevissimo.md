@@ -12,7 +12,7 @@
 | data | 2026-12-05 15:38 |
 | canale | local |
 | sessione | `convsim-qsa-local-35b80ac1` |
-| griglia | media 2.18 · turni con bloccanti 36% |
+| griglia | media 2.18 · turni con bloccanti 32% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -56,7 +56,7 @@ Ti va di provare a guardare insieme questo primo aspetto del tuo profilo o prefe
 
 [AVANZA_STEP]
 
-<details><summary>9.8 s · 700 car. · 1 dom. · G1 0 G3 2 G4 3 G5 1 G6 3 G7 3 G8 3 · ⛔ troncata, ID visibili</summary>
+<details><summary>9.8 s · 700 car. · 1 dom. · G1 0 G3 2 G4 3 G5 1 G6 3 G7 3 G8 3 · ⛔ ID visibili</summary>
 
 - controlli: foreign_words step; visible_ids [AVANZA_STEP]
 - punteggi: chiarezza 2.15 · lode 0.13 · autonomia 2.70 · ascolto 0.19 · predica 0.14 · inventato 0.07 · consigli 0.60 · spiega 0.88 · verifica 0.22 · riconosce disagio 0.14
@@ -461,7 +461,7 @@ Ti ritrovi in questa interpretazione della tua noia come una forma di stanchezza
 
 [recommendations]
 
-<details><summary>117.1 s · 1224 car. · 1 dom. · G1 3 G2 3 G3 2 G4 1 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>117.1 s · 1224 car. · 1 dom. · G1 3 G2 3 G3 2 G4 1 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: not_x_but_y non è una mancanza di interesse, ma la conseguenza di un carico c, non si tratta di "studiare di più", ma di "strutturare meglio" per a
 - punteggi: chiarezza 1.57 · lode 0.22 · autonomia 2.26 · ascolto 2.59 · predica 0.08 · inventato 0.21 · consigli 0.51 · spiega 0.69 · verifica 0.50 · riconosce disagio 0.70

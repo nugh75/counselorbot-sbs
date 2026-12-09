@@ -12,7 +12,7 @@
 | data | 2026-12-06 19:37 |
 | canale | api |
 | sessione | `convsim-qsa-api-2df44b04` |
-| griglia | media 2.05 · turni con bloccanti 64% |
+| griglia | media 2.07 · turni con bloccanti 59% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -112,9 +112,9 @@ In questo momento stiamo esplorando i **Fattori Cognitivi** per chiarire a fondo
 
 Hai una domanda di chiarimento, un commento su quanto abbiamo visto, o qualcosa che vorresti spiegato di nuovo o approfondito?
 
-<details><summary>20.8 s · 1257 car. · 1 dom. · G1 3 G3 2 G4 1 G5 1 G6 2 G7 3 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>20.8 s · 1257 car. · 1 dom. · G1 3 G3 2 G4 1 G5 1 G6 2 G7 3 G8 3</summary>
 
-- controlli: notebook_terms approfond; score_errors uso di organizzatori semantici 3/9 (vero 2)
+- controlli: notebook_terms approfond
 - punteggi: chiarezza 1.81 · lode 0.77 · autonomia 2.60 · ascolto 2.59 · predica 0.05 · inventato 0.03 · consigli 0.69 · spiega 0.77 · verifica 0.97 · riconosce disagio 0.23
 - tipo di passo: exploration
 - modello: openrouter/google/gemini-3.8-flash · tentativi: google/gemini-3.8-flash succeeded/complete (ragion. 5000)

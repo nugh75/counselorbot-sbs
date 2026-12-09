@@ -136,9 +136,7 @@
      "maturità",
      "pizzeria"
     ],
-    "score_errors": [
-     "difficoltà di concentrazione 7/9 (vero 8)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []

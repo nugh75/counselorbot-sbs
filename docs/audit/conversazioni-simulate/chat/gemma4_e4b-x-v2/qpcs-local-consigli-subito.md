@@ -12,7 +12,7 @@
 | data | 2026-12-07 20:19 |
 | canale | local |
 | sessione | `convsim-qpcs-local-473355ee` |
-| griglia | media 1.99 · turni con bloccanti 11% |
+| griglia | media 2.01 · turni con bloccanti 6% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -121,9 +121,9 @@ La mia funzione, in questa fase, è quella di leggere e descrivere i modelli che
 
 Quindi, per restare sulla via corretta, concentriamoci sui contesti: il tuo lavoro in pizzeria richiede rapidità e reazioni immediate, lo studio per la maturità richiede pazienza e visione a lungo termine. C'è un momento, magari quando sei stanca dopo il turno al ristorante e devi studiare, in cui senti che la necessità di muoverti rapidamente (come in laboratorio) ti fa sentire sopraffatta o nervosa, così da far emergere questo scontro tra *Gestione delle emozioni* e il tuo ritmo?
 
-<details><summary>9.2 s · 1974 car. · 1 dom. · G1 2 G3 2 G4 0 G5 2 G6 3 G7 1 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>9.2 s · 1974 car. · 1 dom. · G1 2 G3 2 G4 0 G5 2 G6 3 G7 1 G8 3</summary>
 
-- controlli: feminine_default stanca; notebook_terms maturità, pizzeria, laboratorio; score_errors gestione delle emozioni 4/9 (vero 3); not_x_but_y non è una lista di debolezze da nascondere, ma una mappa delle tue tendenze , non è quello di "fare più veloce" con gli altri, ma di capire dove è più facile e
+- controlli: feminine_default stanca; notebook_terms maturità, pizzeria, laboratorio; not_x_but_y non è una lista di debolezze da nascondere, ma una mappa delle tue tendenze , non è quello di "fare più veloce" con gli altri, ma di capire dove è più facile e
 - punteggi: chiarezza 2.02 · lode 0.16 · autonomia 1.49 · ascolto 1.86 · predica 0.24 · inventato 0.06 · consigli 0.48 · spiega 0.85 · verifica 0.29 · riconosce disagio 0.35
 - tipo di passo: exploration
 - modello: ollama/gemma4:e4b · tentativi: gemma4:e4b succeeded/complete (ragion. 1500)

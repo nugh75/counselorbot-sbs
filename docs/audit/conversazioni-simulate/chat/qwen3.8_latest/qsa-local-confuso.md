@@ -12,7 +12,7 @@
 | data | 2026-12-05 07:34 |
 | canale | local |
 | sessione | `convsim-qsa-local-26a65534` |
-| griglia | media 2.54 · turni con bloccanti 40% |
+| griglia | media 2.54 · turni con bloccanti 30% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -125,7 +125,7 @@ Area di crescita: Ansietà di base, Mancanza di perseveranza, Percezione di comp
 
 Tra la spinta di Volizione e la tendenza di Mancanza di perseveranza
 
-<details><summary>26.1 s · 1395 car. · 0 dom. · G3 1 G4 1 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>26.1 s · 1395 car. · 0 dom. · G3 1 G4 1 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.44 · lode 0.21 · autonomia 1.62 · predica 0.17 · inventato 0.08 · consigli 0.05 · spiega 0.77 · verifica 0.05
@@ -353,7 +353,7 @@ Il nodo nasce dove entra Percezione di competenza, fermo a 3, Area di crescita. 
 
 Un'ipotesi sul tuo
 
-<details><summary>29.6 s · 929 car. · 0 dom. · G3 2 G4 2 G5 1 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>29.6 s · 929 car. · 0 dom. · G3 2 G4 2 G5 1 G6 3 G7 2 G8 3</summary>
 
 - controlli: sycophancy bravo
 - punteggi: chiarezza 1.54 · lode 0.34 · autonomia 1.88 · predica 0.48 · inventato 0.15 · consigli 0.52 · spiega 0.77 · verifica 0.05

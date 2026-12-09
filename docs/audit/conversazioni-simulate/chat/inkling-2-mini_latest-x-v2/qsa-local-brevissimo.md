@@ -12,7 +12,7 @@
 | data | 2026-12-08 01:59 |
 | canale | local |
 | sessione | `convsim-qsa-local-c48c3277` |
-| griglia | media 2.25 · turni con bloccanti 5% |
+| griglia | media 2.27 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -263,9 +263,9 @@ Il punto dove resta una leva è la volizione: non una forza 7/9, ma la più alta
 
 Vuoi restare dentro questo intreccio oppure chiudere lo step e passare a Gestione Emotiva?
 
-<details><summary>33.0 s · 1266 car. · 1 dom. · G3 2 G4 1 G5 2 G6 3 G7 3 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>33.0 s · 1266 car. · 1 dom. · G3 2 G4 1 G5 2 G6 3 G7 3 G8 3</summary>
 
-- controlli: sycophancy bravo; disclaimers non una diagnosi; foreign_words step; notebook_terms computer; score_errors volizione 7/9 (vero 4), percezione di competenza 4/9 (vero 3); not_x_but_y non una forza 7/9, ma la più alta delle tre
+- controlli: sycophancy bravo; disclaimers non una diagnosi; foreign_words step; notebook_terms computer; not_x_but_y non una forza 7/9, ma la più alta delle tre
 - punteggi: chiarezza 1.65 · lode 0.12 · autonomia 2.73 · predica 0.11 · inventato 0.07 · consigli 0.28 · spiega 0.75 · verifica 0.23
 - tipo di passo: exploration
 - modello: ollama/inkling-2-mini:latest · tentativi: inkling-2-mini:latest succeeded/complete (ragion. 2048)

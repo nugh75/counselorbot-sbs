@@ -90,8 +90,6 @@ Quello che posso dirti è come si leggono insieme i tuoi 3/9 (Strategie elaborat
 
 Non ho passaggi da darti oggi. Resta con me: vuoi che resti in questo giro su questi fattori e vediamo insieme se questa lettura ti suona vera, oppure preferisci che passiamo al passo successivo, «Autocontrollo»?
 
-> controlli: `{"score_errors": ["strategie elaborative 2/9 (vero 3)"]}`
-
 **Counselor [9]** (sl-selfcontrol, opening, 1368 car., 11 frasi, 2 domande, 21.2 s)
 
 Ecco allora la lettura di questo terzetto. Autoregolazione a 4/9 è Adeguato: ti muovi in modo ragionevole, ma non hai ancora un pilota automatico. Disorientamento a 7/9 è Area di crescita: proprio perché l'indicatore va al contrario, significa confusione frequente; Difficoltà di concentrazione a 8/9 è anch'esso Area di crescita: tenere l'attenzione alta è faticoso. I due non si compensano: si rinforzano. Quando ti disorienti, la concentrazione si indebolisce; quando la concentrazione cede, la mente si disperde e il disorientamento cresce. È un cerchio stretto, non due difetti separati.

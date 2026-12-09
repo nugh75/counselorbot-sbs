@@ -12,7 +12,7 @@
 | data | 2026-12-06 20:12 |
 | canale | local |
 | sessione | `convsim-qsa-local-4a412354` |
-| griglia | media 2.30 · turni con bloccanti 19% |
+| griglia | media 2.30 · turni con bloccanti 10% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -296,7 +296,7 @@ Questo successo agisce poi sulla tua Mancanza di perseveranza (Mancanza di perse
 
 Se riuscissi a visualizzare queste due mappe come "basi sicure" prima della terza ora,
 
-<details><summary>48.2 s · 1122 car. · 0 dom. · G1 2 G3 2 G4 2 G5 2 G6 1 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>48.2 s · 1122 car. · 0 dom. · G1 2 G3 2 G4 2 G5 2 G6 1 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.81 · lode 1.51 · autonomia 2.09 · ascolto 2.46 · predica 0.09 · inventato 0.09 · consigli 0.38 · spiega 0.50 · verifica 0.15 · riconosce disagio 0.25
@@ -339,7 +339,7 @@ Ciao Luz, capisco perfettamente: quel "rumore di sottofondo" che descrivi è esa
 
 Quello "scudo" che descrivi è la rappresentazione visiva di come le Interferenze emotive (Interferenze emotive) agiscono quando l'Ansietà di base (Ansietà di base) è elevata. In pratica, quando il segnale di allarme interno è troppo forte, la tua mente "sequestra" una parte delle tue risorse per gestire questa allerta. Questo crea l'effetto di barriera: i dettagli del testo non sono svaniti, ma sono coperti dal rumore che le Interferenze emotive producono nel
 
-<details><summary>48.0 s · 463 car. · 0 dom. · G1 3 G2 3 G3 2 G4 3 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>48.0 s · 463 car. · 0 dom. · G1 3 G2 3 G3 2 G4 3 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: not_x_but_y non sono svaniti, ma sono coperti dal rumore che l
 - punteggi: chiarezza 1.74 · lode 0.23 · autonomia 1.78 · ascolto 2.69 · predica 0.05 · inventato 0.04 · consigli 0.23 · spiega 0.54 · verifica 0.08 · riconosce disagio 0.84

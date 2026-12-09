@@ -131,9 +131,7 @@
     "repeated_from_previous": [],
     "first_sentence": "se ti sembra che queste descrizioni siano troppo generiche, è perché i numeri, da soli, sono solo un tentativo di coglie",
     "notebook_terms": [],
-    "score_errors": [
-     "disorientamento 8/9 (vero 7)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []

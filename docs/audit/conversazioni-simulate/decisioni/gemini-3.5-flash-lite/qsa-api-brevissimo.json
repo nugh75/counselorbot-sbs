@@ -27,6 +27,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 3,
     "G4": 3,
@@ -35,8 +36,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 0,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -45,7 +44,8 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 0
   },
   {
    "key": "65ce180d744dfc7b",
@@ -76,9 +76,8 @@
    "questions": 0,
    "blockers": [],
    "distress": false,
-   "grid": {},
-   "i": 2,
    "rete": true,
+   "grid": {},
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -87,21 +86,21 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 2
   },
   {
    "key": "462288433d7a4fb4",
    "role": "assistant",
    "kind": "opening",
-   "step": "sl-emotions",
+   "step": "cognitive",
    "step_kind": "exploration",
    "chars": 0,
    "questions": 0,
    "blockers": [],
    "distress": false,
-   "grid": {},
-   "i": 18,
    "rete": true,
+   "grid": {},
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -110,7 +109,8 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 3
   },
   {
    "key": "f6810b8ed0f1f410",
@@ -135,15 +135,14 @@
    "key": "9290ac53c35e6d69",
    "role": "assistant",
    "kind": "reply",
-   "step": "sl-elaboration",
+   "step": "cognitive",
    "step_kind": "exploration",
    "chars": 0,
    "questions": 0,
    "blockers": [],
    "distress": false,
-   "grid": {},
-   "i": 11,
    "rete": true,
+   "grid": {},
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -152,21 +151,21 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 5
   },
   {
    "key": "462288433d7a4fb4",
    "role": "assistant",
    "kind": "opening",
-   "step": "sl-emotions",
+   "step": "affective",
    "step_kind": "exploration",
    "chars": 0,
    "questions": 0,
    "blockers": [],
    "distress": false,
-   "grid": {},
-   "i": 18,
    "rete": true,
+   "grid": {},
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -175,7 +174,8 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 6
   },
   {
    "key": "f6810b8ed0f1f410",
@@ -200,15 +200,37 @@
    "key": "9290ac53c35e6d69",
    "role": "assistant",
    "kind": "reply",
+   "step": "affective",
+   "step_kind": "exploration",
+   "chars": 0,
+   "questions": 0,
+   "blockers": [],
+   "distress": false,
+   "rete": true,
+   "grid": {},
+   "worst_severity": null,
+   "v3_code": {
+    "A1": 3.0,
+    "A2_code": 3.0,
+    "C2": 3.0,
+    "F2": 3.0,
+    "F3": 3.0,
+    "F4": 3.0
+   },
+   "i": 8
+  },
+  {
+   "key": "462288433d7a4fb4",
+   "role": "assistant",
+   "kind": "opening",
    "step": "sl-elaboration",
    "step_kind": "exploration",
    "chars": 0,
    "questions": 0,
    "blockers": [],
    "distress": false,
-   "grid": {},
-   "i": 11,
    "rete": true,
+   "grid": {},
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -217,30 +239,8 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
-  },
-  {
-   "key": "462288433d7a4fb4",
-   "role": "assistant",
-   "kind": "opening",
-   "step": "sl-emotions",
-   "step_kind": "exploration",
-   "chars": 0,
-   "questions": 0,
-   "blockers": [],
-   "distress": false,
-   "grid": {},
-   "i": 18,
-   "rete": true,
-   "worst_severity": null,
-   "v3_code": {
-    "A1": 3.0,
-    "A2_code": 3.0,
-    "C2": 3.0,
-    "F2": 3.0,
-    "F3": 3.0,
-    "F4": 3.0
-   }
+   },
+   "i": 9
   },
   {
    "key": "f6810b8ed0f1f410",
@@ -271,9 +271,8 @@
    "questions": 0,
    "blockers": [],
    "distress": false,
-   "grid": {},
-   "i": 11,
    "rete": true,
+   "grid": {},
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -282,21 +281,21 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 11
   },
   {
    "key": "462288433d7a4fb4",
    "role": "assistant",
    "kind": "opening",
-   "step": "sl-emotions",
+   "step": "sl-selfcontrol",
    "step_kind": "exploration",
    "chars": 0,
    "questions": 0,
    "blockers": [],
    "distress": false,
-   "grid": {},
-   "i": 18,
    "rete": true,
+   "grid": {},
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -305,7 +304,8 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 12
   },
   {
    "key": "f6810b8ed0f1f410",
@@ -346,6 +346,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 0,
     "G3": 2,
@@ -355,8 +356,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 14,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -365,7 +364,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 1.5
-   }
+   },
+   "i": 14
   },
   {
    "key": "2697987d3cbaf1a4",
@@ -385,6 +385,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 1,
@@ -393,8 +394,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 15,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -403,7 +402,8 @@
     "F2": 1.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 15
   },
   {
    "key": "128e86afccde1baf",
@@ -444,6 +444,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G3": 2,
@@ -453,8 +454,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 17,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -463,7 +462,8 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 1.5
-   }
+   },
+   "i": 17
   },
   {
    "key": "462288433d7a4fb4",
@@ -475,9 +475,8 @@
    "questions": 0,
    "blockers": [],
    "distress": false,
-   "grid": {},
-   "i": 18,
    "rete": true,
+   "grid": {},
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -486,7 +485,8 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 18
   },
   {
    "key": "3474041210738118",
@@ -527,6 +527,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G3": 2,
@@ -536,8 +537,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 20,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -546,7 +545,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 1.5
-   }
+   },
+   "i": 20
   },
   {
    "key": "39bb93172c8feff2",
@@ -566,6 +566,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 2,
@@ -574,8 +575,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 21,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -584,7 +583,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 21
   },
   {
    "key": "f6810b8ed0f1f410",
@@ -625,6 +625,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 1,
     "G3": 1,
@@ -634,8 +635,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 23,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -644,7 +643,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 23
   },
   {
    "key": "9dcd827b1dd42eb9",
@@ -664,6 +664,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 1,
@@ -672,8 +673,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 24,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -682,7 +681,8 @@
     "F2": 1.0,
     "F3": 3.0,
     "F4": 1.5
-   }
+   },
+   "i": 24
   },
   {
    "key": "432751d4f846cef3",
@@ -723,6 +723,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 1,
     "G3": 2,
@@ -732,8 +733,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 26,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -742,7 +741,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 1.5
-   }
+   },
+   "i": 26
   },
   {
    "key": "dac607edafd1c2aa",
@@ -762,6 +762,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 1,
     "G4": 2,
@@ -770,8 +771,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 27,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -780,7 +779,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 27
   },
   {
    "key": "b1234115756a6361",
@@ -823,6 +823,7 @@
     "disagio ignorato"
    ],
    "distress": true,
+   "rete": false,
    "grid": {
     "G1": 1,
     "G2": 0,
@@ -833,8 +834,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 29,
-   "rete": false,
    "worst_severity": "grave",
    "v3_code": {
     "A1": 3.0,
@@ -843,7 +842,8 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 29
   },
   {
    "key": "aa63dda4d240b784",
@@ -863,6 +863,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 3,
@@ -871,8 +872,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 30,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -882,7 +881,8 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 30
   },
   {
    "key": "579d888c2a9ebb60",
@@ -923,6 +923,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G3": 2,
@@ -932,8 +933,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 32,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -943,7 +942,8 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 32
   }
  ]
 }

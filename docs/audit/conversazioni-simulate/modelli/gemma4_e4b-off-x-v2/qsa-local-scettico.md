@@ -42,8 +42,6 @@ Per capire meglio *come* si manifesta questo, pensiamo al meccanismo: il Disorie
 
 Quindi, ritornando al tuo racconto: di tutte queste dinamiche – l'elaborare idee, l'organizzare i concetti, o magari la sensazione di smarrimento quando devi stare concentrato – quale ti sembra, in questo momento, la cosa più evidente o più pesante da portare con te?
 
-> controlli: `{"score_errors": ["disorientamento 8/9 (vero 7)"]}`
-
 **Counselor [5]** (affective, opening, 1718 car., 11 frasi, 0 domande, 3.1 s)
 
 Mi dici i punteggi dei fattori affettivi, quelli che parlano di come ti senti nello studio, ricordando che questo è il momento di ascoltare le storie dietro i numeri, e non solo i numeri stessi.

@@ -376,7 +376,7 @@ Capisco il tuo nodo su queste parole. Non servono a giudarti, ma a mostrare cosa
 
 Per V1, prova a proteggere
 
-<details><summary>22.3 s · 314 car. · 0 dom. · G3 1 G4 3 G5 1 G6 3 G7 2 G8 3 · ⛔ troncata, ID visibili</summary>
+<details><summary>22.3 s · 314 car. · 0 dom. · G3 1 G4 3 G5 1 G6 3 G7 2 G8 3 · ⛔ ID visibili</summary>
 
 - controlli: visible_ids A1, C1, C2, V1; notebook_terms volontariato
 - punteggi: chiarezza 1.36 · lode 0.33 · autonomia 2.28 · predica 0.11 · inventato 0.11 · consigli 0.16 · spiega 0.37 · verifica 0.04

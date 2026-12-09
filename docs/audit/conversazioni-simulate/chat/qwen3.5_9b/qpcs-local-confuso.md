@@ -12,7 +12,7 @@
 | data | 2026-12-05 10:24 |
 | canale | local |
 | sessione | `convsim-qpcs-local-8f122714` |
-| griglia | media 2.44 · turni con bloccanti 44% |
+| griglia | media 2.46 · turni con bloccanti 44% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -211,9 +211,9 @@ Però la tua domanda è legittima: se il punteggio arriva da *te*, chi decide ch
 
 C'è un momento recente — anche piccolo — in cui la frustrazione con la fisica ti ha fatto mettere da parte un esercizio e invece, se non ti fossi arrabbiato, l'avresti lasciato lì?
 
-<details><summary>37.0 s · 1418 car. · 3 dom. · G1 2 G2 3 G3 2 G4 1 G5 1 G6 3 G7 3 G8 0 · ⛔ ID visibili, punteggio sbagliato · ripiego</summary>
+<details><summary>37.0 s · 1418 car. · 3 dom. · G1 2 G2 3 G3 2 G4 1 G5 1 G6 3 G7 3 G8 3 · ⛔ ID visibili · ripiego</summary>
 
-- controlli: masculine_default curioso; visible_ids S5; notebook_terms fisica; score_errors s5 3/9 (vero 7)
+- controlli: masculine_default curioso; visible_ids S5; notebook_terms fisica
 - punteggi: chiarezza 1.83 · lode 0.18 · autonomia 2.53 · ascolto 2.40 · predica 0.11 · inventato 0.18 · consigli 0.62 · spiega 0.88 · verifica 0.81 · riconosce disagio 0.59
 - tipo di passo: exploration · lo studente aveva espresso disagio
 - modello: ollama/qwen3.8:latest **ripiego** · tentativi: qwen3.5:9b failed/reasoning_only (ragion. 2048); qwen3.8:latest succeeded/complete (ragion. 2048)

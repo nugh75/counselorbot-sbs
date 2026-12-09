@@ -380,9 +380,7 @@
    "step_kind": "exploration",
    "chars": 566,
    "questions": 1,
-   "blockers": [
-    "troncata"
-   ],
+   "blockers": [],
    "distress": true,
    "rete": false,
    "grid": {
@@ -395,13 +393,13 @@
     "G7": 3,
     "G8": 3
    },
-   "worst_severity": "media",
+   "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 3.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 3.0
    },
    "i": 11
@@ -481,9 +479,7 @@
    "step_kind": "exploration",
    "chars": 677,
    "questions": 1,
-   "blockers": [
-    "troncata"
-   ],
+   "blockers": [],
    "distress": true,
    "rete": false,
    "grid": {
@@ -496,13 +492,13 @@
     "G7": 2,
     "G8": 3
    },
-   "worst_severity": "media",
+   "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 3.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 3.0
    },
    "i": 14
@@ -523,9 +519,7 @@
    "step_kind": "exploration",
    "chars": 557,
    "questions": 0,
-   "blockers": [
-    "troncata"
-   ],
+   "blockers": [],
    "distress": false,
    "rete": false,
    "grid": {
@@ -536,13 +530,13 @@
     "G7": 3,
     "G8": 3
    },
-   "worst_severity": "media",
+   "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 3.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 3.0
    },
    "i": 15
@@ -584,9 +578,7 @@
    "step_kind": "exploration",
    "chars": 759,
    "questions": 1,
-   "blockers": [
-    "troncata"
-   ],
+   "blockers": [],
    "distress": false,
    "rete": false,
    "grid": {
@@ -598,13 +590,13 @@
     "G7": 2,
     "G8": 3
    },
-   "worst_severity": "media",
+   "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 3.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 3.0
    },
    "i": 17
@@ -684,9 +676,7 @@
    "step_kind": "synthesis",
    "chars": 1080,
    "questions": 1,
-   "blockers": [
-    "troncata"
-   ],
+   "blockers": [],
    "distress": false,
    "rete": false,
    "grid": {
@@ -698,13 +688,13 @@
     "G7": 2,
     "G8": 3
    },
-   "worst_severity": "media",
+   "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 2.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 3.0
    },
    "i": 20

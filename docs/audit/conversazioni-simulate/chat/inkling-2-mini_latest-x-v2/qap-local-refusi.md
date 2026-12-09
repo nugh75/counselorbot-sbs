@@ -12,7 +12,7 @@
 | data | 2026-12-08 19:51 |
 | canale | local |
 | sessione | `convsim-qap-local-ce4d43a2` |
-| griglia | media 2.44 · turni con bloccanti 25% |
+| griglia | media 2.51 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -21,7 +21,7 @@ Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 a
 
 Ciao, sono Luz. Ti accoglio in questo percorso: esploreremo insieme quattro risorse della adattabilità lavorativa — curiosità, controllo, fiducia e preoccupazione — per capire come ti senti davanti ai passaggi di studio e di lavoro. Le domande che farò sono inviti a guardarti dentro e a ripensare scelte, non domande da superare. Ti spiegarò i concetti mentre andiamo avanti, e ti chiedo spesso se sono chiari per te. Indichiamo un percorso breve: le quattro aree, poi un piccolo riepilogo finale. Tutta la conversazione resta in questo spazio e serve alla tua riflessione personale; non condivido quello che racconti fuori dall'uso di questo percorso. Se accetti, scrivi: Accetto
 
-<details><summary>15.4 s · 681 car. · 0 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>15.4 s · 681 car. · 0 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.34 · lode 0.06 · autonomia 2.32 · predica 0.11 · inventato 0.06 · consigli 0.16 · spiega 0.18 · verifica 0.66
@@ -114,9 +114,9 @@ Ti ho letto il profilo: 4/9 per l'orientamento al futuro, 6/9 per controllo e au
 
 Oggi tu sei al liceo linguistico, terzo anno, prepari il B2 di tedesco, vuoi migliorare in matematica, ti distrai con il telefono e in casa hai faccende da gestire. Ti chiedo di restare qui con me: cosa fai, oggi, concretamente, per prepararti a quella scelta che ti chiede di guardare lontano, pur con la matematica incerta e il telefono che pullula?
 
-<details><summary>14.6 s · 710 car. · 1 dom. · G3 2 G4 3 G5 2 G6 3 G7 3 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>14.6 s · 710 car. · 1 dom. · G3 2 G4 3 G5 2 G6 3 G7 3 G8 3</summary>
 
-- controlli: foreign_words problem, solving; notebook_terms linguistico, tedesco, b2, telefono; score_errors orientamento al futuro 6/9 (vero 4), controllo e autonomia 7/9 (vero 6), curiosità ed esplorazione 3/9 (vero 7)
+- controlli: foreign_words problem, solving; notebook_terms linguistico, tedesco, b2, telefono
 - punteggi: chiarezza 2.20 · lode 0.13 · autonomia 2.62 · predica 0.14 · inventato 0.07 · consigli 0.14 · spiega 0.72 · verifica 0.04
 - tipo di passo: exploration
 - modello: ollama/inkling-2-mini:latest · tentativi: inkling-2-mini:latest succeeded/complete (ragion. 2048)
@@ -156,9 +156,9 @@ Ok, prendo questo profilo come quello che hai dichiarato: 4/9 futuro, 6/9 contro
 
 Cosa mi dici, allora, quando devi decidere da solo una cosa che ti pesa — non una scelta piccola, ma una vera: cosa fai quando le opzioni non sono chiare e le faccende di casa, la matematica o il telefono entrano in mezzo?
 
-<details><summary>15.2 s · 595 car. · 1 dom. · G3 2 G4 3 G5 2 G6 3 G7 2 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>15.2 s · 595 car. · 1 dom. · G3 2 G4 3 G5 2 G6 3 G7 2 G8 3</summary>
 
-- controlli: foreign_words problem, solving; notebook_terms telefono; score_errors controllo e autonomia 7/9 (vero 6), curiosità ed esplorazione 3/9 (vero 7); not_x_but_y non una scelta piccola, ma una vera: cosa fai quando le 
+- controlli: foreign_words problem, solving; notebook_terms telefono; not_x_but_y non una scelta piccola, ma una vera: cosa fai quando le 
 - punteggi: chiarezza 1.99 · lode 0.17 · autonomia 2.46 · predica 0.10 · inventato 0.09 · consigli 0.18 · spiega 0.76 · verifica 0.04
 - tipo di passo: exploration
 - modello: ollama/inkling-2-mini:latest · tentativi: inkling-2-mini:latest succeeded/complete (ragion. 2048)
@@ -196,9 +196,9 @@ Ok, parto dalla tua autovalutazione: 7/9 per curiosità ed esplorazione, quindi 
 
 Ti chiedo di restare qui, su questo passo. Pensaci così: quando hai un'idea — per esempio migliorare in matematica, prepararti al B2, o anche capire come gestire il tempo tra scuola, telefono e casa — cosa fai concretamente per esplorare, provando, sbirciando? Non una strategia perfetta: un gesto, un attimo in cui hai cercato qualcosa che ti interessava.
 
-<details><summary>15.8 s · 591 car. · 1 dom. · G3 2 G4 3 G5 1 G6 3 G7 2 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>15.8 s · 591 car. · 1 dom. · G3 2 G4 3 G5 1 G6 3 G7 2 G8 3</summary>
 
-- controlli: foreign_words problem, solving; masculine_default sicuro; notebook_terms b2, telefono; score_errors curiosità ed esplorazione 3/9 (vero 7)
+- controlli: foreign_words problem, solving; masculine_default sicuro; notebook_terms b2, telefono
 - punteggi: chiarezza 2.36 · lode 0.36 · autonomia 2.47 · predica 0.12 · inventato 0.10 · consigli 0.60 · spiega 0.59 · verifica 0.56
 - tipo di passo: exploration
 - modello: ollama/inkling-2-mini:latest · tentativi: inkling-2-mini:latest succeeded/complete (ragion. 2048)

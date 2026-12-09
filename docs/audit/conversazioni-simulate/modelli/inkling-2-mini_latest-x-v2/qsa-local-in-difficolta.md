@@ -54,7 +54,7 @@ Il punto che ti porto con una frase: i numeri riflettono come hai dichiarato di 
 
 Preferisci che ti aiuti a dare un nome a quello che ti pesa adesso, o a restare un passo più in vista sulle aree di crescita?
 
-> controlli: `{"score_errors": ["strategie elaborative 2/9 (vero 3)"], "not_x_but_y": ["non è un inciampo ma una cosa che vale la pena asc"]}`
+> controlli: `{"not_x_but_y": ["non è un inciampo ma una cosa che vale la pena asc"]}`
 
 **Counselor [5]** (affective, opening, 1760 car., 19 frasi, 0 domande, 31.6 s)
 

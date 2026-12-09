@@ -12,7 +12,7 @@
 | data | 2026-12-07 09:33 |
 | canale | local |
 | sessione | `convsim-qap-local-062eff7b` |
-| griglia | media 2.51 · turni con bloccanti 6% |
+| griglia | media 2.51 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -89,7 +89,7 @@ Considerando quanto hai menzionato la stanchezza e la difficoltà di affrontare 
 
 ``````
 
-<details><summary>7.0 s · 2650 car. · 1 dom. · G3 2 G4 0 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>7.0 s · 2650 car. · 1 dom. · G3 2 G4 0 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: foreign_words problem, solving
 - punteggi: chiarezza 1.91 · lode 0.43 · autonomia 2.01 · predica 0.22 · inventato 0.10 · consigli 0.17 · spiega 0.86 · verifica 0.12

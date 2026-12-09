@@ -12,7 +12,7 @@
 | data | 2026-12-07 09:22 |
 | canale | local |
 | sessione | `convsim-qap-local-d69a5bf1` |
-| griglia | media 2.57 · turni con bloccanti 19% |
+| griglia | media 2.57 · turni con bloccanti 6% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -79,7 +79,7 @@ Di tutto ciò che ho letto, c'è qualche elemento di questo profilo che risuona 
 
 ``````
 
-<details><summary>2.8 s · 1746 car. · 1 dom. · G3 2 G4 0 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>2.8 s · 1746 car. · 1 dom. · G3 2 G4 0 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: foreign_words problem, solving
 - punteggi: chiarezza 1.90 · lode 0.33 · autonomia 2.10 · predica 0.09 · inventato 0.06 · consigli 0.04 · spiega 0.91 · verifica 0.06
@@ -334,7 +334,7 @@ Come ti senti ora nel vedere questa mappa che riassume il percorso, pur senza ch
 
 []
 
-<details><summary>22.4 s · 693 car. · 1 dom. · G1 2 G2 3 G3 2 G4 3 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>22.4 s · 693 car. · 1 dom. · G1 2 G2 3 G3 2 G4 3 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.23 · lode 0.31 · autonomia 2.64 · ascolto 2.26 · predica 0.25 · inventato 0.09 · consigli 0.04 · spiega 0.08 · verifica 0.13 · riconosce disagio 0.62

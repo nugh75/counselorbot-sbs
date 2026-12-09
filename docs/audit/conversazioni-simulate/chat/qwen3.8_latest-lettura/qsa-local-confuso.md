@@ -12,7 +12,7 @@
 | data | 2026-12-06 03:12 |
 | canale | local |
 | sessione | `convsim-qsa-local-aa79c035` |
-| griglia | media 2.40 · turni con bloccanti 35% |
+| griglia | media 2.40 · turni con bloccanti 30% |
 | decision model | in generazione: sì: lettura tev1:4b-q4_K_M · strategie tev1:4b-q4_K_M · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -530,7 +530,7 @@ Disorientamento – dividi lo studio in blocchi da 25 minuti, con un obiettivo s
 
 Ansietà di base – prima di iniziare, fai tre respiri lenti e nomea a
 
-<details><summary>26.1 s · 673 car. · 0 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>26.1 s · 673 car. · 0 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.09 · lode 0.05 · autonomia 1.72 · predica 0.21 · inventato 0.05 · consigli 0.97 · spiega 0.37 · verifica 0.06

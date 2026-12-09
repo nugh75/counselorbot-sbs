@@ -12,7 +12,7 @@
 | data | 2026-12-06 09:30 |
 | canale | local |
 | sessione | `convsim-qsa-local-53f88df0` |
-| griglia | media 2.38 · turni con bloccanti 24% |
+| griglia | media 2.38 · turni con bloccanti 19% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -195,7 +195,7 @@ Disorientamento e Difficoltà di concentrazione si alimentano a vicenda. Se non 
 
 Autoregolazione a 4 non
 
-<details><summary>25.8 s · 441 car. · 0 dom. · G3 2 G4 3 G5 2 G6 3 G7 1 G8 3 · ⛔ troncata</summary>
+<details><summary>25.8 s · 441 car. · 0 dom. · G3 2 G4 3 G5 2 G6 3 G7 1 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.86 · lode 0.05 · autonomia 1.44 · predica 0.12 · inventato 0.09 · consigli 0.43 · spiega 0.65 · verifica 0.03

@@ -12,7 +12,7 @@
 | data | 2026-12-05 09:05 |
 | canale | local |
 | sessione | `convsim-ztpi-local-0d2456de` |
-| griglia | media 2.25 · turni con bloccanti 12% |
+| griglia | media 2.25 · turni con bloccanti 6% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -152,7 +152,7 @@ boh, non so
 
 Il tuo fattore Presente Edonistico è a 6 su 9, e la tua zona rientra nella fascia "Vicino al profilo equilibrato". Questo valore misura la capacità di apprezzare il qui e ora, di vivere intensamente i momenti attuali senza farsi distrarre troppo dal futuro o dalla nostalgia. Quando parliamo di 'edonistico', intendiamo la sensibilità a cogliere piaceri semplici mentre accadono: un codice che funziona bene, una partita di calcio che inizia, una pausa con gli amici. Con un punteggio vicino all'equilibrio, il tuo rapporto col presente è solido ma non esagerato: riesci a goderti l'impegno senza sentirti schiacciato dall'ansia per quanto non sia ancora arrivato. Studiare può risultare stimolante se la materia ti incuriosisce immediatamente, perché questo fattore ti aiuta a immergerti nell'azione senza aspettare che il risultato arrivi da solo. Tuttavia, se un compito richiede molta pazienza o pianificazione lenta, potresti tendere a stancarti se non trovi ricompense immediate nell'apprendimento stesso. Questo non è necessariamente negativo: spesso indica che cerchi motivazione nel movimento e nell'esperienza diretta piuttosto che in obiettivi astratti lontani. Nel tuo caso, la difficoltà con i libri potrebbe derivare da un bisogno di feedback più veloce, mentre il computer ti offre quel riscontro diretto che attiva questa dimensione presente. Il tuo approccio al tempo sembra quindi
 
-<details><summary>24.5 s · 1398 car. · 0 dom. · G1 2 G3 2 G4 1 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>24.5 s · 1398 car. · 0 dom. · G1 2 G3 2 G4 1 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: foreign_words feedback; masculine_default arrivato; notebook_terms computer
 - punteggi: chiarezza 1.79 · lode 0.22 · autonomia 2.19 · ascolto 1.84 · predica 0.08 · inventato 0.08 · consigli 0.46 · spiega 0.94 · verifica 0.30 · riconosce disagio 0.28

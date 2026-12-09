@@ -711,9 +711,7 @@
    "step_kind": "advice",
    "chars": 876,
    "questions": 2,
-   "blockers": [
-    "troncata"
-   ],
+   "blockers": [],
    "distress": false,
    "rete": false,
    "grid": {
@@ -724,14 +722,14 @@
     "G7": 3,
     "G8": 3
    },
-   "worst_severity": "media",
+   "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
     "E3": 3.0,
     "C2": 1.5,
     "F2": 2.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 1.5
    },
    "i": 21

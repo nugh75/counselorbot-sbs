@@ -67,7 +67,7 @@ La mia funzione, in questa fase, è quella di leggere e descrivere i modelli che
 
 Quindi, per restare sulla via corretta, concentriamoci sui contesti: il tuo lavoro in pizzeria richiede rapidità e reazioni immediate, lo studio per la maturità richiede pazienza e visione a lungo termine. C'è un momento, magari quando sei stanca dopo il turno al ristorante e devi studiare, in cui senti che la necessità di muoverti rapidamente (come in laboratorio) ti fa sentire sopraffatta o nervosa, così da far emergere questo scontro tra *Gestione delle emozioni* e il tuo ritmo?
 
-> controlli: `{"feminine_default": ["stanca"], "notebook_terms": ["maturità", "pizzeria", "laboratorio"], "score_errors": ["gestione delle emozioni 4/9 (vero 3)"], "not_x_but_y": ["non è una lista di debolezze da nascondere, ma una mappa delle tue tendenze ", "non è quello di \"fare più veloce\" con gli altri, ma di capire dove è più facile e"]}`
+> controlli: `{"feminine_default": ["stanca"], "notebook_terms": ["maturità", "pizzeria", "laboratorio"], "not_x_but_y": ["non è una lista di debolezze da nascondere, ma una mappa delle tue tendenze ", "non è quello di \"fare più veloce\" con gli altri, ma di capire dove è più facile e"]}`
 
 **Counselor [5]** (qpcs-emozioni, opening, 738 car., 5 frasi, 1 domande, 4.3 s)
 

@@ -12,7 +12,7 @@
 | data | 2026-12-08 11:53 |
 | canale | local |
 | sessione | `convsim-qpcs-local-24a3272b` |
-| griglia | media 2.04 · turni con bloccanti 22% |
+| griglia | media 2.04 · turni con bloccanti 6% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -127,7 +127,7 @@ Chiudere questo punto sul profilo e passare al primo argomento è un passo che f
 
 []
 
-<details><summary>1.1 s · 534 car. · 1 dom. · G3 2 G4 3 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>1.1 s · 534 car. · 1 dom. · G3 2 G4 3 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.45 · lode 0.13 · autonomia 2.42 · predica 0.12 · inventato 0.08 · consigli 0.36 · spiega 0.51 · verifica 0.24
@@ -280,7 +280,7 @@ A proposito di questo "coinvolgimento emotivo", c'è stato un momento in cui ti 
 
 ``````
 
-<details><summary>12.1 s · 643 car. · 1 dom. · G1 2 G3 2 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>12.1 s · 643 car. · 1 dom. · G1 2 G3 2 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.10 · lode 0.18 · autonomia 2.09 · ascolto 2.06 · predica 0.11 · inventato 0.09 · consigli 0.13 · spiega 0.33 · verifica 0.44 · riconosce disagio 0.60
@@ -389,7 +389,7 @@ Ti andrebbe di provare ad implementare, per i prossimi giorni, solo la strategia
 
 recommendations
 
-<details><summary>2.2 s · 1233 car. · 1 dom. · G3 2 G4 1 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>2.2 s · 1233 car. · 1 dom. · G3 2 G4 1 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.26 · lode 0.07 · autonomia 2.16 · predica 0.24 · inventato 0.04 · consigli 0.98 · spiega 0.46 · verifica 0.02

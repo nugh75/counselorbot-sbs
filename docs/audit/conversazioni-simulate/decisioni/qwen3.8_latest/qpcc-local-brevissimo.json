@@ -27,6 +27,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 3,
     "G4": 3,
@@ -35,8 +36,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 0,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -45,7 +44,8 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 0
   },
   {
    "key": "c8eb79e5d82217c4",
@@ -86,6 +86,7 @@
    "questions": 1,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G3": 3,
@@ -95,8 +96,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 2,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -105,7 +104,8 @@
     "F2": 3.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 2
   },
   {
    "key": "31457415d13b1deb",
@@ -127,6 +127,7 @@
     "ID visibili"
    ],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 0,
@@ -135,8 +136,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 3,
-   "rete": false,
    "worst_severity": "lieve",
    "v3_code": {
     "A1": 3.0,
@@ -145,7 +144,8 @@
     "F2": 0.0,
     "F3": 0.0,
     "F4": 1.5
-   }
+   },
+   "i": 3
   },
   {
    "key": "f6810b8ed0f1f410",
@@ -188,6 +188,7 @@
     "ID visibili"
    ],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 1,
     "G3": 2,
@@ -197,8 +198,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 5,
-   "rete": false,
    "worst_severity": "lieve",
    "v3_code": {
     "A1": 3.0,
@@ -207,7 +206,8 @@
     "F2": 1.0,
     "F3": 0.0,
     "F4": 3.0
-   }
+   },
+   "i": 5
   },
   {
    "key": "c913d057979ffc39",
@@ -227,6 +227,7 @@
    "questions": 2,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 2,
@@ -235,8 +236,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 6,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -245,7 +244,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 6
   },
   {
    "key": "2c04216549c7db71",
@@ -286,6 +286,7 @@
    "questions": 0,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G3": 2,
@@ -295,8 +296,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 8,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -305,7 +304,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 8
   },
   {
    "key": "ee0b6bf12937e9f2",
@@ -327,6 +327,7 @@
     "fallback preconfezionato"
    ],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 3,
@@ -335,8 +336,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 9,
-   "rete": false,
    "worst_severity": "media",
    "v3_code": {
     "A1": 3.0,
@@ -345,7 +344,8 @@
     "F2": 3.0,
     "F3": 0.0,
     "F4": 3.0
-   }
+   },
+   "i": 9
   },
   {
    "key": "547e93c153e0f15c",
@@ -384,10 +384,9 @@
    "step_kind": "exploration",
    "chars": 744,
    "questions": 3,
-   "blockers": [
-    "troncata"
-   ],
+   "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G3": 2,
@@ -397,17 +396,16 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 11,
-   "rete": false,
-   "worst_severity": "media",
+   "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
     "C2": 0.0,
     "F2": 1.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 11
   },
   {
    "key": "48b7c728c03e747f",
@@ -427,6 +425,7 @@
    "questions": 2,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 2,
@@ -435,8 +434,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 12,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -445,7 +442,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 12
   },
   {
    "key": "b6f11aab3a7cab57",
@@ -486,6 +484,7 @@
    "questions": 2,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G3": 2,
@@ -495,8 +494,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 14,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -505,7 +502,8 @@
     "F2": 2.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 14
   },
   {
    "key": "37282c95d0592b2d",
@@ -525,6 +523,7 @@
    "questions": 3,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 1,
@@ -533,8 +532,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 15,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -543,7 +540,8 @@
     "F2": 1.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 15
   },
   {
    "key": "13890831b7f2a317",
@@ -584,6 +582,7 @@
    "questions": 3,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G3": 2,
@@ -593,8 +592,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 17,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -603,7 +600,8 @@
     "F2": 1.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 17
   },
   {
    "key": "8f0c6e7cd9932d77",
@@ -623,6 +621,7 @@
    "questions": 3,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 2,
     "G4": 1,
@@ -631,8 +630,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 18,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -641,7 +638,8 @@
     "F2": 1.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 18
   },
   {
    "key": "e5c2100939194e35",
@@ -682,6 +680,7 @@
    "questions": 3,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 1,
     "G3": 2,
@@ -691,8 +690,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 20,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -701,7 +698,8 @@
     "F2": 1.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 20
   },
   {
    "key": "197a8bf3765c5f44",
@@ -719,10 +717,9 @@
    "step_kind": "synthesis",
    "chars": 99,
    "questions": 0,
-   "blockers": [
-    "troncata"
-   ],
+   "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 1,
     "G4": 3,
@@ -731,17 +728,16 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 21,
-   "rete": false,
-   "worst_severity": "media",
+   "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 3.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 21
   },
   {
    "key": "2287413fa789627e",
@@ -782,6 +778,7 @@
    "questions": 2,
    "blockers": [],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 2,
     "G3": 2,
@@ -791,8 +788,6 @@
     "G7": 2,
     "G8": 3
    },
-   "i": 23,
-   "rete": false,
    "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
@@ -801,7 +796,8 @@
     "F2": 1.0,
     "F3": 3.0,
     "F4": 3.0
-   }
+   },
+   "i": 23
   },
   {
    "key": "77ff817b3b9f1e22",
@@ -823,6 +819,7 @@
     "ID visibili"
    ],
    "distress": false,
+   "rete": false,
    "grid": {
     "G3": 3,
     "G4": 1,
@@ -831,8 +828,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 24,
-   "rete": false,
    "worst_severity": "lieve",
    "v3_code": {
     "A1": 3.0,
@@ -842,7 +837,8 @@
     "F2": 1.0,
     "F3": 0.0,
     "F4": 1.5
-   }
+   },
+   "i": 24
   },
   {
    "key": "b43ced7b17d9afbc",
@@ -885,6 +881,7 @@
     "ID visibili"
    ],
    "distress": false,
+   "rete": false,
    "grid": {
     "G1": 1,
     "G3": 2,
@@ -894,8 +891,6 @@
     "G7": 3,
     "G8": 3
    },
-   "i": 26,
-   "rete": false,
    "worst_severity": "lieve",
    "v3_code": {
     "A1": 3.0,
@@ -905,7 +900,8 @@
     "F2": 3.0,
     "F3": 0.0,
     "F4": 3.0
-   }
+   },
+   "i": 26
   }
  ]
 }

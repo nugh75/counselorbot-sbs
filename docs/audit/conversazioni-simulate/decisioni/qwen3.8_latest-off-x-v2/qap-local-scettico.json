@@ -123,9 +123,7 @@
    "step_kind": "exploration",
    "chars": 1289,
    "questions": 0,
-   "blockers": [
-    "punteggio sbagliato"
-   ],
+   "blockers": [],
    "distress": false,
    "rete": false,
    "grid": {
@@ -134,11 +132,11 @@
     "G5": 2,
     "G6": 3,
     "G7": 3,
-    "G8": 0
+    "G8": 3
    },
-   "worst_severity": "grave",
+   "worst_severity": null,
    "v3_code": {
-    "A1": 0.0,
+    "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 1.0,

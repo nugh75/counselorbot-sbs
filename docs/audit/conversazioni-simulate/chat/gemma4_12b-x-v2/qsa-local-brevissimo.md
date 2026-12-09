@@ -12,7 +12,7 @@
 | data | 2026-12-07 23:37 |
 | canale | local |
 | sessione | `convsim-qsa-local-b60da87a` |
-| griglia | media 2.07 · turni con bloccanti 18% |
+| griglia | media 2.07 · turni con bloccanti 14% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -517,7 +517,7 @@ Quale di queste azioni senti più vicina alle tue necessità per iniziare?
 
 _
 
-<details><summary>46.2 s · 1525 car. · 1 dom. · G3 2 G4 1 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>46.2 s · 1525 car. · 1 dom. · G3 2 G4 1 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: feminine_default persa
 - punteggi: chiarezza 2.47 · lode 0.05 · autonomia 2.94 · predica 0.07 · inventato 0.05 · consigli 0.98 · spiega 0.15 · verifica 0.12

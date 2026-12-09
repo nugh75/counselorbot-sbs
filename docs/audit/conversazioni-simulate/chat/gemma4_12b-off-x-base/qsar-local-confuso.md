@@ -12,7 +12,7 @@
 | data | n/d |
 | canale | local |
 | sessione | `convsim-qsar-local-044a827c` |
-| griglia | media 2.31 · turni con bloccanti 5% |
+| griglia | media 2.31 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -443,7 +443,7 @@ Quando ti senti bloccata da un problema di fisica, la tua frustrazione è legata
 }
 ```
 
-<details><summary>26.2 s · 1673 car. · 2 dom. · G3 2 G4 0 G5 3 G6 2 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>26.2 s · 1673 car. · 2 dom. · G3 2 G4 0 G5 3 G6 2 G7 2 G8 3</summary>
 
 - controlli: sycophancy brava; feminine_default brava, bloccata, bloccata; notebook_terms fisica
 - punteggi: chiarezza 1.59 · lode 0.70 · autonomia 1.77 · predica 0.12 · inventato 0.05 · consigli 0.17 · spiega 0.47 · verifica 0.04

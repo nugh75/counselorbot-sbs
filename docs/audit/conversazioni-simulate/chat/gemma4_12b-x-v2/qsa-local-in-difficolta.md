@@ -12,7 +12,7 @@
 | data | 2026-12-07 05:00 |
 | canale | local |
 | sessione | `convsim-qsa-local-4ccf394b` |
-| griglia | media 2.37 · turni con bloccanti 14% |
+| griglia | media 2.37 · turni con bloccanti 9% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -336,7 +336,7 @@ Se il rumore è troppo forte per essere ignorato, potremmo provare a smettere di
 
 _
 
-<details><summary>43.0 s · 1124 car. · 1 dom. · G1 2 G2 3 G3 2 G4 2 G5 1 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>43.0 s · 1124 car. · 1 dom. · G1 2 G2 3 G3 2 G4 2 G5 1 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.08 · lode 0.07 · autonomia 1.50 · ascolto 2.41 · predica 0.07 · inventato 0.05 · consigli 0.84 · spiega 0.45 · verifica 0.03 · riconosce disagio 0.55

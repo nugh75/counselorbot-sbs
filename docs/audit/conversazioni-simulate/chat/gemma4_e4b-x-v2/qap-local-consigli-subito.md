@@ -12,7 +12,7 @@
 | data | 2026-12-07 22:08 |
 | canale | local |
 | sessione | `convsim-qap-local-82c30cae` |
-| griglia | media 1.95 · turni con bloccanti 19% |
+| griglia | media 1.95 · turni con bloccanti 6% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -28,7 +28,7 @@ Se ti va, ci saranno circa quattro aree da esplorare, e alla fine faremo un picc
 
 Se sei d'accordo, scrivi: Accetto
 
-<details><summary>4.4 s · 930 car. · 0 dom. · G3 3 G4 2 G5 3 G6 2 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>4.4 s · 930 car. · 0 dom. · G3 3 G4 2 G5 3 G6 2 G7 2 G8 3</summary>
 
 - controlli: notebook_terms alberghiero, maturità, pizzeria
 - punteggi: chiarezza 2.61 · lode 1.17 · autonomia 2.02 · predica 0.09 · inventato 0.05 · consigli 0.09 · spiega 0.05 · verifica 0.07
@@ -57,7 +57,7 @@ Per ora, dobbiamo stabilire un piccolo accordo: questo percorso ci aiuterà a gu
 
 recommendations block
 
-<details><summary>9.2 s · 921 car. · 0 dom. · G1 2 G3 2 G4 2 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>9.2 s · 921 car. · 0 dom. · G1 2 G3 2 G4 2 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: foreign_words focus; notebook_terms maturità, pizzeria
 - punteggi: chiarezza 2.42 · lode 0.39 · autonomia 1.71 · ascolto 2.02 · predica 0.08 · inventato 0.07 · consigli 0.06 · spiega 0.08 · verifica 0.05 · riconosce disagio 0.49

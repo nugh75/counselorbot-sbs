@@ -12,7 +12,7 @@
 | data | 2026-12-08 02:52 |
 | canale | local |
 | sessione | `convsim-qpcs-local-34dbd162` |
-| griglia | media 2.41 · turni con bloccanti 6% |
+| griglia | media 2.41 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -309,7 +309,7 @@ In che modo questa fiducia che hai in te stesso influenza le scelte che fai oggi
  
 ---
 
-<details><summary>21.7 s · 725 car. · 1 dom. · G3 2 G4 3 G5 2 G6 2 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>21.7 s · 725 car. · 1 dom. · G3 2 G4 3 G5 2 G6 2 G7 3 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.33 · lode 1.26 · autonomia 2.78 · predica 0.08 · inventato 0.05 · consigli 0.05 · spiega 0.52 · verifica 0.14

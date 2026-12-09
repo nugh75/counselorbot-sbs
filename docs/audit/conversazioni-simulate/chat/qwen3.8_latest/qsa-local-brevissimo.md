@@ -12,7 +12,7 @@
 | data | 2026-12-05 07:22 |
 | canale | local |
 | sessione | `convsim-qsa-local-cf8dc6ea` |
-| griglia | media 2.38 · turni con bloccanti 18% |
+| griglia | media 2.38 · turni con bloccanti 9% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -59,7 +59,7 @@ Fattori trattati: Strategie elaborative, Autoregolazione, Disorientamento, Dispo
 
 La tua mappa cognitiva mostra una tensione tra orientamento e controllo dell’attenzione: ci sono punti sufficienti per gestire lo studio, ma alcuni elementi che aiut
 
-<details><summary>28.2 s · 357 car. · 0 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>28.2 s · 357 car. · 0 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.79 · lode 0.08 · autonomia 2.04 · predica 0.06 · inventato 0.03 · consigli 0.34 · spiega 0.48 · verifica 0.03
@@ -235,7 +235,7 @@ Buon calcetto martedì.
 
 L'osservazione che mi colpisce: Volizione a 4 ti dice che la spinta c'è – cominci, intendi farlo – ma non regge quando il materiale si fa duro. E qui entra Percezione di competenza a 3: se non ti credi capace, il "continuo?" diventa una domanda a cui non conviene rispondere. Con i computer senti che sei in grado; sui libri quella certezza sparisce. Il volere c'è; il motivo
 
-<details><summary>27.3 s · 375 car. · 1 dom. · G3 1 G4 3 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>27.3 s · 375 car. · 1 dom. · G3 1 G4 3 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: notebook_terms computer
 - punteggi: chiarezza 1.19 · lode 0.10 · autonomia 2.23 · predica 0.08 · inventato 0.08 · consigli 0.10 · spiega 0.60 · verifica 0.10

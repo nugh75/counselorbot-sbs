@@ -12,7 +12,7 @@
 | data | 2026-12-06 19:12 |
 | canale | local |
 | sessione | `convsim-qsa-local-2234c383` |
-| griglia | media 2.40 · turni con bloccanti 14% |
+| griglia | media 2.40 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -110,7 +110,7 @@ The effort of staying focused involves the connection between Concentration diff
 
 While we will explore specific techniques in the
 
-<details><summary>46.1 s · 1113 car. · 0 dom. · G1 3 G2 3 G3 2 G4 2 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>46.1 s · 1113 car. · 0 dom. · G1 3 G2 3 G3 2 G4 2 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.71 · lode 0.34 · autonomia 1.70 · ascolto 2.57 · predica 0.06 · inventato 0.06 · consigli 0.15 · spiega 0.70 · verifica 0.06 · riconosce disagio 0.74
@@ -403,7 +403,7 @@ We are exploring the social dimension, specifically your willingness to collabor
 
 Your score for Willingness to collaborate is adequate, meaning you are open to seeking
 
-<details><summary>56.2 s · 265 car. · 0 dom. · G3 2 G4 3 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>56.2 s · 265 car. · 0 dom. · G3 2 G4 3 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.83 · lode 0.19 · autonomia 2.31 · predica 0.07 · inventato 0.05 · consigli 0.06 · spiega 0.77 · verifica 0.04

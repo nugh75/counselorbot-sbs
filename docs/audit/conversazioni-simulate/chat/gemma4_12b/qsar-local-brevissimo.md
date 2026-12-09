@@ -12,7 +12,7 @@
 | data | n/d |
 | canale | local |
 | sessione | `convsim-qsar-local-287681d8` |
-| griglia | media 2.35 · turni con bloccanti 11% |
+| griglia | media 2.35 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -125,7 +125,7 @@ Ansietà e controllo delle emozioni, 6/9, è Normale. Questo fattore descrive co
 
 Volizione, 5/9, è Adeguato. Riguarda la spinta a iniziare, sostenere lo sforzo e portare avanti un'attività. Può aiutarti a continuare anche quando la materia non
 
-<details><summary>79.5 s · 616 car. · 0 dom. · G3 2 G4 3 G5 2 G6 3 G7 1 G8 3 · ⛔ troncata · ripiego</summary>
+<details><summary>79.5 s · 616 car. · 0 dom. · G3 2 G4 3 G5 2 G6 3 G7 1 G8 3 · ripiego</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.50 · lode 0.11 · autonomia 1.40 · predica 0.20 · inventato 0.04 · consigli 0.11 · spiega 0.75 · verifica 0.03
@@ -336,7 +336,7 @@ Quando la noia entra in gioco, la tua gestione delle emozioni (Ansietà e contro
 
 In queste situazioni, la noia può generare un attrito emotivo: quando il materiale non è stimolante, la tua mente può percepire la persistenza sullo studio come un compito emotivamente pesante. Ad esempio, di fronte a una spiegazione teorica molto lunga, la tua gestione emotiva deve
 
-<details><summary>46.0 s · 592 car. · 0 dom. · G1 2 G3 2 G4 3 G5 2 G6 3 G7 1 G8 3 · ⛔ troncata</summary>
+<details><summary>46.0 s · 592 car. · 0 dom. · G1 2 G3 2 G4 3 G5 2 G6 3 G7 1 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.87 · lode 0.06 · autonomia 1.29 · ascolto 2.12 · predica 0.07 · inventato 0.06 · consigli 0.06 · spiega 0.60 · verifica 0.03 · riconosce disagio 0.18

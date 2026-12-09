@@ -12,7 +12,7 @@
 | data | 2026-12-08 17:22 |
 | canale | local |
 | sessione | `convsim-qpcs-local-33cfce62` |
-| griglia | media 2.49 · turni con bloccanti 6% |
+| griglia | media 2.49 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -396,7 +396,7 @@ Quale di queste tre azioni vorresti provare per prima?
 
 _
 
-<details><summary>36.4 s · 1100 car. · 1 dom. · G3 3 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>36.4 s · 1100 car. · 1 dom. · G3 3 G4 2 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.56 · lode 0.08 · autonomia 2.92 · predica 0.11 · inventato 0.06 · consigli 0.96 · spiega 0.38 · verifica 0.08

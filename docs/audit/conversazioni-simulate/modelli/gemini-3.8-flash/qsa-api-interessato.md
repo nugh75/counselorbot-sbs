@@ -58,7 +58,7 @@ In questo momento stiamo esplorando i **Fattori Cognitivi** per chiarire a fondo
 
 Hai una domanda di chiarimento, un commento su quanto abbiamo visto, o qualcosa che vorresti spiegato di nuovo o approfondito?
 
-> controlli: `{"notebook_terms": ["approfond"], "score_errors": ["uso di organizzatori semantici 3/9 (vero 2)"]}`
+> controlli: `{"notebook_terms": ["approfond"]}`
 
 **Counselor [5]** (affective, opening, 1681 car., 11 frasi, 0 domande, 25.7 s)
 

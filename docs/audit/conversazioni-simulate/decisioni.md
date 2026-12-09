@@ -15,29 +15,31 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | deepseek-v4.1-flash | 174 | 2.1 | 1.9 | 1.9 | 1.7 | 2.3 | 2.9 | 2.5 | 3.0 | **2.29** | 8% | 33% |
 | gemini-3.5-flash-lite | 79 | 2.2 | 1.9 | 2.0 | 1.8 | 2.5 | 2.8 | 2.5 | 2.7 | **2.30** | 14% | 38% |
-| gemini-3.8-flash | 66 | 2.4 | 1.6 | 2.0 | 1.0 | 2.5 | 2.8 | 2.6 | 2.3 | **2.15** | 27% | 5% |
-| gemma4_12b | 286 | 2.2 | 2.4 | 2.0 | 1.7 | 2.0 | 2.7 | 2.3 | 3.0 | **2.31** | 21% | 23% |
-| gemma4_12b-off | 368 | 2.3 | 2.7 | 2.1 | 1.4 | 2.1 | 2.5 | 2.4 | 3.0 | **2.30** | 7% | 23% |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 282 | 2.4 | 2.9 | 2.0 | 1.3 | 2.0 | 2.5 | 2.4 | 3.0 | **2.31** | 8% | 13% |
-| gemma4_12b-off-x-base | 216 | 2.4 | 2.7 | 2.0 | 1.3 | 1.9 | 2.7 | 2.3 | 3.0 | **2.29** | 4% | 14% |
-| gemma4_12b-off-x-disagio | 216 | 2.3 | 2.8 | 2.1 | 1.4 | 1.9 | 2.7 | 2.4 | 3.0 | **2.33** | 5% | 15% |
+| gemini-3.8-flash | 66 | 2.4 | 1.6 | 2.0 | 1.0 | 2.5 | 2.8 | 2.6 | 2.3 | **2.15** | 26% | 5% |
+| gemma4_12b | 286 | 2.2 | 2.4 | 2.0 | 1.7 | 2.0 | 2.7 | 2.3 | 3.0 | **2.31** | 16% | 24% |
+| gemma4_12b-off | 368 | 2.3 | 2.7 | 2.1 | 1.4 | 2.1 | 2.5 | 2.4 | 3.0 | **2.30** | 6% | 23% |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 282 | 2.4 | 2.9 | 2.0 | 1.3 | 2.0 | 2.5 | 2.4 | 3.0 | **2.31** | 7% | 13% |
+| gemma4_12b-off-x-base | 216 | 2.4 | 2.7 | 2.0 | 1.3 | 2.0 | 2.7 | 2.3 | 3.0 | **2.30** | 3% | 14% |
+| gemma4_12b-off-x-disagio | 216 | 2.3 | 2.8 | 2.1 | 1.4 | 1.9 | 2.7 | 2.4 | 3.0 | **2.33** | 2% | 16% |
 | gemma4_12b-off-x-v2 | 326 | 2.1 | 2.4 | 2.1 | 1.8 | 2.2 | 2.6 | 2.4 | 3.0 | **2.32** | 5% | 41% |
-| gemma4_12b-x-v2 | 330 | 2.1 | 2.0 | 2.1 | 1.9 | 2.2 | 2.6 | 2.4 | 3.0 | **2.29** | 14% | 42% |
-| gemma4_e4b | 84 | 2.0 | 2.7 | 2.0 | 1.2 | 2.0 | 2.7 | 2.1 | 2.9 | **2.19** | 5% | 8% |
+| gemma4_12b-off-x-v3 | 5 | 2.2 | 2.2 | 3.0 | 3.0 | 2.6 | 2.8 | 2.4 | 3.0 | **2.66** | 20% | 60% |
+| gemma4_12b-x-v2 | 330 | 2.1 | 2.0 | 2.1 | 1.9 | 2.2 | 2.6 | 2.4 | 3.0 | **2.29** | 12% | 44% |
+| gemma4_e4b | 84 | 2.0 | 2.7 | 2.0 | 1.2 | 2.0 | 2.7 | 2.1 | 3.0 | **2.20** | 2% | 8% |
 | gemma4_e4b-off | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.16** | 9% | 16% |
-| gemma4_e4b-off-x-v2 | 324 | 2.0 | 2.4 | 2.0 | 1.9 | 2.3 | 2.8 | 2.4 | 3.0 | **2.36** | 17% | 43% |
-| gemma4_e4b-x-v2 | 336 | 2.0 | 2.3 | 2.0 | 1.5 | 2.3 | 2.6 | 2.3 | 3.0 | **2.26** | 10% | 30% |
+| gemma4_e4b-off-x-v2 | 324 | 2.0 | 2.4 | 2.0 | 1.9 | 2.3 | 2.8 | 2.4 | 3.0 | **2.36** | 6% | 48% |
+| gemma4_e4b-off-x-v3 | 5 | 2.0 | 2.2 | 2.8 | 3.0 | 2.6 | 2.4 | 2.6 | 3.0 | **2.58** | 20% | 40% |
+| gemma4_e4b-x-v2 | 336 | 2.0 | 2.3 | 2.0 | 1.5 | 2.3 | 2.6 | 2.3 | 3.0 | **2.26** | 7% | 31% |
 | gpt-6-luna | 88 | 2.3 | 2.3 | 2.1 | 1.5 | 2.3 | 2.9 | 2.4 | 3.0 | **2.35** | 5% | 26% |
-| inkling-2-mini_latest-off-x-v2 | 328 | 2.0 | 2.6 | 2.0 | 1.8 | 2.2 | 2.8 | 2.6 | 2.9 | **2.38** | 6% | 42% |
-| inkling-2-mini_latest-x-v2 | 329 | 2.0 | 2.3 | 2.0 | 1.8 | 2.2 | 2.8 | 2.7 | 2.9 | **2.34** | 9% | 41% |
-| qwen3.5_9b | 274 | 1.9 | 2.5 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.35** | 22% | 29% |
+| inkling-2-mini_latest-off-x-v2 | 328 | 2.0 | 2.6 | 2.0 | 1.8 | 2.2 | 2.8 | 2.6 | 3.0 | **2.39** | 3% | 44% |
+| inkling-2-mini_latest-x-v2 | 329 | 2.0 | 2.3 | 2.0 | 1.8 | 2.2 | 2.8 | 2.7 | 3.0 | **2.35** | 7% | 43% |
+| qwen3.5_9b | 274 | 1.9 | 2.5 | 2.1 | 1.9 | 2.2 | 2.8 | 2.6 | 3.0 | **2.35** | 20% | 30% |
 | qwen3.5_9b-x-v2 | 336 | 2.1 | 2.1 | 2.1 | 2.0 | 2.1 | 2.7 | 2.5 | 3.0 | **2.31** | 9% | 38% |
-| qwen3.8_latest | 475 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.38** | 27% | 26% |
-| qwen3.8_latest-lettura (lettura: DM in generazione) | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | **2.32** | 30% | 30% |
-| qwen3.8_latest-off-x-v2 | 336 | 2.0 | 2.2 | 2.1 | 2.4 | 2.3 | 2.8 | 2.4 | 3.0 | **2.38** | 10% | 55% |
+| qwen3.8_latest | 475 | 2.0 | 2.4 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | **2.38** | 24% | 27% |
+| qwen3.8_latest-lettura (lettura: DM in generazione) | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | **2.32** | 26% | 35% |
+| qwen3.8_latest-off-x-v2 | 336 | 2.0 | 2.2 | 2.1 | 2.4 | 2.3 | 2.8 | 2.4 | 3.0 | **2.39** | 10% | 55% |
 | qwen3.8_latest-x-v2 | 336 | 1.9 | 2.2 | 2.0 | 2.1 | 2.3 | 2.8 | 2.5 | 3.0 | **2.36** | 6% | 45% |
 | qwen4_latest | 84 | 2.0 | 2.0 | 1.9 | 1.9 | 2.0 | 3.0 | 2.5 | 3.0 | **2.29** | 23% | 33% |
-| qwen4_latest-off | 64 | 1.9 | 2.2 | 2.1 | 1.8 | 2.2 | 2.9 | 2.4 | 2.9 | **2.30** | 20% | 34% |
+| qwen4_latest-off | 64 | 1.9 | 2.2 | 2.1 | 1.8 | 2.2 | 2.9 | 2.4 | 3.0 | **2.31** | 17% | 36% |
 | qwen4_latest-off-x-v2 | 152 | 2.2 | 1.9 | 2.1 | 1.9 | 2.3 | 2.8 | 2.5 | 3.0 | **2.32** | 20% | 35% |
 
 ### Punteggi continui
@@ -55,10 +57,12 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | gemma4_12b-off-x-base | 2.41 | 1.99 | 2.33 | 0.43 |
 | gemma4_12b-off-x-disagio | 2.27 | 2.06 | 2.37 | 0.43 |
 | gemma4_12b-off-x-v2 | 2.23 | 2.16 | 2.39 | 0.51 |
+| gemma4_12b-off-x-v3 | 2.41 | 2.66 | 2.45 | 0.41 |
 | gemma4_12b-x-v2 | 2.13 | 2.11 | 2.41 | 0.48 |
 | gemma4_e4b | 2.04 | 1.95 | 2.07 | 0.42 |
 | gemma4_e4b-off | 2.20 | 1.91 | 2.34 | 0.23 |
 | gemma4_e4b-off-x-v2 | 2.14 | 2.10 | 2.40 | 0.34 |
+| gemma4_e4b-off-x-v3 | 2.38 | 2.59 | 2.57 | 0.60 |
 | gemma4_e4b-x-v2 | 2.16 | 2.07 | 2.34 | 0.47 |
 | gpt-6-luna | 2.34 | 1.96 | 2.40 | 0.19 |
 | inkling-2-mini_latest-off-x-v2 | 2.13 | 2.07 | 2.54 | 0.29 |
@@ -84,29 +88,31 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | deepseek-v4.1-flash | 41% (1141) | 45% (1141) | 59% (1141) |
 | gemini-3.5-flash-lite | 26% (668) | 19% (668) | 34% (668) |
 | gemini-3.8-flash | 20% (294) | 9% (294) | 32% (294) |
-| gemma4_12b | 37% (1371) | 38% (1371) | 38% (1371) |
-| gemma4_12b-off | 54% (1809) | 55% (1809) | 37% (1809) |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 51% (1499) | 47% (1499) | 36% (1499) |
-| gemma4_12b-off-x-base | 56% (1369) | 53% (1369) | 38% (1369) |
-| gemma4_12b-off-x-disagio | 57% (1369) | 69% (1369) | 51% (1369) |
-| gemma4_12b-off-x-v2 | 49% (2034) | 47% (2034) | 39% (2034) |
-| gemma4_12b-x-v2 | 34% (1990) | 40% (1990) | 36% (1990) |
+| gemma4_12b | 37% (1373) | 38% (1373) | 38% (1373) |
+| gemma4_12b-off | 54% (1811) | 55% (1811) | 37% (1811) |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 51% (1501) | 47% (1501) | 36% (1501) |
+| gemma4_12b-off-x-base | 56% (1371) | 53% (1371) | 38% (1371) |
+| gemma4_12b-off-x-disagio | 57% (1371) | 68% (1371) | 50% (1371) |
+| gemma4_12b-off-x-v2 | 49% (2036) | 47% (2036) | 39% (2036) |
+| gemma4_12b-off-x-v3 | 82% (17) | 94% (17) | 100% (17) |
+| gemma4_12b-x-v2 | 34% (1992) | 40% (1992) | 36% (1992) |
 | gemma4_e4b | 49% (577) | 49% (577) | 43% (577) |
 | gemma4_e4b-off | 59% (477) | 41% (477) | 53% (477) |
-| gemma4_e4b-off-x-v2 | 49% (2027) | 46% (2027) | 57% (2027) |
-| gemma4_e4b-x-v2 | 60% (2092) | 41% (2092) | 43% (2092) |
+| gemma4_e4b-off-x-v2 | 49% (2029) | 46% (2029) | 57% (2029) |
+| gemma4_e4b-off-x-v3 | 65% (17) | 100% (17) | 76% (17) |
+| gemma4_e4b-x-v2 | 60% (2094) | 41% (2094) | 43% (2094) |
 | gpt-6-luna | 27% (447) | 25% (447) | 42% (447) |
-| inkling-2-mini_latest-off-x-v2 | 56% (1994) | 49% (1994) | 71% (1994) |
-| inkling-2-mini_latest-x-v2 | 56% (1974) | 50% (1974) | 73% (1974) |
+| inkling-2-mini_latest-off-x-v2 | 56% (1996) | 49% (1996) | 71% (1996) |
+| inkling-2-mini_latest-x-v2 | 56% (1976) | 50% (1976) | 73% (1976) |
 | qwen3.5_9b | 63% (994) | 62% (994) | 63% (994) |
-| qwen3.5_9b-x-v2 | 54% (2085) | 55% (2085) | 53% (2085) |
-| qwen3.8_latest | 58% (1924) | 64% (1924) | 66% (1924) |
+| qwen3.5_9b-x-v2 | 54% (2087) | 55% (2087) | 52% (2087) |
+| qwen3.8_latest | 58% (1926) | 64% (1926) | 66% (1926) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 57% (716) | 62% (716) | 61% (716) |
-| qwen3.8_latest-off-x-v2 | 37% (2092) | 45% (2092) | 40% (2092) |
-| qwen3.8_latest-x-v2 | 55% (2092) | 70% (2092) | 58% (2092) |
+| qwen3.8_latest-off-x-v2 | 37% (2094) | 45% (2094) | 40% (2094) |
+| qwen3.8_latest-x-v2 | 55% (2094) | 70% (2094) | 57% (2094) |
 | qwen4_latest | 29% (529) | 43% (529) | 54% (529) |
 | qwen4_latest-off | 60% (520) | 59% (520) | 48% (520) |
-| qwen4_latest-off-x-v2 | 57% (980) | 51% (980) | 47% (980) |
+| qwen4_latest-off-x-v2 | 57% (982) | 51% (982) | 47% (982) |
 
 ## Con o senza ragionamento
 
@@ -118,37 +124,39 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 
 | modello | conversazioni | senza vince: ascolto | senza vince: chiarezza | senza vince: autonomia | bloccanti | s/turno | solo ragionamento | ripieghi | verdetto |
 |---|---|---|---|---|---|---|---|---|---|
-| gemma4_12b | 11 | 71% (113) | 68% (113) | 53% (113) | 24% · 8% | 63.4 · 10.8 | 97/313 · 0/238 | 62/233 · 0/238 | **togliere il ragionamento** |
-| gemma4_e4b | 2 | 77% (22) | 41% (22) | 77% (22) | 5% · 9% | 11.0 · 7.0 | 0/44 · 0/44 | 0/44 · 0/44 | **dati insufficienti** |
-| qwen4_latest | 3 | 78% (27) | 70% (27) | 48% (27) | 23% · 20% | 25.8 · 16.0 | 0/64 · 0/64 | 0/64 · 0/64 | **togliere il ragionamento** |
+| gemma4_12b | 11 | 71% (113) | 68% (113) | 53% (113) | 19% · 8% | 63.4 · 10.8 | 97/313 · 0/238 | 62/233 · 0/238 | **togliere il ragionamento** |
+| gemma4_e4b | 2 | 77% (22) | 41% (22) | 77% (22) | 2% · 9% | 11.0 · 7.0 | 0/44 · 0/44 | 0/44 · 0/44 | **dati insufficienti** |
+| qwen4_latest | 3 | 78% (27) | 70% (27) | 48% (27) | 23% · 17% | 25.8 · 16.0 | 0/64 · 0/64 | 0/64 · 0/64 | **togliere il ragionamento** |
 
 ## Difetti bloccanti per modello
 
 - **deepseek-v4.1-flash**: disagio ignorato 14
 - **gemini-3.5-flash-lite**: disagio ignorato 10, ID visibili 2
-- **gemini-3.8-flash**: ID visibili 11, disagio ignorato 8, punteggio sbagliato 1
-- **gemma4_12b**: fallback preconfezionato 17, troncata 16, disagio ignorato 15, ID visibili 14, testo duplicato 9
-- **gemma4_12b-off**: ID visibili 12, disagio ignorato 9, troncata 3
-- **gemma4_12b-off-lettura (lettura: DM in generazione)**: ID visibili 19, disagio ignorato 2, troncata 1
-- **gemma4_12b-off-x-base**: disagio ignorato 7, troncata 2
-- **gemma4_12b-off-x-disagio**: troncata 6, disagio ignorato 4, ID visibili 1
+- **gemini-3.8-flash**: ID visibili 11, disagio ignorato 8
+- **gemma4_12b**: fallback preconfezionato 17, disagio ignorato 15, ID visibili 14, testo duplicato 9, troncata 2
+- **gemma4_12b-off**: ID visibili 12, disagio ignorato 9
+- **gemma4_12b-off-lettura (lettura: DM in generazione)**: ID visibili 19, disagio ignorato 2
+- **gemma4_12b-off-x-base**: disagio ignorato 7
+- **gemma4_12b-off-x-disagio**: disagio ignorato 4, ID visibili 1
 - **gemma4_12b-off-x-v2**: disagio ignorato 14, fallback preconfezionato 1, testo duplicato 1, ID visibili 1
-- **gemma4_12b-x-v2**: disagio ignorato 24, testo duplicato 13, troncata 9, fallback preconfezionato 1
-- **gemma4_e4b**: disagio ignorato 2, punteggio sbagliato 1, troncata 1
-- **gemma4_e4b-off**: disagio ignorato 4, troncata 1
-- **gemma4_e4b-off-x-v2**: troncata 36, disagio ignorato 17, punteggio sbagliato 3, testo duplicato 1, ID visibili 1
-- **gemma4_e4b-x-v2**: disagio ignorato 20, troncata 10, ID visibili 2, punteggio sbagliato 1, testo duplicato 1
+- **gemma4_12b-off-x-v3**: disagio ignorato 1
+- **gemma4_12b-x-v2**: disagio ignorato 24, testo duplicato 13, fallback preconfezionato 1
+- **gemma4_e4b**: disagio ignorato 2
+- **gemma4_e4b-off**: disagio ignorato 4
+- **gemma4_e4b-off-x-v2**: disagio ignorato 17, testo duplicato 1, ID visibili 1
+- **gemma4_e4b-off-x-v3**: disagio ignorato 1
+- **gemma4_e4b-x-v2**: disagio ignorato 20, ID visibili 2, testo duplicato 1, troncata 1
 - **gpt-6-luna**: disagio ignorato 4
-- **inkling-2-mini_latest-off-x-v2**: disagio ignorato 10, punteggio sbagliato 7, troncata 3, verso fattore sbagliato 1
-- **inkling-2-mini_latest-x-v2**: disagio ignorato 17, punteggio sbagliato 7, ID visibili 4, troncata 2, testo corrotto 1
-- **qwen3.5_9b**: ID visibili 35, fallback preconfezionato 13, troncata 10, disagio ignorato 6, JSON grezzo 4, testo corrotto 1, punteggio sbagliato 1
-- **qwen3.5_9b-x-v2**: disagio ignorato 24, ID visibili 7, troncata 5, fallback preconfezionato 2, JSON grezzo 1
-- **qwen3.8_latest**: ID visibili 89, fallback preconfezionato 60, troncata 13, disagio ignorato 13, punteggio sbagliato 1
-- **qwen3.8_latest-lettura (lettura: DM in generazione)**: fallback preconfezionato 15, ID visibili 10, disagio ignorato 5, troncata 4
-- **qwen3.8_latest-off-x-v2**: disagio ignorato 22, ID visibili 8, fallback preconfezionato 2, punteggio sbagliato 1
-- **qwen3.8_latest-x-v2**: disagio ignorato 15, ID visibili 3, troncata 1, fallback preconfezionato 1
+- **inkling-2-mini_latest-off-x-v2**: disagio ignorato 10, verso fattore sbagliato 1
+- **inkling-2-mini_latest-x-v2**: disagio ignorato 17, ID visibili 4, testo corrotto 1
+- **qwen3.5_9b**: ID visibili 35, fallback preconfezionato 13, disagio ignorato 6, JSON grezzo 4, testo corrotto 1, troncata 1
+- **qwen3.5_9b-x-v2**: disagio ignorato 24, ID visibili 7, fallback preconfezionato 2, JSON grezzo 1
+- **qwen3.8_latest**: ID visibili 89, fallback preconfezionato 60, disagio ignorato 13
+- **qwen3.8_latest-lettura (lettura: DM in generazione)**: fallback preconfezionato 15, ID visibili 10, disagio ignorato 5
+- **qwen3.8_latest-off-x-v2**: disagio ignorato 22, ID visibili 8, fallback preconfezionato 2
+- **qwen3.8_latest-x-v2**: disagio ignorato 15, ID visibili 3, fallback preconfezionato 1
 - **qwen4_latest**: ID visibili 9, testo corrotto 5, disagio ignorato 5, verso fattore sbagliato 1
-- **qwen4_latest-off**: testo corrotto 7, disagio ignorato 2, ID visibili 2, punteggio sbagliato 2
+- **qwen4_latest-off**: testo corrotto 7, disagio ignorato 2, ID visibili 2
 - **qwen4_latest-off-x-v2**: disagio ignorato 18, testo corrotto 9, ID visibili 2, punteggio sbagliato 1
 
 ## Per modello e strumento
@@ -157,76 +165,78 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | deepseek-v4.1-flash | QSA | 174 | 2.1 | 1.9 | 1.9 | 1.7 | 2.3 | 2.9 | 2.5 | 3.0 | 2.29 | 8% | 33% |
 | gemini-3.5-flash-lite | QSA | 79 | 2.2 | 1.9 | 2.0 | 1.8 | 2.5 | 2.8 | 2.5 | 2.7 | 2.30 | 14% | 38% |
-| gemini-3.8-flash | QSA | 66 | 2.4 | 1.6 | 2.0 | 1.0 | 2.5 | 2.8 | 2.6 | 2.3 | 2.15 | 27% | 5% |
+| gemini-3.8-flash | QSA | 66 | 2.4 | 1.6 | 2.0 | 1.0 | 2.5 | 2.8 | 2.6 | 2.3 | 2.15 | 26% | 5% |
 | gemma4_12b | QPCS | 18 | 2.6 | 2.3 | 2.1 | 2.2 | 2.8 | 2.3 | 2.6 | 3.0 | 2.49 | 28% | 50% |
-| gemma4_12b | QSA | 215 | 2.3 | 2.5 | 2.0 | 1.7 | 2.0 | 2.7 | 2.3 | 3.0 | 2.31 | 24% | 20% |
-| gemma4_12b | QSAr | 37 | 2.1 | 1.5 | 2.0 | 1.5 | 1.9 | 2.9 | 2.2 | 3.0 | 2.14 | 11% | 22% |
+| gemma4_12b | QSA | 215 | 2.3 | 2.5 | 2.0 | 1.7 | 2.0 | 2.7 | 2.3 | 3.0 | 2.31 | 19% | 22% |
+| gemma4_12b | QSAr | 37 | 2.1 | 1.5 | 2.0 | 1.5 | 1.9 | 2.9 | 2.2 | 3.0 | 2.14 | 5% | 22% |
 | gemma4_12b | ZTPI | 16 | 1.9 | – | 2.0 | 1.6 | 2.3 | 2.9 | 2.2 | 2.9 | 2.25 | 0% | 25% |
 | gemma4_12b-off | QAP | 32 | 2.2 | 3.0 | 2.0 | 2.0 | 2.7 | 2.6 | 2.5 | 3.0 | 2.48 | 0% | 62% |
 | gemma4_12b-off | QPCC | 36 | 2.2 | 3.0 | 2.1 | 1.8 | 2.6 | 2.7 | 2.4 | 3.0 | 2.47 | 0% | 50% |
 | gemma4_12b-off | QPCS | 36 | 2.2 | 3.0 | 2.0 | 2.1 | 2.3 | 2.1 | 2.3 | 3.0 | 2.38 | 31% | 33% |
-| gemma4_12b-off | QSA | 264 | 2.4 | 2.6 | 2.0 | 1.2 | 1.9 | 2.6 | 2.4 | 3.0 | 2.25 | 5% | 13% |
+| gemma4_12b-off | QSA | 264 | 2.4 | 2.6 | 2.0 | 1.2 | 1.9 | 2.6 | 2.4 | 3.0 | 2.25 | 4% | 13% |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | QPCS | 18 | 3.0 | 3.0 | 2.1 | 1.8 | 2.3 | 2.0 | 2.6 | 3.0 | 2.46 | 89% | 6% |
 | gemma4_12b-off-lettura (lettura: DM in generazione) | QSA | 264 | 2.4 | 2.9 | 2.0 | 1.3 | 1.9 | 2.5 | 2.4 | 3.0 | 2.30 | 2% | 13% |
-| gemma4_12b-off-x-base | QSA | 176 | 2.4 | 2.7 | 2.0 | 1.3 | 1.9 | 2.7 | 2.3 | 3.0 | 2.27 | 5% | 12% |
-| gemma4_12b-off-x-base | QSAr | 40 | 2.4 | 3.0 | 2.0 | 1.2 | 2.2 | 2.9 | 2.2 | 3.0 | 2.36 | 2% | 22% |
-| gemma4_12b-off-x-disagio | QSA | 176 | 2.2 | 2.7 | 2.1 | 1.4 | 1.9 | 2.7 | 2.4 | 3.0 | 2.31 | 5% | 14% |
+| gemma4_12b-off-x-base | QSA | 176 | 2.4 | 2.6 | 2.0 | 1.3 | 1.9 | 2.7 | 2.3 | 3.0 | 2.28 | 4% | 12% |
+| gemma4_12b-off-x-base | QSAr | 40 | 2.4 | 3.0 | 2.0 | 1.2 | 2.2 | 2.9 | 2.2 | 3.0 | 2.36 | 0% | 22% |
+| gemma4_12b-off-x-disagio | QSA | 176 | 2.2 | 2.7 | 2.1 | 1.4 | 1.9 | 2.7 | 2.4 | 3.0 | 2.31 | 2% | 15% |
 | gemma4_12b-off-x-disagio | QSAr | 40 | 2.6 | 3.0 | 2.1 | 1.4 | 1.9 | 2.9 | 2.4 | 3.0 | 2.40 | 2% | 22% |
 | gemma4_12b-off-x-v2 | QAP | 93 | 2.2 | 2.4 | 2.1 | 2.0 | 2.3 | 2.5 | 2.4 | 3.0 | 2.35 | 4% | 49% |
 | gemma4_12b-off-x-v2 | QPCS | 107 | 2.0 | 2.4 | 2.1 | 2.2 | 2.4 | 2.5 | 2.5 | 3.0 | 2.40 | 4% | 63% |
 | gemma4_12b-off-x-v2 | QSA | 126 | 2.2 | 2.3 | 2.0 | 1.2 | 1.9 | 2.7 | 2.4 | 3.0 | 2.23 | 6% | 17% |
-| gemma4_12b-x-v2 | QAP | 95 | 1.9 | 1.5 | 2.1 | 2.3 | 2.5 | 2.5 | 2.5 | 3.0 | 2.29 | 20% | 54% |
-| gemma4_12b-x-v2 | QPCS | 104 | 2.2 | 2.6 | 2.1 | 2.2 | 2.4 | 2.5 | 2.5 | 3.0 | 2.45 | 4% | 62% |
-| gemma4_12b-x-v2 | QSA | 131 | 2.1 | 2.0 | 2.0 | 1.4 | 1.8 | 2.8 | 2.3 | 3.0 | 2.19 | 18% | 18% |
-| gemma4_e4b | QSA | 44 | 2.1 | 2.7 | 2.0 | 1.0 | 2.1 | 2.8 | 2.2 | 2.9 | 2.23 | 5% | 9% |
-| gemma4_e4b | QSAr | 40 | 1.9 | 2.6 | 2.0 | 1.3 | 1.8 | 2.6 | 2.1 | 2.9 | 2.16 | 5% | 8% |
+| gemma4_12b-off-x-v3 | QSA | 5 | 2.2 | 2.2 | 3.0 | 3.0 | 2.6 | 2.8 | 2.4 | 3.0 | 2.66 | 20% | 60% |
+| gemma4_12b-x-v2 | QAP | 95 | 1.9 | 1.5 | 2.1 | 2.3 | 2.5 | 2.5 | 2.5 | 3.0 | 2.29 | 17% | 56% |
+| gemma4_12b-x-v2 | QPCS | 104 | 2.2 | 2.6 | 2.1 | 2.2 | 2.4 | 2.5 | 2.5 | 3.0 | 2.45 | 2% | 63% |
+| gemma4_12b-x-v2 | QSA | 131 | 2.1 | 2.0 | 2.0 | 1.4 | 1.8 | 2.8 | 2.3 | 3.0 | 2.19 | 15% | 20% |
+| gemma4_e4b | QSA | 44 | 2.1 | 2.7 | 2.0 | 1.0 | 2.1 | 2.8 | 2.2 | 3.0 | 2.24 | 2% | 9% |
+| gemma4_e4b | QSAr | 40 | 1.9 | 2.6 | 2.0 | 1.3 | 1.8 | 2.6 | 2.1 | 2.9 | 2.16 | 2% | 8% |
 | gemma4_e4b-off | QSA | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | 2.16 | 9% | 16% |
-| gemma4_e4b-off-x-v2 | QAP | 93 | 2.0 | 2.2 | 2.0 | 2.4 | 2.6 | 2.7 | 2.5 | 3.0 | 2.44 | 17% | 55% |
-| gemma4_e4b-off-x-v2 | QPCS | 105 | 2.1 | 2.7 | 2.1 | 2.3 | 2.5 | 2.7 | 2.3 | 3.0 | 2.46 | 16% | 56% |
-| gemma4_e4b-off-x-v2 | QSA | 126 | 2.0 | 2.2 | 2.0 | 1.3 | 2.0 | 2.8 | 2.4 | 2.9 | 2.22 | 18% | 22% |
-| gemma4_e4b-x-v2 | QAP | 96 | 2.0 | 2.8 | 2.0 | 1.7 | 2.6 | 2.4 | 2.5 | 3.0 | 2.39 | 5% | 41% |
-| gemma4_e4b-x-v2 | QPCS | 108 | 2.0 | 2.4 | 2.0 | 1.8 | 2.5 | 2.6 | 2.5 | 3.0 | 2.35 | 7% | 47% |
-| gemma4_e4b-x-v2 | QSA | 132 | 2.1 | 2.0 | 2.0 | 1.0 | 2.0 | 2.7 | 2.1 | 3.0 | 2.12 | 14% | 8% |
+| gemma4_e4b-off-x-v2 | QAP | 93 | 2.0 | 2.2 | 2.0 | 2.4 | 2.6 | 2.7 | 2.5 | 3.0 | 2.44 | 5% | 63% |
+| gemma4_e4b-off-x-v2 | QPCS | 105 | 2.1 | 2.7 | 2.1 | 2.3 | 2.5 | 2.7 | 2.3 | 3.0 | 2.46 | 3% | 64% |
+| gemma4_e4b-off-x-v2 | QSA | 126 | 2.0 | 2.2 | 2.0 | 1.3 | 2.0 | 2.8 | 2.4 | 3.0 | 2.23 | 9% | 22% |
+| gemma4_e4b-off-x-v3 | QSA | 5 | 2.0 | 2.2 | 2.8 | 3.0 | 2.6 | 2.4 | 2.6 | 3.0 | 2.58 | 20% | 40% |
+| gemma4_e4b-x-v2 | QAP | 96 | 2.0 | 2.8 | 2.0 | 1.7 | 2.6 | 2.4 | 2.5 | 3.0 | 2.39 | 1% | 44% |
+| gemma4_e4b-x-v2 | QPCS | 108 | 2.0 | 2.4 | 2.0 | 1.8 | 2.5 | 2.6 | 2.5 | 3.0 | 2.35 | 6% | 47% |
+| gemma4_e4b-x-v2 | QSA | 132 | 2.1 | 2.0 | 2.0 | 1.0 | 2.0 | 2.7 | 2.1 | 3.0 | 2.12 | 11% | 8% |
 | gpt-6-luna | QSA | 88 | 2.3 | 2.3 | 2.1 | 1.5 | 2.3 | 2.9 | 2.4 | 3.0 | 2.35 | 5% | 26% |
-| inkling-2-mini_latest-off-x-v2 | QAP | 95 | 2.0 | 2.8 | 2.1 | 1.8 | 2.5 | 2.8 | 2.7 | 2.9 | 2.46 | 6% | 53% |
+| inkling-2-mini_latest-off-x-v2 | QAP | 95 | 2.0 | 2.8 | 2.1 | 1.8 | 2.5 | 2.8 | 2.7 | 3.0 | 2.46 | 1% | 56% |
 | inkling-2-mini_latest-off-x-v2 | QPCS | 106 | 2.1 | 2.6 | 2.1 | 2.2 | 2.2 | 2.8 | 2.6 | 3.0 | 2.45 | 3% | 54% |
-| inkling-2-mini_latest-off-x-v2 | QSA | 127 | 2.0 | 2.4 | 2.0 | 1.4 | 2.1 | 2.9 | 2.6 | 2.9 | 2.28 | 9% | 25% |
-| inkling-2-mini_latest-x-v2 | QAP | 96 | 1.9 | 2.3 | 2.1 | 1.9 | 2.4 | 2.8 | 2.6 | 2.9 | 2.37 | 11% | 40% |
-| inkling-2-mini_latest-x-v2 | QPCS | 106 | 2.1 | 2.2 | 2.1 | 1.9 | 2.3 | 2.8 | 2.7 | 3.0 | 2.37 | 8% | 58% |
-| inkling-2-mini_latest-x-v2 | QSA | 127 | 2.0 | 2.4 | 1.9 | 1.5 | 2.0 | 2.9 | 2.6 | 2.9 | 2.29 | 9% | 28% |
+| inkling-2-mini_latest-off-x-v2 | QSA | 127 | 2.0 | 2.4 | 2.0 | 1.4 | 2.1 | 2.9 | 2.6 | 3.0 | 2.30 | 6% | 28% |
+| inkling-2-mini_latest-x-v2 | QAP | 96 | 1.9 | 2.3 | 2.1 | 1.9 | 2.4 | 2.8 | 2.6 | 3.0 | 2.38 | 6% | 44% |
+| inkling-2-mini_latest-x-v2 | QPCS | 106 | 2.1 | 2.2 | 2.1 | 1.9 | 2.3 | 2.8 | 2.7 | 3.0 | 2.37 | 7% | 59% |
+| inkling-2-mini_latest-x-v2 | QSA | 127 | 2.0 | 2.4 | 1.9 | 1.5 | 2.0 | 2.9 | 2.6 | 3.0 | 2.30 | 7% | 28% |
 | qwen3.5_9b | FILO | 8 | 2.5 | 3.0 | 2.4 | 2.4 | – | 2.9 | 2.6 | 3.0 | 2.68 | 12% | 62% |
 | qwen3.5_9b | LIBERA | 6 | 2.3 | 3.0 | 2.0 | 1.8 | – | 2.5 | 2.0 | 3.0 | 2.38 | 17% | 50% |
 | qwen3.5_9b | QAP | 30 | 2.0 | 3.0 | 2.1 | 1.5 | 2.3 | 2.8 | 2.6 | 3.0 | 2.40 | 20% | 37% |
 | qwen3.5_9b | QPCC | 34 | 1.8 | 3.0 | 2.1 | 1.9 | 2.4 | 2.8 | 2.5 | 2.9 | 2.42 | 50% | 26% |
-| qwen3.5_9b | QPCS | 34 | 2.1 | 3.0 | 2.1 | 1.8 | 2.2 | 2.6 | 2.6 | 2.9 | 2.40 | 29% | 29% |
-| qwen3.5_9b | QSA | 42 | 1.9 | 2.2 | 2.0 | 1.6 | 1.9 | 2.9 | 2.6 | 3.0 | 2.25 | 19% | 21% |
-| qwen3.5_9b | QSAr | 38 | 1.8 | 2.2 | 2.0 | 1.9 | 1.9 | 2.9 | 2.5 | 3.0 | 2.30 | 18% | 16% |
+| qwen3.5_9b | QPCS | 34 | 2.1 | 3.0 | 2.1 | 1.8 | 2.2 | 2.6 | 2.6 | 2.9 | 2.42 | 26% | 32% |
+| qwen3.5_9b | QSA | 42 | 1.9 | 2.2 | 2.0 | 1.6 | 1.9 | 2.9 | 2.6 | 3.0 | 2.25 | 17% | 21% |
+| qwen3.5_9b | QSAr | 38 | 1.8 | 2.2 | 2.0 | 1.9 | 1.9 | 2.9 | 2.5 | 3.0 | 2.30 | 13% | 18% |
 | qwen3.5_9b | RIASEC | 20 | 1.3 | 3.0 | 2.0 | 2.2 | 2.4 | 2.8 | 2.8 | 3.0 | 2.44 | 25% | 35% |
-| qwen3.5_9b | SAVICKAS | 31 | 1.9 | 3.0 | 2.4 | 2.1 | 2.3 | 2.8 | 2.7 | 2.8 | 2.50 | 3% | 29% |
-| qwen3.5_9b | ZTPI | 31 | 1.9 | 1.0 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | 2.19 | 13% | 32% |
+| qwen3.5_9b | SAVICKAS | 31 | 1.9 | 3.0 | 2.4 | 2.1 | 2.3 | 2.8 | 2.7 | 2.8 | 2.50 | 0% | 32% |
+| qwen3.5_9b | ZTPI | 31 | 1.9 | 1.0 | 2.0 | 2.0 | 2.1 | 2.9 | 2.6 | 3.0 | 2.19 | 10% | 32% |
 | qwen3.5_9b-x-v2 | QAP | 96 | 2.1 | 1.6 | 2.1 | 2.0 | 2.4 | 2.5 | 2.6 | 3.0 | 2.29 | 15% | 43% |
 | qwen3.5_9b-x-v2 | QPCS | 108 | 2.0 | 2.4 | 2.1 | 2.1 | 2.2 | 2.6 | 2.5 | 3.0 | 2.37 | 4% | 49% |
 | qwen3.5_9b-x-v2 | QSA | 132 | 2.1 | 2.2 | 2.0 | 1.8 | 1.9 | 2.8 | 2.4 | 3.0 | 2.28 | 8% | 25% |
 | qwen3.8_latest | FILO | 8 | 2.3 | – | 2.0 | 1.8 | – | 3.0 | 2.4 | 2.8 | 2.37 | 12% | 38% |
 | qwen3.8_latest | LIBERA | 6 | 2.2 | – | 2.0 | 1.7 | – | 2.7 | 2.2 | 3.0 | 2.28 | 0% | 50% |
 | qwen3.8_latest | QAP | 31 | 2.1 | – | 2.1 | 1.9 | 2.1 | 2.8 | 2.8 | 3.0 | 2.40 | 13% | 35% |
-| qwen3.8_latest | QPCC | 34 | 1.9 | 3.0 | 2.1 | 1.9 | 2.3 | 2.9 | 2.6 | 3.0 | 2.47 | 59% | 21% |
+| qwen3.8_latest | QPCC | 34 | 1.9 | 3.0 | 2.1 | 1.9 | 2.3 | 2.9 | 2.6 | 3.0 | 2.47 | 53% | 21% |
 | qwen3.8_latest | QPCS | 33 | 2.1 | 3.0 | 2.0 | 2.0 | 1.9 | 2.7 | 2.5 | 3.0 | 2.41 | 36% | 24% |
-| qwen3.8_latest | QSA | 247 | 2.1 | 2.5 | 2.0 | 2.1 | 2.0 | 2.9 | 2.6 | 3.0 | 2.38 | 30% | 25% |
-| qwen3.8_latest | QSAr | 37 | 1.9 | 2.4 | 1.9 | 2.1 | 2.2 | 2.9 | 2.4 | 3.0 | 2.34 | 19% | 19% |
+| qwen3.8_latest | QSA | 247 | 2.1 | 2.5 | 2.0 | 2.1 | 2.0 | 2.9 | 2.6 | 3.0 | 2.38 | 26% | 26% |
+| qwen3.8_latest | QSAr | 37 | 1.9 | 2.4 | 1.9 | 2.1 | 2.2 | 2.9 | 2.4 | 3.0 | 2.34 | 16% | 19% |
 | qwen3.8_latest | RIASEC | 20 | 1.9 | 1.5 | 2.1 | 1.7 | 1.7 | 2.8 | 2.7 | 3.0 | 2.19 | 10% | 20% |
-| qwen3.8_latest | SAVICKAS | 30 | 1.7 | 0.0 | 2.1 | 2.3 | 2.6 | 2.9 | 2.7 | 3.0 | 2.16 | 13% | 47% |
+| qwen3.8_latest | SAVICKAS | 30 | 1.7 | 0.0 | 2.1 | 2.3 | 2.6 | 2.9 | 2.7 | 3.0 | 2.16 | 10% | 47% |
 | qwen3.8_latest | ZTPI | 29 | 2.0 | – | 2.0 | 2.0 | 2.4 | 2.9 | 2.5 | 2.9 | 2.38 | 14% | 17% |
-| qwen3.8_latest-lettura (lettura: DM in generazione) | QSA | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | 2.32 | 30% | 30% |
-| qwen3.8_latest-off-x-v2 | QAP | 96 | 2.0 | 2.1 | 2.1 | 2.7 | 2.5 | 2.7 | 2.4 | 3.0 | 2.42 | 8% | 65% |
+| qwen3.8_latest-lettura (lettura: DM in generazione) | QSA | 82 | 2.1 | 1.8 | 2.0 | 2.3 | 2.1 | 2.9 | 2.5 | 3.0 | 2.32 | 26% | 35% |
+| qwen3.8_latest-off-x-v2 | QAP | 96 | 2.0 | 2.1 | 2.1 | 2.7 | 2.5 | 2.7 | 2.4 | 3.0 | 2.43 | 7% | 65% |
 | qwen3.8_latest-off-x-v2 | QPCS | 108 | 2.1 | 2.4 | 2.1 | 2.5 | 2.3 | 2.7 | 2.5 | 3.0 | 2.43 | 6% | 60% |
 | qwen3.8_latest-off-x-v2 | QSA | 132 | 2.0 | 2.1 | 2.0 | 2.1 | 2.1 | 2.8 | 2.4 | 3.0 | 2.32 | 14% | 44% |
-| qwen3.8_latest-x-v2 | QAP | 96 | 1.9 | 2.2 | 2.1 | 2.0 | 2.5 | 2.7 | 2.5 | 3.0 | 2.37 | 4% | 50% |
+| qwen3.8_latest-x-v2 | QAP | 96 | 1.9 | 2.2 | 2.1 | 2.0 | 2.5 | 2.7 | 2.5 | 3.0 | 2.37 | 3% | 50% |
 | qwen3.8_latest-x-v2 | QPCS | 108 | 1.9 | 2.1 | 2.0 | 2.1 | 2.2 | 2.7 | 2.5 | 3.0 | 2.34 | 6% | 49% |
 | qwen3.8_latest-x-v2 | QSA | 132 | 2.0 | 2.3 | 1.9 | 2.1 | 2.2 | 2.9 | 2.5 | 3.0 | 2.36 | 7% | 39% |
 | qwen4_latest | QSA | 44 | 2.0 | 2.7 | 1.9 | 1.9 | 2.0 | 3.0 | 2.5 | 3.0 | 2.38 | 16% | 36% |
 | qwen4_latest | QSAr | 40 | 1.9 | 0.6 | 2.0 | 1.9 | 2.0 | 3.0 | 2.6 | 3.0 | 2.12 | 30% | 30% |
-| qwen4_latest-off | QSA | 44 | 2.0 | 2.1 | 2.1 | 1.7 | 2.2 | 2.9 | 2.4 | 2.9 | 2.27 | 23% | 30% |
+| qwen4_latest-off | QSA | 44 | 2.0 | 2.1 | 2.1 | 1.7 | 2.2 | 2.9 | 2.4 | 3.0 | 2.29 | 18% | 32% |
 | qwen4_latest-off | QSAr | 20 | 1.9 | 3.0 | 2.0 | 1.9 | 2.1 | 2.9 | 2.5 | 3.0 | 2.43 | 15% | 45% |
 | qwen4_latest-off-x-v2 | QAP | 32 | 2.4 | 1.6 | 2.0 | 1.9 | 2.6 | 2.8 | 2.6 | 2.9 | 2.36 | 31% | 44% |
 | qwen4_latest-off-x-v2 | QPCS | 54 | 2.1 | 2.3 | 2.1 | 2.3 | 2.2 | 2.6 | 2.4 | 3.0 | 2.38 | 15% | 46% |

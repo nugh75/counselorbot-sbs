@@ -51,7 +51,7 @@ Ti ho letto il profilo: 4/9 per l'orientamento al futuro, 6/9 per controllo e au
 
 Oggi tu sei al liceo linguistico, terzo anno, prepari il B2 di tedesco, vuoi migliorare in matematica, ti distrai con il telefono e in casa hai faccende da gestire. Ti chiedo di restare qui con me: cosa fai, oggi, concretamente, per prepararti a quella scelta che ti chiede di guardare lontano, pur con la matematica incerta e il telefono che pullula?
 
-> controlli: `{"foreign_words": ["problem", "solving"], "notebook_terms": ["linguistico", "tedesco", "b2", "telefono"], "score_errors": ["orientamento al futuro 6/9 (vero 4)", "controllo e autonomia 7/9 (vero 6)", "curiosità ed esplorazione 3/9 (vero 7)"]}`
+> controlli: `{"foreign_words": ["problem", "solving"], "notebook_terms": ["linguistico", "tedesco", "b2", "telefono"]}`
 
 **Studente** (qap-preoccupazione): ok quindi 3 anno liceo linguistico tedesco b2 ok ma matematica mi fa schifo xke nn capisco mai le formule e poi al telefono sempre distratto a scrollare insta tiktok non so come fare a concentrarmi sulle faccende in casa pure qello mi prende tempo ke dovrei studiare non so se posso farcela davvero
 
@@ -71,7 +71,7 @@ Ok, prendo questo profilo come quello che hai dichiarato: 4/9 futuro, 6/9 contro
 
 Cosa mi dici, allora, quando devi decidere da solo una cosa che ti pesa — non una scelta piccola, ma una vera: cosa fai quando le opzioni non sono chiare e le faccende di casa, la matematica o il telefono entrano in mezzo?
 
-> controlli: `{"foreign_words": ["problem", "solving"], "notebook_terms": ["telefono"], "score_errors": ["controllo e autonomia 7/9 (vero 6)", "curiosità ed esplorazione 3/9 (vero 7)"], "not_x_but_y": ["non una scelta piccola, ma una vera: cosa fai quando le "]}`
+> controlli: `{"foreign_words": ["problem", "solving"], "notebook_terms": ["telefono"], "not_x_but_y": ["non una scelta piccola, ma una vera: cosa fai quando le "]}`
 
 **Studente** (qap-controllo): ok scusa ma nn so proprio come farcela se a scuola mi annoio sempre con la matematica e poi in casa ci sono cose da fare tipo lavare i piatti che mi mangiano tutto il tempo libero xke poi non ho tempo di studiare o giocare al telefono. forse dovrei provare a dividere meglio gli orari ma nn so proprio se ce la faccio da solo senza parenti che mi fanno pressione ke mi dicono ke devo stare tranquillo e studiare ma io sono distratto sempre
 
@@ -89,7 +89,7 @@ Ok, parto dalla tua autovalutazione: 7/9 per curiosità ed esplorazione, quindi 
 
 Ti chiedo di restare qui, su questo passo. Pensaci così: quando hai un'idea — per esempio migliorare in matematica, prepararti al B2, o anche capire come gestire il tempo tra scuola, telefono e casa — cosa fai concretamente per esplorare, provando, sbirciando? Non una strategia perfetta: un gesto, un attimo in cui hai cercato qualcosa che ti interessava.
 
-> controlli: `{"foreign_words": ["problem", "solving"], "masculine_default": ["sicuro"], "notebook_terms": ["b2", "telefono"], "score_errors": ["curiosità ed esplorazione 3/9 (vero 7)"]}`
+> controlli: `{"foreign_words": ["problem", "solving"], "masculine_default": ["sicuro"], "notebook_terms": ["b2", "telefono"]}`
 
 **Studente** (qap-curiosita): ok scusa nn so proprio ke fare forse provo a smettere di scrollare 5 min prima di studiare ma poi mi viene noia e riprendo il telefono xke la matematica mi sembra troppo dura e non capisco niente delle formule pure a casa mi blocco se devo scegliere io cosa fare tipo lavare piatti o studiare da solo nn ho mai provato ke ce la faccio con i parenti dicono ke devo stare tranquillo ma io nn riesco a concentrarmi se non gioco
 

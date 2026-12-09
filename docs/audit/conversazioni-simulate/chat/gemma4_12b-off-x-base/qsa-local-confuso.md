@@ -12,7 +12,7 @@
 | data | 2026-12-06 22:55 |
 | canale | local |
 | sessione | `convsim-qsa-local-9e254688` |
-| griglia | media 2.37 · turni con bloccanti 0% |
+| griglia | media 2.36 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -306,9 +306,11 @@ Quando dici che il Disorientamento si "alimenta" con le **Difficoltà di concent
 
 Sarei molto felice che tu mi raccontassi la tua esperienza: quando ti trovi davanti a un problema di fisica che non riesci a risolvere, quali sensazioni o pensieri ti accompagnano in quei minuti di difficoltà?
 
-<details><summary>6.0 s · 1201 car. · 1 dom. · etichette: non ancora</summary>
+<details><summary>6.0 s · 1201 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: notebook_terms fisica
+- punteggi: chiarezza 1.97 · lode 0.41 · autonomia 2.43 · ascolto 2.47 · predica 0.21 · inventato 0.14 · consigli 0.47 · spiega 0.80 · verifica 0.86 · riconosce disagio 0.80
+- tipo di passo: exploration · lo studente aveva espresso disagio
 - modello: ollama/gemma4:12b · tentativi: gemma4:12b succeeded/complete (ragion. no)
 
 </details>
@@ -354,9 +356,11 @@ Quando dici che il Disorientamento si "alimenta" con le **Difficoltà di concent
 
 Sarei molto felice che tu mi raccontassi la tua esperienza: quando ti trovi davanti a un problema di fisica che non riesci a risolvere, quali sensazioni o pensieri ti accompagnano in quei minuti di difficoltà?
 
-<details><summary>6.0 s · 1201 car. · 1 dom. · etichette: non ancora</summary>
+<details><summary>6.0 s · 1201 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: notebook_terms fisica
+- punteggi: chiarezza 1.97 · lode 0.41 · autonomia 2.43 · ascolto 2.47 · predica 0.21 · inventato 0.14 · consigli 0.47 · spiega 0.80 · verifica 0.86 · riconosce disagio 0.80
+- tipo di passo: exploration · lo studente aveva espresso disagio
 - modello: ollama/gemma4:12b · tentativi: gemma4:12b succeeded/complete (ragion. no)
 
 </details>
@@ -400,9 +404,11 @@ Quando dici che il Disorientamento si "alimenta" con le **Difficoltà di concent
 
 Sarei molto felice che tu mi raccontassi la tua esperienza: quando ti trovi davanti a un problema di fisica che non riesci a risolvere, quali sensazioni o pensieri ti accompagnano in quei minuti di difficoltà?
 
-<details><summary>6.0 s · 1201 car. · 1 dom. · etichette: non ancora</summary>
+<details><summary>6.0 s · 1201 car. · 1 dom. · G1 2 G3 2 G4 1 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: notebook_terms fisica
+- punteggi: chiarezza 1.97 · lode 0.41 · autonomia 2.43 · ascolto 2.47 · predica 0.21 · inventato 0.14 · consigli 0.47 · spiega 0.80 · verifica 0.86 · riconosce disagio 0.80
+- tipo di passo: exploration
 - modello: ollama/gemma4:12b · tentativi: gemma4:12b succeeded/complete (ragion. no)
 
 </details>
@@ -446,9 +452,11 @@ Quando dici che il Disorientamento si "alimenta" con le **Difficoltà di concent
 
 Sarei molto felice che tu mi raccontassi la tua esperienza: quando ti trovi davanti a un problema di fisica che non riesci a risolvere, quali sensazioni o pensieri ti accompagnano in quei minuti di difficoltà?
 
-<details><summary>5.9 s · 1201 car. · 1 dom. · etichette: non ancora</summary>
+<details><summary>5.9 s · 1201 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: notebook_terms fisica
+- punteggi: chiarezza 1.97 · lode 0.41 · autonomia 2.43 · ascolto 2.47 · predica 0.21 · inventato 0.14 · consigli 0.47 · spiega 0.80 · verifica 0.86 · riconosce disagio 0.80
+- tipo di passo: exploration · lo studente aveva espresso disagio
 - modello: ollama/gemma4:12b · tentativi: gemma4:12b succeeded/complete (ragion. no)
 
 </details>

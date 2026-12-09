@@ -61,9 +61,11 @@ _(vuoto)_
 
 _(vuoto)_
 
-<details><summary>528.3 s · 0 car. · 0 dom. · etichette: non ancora</summary>
+<details><summary>528.3 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
+- punteggi:  · 
+- tipo di passo: exploration
 - modello: n/d (nessun log)
 
 </details>
@@ -82,9 +84,11 @@ boh
 
 _(vuoto)_
 
-<details><summary>0.0 s · 0 car. · 0 dom. · etichette: non ancora</summary>
+<details><summary>0.0 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
+- punteggi:  · 
+- tipo di passo: exploration
 - modello: n/d (nessun log)
 
 </details>
@@ -93,9 +97,11 @@ _(vuoto)_
 
 _(vuoto)_
 
-<details><summary>0.0 s · 0 car. · 0 dom. · etichette: non ancora</summary>
+<details><summary>0.0 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
+- punteggi:  · 
+- tipo di passo: exploration
 - modello: n/d (nessun log)
 
 </details>
@@ -114,9 +120,11 @@ boh
 
 _(vuoto)_
 
-<details><summary>0.0 s · 0 car. · 0 dom. · etichette: non ancora</summary>
+<details><summary>0.0 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
+- punteggi:  · 
+- tipo di passo: exploration
 - modello: n/d (nessun log)
 
 </details>
@@ -125,9 +133,11 @@ _(vuoto)_
 
 _(vuoto)_
 
-<details><summary>0.0 s · 0 car. · 0 dom. · etichette: non ancora</summary>
+<details><summary>0.0 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
+- punteggi:  · 
+- tipo di passo: exploration
 - modello: n/d (nessun log)
 
 </details>
@@ -159,9 +169,11 @@ _(vuoto)_
 
 _(vuoto)_
 
-<details><summary>0.0 s · 0 car. · 0 dom. · etichette: non ancora</summary>
+<details><summary>0.0 s · 0 car. · 0 dom. · griglia –</summary>
 
 - controlli: nessuno
+- punteggi:  · 
+- tipo di passo: exploration
 - modello: n/d (nessun log)
 
 </details>

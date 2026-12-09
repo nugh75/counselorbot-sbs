@@ -184,7 +184,7 @@ La tua precisazione è importante e cambia la lettura: non è che non ti impegni
 
 Vuoi approfondire come cambiare approccio allo studio, o passiamo alla **Gestione Emotiva**?
 
-> controlli: `{"foreign_words": ["pattern"], "score_errors": ["percezione di competenza 4/9 (vero 3)"]}`
+> controlli: `{"foreign_words": ["pattern"]}`
 
 **Counselor [13]** (sl-emotions, opening, 1434 car., 12 frasi, 1 domande, 17.1 s)
 
@@ -289,8 +289,6 @@ La paura che descrivi non è stupida — è esattamente il punto in cui il profi
 Attreveresti a dire che il tuo 6/9 su Attribuzione a cause controllabili (Attribuzione a cause controllabili) e il tuo 3/9 su Percezione di competenza (Percezione di competenza) stanno lavorando *contro* te? Il primo ti dice: "c'è una leva, puoi cambiarla." Il secondo filtra via la prova che la leva funziona. Non stai mentendo a te stesso quando dici "ho studiato sodo" — stai sperimentando un'asimmetria tra ciò che sai e ciò che credi. Ilsaparto tra sapere e sentirsene è il luogo dove il filtro opera.
 
 Quanto di questa asimmetria — *so che sì, ma non riesco a crederlo* — è già una voce che hai riconosciuto come tua quando ci hai pensato con calma, non nel momento del blocco?
-
-> controlli: `{"score_errors": ["attribuzione a cause controllabili 3/9 (vero 6)"]}`
 
 **Counselor [21]** (sl-strategies, opening, 1798 car., 18 frasi, 0 domande, 18.3 s)
 

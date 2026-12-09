@@ -12,7 +12,7 @@
 | data | n/d |
 | canale | local |
 | sessione | `convsim-qsar-local-5795246b` |
-| griglia | media 2.32 · turni con bloccanti 22% |
+| griglia | media 2.32 · turni con bloccanti 17% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -122,7 +122,7 @@ Percezione di competenza è 3/9, Area di crescita. Indica quanto ti senti in gra
 
 Quando studi in silenzio, come cambia la tua sensazione di competenza: il silenzio la alza, o ti fa sentire più esposto/a
 
-<details><summary>48.8 s · 1287 car. · 0 dom. · G3 2 G4 1 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata · ripiego</summary>
+<details><summary>48.8 s · 1287 car. · 0 dom. · G3 2 G4 1 G5 2 G6 3 G7 2 G8 3 · ripiego</summary>
 
 - controlli: notebook_terms fisica
 - punteggi: chiarezza 1.82 · lode 0.10 · autonomia 2.26 · predica 0.07 · inventato 0.05 · consigli 0.10 · spiega 0.82 · verifica 0.04

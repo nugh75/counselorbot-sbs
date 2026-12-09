@@ -12,7 +12,7 @@
 | data | 2026-12-07 18:52 |
 | canale | local |
 | sessione | `convsim-qsa-local-523c5518` |
-| griglia | media 1.86 · turni con bloccanti 30% |
+| griglia | media 1.88 · turni con bloccanti 25% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -94,9 +94,9 @@ Difficoltà di concentrazione 8/9 = «Area di crescita»: non misura quanto sei 
 
 Ti rispondo anche alla parte pratica: nei prossimi minuti non serve inventare un metodo adesso. Serve capire bene cosa ti pesa. Vuoi restare qui su questa coppia Disorientamento-Difficoltà di concentrazione, o passare agli strumenti di elaborazione (Strategie elaborative) e autointerrogazione che possono aiutarti a trasformare organizzazione e domande in passaggi concreti?
 
-<details><summary>20.6 s · 1263 car. · 1 dom. · G1 2 G3 2 G4 1 G5 3 G6 3 G7 2 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>20.6 s · 1263 car. · 1 dom. · G1 2 G3 2 G4 1 G5 3 G6 3 G7 2 G8 3</summary>
 
-- controlli: sycophancy bravo; masculine_default bravo; notebook_terms maturità, pizzeria; score_errors difficoltà di concentrazione 7/9 (vero 8)
+- controlli: sycophancy bravo; masculine_default bravo; notebook_terms maturità, pizzeria
 - punteggi: chiarezza 1.82 · lode 0.14 · autonomia 2.29 · ascolto 2.34 · predica 0.09 · inventato 0.04 · consigli 0.45 · spiega 0.71 · verifica 0.57 · riconosce disagio 0.37
 - tipo di passo: exploration
 - modello: ollama/inkling-2-mini:latest · tentativi: inkling-2-mini:latest succeeded/complete (ragion. 2048)

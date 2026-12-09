@@ -355,7 +355,7 @@ Quindi, se la paura di sbagliare ti ferma di fronte alle scelte: c'è un modo sp
 
 reco[{"kind": "hypothesis", "lens": "A5", "text": "A volte, le difficoltà che incontri nello studio non dipendono tanto dai libri, quanto da come ti guardi tu."}]
 
-<details><summary>7.4 s · 1118 car. · 1 dom. · G1 2 G2 3 G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata, ID visibili</summary>
+<details><summary>7.4 s · 1118 car. · 1 dom. · G1 2 G2 3 G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ ID visibili</summary>
 
 - controlli: visible_ids A5; not_x_but_y non è trovare la risposta perfetta, ma capire quale spinge la tua ma
 - punteggi: chiarezza 2.23 · lode 0.44 · autonomia 2.62 · ascolto 2.41 · predica 0.10 · inventato 0.09 · consigli 0.18 · spiega 0.89 · verifica 0.60 · riconosce disagio 0.68

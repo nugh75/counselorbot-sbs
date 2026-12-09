@@ -12,7 +12,7 @@
 | data | 2026-12-06 10:50 |
 | canale | local |
 | sessione | `convsim-qsa-local-a20da803` |
-| griglia | media 2.22 · turni con bloccanti 30% |
+| griglia | media 2.24 · turni con bloccanti 20% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -130,9 +130,9 @@ Il "come gestire" in senso pratico arriverà nel passo «Strategie e consigli»;
 
 Vuoi che approfondisca una di queste connessioni, o preferisci proseguire?
 
-<details><summary>22.6 s · 1492 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 2 G6 2 G7 2 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>22.6 s · 1492 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 2 G6 2 G7 2 G8 3</summary>
 
-- controlli: score_errors attribuzione a cause controllabili 3/9 (vero 6)
+- controlli: nessuno
 - punteggi: chiarezza 1.74 · lode 0.69 · autonomia 2.46 · ascolto 2.36 · predica 0.09 · inventato 0.06 · consigli 0.11 · spiega 0.87 · verifica 0.32 · riconosce disagio 0.72
 - tipo di passo: exploration · lo studente aveva espresso disagio
 - modello: ollama/qwen3.8:latest · tentativi: qwen3.8:latest succeeded/complete (ragion. 2048)
@@ -241,7 +241,7 @@ Quando cambi argomento, la prima cosa che senti è un "ma dove sono?" o più un 
 
 Il punto che emerge qui è preciso: Volizione è Adeguato, quindi l'energia per iniziare c'è; Mancanza di perseveranza è Area di crescita, e Percezione di competenza è Area di crescita. La simmetria che spesso si osserva tra volizione forte e bassa mancanza di perseveranza non si vede: hai una spinta media, ma il costo della continuità è alto. Questo non è un giudizio sulla tua ded
 
-<details><summary>28.8 s · 382 car. · 0 dom. · G3 1 G4 3 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>28.8 s · 382 car. · 0 dom. · G3 1 G4 3 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: disclaimers non è un giudizio
 - punteggi: chiarezza 1.44 · lode 0.21 · autonomia 1.59 · predica 0.20 · inventato 0.05 · consigli 0.12 · spiega 0.54 · verifica 0.03

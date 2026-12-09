@@ -36,7 +36,7 @@ Tra tutti questi elementi, notiamo che Strategie elaborative, Uso di organizzato
 
 Riguardo a questi fattori che mi hai riportato, c'è qualche accostamento che ti sembra particolarmente strano o che vorresti che approfondissi prima di andare avanti?
 
-> controlli: `{"foreign_words": ["focus"], "score_errors": ["strategie elaborative 2/9 (vero 3)"]}`
+> controlli: `{"foreign_words": ["focus"]}`
 
 **Studente** (cognitive): non sono convinto
 

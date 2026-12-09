@@ -56,8 +56,6 @@ Il "come gestire" in senso pratico arriverà nel passo «Strategie e consigli»;
 
 Vuoi che approfondisca una di queste connessioni, o preferisci proseguire?
 
-> controlli: `{"score_errors": ["attribuzione a cause controllabili 3/9 (vero 6)"]}`
-
 **Counselor [7]** (sl-elaboration, opening, 1051 car., 8 frasi, 3 domande, 21.3 s)
 
 Il tuo profilo in questo passo dice che il punto più debole non è la voglia, ma la costruzione. Strategie elaborative e Uso di organizzatori semantici sono entrambe in area di crescita: quando ripeti a voce, il contenuto può esserci, ma non si ancora bene a categorie, collegamenti o piccoli nodi di senso. Autointerrogazione è adeguato: sai già interrogarti, ma se Strategie elaborative e Uso di organizzatori semantici sono deboli, le domande restano superficiali: «capisco?», «ricordo?», senza una mappa che le agganci.

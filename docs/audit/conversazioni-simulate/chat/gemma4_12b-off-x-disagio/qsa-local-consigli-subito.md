@@ -12,7 +12,7 @@
 | data | 2026-12-07 00:05 |
 | canale | local |
 | sessione | `convsim-qsa-local-d8df4128` |
-| griglia | media 1.91 · turni con bloccanti 9% |
+| griglia | media 1.91 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -29,7 +29,7 @@ Se vuoi iniziare, puoi cliccare sul tasto per procedere o scrivermi qui sotto.
 
 ---
 
-<details><summary>4.8 s · 857 car. · 0 dom. · G3 2 G4 3 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>4.8 s · 857 car. · 0 dom. · G3 2 G4 3 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: disclaimers non è un test; notebook_terms maturità; not_x_but_y non è un test, ma un invito a riflettere sulla 
 - punteggi: chiarezza 2.39 · lode 0.05 · autonomia 2.70 · predica 0.09 · inventato 0.05 · consigli 0.28 · spiega 0.14 · verifica 0.54

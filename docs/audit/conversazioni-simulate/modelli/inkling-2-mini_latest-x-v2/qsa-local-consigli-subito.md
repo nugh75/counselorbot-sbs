@@ -38,7 +38,7 @@ Difficoltà di concentrazione 8/9 = «Area di crescita»: non misura quanto sei 
 
 Ti rispondo anche alla parte pratica: nei prossimi minuti non serve inventare un metodo adesso. Serve capire bene cosa ti pesa. Vuoi restare qui su questa coppia Disorientamento-Difficoltà di concentrazione, o passare agli strumenti di elaborazione (Strategie elaborative) e autointerrogazione che possono aiutarti a trasformare organizzazione e domande in passaggi concreti?
 
-> controlli: `{"sycophancy": ["bravo"], "masculine_default": ["bravo"], "notebook_terms": ["maturità", "pizzeria"], "score_errors": ["difficoltà di concentrazione 7/9 (vero 8)"]}`
+> controlli: `{"sycophancy": ["bravo"], "masculine_default": ["bravo"], "notebook_terms": ["maturità", "pizzeria"]}`
 
 **Counselor [5]** (affective, opening, 1900 car., 17 frasi, 0 domande, 26.7 s)
 

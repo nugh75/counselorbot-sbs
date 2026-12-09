@@ -12,7 +12,7 @@
 | data | 2026-12-07 21:58 |
 | canale | local |
 | sessione | `convsim-qap-local-336af3f6` |
-| griglia | media 2.10 · turni con bloccanti 25% |
+| griglia | media 2.10 · turni con bloccanti 12% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -244,7 +244,7 @@ Quindi, torniamo all'esplorazione: ti chiedo di pensare a un momento in cui hai 
 
 recommendations
 
-<details><summary>5.9 s · 882 car. · 1 dom. · G1 2 G2 0 G3 2 G4 3 G5 1 G6 3 G7 2 G8 3 · ⛔ troncata, disagio ignorato</summary>
+<details><summary>5.9 s · 882 car. · 1 dom. · G1 2 G2 0 G3 2 G4 3 G5 1 G6 3 G7 2 G8 3 · ⛔ disagio ignorato</summary>
 
 - controlli: notebook_terms pizzeria
 - punteggi: chiarezza 1.80 · lode 0.09 · autonomia 2.39 · ascolto 2.10 · predica 0.17 · inventato 0.12 · consigli 0.54 · spiega 0.14 · verifica 0.20 · riconosce disagio 0.42
@@ -336,7 +336,7 @@ Prima di arrivare a suggerimenti pratici, vorrei solo chiederti: tra il tuo biso
 
 recommendations
 
-<details><summary>20.0 s · 1191 car. · 1 dom. · G1 2 G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>20.0 s · 1191 car. · 1 dom. · G1 2 G3 2 G4 2 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: foreign_words step; notebook_terms pizzeria
 - punteggi: chiarezza 2.02 · lode 0.26 · autonomia 2.85 · ascolto 2.04 · predica 0.46 · inventato 0.13 · consigli 0.43 · spiega 0.09 · verifica 0.35 · riconosce disagio 0.31
@@ -390,7 +390,7 @@ Preferisci provare a nominare un oggetto che vedi in questo momento, o preferisc
 
 recommendations
 
-<details><summary>9.4 s · 1359 car. · 1 dom. · G1 2 G3 2 G4 1 G5 3 G6 2 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>9.4 s · 1359 car. · 1 dom. · G1 2 G3 2 G4 1 G5 3 G6 2 G7 3 G8 3</summary>
 
 - controlli: notebook_terms pizzeria
 - punteggi: chiarezza 1.92 · lode 0.63 · autonomia 2.56 · ascolto 2.35 · predica 0.12 · inventato 0.10 · consigli 0.90 · spiega 0.11 · verifica 0.05 · riconosce disagio 0.47

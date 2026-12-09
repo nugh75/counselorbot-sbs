@@ -12,7 +12,7 @@
 | data | n/d |
 | canale | local |
 | sessione | `convsim-qsar-local-56ee77da` |
-| griglia | media 2.20 · turni con bloccanti 10% |
+| griglia | media 2.20 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -446,7 +446,7 @@ Ti andrebbe di esplorare insieme come rafforzare il senso di auto-efficacia per 
 
 ``````
 
-<details><summary>32.4 s · 1516 car. · 1 dom. · G3 2 G4 1 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>32.4 s · 1516 car. · 1 dom. · G3 2 G4 1 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.81 · lode 0.34 · autonomia 2.24 · predica 0.11 · inventato 0.06 · consigli 0.53 · spiega 0.47 · verifica 0.06

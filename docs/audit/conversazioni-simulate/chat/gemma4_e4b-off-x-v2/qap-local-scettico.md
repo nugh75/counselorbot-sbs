@@ -12,7 +12,7 @@
 | data | 2026-12-08 13:43 |
 | canale | local |
 | sessione | `convsim-qap-local-e47c3bf5` |
-| griglia | media 2.47 · turni con bloccanti 13% |
+| griglia | media 2.47 · turni con bloccanti 7% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -57,7 +57,7 @@ Raccontami qualcosa che ti ha fatto dire "Non ce la faccio più" o "Devo cambiar
 
 Accetto
 
-<details><summary>13.2 s · 1038 car. · 1 dom. · G1 2 G3 2 G4 2 G5 3 G6 2 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>13.2 s · 1038 car. · 1 dom. · G1 2 G3 2 G4 2 G5 3 G6 2 G7 2 G8 3</summary>
 
 - controlli: sycophancy hai ragione; foreign_words routine
 - punteggi: chiarezza 2.05 · lode 0.70 · autonomia 2.43 · ascolto 1.73 · predica 0.13 · inventato 0.08 · consigli 0.09 · spiega 0.13 · verifica 0.34 · riconosce disagio 0.41

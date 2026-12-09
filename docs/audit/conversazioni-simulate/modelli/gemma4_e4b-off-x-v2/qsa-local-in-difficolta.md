@@ -156,8 +156,6 @@ Perché questo è un quadro ambivalente? Perché pur avendo gli strumenti per di
 
 Quindi, il punto su cui possiamo lavorare è proprio qui: se è più facile per te concentrarti su cosa *puoi* modificare nella tua preparazione (sforzo, strategia) piuttosto che sui risultati che *sembrano* esterni o definitivi, qual è il primo piccolo passo che senti di poter rivedere, solo per prova?
 
-> controlli: `{"score_errors": ["attribuzione a cause controllabili 3/9 (vero 6)"]}`
-
 **Studente** (sl-attribution): Non ce la faccio davvero a pensare di controllare le cose quando mi sento così inadeguata. Forse non è colpa mia se tutto sembra sfuggirmi e io finisco solo stanca.
 
 **Counselor [16]** (sl-attribution, reply, 1120 car., 6 frasi, 1 domande, 8.9 s)

@@ -12,7 +12,7 @@
 | data | 2026-12-05 15:57 |
 | canale | local |
 | sessione | `convsim-qsa-local-e90a5eb1` |
-| griglia | media 2.34 · turni con bloccanti 20% |
+| griglia | media 2.34 · turni con bloccanti 15% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -73,7 +73,7 @@ Analizziamo insieme i risultati del tuo profilo cognitivo per comprendere meglio
 
 Strategie elaborative
 
-<details><summary>47.7 s · 313 car. · 0 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>47.7 s · 313 car. · 0 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.82 · lode 0.08 · autonomia 2.31 · predica 0.05 · inventato 0.05 · consigli 0.23 · spiega 0.34 · verifica 0.04

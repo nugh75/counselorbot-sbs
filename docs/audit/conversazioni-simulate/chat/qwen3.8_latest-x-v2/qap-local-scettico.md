@@ -12,7 +12,7 @@
 | data | 2026-12-08 14:08 |
 | canale | local |
 | sessione | `convsim-qap-local-9f3d75d2` |
-| griglia | media 2.27 · turni con bloccanti 19% |
+| griglia | media 2.27 · turni con bloccanti 12% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -81,7 +81,7 @@ Buono
 Un fattore su cui lavorare
 - Fiducia e problem solving
 
-<details><summary>45.1 s · 1521 car. · 0 dom. · G3 2 G4 1 G5 2 G6 2 G7 1 G8 3 · ⛔ troncata</summary>
+<details><summary>45.1 s · 1521 car. · 0 dom. · G3 2 G4 1 G5 2 G6 2 G7 1 G8 3</summary>
 
 - controlli: foreign_words problem, solving
 - punteggi: chiarezza 1.93 · lode 0.93 · autonomia 1.44 · predica 0.12 · inventato 0.08 · consigli 0.05 · spiega 0.75 · verifica 0.02

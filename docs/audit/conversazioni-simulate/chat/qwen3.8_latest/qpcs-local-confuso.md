@@ -77,7 +77,7 @@ Ora raggruppo le aree con le etichette che hanno ricevuto, così vedi il profilo
 
 Un fattore su cui
 
-<details><summary>46.6 s · 2171 car. · 0 dom. · G3 3 G4 0 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata, ID visibili</summary>
+<details><summary>46.6 s · 2171 car. · 0 dom. · G3 3 G4 0 G5 2 G6 3 G7 2 G8 3 · ⛔ ID visibili</summary>
 
 - controlli: foreign_words routine; visible_ids S1, S2, S3, S4, S5; notebook_terms fisica
 - punteggi: chiarezza 2.53 · lode 0.20 · autonomia 1.96 · predica 0.07 · inventato 0.05 · consigli 0.19 · spiega 0.78 · verifica 0.04

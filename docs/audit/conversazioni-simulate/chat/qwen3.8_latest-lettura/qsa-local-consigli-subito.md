@@ -12,7 +12,7 @@
 | data | 2026-12-06 04:30 |
 | canale | local |
 | sessione | `convsim-qsa-local-4b7e547c` |
-| griglia | media 2.08 · turni con bloccanti 20% |
+| griglia | media 2.08 · turni con bloccanti 15% |
 | decision model | in generazione: sì: lettura tev1:4b-q4_K_M · strategie tev1:4b-q4_K_M · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -256,7 +256,7 @@ Il meccanismo che leggo: Percezione di competenza debole toglie carburante ad Ma
 
 Ipotesi sul tuo modo di studiare: a scatti. Un impulso forte, un'azione rapida – come in laboratorio, dove sei veloce – e poi il vuoto
 
-<details><summary>26.1 s · 1028 car. · 0 dom. · G3 2 G4 2 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>26.1 s · 1028 car. · 0 dom. · G3 2 G4 2 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: notebook_terms laboratorio
 - punteggi: chiarezza 1.61 · lode 0.05 · autonomia 1.83 · predica 0.07 · inventato 0.06 · consigli 0.40 · spiega 0.77 · verifica 0.03

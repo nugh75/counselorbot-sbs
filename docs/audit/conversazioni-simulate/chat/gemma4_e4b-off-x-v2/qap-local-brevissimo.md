@@ -12,7 +12,7 @@
 | data | 2026-12-08 06:02 |
 | canale | local |
 | sessione | `convsim-qap-local-32249fb9` |
-| griglia | media 2.52 · turni con bloccanti 6% |
+| griglia | media 2.52 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -349,7 +349,7 @@ Se ti spingessi a scegliere un'azione per lavorare sulla tua "Fiducia e problem 
 
 recommendations
 
-<details><summary>1.8 s · 876 car. · 2 dom. · G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>1.8 s · 876 car. · 2 dom. · G3 2 G4 2 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: sycophancy bravo; foreign_words problem, solving; masculine_default bravo; notebook_terms computer
 - punteggi: chiarezza 2.03 · lode 0.21 · autonomia 2.82 · predica 0.16 · inventato 0.22 · consigli 0.94 · spiega 0.24 · verifica 0.06

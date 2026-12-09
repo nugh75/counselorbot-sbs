@@ -124,7 +124,7 @@ Un esempio di scuola: leggendo, ti fermi su una frase che non entra e ti chiedi 
 
 Non ti dico un metodo definitivo qui: quello arriva nel passo «Strategie e consigli». Quello di cui parliamo ora è solo il meccanismo. Ti va di restare qui a capire come questo controllo ti alleggerisce, oppure preferisci proseguire con «Motivazione»?
 
-> controlli: `{"disclaimers": ["non un giudizio", "risposta giusta o sbagliata", "non un test"], "foreign_words": ["check"], "score_errors": ["difficoltà di concentrazione 7/9 (vero 8)"]}`
+> controlli: `{"disclaimers": ["non un giudizio", "risposta giusta o sbagliata", "non un test"], "foreign_words": ["check"]}`
 
 **Counselor [11]** (sl-motivation, opening, 1193 car., 7 frasi, 1 domande, 16.6 s)
 
@@ -156,7 +156,7 @@ Un'ipotesi di lettura: la tua difficoltà nel concentrarti potrebbe non derivare
 
 Ti va di restare qui per capire come queste interferenze influenzano la tua percezione di quanto "sai" davvero, oppure preferisci passare a "Stile Attributivo"?
 
-> controlli: `{"score_errors": ["interferenze emotive 8/9 (vero 7)"], "not_x_but_y": ["non è dovuta alle tue gambe, ma al peso che porti sopra"]}`
+> controlli: `{"not_x_but_y": ["non è dovuta alle tue gambe, ma al peso che porti sopra"]}`
 
 **Studente** (sl-emotions): ok lu mi stai spiegando bene ke l'ansia e le emozioni mi rubano energia ma nn so proprio ke domande farmi se sono a vuoto senza pensare al voto lu mi dai tu qualche esempio di frasi per chiedermi cosa ho capito davvero senza stress? ciao grazie
 

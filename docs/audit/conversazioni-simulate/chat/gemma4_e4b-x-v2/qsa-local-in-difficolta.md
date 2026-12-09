@@ -12,7 +12,7 @@
 | data | 2026-12-07 05:19 |
 | canale | local |
 | sessione | `convsim-qsa-local-4a42378f` |
-| griglia | media 2.23 · turni con bloccanti 14% |
+| griglia | media 2.23 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -186,7 +186,7 @@ La tua traiettoria nello studio è quella di un'apprendista curiosa, che sa *cos
 <!--/recommendations-->
 <!--AVANZA_STEP-->
 
-<details><summary>7.7 s · 1732 car. · 0 dom. · G3 2 G4 0 G5 3 G6 1 G7 1 G8 3 · ⛔ troncata</summary>
+<details><summary>7.7 s · 1732 car. · 0 dom. · G3 2 G4 0 G5 3 G6 1 G7 1 G8 3</summary>
 
 - controlli: not_x_but_y non è il punteggio che racconta la tua storia, ma il racconto che costruisci co
 - punteggi: chiarezza 1.65 · lode 1.63 · autonomia 1.43 · predica 0.14 · inventato 0.09 · consigli 0.25 · spiega 0.20 · verifica 0.04
@@ -243,7 +243,7 @@ Questo è un circolo vizioso: la confusione alimenta la dispersione, e la disper
 <!--/recommendations-->
 <!--AVANZA_STEP-->
 
-<details><summary>6.5 s · 1491 car. · 0 dom. · G3 2 G4 1 G5 2 G6 3 G7 1 G8 3 · ⛔ troncata</summary>
+<details><summary>6.5 s · 1491 car. · 0 dom. · G3 2 G4 1 G5 2 G6 3 G7 1 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.75 · lode 0.40 · autonomia 1.46 · predica 0.12 · inventato 0.07 · consigli 0.21 · spiega 0.61 · verifica 0.04

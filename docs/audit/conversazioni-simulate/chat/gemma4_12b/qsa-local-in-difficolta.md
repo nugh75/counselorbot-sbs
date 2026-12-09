@@ -12,7 +12,7 @@
 | data | 2026-12-06 18:16 |
 | canale | local |
 | sessione | `convsim-qsa-local-ec8853a4` |
-| griglia | media 2.30 · turni con bloccanti 18% |
+| griglia | media 2.30 · turni con bloccanti 14% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -461,7 +461,7 @@ Se immagini di collaborare con qualcuno solo per "dividere il peso" di un compit
 
 La tua storia racconta di una persona che possiede le capacità per navigare nel proprio percorso, ma che in questo momento si sente sopraffatta da un "rumore" molto forte. La tua Ansietà di base (Ansietà di base) e le Interferenze emotive (Interferenze emotive) agiscono come un filtro che logora la tua Concentrazione (Difficoltà di concentrazione). Poiché mancano ancora delle Strategie elaborative (Strategie elaborative) e degli Organizzatori semantici (Uso di organizzatori semantici), la mancanza di una struttura "automatica" amplifica il tuo
 
-<details><summary>234.6 s · 549 car. · 0 dom. · G3 1 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>234.6 s · 549 car. · 0 dom. · G3 1 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.24 · lode 0.07 · autonomia 1.75 · predica 0.06 · inventato 0.05 · consigli 0.08 · spiega 0.47 · verifica 0.03

@@ -553,9 +553,7 @@
     "repeated_from_previous": [],
     "first_sentence": "chiudi questa area con me in questo modo: cinque aree, sono tracce tue, non verdetti.",
     "notebook_terms": [],
-    "score_errors": [
-     "strategie e collaborazione 7/9 (vero 5)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []

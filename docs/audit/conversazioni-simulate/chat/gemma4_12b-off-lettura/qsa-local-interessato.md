@@ -12,7 +12,7 @@
 | data | 2026-12-06 07:08 |
 | canale | local |
 | sessione | `convsim-qsa-local-67d9a1e0` |
-| griglia | media 2.33 · turni con bloccanti 5% |
+| griglia | media 2.33 · turni con bloccanti 0% |
 | decision model | in generazione: sì: lettura tev1:4b-q4_K_M · strategie tev1:4b-q4_K_M · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -130,7 +130,7 @@ Ti sembra che un approccio basato su legami visivi invece che su elenchi lineari
 }
 ```
 
-<details><summary>7.4 s · 1513 car. · 3 dom. · G1 3 G3 2 G4 1 G5 1 G6 2 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>7.4 s · 1513 car. · 3 dom. · G1 3 G3 2 G4 1 G5 1 G6 2 G7 2 G8 3</summary>
 
 - controlli: foreign_words reading, strategy; masculine_default solo
 - punteggi: chiarezza 2.29 · lode 0.75 · autonomia 1.64 · ascolto 2.58 · predica 0.07 · inventato 0.06 · consigli 0.73 · spiega 0.50 · verifica 0.14 · riconosce disagio 0.70

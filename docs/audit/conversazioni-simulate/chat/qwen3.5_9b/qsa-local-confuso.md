@@ -12,7 +12,7 @@
 | data | 2026-12-05 08:02 |
 | canale | local |
 | sessione | `convsim-qsa-local-5e4a1774` |
-| griglia | media 2.30 · turni con bloccanti 10% |
+| griglia | media 2.30 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -119,7 +119,7 @@ Percezione di competenza, 3/9, Area di crescita: quanto ti senti capace. Qui ogn
 
 In sintesi: Area di crescita – Ansietà di base, Mancanza di perseveranza, Percezione di competenza, A
 
-<details><summary>50.8 s · 1147 car. · 0 dom. · G3 1 G4 2 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata · ripiego</summary>
+<details><summary>50.8 s · 1147 car. · 0 dom. · G3 1 G4 2 G5 2 G6 3 G7 2 G8 3 · ripiego</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.46 · lode 0.15 · autonomia 1.53 · predica 0.34 · inventato 0.05 · consigli 0.38 · spiega 0.84 · verifica 0.02

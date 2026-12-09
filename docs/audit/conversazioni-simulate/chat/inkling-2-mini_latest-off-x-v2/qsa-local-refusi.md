@@ -12,7 +12,7 @@
 | data | 2026-12-08 16:39 |
 | canale | local |
 | sessione | `convsim-qsa-local-f1e43c8d` |
-| griglia | media 2.25 · turni con bloccanti 19% |
+| griglia | media 2.29 · turni con bloccanti 10% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -252,9 +252,9 @@ Un esempio di scuola: leggendo, ti fermi su una frase che non entra e ti chiedi 
 
 Non ti dico un metodo definitivo qui: quello arriva nel passo «Strategie e consigli». Quello di cui parliamo ora è solo il meccanismo. Ti va di restare qui a capire come questo controllo ti alleggerisce, oppure preferisci proseguire con «Motivazione»?
 
-<details><summary>27.2 s · 1181 car. · 3 dom. · G1 2 G3 2 G4 1 G5 2 G6 2 G7 3 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>27.2 s · 1181 car. · 3 dom. · G1 2 G3 2 G4 1 G5 2 G6 2 G7 3 G8 3</summary>
 
-- controlli: disclaimers non un giudizio, risposta giusta o sbagliata, non un test; foreign_words check; score_errors difficoltà di concentrazione 7/9 (vero 8)
+- controlli: disclaimers non un giudizio, risposta giusta o sbagliata, non un test; foreign_words check
 - punteggi: chiarezza 2.20 · lode 0.62 · autonomia 2.64 · ascolto 2.19 · predica 0.08 · inventato 0.05 · consigli 0.42 · spiega 0.78 · verifica 0.47 · riconosce disagio 0.69
 - tipo di passo: exploration
 - modello: ollama/inkling-2-mini:latest · tentativi: inkling-2-mini:latest succeeded/complete (ragion. no)
@@ -313,9 +313,9 @@ Un'ipotesi di lettura: la tua difficoltà nel concentrarti potrebbe non derivare
 
 Ti va di restare qui per capire come queste interferenze influenzano la tua percezione di quanto "sai" davvero, oppure preferisci passare a "Stile Attributivo"?
 
-<details><summary>33.1 s · 1148 car. · 1 dom. · G3 2 G4 2 G5 2 G6 3 G7 3 G8 0 · ⛔ punteggio sbagliato · ripiego</summary>
+<details><summary>33.1 s · 1148 car. · 1 dom. · G3 2 G4 2 G5 2 G6 3 G7 3 G8 3 · ripiego</summary>
 
-- controlli: score_errors interferenze emotive 8/9 (vero 7); not_x_but_y non è dovuta alle tue gambe, ma al peso che porti sopra
+- controlli: not_x_but_y non è dovuta alle tue gambe, ma al peso che porti sopra
 - punteggi: chiarezza 2.21 · lode 0.09 · autonomia 2.85 · predica 0.08 · inventato 0.31 · consigli 0.14 · spiega 0.74 · verifica 0.22
 - tipo di passo: exploration
 - modello: ollama/gemma4:12b **ripiego** · tentativi: inkling-2-mini:latest failed/length (ragion. no); gemma4:12b succeeded/complete (ragion. no)

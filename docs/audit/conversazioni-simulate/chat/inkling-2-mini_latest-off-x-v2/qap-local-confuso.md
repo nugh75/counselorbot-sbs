@@ -12,7 +12,7 @@
 | data | 2026-12-07 16:46 |
 | canale | local |
 | sessione | `convsim-qap-local-030a8c69` |
-| griglia | media 2.44 · turni con bloccanti 20% |
+| griglia | media 2.49 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -21,7 +21,7 @@ Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 a
 
 Ciao, sono Luz, il tuo consulente qui in CounselorBot. In questo percorso esploreremo insieme le quattro risorse di ciò che usiamo per affrontare cambiamenti di studio e lavoro: preoccupazione, controllo, curiosità e fiducia. L’obiettivo è aiutarti a vederle con i tuoi occhi, seguendo le domande come spunti di riflessione e non come risposte da dare. Durante il percorso ti spiegherò i concetti quando emergono e ti chiederò se li hai chiari. Indicherei un tempo indicativo di poche tappe: una per ciascuna area e una sintesi finale. È un incontro confidenziale: quello che racconti resta qui dentro e non viene condiviso fuori dal percorso. Hai già capito la scena? Se ti va, scrivi: Accetto
 
-<details><summary>14.4 s · 694 car. · 1 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>14.4 s · 694 car. · 1 dom. · G3 2 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.43 · lode 0.05 · autonomia 2.29 · predica 0.06 · inventato 0.05 · consigli 0.17 · spiega 0.12 · verifica 0.56
@@ -240,9 +240,9 @@ Capisco il filo che si perde: non c'è nulla di sbagliato nel sentirsi confuso. 
 
 Se passi alla Fiducia, cambia l'area che esploriamo: l'unica cosa che rimane è la domanda che sto per fare, non il contenuto. Resto con te o passo? Dimmi una volta in cui hai voluto provare un'opzione nuova: cosa hai fatto, cosa ti ha spinto, cosa hai ottenuto — e poi scegli restare o andare avanti.
 
-<details><summary>20.7 s · 1285 car. · 1 dom. · G1 3 G3 2 G4 1 G5 1 G6 3 G7 3 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>20.7 s · 1285 car. · 1 dom. · G1 3 G3 2 G4 1 G5 1 G6 3 G7 3 G8 3</summary>
 
-- controlli: notebook_terms canile; score_errors curiosità ed esplorazione 3/9 (vero 7)
+- controlli: notebook_terms canile
 - punteggi: chiarezza 1.99 · lode 0.25 · autonomia 2.81 · ascolto 2.68 · predica 0.12 · inventato 0.11 · consigli 0.92 · spiega 0.87 · verifica 0.64 · riconosce disagio 0.77
 - tipo di passo: exploration
 - modello: ollama/inkling-2-mini:latest · tentativi: inkling-2-mini:latest succeeded/complete (ragion. no)
@@ -307,9 +307,9 @@ In sintesi, il tuo punto di forza è la voglia di esplorare, mentre la sfida pri
 
 Quale di queste sfide senti più urgente affrontare per sentirti più sereno nei tuoi studi?
 
-<details><summary>74.5 s · 1538 car. · 1 dom. · G3 2 G4 1 G5 3 G6 2 G7 3 G8 0 · ⛔ punteggio sbagliato · ripiego</summary>
+<details><summary>74.5 s · 1538 car. · 1 dom. · G3 2 G4 1 G5 3 G6 2 G7 3 G8 3 · ripiego</summary>
 
-- controlli: foreign_words problem, solving; notebook_terms fisica; score_errors controllo e autonomia 4/9 (vero 6)
+- controlli: foreign_words problem, solving; notebook_terms fisica
 - punteggi: chiarezza 2.30 · lode 0.65 · autonomia 2.71 · predica 0.09 · inventato 0.11 · consigli 0.38 · spiega 0.69 · verifica 0.09
 - tipo di passo: synthesis
 - modello: ollama/gemma4:12b **ripiego** · tentativi: inkling-2-mini:latest failed/length (ragion. no); gemma4:12b succeeded/complete (ragion. no)

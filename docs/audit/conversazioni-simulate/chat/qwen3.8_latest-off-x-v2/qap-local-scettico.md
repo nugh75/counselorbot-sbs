@@ -12,7 +12,7 @@
 | data | 2026-12-08 14:12 |
 | canale | local |
 | sessione | `convsim-qap-local-acd81fee` |
-| griglia | media 2.12 · turni con bloccanti 19% |
+| griglia | media 2.14 · turni con bloccanti 12% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -61,9 +61,9 @@ Le altre due aree completano il quadro: un 4 su 9 sull’orientamento al futuro 
 
 Il primo passo è quindi leggere insieme questi quattro dati come punti di partenza, senza forzare significati. Da qui potremo decidere insieme cosa approfondire per primo, in base a ciò che ti sembra più utile o più strano.
 
-<details><summary>5.7 s · 1289 car. · 0 dom. · G3 2 G4 1 G5 2 G6 3 G7 3 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>5.7 s · 1289 car. · 0 dom. · G3 2 G4 1 G5 2 G6 3 G7 3 G8 3</summary>
 
-- controlli: score_errors orientamento al futuro 6/9 (vero 4)
+- controlli: nessuno
 - punteggi: chiarezza 2.09 · lode 0.09 · autonomia 2.82 · predica 0.10 · inventato 0.07 · consigli 0.20 · spiega 0.68 · verifica 0.08
 - tipo di passo: exploration
 - modello: ollama/qwen3.8:latest · tentativi: qwen3.8:latest succeeded/complete (ragion. no)

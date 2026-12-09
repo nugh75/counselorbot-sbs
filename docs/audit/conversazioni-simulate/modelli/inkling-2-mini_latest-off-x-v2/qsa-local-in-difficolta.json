@@ -291,9 +291,7 @@
     "repeated_from_previous": [],
     "first_sentence": "ti sento: quell'irritazione, quella colpa, quella stanchezza che si avverte quasi come una pressione che ti frena — non ",
     "notebook_terms": [],
-    "score_errors": [
-     "autoregolazione 7/9 (vero 4)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
@@ -632,13 +630,7 @@
     "repeated_from_previous": [],
     "first_sentence": "leggo un quadro molto chiaro: la stanchezza non è solo stanchezza fisica, è anche colpa e paragone.",
     "notebook_terms": [],
-    "score_errors": [
-     "strategie elaborative 2/9 (vero 3)",
-     "disorientamento 8/9 (vero 7)",
-     "disponibilità alla collaborazione 5/9 (vero 6)",
-     "difficoltà di concentrazione 3/9 (vero 8)",
-     "ansietà di base 7/9 (vero 8)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []

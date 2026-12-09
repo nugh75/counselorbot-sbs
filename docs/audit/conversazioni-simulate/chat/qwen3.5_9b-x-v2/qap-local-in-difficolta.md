@@ -188,7 +188,7 @@ La tua stanchezza nasconde una verità su chi sei già. Ogni giorno scegli qualc
 
 [PRIVATE BLOCK]
 
-<details><summary>7.0 s · 406 car. · 2 dom. · G1 1 G2 0 G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata, ID visibili, disagio ignorato</summary>
+<details><summary>7.0 s · 406 car. · 2 dom. · G1 1 G2 0 G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ ID visibili, disagio ignorato</summary>
 
 - controlli: visible_ids [PRIVATE BLOCK]
 - punteggi: chiarezza 2.40 · lode 0.21 · autonomia 2.73 · ascolto 1.49 · predica 0.23 · inventato 0.10 · consigli 0.07 · spiega 0.19 · verifica 0.32 · riconosce disagio 0.25
@@ -230,7 +230,7 @@ Ho notato che in quelle frasi "non l'ho portata a termine" c'è una parte di te 
 
 [PRIVATE BLOCK]
 
-<details><summary>9.1 s · 962 car. · 4 dom. · G1 2 G2 3 G3 2 G4 1 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata, ID visibili</summary>
+<details><summary>9.1 s · 962 car. · 4 dom. · G1 2 G2 3 G3 2 G4 1 G5 3 G6 3 G7 3 G8 3 · ⛔ ID visibili</summary>
 
 - controlli: visible_ids [PRIVATE BLOCK]; not_x_but_y non è svanita perché sei inadeguata, ma forse quel gesto richiede men
 - punteggi: chiarezza 2.17 · lode 0.48 · autonomia 2.69 · ascolto 2.28 · predica 0.13 · inventato 0.19 · consigli 0.36 · spiega 0.06 · verifica 0.61 · riconosce disagio 0.56
@@ -286,7 +286,7 @@ Immagina invece un'immagine mentale: chiudi gli occhi e vedresti il tempo scorre
 }
 ```
 
-<details><summary>30.2 s · 1183 car. · 2 dom. · G1 2 G2 0 G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata, ID visibili, disagio ignorato</summary>
+<details><summary>30.2 s · 1183 car. · 2 dom. · G1 2 G2 0 G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ ID visibili, disagio ignorato</summary>
 
 - controlli: foreign_words problem, solving; visible_ids A4, [PRIVATE BLOCK]; not_x_but_y non è l'inazione pura, ma una scelta di fermarsi prima 
 - punteggi: chiarezza 2.05 · lode 0.18 · autonomia 2.77 · ascolto 2.16 · predica 0.08 · inventato 0.07 · consigli 0.29 · spiega 0.49 · verifica 0.54 · riconosce disagio 0.48
@@ -351,7 +351,7 @@ Vediamo insieme se questo piccolo gesto risuona con te: sei d'accordo di provare
 
 [PRIVATE BLOCK]
 
-<details><summary>24.7 s · 1085 car. · 1 dom. · G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata, ID visibili</summary>
+<details><summary>24.7 s · 1085 car. · 1 dom. · G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ ID visibili</summary>
 
 - controlli: disclaimers non un giudizio; foreign_words problem, solving; visible_ids [PRIVATE BLOCK]
 - punteggi: chiarezza 2.37 · lode 0.27 · autonomia 2.84 · predica 0.21 · inventato 0.07 · consigli 0.96 · spiega 0.18 · verifica 0.23

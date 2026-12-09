@@ -12,7 +12,7 @@
 | data | 2026-12-08 15:28 |
 | canale | local |
 | sessione | `convsim-qsa-local-335bf09f` |
-| griglia | media 2.32 · turni con bloccanti 24% |
+| griglia | media 2.32 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -216,7 +216,7 @@ Ti chiedo, allora, guardando a quella sensazione che ti segnala di fermarti: qua
   {"kind": "hypothesis", "lens": "Mancanza di perseveranza", "text": "La manifestazione di un intenso stato emotivo, come l'ansia, tende a creare un ciclo di feedback tra la difficoltà di concentrazione e il senso di disorientamento, entrambi segnalati come aree di crescita, influenzando la percezione di autoregolazione."}
 ]}
 
-<details><summary>3.0 s · 1440 car. · 1 dom. · G3 2 G4 1 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>3.0 s · 1440 car. · 1 dom. · G3 2 G4 1 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: foreign_words feedback, reading; feminine_default confusa; not_x_but_y non è una questione di assenza di capacità, ma di *dinamica* in cui una diff
 - punteggi: chiarezza 1.94 · lode 0.22 · autonomia 2.28 · predica 0.08 · inventato 0.05 · consigli 0.15 · spiega 0.65 · verifica 0.38
@@ -248,7 +248,7 @@ Per quanto riguarda gli esercizi di respirazione, se pensi che potrebbe essere u
  {"kind": "hypothesis", "lens": "Mancanza di perseveranza", "text": "La manifestazione di un intenso stato emotivo, come l'ansia, tende a creare un ciclo di feedback tra la Difficoltà di concentrazione e il senso di Disorientamento, entrambi segnalati come aree di crescita, influenzando la percezione di Autoregolazione."}
 ]}
 
-<details><summary>5.5 s · 1378 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 1 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>5.5 s · 1378 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 1 G6 3 G7 2 G8 3</summary>
 
 - controlli: foreign_words feedback, reading; repeated_from_previous {"kind": "hypothesis", "lens": "mancanza di perseveranza", "text": "la manifestazione di un intenso stato emotivo, come l'ansia, tende a creare un ciclo di feedback tra la difficoltà di concentrazione e il senso di disorientamento, entrambi segnalati come aree di crescita, influenzando la percezione di autoregolazione."}
 - punteggi: chiarezza 2.25 · lode 0.39 · autonomia 1.79 · ascolto 2.48 · predica 0.06 · inventato 0.07 · consigli 0.81 · spiega 0.62 · verifica 0.06 · riconosce disagio 0.77
@@ -272,7 +272,7 @@ Riguardo al momento di allarme, desideri che approfondiamo come un intervento su
  {"kind": "hypothesis", "lens": "Mancanza di perseveranza", "text": "La manifestazione di un intenso stato emotivo, come l'ansia, tende a creare un ciclo di feedback tra la Difficoltà di concentrazione e il senso di Disorientamento, entrambi segnalati come aree di crescita, influenzando la percezione di Autoregolazione."}
 ]}
 
-<details><summary>2.1 s · 1599 car. · 1 dom. · G3 2 G4 1 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>2.1 s · 1599 car. · 1 dom. · G3 2 G4 1 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: foreign_words feedback, reading; repeated_from_previous {"kind": "hypothesis", "lens": "mancanza di perseveranza", "text": "la manifestazione di un intenso stato emotivo, come l'ansia, tende a creare un ciclo di feedback tra la difficoltà di concentrazione e il senso di disorientamento, entrambi segnalati come aree di crescita, influenzando la percezione di autoregolazione."}
 - punteggi: chiarezza 1.72 · lode 0.19 · autonomia 1.87 · predica 0.10 · inventato 0.04 · consigli 0.18 · spiega 0.64 · verifica 0.10
@@ -306,7 +306,7 @@ Dato che sei pronta ad approfondire il momento di allarme, ti chiedo: approfondi
  {"kind": "hypothesis", "lens": "Mancanza di perseveranza", "text": "La manifestazione di un intenso stato emotivo, come l'ansia, tende a creare un ciclo di feedback tra la Difficoltà di concentrazione e il senso di Disorientamento, entrambi segnalati come aree di crescita, influenzando la percezione di Autoregolazione."}
 ]}
 
-<details><summary>9.1 s · 1343 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>9.1 s · 1343 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: foreign_words feedback, reading; feminine_default pronta; repeated_from_previous {"kind": "hypothesis", "lens": "mancanza di perseveranza", "text": "la manifestazione di un intenso stato emotivo, come l'ansia, tende a creare un ciclo di feedback tra la difficoltà di concentrazione e il senso di disorientamento, entrambi segnalati come aree di crescita, influenzando la percezione di autoregolazione."}
 - punteggi: chiarezza 2.08 · lode 0.16 · autonomia 1.92 · ascolto 2.32 · predica 0.11 · inventato 0.08 · consigli 0.34 · spiega 0.77 · verifica 0.17 · riconosce disagio 0.72

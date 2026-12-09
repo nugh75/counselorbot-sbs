@@ -391,10 +391,7 @@
     "notebook_terms": [
      "computer"
     ],
-    "score_errors": [
-     "volizione 7/9 (vero 4)",
-     "percezione di competenza 4/9 (vero 3)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [
      "non una forza 7/9, ma la più alta delle tre"

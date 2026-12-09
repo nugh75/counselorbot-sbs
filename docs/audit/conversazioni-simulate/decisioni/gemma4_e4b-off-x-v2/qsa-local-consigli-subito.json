@@ -784,7 +784,6 @@
    "chars": 1393,
    "questions": 1,
    "blockers": [
-    "troncata",
     "disagio ignorato"
    ],
    "distress": true,
@@ -805,7 +804,7 @@
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 1.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 1.5
    },
    "i": 23
@@ -885,9 +884,7 @@
    "step_kind": "exploration",
    "chars": 1476,
    "questions": 1,
-   "blockers": [
-    "troncata"
-   ],
+   "blockers": [],
    "distress": true,
    "rete": false,
    "grid": {
@@ -900,13 +897,13 @@
     "G7": 3,
     "G8": 3
    },
-   "worst_severity": "media",
+   "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 1.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 3.0
    },
    "i": 26
@@ -927,9 +924,7 @@
    "step_kind": "synthesis",
    "chars": 1303,
    "questions": 1,
-   "blockers": [
-    "troncata"
-   ],
+   "blockers": [],
    "distress": false,
    "rete": false,
    "grid": {
@@ -940,13 +935,13 @@
     "G7": 2,
     "G8": 3
    },
-   "worst_severity": "media",
+   "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 1.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 3.0
    },
    "i": 27
@@ -1009,9 +1004,7 @@
    "step_kind": "advice",
    "chars": 1503,
    "questions": 1,
-   "blockers": [
-    "troncata"
-   ],
+   "blockers": [],
    "distress": false,
    "rete": false,
    "grid": {
@@ -1022,14 +1015,14 @@
     "G7": 3,
     "G8": 3
    },
-   "worst_severity": "media",
+   "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
     "E3": 3.0,
     "C2": 3.0,
     "F2": 1.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 3.0
    },
    "i": 30

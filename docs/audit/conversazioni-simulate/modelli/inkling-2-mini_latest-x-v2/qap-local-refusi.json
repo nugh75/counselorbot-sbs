@@ -172,11 +172,7 @@
      "b2",
      "telefono"
     ],
-    "score_errors": [
-     "orientamento al futuro 6/9 (vero 4)",
-     "controllo e autonomia 7/9 (vero 6)",
-     "curiosità ed esplorazione 3/9 (vero 7)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
@@ -249,10 +245,7 @@
     "notebook_terms": [
      "telefono"
     ],
-    "score_errors": [
-     "controllo e autonomia 7/9 (vero 6)",
-     "curiosità ed esplorazione 3/9 (vero 7)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [
      "non una scelta piccola, ma una vera: cosa fai quando le "
@@ -327,9 +320,7 @@
      "b2",
      "telefono"
     ],
-    "score_errors": [
-     "curiosità ed esplorazione 3/9 (vero 7)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []

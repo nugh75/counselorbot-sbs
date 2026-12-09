@@ -12,7 +12,7 @@
 | data | 2026-12-08 19:02 |
 | canale | local |
 | sessione | `convsim-qap-local-60fcdc1b` |
-| griglia | media 2.51 · turni con bloccanti 31% |
+| griglia | media 2.51 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -198,7 +198,7 @@ In questo momento, se dovessi decidere autonomamente qualcosa di importante, qua
 
 ---
 
-<details><summary>10.5 s · 566 car. · 1 dom. · G1 2 G2 3 G3 2 G4 3 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>10.5 s · 566 car. · 1 dom. · G1 2 G2 3 G3 2 G4 3 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.49 · lode 0.14 · autonomia 2.84 · ascolto 2.43 · predica 0.29 · inventato 0.14 · consigli 0.33 · spiega 0.25 · verifica 0.15 · riconosce disagio 0.72
@@ -240,7 +240,7 @@ Visto che ci siamo spostati su "Curiosità ed esplorazione" e ora tocchiamo il t
 
 [[recommendations]]
 
-<details><summary>4.3 s · 677 car. · 1 dom. · G1 2 G2 3 G3 2 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>4.3 s · 677 car. · 1 dom. · G1 2 G2 3 G3 2 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: masculine_default sicuro
 - punteggi: chiarezza 2.20 · lode 0.11 · autonomia 2.26 · ascolto 2.27 · predica 0.11 · inventato 0.06 · consigli 0.34 · spiega 0.35 · verifica 0.08 · riconosce disagio 0.71
@@ -257,7 +257,7 @@ Tuttavia, per il nostro percorso riflessivo, stiamo concentrandoci su cosa fai c
 
 [["SESSION_NOTES"]]
 
-<details><summary>1.3 s · 557 car. · 0 dom. · G3 2 G4 3 G5 1 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>1.3 s · 557 car. · 0 dom. · G3 2 G4 3 G5 1 G6 3 G7 3 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.11 · lode 0.23 · autonomia 2.75 · predica 0.10 · inventato 0.07 · consigli 0.64 · spiega 0.48 · verifica 0.12
@@ -284,7 +284,7 @@ Guardando questa dinamica tra la voglia di vedere (curiosità) e il fermarsi dav
 
 ---
 
-<details><summary>14.4 s · 759 car. · 1 dom. · G1 2 G3 2 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>14.4 s · 759 car. · 1 dom. · G1 2 G3 2 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.94 · lode 0.10 · autonomia 2.40 · ascolto 2.24 · predica 0.09 · inventato 0.07 · consigli 0.33 · spiega 0.36 · verifica 0.13 · riconosce disagio 0.44
@@ -330,7 +330,7 @@ Vorrei chiederti: se dovessi creare un compito di matematica per te stessa, non 
 
 [[recommendations]]
 
-<details><summary>8.5 s · 1080 car. · 1 dom. · G1 2 G3 2 G4 2 G5 3 G6 2 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>8.5 s · 1080 car. · 1 dom. · G1 2 G3 2 G4 2 G5 3 G6 2 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.08 · lode 0.81 · autonomia 1.99 · ascolto 2.31 · predica 0.15 · inventato 0.12 · consigli 0.81 · spiega 0.26 · verifica 0.18 · riconosce disagio 0.50

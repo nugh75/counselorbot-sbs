@@ -146,9 +146,7 @@
      "pizzeria",
      "laboratorio"
     ],
-    "score_errors": [
-     "gestione delle emozioni 4/9 (vero 3)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [
      "non è una lista di debolezze da nascondere, ma una mappa delle tue tendenze ",

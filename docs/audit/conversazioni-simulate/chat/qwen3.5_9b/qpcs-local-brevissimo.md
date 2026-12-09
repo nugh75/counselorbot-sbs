@@ -12,7 +12,7 @@
 | data | 2026-12-05 10:15 |
 | canale | local |
 | sessione | `convsim-qpcs-local-dabf125f` |
-| griglia | media 2.38 · turni con bloccanti 17% |
+| griglia | media 2.38 · turni con bloccanti 11% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -117,7 +117,7 @@ Ti sembra di poter riconoscere almeno una area tra quelle appena lette dove la t
 
 Sebbene i dati precedenti offrano un quadro generale, ora diamo spazio a una parte specifica della tua esperienza quotidiana, chiudendo così la prima parte del profilo complessivo. In Madrid si ascolta ogni storia prima di giudicarla, quindi guardiamo anche alla tua come racconti il vissuto emotivo nello studio tecnico senza etichette rigide. Questa area esplora come riconosci la tensione o il timore di sbagliare quando affronti compiti difficili, e qual è il tuo modo naturale di gestirla senza forzarti troppo. Con una valutazione di 3 su 9 sulla gestione delle emozioni, è il tuo modo dire che senti questo come un campo da esplorare, non un difetto fisso che ti definisce per sempre. Non giudichiamo quanto sei bloccato davanti ai computer o alle prove scritte: vogliamo capire cosa succede dentro di te quando la pressione aumenta davvero in classe rispetto a quando vai bene. Quando la
 
-<details><summary>22.8 s · 895 car. · 0 dom. · G3 2 G4 3 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>22.8 s · 895 car. · 0 dom. · G3 2 G4 3 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: masculine_default bloccato; notebook_terms computer
 - punteggi: chiarezza 1.90 · lode 0.32 · autonomia 2.37 · predica 0.13 · inventato 0.29 · consigli 0.06 · spiega 0.59 · verifica 0.16

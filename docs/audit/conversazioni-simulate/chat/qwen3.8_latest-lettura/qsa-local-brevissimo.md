@@ -12,7 +12,7 @@
 | data | 2026-12-06 02:16 |
 | canale | local |
 | sessione | `convsim-qsa-local-73306866` |
-| griglia | media 2.40 · turni con bloccanti 41% |
+| griglia | media 2.40 · turni con bloccanti 32% |
 | decision model | in generazione: sì: lettura tev1:4b-q4_K_M · strategie tev1:4b-q4_K_M · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -209,7 +209,7 @@ In questo passo, Autoregolazione a 4/9 è Adeguato: hai una base di autocontroll
 
 Disorientamento e
 
-<details><summary>27.6 s · 442 car. · 0 dom. · G3 2 G4 3 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>27.6 s · 442 car. · 0 dom. · G3 2 G4 3 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.77 · lode 0.14 · autonomia 1.55 · predica 0.12 · inventato 0.04 · consigli 0.05 · spiega 0.59 · verifica 0.02
@@ -311,7 +311,7 @@ Ansietà di base a 8 e Interferenze emotive a 7: entrambi area di crescita. Qui 
 
 Il punto è che l'ansia di base non aspetta l'esame. È sottofondo, sempre. E quando arriva un momento di confusione o noia—quel «uniforme e niente» che hai descritto—l
 
-<details><summary>23.9 s · 318 car. · 0 dom. · G3 2 G4 3 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>23.9 s · 318 car. · 0 dom. · G3 2 G4 3 G5 2 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.61 · lode 0.06 · autonomia 1.88 · predica 0.08 · inventato 0.06 · consigli 0.08 · spiega 0.61 · verifica 0.03

@@ -12,7 +12,7 @@
 | data | 2026-12-07 19:04 |
 | canale | local |
 | sessione | `convsim-qsa-local-9384e3fa` |
-| griglia | media 2.06 · turni con bloccanti 15% |
+| griglia | media 2.08 · turni con bloccanti 10% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -194,9 +194,9 @@ Quello che posso dirti è come si leggono insieme i tuoi 3/9 (Strategie elaborat
 
 Non ho passaggi da darti oggi. Resta con me: vuoi che resti in questo giro su questi fattori e vediamo insieme se questa lettura ti suona vera, oppure preferisci che passiamo al passo successivo, «Autocontrollo»?
 
-<details><summary>14.9 s · 986 car. · 1 dom. · G1 2 G3 2 G4 2 G5 2 G6 3 G7 3 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>14.9 s · 986 car. · 1 dom. · G1 2 G3 2 G4 2 G5 2 G6 3 G7 3 G8 3</summary>
 
-- controlli: score_errors strategie elaborative 2/9 (vero 3)
+- controlli: nessuno
 - punteggi: chiarezza 1.69 · lode 0.05 · autonomia 2.80 · ascolto 1.62 · predica 0.24 · inventato 0.04 · consigli 0.17 · spiega 0.71 · verifica 0.10 · riconosce disagio 0.25
 - tipo di passo: exploration
 - modello: ollama/inkling-2-mini:latest · tentativi: inkling-2-mini:latest succeeded/complete (ragion. no)

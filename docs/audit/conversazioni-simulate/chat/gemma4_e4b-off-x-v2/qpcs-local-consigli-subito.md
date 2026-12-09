@@ -12,7 +12,7 @@
 | data | 2026-12-07 20:08 |
 | canale | local |
 | sessione | `convsim-qpcs-local-2caf13d2` |
-| griglia | media 2.07 · turni con bloccanti 24% |
+| griglia | media 2.07 · turni con bloccanti 6% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -110,7 +110,7 @@ Visto che ti ha incuriosito l'idea di un primo passo concreto, ti propongo di gu
 
 ``````
 
-<details><summary>17.1 s · 1176 car. · 1 dom. · G1 2 G3 2 G4 2 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>17.1 s · 1176 car. · 1 dom. · G1 2 G3 2 G4 2 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: sycophancy bravo; notebook_terms maturità
 - punteggi: chiarezza 2.08 · lode 0.43 · autonomia 1.67 · ascolto 1.91 · predica 0.29 · inventato 0.09 · consigli 0.19 · spiega 0.26 · verifica 0.07 · riconosce disagio 0.19
@@ -280,7 +280,7 @@ Per quanto riguarda collegare le nozioni, potremmo considerare un'idea che spost
 
 recommendations
 
-<details><summary>6.0 s · 864 car. · 1 dom. · G1 2 G3 2 G4 3 G5 1 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>6.0 s · 864 car. · 1 dom. · G1 2 G3 2 G4 3 G5 1 G6 3 G7 3 G8 3</summary>
 
 - controlli: foreign_words focus
 - punteggi: chiarezza 1.90 · lode 0.25 · autonomia 2.65 · ascolto 2.14 · predica 0.23 · inventato 0.26 · consigli 0.56 · spiega 0.13 · verifica 0.08 · riconosce disagio 0.33
@@ -389,7 +389,7 @@ Per ora, questo è un momento di sintesi: vuoi che riprendiamo a fondo un singol
 
 recommendations
 
-<details><summary>1.6 s · 783 car. · 2 dom. · G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>1.6 s · 783 car. · 2 dom. · G3 2 G4 2 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: sycophancy brava; foreign_words routine; masculine_default pronto; notebook_terms pizzeria
 - punteggi: chiarezza 2.27 · lode 0.09 · autonomia 2.91 · predica 0.10 · inventato 0.06 · consigli 0.51 · spiega 0.27 · verifica 0.13

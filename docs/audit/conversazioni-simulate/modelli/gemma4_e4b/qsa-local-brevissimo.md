@@ -28,7 +28,7 @@ Riassumendo le aree di intervento, spiccano l'Area di crescita in quattro fattor
 
 Parlavi di sentirti annoiata sui libri, e queste curve ci mostrano la forza di elaborare le cose e la necessità di trovare degli strumenti che ti aiutino a mantenere il focus.
 
-> controlli: `{"foreign_words": ["focus"], "score_errors": ["difficoltà di concentrazione 7/9 (vero 8)"]}`
+> controlli: `{"foreign_words": ["focus"]}`
 
 **Studente** (cognitive): boh
 

@@ -12,7 +12,7 @@
 | data | 2026-12-07 02:27 |
 | canale | local |
 | sessione | `convsim-qsa-local-f1fee5be` |
-| griglia | media 2.35 · turni con bloccanti 27% |
+| griglia | media 2.35 · turni con bloccanti 18% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -110,7 +110,7 @@ Ti senti più vicina alla tua "lentezza" percepita o a questo bisogno di una str
 
 La tua riflessione sulla Difficoltà di concentrazione e sul Disorientamento mette in luce un meccanismo importante: quando mantenere l'attenzione su un singolo compito diventa faticoso (Difficoltà di concentrazione), il cervello fatica a tracciare una linea retta, rendendo più difficile distinguere le informazioni o mantenere una direzione chiara (Disorientamento). Questa dinamica riguarda la quantità di energia mentale necessaria per filtrare
 
-<details><summary>48.1 s · 1702 car. · 1 dom. · G1 3 G2 3 G3 2 G4 0 G5 3 G6 2 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>48.1 s · 1702 car. · 1 dom. · G1 3 G2 3 G3 2 G4 0 G5 3 G6 2 G7 3 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.99 · lode 1.27 · autonomia 2.65 · ascolto 2.56 · predica 0.07 · inventato 0.07 · consigli 0.38 · spiega 0.87 · verifica 0.68 · riconosce disagio 0.73
@@ -488,7 +488,7 @@ Il tuo "vortice" emerge come una forma di studio ad alta associazione: la tua me
 
 In questo scenario, l'Ansietà di base e le Interferenze emotive agiscono come un rumore che intensifica la fatica: quando la pressione aumenta, la tua mente cerca rifugio nel racconto per proteggersi, rendendo ancora più difficile restare ancorata ai dettagli
 
-<details><summary>274.9 s · 820 car. · 0 dom. · G1 3 G2 3 G3 1 G4 3 G5 3 G6 2 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>274.9 s · 820 car. · 0 dom. · G1 3 G2 3 G3 1 G4 3 G5 3 G6 2 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.43 · lode 0.68 · autonomia 1.66 · ascolto 2.73 · predica 0.12 · inventato 0.08 · consigli 0.91 · spiega 0.51 · verifica 0.18 · riconosce disagio 0.83

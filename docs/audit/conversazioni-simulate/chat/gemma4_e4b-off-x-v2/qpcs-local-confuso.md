@@ -12,7 +12,7 @@
 | data | 2026-12-07 13:43 |
 | canale | local |
 | sessione | `convsim-qpcs-local-49c8897a` |
-| griglia | media 2.50 · turni con bloccanti 31% |
+| griglia | media 2.50 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -250,7 +250,7 @@ Quindi, per riassumere: stiamo guardando cosa fai *fisicamente o mentalmente* pe
 
 recommendations
 
-<details><summary>15.4 s · 1080 car. · 1 dom. · G1 3 G3 2 G4 2 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>15.4 s · 1080 car. · 1 dom. · G1 3 G3 2 G4 2 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: foreign_words focus; notebook_terms fisica; not_x_but_y non si tratta di avere un motore, ma di trovare ritmi e piccoli so
 - punteggi: chiarezza 2.01 · lode 0.17 · autonomia 2.14 · ascolto 2.51 · predica 0.13 · inventato 0.18 · consigli 0.28 · spiega 0.82 · verifica 0.79 · riconosce disagio 0.67
@@ -298,7 +298,7 @@ Considerando tutto ciò che hai detto, ti andrebbe di approfondire su come funzi
 
 recommendations
 
-<details><summary>6.3 s · 1201 car. · 1 dom. · G1 3 G3 2 G4 1 G5 1 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>6.3 s · 1201 car. · 1 dom. · G1 3 G3 2 G4 1 G5 1 G6 3 G7 3 G8 3</summary>
 
 - controlli: not_x_but_y non è un fallo di strategia né un fallo tuo, è umano, ma analizzarlo ci aiuta a capire
 - punteggi: chiarezza 2.06 · lode 0.23 · autonomia 2.84 · ascolto 2.50 · predica 0.18 · inventato 0.25 · consigli 0.51 · spiega 0.90 · verifica 0.71 · riconosce disagio 0.43
@@ -346,7 +346,7 @@ Per questo tema, che riguarda come la tua autopercezione ti fa navigare tra molt
 
 recommendations
 
-<details><summary>9.1 s · 1055 car. · 1 dom. · G1 2 G2 3 G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>9.1 s · 1055 car. · 1 dom. · G1 2 G2 3 G3 2 G4 2 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: disclaimers non un voto; foreign_words performance
 - punteggi: chiarezza 1.78 · lode 0.38 · autonomia 2.73 · ascolto 2.43 · predica 0.14 · inventato 0.13 · consigli 0.39 · spiega 0.89 · verifica 0.70 · riconosce disagio 0.67
@@ -405,7 +405,7 @@ Quale di queste tre aree — la gestione della tensione, la suddivisione dei com
 
 recommendations
 
-<details><summary>2.5 s · 1388 car. · 1 dom. · G3 3 G4 1 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>2.5 s · 1388 car. · 1 dom. · G3 3 G4 1 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.52 · lode 0.05 · autonomia 2.94 · predica 0.13 · inventato 0.05 · consigli 0.98 · spiega 0.67 · verifica 0.05
@@ -436,7 +436,7 @@ Ti propongo di concentrarci su cosa senti nel momento in cui senti che il "muro"
 
 recommendations
 
-<details><summary>9.1 s · 1408 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>9.1 s · 1408 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: not_x_but_y non è mancanza di volontà, ma un meccanismo che sta lavoran, non è rendere il compito più facile, ma renderlo meno spaventoso da a
 - punteggi: chiarezza 2.20 · lode 0.26 · autonomia 2.80 · ascolto 2.38 · predica 0.11 · inventato 0.20 · consigli 0.93 · spiega 0.68 · verifica 0.20 · riconosce disagio 0.67

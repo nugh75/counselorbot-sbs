@@ -12,7 +12,7 @@
 | data | 2026-12-06 19:22 |
 | canale | local |
 | sessione | `convsim-qsa-local-03f919a2` |
-| griglia | media 2.33 · turni con bloccanti 14% |
+| griglia | media 2.36 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -328,9 +328,9 @@ La tua precisazione è importante e cambia la lettura: non è che non ti impegni
 
 Vuoi approfondire come cambiare approccio allo studio, o passiamo alla **Gestione Emotiva**?
 
-<details><summary>15.4 s · 1137 car. · 1 dom. · G1 3 G3 2 G4 2 G5 1 G6 3 G7 2 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>15.4 s · 1137 car. · 1 dom. · G1 3 G3 2 G4 2 G5 1 G6 3 G7 2 G8 3</summary>
 
-- controlli: foreign_words pattern; score_errors percezione di competenza 4/9 (vero 3)
+- controlli: foreign_words pattern
 - punteggi: chiarezza 1.91 · lode 0.19 · autonomia 2.38 · ascolto 2.60 · predica 0.16 · inventato 0.12 · consigli 0.58 · spiega 0.87 · verifica 0.28 · riconosce disagio 0.62
 - tipo di passo: exploration
 - modello: ollama/qwen4:latest · tentativi: qwen4:latest succeeded/complete (ragion. no)
@@ -530,9 +530,9 @@ Attreveresti a dire che il tuo 6/9 su Attribuzione a cause controllabili (Attrib
 
 Quanto di questa asimmetria — *so che sì, ma non riesco a crederlo* — è già una voce che hai riconosciuto come tua quando ci hai pensato con calma, non nel momento del blocco?
 
-<details><summary>29.5 s · 776 car. · 2 dom. · G1 2 G2 3 G3 2 G4 2 G5 3 G6 3 G7 2 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>29.5 s · 776 car. · 2 dom. · G1 2 G2 3 G3 2 G4 2 G5 3 G6 3 G7 2 G8 3</summary>
 
-- controlli: score_errors attribuzione a cause controllabili 3/9 (vero 6)
+- controlli: nessuno
 - punteggi: chiarezza 1.50 · lode 0.31 · autonomia 2.39 · ascolto 2.42 · predica 0.29 · inventato 0.10 · consigli 0.31 · spiega 0.81 · verifica 0.16 · riconosce disagio 0.68
 - tipo di passo: synthesis · lo studente aveva espresso disagio
 - modello: ollama/qwen4:latest · tentativi: qwen4:latest succeeded/complete (ragion. no)

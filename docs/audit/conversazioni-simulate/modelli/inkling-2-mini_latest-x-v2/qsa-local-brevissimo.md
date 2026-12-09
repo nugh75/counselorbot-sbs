@@ -132,7 +132,7 @@ Il punto dove resta una leva è la volizione: non una forza 7/9, ma la più alta
 
 Vuoi restare dentro questo intreccio oppure chiudere lo step e passare a Gestione Emotiva?
 
-> controlli: `{"sycophancy": ["bravo"], "disclaimers": ["non una diagnosi"], "foreign_words": ["step"], "notebook_terms": ["computer"], "score_errors": ["volizione 7/9 (vero 4)", "percezione di competenza 4/9 (vero 3)"], "not_x_but_y": ["non una forza 7/9, ma la più alta delle tre"]}`
+> controlli: `{"sycophancy": ["bravo"], "disclaimers": ["non una diagnosi"], "foreign_words": ["step"], "notebook_terms": ["computer"], "not_x_but_y": ["non una forza 7/9, ma la più alta delle tre"]}`
 
 **Studente** (sl-motivation): chiudi
 

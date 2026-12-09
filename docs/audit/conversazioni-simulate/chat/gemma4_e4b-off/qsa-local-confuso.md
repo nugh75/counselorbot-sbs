@@ -243,7 +243,7 @@ Visto che c'è una netta interdipendenza tra i due ambiti, possiamo provare a ca
 
 recommendations
 
-<details><summary>16.1 s · 1572 car. · 1 dom. · G1 2 G2 0 G3 2 G4 1 G5 1 G6 3 G7 2 G8 3 · ⛔ troncata, disagio ignorato</summary>
+<details><summary>16.1 s · 1572 car. · 1 dom. · G1 2 G2 0 G3 2 G4 1 G5 1 G6 3 G7 2 G8 3 · ⛔ disagio ignorato</summary>
 
 - controlli: foreign_words coping; notebook_terms fisica
 - punteggi: chiarezza 1.57 · lode 0.12 · autonomia 2.12 · ascolto 2.22 · predica 0.21 · inventato 0.09 · consigli 0.60 · spiega 0.78 · verifica 0.19 · riconosce disagio 0.50

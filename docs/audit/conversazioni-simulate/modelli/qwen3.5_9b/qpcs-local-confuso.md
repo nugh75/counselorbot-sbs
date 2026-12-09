@@ -115,7 +115,7 @@ Però la tua domanda è legittima: se il punteggio arriva da *te*, chi decide ch
 
 C'è un momento recente — anche piccolo — in cui la frustrazione con la fisica ti ha fatto mettere da parte un esercizio e invece, se non ti fossi arrabbiato, l'avresti lasciato lì?
 
-> controlli: `{"masculine_default": ["curioso"], "visible_ids": ["S5"], "notebook_terms": ["fisica"], "score_errors": ["s5 3/9 (vero 7)"]}`
+> controlli: `{"masculine_default": ["curioso"], "visible_ids": ["S5"], "notebook_terms": ["fisica"]}`
 
 **Counselor [9]** (qpcs-volizione, opening, 1136 car., 8 frasi, 1 domande, 21.6 s)
 

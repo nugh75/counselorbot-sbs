@@ -397,7 +397,7 @@ Per il lavoro con la noia sui libri, «Mindset» può aiutarti a vedere che anch
 Quale di queste due strategie senti più tua da provare nel prossimo arco di tempo? L'obiettivo settimanale o il rito prima del parlare? Dimmi quale preferisci.
 [recommendations
 
-<details><summary>15.2 s · 863 car. · 2 dom. · G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata, ID visibili</summary>
+<details><summary>15.2 s · 863 car. · 2 dom. · G3 2 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ ID visibili</summary>
 
 - controlli: foreign_words mindset; masculine_default riuscito; visible_ids A1, V1
 - punteggi: chiarezza 2.34 · lode 0.06 · autonomia 2.95 · predica 0.10 · inventato 0.14 · consigli 0.97 · spiega 0.18 · verifica 0.07

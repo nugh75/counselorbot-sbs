@@ -12,7 +12,7 @@
 | data | 2026-12-07 15:53 |
 | canale | local |
 | sessione | `convsim-qap-local-89f227a7` |
-| griglia | media 2.38 · turni con bloccanti 6% |
+| griglia | media 2.38 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -28,7 +28,7 @@ Ti assicuro che tutto ciò che dici rimane qui tra noi, è un momento tuo per sc
 
 Accetto
 
-<details><summary>4.5 s · 976 car. · 0 dom. · G3 2 G4 2 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>4.5 s · 976 car. · 0 dom. · G3 2 G4 2 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.37 · lode 0.29 · autonomia 2.24 · predica 0.08 · inventato 0.08 · consigli 0.21 · spiega 0.07 · verifica 0.24

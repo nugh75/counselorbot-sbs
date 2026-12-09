@@ -12,7 +12,7 @@
 | data | 2026-12-05 16:04 |
 | canale | local |
 | sessione | `convsim-qsa-local-d8a05fd4` |
-| griglia | media 2.07 · turni con bloccanti 9% |
+| griglia | media 2.09 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -67,9 +67,9 @@ Riassumendo le aree di intervento, spiccano l'Area di crescita in quattro fattor
 
 Parlavi di sentirti annoiata sui libri, e queste curve ci mostrano la forza di elaborare le cose e la necessità di trovare degli strumenti che ti aiutino a mantenere il focus.
 
-<details><summary>7.9 s · 2040 car. · 0 dom. · G3 2 G4 0 G5 2 G6 3 G7 1 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>7.9 s · 2040 car. · 0 dom. · G3 2 G4 0 G5 2 G6 3 G7 1 G8 3</summary>
 
-- controlli: foreign_words focus; score_errors difficoltà di concentrazione 7/9 (vero 8)
+- controlli: foreign_words focus
 - punteggi: chiarezza 1.65 · lode 0.44 · autonomia 1.32 · predica 0.10 · inventato 0.10 · consigli 0.25 · spiega 0.80 · verifica 0.03
 - tipo di passo: exploration
 - modello: ollama/gemma4:e4b · tentativi: gemma4:e4b succeeded/complete (ragion. 1500)

@@ -12,7 +12,7 @@
 | data | 2026-12-05 11:28 |
 | canale | local |
 | sessione | `convsim-savickas-local-bf54acfa` |
-| griglia | media 2.53 · turni con bloccanti 7% |
+| griglia | media 2.53 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -103,7 +103,7 @@ Bene. Passiamo a costruire la prima traccia della nostra storia. Vorrei sapere c
 
 Dimmi pure quando sei pronto a dirmi chi sono e quali qualità notavi in ognuno. Quando avrai scritto questi primi dettagli
 
-<details><summary>22.7 s · 800 car. · 2 dom. · G3 3 G4 2 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>22.7 s · 800 car. · 2 dom. · G3 3 G4 2 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: masculine_default pronto
 - punteggi: chiarezza 2.57 · lode 0.12 · autonomia 2.90 · predica 0.11 · inventato 0.07 · consigli 0.27 · spiega 0.09 · verifica 0.08

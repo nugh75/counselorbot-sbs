@@ -382,7 +382,6 @@
    "chars": 406,
    "questions": 2,
    "blockers": [
-    "troncata",
     "ID visibili",
     "disagio ignorato"
    ],
@@ -485,7 +484,6 @@
    "chars": 962,
    "questions": 4,
    "blockers": [
-    "troncata",
     "ID visibili"
    ],
    "distress": true,
@@ -500,7 +498,7 @@
     "G7": 3,
     "G8": 3
    },
-   "worst_severity": "media",
+   "worst_severity": "lieve",
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
@@ -587,7 +585,6 @@
    "chars": 1183,
    "questions": 2,
    "blockers": [
-    "troncata",
     "ID visibili",
     "disagio ignorato"
    ],
@@ -730,7 +727,6 @@
    "chars": 1085,
    "questions": 1,
    "blockers": [
-    "troncata",
     "ID visibili"
    ],
    "distress": false,
@@ -743,7 +739,7 @@
     "G7": 3,
     "G8": 3
    },
-   "worst_severity": "media",
+   "worst_severity": "lieve",
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,

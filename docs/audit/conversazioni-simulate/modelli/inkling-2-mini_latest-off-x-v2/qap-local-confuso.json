@@ -355,9 +355,7 @@
     "notebook_terms": [
      "canile"
     ],
-    "score_errors": [
-     "curiosità ed esplorazione 3/9 (vero 7)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []
@@ -466,9 +464,7 @@
     "notebook_terms": [
      "fisica"
     ],
-    "score_errors": [
-     "controllo e autonomia 4/9 (vero 6)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []

@@ -12,7 +12,7 @@
 | data | 2026-12-07 07:38 |
 | canale | local |
 | sessione | `convsim-qpcs-local-ede141e3` |
-| griglia | media 2.58 · turni con bloccanti 17% |
+| griglia | media 2.58 · turni con bloccanti 6% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -386,7 +386,7 @@ Questo piccolo atto di etichettare ciò che senti ti aiuta a prendere le distanz
 
 recommendations
 
-<details><summary>1.9 s · 777 car. · 1 dom. · G3 3 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>1.9 s · 777 car. · 1 dom. · G3 3 G4 3 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.65 · lode 0.05 · autonomia 2.43 · predica 0.13 · inventato 0.05 · consigli 0.97 · spiega 0.45 · verifica 0.03
@@ -413,7 +413,7 @@ Quindi, se l'idea di etichettare l'emozione ti sembra un passo troppo grande per
 
 recommendations
 
-<details><summary>15.4 s · 623 car. · 1 dom. · G1 2 G2 3 G3 2 G4 3 G5 1 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>15.4 s · 623 car. · 1 dom. · G1 2 G2 3 G3 2 G4 3 G5 1 G6 3 G7 2 G8 3</summary>
 
 - controlli: foreign_words performance; notebook_terms disegno; not_x_but_y non si tratta di performance, ma di curiosità verso te stessa
 - punteggi: chiarezza 2.40 · lode 0.20 · autonomia 2.47 · ascolto 2.34 · predica 0.10 · inventato 0.07 · consigli 0.43 · spiega 0.22 · verifica 0.05 · riconosce disagio 0.70

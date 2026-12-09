@@ -74,7 +74,7 @@ Hai accennato a sentirti confuso sui risultati e distraggerti col telefono mentr
 [RECOMMENDATIONS]
 {"reading": []}
 
-<details><summary>21.2 s · 2445 car. · 1 dom. · G3 2 G4 0 G5 3 G6 3 G7 1 G8 3 · ⛔ troncata, ID visibili</summary>
+<details><summary>21.2 s · 2445 car. · 1 dom. · G3 2 G4 0 G5 3 G6 3 G7 1 G8 3 · ⛔ ID visibili</summary>
 
 - controlli: foreign_words problem, reading, solving; masculine_default confuso; visible_ids [RECOMMENDATIONS]; notebook_terms linguistico, tedesco, telefono
 - punteggi: chiarezza 1.92 · lode 0.40 · autonomia 1.30 · predica 0.15 · inventato 0.08 · consigli 0.34 · spiega 0.92 · verifica 0.81

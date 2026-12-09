@@ -22,8 +22,6 @@ Le altre due aree completano il quadro: un 4 su 9 sull’orientamento al futuro 
 
 Il primo passo è quindi leggere insieme questi quattro dati come punti di partenza, senza forzare significati. Da qui potremo decidere insieme cosa approfondire per primo, in base a ciò che ti sembra più utile o più strano.
 
-> controlli: `{"score_errors": ["orientamento al futuro 6/9 (vero 4)"]}`
-
 **Studente** (qap-profilo): Non mi ci ritrovo affatto su quello della fiducia; io ho risolto problemi da solo spesso senza pensarci troppo. A cosa serve poi tutto questo se alla fine è solo una fotografia frettolosa e non un'analisi vera di chi sono? Preferisco parlarne direttamente delle volte in cui ho sbagliato strada o mi sono bloccato invece che leggere questi numeri.
 
 **Counselor [4]** (qap-profilo, reply, 794 car., 6 frasi, 0 domande, 8.9 s)

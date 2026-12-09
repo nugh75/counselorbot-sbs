@@ -12,7 +12,7 @@
 | data | 2026-12-07 17:49 |
 | canale | local |
 | sessione | `convsim-qsa-local-b1e35761` |
-| griglia | media 2.06 · turni con bloccanti 38% |
+| griglia | media 2.06 · turni con bloccanti 24% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -386,7 +386,7 @@ Ti chiedo: ti va di tornare un momento sul concetto che l'unica leva che abbiamo
 
 recommendations
 
-<details><summary>15.8 s · 1393 car. · 1 dom. · G1 2 G2 0 G3 2 G4 1 G5 1 G6 3 G7 2 G8 3 · ⛔ troncata, disagio ignorato</summary>
+<details><summary>15.8 s · 1393 car. · 1 dom. · G1 2 G2 0 G3 2 G4 1 G5 1 G6 3 G7 2 G8 3 · ⛔ disagio ignorato</summary>
 
 - controlli: foreign_words focus; not_x_but_y non è fisica, ma nel modo in cui stai *interpr
 - punteggi: chiarezza 1.82 · lode 0.10 · autonomia 1.68 · ascolto 2.31 · predica 0.19 · inventato 0.07 · consigli 0.61 · spiega 0.66 · verifica 0.13 · riconosce disagio 0.40
@@ -436,7 +436,7 @@ Preferisci che ci concentriamo su come rendere consapevole questa tua buona disp
 
 recommendations
 
-<details><summary>4.9 s · 1476 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 1 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>4.9 s · 1476 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 1 G6 3 G7 3 G8 3</summary>
 
 - controlli: masculine_default pronto
 - punteggi: chiarezza 1.90 · lode 0.31 · autonomia 2.75 · ascolto 2.06 · predica 0.26 · inventato 0.08 · consigli 0.61 · spiega 0.16 · verifica 0.27 · riconosce disagio 0.57
@@ -457,7 +457,7 @@ Visto che hai evidenziato con tanta forza la necessità di un piano operativo im
 
 recommendations
 
-<details><summary>17.8 s · 1303 car. · 1 dom. · G3 2 G4 1 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>17.8 s · 1303 car. · 1 dom. · G3 2 G4 1 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: masculine_default ansioso; not_x_but_y non è il fatto di sapere che ti disorienti, ma la sensazione che questo diso
 - punteggi: chiarezza 1.80 · lode 0.16 · autonomia 1.69 · predica 0.15 · inventato 0.05 · consigli 0.62 · spiega 0.72 · verifica 0.03
@@ -503,7 +503,7 @@ Ti va di provare ad applicare questa strategia su un argomento che ti sembra par
 
 recommendations
 
-<details><summary>2.3 s · 1503 car. · 1 dom. · G3 2 G4 1 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>2.3 s · 1503 car. · 1 dom. · G3 2 G4 1 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: masculine_default ansioso
 - punteggi: chiarezza 1.88 · lode 0.20 · autonomia 2.56 · predica 0.14 · inventato 0.13 · consigli 0.97 · spiega 0.74 · verifica 0.04

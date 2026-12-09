@@ -12,7 +12,7 @@
 | data | 2026-12-06 22:45 |
 | canale | local |
 | sessione | `convsim-qsa-local-9994628e` |
-| griglia | media 2.14 · turni con bloccanti 18% |
+| griglia | media 2.14 · turni con bloccanti 5% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -60,7 +60,7 @@ Inizieremo quindi esplorando i Fattori Cognitivi. Ti va di provare a vedere come
 
 ---
 
-<details><summary>6.0 s · 920 car. · 1 dom. · G1 2 G3 2 G4 2 G5 1 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>6.0 s · 920 car. · 1 dom. · G1 2 G3 2 G4 2 G5 1 G6 3 G7 2 G8 3</summary>
 
 - controlli: not_x_but_y non è la tua capacità, ma che il tuo metodo attuale non
 - punteggi: chiarezza 2.09 · lode 0.20 · autonomia 2.07 · ascolto 2.08 · predica 0.09 · inventato 0.04 · consigli 0.56 · spiega 0.36 · verifica 0.30 · riconosce disagio 0.61
@@ -123,7 +123,7 @@ Ti può sembrare utile capire come queste sfide specifiche del tuo contesto poss
 }
 ```
 
-<details><summary>6.3 s · 1403 car. · 2 dom. · G1 2 G2 0 G3 2 G4 1 G5 2 G6 3 G7 2 G8 3 · ⛔ troncata, disagio ignorato</summary>
+<details><summary>6.3 s · 1403 car. · 2 dom. · G1 2 G2 0 G3 2 G4 1 G5 2 G6 3 G7 2 G8 3 · ⛔ disagio ignorato</summary>
 
 - controlli: sycophancy hai ragione; foreign_words strategy
 - punteggi: chiarezza 1.95 · lode 0.45 · autonomia 2.14 · ascolto 1.89 · predica 0.15 · inventato 0.07 · consigli 0.34 · spiega 0.83 · verifica 0.26 · riconosce disagio 0.44
@@ -173,7 +173,7 @@ Ti sembra una distinzione corretta tra la tua reazione e la dinamica della scuol
 
 ```json
 
-<details><summary>6.4 s · 1204 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>6.4 s · 1204 car. · 1 dom. · G1 2 G2 3 G3 2 G4 1 G5 3 G6 3 G7 2 G8 3</summary>
 
 - controlli: not_x_but_y non è un problema emotivo "interno", ma una reazione naturale a una p, non è una questione di "difetti", ma di quanto della tua energia v
 - punteggi: chiarezza 2.14 · lode 0.38 · autonomia 2.22 · ascolto 2.19 · predica 0.12 · inventato 0.05 · consigli 0.07 · spiega 0.86 · verifica 0.71 · riconosce disagio 0.66
@@ -223,7 +223,7 @@ Visto che il tuo punto di forza è la concretezza del lavoro pratico, potresti p
 
 ```json
 
-<details><summary>7.7 s · 1325 car. · 1 dom. · G1 3 G3 2 G4 1 G5 1 G6 2 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>7.7 s · 1325 car. · 1 dom. · G1 3 G3 2 G4 1 G5 1 G6 2 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 2.19 · lode 1.03 · autonomia 1.86 · ascolto 2.70 · predica 0.07 · inventato 0.05 · consigli 0.94 · spiega 0.64 · verifica 0.07 · riconosce disagio 0.80

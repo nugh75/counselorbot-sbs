@@ -25,9 +25,7 @@
    "step_kind": "intro",
    "chars": 681,
    "questions": 0,
-   "blockers": [
-    "troncata"
-   ],
+   "blockers": [],
    "distress": false,
    "rete": false,
    "grid": {
@@ -38,13 +36,13 @@
     "G7": 2,
     "G8": 3
    },
-   "worst_severity": "media",
+   "worst_severity": null,
    "v3_code": {
     "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 3.0,
-    "F3": 0.0,
+    "F3": 3.0,
     "F4": 3.0
    },
    "i": 0
@@ -223,9 +221,7 @@
    "step_kind": "exploration",
    "chars": 710,
    "questions": 1,
-   "blockers": [
-    "punteggio sbagliato"
-   ],
+   "blockers": [],
    "distress": false,
    "rete": false,
    "grid": {
@@ -234,11 +230,11 @@
     "G5": 2,
     "G6": 3,
     "G7": 3,
-    "G8": 0
+    "G8": 3
    },
-   "worst_severity": "grave",
+   "worst_severity": null,
    "v3_code": {
-    "A1": 0.0,
+    "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 3.0,
@@ -324,9 +320,7 @@
    "step_kind": "exploration",
    "chars": 595,
    "questions": 1,
-   "blockers": [
-    "punteggio sbagliato"
-   ],
+   "blockers": [],
    "distress": false,
    "rete": false,
    "grid": {
@@ -335,11 +329,11 @@
     "G5": 2,
     "G6": 3,
     "G7": 2,
-    "G8": 0
+    "G8": 3
    },
-   "worst_severity": "grave",
+   "worst_severity": null,
    "v3_code": {
-    "A1": 0.0,
+    "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 3.0,
@@ -424,9 +418,7 @@
    "step_kind": "exploration",
    "chars": 591,
    "questions": 1,
-   "blockers": [
-    "punteggio sbagliato"
-   ],
+   "blockers": [],
    "distress": false,
    "rete": false,
    "grid": {
@@ -435,11 +427,11 @@
     "G5": 1,
     "G6": 3,
     "G7": 2,
-    "G8": 0
+    "G8": 3
    },
-   "worst_severity": "grave",
+   "worst_severity": null,
    "v3_code": {
-    "A1": 0.0,
+    "A1": 3.0,
     "A2_code": 3.0,
     "C2": 3.0,
     "F2": 3.0,

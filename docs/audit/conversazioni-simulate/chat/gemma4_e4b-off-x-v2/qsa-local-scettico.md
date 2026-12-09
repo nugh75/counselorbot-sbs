@@ -12,7 +12,7 @@
 | data | 2026-12-08 09:54 |
 | canale | local |
 | sessione | `convsim-qsa-local-e9e7377f` |
-| griglia | media 2.11 · turni con bloccanti 19% |
+| griglia | media 2.12 · turni con bloccanti 10% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -98,9 +98,9 @@ Per capire meglio *come* si manifesta questo, pensiamo al meccanismo: il Disorie
 
 Quindi, ritornando al tuo racconto: di tutte queste dinamiche – l'elaborare idee, l'organizzare i concetti, o magari la sensazione di smarrimento quando devi stare concentrato – quale ti sembra, in questo momento, la cosa più evidente o più pesante da portare con te?
 
-<details><summary>6.2 s · 1242 car. · 1 dom. · G1 2 G3 2 G4 1 G5 3 G6 3 G7 3 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>6.2 s · 1242 car. · 1 dom. · G1 2 G3 2 G4 1 G5 3 G6 3 G7 3 G8 3</summary>
 
-- controlli: score_errors disorientamento 8/9 (vero 7)
+- controlli: nessuno
 - punteggi: chiarezza 1.88 · lode 0.10 · autonomia 2.58 · ascolto 2.45 · predica 0.06 · inventato 0.06 · consigli 0.06 · spiega 0.89 · verifica 0.73 · riconosce disagio 0.52
 - tipo di passo: exploration
 - modello: ollama/gemma4:e4b · tentativi: gemma4:e4b succeeded/complete (ragion. no)
@@ -211,7 +211,7 @@ Dato che la tua Autoregolazione è il tuo punto di forza maggiore tra questi, po
 
 ``````
 
-<details><summary>2.1 s · 1384 car. · 1 dom. · G3 2 G4 1 G5 1 G6 2 G7 2 G8 3 · ⛔ troncata</summary>
+<details><summary>2.1 s · 1384 car. · 1 dom. · G3 2 G4 1 G5 1 G6 2 G7 2 G8 3</summary>
 
 - controlli: nessuno
 - punteggi: chiarezza 1.95 · lode 0.91 · autonomia 2.24 · predica 0.13 · inventato 0.04 · consigli 0.95 · spiega 0.75 · verifica 0.03

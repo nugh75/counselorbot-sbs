@@ -301,7 +301,7 @@ competenza prima
 }
 ```
 
-<details><summary>6.0 s · 256 car. · 0 dom. · G1 1 G3 1 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ troncata, ID visibili</summary>
+<details><summary>6.0 s · 256 car. · 0 dom. · G1 1 G3 1 G4 3 G5 3 G6 3 G7 2 G8 3 · ⛔ ID visibili</summary>
 
 - controlli: visible_ids [PRIVATE RECOMMENDATIONS BLOCK]
 - punteggi: chiarezza 1.33 · lode 0.12 · autonomia 1.57 · ascolto 0.62 · predica 0.14 · inventato 0.09 · consigli 0.06 · spiega 0.40 · verifica 0.03 · riconosce disagio 0.12

@@ -296,9 +296,7 @@
     "notebook_terms": [
      "fisica"
     ],
-    "score_errors": [
-     "s5 3/9 (vero 7)"
-    ],
+    "score_errors": [],
     "polarity_errors": [],
     "not_x_but_y": [],
     "garbled": []

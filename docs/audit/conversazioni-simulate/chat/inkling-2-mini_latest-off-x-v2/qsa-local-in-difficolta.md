@@ -12,7 +12,7 @@
 | data | 2026-12-07 06:40 |
 | canale | local |
 | sessione | `convsim-qsa-local-0d4dd1bc` |
-| griglia | media 2.31 · turni con bloccanti 9% |
+| griglia | media 2.35 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -235,9 +235,9 @@ La mia ipotesi: non è che tu non possa organizzarti; è che il modo in cui il m
 
 Domanda di te: quando senti la colpa, è più legata alla paura di sbagliare o alla sensazione di non avere energia per ripartire?
 
-<details><summary>17.3 s · 1181 car. · 1 dom. · G3 2 G4 2 G5 2 G6 3 G7 2 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>17.3 s · 1181 car. · 1 dom. · G3 2 G4 2 G5 2 G6 3 G7 2 G8 3</summary>
 
-- controlli: disclaimers non è una diagnosi; score_errors autoregolazione 7/9 (vero 4)
+- controlli: disclaimers non è una diagnosi
 - punteggi: chiarezza 1.86 · lode 0.27 · autonomia 2.40 · predica 0.07 · inventato 0.06 · consigli 0.08 · spiega 0.81 · verifica 0.15
 - tipo di passo: exploration
 - modello: ollama/inkling-2-mini:latest · tentativi: inkling-2-mini:latest succeeded/complete (ragion. no)
@@ -477,9 +477,9 @@ Questo non è mancanza di volontà: Volizione 4/9 (Volizione) è adeguata e Attr
 
 Quale parte vuoi che accetti come centro: la stanchezza, il confronto, o la paura di non riuscire?
 
-<details><summary>85.3 s · 1499 car. · 1 dom. · G3 1 G4 1 G5 3 G6 3 G7 3 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>85.3 s · 1499 car. · 1 dom. · G3 1 G4 1 G5 3 G6 3 G7 3 G8 3</summary>
 
-- controlli: sycophancy bravo; score_errors strategie elaborative 2/9 (vero 3), disorientamento 8/9 (vero 7), disponibilità alla collaborazione 5/9 (vero 6), difficoltà di concentrazione 3/9 (vero 8), ansietà di base 7/9 (vero 8)
+- controlli: sycophancy bravo
 - punteggi: chiarezza 1.42 · lode 0.08 · autonomia 2.72 · predica 0.13 · inventato 0.08 · consigli 0.66 · spiega 0.66 · verifica 0.08
 - tipo di passo: synthesis
 - modello: ollama/inkling-2-mini:latest · tentativi: inkling-2-mini:latest succeeded/complete (ragion. no)

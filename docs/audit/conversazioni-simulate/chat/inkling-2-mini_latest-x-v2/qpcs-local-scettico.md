@@ -12,7 +12,7 @@
 | data | 2026-12-08 12:46 |
 | canale | local |
 | sessione | `convsim-qpcs-local-e5c8277e` |
-| griglia | media 2.23 · turni con bloccanti 17% |
+| griglia | media 2.25 · turni con bloccanti 11% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -384,9 +384,9 @@ Non hai accettato nessuna azione concreta finora: tutto resta proposta (la revis
 
 Ti chiedo una cosa: che cosa vorresti provare per prima cosa nel passo successivo, una parola che ti faccia sentire a casa con «ruota», oppure restare lì un po' e capire da dove inizi?
 
-<details><summary>194.9 s · 1101 car. · 1 dom. · G1 2 G3 2 G4 2 G5 3 G6 3 G7 3 G8 0 · ⛔ punteggio sbagliato</summary>
+<details><summary>194.9 s · 1101 car. · 1 dom. · G1 2 G3 2 G4 2 G5 3 G6 3 G7 3 G8 3</summary>
 
-- controlli: score_errors strategie e collaborazione 7/9 (vero 5)
+- controlli: nessuno
 - punteggi: chiarezza 1.67 · lode 0.29 · autonomia 2.78 · ascolto 2.10 · predica 0.09 · inventato 0.09 · consigli 0.43 · spiega 0.73 · verifica 0.12 · riconosce disagio 0.51
 - tipo di passo: synthesis
 - modello: ollama/inkling-2-mini:latest · tentativi: inkling-2-mini:latest succeeded/complete (ragion. 2048)

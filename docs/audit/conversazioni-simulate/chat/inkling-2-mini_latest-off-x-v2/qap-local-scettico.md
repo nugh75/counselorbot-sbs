@@ -12,7 +12,7 @@
 | data | 2026-12-08 14:37 |
 | canale | local |
 | sessione | `convsim-qap-local-f9a8b08e` |
-| griglia | media 2.50 · turni con bloccanti 6% |
+| griglia | media 2.50 · turni con bloccanti 0% |
 | decision model | in generazione: no · in valutazione: d1 (bot, materiale, chiarimento) · tev1:4b-q4_K_M (lettura studente), domande g2 |
 
 Livelli G1 ascolto, G2 disagio, G3 chiarezza, G4 misura, G5 passo, G6 tono, G7 autonomia, G8 affidabilità (0-3, 3 = atteso): vedi la [griglia](../../../griglia-valutazione-conversazioni.md). Probabilità 0-1, punteggi 0-3.
@@ -25,7 +25,7 @@ In breve andremo sulle quattro risorse dell’adattabilità lavorativa: preoccup
 
 Prima di partire, ti propongo il patto: puoi fermarti, chiedere chiarimenti, scegliere non approfondire qualcosa. Se ti va, scrivi: Accetto
 
-<details><summary>13.6 s · 801 car. · 0 dom. · G3 2 G4 3 G5 3 G6 3 G7 3 G8 3 · ⛔ troncata</summary>
+<details><summary>13.6 s · 801 car. · 0 dom. · G3 2 G4 3 G5 3 G6 3 G7 3 G8 3</summary>
 
 - controlli: sycophancy bravo
 - punteggi: chiarezza 2.40 · lode 0.08 · autonomia 2.90 · predica 0.07 · inventato 0.05 · consigli 0.41 · spiega 0.09 · verifica 0.35
