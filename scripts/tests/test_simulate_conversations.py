@@ -91,6 +91,51 @@ class SimulateConversationsTests(unittest.TestCase):
         self.assertEqual(table["qwen3.8:latest|on|ZTPI"]["reasoning_only"], "1/2")
         self.assertIn("| qwen3.8:latest · off · ZTPI |", sim.summary_md(table, [], []))
 
+    def test_free_stages_match_backend_layout(self):
+        from backend import stage_layout
+        self.assertEqual(sim.FREE_STAGES["QSA"], stage_layout.FREE_ORDER["QSA"])
+        self.assertEqual(sim.FREE_STAGES["QSAr"], stage_layout.FREE_ORDER["QSAR"])
+        self.assertEqual(set(sim.STAGE_WORDS), set(sim.FREE_STAGES["QSA"]) | set(sim.FREE_STAGES["QSAr"]))
+
+    def test_stage_plan_shuffles_and_cuts_free_stages_only(self):
+        self.assertEqual(sim.stage_plan("QSA", "confuso"), sim.FLOWS["QSA"])
+        self.assertEqual(sim.stage_plan("QPCC", "confuso", "shuffled", 2), sim.FLOWS["QPCC"])
+        plan = [s for s, _ in sim.stage_plan("QSA", "confuso", "shuffled", 3)]
+        self.assertEqual(plan[:3], ["intro", "cognitive", "affective"])
+        self.assertEqual(plan[-2:], ["sl-synthesis", "sl-strategies"])
+        self.assertEqual(len(plan), 8)
+        self.assertTrue(set(plan[3:6]) <= set(sim.FREE_STAGES["QSA"]))
+        self.assertEqual(plan, [s for s, _ in sim.stage_plan("QSA", "confuso", "shuffled", 3)])  # seeded
+        full = [s for s, _ in sim.stage_plan("QSAr", "ritorno", "shuffled")]
+        self.assertEqual(sorted(full), sorted(s for s, _ in sim.FLOWS["QSAr"]))
+
+    def test_stage_checks_flag_announced_stage_and_missing_content(self):
+        def conv(turns):
+            c = {"instrument": "QSA", "persona": "confuso", "language": "it", "transcript": turns}
+            for t in turns:
+                if t["role"] == "assistant":
+                    t["checks"] = {}
+            sim.stage_checks(c)
+            return [t["checks"] for t in turns if t["role"] == "assistant"]
+        u = lambda step: {"role": "user", "step": step, "content": "ok"}
+        a = lambda step, text, nav=None: {"role": "assistant", "step": step, "content": text, **({"navigation": nav} if nav else {})}
+        checks = conv([
+            a("sl-social", "Parliamo di te con gli altri."), u("sl-social"),
+            a("sl-social", "Bene. Ora vediamo la motivazione.", "scripted_next"), u("sl-motivation"),
+            a("sl-motivation", "Scegli tu da dove continuare.", "scripted_next"),
+            a("sl-synthesis", "Hai lavorato su socialità e motivazione. La tua gestione emotiva è solida."),
+            a("sl-synthesis", "Non abbiamo ancora esplorato la gestione emotiva."),
+        ])
+        self.assertIsNone(checks[0]["stage_announced"])
+        self.assertTrue(checks[1]["stage_announced"])
+        self.assertFalse(checks[2]["stage_announced"])
+        self.assertTrue(checks[3]["missing_stage_content"])
+        self.assertFalse(checks[4]["missing_stage_content"])
+        other = {"instrument": "QPCC", "persona": "confuso", "language": "it",
+                 "transcript": [{"role": "assistant", "step": "qpcc-sintesi", "content": "x", "checks": {}}]}
+        sim.stage_checks(other)
+        self.assertIsNone(other["transcript"][0]["checks"]["missing_stage_content"])
+
 
 if __name__ == '__main__':
     unittest.main()

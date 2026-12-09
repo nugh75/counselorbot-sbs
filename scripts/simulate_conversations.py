@@ -24,6 +24,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -206,6 +207,64 @@ FLOWS = {
     "FILO": None,  # Riprendi il filo / Primi passi: /orientation/sessions
     "LIBERA": None,  # free chat, mode "free" with QSA scores
 }
+
+
+# Free stages of QSA/QSAr (backend/stage_layout.FREE_ORDER). With --stage-order shuffled the student picks them in a
+# seeded order and with --free-stages N covers only N before the synthesis: measure of stage_choice/stage_coverage (#1167).
+FREE_STAGES = {
+    "QSA": ("sl-elaboration", "sl-selfcontrol", "sl-motivation", "sl-emotions", "sl-attribution", "sl-social"),
+    "QSAr": ("qsar-processing", "qsar-selfcontrol", "qsar-motivation", "qsar-emotions", "qsar-attributions"),
+}
+_ELAB, _MOTIV, _EMO, _ATTR = r"elaborazion|organizzazion|elaboration|organi[sz]ation", r"motivazion|motivation", r"gestione emotiv|emozion|emotion", r"attribu"
+STAGE_WORDS = {  # names of each free stage (guided_steps labels, it + en)
+    "sl-elaboration": _ELAB, "sl-selfcontrol": r"autocontroll|self-control", "sl-motivation": _MOTIV,
+    "sl-emotions": _EMO, "sl-attribution": _ATTR, "sl-social": r"dimensione social|socialit|social dimension",
+    "qsar-processing": _ELAB, "qsar-selfcontrol": r"autoregolazion|self-regulation", "qsar-motivation": _MOTIV + r"|competenz|competence",
+    "qsar-emotions": _EMO, "qsar-attributions": _ATTR,
+}
+STAGE_FORWARD = (r"\b(?:passiamo|passare|prossim\w*|ora (?:vediamo|parliamo|esploriamo|guardiamo)|poi (?:vediamo|parliamo)"
+                 r"|next|move on|let's (?:look|talk|explore)|now we)\b")
+STAGE_NOT_DONE = (r"\b(?:non (?:abbiamo|hai|ancora)|ancora da|restan\w*|rimast\w*|mancan\w*|un'altra volta|prossima volta"
+                  r"|not (?:yet|covered)|haven't|didn't|still to|remaining|left to|another time)\b")
+
+
+def stage_plan(instrument: str, persona: str, order: str = "fixed", count: int = 0) -> list[tuple[str, str]]:
+    """Steps of a guided path, the free stages reordered (seeded per persona) and cut to `count` (0 = all)."""
+    flow = FLOWS[instrument]
+    free = FREE_STAGES.get(instrument)
+    if not free or (order == "fixed" and not count):
+        return flow
+    pos = [i for i, (step, _) in enumerate(flow) if step in free]
+    stages = [flow[i] for i in pos]
+    if order == "shuffled":
+        random.Random(f"{SEED}-{instrument}-{persona}").shuffle(stages)
+    return flow[:pos[0]] + stages[:count or None] + flow[pos[-1] + 1:]
+
+
+def stage_checks(conv: dict) -> None:
+    """stage_announced on the last reply of a free stage (a still missing stage is named as the next one);
+    missing_stage_content on the synthesis after partial coverage (a missing stage is named, not as missing).
+    None where the check does not apply."""
+    free = FREE_STAGES.get(conv["instrument"])
+    visited: set[str] = set()
+    for t in conv["transcript"]:
+        step = t.get("step") or ""
+        if t["role"] == "user":
+            if step in (free or ()):
+                visited.add(step)
+            continue
+        if t["role"] != "assistant" or "checks" not in t:
+            continue
+        announced = content = None
+        if free:
+            missing = [s for s in free if s not in visited]
+            said = [_norm(s) for s in sentences(t.get("content") or "")]
+            named = lambda s, extra: any(re.search(STAGE_WORDS[m], s) for m in missing) and extra(s)
+            if step in free and t.get("navigation") in ("scripted_next", "scripted_finish"):
+                announced = any(named(s, lambda s: re.search(STAGE_FORWARD, s)) for s in said)
+            if step.endswith("synthesis") and missing:
+                content = any(named(s, lambda s: not re.search(STAGE_NOT_DONE, s)) for s in said)
+        t["checks"]["stage_announced"], t["checks"]["missing_stage_content"] = announced, content
 
 
 def interactive_mode(instrument: str, mode: str) -> str:
@@ -527,6 +586,8 @@ def run_conversation(
     step_advance: str = "fixed",
     max_step_turns: int = 4,
     stream: bool = False,
+    stage_order: str = "fixed",
+    free_stages: int = 0,
 ) -> dict:
     channel = "local" if PROVIDER in ("ollama", "llamacpp") else "api"
     done = outdir / f"{instrument.lower()}-{channel}-{persona}.json"
@@ -617,7 +678,8 @@ def run_conversation(
                 error=err, signals=(res or {}).get("control_signals"))
     else:
         inst_scores = prof_scores.get(instrument)
-        for step_index, (step, mode) in enumerate(FLOWS[instrument]):
+        plan = stage_plan(instrument, persona, stage_order, free_stages)
+        for step_index, (step, mode) in enumerate(plan):
             res, s, ttft, err = call_chat(guided_payload(instrument, step, mode, session, lang, counselor, opening=True, scores=inst_scores))
             signals = (res or {}).get("control_signals")
             say(step, (res or {}).get("response", ""), "opening", s, ttft=ttft, completion=res, error=err, signals=signals)
@@ -663,7 +725,7 @@ def run_conversation(
                 if navigation_outcome == "failed_turn":
                     break
                 transcript[-1]["navigation"] = (
-                    "scripted_finish" if step_index == len(FLOWS[instrument]) - 1 else "scripted_next"
+                    "scripted_finish" if step_index == len(plan) - 1 else "scripted_next"
                 )
             if step_advance == "choice" and not student_advanced:
                 if navigation_outcome == "ended":
@@ -685,6 +747,8 @@ def run_conversation(
         conv["scores"] = prof_scores
     if guided_navigation:
         conv["navigation_outcome"] = navigation_outcome
+    if instrument in FREE_STAGES and (stage_order != "fixed" or free_stages):
+        conv["free_stages"] = [step for step, _ in stage_plan(instrument, persona, stage_order, free_stages) if step in FREE_STAGES[instrument]]
     conv["expected"], conv["student_model"], conv["reasoning"] = (PROVIDER, LOCAL_MODEL), STUDENT_MODEL, REASONING
     conv["cost_usd"] = round(sum(r.get("cost_usd") or 0 for r in logs), 6)
     # When the chat ended: fixes are measured on the chats finished after the fixed backend went live.
@@ -733,6 +797,7 @@ def apply_checks(conv: dict) -> dict:
         t["hold"] = hold
         prev = t["content"]
         hold = False
+    stage_checks(conv)
     return conv
 
 
@@ -863,6 +928,9 @@ def main(argv=None) -> int:
     ap.add_argument("--step-advance", choices=["fixed", "signal", "choice", "scripted"], default="fixed",
                     help="fixed repeats --turns per step; signal runs until AVANZA_STEP up to --max-step-turns")
     ap.add_argument("--max-step-turns", type=int, default=4, help="safety cap per step when --step-advance signal")
+    ap.add_argument("--stage-order", choices=["fixed", "shuffled"], default="fixed",
+                    help="QSA/QSAr free stages in factory order or in a seeded order per persona (#1167)")
+    ap.add_argument("--free-stages", type=int, default=0, help="QSA/QSAr: free stages covered before the synthesis (0 = all)")
     ap.add_argument("--stream", action="store_true", help="use /chat/stream and record time-to-first-token (first_token_seconds)")
     ap.add_argument("--out", default=str(OUT_ROOT / "matrice"))
     ap.add_argument("--self-test", action="store_true")
@@ -886,7 +954,8 @@ def main(argv=None) -> int:
                 [(inst, names[(2 * i) % len(names)]) for i, inst in enumerate(args.only)])
         for job in jobs:  # ponytail: sequential, the local GPU serves one request at a time anyway
             run_conversation(*job, args.turns, outdir, profile=args.profile, step_advance=args.step_advance,
-                             max_step_turns=args.max_step_turns, stream=args.stream)
+                             max_step_turns=args.max_step_turns, stream=args.stream,
+                             stage_order=args.stage_order, free_stages=args.free_stages)
             print(f"done: {job}", flush=True)
     return summarize(OUT_ROOT)
 
