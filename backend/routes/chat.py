@@ -91,6 +91,7 @@ from ..guided_text_i18n import (
     resolve_text,
 )
 from ..i18n_fields import localized
+from ..journey_context import JourneyContextError
 from ..idea_map import (
     IDEA_INSTRUMENT,
     IdeaMapError,
@@ -727,6 +728,13 @@ def _hold_guided_step(request: ChatRequest) -> bool:
     return control_markers.holds_guided_step(message, request.language or "it")
 
 
+def _preparation_failure(exc: AIError, request: ChatRequest, session_id: str) -> HTTPException:
+    stage = "synthesis_context" if isinstance(exc, JourneyContextError) else "preparation"
+    logger.warning("Chat failure: stage=%s phase=%s session=%s", stage, request.phase, session_id)
+    code = exc.code if exc.code in personal_api.CONNECTION_ERROR_CODES else "chat.errors.connection"
+    return HTTPException(502, detail={"error_code": code}, headers={"X-Counselorbot-Chat-Stage": stage})
+
+
 @router.post("/chat")
 async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Session = Depends(get_db), identity: dict = Depends(auth.get_identity_view_as)):
     session_id = request.session_id or str(uuid.uuid4())
@@ -765,8 +773,7 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
             create_anonymous_code=False, allow_generation=True,
         )
     except AIError as exc:
-        code = exc.code if exc.code in personal_api.CONNECTION_ERROR_CODES else "chat.errors.connection"
-        raise HTTPException(502, detail={"error_code": code}) from None
+        raise _preparation_failure(exc, request, session_id) from None
     prompt_key = prepared.prompt_key
     phase_prompt_key = prepared.phase_prompt_key
     effective_message = prepared.effective_message
@@ -812,7 +819,7 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
             _log_error(db, session_id, str(e), identity=identity, questionnaire_type=questionnaire_type,
                        mode=request.mode, phase=request.phase, conversation_id=conversation_id,
                        generation_details=generation_details(ai_service))
-            raise HTTPException(status_code=502, detail=str(e))
+            raise HTTPException(status_code=502, detail=str(e), headers={"X-Counselorbot-Chat-Stage": "generation"})
 
     # I blocchi privati escono subito: non devono raggiungere lo studente, il
     # transcript, il log o il PDF. Per primi i segnali di controllo, in ogni chat.
@@ -1083,8 +1090,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
             create_anonymous_code=False, allow_generation=True,
         )
     except AIError as exc:
-        code = exc.code if exc.code in personal_api.CONNECTION_ERROR_CODES else "chat.errors.connection"
-        raise HTTPException(502, detail={"error_code": code}) from None
+        raise _preparation_failure(exc, request, session_id) from None
     prompt_key = prepared.prompt_key
     phase_prompt_key = prepared.phase_prompt_key
     effective_message = prepared.effective_message

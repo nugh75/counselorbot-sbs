@@ -226,6 +226,30 @@ def test_guided_navigation_respects_the_request(monkeypatch, client_app, stream,
 
 
 @pytest.mark.parametrize("stream", [False, True])
+def test_synthesis_preparation_failure_has_a_stage(monkeypatch, client_app, stream):
+    from backend.journey_context import journey_context
+
+    class Model(_MockAIService):
+        def get_response(self, *args, **kwargs):
+            raise RuntimeError("The final generation should not run.")
+
+    def fail_during_reduction(*args, **kwargs):
+        messages = [{"role": "user", "text": "Dati sintetici per la sintesi. " * 120}]
+        return journey_context(messages, "it", ai=type("EmptyModel", (), {
+            "get_response": lambda self, *args, **kwargs: "",
+        })(), max_chars=500)
+
+    monkeypatch.setattr(chat_routes, "AIService", Model)
+    monkeypatch.setattr(chat_routes, "prepare_chat_turn", fail_during_reduction)
+    result = client_app.post("/chat/stream" if stream else "/chat", json={
+        "phase": "test-final", "questionnaire_type": "TEST_Q", "message": "Fammi un riassunto.",
+    })
+    assert result.status_code == 502
+    assert result.headers["X-Counselorbot-Chat-Stage"] == "synthesis_context"
+    assert result.json() == {"detail": {"error_code": "chat.errors.connection"}}
+
+
+@pytest.mark.parametrize("stream", [False, True])
 def test_initial_turns_do_not_force_marker(monkeypatch, test_db, client_app, stream):
     """(a) Turni iniziali (< 4 scambi) non iniettano forzatamente il marcatore se non presente."""
     session_id = f"test-initial-{stream}"
