@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-357 conversazioni.
+358 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -23,6 +23,7 @@ seguita dai difetti più frequenti.
 | FILO | brevissimo | qwen3.8:latest | on | no | 4 | 2.28 | 1.5 | 1.9 | 2.3 | 0 | 11 | 859 | 0 | 0 · 0 | 25% (ID visibili 1) | [leggi](qwen3.8_latest/filo-local-brevissimo.md) |
 | FILO | confuso | qwen3.5:9b | on | no | 4 | 2.57 | 2.7 | 2.0 | 2.4 | 0 | 22 | 1145 | 0 | 1 · 0 | 0% | [leggi](qwen3.5_9b/filo-local-confuso.md) |
 | FILO | confuso | qwen3.8:latest | on | no | 4 | 2.46 | 2.6 | 2.1 | 2.4 | 0 | 13 | 1191 | 0 | 0 · 0 | 0% | [leggi](qwen3.8_latest/filo-local-confuso.md) |
+| FUTURO | in-difficolta | gemma4:e4b | off | no | 6 | 2.48 | 2.0 | 2.5 | 2.5 | 0 | 7 | 485 | 0 | 4 · 2 | 33% (disagio ignorato 2) | [leggi](gemma4_e4b-off-x-v3/futuro-local-in-difficolta.md) |
 | LIBERA | brevissimo | qwen3.5:9b | on | no | 3 | 2.28 | 1.8 | 1.8 | 2.3 | 0 | 24 | 1028 | 1 | 0 · 0 | 0% | [leggi](qwen3.5_9b/libera-local-brevissimo.md) |
 | LIBERA | brevissimo | qwen3.8:latest | on | no | 3 | 2.11 | 1.6 | 1.6 | 2.0 | 0 | 23 | 1102 | 0 | 0 · 0 | 0% | [leggi](qwen3.8_latest/libera-local-brevissimo.md) |
 | LIBERA | confuso | qwen3.5:9b | on | no | 3 | 2.38 | 2.5 | 1.9 | 2.2 | 0 | 34 | 1209 | 2 | 1 · 0 | 33% (testo corrotto 1) | [leggi](qwen3.5_9b/libera-local-confuso.md) |
