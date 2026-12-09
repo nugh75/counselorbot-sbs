@@ -376,6 +376,16 @@ emerso, ricorda che lo studente sceglie tra le tappe rimaste senza anticiparne i
 punteggi e segnala la fine con `AVANZA_STEP`; non propone né apre lui una tappa.
 Nelle tappe fisse e nei percorsi lineari il contesto resta identico.
 
+Con la chiave `stage_coverage` accesa (config `experimental_directives`, spenta per
+default) la sintesi di un percorso libero riceve un blocco `[STAGE COVERAGE]` con le
+tappe svolte e quelle non svolte (per nome, senza id) e l’istruzione di sintetizzare
+solo ciò che è emerso nelle tappe coperte: le tappe mancanti si nominano in una frase
+come ancora aperte, senza leggerne punteggi o contenuti, e nessun contenuto viene
+attribuito a una tappa non svolta. Il riepilogo di sessione e il PDF aggiungono la
+riga «Tappe svolte / non svolte»; l’evento di log della sintesi porta `covered` e
+`missing`. Con la chiave spenta, o fuori dai percorsi liberi, sintesi, report e PDF
+restano quelli di oggi.
+
 **Interessi RIASEC (O*NET Interest Profiler Short Form).** Lo strumento
 `RIASEC` usa la Short Form da 60 item dell’O*NET Interest Profiler (10 per area
 Realistico, Investigativo, Artistico, Sociale, Imprenditoriale, Convenzionale),
