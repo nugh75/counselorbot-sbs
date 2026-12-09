@@ -321,9 +321,9 @@
       "out": "modelli/gemma4_e4b-off-x-v3",
       "model": "gemma4:e4b",
       "reasoning": "off",
-      "status": "pending",
-      "attempts": 0,
-      "updated": "",
+      "status": "done",
+      "attempts": 1,
+      "updated": "2026-12-09T03:46:12+01:00",
       "note": ""
     },
     {
