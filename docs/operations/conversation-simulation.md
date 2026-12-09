@@ -193,9 +193,13 @@ mostra i 48 blocchi previsti su QSA, QPCC, Savickas e Pensare al futuro.
 I tre candidati sono Gemma 4 E4B, Gemma 4 12B e Qwen 3.8 27B, ciascuno
 sui medesimi quattro stili e con ragionamento spento. Il pilota e la
 valutazione umana alla cieca precedono la scrittura in coda con `--write`.
-La simulazione usa `--step-advance choice`. L'avanzamento è una scelta
-esplicita dello studente simulato. Una pausa, un turno fallito o il raggiungimento
-del limite di scambi vengono registrati senza aprire un altro passo.
+La ripetizione del terzo giro usa `--step-advance scripted`. Dopo due
+scambi completati il copione seleziona la tappa successiva. Le stesse
+richieste mirate su pausa, sintesi, passaggio e revisione delle visioni
+vengono provate con ogni modello. Il passaggio è registrato separatamente
+dal segnale del counselor. Su un turno incompleto o fallito, il copione
+si ferma. Il primo tentativo resta consultabile con `--step-advance choice`,
+che attendeva una scelta autonoma dello studente sintetico.
 Pensare al futuro conserva schede, scenari e bozza dell'obiettivo nella
 trascrizione JSON. Il salvataggio esplicito è verificato nel pilota.
 

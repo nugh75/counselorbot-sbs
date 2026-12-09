@@ -42,3 +42,18 @@ e [PR #1152](https://github.com/nugh75/counselorbot-sbs/pull/1152) vengono
 integrate nell’istanza di test (`deploy/test-env-branches.txt`, [PR #1142](https://github.com/nugh75/counselorbot-sbs/pull/1142))
 e viene avviata la coda completa **Giro v3** (48 chat su QSA, QPCC, Savickas e
 Pensare al futuro con Gemma 4 E4B, Gemma 4 12B e Qwen 3.8 27B).
+
+## Ripetizione con gli stessi modelli
+
+Nel primo tentativo tutte le 37 chat già disponibili al controllo delle
+05:50 si erano fermate al limite di scambi, quasi tutte alla prima tappa
+di dialogo. Il simulatore aspettava una scelta autonoma di avanzamento.
+Le trascrizioni restano consultabili come **Giro v3 · primo tentativo**.
+La loro copertura delle tappe è insufficiente per valutare le correzioni.
+
+La ripetizione usa gli stessi tre modelli, gli stessi quattro strumenti e
+gli stessi quattro profili. Il copione registra l'avanzamento dopo due
+scambi completati e mantiene fisse le richieste mirate di pausa, sola
+sintesi, passaggio oltre i ricordi e revisione delle visioni. Un errore o
+una risposta incompleta ferma la simulazione sul passo interessato.
+[Chat del terzo giro · ripetizione](https://counselorbot-test.ai4educ.org/ricerca/chat?giro=v3-ripresa)
