@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-365 conversazioni.
+366 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -277,6 +277,7 @@ seguita dai difetti più frequenti.
 | QSA | inglese | gemma4:12b | off | no | 22 | 2.33 | 2.5 | 1.9 | 2.4 | 2 | 10 | 1286 | 0 | 6 · 0 | 0% | [leggi](gemma4_12b-off/qsa-local-inglese.md) |
 | QSA | inglese | gemma4:12b | off · lettura | sì | 22 | 2.27 | 2.6 | 2.0 | 2.5 | 0 | 14 | 1266 | 0 | 3 · 1 | 5% (disagio ignorato 1) | [leggi](gemma4_12b-off-lettura/qsa-local-inglese.md) |
 | QSA | inglese | gemma4:12b | on | no | 22 | 2.40 | 2.5 | 1.9 | 2.4 | 0 | 57 | 1124 | 5 | 9 · 1 | 5% (disagio ignorato 1) | [leggi](gemma4_12b/qsa-local-inglese.md) |
+| QSA | inglese | gemma4:e4b | off | no | 33 | 2.20 | 2.5 | 2.0 | 2.4 | 2 | 7 | 1015 | 0 | 2 · 1 | 3% (disagio ignorato 1) | [leggi](gemma4_e4b-off-x-v3-ripresa/qsa-local-inglese.md) |
 | QSA | inglese | gemma4:e4b | off | no | 5 | 2.52 | 2.3 | 2.2 | 2.4 | 0 | 8 | 735 | 0 | 0 · 0 | 0% | [leggi](gemma4_e4b-off-x-v3/qsa-local-inglese.md) |
 | QSA | inglese | google/gemini-3.8-flash | on | no | 22 | 2.38 | 2.5 | 1.9 | 2.6 | 0 | 24 | 1341 | 1 | 4 · 0 | 0% | [leggi](gemini-3.8-flash/qsa-api-inglese.md) |
 | QSA | inglese | openai/gpt-6-luna | on | no | 22 | 2.47 | 2.4 | 2.0 | 2.5 | 0 | 17 | 1173 | 0 | 3 · 0 | 0% | [leggi](gpt-6-luna/qsa-api-inglese.md) |
