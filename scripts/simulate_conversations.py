@@ -542,6 +542,8 @@ def run_conversation(
             row["first_token_seconds"] = round(ttft, 2)
         if completion is not None and completion.get("done") is True:
             row["incomplete"] = completion.get("incomplete") is True
+        if completion and completion.get("continuations"):
+            row["continuations"] = completion["continuations"]
         if instrument == "FUTURO" and completion:
             row.update({name: completion[name] for name in ("futuro_cards", "futuro_scenarios", "goal_draft")
                         if completion.get(name)})
@@ -562,7 +564,25 @@ def run_conversation(
             res, s, err = timed(lambda: http_stream("/chat/stream", body, user))
             if res is None:
                 return None, s, None, err
-            return res[0], s, res[1], None
+            response, ttft = res
+            if step_advance == "scripted":
+                payload = body
+                # Match the three automatic continuations of the guided chat UI.
+                for attempt in range(1, 4):
+                    partial = response.get("response", "")
+                    if (response.get("done") and not response.get("incomplete")) or not partial.strip():
+                        break
+                    payload = {
+                        **payload, "partial_response": partial,
+                        **{key: response[key] for key in ("session_id", "conversation_id") if response.get(key)},
+                    }
+                    resumed, elapsed, err = timed(lambda: http_stream("/chat/stream", payload, user))
+                    s += elapsed
+                    if resumed:
+                        continued, _ = resumed
+                        response = {**continued, "response": continued.get("response") or partial}
+                    response["continuations"] = attempt
+            return response, s, ttft, err
         res, s, err = timed(lambda: http("POST", "/chat", body, user))
         return res, s, None, err
 
@@ -931,6 +951,39 @@ def self_test() -> int:
                 if instrument == "QSA":
                     replies = [turn["content"] for turn in synthetic["transcript"] if turn["role"] == "user"]
                     assert "Mi fermo qui, per ora." in replies and "Preferisco solo un riassunto." in replies
+
+    def fake_interrupted_stream(path, body, user):
+        response = {"response": "Esaminiamo il profilo.", "done": True}
+        if body["phase"] != "cognitive" or body["message"]:
+            return response, 0.1
+        if not body.get("partial_response"):
+            return {"response": "Partiamo dal profilo", "done": True, "incomplete": True,
+                    "session_id": "original-session", "conversation_id": "original-conversation"}, 0.1
+        assert body["session_id"] == "original-session" and body["conversation_id"] == "original-conversation"
+        assert body["partial_response"] == "Partiamo dal profilo"
+        return {"response": "Partiamo dal profilo cognitivo.", "done": True}, None
+
+    with TemporaryDirectory() as trial:
+        with patch.multiple(sys.modules[__name__], http=fake_http, http_stream=fake_interrupted_stream,
+                            student_reply=lambda *a, **k: "Puoi spiegarti?"):
+            resumed = run_conversation("QSA", "in-difficolta", 1, Path(trial), step_advance="scripted", stream=True)
+        recovered = [turn for turn in resumed["transcript"] if turn.get("continuations")]
+        assert len(recovered) == 1 and recovered[0]["continuations"] == 1
+        assert recovered[0]["content"] == "Partiamo dal profilo cognitivo." and not recovered[0]["incomplete"]
+        assert resumed["navigation_outcome"] == "ended"
+
+    def fake_unrecoverable_stream(path, body, user):
+        if body.get("partial_response"):
+            raise TimeoutError("interruzione simulata")
+        return {"response": "Inizio del turno", "done": True, "incomplete": True}, 0.1
+
+    with TemporaryDirectory() as trial:
+        with patch.multiple(sys.modules[__name__], http=fake_http, http_stream=fake_unrecoverable_stream):
+            stopped = run_conversation("QSA", "in-difficolta", 1, Path(trial), step_advance="scripted", stream=True)
+        assert stopped["navigation_outcome"] == "failed_turn"
+        assert len(stopped["transcript"]) == 1 and stopped["transcript"][0]["continuations"] == 3
+        assert stopped["transcript"][0]["content"] == "Inizio del turno"
+        assert stopped["transcript"][0]["incomplete"] and "TimeoutError" in stopped["transcript"][0]["error"]
 
     headers = {"X-Counselorbot-Chat-Stage": "synthesis_context"}
     assert describe_call_error(urllib.error.HTTPError("", 502, "Bad Gateway", headers, None)).endswith(
