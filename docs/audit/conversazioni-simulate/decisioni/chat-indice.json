@@ -1,6 +1,48 @@
 {
- "generated": "2026-12-09T10:29",
+ "generated": "2026-12-09T10:40",
  "chats": [
+  {
+   "cartella": "gemma4_12b-off-x-v3-ripresa",
+   "giro": "v3-ripresa",
+   "variante": "gemma4_12b · senza ragionamento · prova «v3-ripresa»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3-ripresa",
+   "file": "qpcc-local-ritorno.json",
+   "strumento": "QPCC",
+   "studente": "ritorno",
+   "canale": "local",
+   "profilo": "invertiti_bassi",
+   "turni_bot": 25,
+   "assoluto": 70.8,
+   "bloccanti": 0.08,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "testo corrotto"
+   ],
+   "turni_rotti": [
+    {
+     "i": 32,
+     "step": "qpcc-sintesi",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 36,
+     "step": "qpcc-sintesi",
+     "blockers": [
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 7.2,
+   "ttft_mediana": 7.1,
+   "finito": "2026-12-09T10:36:12+01:00"
+  },
   {
    "cartella": "gemma4_e4b-off-x-v3-ripresa",
    "giro": "v3-ripresa",
