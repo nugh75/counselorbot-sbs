@@ -261,6 +261,37 @@ def test_reduction_output_limit_falls_back_to_the_verbatim_chunk():
     assert [budget for _, budget in ai.calls[:2]] == [600, 1200]
 
 
+def test_reduction_recovers_when_the_provider_wraps_the_output_limit():
+    """AIService wraps failovers in a generic AIError; the cause is still output_limit.
+
+    Every configured model fails on output_limit, so `_response_with_fallback`
+    raises `AIError("Nessun modello configurato ... (AIError)")` with the real
+    output_limit AIError as its cause. The synthesis reduction must still recover
+    (retry, then verbatim fallback) instead of returning a 502.
+    """
+    original = "Beginning " + "x" * 500 + " Final correction"
+    messages = [{"role": "student", "text": original}]
+
+    class WrappedLimit:
+        def __init__(self):
+            self.budgets = []
+
+        def get_response(self, *args, **kwargs):
+            self.budgets.append(kwargs["max_tokens"])
+            raise AIError(
+                "Nessun modello configurato ha completato la risposta (AIError)."
+            ) from AIError(
+                "The model reached its output token limit before completing the response."
+            )
+
+    ai = WrappedLimit()
+    context, coverage = journey_context(messages, "it", max_chars=200, ai=ai)
+
+    assert coverage == "raw_fallback"
+    assert "Student: " + original[:190] in context
+    assert ai.budgets[:2] == [600, 1200]
+
+
 def test_reduction_does_not_retry_or_hide_other_errors():
     messages = [{"role": "student", "text": "Beginning " + "x" * 500 + " Final correction"}]
 
