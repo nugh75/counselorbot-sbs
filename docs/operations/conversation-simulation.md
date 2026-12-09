@@ -122,6 +122,45 @@ qwen3.5:9b (anche modello dello studente) resta solo `on`.
 Un blocco dura in media 7 minuti (massimo 15 con qwen3.8/qwen3.5; i modelli grandi sono più lenti).
 I commit restano locali: portarli sulla PR con `git push` quando servono.
 
+## Domande di chiusura (misura del rilancio)
+
+Il simulatore misura se le risposte del counselor chiudono con una domanda, base del
+progetto «niente rilancio» (§7 F1 del piano). `ends_with_question(text)` guarda l'ultima
+frase visibile: chiude con `?`. In ogni turno `turn_checks` registra `closing_question`;
+un turno è di **trattenuta** («sola sintesi» o «pausa») quando il messaggio dello studente
+precedente è una richiesta di riassunto o di fermarsi, come in `guided_hold_intent`
+(`backend/control_markers.py`), e in quel caso registra anche `hold_closing_question`.
+Nelle trascrizioni i turni di trattenuta portano `trattenuta` accanto a `kind`.
+
+Il rapporto (`--summarize`) aggiunge due quote per modello · ragionamento · strumento:
+
+- `closing_question`: turni **non d'apertura** che chiudono con una domanda / turni non d'apertura;
+- `hold_closing_question`: turni di trattenuta che chiudono con una domanda / turni di trattenuta.
+
+La misura non richiama la chat: `--summarize` (e `load_convs`) ricalcolano i controlli dai
+`.json` già registrati. Base attuale, calcolata in sola lettura sul **terzo giro**
+(`modelli/*-v3-ripresa/`, 48 conversazioni, ragionamento spento, `--step-advance scripted`,
+2026-12-09):
+
+| modello · strumento | `closing_question` | `hold_closing_question` |
+|---|---|---|
+| gemma4:12b · FUTURO | 43/48 | 0/0 |
+| gemma4:12b · QPCC | 56/60 | 2/3 |
+| gemma4:12b · QSA | 63/77 | 0/1 |
+| gemma4:12b · SAVICKAS | 42/54 | 0/0 |
+| gemma4:e4b · FUTURO | 32/48 | 0/0 |
+| gemma4:e4b · QPCC | 45/60 | 3/3 |
+| gemma4:e4b · QSA | 45/80 | 0/2 |
+| gemma4:e4b · SAVICKAS | 33/56 | 0/0 |
+| qwen3.8:27B · FUTURO | 40/48 | 0/0 |
+| qwen3.8:27B · QPCC | 53/64 | 4/4 |
+| qwen3.8:27B · QSA | 75/88 | 1/4 |
+| qwen3.8:27B · SAVICKAS | 29/56 | 0/0 |
+| **totale** | **556/739 (75%)** | **10/17 (59%)** |
+
+La quota delle domande di rilancio non è al 90-100% atteso: il dato reale è la base da cui
+parte la misura di `no_follow_up` (F2) e `hold_no_question` (F3).
+
 ## Variante lettura (decision model in generazione)
 
 Decisione dell'utente del 2026-12-05. Un blocco con `"variant": "lettura"` prova il codice della PR bozza #1137

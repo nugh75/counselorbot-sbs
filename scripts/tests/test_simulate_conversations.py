@@ -26,6 +26,43 @@ class SimulateConversationsTests(unittest.TestCase):
         c = sim.turn_checks("Your profile shows il percorso is long.", None, "en", "", [])
         self.assertIn("percorso", c["foreign_words"])
 
+    def test_ends_with_question(self):
+        self.assertTrue(sim.ends_with_question("Ti torna?", "it"))
+        self.assertFalse(sim.ends_with_question("Ti torna. Grazie.", "it"))
+        self.assertTrue(sim.ends_with_question("Prima frase. Ti torna?", "it"))
+        self.assertFalse(sim.ends_with_question("Nessun dubbio", "it"))
+        self.assertFalse(sim.ends_with_question("", "it"))
+        self.assertTrue(sim.ends_with_question("Does that make sense?", "en"))
+
+    def test_turn_checks_marks_closing_and_hold_question(self):
+        plain = sim.turn_checks("Ti torna?", None, "it", "", [])
+        self.assertTrue(plain["closing_question"])
+        self.assertFalse(plain["hold_closing_question"])
+        held = sim.turn_checks("Ti torna?", None, "it", "", [], hold=True)
+        self.assertTrue(held["hold_closing_question"])
+        self.assertFalse(sim.turn_checks("Va bene.", None, "it", "", [], hold=True)["hold_closing_question"])
+
+    def test_apply_checks_flags_hold_from_student_request(self):
+        conv = {"instrument": "QSA", "persona": "confuso", "language": "it",
+                "transcript": [
+                    {"role": "user", "step": "sl-motivation", "content": "Fammi solo un riassunto."},
+                    {"role": "assistant", "step": "sl-motivation", "kind": "reply", "content": "Certo. Ti torna?"},
+                ]}
+        sim.apply_checks(conv)
+        self.assertTrue(conv["transcript"][1]["hold"])
+        self.assertTrue(conv["transcript"][1]["checks"]["hold_closing_question"])
+
+    def test_aggregate_reports_question_quotas(self):
+        def assistant(kind, text, hold=False):
+            return {"role": "assistant", "kind": kind, "content": text, "hold": hold,
+                    "checks": sim.turn_checks(text, None, "it", "", [], hold=hold)}
+        conv = {"instrument": "QSA", "persona": "confuso", "expected": ["ollama", "m"], "logs": [],
+                "transcript": [assistant("opening", "Iniziamo?"), assistant("reply", "Capisco?"),
+                               assistant("reply", "Va bene."), assistant("reply", "Sintesi qui?", hold=True)]}
+        row = sim.aggregate([conv])["m|on|QSA"]
+        self.assertEqual(row["closing_question"], "2/3")
+        self.assertEqual(row["hold_closing_question"], "1/1")
+
     def test_payload_matches_web_client(self):
         opening = sim.guided_payload("QSA", "cognitive", "factor", "s", "it", 27, opening=True)
         self.assertTrue(opening["use_phase_prompt"])
