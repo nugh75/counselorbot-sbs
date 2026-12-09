@@ -16,11 +16,13 @@ from .. import (
     class_access,
     content_version_service,
     database,
+    experimental_directives,
     i18n_fields,
     models,
     recommendation_service,
     schemas,
     scoring_service,
+    stage_layout,
 )
 from ..ai_service import AIService
 from ..anonymous_codes import get_or_create_anonymous_research_code
@@ -1059,6 +1061,24 @@ async def get_user_session_conversation(
     return _session_conversation_messages(db, session_id)
 
 
+def _stage_coverage_payload(db: Session, result: models.QuestionnaireResult, lang: str) -> dict | None:
+    """Tappe svolte/mancanti del report (F6), solo con interruttore e percorso libero."""
+    if not stage_layout.is_free_order(result.questionnaire_type):
+        return None
+    row = db.query(models.Config).filter(models.Config.key == experimental_directives.CONFIG_KEY).first()
+    if not experimental_directives.is_enabled(
+        {experimental_directives.CONFIG_KEY: row.value if row else ""}, "stage_coverage"
+    ):
+        return None
+    progress = stage_layout.stage_progress(
+        db, result.session_id, result.questionnaire_type, result.username or "",
+    )
+    return {
+        "covered": stage_layout.stage_labels(db, progress.covered, lang),
+        "missing": stage_layout.stage_labels(db, progress.missing, lang),
+    }
+
+
 @router.get("/user/questionnaire-result/{session_id}/summary")
 async def get_user_session_summary(
     session_id: str,
@@ -1072,7 +1092,11 @@ async def get_user_session_summary(
     summary, status = canonical_summary(
         db, **_summary_inputs(db, result, lang), regenerate=regenerate,
     )
-    return {"summary": summary, "status": status}
+    payload = {"summary": summary, "status": status}
+    coverage = _stage_coverage_payload(db, result, lang)
+    if coverage is not None:
+        payload["stage_coverage"] = coverage
+    return payload
 
 
 @router.get("/questionnaire-result/{session_id}/pdf")
@@ -1113,6 +1137,7 @@ def questionnaire_pdf_response(db: Session, result: models.QuestionnaireResult, 
         recommendations=inputs["recommendations"],
         visual_workspace=load_workspace(db, result.session_id, result.username or "")["workspace"],
         mode="brief" if brief else "full",
+        stage_coverage=_stage_coverage_payload(db, result, lang),
     )
 
     filename = f"counselorbot_{result.questionnaire_type}_{result.id}{'_brief' if brief else ''}.pdf"
