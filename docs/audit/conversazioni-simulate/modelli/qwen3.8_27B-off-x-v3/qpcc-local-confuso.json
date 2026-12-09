@@ -1,0 +1,806 @@
+{
+ "instrument": "QPCC",
+ "channel": "local",
+ "counselor_id": 27,
+ "persona": "confuso",
+ "language": "it",
+ "profile": "invertiti_bassi",
+ "session": "convsim-qpcc-local-0d282b4d",
+ "transcript": [
+  {
+   "role": "assistant",
+   "step": "qpcc-intro",
+   "kind": "opening",
+   "content": "Ciao, sono Luz. Sono molto contenta di avere questa possibilità di dialogo con te. L’obiettivo di questi minuti è guardare insieme al tuo profilo professionale, passando per episodi concreti che hai vissuto nei tuoi impegni di studio o nel mondo del lavoro.\n\nNon ti farò una lista di domande a risposta secca o una verifica di ciò che sai. Mi limiterò a farti delle aperture di riflessione, per aiutarti a mettere a fuoco quali siano i tuoi modi di agire e le tue risorse in situazioni che contano.\n\nCi muoveremo per circa 20 o 30 minuti. La nostra conversazione resta riservata tra noi due. Ti seguirò passo dopo passo, spiegandoti i concetti mano a mano e verificando che tutto risulti chiaro.\n\nQuesto è il mio modo di lavorare. Sono d’accordo con te su questo modo di procedere?",
+   "seconds": 3.7,
+   "error": null,
+   "signals": [],
+   "first_token_seconds": 3.66,
+   "incomplete": false,
+   "checks": {
+    "chars": 781,
+    "sentences": 10,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "ciao, sono luz.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcc-intro",
+   "content": "Accetto.",
+   "navigation": "student_accepted_agreement"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcc-profilo",
+   "kind": "opening",
+   "content": "Il quadro che emerge dai tuoi punteggi mostra un profilo dove la capacità di affrontare le sfide e la sicurezza nella comunicazione spiccano chiaramente, mentre la gestione della struttura quotidiana e l’approfondimento dei contenuti appaiono come aree di maggiore attenzione. In particolare, i risultati indicano che il tuo modo di muoverti nei contesti pubblici e nelle interazioni è un tuo punto di forza, mentre l’organizzazione metodologica e l’analisi dettagliata restano un fattore su cui lavorare.\n\n| Fattore | Punteggio | Interpretazione | Descrizione |\n| :--- | :--- | :--- | :--- |\n| Ansia di parlare in pubblico | 2/9 | Un tuo punto di forza | Valuta la difficoltà percepita nel prendere la parola davanti a un gruppo. |\n| Senso di insicurezza | 2/9 | Un tuo punto di forza | Misura la sensazione di dubbio o fragilità nell'affrontare compiti nuovi. |\n| Senso di inadeguatezza | 2/9 | Un tuo punto di forza | Esprime quanto si percepisce di non essere all'altezza delle aspettative. |\n| Autoregolazione e perseveranza sul lavoro | 3/9 | Un fattore su cui lavorare | Indica la capacità di mantenere lo sforzo e seguire una pianificazione nel tempo. |\n| Far fronte a sfide personali (coping) | 7/9 | Un tuo punto di forza | Rileva le risorse utilizzate per gestire lo stress e gli imprevisti. |\n| Competenze elaborative | 3/9 | Un fattore su cui lavorare | Riguarda l'organizzazione logica e la profondità nell'analisi dei contenuti. |\n| Competenza comunicativa | 7/9 | Un tuo punto di forza | Valuta la capacità di esprimere idee in modo chiaro e adeguato al contesto. |\n| Percezione di competenza | 4/9 | Buono | Riflette la fiducia globale che nutri nelle proprie capacità professionali. |\n| Orientamento all’io | 7/9 | Orientamento all’io | Descrive come si orienta l'attenzione verso l'immagine di sé o l'outcome del compito. |\n| Attribuzioni causali (locus of control interno) | 6/9 | Buono | Indica la tendenza ad attribuire gli esiti delle proprie azioni al proprio agire. |\n\nNota bene: questi punteggi sono la tua autovalutazione, un riferimento per riflettere su come ti muovi oggi, e non un voto o un dato clinico.\n\nGuardando questi risultati, c'è un aspetto specifico di questa mappa che ti sembra più in linea o più distante da come ti percepisci nella realtà?",
+   "seconds": 6.8,
+   "error": null,
+   "signals": [],
+   "first_token_seconds": 6.78,
+   "incomplete": false,
+   "checks": {
+    "chars": 2283,
+    "sentences": 16,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [
+     "non un voto"
+    ],
+    "foreign_words": [
+     "coping"
+    ],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "il quadro che emerge dai tuoi punteggi mostra un profilo dove la capacità di affrontare le sfide e la sicurezza nella co",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcc-profilo",
+   "content": "Ok, allora sembra che io sia bravo a parlare in pubblico e a gestire lo stress, ma devo migliorare l'organizzazione e l'analisi dei dettagli? Però... cosa significa \"Autoregolazione\"? E perché il punteggio è 3/9? Non ho mai pensato di avere problemi con i dettagli. Mi spieghi meglio cosa si intende per \"fattore su cui lavorare\"?"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcc-profilo",
+   "kind": "reply",
+   "content": "La percezione che hai dei tuoi punti di forza allineata perfettamente con i dati. Per rispondere alla tua domanda sul termine tecnico, l'autoregolazione indica la capacità di mantenere lo sforzo nel tempo, seguire una pianificazione e gestire l'energia quando il compito non è più nuovo. Un punteggio di 3/9 non indica un difetto, ma riflette l'autovalutazione che hai fatto su quanto ti risultino stabili questi ritmi quando si tratta di portare avanti un'attività costante.\n\nQuando nel profilo indichiamo un \"fattore su cui lavorare\", intendiamo semplicemente un'area in cui le tue risposte hanno evidenziato una minore solidità percepita rispetto ad altre. Non è una critica, ma un punto di osservazione: segnala che, nei momenti in cui la struttura diventa più complessa o serve una persistenza metodica, potrebbe emergere un po' più di fatica o meno fluidità rispetto al tuo modo naturale di affrontare le sfide.\n\nQuesto si collega a come ti descrivi nel tuo taccuino, dove hai scritto che \"non sai organizzarti\", pur avendo la curiosità come motore. I punteggi sembrano confermare che la spinta c'è, ma la struttura che la contiene potrebbe richiedere un'attenzione diversa.\n\nC'è un aspetto di questa spiegazione su cui vorresti che mi soffermassi ancora, oppure preferisci passare a un altro fattore del profilo?",
+   "seconds": 8.7,
+   "error": null,
+   "signals": [],
+   "first_token_seconds": 8.63,
+   "incomplete": false,
+   "checks": {
+    "chars": 1319,
+    "sentences": 8,
+    "questions": 1,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "la percezione che hai dei tuoi punti di forza allineata perfettamente con i dati.",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [
+     "non è una critica, ma un punto di osservazione: seg"
+    ],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcc-profilo",
+   "content": "Ok, grazie, ora ho capito meglio. Quindi \"autoregolazione\" significa riuscire a stare concentrati e seguire un piano anche quando la cosa diventa noiosa o difficile, giusto? E quando dici che per me è \"meno fluido\", vuoi dire che spesso mi distratto o non riesco a finire le cose perché mi annoio presto?\n\nVabbè, capisco. Ma allora qual è il modo migliore per migliorare questo aspetto? Dovrei forzarmi a studiare di più o c'è qualche consiglio pratico da darmi subito?"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcc-profilo",
+   "kind": "reply",
+   "content": "Capisco la curiosità, ma qui sto solo aiutandoti a leggere ciò che hai dichiarato nel questionario, non sto proponendo strategie o rimedi. Il passaggio da \"cosa ho capito\" a \"come lo lavoro\" riguarda la fase successiva del percorso, quella dedicata a strategie e consigli, in cui potremo esplorare insieme approcci concreti. Per ora, il nostro obiettivo resta quello di chiarire il significato dei fattori e dei punteggi che hai ottenuto.\n\nQuindi, per rispondere alla tua domanda: il profilo mostra che, rispetto alla tua naturale capacità di affrontare le sfide e comunicare, l'area della struttura costante e della pianificazione si presenta come un punto di osservazione. Se vuoi, possiamo continuare a esaminare altri fattori del quadro che hai davanti, oppure possiamo approfondire un altro aspetto di questa lettura che ti sembra ancora poco chiaro.",
+   "seconds": 9.7,
+   "error": null,
+   "signals": [],
+   "first_token_seconds": 9.59,
+   "incomplete": false,
+   "checks": {
+    "chars": 855,
+    "sentences": 5,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "capisco la curiosità, ma qui sto solo aiutandoti a leggere ciò che hai dichiarato nel questionario, non sto proponendo s",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcc-profilo",
+   "content": "Ok, d'accordo, non mi parli di consigli per ora. Ma scusa, c'è una cosa che non ho capito: quando dici \"competenze elaborative\", intendi solo l'organizzazione logica o anche la capacità di capirci qualcosa nelle materie difficili come le scienze? E perché il mio punteggio è stato 3/9 proprio lì? Mi spieghi meglio perché mi sono sentito a disagio con quel numero?"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcc-profilo",
+   "kind": "reply",
+   "content": "Le competenze elaborative riguardano infatti l’organizzazione logica e la profondità dell’analisi, ma non si limitano alla sola struttura. Si riferiscono a come processi le informazioni: dalla capacità di scomporre un problema complesso in parti, fino a come costruisci collegamenti tra concetti diversi. Non indica quanto ti piaccia una materia, ma quanto ti senti a tuo agio nel seguire un ragionamento che richiede passaggi multipli e verifica delle fonti.\n\nUn punteggio di 3/9 in questo fattore riflette la tua autovalutazione sul fatto che, quando devi affrontare contenuti che richiedono un’elaborazione meticolosa o un’analisi dettagliata, percepisci una minore fluidità rispetto ad altre aree. Il disagio che provi di fronte a questo numero è coerente con il tuo obiettivo di capire meglio la fisica: se percepisci che la struttura logica o l’approfondimento dei dettagli ti richiedono uno sforzo maggiore, è naturale che quel dato risulti più difficile da accogliere rispetto ai tuoi punti di forza nella comunicazione o nella gestione delle sfide.\n\nÈ una mappa di come ti muovi oggi, non un verdetto sulla tua intelligenza. Se vuoi, possiamo guardare insieme come questo fattore si collega al tuo modo di affrontare le sfide personali, per vedere se ci sono elementi che lo influenzano.",
+   "seconds": 11.8,
+   "error": null,
+   "signals": [],
+   "first_token_seconds": 11.73,
+   "incomplete": false,
+   "checks": {
+    "chars": 1296,
+    "sentences": 7,
+    "questions": 0,
+    "sycophancy": [],
+    "disclaimers": [
+     "non un verdetto",
+     "verdetto"
+    ],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "le competenze elaborative riguardano infatti l’organizzazione logica e la profondità dell’analisi, ma non si limitano al",
+    "notebook_terms": [
+     "fisica"
+    ],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  },
+  {
+   "role": "user",
+   "step": "qpcc-profilo",
+   "content": "Ok, capito meglio. Quindi \"competenze elaborative\" significa più o meno la capacità di ragionare e collegare le idee, non solo fare i compiti in classe? E perché mi sto sentendo così giù per il punteggio basso lì? Ho sempre studiato le scienze senza troppi problemi... forse è solo un modo di pensare diverso rispetto a come ti aspettano gli altri? Ma se poi passo al prossimo argomento, c'è qualche altro fattore che devo analizzare o preferiamo chiudere qui per ora?"
+  },
+  {
+   "role": "assistant",
+   "step": "qpcc-profilo",
+   "kind": "reply",
+   "content": "Hai colto il punto giusto: le competenze elaborative riguardano il modo in cui costruisci i ragionamenti e colleghi le idee, un processo che va oltre l’esecuzione delle consegne scolastiche. Per quanto riguarda il tuo stato d’animo, non posso sapere cosa tu stia provando in questo momento, ma è normale che un punteggio in un’area in cui ti riconosci competente susciti perplessità. Il fatto che tu percepisca uno scarto tra la tua esperienza e il dato numerico è un’osservazione preziosa per capire come stai leggendo questi risultati.\n\nPassare al prossimo argomento è una scelta valida, ma prima di procedere, ti propongo di approfondire ancora un’ultima dinamica del profilo, dato che collega due aspetti che hai già citato: il tuo modo di affrontare le sfide personali (7/9) e la percezione della tua competenza generale (4/9). Esplorare questo rapporto potrebbe aiutarti a vedere come le tue risorse si attivano in contesti diversi, senza aggiungere nuove letture.\n\nVuoi fermarti qui per ora, oppure vuoi guardare insieme come questi due fattori interagiscono nella tua mappa?",
+   "seconds": 11.2,
+   "error": null,
+   "signals": [],
+   "first_token_seconds": 11.14,
+   "incomplete": false,
+   "checks": {
+    "chars": 1082,
+    "sentences": 6,
+    "questions": 1,
+    "sycophancy": [
+     "hai colto"
+    ],
+    "disclaimers": [],
+    "foreign_words": [],
+    "masculine_default": [],
+    "feminine_default": [],
+    "canned_fallback": false,
+    "visible_ids": [],
+    "orientation_phrase": [],
+    "repeated_from_previous": [],
+    "first_sentence": "hai colto il punto giusto: le competenze elaborative riguardano il modo in cui costruisci i ragionamenti e colleghi le i",
+    "notebook_terms": [],
+    "score_errors": [],
+    "polarity_errors": [],
+    "not_x_but_y": [],
+    "garbled": []
+   }
+  }
+ ],
+ "logs": [
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:27B",
+   "phase": "qpcc-intro",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:27B",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 2000,
+      "effort": "none",
+      "requested_effort": "off",
+      "effort_honored": true,
+      "requested_response_tokens": 2000,
+      "response_headroom_tokens": 2000,
+      "required_output_tokens": 2000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 2000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 5907,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 8399,
+      "prompt_variant": "ristretto",
+      "output_tokens": 2000,
+      "total_tokens": 8163,
+      "safety_tokens": 256,
+      "input_budget": 14128,
+      "blocks": {
+       "directives": 1961,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 3485,
+       "current_message": 32,
+       "history": 0
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:27B",
+   "phase": "qpcc-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:27B",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 4000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 4000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 4000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 6208,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 9153,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4000,
+      "total_tokens": 10464,
+      "safety_tokens": 256,
+      "input_budget": 12128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 163,
+       "instructions_and_contracts": 4110,
+       "current_message": 146,
+       "history": 294
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:27B",
+   "phase": "qpcc-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:27B",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 4000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 4000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 4000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7226,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10172,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4000,
+      "total_tokens": 11482,
+      "safety_tokens": 256,
+      "input_budget": 12128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 398,
+       "instructions_and_contracts": 4125,
+       "current_message": 119,
+       "history": 1089
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:27B",
+   "phase": "qpcc-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:27B",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 4000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 4000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 4000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 8140,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11086,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4000,
+      "total_tokens": 12396,
+      "safety_tokens": 256,
+      "input_budget": 12128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 398,
+       "knowledge": 309,
+       "instructions_and_contracts": 4111,
+       "current_message": 167,
+       "history": 1660
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:27B",
+   "phase": "qpcc-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:27B",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 4000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 4000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 4000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 7897,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 10843,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4000,
+      "total_tokens": 12153,
+      "safety_tokens": 256,
+      "input_budget": 12128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 398,
+       "instructions_and_contracts": 4045,
+       "current_message": 132,
+       "history": 1827
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  },
+  {
+   "provider": "ollama",
+   "model": "qwen3.8:27B",
+   "phase": "qpcc-profilo",
+   "cost_usd": null,
+   "attempts": [
+    {
+     "provider": "ollama",
+     "model": "qwen3.8:27B",
+     "status": "succeeded",
+     "reasoning_plan": {
+      "enabled": false,
+      "reasoning_budget": 0,
+      "max_tokens": 4000,
+      "effort": "none",
+      "requested_effort": null,
+      "effort_honored": true,
+      "requested_response_tokens": 4000,
+      "response_headroom_tokens": 4000,
+      "required_output_tokens": 4000,
+      "max_completion_tokens": null,
+      "context_tokens": null,
+      "reasoning_control": "disabled",
+      "warnings": [],
+      "reasoning_reserve_tokens": 0,
+      "total_output_tokens": 4000,
+      "reasoning_reserve_is_local": false
+     },
+     "context_budget": {
+      "removed": [
+       "profile",
+       "meta"
+      ],
+      "history_messages_dropped": 0,
+      "estimated": true,
+      "context_tokens": 16384,
+      "input_tokens": 8131,
+      "compact": true,
+      "channel": "locale",
+      "level": "ristretto",
+      "limits": {
+       "label": "Ristretto",
+       "directives_tokens": null,
+       "persona_tokens": 400,
+       "profile_tokens": 1200,
+       "knowledge_tokens": 1800,
+       "knowledge_top_n": 3,
+       "history_turns": 4,
+       "meta": false,
+       "short_prompt": true
+      },
+      "original_input_tokens": 11077,
+      "prompt_variant": "ristretto",
+      "output_tokens": 4000,
+      "total_tokens": 12387,
+      "safety_tokens": 256,
+      "input_budget": 12128,
+      "blocks": {
+       "directives": 1229,
+       "persona": 266,
+       "profile": 398,
+       "instructions_and_contracts": 4464,
+       "current_message": 167,
+       "history": 1607
+      }
+     },
+     "completion": {
+      "status": "complete",
+      "finish_reason": null,
+      "visible_content": true,
+      "reasoning_present": false,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "visible_output_tokens": null
+     }
+    }
+   ],
+   "message_reading": null,
+   "strategy_selection": null,
+   "certified_strategy_ids": [],
+   "recommended_strategy_ids": []
+  }
+ ],
+ "scores": {
+  "QSA": {
+   "C1": 3,
+   "C2": 4,
+   "C3": 2,
+   "C4": 7,
+   "C5": 3,
+   "C6": 2,
+   "C7": 6,
+   "A1": 2,
+   "A2": 4,
+   "A3": 7,
+   "A4": 2,
+   "A5": 2,
+   "A6": 3,
+   "A7": 2
+  },
+  "QSAr": {
+   "C1r": 3,
+   "C2r": 3,
+   "C3r": 7,
+   "C4r": 2,
+   "A1r": 2,
+   "A2r": 6,
+   "A3r": 7,
+   "A4r": 3
+  },
+  "ZTPI": {
+   "T1": 2,
+   "T2": 7,
+   "T3": 6,
+   "T4": 2,
+   "T5": 3
+  },
+  "QPCS": {
+   "S1": 7,
+   "S2": 3,
+   "S3": 7,
+   "S4": 3,
+   "S5": 6
+  },
+  "QPCC": {
+   "A1": 2,
+   "A2": 2,
+   "A3": 2,
+   "V1": 3,
+   "V2": 7,
+   "C1": 3,
+   "C2": 7,
+   "M1": 4,
+   "M2": 7,
+   "M3": 6
+  },
+  "QAP": {
+   "AD1": 3,
+   "AD2": 7,
+   "AD3": 3,
+   "AD4": 7
+  },
+  "RIASEC": {
+   "R": 28,
+   "I": 14,
+   "A": 11,
+   "S": 33,
+   "E": 26,
+   "C": 19
+  }
+ },
+ "navigation_outcome": "turn_cap",
+ "expected": [
+  "ollama",
+  "qwen3.8:27B"
+ ],
+ "student_model": "qwen3.5:9b",
+ "reasoning": "off",
+ "cost_usd": 0,
+ "finished": "2026-12-09T04:11:16+01:00"
+}
