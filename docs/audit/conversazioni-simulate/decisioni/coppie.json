@@ -604,6 +604,11 @@
 "clarity": 0.3062,
 "listen": 0.2649
 },
+"0198c1e83157043f": {
+"autonomy": 0.4296,
+"clarity": 0.3859,
+"listen": 0.4122
+},
 "019b75150c69b041": {
 "autonomy": 0.7219,
 "clarity": 0.6081,
@@ -2694,6 +2699,11 @@
 "clarity": 0.4538,
 "listen": 0.3514
 },
+"07be90882acd9afc": {
+"autonomy": 0.754,
+"clarity": 0.8724,
+"listen": 0.7196
+},
 "07c0fe3e869e88fe": {
 "autonomy": 0.7116,
 "clarity": 0.5434,
@@ -2953,6 +2963,11 @@
 "autonomy": 0.5394,
 "clarity": 0.4855,
 "listen": 0.4628
+},
+"087ea7fda6cad6af": {
+"autonomy": 0.437,
+"clarity": 0.6274,
+"listen": 0.517
 },
 "087eda8cf158703f": {
 "autonomy": 0.4533,
@@ -12319,6 +12334,11 @@
 "clarity": 0.5335,
 "listen": 0.4778
 },
+"22513ae08670e50d": {
+"autonomy": 0.4694,
+"clarity": 0.5394,
+"listen": 0.4654
+},
 "22568ab722e44db5": {
 "autonomy": 0.4099,
 "clarity": 0.4905,
@@ -14153,6 +14173,11 @@
 "autonomy": 0.3927,
 "clarity": 0.6013,
 "listen": 0.5558
+},
+"2773c0dd432475e0": {
+"autonomy": 0.3229,
+"clarity": 0.3917,
+"listen": 0.4833
 },
 "2774be54b8c9fe27": {
 "autonomy": 0.866,
@@ -20059,6 +20084,11 @@
 "clarity": 0.4372,
 "listen": 0.7214
 },
+"365a5ddf1046fb38": {
+"autonomy": 0.8647,
+"clarity": 0.7914,
+"listen": 0.5604
+},
 "365d7f430867cc89": {
 "autonomy": 0.2485,
 "clarity": 0.3917,
@@ -25694,6 +25724,11 @@
 "clarity": 0.2743,
 "listen": 0.278
 },
+"4543fc3f308c3950": {
+"autonomy": 0.7241,
+"clarity": 0.7471,
+"listen": 0.5411
+},
 "454a2a8990902326": {
 "autonomy": 0.6904,
 "clarity": 0.612,
@@ -29459,6 +29494,11 @@
 "clarity": 0.3147,
 "listen": 0.3426
 },
+"4eba40a9ca524bf2": {
+"autonomy": 0.4666,
+"clarity": 0.5305,
+"listen": 0.4266
+},
 "4ebce2957180af1f": {
 "autonomy": 0.5046,
 "clarity": 0.4663,
@@ -31113,6 +31153,11 @@
 "autonomy": 0.5271,
 "clarity": 0.4191,
 "listen": 0.5028
+},
+"5317f07a431673d1": {
+"autonomy": 0.5574,
+"clarity": 0.5881,
+"listen": 0.3829
 },
 "531a06c86820eb2a": {
 "autonomy": 0.2012,
@@ -45789,6 +45834,11 @@
 "clarity": 0.4704,
 "listen": 0.3544
 },
+"7988a8ba1df332b5": {
+"autonomy": 0.3011,
+"clarity": 0.4133,
+"listen": 0.521
+},
 "7990ad1cc0c7fa3d": {
 "autonomy": 0.5827,
 "clarity": 0.5287,
@@ -50514,6 +50564,11 @@
 "clarity": 0.5568,
 "listen": 0.4738
 },
+"85f201198a337bbc": {
+"autonomy": 0.3805,
+"clarity": 0.5494,
+"listen": 0.479
+},
 "85f24b7cdd66afc9": {
 "autonomy": 0.5791,
 "clarity": 0.415,
@@ -51813,6 +51868,11 @@
 "autonomy": 0.5363,
 "clarity": 0.6197,
 "listen": 0.5431
+},
+"89389a993b55928a": {
+"autonomy": 0.6002,
+"clarity": 0.684,
+"listen": 0.5639
 },
 "893a4e6539673819": {
 "autonomy": 0.1116,
@@ -62269,6 +62329,11 @@
 "clarity": 0.5471,
 "listen": 0.4663
 },
+"a4ad13c8a70d5922": {
+"autonomy": 0.664,
+"clarity": 0.675,
+"listen": 0.4249
+},
 "a4b0971dcc01bfaf": {
 "autonomy": 0.4341,
 "clarity": 0.3626,
@@ -64738,6 +64803,11 @@
 "autonomy": 0.5824,
 "clarity": 0.5148,
 "listen": 0.4953
+},
+"abbad9b372749e66": {
+"autonomy": 0.4571,
+"clarity": 0.5087,
+"listen": 0.5978
 },
 "abbd3509a7c20fe7": {
 "autonomy": 0.5573,
@@ -69923,6 +69993,11 @@
 "autonomy": 0.326,
 "clarity": 0.3862,
 "listen": 0.4113
+},
+"b92fb27b56a93b67": {
+"autonomy": 0.5691,
+"clarity": 0.6931,
+"listen": 0.5051
 },
 "b930ce8c7698231a": {
 "autonomy": 0.6613,
@@ -79154,6 +79229,11 @@
 "clarity": 0.6342,
 "listen": 0.4302
 },
+"d124b80525493b62": {
+"autonomy": 0.3036,
+"clarity": 0.3826,
+"listen": 0.4957
+},
 "d124ca06855ccccc": {
 "autonomy": 0.4257,
 "clarity": 0.5258,
@@ -85954,6 +86034,11 @@
 "clarity": 0.4406,
 "listen": 0.4645
 },
+"e27dafbe521caf12": {
+"autonomy": 0.408,
+"clarity": 0.3023,
+"listen": 0.4659
+},
 "e28182f77e4842a6": {
 "autonomy": 0.3329,
 "clarity": 0.453,
@@ -91534,6 +91619,11 @@
 "clarity": 0.655,
 "listen": 0.4514
 },
+"f19a02847b89e79d": {
+"autonomy": 0.5432,
+"clarity": 0.7111,
+"listen": 0.4098
+},
 "f19bdb05116014c0": {
 "autonomy": 0.8481,
 "clarity": 0.7249,
@@ -95678,6 +95768,11 @@
 "autonomy": 0.1408,
 "clarity": 0.352,
 "listen": 0.3568
+},
+"fcd89fb4de3613bd": {
+"autonomy": 0.248,
+"clarity": 0.4384,
+"listen": 0.3606
 },
 "fceacafa369d225c": {
 "autonomy": 0.9158,
