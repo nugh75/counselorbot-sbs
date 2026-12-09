@@ -9,7 +9,7 @@ is called.
 """
 import pytest
 
-from backend import chat_logic, models
+from backend import chat_logic, models, qpcs
 from backend.ai_service import AIService
 from backend.api_models import ChatRequest
 from backend.chat_logic import STEP_TRANSITION_SIGNAL
@@ -105,9 +105,11 @@ def test_qpcs_scores_still_travel_in_the_user_turn(database):
     ai = AIService(database)
     ai.config.update(active_provider="ollama", model_name="test-local")
     step = database.query(models.GuidedStep).filter_by(id="qpcs-comunicazione").one()
-    scores = "- Competenza comunicativa: 4/5"
+    labels = qpcs.names("it")
+    scores = "\n".join(f"- {code} ({label}): 4/9" for code, label in labels.items())
     turn = _entry(database, ai, step, scores=scores)
-    assert scores in turn.full_message
+    # The official profile reaches each step scoped to its factor (qpcs.STEP_CODES).
+    assert f"- F1 ({labels['F1']}): 4/9" in turn.full_message
     assert STEP_TRANSITION_SIGNAL in turn.full_message
     assert (step.prompt or "").strip() not in turn.full_message
 
