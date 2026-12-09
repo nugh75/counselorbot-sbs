@@ -15,7 +15,7 @@ from fastapi import BackgroundTasks, HTTPException
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
-from . import administration_context, class_access, database, models, telegram_bot
+from . import administration_context, class_access, database, models, stage_layout, telegram_bot
 from .api_models import ChatRequest
 from .chat_logic import _ensure_questionnaire_guided_steps, strip_markdown
 from .control_markers import strip_control_markers
@@ -211,7 +211,16 @@ BOT_TEXTS = {
     "btn_new": {"it": "Nuova analisi", "en": "New analysis"},
     "btn_resume": {"it": "Riprendi", "en": "Resume"},
     "btn_next": {"it": "Prossimo passo", "en": "Next step"},
+    "btn_synthesis": {"it": "Sintesi", "en": "Summary"},
     "btn_end": {"it": "Concludi", "en": "Finish"},
+    "stage_pick": {
+        "it": "Scegli la prossima tappa tra quelle che mancano.",
+        "en": "Choose the next stage among the ones still open.",
+    },
+    "stage_invalid": {
+        "it": "Quella tappa non è disponibile adesso. Scegli tra quelle proposte.",
+        "en": "That stage is not available now. Choose among the suggested ones.",
+    },
     "btn_confirm": {"it": "Conferma", "en": "Confirm"},
     "btn_redo": {"it": "Correggi", "en": "Fix"},
     "btn_cancel": {"it": "Annulla", "en": "Cancel"},
@@ -659,11 +668,71 @@ async def _call_chat(db: Session, state: models.TelegramConversationState, *, me
     return strip_markdown(text)
 
 
-def _step_keyboard(language: str) -> list[list[dict]]:
-    return [[
-        {"text": _t("btn_next", language), "callback_data": "step:next"},
-        {"text": _t("btn_end", language), "callback_data": "step:end"},
-    ]]
+def _stage_choice_enabled(db: Session) -> bool:
+    """Interruttore del selettore delle tappe (F4/F7): spento = tastiera di oggi."""
+    row = db.query(models.Config).filter(models.Config.key == "stage_choice_ui").first()
+    if not row or row.value in (None, ""):
+        return False
+    return str(row.value).strip().lower() in {"true", "1", "on", "yes"}
+
+
+def _stage_options(db: Session, state: models.TelegramConversationState,
+                   *, include_closing: bool = False) -> dict | None:
+    """Tappe mancanti + sintesi per un percorso libero, o None per la tastiera di oggi.
+
+    Compare solo con l'interruttore acceso, un percorso a scelta (QSA/QSAr) e la
+    tappa corrente nel blocco libero (o nella chiusura, alla ripresa). Gli id
+    seguono `stage_layout`; i passi aggiunti a mano restano fuori.
+    """
+    if not _stage_choice_enabled(db) or not stage_layout.is_free_order(state.questionnaire_type):
+        return None
+    steps = {step.id: step for step in _steps(db, state.questionnaire_type)}
+    current = steps.get(state.step_id)
+    if current is None:
+        return None
+    kind = stage_layout.stage_kind(current)
+    if kind != "free" and not (include_closing and kind == "closing"):
+        return None
+    qtype = stage_layout._norm(state.questionnaire_type)
+    progress = stage_layout.stage_progress(db, state.session_id, qtype, state.username)
+    stages = [
+        (step_id, resolve_step_label(steps[step_id], state.language))
+        for step_id in progress.missing
+        if step_id in steps and step_id != state.step_id
+    ]
+    closing = stage_layout.CLOSING_ORDER.get(qtype, ())
+    synthesis = closing[0] if closing else None
+    if synthesis and (synthesis not in steps or (include_closing and kind == "closing")):
+        synthesis = None
+    if not stages and synthesis is None:
+        return None
+    return {"stages": stages, "synthesis": synthesis}
+
+
+def _step_keyboard(language: str,
+                   options: dict | None = None) -> list[list[dict]]:
+    """Tastiera in-step: Avanti/Concludi, oppure le tappe mancanti + sintesi (F7)."""
+    if options is None:
+        return [[
+            {"text": _t("btn_next", language), "callback_data": "step:next"},
+            {"text": _t("btn_end", language), "callback_data": "step:end"},
+        ]]
+    rows = [
+        [{"text": label, "callback_data": f"step:go:{step_id}"}]
+        for step_id, label in options["stages"]
+    ]
+    tail = [{"text": _t("btn_end", language), "callback_data": "step:end"}]
+    if options.get("synthesis"):
+        tail.insert(0, {"text": _t("btn_synthesis", language),
+                        "callback_data": f"step:go:{options['synthesis']}"})
+    rows.append(tail)
+    return rows
+
+
+def _keyboard_for(db: Session, state: models.TelegramConversationState,
+                  *, include_closing: bool = False) -> list[list[dict]]:
+    options = _stage_options(db, state, include_closing=include_closing)
+    return _step_keyboard(state.language, options)
 
 
 async def _send_answer(chat_id: int, text: str, language: str,
@@ -701,9 +770,9 @@ async def _run_step(db: Session, state: models.TelegramConversationState, step: 
     )
     db.commit()
     if text is None:
-        await telegram_bot.send_message(state.telegram_chat_id, _t("ai_error", state.language), keyboard=_step_keyboard(state.language))
+        await telegram_bot.send_message(state.telegram_chat_id, _t("ai_error", state.language), keyboard=_keyboard_for(db, state))
         return
-    await _send_answer(state.telegram_chat_id, text, state.language, _step_keyboard(state.language))
+    await _send_answer(state.telegram_chat_id, text, state.language, _keyboard_for(db, state))
 
 
 async def _start_flow(db: Session, state: models.TelegramConversationState) -> None:
@@ -753,6 +822,15 @@ async def _advance_step(db: Session, state: models.TelegramConversationState) ->
         return
 
     steps = _steps(db, state.questionnaire_type)
+    current = next((s for s in steps if s.id == state.step_id), None)
+    if current is not None and stage_layout.stage_kind(current) == "free":
+        options = _stage_options(db, state)
+        if options is not None:
+            await telegram_bot.send_message(
+                state.telegram_chat_id, _t("stage_pick", state.language),
+                keyboard=_step_keyboard(state.language, options),
+            )
+            return
     ids = [s.id for s in steps]
     try:
         index = ids.index(state.step_id)
@@ -762,6 +840,31 @@ async def _advance_step(db: Session, state: models.TelegramConversationState) ->
         await _run_step(db, state, steps[index + 1])
     else:
         await _finish_flow(db, state)
+
+
+async def _handle_stage_go(db: Session, state: models.TelegramConversationState,
+                           step_id: str) -> None:
+    """Callback `step:go:<id>` (F7): solo tappe libere e sintesi dello strumento.
+
+    Rifiuta id fuori dal blocco, di un altro strumento o con l'interruttore
+    spento; il flusso resta dov'e' e si ripropone la tastiera corrente.
+    """
+    if _stage_choice_enabled(db) and stage_layout.is_free_order(state.questionnaire_type):
+        qtype = stage_layout._norm(state.questionnaire_type)
+        allowed = set(stage_layout.FREE_ORDER.get(qtype, ()))
+        closing = stage_layout.CLOSING_ORDER.get(qtype, ())
+        if closing:
+            allowed.add(closing[0])
+        step = next((s for s in _steps(db, state.questionnaire_type) if s.id == step_id), None)
+        if step is not None and step_id in allowed:
+            if await _deny_tool(db, state, state.questionnaire_type):
+                return
+            await _run_step(db, state, step)
+            return
+    await telegram_bot.send_message(
+        state.telegram_chat_id, _t("stage_invalid", state.language),
+        keyboard=_keyboard_for(db, state, include_closing=True),
+    )
 
 
 async def _finish_flow(db: Session, state: models.TelegramConversationState) -> None:
@@ -949,9 +1052,9 @@ async def _handle_free_text(db: Session, state: models.TelegramConversationState
     )
     db.commit()
     if response is None:
-        await telegram_bot.send_message(state.telegram_chat_id, _t("ai_error", state.language), keyboard=_step_keyboard(state.language))
+        await telegram_bot.send_message(state.telegram_chat_id, _t("ai_error", state.language), keyboard=_keyboard_for(db, state))
         return
-    await _send_answer(state.telegram_chat_id, response, state.language, _step_keyboard(state.language))
+    await _send_answer(state.telegram_chat_id, response, state.language, _keyboard_for(db, state))
 
 
 async def _do_link(db: Session, sender: dict, chat_id: int, language: str,
@@ -1479,7 +1582,7 @@ async def _handle_callback(db: Session, callback: dict) -> None:
             steps = {s.id: s for s in _steps(db, state.questionnaire_type)}
             step = steps.get(state.step_id)
             label = resolve_step_label(step, language) if step else state.step_id
-            await telegram_bot.send_message(chat_id, _t("status", language, qtype=state.questionnaire_type, step=label), keyboard=_step_keyboard(language))
+            await telegram_bot.send_message(chat_id, _t("status", language, qtype=state.questionnaire_type, step=label), keyboard=_keyboard_for(db, state, include_closing=True))
         else:
             await telegram_bot.send_message(chat_id, _t("no_flow", language))
         return
@@ -1531,6 +1634,10 @@ async def _handle_callback(db: Session, callback: dict) -> None:
         _reset_state(state)
         db.commit()
         await telegram_bot.send_message(chat_id, _t("cancelled", language))
+        return
+
+    if data.startswith("step:go:") and state.state == "in_step":
+        await _handle_stage_go(db, state, data.split(":", 2)[2])
         return
 
     if data == "step:next" and state.state == "in_step":
