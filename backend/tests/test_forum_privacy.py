@@ -82,6 +82,9 @@ def test_forum_import_graph_has_no_ai_rag_context_or_export_path():
         "backend.group_visibility",
         "backend.class_tools",
         "backend.class_access",
+        # Tutor read-only shares: the request method lives in a contextvar.
+        # Pure stdlib, no provider, network, RAG or export dependency.
+        "backend.request_context",
         # P11: models.py imports the encrypted column types. Local AES-GCM and key handling only:
         # no provider, network, RAG or export dependency.
         "backend.privacy.encrypted_types",
