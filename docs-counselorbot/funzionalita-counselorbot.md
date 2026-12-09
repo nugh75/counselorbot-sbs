@@ -367,6 +367,15 @@ rifiutati. Con l’interruttore spento (default) l’interfaccia, il bot e i per
 restano quelli di oggi; Savickas, Evento, Futuro, Obiettivo e gli altri percorsi
 lineari non cambiano.
 
+Con la chiave `stage_choice` accesa (config `experimental_directives`, spenta per
+default) cambia anche ciò che il counselor sa del percorso: in una tappa libera
+riceve un blocco `[STAGES]` con le tappe coperte e quelle ancora aperte (per nome,
+nella lingua della risposta, senza id) e la sintesi che viene dopo, al posto di
+«Next guided step». Quando la tappa ha dato abbastanza, restituisce ciò che è
+emerso, ricorda che lo studente sceglie tra le tappe rimaste senza anticiparne i
+punteggi e segnala la fine con `AVANZA_STEP`; non propone né apre lui una tappa.
+Nelle tappe fisse e nei percorsi lineari il contesto resta identico.
+
 **Interessi RIASEC (O*NET Interest Profiler Short Form).** Lo strumento
 `RIASEC` usa la Short Form da 60 item dell’O*NET Interest Profiler (10 per area
 Realistico, Investigativo, Artistico, Sociale, Imprenditoriale, Convenzionale),
