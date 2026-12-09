@@ -1,6 +1,29 @@
 {
- "generated": "2026-12-09T05:02",
+ "generated": "2026-12-09T05:08",
  "chats": [
+  {
+   "cartella": "gemma4_12b-off-x-v3",
+   "giro": "v3",
+   "variante": "gemma4_12b · senza ragionamento · prova «v3»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3",
+   "file": "savickas-local-confuso.json",
+   "strumento": "SAVICKAS",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "invertiti_bassi",
+   "turni_bot": 5,
+   "assoluto": 85.5,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 10.1,
+   "ttft_mediana": 10.02,
+   "finito": "2026-12-09T05:06:25+01:00"
+  },
   {
    "cartella": "gemma4_e4b-off-x-v3",
    "giro": "v3",
