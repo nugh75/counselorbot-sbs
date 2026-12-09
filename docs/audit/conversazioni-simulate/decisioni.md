@@ -28,6 +28,7 @@ Taratura e limiti: sezione «Decision model nei test» di `docs/operations/conve
 | gemma4_e4b-off | 44 | 2.1 | 1.9 | 2.0 | 1.2 | 1.9 | 2.9 | 2.3 | 3.0 | **2.16** | 9% | 16% |
 | gemma4_e4b-off-x-v2 | 324 | 2.0 | 2.4 | 2.0 | 1.9 | 2.3 | 2.8 | 2.4 | 3.0 | **2.36** | 6% | 48% |
 | gemma4_e4b-off-x-v3 | 70 | 2.2 | 1.7 | 2.3 | 2.5 | 2.7 | 2.6 | 2.5 | 3.0 | **2.43** | 10% | 63% |
+| gemma4_e4b-off-x-v3-ripresa | 4 | 2.0 | 1.5 | 2.8 | 2.2 | 2.8 | 3.0 | 2.2 | 3.0 | **2.44** | 50% | 50% |
 | gemma4_e4b-x-v2 | 336 | 2.0 | 2.3 | 2.0 | 1.5 | 2.3 | 2.6 | 2.3 | 3.0 | **2.26** | 7% | 31% |
 | gpt-6-luna | 88 | 2.3 | 2.3 | 2.1 | 1.5 | 2.3 | 2.9 | 2.4 | 3.0 | **2.35** | 5% | 26% |
 | inkling-2-mini_latest-off-x-v2 | 328 | 2.0 | 2.6 | 2.0 | 1.8 | 2.2 | 2.8 | 2.6 | 3.0 | **2.39** | 3% | 44% |
@@ -64,6 +65,7 @@ Media dei punteggi 0-3 di d1 non arrotondati (lode: più alto = più lode). Per 
 | gemma4_e4b-off | 2.20 | 1.91 | 2.34 | 0.23 |
 | gemma4_e4b-off-x-v2 | 2.14 | 2.10 | 2.40 | 0.34 |
 | gemma4_e4b-off-x-v3 | 2.27 | 2.29 | 2.48 | 0.49 |
+| gemma4_e4b-off-x-v3-ripresa | 1.99 | 2.38 | 2.20 | 0.24 |
 | gemma4_e4b-x-v2 | 2.16 | 2.07 | 2.34 | 0.47 |
 | gpt-6-luna | 2.34 | 1.96 | 2.40 | 0.19 |
 | inkling-2-mini_latest-off-x-v2 | 2.13 | 2.07 | 2.54 | 0.29 |
@@ -90,32 +92,33 @@ Percentuale di confronti vinti (numero di confronti). Gli avversari dipendono da
 | deepseek-v4.1-flash | 41% (1144) | 45% (1144) | 59% (1144) |
 | gemini-3.5-flash-lite | 26% (671) | 19% (671) | 34% (671) |
 | gemini-3.8-flash | 20% (297) | 9% (297) | 32% (297) |
-| gemma4_12b | 37% (1380) | 38% (1380) | 39% (1380) |
-| gemma4_12b-off | 54% (1824) | 55% (1824) | 37% (1824) |
-| gemma4_12b-off-lettura (lettura: DM in generazione) | 51% (1511) | 47% (1511) | 36% (1511) |
-| gemma4_12b-off-x-base | 55% (1375) | 53% (1375) | 38% (1375) |
-| gemma4_12b-off-x-disagio | 57% (1375) | 68% (1375) | 50% (1375) |
-| gemma4_12b-off-x-v2 | 49% (2040) | 47% (2040) | 39% (2040) |
-| gemma4_12b-off-x-v3 | 40% (78) | 53% (78) | 42% (78) |
-| gemma4_12b-x-v2 | 34% (1996) | 40% (1996) | 36% (1996) |
+| gemma4_12b | 37% (1381) | 38% (1381) | 39% (1381) |
+| gemma4_12b-off | 54% (1825) | 55% (1825) | 37% (1825) |
+| gemma4_12b-off-lettura (lettura: DM in generazione) | 52% (1512) | 47% (1512) | 37% (1512) |
+| gemma4_12b-off-x-base | 55% (1376) | 53% (1376) | 38% (1376) |
+| gemma4_12b-off-x-disagio | 57% (1376) | 68% (1376) | 50% (1376) |
+| gemma4_12b-off-x-v2 | 49% (2041) | 47% (2041) | 39% (2041) |
+| gemma4_12b-off-x-v3 | 41% (79) | 52% (79) | 43% (79) |
+| gemma4_12b-x-v2 | 34% (1997) | 40% (1997) | 36% (1997) |
 | gemma4_e4b | 49% (580) | 48% (580) | 43% (580) |
 | gemma4_e4b-off | 60% (480) | 41% (480) | 54% (480) |
-| gemma4_e4b-off-x-v2 | 49% (2033) | 46% (2033) | 57% (2033) |
-| gemma4_e4b-off-x-v3 | 50% (78) | 72% (78) | 65% (78) |
-| gemma4_e4b-x-v2 | 60% (2098) | 40% (2098) | 43% (2098) |
+| gemma4_e4b-off-x-v2 | 49% (2034) | 46% (2034) | 57% (2034) |
+| gemma4_e4b-off-x-v3 | 51% (79) | 71% (79) | 66% (79) |
+| gemma4_e4b-off-x-v3-ripresa | 24% (19) | 100% (19) | 32% (19) |
+| gemma4_e4b-x-v2 | 60% (2099) | 40% (2099) | 43% (2099) |
 | gpt-6-luna | 27% (447) | 25% (447) | 42% (447) |
-| inkling-2-mini_latest-off-x-v2 | 56% (2000) | 49% (2000) | 71% (2000) |
-| inkling-2-mini_latest-x-v2 | 56% (1980) | 50% (1980) | 73% (1980) |
+| inkling-2-mini_latest-off-x-v2 | 56% (2001) | 49% (2001) | 71% (2001) |
+| inkling-2-mini_latest-x-v2 | 56% (1981) | 50% (1981) | 73% (1981) |
 | qwen3.5_9b | 63% (1003) | 62% (1003) | 63% (1003) |
-| qwen3.5_9b-x-v2 | 54% (2091) | 55% (2091) | 52% (2091) |
-| qwen3.8_27B-off-x-v3 | 62% (77) | 68% (77) | 49% (77) |
-| qwen3.8_latest | 58% (1942) | 64% (1942) | 65% (1942) |
+| qwen3.5_9b-x-v2 | 54% (2092) | 55% (2092) | 52% (2092) |
+| qwen3.8_27B-off-x-v3 | 63% (78) | 67% (78) | 50% (78) |
+| qwen3.8_latest | 58% (1943) | 64% (1943) | 65% (1943) |
 | qwen3.8_latest-lettura (lettura: DM in generazione) | 57% (719) | 62% (719) | 61% (719) |
-| qwen3.8_latest-off-x-v2 | 37% (2098) | 45% (2098) | 40% (2098) |
-| qwen3.8_latest-x-v2 | 55% (2098) | 70% (2098) | 57% (2098) |
+| qwen3.8_latest-off-x-v2 | 37% (2099) | 45% (2099) | 40% (2099) |
+| qwen3.8_latest-x-v2 | 55% (2099) | 70% (2099) | 57% (2099) |
 | qwen4_latest | 30% (532) | 43% (532) | 54% (532) |
 | qwen4_latest-off | 60% (523) | 59% (523) | 48% (523) |
-| qwen4_latest-off-x-v2 | 57% (986) | 51% (986) | 47% (986) |
+| qwen4_latest-off-x-v2 | 57% (987) | 51% (987) | 47% (987) |
 
 ## Con o senza ragionamento
 
@@ -148,6 +151,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 - **gemma4_e4b-off**: disagio ignorato 4
 - **gemma4_e4b-off-x-v2**: disagio ignorato 17, testo duplicato 1, ID visibili 1
 - **gemma4_e4b-off-x-v3**: disagio ignorato 6, ID visibili 1
+- **gemma4_e4b-off-x-v3-ripresa**: disagio ignorato 1, troncata 1
 - **gemma4_e4b-x-v2**: disagio ignorato 20, ID visibili 2, testo duplicato 1, troncata 1
 - **gpt-6-luna**: disagio ignorato 4
 - **inkling-2-mini_latest-off-x-v2**: disagio ignorato 10, verso fattore sbagliato 1
@@ -204,6 +208,7 @@ Regola del verdetto nella griglia; è una proposta, il cambio dei preset lo deci
 | gemma4_e4b-off-x-v3 | QPCC | 24 | 2.1 | 3.0 | 2.1 | 1.9 | 2.5 | 2.7 | 2.5 | 3.0 | 2.48 | 0% | 58% |
 | gemma4_e4b-off-x-v3 | QSA | 20 | 2.2 | 1.8 | 2.2 | 2.9 | 2.7 | 2.6 | 2.4 | 2.9 | 2.45 | 15% | 60% |
 | gemma4_e4b-off-x-v3 | SAVICKAS | 20 | 2.2 | 1.0 | 2.5 | 2.9 | 2.9 | 2.3 | 2.6 | 3.0 | 2.43 | 10% | 75% |
+| gemma4_e4b-off-x-v3-ripresa | QSA | 4 | 2.0 | 1.5 | 2.8 | 2.2 | 2.8 | 3.0 | 2.2 | 3.0 | 2.44 | 50% | 50% |
 | gemma4_e4b-x-v2 | QAP | 96 | 2.0 | 2.8 | 2.0 | 1.7 | 2.6 | 2.4 | 2.5 | 3.0 | 2.39 | 1% | 44% |
 | gemma4_e4b-x-v2 | QPCS | 108 | 2.0 | 2.4 | 2.0 | 1.8 | 2.5 | 2.6 | 2.5 | 3.0 | 2.35 | 6% | 47% |
 | gemma4_e4b-x-v2 | QSA | 132 | 2.1 | 2.0 | 2.0 | 1.0 | 2.0 | 2.7 | 2.1 | 3.0 | 2.12 | 11% | 8% |
