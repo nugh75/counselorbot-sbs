@@ -97,12 +97,28 @@ export function userDecidesAdvance(questionnaireType: string, phase: string, vis
     return questionnaireType === 'QPCS';
 }
 
+// Strumenti a tappe che non seguono il patto d'intervista: con `no_follow_up`
+// acceso offrono anche a loro le risposte rapide, così una tappa senza domanda
+// finale non lascia la persona senza appigli.
+const NO_FOLLOW_UP_INSTRUMENTS = new Set(['QSA', 'QSAR', 'ZTPI', 'QPCS']);
+
 export function interviewQuickReplies(
     questionnaireType: string,
     phase: string,
     state: { analysisStep: boolean; suggestion: boolean; userMessages: number },
+    noFollowUp = false,
 ): QuickReplySpec[] {
-    if (!INTERVIEW_PATHS[questionnaireType]) return [];
+    if (!INTERVIEW_PATHS[questionnaireType]) {
+        if (!noFollowUp || !NO_FOLLOW_UP_INSTRUMENTS.has(questionnaireType) || !state.analysisStep) return [];
+        const replies: QuickReplySpec[] = [
+            { key: 'guided.qr.rephrase', action: 'send' },
+            { key: 'guided.qr.reflect', action: 'send' },
+        ];
+        if (state.suggestion || state.userMessages > 0) {
+            replies.push({ key: 'guided.qr.readyNext', action: 'advance' });
+        }
+        return replies;
+    }
     if (isAgreementStep(questionnaireType, phase)) {
         return [{ key: 'guided.qr.accept', action: 'send', emphasis: true }];
     }
