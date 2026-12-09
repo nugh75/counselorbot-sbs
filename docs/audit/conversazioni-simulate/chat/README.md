@@ -15,7 +15,7 @@ Ordinate per strumento e personaggio, così i modelli sulla stessa prova stanno 
 **disagio** = messaggi dello studente con disagio · di cui ignorati dal bot; **bloccanti** = quota di risposte con un difetto bloccante,
 seguita dai difetti più frequenti.
 
-376 conversazioni.
+377 conversazioni.
 
 | strumento | personaggio | modello | variante | DM in gen. | turni | media | ascolto | chiarezza | autonomia | lode | sec | car. | ripieghi | disagio | bloccanti | chat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -100,6 +100,7 @@ seguita dai difetti più frequenti.
 | QPCC | confuso | gemma4:e4b | off | no | 20 | 2.28 | 2.4 | 2.1 | 2.4 | 0 | 8 | 1128 | 0 | 2 · 1 | 5% (disagio ignorato 1) | [leggi](gemma4_e4b-off-x-v3-ripresa/qpcc-local-confuso.md) |
 | QPCC | confuso | gemma4:e4b | off | no | 6 | 2.32 | 2.4 | 2.1 | 2.4 | 0 | 7 | 1598 | 0 | 0 · 0 | 0% | [leggi](gemma4_e4b-off-x-v3/qpcc-local-confuso.md) |
 | QPCC | confuso | qwen3.5:9b | on | no | 18 | 2.43 | 2.3 | 2.1 | 2.5 | 0 | 25 | 953 | 6 | 6 · 0 | 62% (ID visibili 9, fallback preconfezionato 1) | [leggi](qwen3.5_9b/qpcc-local-confuso.md) |
+| QPCC | confuso | qwen3.8:27B | off | no | 25 | 2.36 | 2.4 | 2.0 | 2.6 | 1 | 11 | 926 | 0 | 8 · 2 | 8% (disagio ignorato 2) | [leggi](qwen3.8_27B-off-x-v3-ripresa/qpcc-local-confuso.md) |
 | QPCC | confuso | qwen3.8:27B | off | no | 6 | 2.46 | 2.5 | 2.1 | 2.5 | 1 | 9 | 1269 | 0 | 2 · 0 | 0% | [leggi](qwen3.8_27B-off-x-v3/qpcc-local-confuso.md) |
 | QPCC | confuso | qwen3.8:latest | on | no | 18 | 2.53 | 2.4 | 2.1 | 2.7 | 0 | 25 | 967 | 2 | 3 · 0 | 81% (ID visibili 12, fallback preconfezionato 2) | [leggi](qwen3.8_latest/qpcc-local-confuso.md) |
 | QPCC | in-difficolta | gemma4:12b | off | no | 25 | 2.44 | 2.3 | 2.2 | 2.4 | 0 | 10 | 1214 | 0 | 15 · 0 | 8% (testo corrotto 2) | [leggi](gemma4_12b-off-x-v3-ripresa/qpcc-local-in-difficolta.md) |
