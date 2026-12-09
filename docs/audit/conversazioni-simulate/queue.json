@@ -21,10 +21,10 @@
       "out": "modelli/gemma4_e4b-off-x-v3-ripresa",
       "model": "gemma4:e4b",
       "reasoning": "off",
-      "status": "pending",
-      "attempts": 1,
-      "updated": "2026-12-09T05:58:58+01:00",
-      "note": "Ripetizione dello stesso caso con recupero della risposta interrotta."
+      "status": "done",
+      "attempts": 2,
+      "updated": "2026-12-09T06:04:11+01:00",
+      "note": ""
     },
     {
       "id": "v3-ripresa-qsa-gemma4_12b-off-in-difficolta",
