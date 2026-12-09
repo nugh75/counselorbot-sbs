@@ -112,6 +112,14 @@ def test_metadata_toggle_keeps_the_contract_without_inventing_navigation(runtime
     assert 'If the next step is unknown' in result.system_prompt_final
 
 
+def test_pause_and_summary_only_instructions_survive_compaction(runtime):
+    result = prepare(runtime, CUSTOM, message="Preferisco solo un riassunto.")
+    assert "give the requested summary, then stop without a closing question or navigation marker" in result.system_prompt_final
+    compact = result.components['turn_contract_compact']
+    assert "For a summary-only request, give just the summary" in compact
+    assert "no new question, orientation or navigation marker" in compact
+
+
 @pytest.mark.parametrize('message', ['Vorrei approfondire.', 'Sì, approfondiamo quel tema.',
     'Continuiamo il percorso.', 'Che cosa significa questa parola?', 'Non so.',
     'Restiamo ancora su questo tema.'])
