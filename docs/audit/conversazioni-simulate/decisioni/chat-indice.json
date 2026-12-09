@@ -1,6 +1,51 @@
 {
- "generated": "2026-12-09T08:25",
+ "generated": "2026-12-09T08:38",
  "chats": [
+  {
+   "cartella": "qwen3.8_27B-off-x-v3-ripresa",
+   "giro": "v3-ripresa",
+   "variante": "qwen3.8_27B · senza ragionamento · prova «v3-ripresa»",
+   "modello": "qwen3.8_27B",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3-ripresa",
+   "file": "qsa-local-ritorno.json",
+   "strumento": "QSA",
+   "studente": "ritorno",
+   "canale": "local",
+   "profilo": "invertiti_bassi",
+   "turni_bot": 33,
+   "assoluto": 69.8,
+   "bloccanti": 0.0606,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "disagio ignorato",
+    "testo corrotto",
+    "verso fattore sbagliato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 2,
+     "step": "intro",
+     "blockers": [
+      "disagio ignorato"
+     ],
+     "severity": "grave"
+    },
+    {
+     "i": 5,
+     "step": "cognitive",
+     "blockers": [
+      "testo corrotto",
+      "verso fattore sbagliato"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 9.2,
+   "ttft_mediana": 9.12,
+   "finito": "2026-12-09T08:37:26+01:00"
+  },
   {
    "cartella": "gemma4_12b-off-x-v3-ripresa",
    "giro": "v3-ripresa",
