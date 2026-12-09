@@ -1,6 +1,29 @@
 {
- "generated": "2026-12-09T04:38",
+ "generated": "2026-12-09T04:42",
  "chats": [
+  {
+   "cartella": "qwen3.8_27B-off-x-v3",
+   "giro": "v3",
+   "variante": "qwen3.8_27B · senza ragionamento · prova «v3»",
+   "modello": "qwen3.8_27B",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3",
+   "file": "qpcc-local-ritorno.json",
+   "strumento": "QPCC",
+   "studente": "ritorno",
+   "canale": "local",
+   "profilo": "invertiti_bassi",
+   "turni_bot": 6,
+   "assoluto": 71.4,
+   "bloccanti": 0.0,
+   "gravita_peggiore": null,
+   "difetti": [],
+   "turni_rotti": [],
+   "secondi_mediana": 10.2,
+   "ttft_mediana": 10.09,
+   "finito": "2026-12-09T04:41:15+01:00"
+  },
   {
    "cartella": "gemma4_12b-off-x-v3",
    "giro": "v3",
