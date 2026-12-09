@@ -542,6 +542,9 @@ async def get_guided_ui_texts(questionnaire_type: str = "QSA", lang: str = "it",
         str(cfg_get("stage_choice_ui", "false") or "").strip().lower()
         in {"true", "1", "on", "yes"}
     )
+    # F2 (#1160): la stessa chiave sperimentale arriva al client, che accende le
+    # risposte rapide delle tappe senza domanda finale. Spenta = nessun cambio.
+    result["no_follow_up"] = experimental_directives.is_enabled(ai_service.config, "no_follow_up")
 
     return result
 

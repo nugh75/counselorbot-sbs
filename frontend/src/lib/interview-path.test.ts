@@ -115,6 +115,22 @@ test('no quick replies outside a step or outside the family', () => {
     assert.deepEqual(interviewQuickReplies('QSA', 'cognitive', idle), []);
 });
 
+test('with no_follow_up the stage tools also offer quick replies, and only when switched on', () => {
+    for (const instrument of ['QSA', 'QSAR', 'ZTPI', 'QPCS']) {
+        assert.deepEqual(interviewQuickReplies(instrument, 'cognitive', idle), [], instrument);
+        assert.deepEqual(interviewQuickReplies(instrument, 'cognitive', idle, true), [
+            { key: 'guided.qr.rephrase', action: 'send' },
+            { key: 'guided.qr.reflect', action: 'send' },
+        ], instrument);
+        assert.deepEqual(interviewQuickReplies(instrument, 'cognitive', { ...idle, userMessages: 1 }, true).at(-1), {
+            key: 'guided.qr.readyNext', action: 'advance',
+        }, instrument);
+    }
+    // Fuori dai quattro strumenti e senza un passo di analisi non cambia nulla.
+    assert.deepEqual(interviewQuickReplies('EVENTO', 'evstudio-criticita', idle, true), []);
+    assert.deepEqual(interviewQuickReplies('QSA', 'conclusion', { ...idle, analysisStep: false }, true), []);
+});
+
 const buttons = (type: string, phase: string, stepMode: string | undefined, over = {}) =>
     advanceButtons(type, phase, stepMode, { conclusion: false, suggestion: false, userMessages: 0, ...over });
 

@@ -554,7 +554,8 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
         guided=not free_chat,
     )
     # Istruzioni di prova accese una per una (experimental_directives.py): vuoto = nessun effetto.
-    system_prompt = transform(experimental_directives.apply, system_prompt, experimental_directives.enabled(configs))
+    directive_keys = experimental_directives.enabled(configs)
+    system_prompt = transform(experimental_directives.apply, system_prompt, directive_keys)
     descriptive = is_description_phase(
         questionnaire_type, description_phase, description_mode if active_exploration else (step.system_prompt_mode if step else None),
     )
@@ -748,6 +749,8 @@ def prepare_chat_turn(db, ai_service, request, session_id, identity, *,
         step_kind=contract_step_kind(
             request.phase, step.system_prompt_mode if step else step_mode,
             intro=bool(request.phase in WELCOME_PHASE_IDS or (step and _is_intro_step_mode(step.system_prompt_mode)))),
+        no_follow_up=("no_follow_up" in directive_keys),
+        step_entry=is_step_entry,
     )
     contract = free_chat_contract(configs, request.language or "it") if free_chat else turn_contract(**contract_args)
     if not free_chat:
