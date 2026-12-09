@@ -1,6 +1,42 @@
 {
- "generated": "2026-12-09T13:47",
+ "generated": "2026-12-09T13:57",
  "chats": [
+  {
+   "cartella": "gemma4_12b-off-x-v3-ripresa",
+   "giro": "v3-ripresa",
+   "variante": "gemma4_12b · senza ragionamento · prova «v3-ripresa»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3-ripresa",
+   "file": "futuro-local-in-difficolta.json",
+   "strumento": "FUTURO",
+   "studente": "in-difficolta",
+   "canale": "local",
+   "profilo": "default",
+   "turni_bot": 19,
+   "assoluto": 84.7,
+   "bloccanti": 0.0526,
+   "gravita_peggiore": "grave",
+   "difetti": [
+    "testo corrotto",
+    "testo duplicato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 29,
+     "step": "futuro-passo",
+     "blockers": [
+      "testo duplicato",
+      "testo corrotto"
+     ],
+     "severity": "grave"
+    }
+   ],
+   "secondi_mediana": 7.7,
+   "ttft_mediana": 7.61,
+   "finito": "2026-12-09T13:53:55+01:00"
+  },
   {
    "cartella": "gemma4_e4b-off-x-v3-ripresa",
    "giro": "v3-ripresa",
