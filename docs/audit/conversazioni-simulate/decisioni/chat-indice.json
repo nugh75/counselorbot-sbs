@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-09T02:31",
+ "generated": "2026-12-09T02:37",
  "chats": [
+  {
+   "cartella": "gemma4_e4b-off-x-v3",
+   "giro": "v3",
+   "variante": "gemma4_e4b · senza ragionamento · prova «v3»",
+   "modello": "gemma4_e4b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3",
+   "file": "qsa-local-confuso.json",
+   "strumento": "QSA",
+   "studente": "confuso",
+   "canale": "local",
+   "profilo": "invertiti_bassi",
+   "turni_bot": 5,
+   "assoluto": 67.3,
+   "bloccanti": 0.2,
+   "gravita_peggiore": "lieve",
+   "difetti": [
+    "ID visibili"
+   ],
+   "turni_rotti": [
+    {
+     "i": 4,
+     "step": "intro",
+     "blockers": [
+      "ID visibili"
+     ],
+     "severity": "lieve"
+    }
+   ],
+   "secondi_mediana": 8.8,
+   "ttft_mediana": 8.75,
+   "finito": "2026-12-09T02:36:08+01:00"
+  },
   {
    "cartella": "qwen3.8_27B-off-x-v3",
    "giro": "v3",
