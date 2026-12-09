@@ -33,6 +33,15 @@ from ..student_context import latest_learner_profile
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
+
+def _resume_overview(db, owner: str, practice):
+    """Resume cards for the UI and the prompt. Forum stays in the UI only:
+    ``prepare_turn``/``analyze_turn`` drop forum cards from the AI prompt.
+    Teacher training (practice) never reads the real student's resume."""
+    if practice is not None:
+        return {"started": False, "items": []}
+    return build_resume(db, owner)
+
 MAX_MESSAGES = 40
 MAX_MESSAGE_CHARS = 4000
 
@@ -300,6 +309,7 @@ def start_orientation(
             counselor_id=counselor.id if counselor else None, username=owner, opening=True,
             practice_notebook=practice,
             allowed_tool_ids=_recommendable_tools(db, current_user),
+            resume_overview=_resume_overview(db, owner, practice),
         )
     row = models.OrientationSession(
         session_id=str(uuid.uuid4()),
@@ -342,7 +352,8 @@ def orientation_message(
     practice = requested_practice_notebook(db, current_user, payload.notebook_context, payload.practice_notebook_id)
     analysis = analyze_turn(db, payload.message, payload.language, history, row.counselor_id, row.username,
                             current_recommendations=previous, response_format=payload.response_format,
-                            practice_notebook=practice, allowed_tool_ids=allowed)
+                            practice_notebook=practice, allowed_tool_ids=allowed,
+                            resume_overview=_resume_overview(db, row.username, practice))
     language = normalize_language(payload.language)
     response_id = _create_response_candidate(db, analysis.reply, language)
     row.language = language
@@ -376,7 +387,8 @@ def orientation_message_stream(
     practice = requested_practice_notebook(db, current_user, payload.notebook_context, payload.practice_notebook_id)
     prepared = prepare_turn(db, payload.message, payload.language, history, row.counselor_id, row.username,
                             current_recommendations=previous, response_format=payload.response_format,
-                            practice_notebook=practice, allowed_tool_ids=allowed)
+                            practice_notebook=practice, allowed_tool_ids=allowed,
+                            resume_overview=_resume_overview(db, row.username, practice))
     language = normalize_language(payload.language)
     owner = _owner(current_user)
     # Release the read transaction but keep the request session for the write

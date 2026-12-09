@@ -28,7 +28,6 @@ from .practice_notebooks import (
 from .prompt_config import DEFAULT_COUNSELORBOT_CHAT_CONTEXT
 from .prompt_contract import persona_context
 from .prompt_variants import level_envelopes
-from .resume import build_resume
 from .questionnaire_sources import (
     STRATEGIC_COMPETENCES_CODE,
     STRATEGIC_COMPETENCES_PASSWORD,
@@ -896,7 +895,12 @@ def _tool_briefs(db: Session, message: str, history: list[dict[str, str]] | None
 
 
 def _resume_prompt(items: list[dict]) -> str:
-    """Compact, code-computed cards the model may talk about but never change."""
+    """Compact, code-computed cards the model may talk about but never change.
+
+    Forum entries stay in the forum UI (resume cards) and are dropped here: forum
+    titles, posts and reads must never reach the AI prompt. See decision C in
+    docs/handoff/fix-ci-baseline-tests.md."""
+    items = [item for item in items if item.get("kind") != "forum"]
     if not items:
         return ""
     lines = []
@@ -925,19 +929,26 @@ def prepare_turn(
     response_format: str = "standard",
     practice_notebook: models.TeacherPracticeNotebook | None = None,
     allowed_tool_ids: Collection[str] = TOOL_IDS,
+    resume_overview: dict | None = None,
 ) -> PreparedOrientationTurn:
     """Build the closed-catalog prompt before the provider call.
 
     `practice_notebook` (gia' verificato dal chiamante: docente proprietario)
     sostituisce tutto cio' che la Bussola sa del docente con lo studente
-    simulato, preceduto dal blocco [SIMULATION]."""
+    simulato, preceduto dal blocco [SIMULATION].
+    `resume_overview` e' calcolato dal chiamante (route): cosi' questo modulo,
+    che costruisce il prompt IA, non importa `resume` ne' il lettore dei metadati
+    del forum. Le schede forum restano nell'interfaccia e vengono scartate da
+    `_resume_prompt`."""
     lang = normalize_language(language)
     language_name = LANGUAGE_NAMES[lang]
     # Teacher training reads only the simulated student, never the teacher's own
     # personal data or resume cards.
-    overview = {"started": False, "items": []}
-    if db is not None and username and practice_notebook is None:
-        overview = build_resume(db, username)
+    overview = (
+        resume_overview
+        if resume_overview is not None and practice_notebook is None
+        else {"started": False, "items": []}
+    )
     tool_name = "Pick up the thread" if overview["started"] else "First steps"
     fallback = _fallback_without_repetition(fallback_analysis(message, lang, allowed_tool_ids), history, lang)
     if opening:
@@ -1112,11 +1123,13 @@ def analyze_turn(
     response_format: str = "standard",
     practice_notebook: models.TeacherPracticeNotebook | None = None,
     allowed_tool_ids: Collection[str] = TOOL_IDS,
+    resume_overview: dict | None = None,
 ) -> OrientationAnalysis:
-    """Interpreta un turno; il catalogo chiuso resta l'autorità finale."""
+    """Interpreta un turno; il catalogo chiuso resta l'autorita' finale."""
     prepared = prepare_turn(
         db, message, language, history, counselor_id, username,
         current_recommendations, opening, response_format, practice_notebook, allowed_tool_ids,
+        resume_overview,
     )
     try:
         raw = prepared.service.get_response(

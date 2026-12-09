@@ -7286,10 +7286,11 @@ def test_idea_never_carries_a_scores_line_into_the_prompt():
 def test_idea_step_directive_reaches_the_turn_that_carries_its_label():
     """Chi clicca uno step mentre la domanda precedente e' ancora aperta.
 
-    La direttiva di fase finirebbe solo nel system e Idea non ha punteggi:
-    il turno utente resterebbe vuoto e il modello continuerebbe a discutere
-    la domanda dello step precedente mentre il turno porta gia' l'etichetta
-    del nuovo (sessione 98844d6c, turni 11 e 12).
+    Dopo il refactor del segnale di transizione (#60) la direttiva dello step
+    sta una sola volta nel system prompt; il turno utente porta il segnale
+    [STEP TRANSITION], cosi' il modello non continua la domanda dello step
+    precedente (sessione 98844d6c, turni 11 e 12). Coperto in dettaglio da
+    backend/tests/test_step_transition_60.py.
     """
     _ensure_guided_steps("IDEA")
     session_id = "idea-step-switch"
@@ -7314,7 +7315,8 @@ def test_idea_step_directive_reaches_the_turn_that_carries_its_label():
         })
         assert r.status_code == 200, r.text
         envelope = _latest_log_details(session_id).get("envelope")
-        assert directive in envelope["full_message"]
+        assert directive in envelope["system_prompt_final"]
+        assert "[STEP TRANSITION]" in envelope["full_message"]
     finally:
         main.app.dependency_overrides.pop(auth.get_identity_view_as, None)
         session_memory.clear(session_id)
