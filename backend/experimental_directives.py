@@ -27,9 +27,9 @@ DIRECTIVES: dict[str, str] = {
 }
 
 # Chiavi che accendono solo codice (nessun testo nel prompt): vuote = nessun effetto.
-# `hold_no_question` è la pausa di F3; `no_follow_up` una domanda sola per tappa di F2,
-# letta dal contratto del turno (`prompt_contract.turn_contract`).
-SWITCHES: tuple[str, ...] = ("hold_no_question", "no_follow_up")
+# `hold_no_question` è la pausa di F3; `no_follow_up` una domanda sola per tappa di
+# F2, letta da `prompt_contract.turn_contract`; `stage_choice` il blocco `[STAGES]` di F5.
+SWITCHES: tuple[str, ...] = ("hold_no_question", "no_follow_up", "stage_choice")
 
 
 def enabled(configs: dict | None) -> list[str]:

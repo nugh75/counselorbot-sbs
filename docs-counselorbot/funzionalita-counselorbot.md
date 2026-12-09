@@ -359,9 +359,22 @@ elencandole. Il pannello «Percorso» separa apertura, blocco libero («Scegli t
 l’ordine») e chiusura («Alla fine»), con spunte coerenti dopo una ricarica o la
 ripresa della stessa sessione (`GET /guided/progress`, solo per il proprietario).
 L’elenco delle tappe libere vive nel codice (`backend/stage_layout.py`): un passo
-aggiunto a mano dall’admin resta fisso. Con l’interruttore spento (default)
-l’interfaccia e i percorsi restano quelli di oggi; Savickas, Evento, Futuro,
-Obiettivo e gli altri percorsi lineari non cambiano.
+aggiunto a mano dall’admin resta fisso. Con l’interruttore acceso anche il bot
+Telegram, dopo una tappa libera, sostituisce «Prossimo passo» con un pulsante per
+ogni tappa mancante più «Sintesi» e «Concludi»; la ripresa ripropone le tappe
+mancanti e i callback con un id estraneo al blocco o allo strumento sono
+rifiutati. Con l’interruttore spento (default) l’interfaccia, il bot e i percorsi
+restano quelli di oggi; Savickas, Evento, Futuro, Obiettivo e gli altri percorsi
+lineari non cambiano.
+
+Con la chiave `stage_choice` accesa (config `experimental_directives`, spenta per
+default) cambia anche ciò che il counselor sa del percorso: in una tappa libera
+riceve un blocco `[STAGES]` con le tappe coperte e quelle ancora aperte (per nome,
+nella lingua della risposta, senza id) e la sintesi che viene dopo, al posto di
+«Next guided step». Quando la tappa ha dato abbastanza, restituisce ciò che è
+emerso, ricorda che lo studente sceglie tra le tappe rimaste senza anticiparne i
+punteggi e segnala la fine con `AVANZA_STEP`; non propone né apre lui una tappa.
+Nelle tappe fisse e nei percorsi lineari il contesto resta identico.
 
 **Interessi RIASEC (O*NET Interest Profiler Short Form).** Lo strumento
 `RIASEC` usa la Short Form da 60 item dell’O*NET Interest Profiler (10 per area

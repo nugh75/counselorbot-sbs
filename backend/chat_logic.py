@@ -13,7 +13,7 @@ from typing import List, Optional
 from fastapi import HTTPException
 from sqlalchemy import func
 
-from . import database, models, prompt_config, prompt_revisions
+from . import database, experimental_directives, models, prompt_config, prompt_revisions, stage_layout
 from . import recommendation_service as _recommendation_service
 from .ai_service import AIService
 from .anonymous_codes import code_for_identity
@@ -1129,8 +1129,34 @@ _ESSENTIAL_PATH_DESCRIPTIONS = {
 }
 
 
+def _free_order_stage_lines(steps, progress: "stage_layout.StageProgress", language: str) -> list[str]:
+    """Blocco [STAGES] per una tappa libera: coperte, mancanti, poi la sintesi (F5).
+
+    Le tappe si nominano con l'etichetta nella lingua della risposta, senza id:
+    il modello non deve leggere ne' anticipare il contenuto delle tappe aperte.
+    """
+    by_id = {step.id: step for step in steps}
+
+    def labels(step_ids: list[str]) -> str:
+        names = [resolve_step_label(by_id[step_id], language or "it")
+                 for step_id in step_ids if step_id in by_id]
+        return ", ".join(names) if names else "none"
+
+    synthesis = next((step for step in steps if stage_layout.stage_kind(step) == "closing"), None)
+    after = resolve_step_label(synthesis, language or "it") if synthesis else "the synthesis"
+    return [
+        f"[STAGES] Free-order block. Covered: {labels(progress.covered)}. "
+        f"Still open: {labels(progress.missing)}. After them: {after}.",
+        "The student chooses the next stage in the interface. When this stage has given enough, "
+        "give back in one or two sentences what emerged, then say in one sentence that the student "
+        "can choose among the still-open stages, naming them without analysing their scores, and put "
+        "[[AVANZA_STEP]] on its own last line. Do not propose a stage yourself and do not open one.",
+        "Do not reveal or analyse the content or the scores of a stage before it starts.",
+    ]
+
+
 def _guided_path_context(db, questionnaire_type: str, current_step_id: str | None, language: str,
-                         full: bool = False) -> str:
+                         full: bool = False, progress: "stage_layout.StageProgress | None" = None) -> str:
     """Navigazione del percorso guidato.
 
     Di default solo la posizione (corrente, prossimo, quanti step) piu' le regole
@@ -1138,6 +1164,10 @@ def _guided_path_context(db, questionnaire_type: str, current_step_id: str | Non
     una domanda sul percorso che arriva raramente. `full=True` lo rimette, e lo
     chiede chi sa che quel turno parla del percorso (step di intro, fase fuori
     dagli step, domanda sulla piattaforma).
+
+    Con `progress` valorizzato (chiave `stage_choice` accesa) e la tappa corrente
+    nel blocco libero, «Next guided step» lascia il posto al blocco [STAGES]:
+    lo studente sceglie la tappa successiva nell'interfaccia (F5).
     """
     qtype = (questionnaire_type or "").strip()
     if not qtype or qtype == IDEA_INSTRUMENT:
@@ -1153,12 +1183,17 @@ def _guided_path_context(db, questionnaire_type: str, current_step_id: str | Non
         return ""
 
     current_index = next((i for i, step in enumerate(steps) if step.id == current_step_id), None)
+    free_stage = (
+        progress is not None
+        and current_index is not None
+        and stage_layout.stage_kind(steps[current_index]) == "free"
+    )
     # Fuori dagli step configurati (domande di riflessione, conclusione) la
     # posizione non basta a orientarsi: li' l'elenco serve davvero.
     full = full or current_index is None
     next_step_id = (
         steps[current_index + 1].id
-        if current_index is not None and current_index + 1 < len(steps)
+        if current_index is not None and not free_stage and current_index + 1 < len(steps)
         else None
     )
     lines = [
@@ -1179,7 +1214,9 @@ def _guided_path_context(db, questionnaire_type: str, current_step_id: str | Non
         current = steps[current_index]
         position = f"Step {current_index + 1} of {len(steps)}. " if not full else ""
         lines.append(f"{position}Current guided step: {resolve_step_label(current, language or 'it')} [id: {current.id}].")
-        if current_index + 1 < len(steps):
+        if free_stage:
+            pass
+        elif current_index + 1 < len(steps):
             next_step = steps[current_index + 1]
             lines.append(f"Next guided step: {resolve_step_label(next_step, language or 'it')} [id: {next_step.id}].")
         elif is_goal_instrument(qtype):
@@ -1188,6 +1225,10 @@ def _guided_path_context(db, questionnaire_type: str, current_step_id: str | Non
             lines.append("This is the last configured analysis step; after it the UI moves to reflection questions and conclusion.")
     else:
         lines.append("The current phase is outside the configured analysis steps, such as reflection questions or conclusion.")
+
+    if free_stage:
+        lines.extend(_free_order_stage_lines(steps, progress, language))
+        return "\n".join(lines)
 
     lines.append(
         "If the student asks to continue, go to the next step, move forward, or says they are ready "
@@ -3296,9 +3337,17 @@ def build_context_envelope(
         from .qsa_essential import navigation_context
         guided_path = _ESSENTIAL_PATH_DESCRIPTIONS[questionnaire_type] + "\n" + navigation_context(request.phase)
     else:
+        stage_progress = None
+        if current_step is not None and stage_layout.stage_kind(current_step) == "free":
+            stage_configs = {**(getattr(ai_service, "config", None) or {}), **(config_overrides or {})}
+            if experimental_directives.is_enabled(stage_configs, "stage_choice"):
+                stage_progress = stage_layout.stage_progress(
+                    db, session_id, questionnaire_type, (identity or {}).get("username") or "",
+                )
         guided_path = _guided_path_context(
             db, questionnaire_type, step_id or request.phase, language,
             full=_is_intro_step_mode(current_step.system_prompt_mode) if current_step else False,
+            progress=stage_progress,
         )
     if components is not None:
         components["guided_path"] = guided_path if _component_enabled(component_flags, "metadata") else ""
