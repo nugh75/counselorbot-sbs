@@ -416,6 +416,11 @@ applicare), microcopy nelle 6 lingue, forma visiva del selettore (dentro lo sche
 
 ## 11. Decisioni per l'utente
 
+> **Decise il 2026-12-09:** l'utente ha approvato tutte le opzioni raccomandate ★
+> (1a 2a 3a 4a 5a 6a 7a 8a 9a 10a). F0 è fatto (#1146 mergiata). F9 resta fuori
+> (D8a). Partenza su QSA e QSAr (D9a). Ogni fetta ha la sua issue nella milestone
+> «Tappe a scelta e niente rilancio».
+
 Rispondi con numero e lettera (es. «1a 2a 3b»). ★ = raccomandata.
 
 **D1. Quante domande può fare il counselor in una tappa?**
