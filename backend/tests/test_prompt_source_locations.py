@@ -4,7 +4,7 @@ from pathlib import Path
 from backend.prompt_source_locations import _collect, _locate, code_locations, sentence_with_locations
 
 NO_REASONING = "Do not write internal working notes addressed to yourself, such as a plan, a checklist or phrases that"
-ORIENTATION = "In EVERY visible reply, weave in one short, natural orientation sentence: what we are exploring now, why it matters to this step, and what comes next."
+ORIENTATION = "Offer one short orientation sentence when opening a step or changing direction, using the actual labels in [GUIDED PATH] in the response language."
 
 
 def test_real_screenshot_quotes_point_to_python_constant_and_versioned_markdown():

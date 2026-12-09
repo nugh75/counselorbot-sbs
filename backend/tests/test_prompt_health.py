@@ -59,7 +59,7 @@ def test_code_prompt_card_and_cached_findings_have_real_repository_references():
 def test_cached_findings_gain_per_sentence_locations_without_changing_ids_or_acks():
     finding = {"id": "cached-reference", "prompts": ["code:request"], "sentences": [
         {"prompt": "code:request", "text": "Do not write internal working notes addressed to yourself, such as a plan, a checklist or phrases that"},
-        {"prompt": "code:request", "text": "In EVERY visible reply, weave in one short, natural orientation sentence: what we are exploring now, why it matters to this step, and what comes next."},
+        {"prompt": "code:request", "text": "Offer one short orientation sentence when opening a step or changing direction, using the actual labels in [GUIDED PATH] in the response language."},
     ]}
     note = {"note": "Existing decision"}
     cached = prompt_health.with_acks([finding], {finding["id"]: note})[0]
