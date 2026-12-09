@@ -1352,7 +1352,10 @@ Nella sintesi di fine percorso (`journey_context`), la riduzione bounded dell'ev
 la regola esplicita di preservazione delle ipotesi (`preserve_hypotheses=True` per tutti i dialoghi
 di questionario ed eventi significativi), garantendo che le letture del counselor e le risposte
 dello studente (confermate, corrette con le sue parole, o rifiutate) vengano conservate senza mai
-presentare una lettura rifiutata come concordata.
+presentare una lettura rifiutata come concordata. Se la riduzione di una parte raggiunge il limite di
+output, il server ritenta una volta con un budget doppio; se anche il secondo tentativo si interrompe,
+conserva quella parte originale senza troncamenti e registra `journey_coverage=raw_fallback`, permettendo
+alla sintesi di proseguire senza dichiarare una riduzione completa. Gli altri errori restano bloccanti.
 
 Il guardiano del filo (`thread_guard`) è stato esteso con l'asse `interpretation_open` (severità
 subito successiva ad `advice_grounded`), che rileva se il counselor afferma interpretazioni come
