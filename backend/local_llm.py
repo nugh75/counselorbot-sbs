@@ -90,6 +90,12 @@ def _same_url(left: str | None, right: str | None) -> bool:
     return bool(left and right) and openai_base(left) == openai_base(right)
 
 
+def load_ollama_model(base: str, model: str, keep_alive: str, options: dict | None = None) -> None:
+    """Load an Ollama model into memory: `/api/generate` without a prompt, no personal data."""
+    httpx.post(f"{base.rstrip('/')}/api/generate", timeout=300,
+               json={"model": model, "keep_alive": keep_alive, "options": options or {}})
+
+
 async def detect(config: dict, custom_url: str | None = None, in_docker: bool | None = None,
                  transport: httpx.AsyncBaseTransport | None = None) -> dict:
     """Probe Ollama, LM Studio and the configured (or given) OpenAI-compatible server."""

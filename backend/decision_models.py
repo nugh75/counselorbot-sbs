@@ -11,27 +11,37 @@ import time
 
 import httpx
 
+from . import local_llm
+
 logger = logging.getLogger(__name__)
 
 CONFIG_DEFINITIONS = [
-    ("decision_model", "d1", "Modello decisionale Ollama (System One) usato per scegliere le strategie certificate sul canale locale."),
+    ("decision_model", "tev1:4b-q4_K_M", "Modello decisionale Ollama (System One) usato per scegliere le strategie certificate sul canale locale. Stesso modello della lettura: uno solo in memoria."),
     ("decision_timeout_seconds", "2", "Timeout in secondi della chiamata al modello decisionale; scaduto, resta l'ordinamento di sempre."),
     ("decision_strategy_ranking", "false", "Se true, sul canale locale (Ollama, llama.cpp) le strategie certificate sono ordinate dal modello decisionale. Il canale grande resta invariato."),
     ("decision_message_reading", "false", "Se true, sul canale locale (Ollama, llama.cpp) il modello decisionale legge il messaggio dello studente e aggiunge al turno fino a 3 istruzioni brevi. Il canale grande resta invariato."),
     ("decision_reading_model", "tev1:4b-q4_K_M", "Modello decisionale Ollama (System One) usato per leggere il messaggio dello studente sul canale locale."),
+    ("decision_keep_alive", "30m", "Permanenza in memoria del modello decisionale dopo ogni chiamata (keep_alive di Ollama, es. 30m, 1h, -1 = sempre)."),
+    ("local_counselor_prewarm", "false", "Se true, all'apertura di uno strumento si carica in sottofondo anche il modello Ollama del counselor. Rischio: con counselor diversi su modelli grandi, i modelli si scacciano a vicenda dalla GPU."),
 ]
+DEFAULT_MODEL = "tev1:4b-q4_K_M"
+PREWARM_INTERVAL_SECONDS = 60
 
 
 def enabled(config: dict) -> bool:
     return str(config.get("decision_strategy_ranking", "false")).strip().lower() == "true"
 
 
+def _base(config: dict) -> str:
+    return (config.get("ollama_ip") or "http://localhost:11434").rstrip("/")
+
+
 def ask(config: dict, questions: dict, state: dict, model: str | None = None) -> dict | None:
-    base = (config.get("ollama_ip") or "http://localhost:11434").rstrip("/")
     try:
         response = httpx.post(
-            f"{base}/v1/systemone",
-            json={"model": model or config.get("decision_model") or "d1", "state": state, "questions": questions},
+            f"{_base(config)}/v1/systemone",
+            json={"model": model or config.get("decision_model") or DEFAULT_MODEL, "state": state, "questions": questions,
+                  "keep_alive": config.get("decision_keep_alive") or "30m"},
             timeout=float(config.get("decision_timeout_seconds") or 2),
         )
         response.raise_for_status()
@@ -96,7 +106,7 @@ def read_message(config: dict, counselor_last_message: str, student_message: str
     answers = ask(
         config, READING_QUESTIONS,
         {"counselor_last_message": (counselor_last_message or "")[-600:], "student_message": student_message},
-        model=config.get("decision_reading_model") or "tev1:4b-q4_K_M",
+        model=config.get("decision_reading_model") or DEFAULT_MODEL,
     )
     keys = reading_instructions(answers, step_kind) if answers else []
     return {
@@ -106,3 +116,51 @@ def read_message(config: dict, counselor_last_message: str, student_message: str
         "text": "\n".join(READING_INSTRUCTIONS[key] for key in keys),
         "latency_ms": round((time.monotonic() - started) * 1000),
     }
+
+
+# Pre-caricamento all'apertura di uno strumento: la prima lettura non paga il
+# ricarico a freddo (~10 s). Memoria di processo, una richiesta al minuto per modello.
+# ponytail: per processo (ogni worker uvicorn ha la sua), basta: il costo e' una chiamata a vuoto.
+_last_prewarm: dict[str, float] = {}
+PREWARM_STATE = {"student_message": "ok"}
+PREWARM_QUESTIONS = {"warm": {"type": "noul", "instructions": "Is `student_message` a greeting?"}}
+
+
+def _due(key: str) -> bool:
+    now = time.monotonic()
+    if now - _last_prewarm.get(key, float("-inf")) < PREWARM_INTERVAL_SECONDS:
+        return False
+    _last_prewarm[key] = now
+    return True
+
+
+def prewarm(config: dict, counselor_model: str | None = None, counselor_options: dict | None = None,
+            counselor_keep_alive: str | None = None) -> None:
+    """Carica in memoria i modelli locali dello strumento. Nessun dato dello studente.
+
+    Va lanciata in sottofondo e solo sul canale locale: gli errori non arrivano mai
+    alla pagina. `counselor_model` (Ollama) si carica solo con `local_counselor_prewarm`.
+    """
+    names = set()
+    if enabled(config):
+        names.add(config.get("decision_model") or DEFAULT_MODEL)
+    if reading_enabled(config):
+        names.add(config.get("decision_reading_model") or DEFAULT_MODEL)
+    keep_alive = config.get("decision_keep_alive") or "30m"
+    for name in sorted(names):
+        if not _due(name):
+            continue
+        try:
+            httpx.post(f"{_base(config)}/v1/systemone", timeout=60,
+                       json={"model": name, "state": PREWARM_STATE, "questions": PREWARM_QUESTIONS, "keep_alive": keep_alive})
+        except Exception as exc:  # noqa: BLE001 - il pre-caricamento non deve mai fallire
+            logger.debug("Pre-caricamento modello decisionale %s fallito: %s", name, exc)
+    counselor_on = str(config.get("local_counselor_prewarm", "false")).strip().lower() == "true"
+    if counselor_model and counselor_on and _due(f"counselor:{counselor_model}"):
+        try:
+            # Senza prompt Ollama carica il modello e basta. Stesso num_ctx e
+            # keep_alive della chat, altrimenti il primo turno lo ricaricherebbe.
+            local_llm.load_ollama_model(_base(config), counselor_model, counselor_keep_alive or "5m",
+                                        counselor_options)
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("Pre-caricamento counselor %s fallito: %s", counselor_model, exc)
