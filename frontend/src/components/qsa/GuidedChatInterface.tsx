@@ -1801,11 +1801,13 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
         ? t('guided.stageChoice.next')
         : t(advanceLabelKey(questionnaireType, currentPhase));
     // Nella barra in fondo: fase in cui si è e fase a cui si punta. Da una
-    // tappa libera la prossima dipende dalla scelta, quindi non si anticipa.
-    const targetPhase = hasNextPhase && !(stageIsFreeOrder && stageFreeIds.includes(currentPhase))
+    // tappa libera la prossima dipende dalla scelta, quindi non si anticipa
+    // (la fase calcolata resta quella lineare; cambia solo l'etichetta).
+    const targetPhase = hasNextPhase
         ? phases[phases.indexOf(currentPhase) + 1]
         : undefined;
-    const targetPhaseLabel = targetPhase ? getPhaseLabel(targetPhase) : null;
+    const hideStageTarget = stageIsFreeOrder && stageFreeIds.includes(currentPhase);
+    const targetPhaseLabel = targetPhase && !hideStageTarget ? getPhaseLabel(targetPhase) : null;
     const stepButtonClass = 'h-control w-[44px] shrink-0 p-0';
     const messageActionClass = 'chat-action-item flex min-h-control w-full items-center gap-2 rounded-control px-2 text-left text-sm text-ink-muted hover:bg-surface-sunken disabled:opacity-50';
     const renderStepNavigation = () => (
@@ -1989,9 +1991,9 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
                         {stageIsFreeOrder ? (
                             <>
                                 {stageOpeningPhases.map(phaseId => renderPhaseRow(phaseId, closePanel))}
-                                <p className="px-2 pt-1 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">{t('guided.stageChoice.freeHeader')}</p>
+                                <p className="px-2 pt-1 text-[10px] font-semibold tracking-wide text-ink-muted">{t('guided.stageChoice.freeHeader')}</p>
                                 {stageFreePhases.map(phaseId => renderPhaseRow(phaseId, closePanel))}
-                                {stageClosingPhases.length > 0 && <p className="px-2 pt-1 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">{t('guided.stageChoice.closingHeader')}</p>}
+                                {stageClosingPhases.length > 0 && <p className="px-2 pt-1 text-[10px] font-semibold tracking-wide text-ink-muted">{t('guided.stageChoice.closingHeader')}</p>}
                                 {stageClosingPhases.map(phaseId => renderPhaseRow(phaseId, closePanel))}
                             </>
                         ) : sidebarPhases.map(phaseId => renderPhaseRow(phaseId, closePanel))}
