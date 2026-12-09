@@ -3293,8 +3293,10 @@ L’elenco mostra le prove con l’avanzamento personale («3 segnati su 10») e
 Apri o Riprendi, che riparte dal primo caso non segnato.
 
 Si lavora un caso alla volta. A sinistra i dati del caso (strumento, turno e simili), il taccuino dello studente noto al counselor, il profilo dei punteggi con i fattori invertiti, il cassetto apribile con la conversazione precedente dall’inizio (cieca rispetto al modello e priva di turni futuri), il turno precedente completo del counselor (non più troncato) e lo scambio da valutare in evidenza; a destra le
-voci da giudicare, ognuna con i due pulsanti della prova (es. «Togli» e «Metti in alto»: una
-voce non può averli entrambi) oppure i voti sulla scala (con l’opzione **Non rispondo**, `0`,
+voci da giudicare: con due azioni (es. «Togli» e «Metti in alto»: una voce non può averle
+entrambe) ogni voce ha i suoi due pulsanti; con una sola azione la domanda (es. «Quale risposta
+gestisce meglio la richiesta?») compare una volta come intestazione e le voci («Risposta A»,
+«Equivalenti e adeguate»…) sono le scelte, a selezione singola o multipla secondo l’azione; oppure i voti sulla scala (con l’opzione **Non rispondo**, `0`,
 se non si riesce a giudicare la singola domanda), una nota facoltativa, **Segnato · avanti** e
 **Non rispondo sul caso · avanti** (`skipped: true`, per chiudere l’intero caso quando non si
 riesce a rispondere, senza influenzare le metriche di accordo inter-valutatore e col giudice).

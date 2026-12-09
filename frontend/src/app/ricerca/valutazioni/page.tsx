@@ -252,6 +252,8 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
 
     const dropped = multiChoice(answer, multi);
     const best = singleChoice(answer, single);
+    const soloAction = !!multi !== !!single ? (single ?? multi) : null;
+    const choiceLabelId = `choice-${task.id}-${current.id}`;
     const note = typeof answer?.note === 'string' ? answer.note : '';
     const allDone = done === task.cases.length;
     const markable = canMark(task, answer);
@@ -436,7 +438,40 @@ function TaskRunner({ task, setTask, index, setIndex, text, lang }: {
                         <ScaleQuestions scale={scale} votes={scaleVotes(answer, scale)} text={text}
                             onVote={(criterion, vote) => update(setVote(task, answer, criterion, vote))} />
                     )}
-                    {current.items.length > 0 && <ul className="space-y-2">
+                    {current.items.length > 0 && soloAction && (
+                            // Una sola azione: la domanda è l'intestazione, le voci sono le scelte.
+                            <div className="space-y-2">
+                                <p id={choiceLabelId} className="text-sm font-semibold text-ink">{soloAction.label}</p>
+                                <div role={single ? 'radiogroup' : 'group'} aria-labelledby={choiceLabelId} className="space-y-2">
+                                    {current.items.map((item) => {
+                                        const checked = single ? best === item : dropped.includes(item);
+                                        return (
+                                            <button
+                                                key={item}
+                                                type="button"
+                                                role={single ? 'radio' : 'checkbox'}
+                                                aria-checked={checked}
+                                                onClick={() => update(single ? toggleSingle(task, answer, item) : toggleMulti(task, answer, item))}
+                                                className={cn(
+                                                    'flex min-h-control w-full items-center gap-2 rounded-control border p-2 text-left text-sm text-ink-body',
+                                                    checked ? 'border-ochre-500 bg-ochre-50 font-semibold text-ink' : 'border-line hover:bg-surface-raised',
+                                                )}
+                                            >
+                                                <span aria-hidden="true" className={cn(
+                                                    'flex h-4 w-4 shrink-0 items-center justify-center border-2',
+                                                    single ? 'rounded-full' : 'rounded-sm',
+                                                    checked ? 'border-ochre-500 bg-ochre-500 text-white' : 'border-line-strong bg-surface',
+                                                )}>
+                                                    {checked && <Check className="h-3 w-3" />}
+                                                </span>
+                                                {item}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                    )}
+                    {current.items.length > 0 && !!multi === !!single && <ul className="space-y-2">
                         {current.items.map((item) => {
                             const isDropped = dropped.includes(item);
                             const isBest = best === item;
