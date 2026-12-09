@@ -1,6 +1,56 @@
 {
- "generated": "2026-12-09T09:54",
+ "generated": "2026-12-09T10:05",
  "chats": [
+  {
+   "cartella": "gemma4_12b-off-x-v3-ripresa",
+   "giro": "v3-ripresa",
+   "variante": "gemma4_12b · senza ragionamento · prova «v3-ripresa»",
+   "modello": "gemma4_12b",
+   "ragionamento": "off",
+   "lettura": "no",
+   "prova": "v3-ripresa",
+   "file": "qpcc-local-inglese.json",
+   "strumento": "QPCC",
+   "studente": "inglese",
+   "canale": "local",
+   "profilo": "invertiti_bassi",
+   "turni_bot": 25,
+   "assoluto": 71.8,
+   "bloccanti": 0.12,
+   "gravita_peggiore": "media",
+   "difetti": [
+    "fallback preconfezionato"
+   ],
+   "turni_rotti": [
+    {
+     "i": 9,
+     "step": "qpcc-comunicazione",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 19,
+     "step": "qpcc-volizione",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    },
+    {
+     "i": 27,
+     "step": "qpcc-convinzioni",
+     "blockers": [
+      "fallback preconfezionato"
+     ],
+     "severity": "media"
+    }
+   ],
+   "secondi_mediana": 10.1,
+   "ttft_mediana": 10.06,
+   "finito": "2026-12-09T10:01:02+01:00"
+  },
   {
    "cartella": "gemma4_e4b-off-x-v3-ripresa",
    "giro": "v3-ripresa",
