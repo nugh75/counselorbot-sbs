@@ -96,6 +96,17 @@ export interface ChatFilters {
     defect?: string;     // 'all' | specific blocker label
 }
 
+// Giri presenti nell'indice, dal più recente: «v4», «v3-ripresa», … Il numero non è cablato, un v5 compare da solo.
+export function chatRounds(chats: ChatIndexItem[]): string[] {
+    const seen = new Set<string>();
+    for (const chat of chats) if (chat.giro) seen.add(chat.giro);
+    const version = (giro: string) => {
+        const match = /^v(\d+)/.exec(giro);
+        return match ? Number(match[1]) : 0;
+    };
+    return [...seen].sort((a, b) => version(b) - version(a) || b.localeCompare(a));
+}
+
 export function filterChats(chats: ChatIndexItem[], filters: ChatFilters): ChatIndexItem[] {
     return chats.filter((chat) => {
         if (filters.giro && filters.giro !== 'all') {

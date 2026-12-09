@@ -3377,7 +3377,8 @@ stesse situazioni. La pagina apre sul giro più recente; un selettore passa al g
 (segnalando con un avviso se un giro come v1 non è direttamente confrontabile) o a «Tutti i giri»,
 escludendo le chat delle prove gemelle A/B (girate solo su singoli questionari per isolare una
 modifica al prompt), la cui esclusione è spiegata nella pagina e nella sezione «Come si legge e limiti»
-e che restano consultabili col filtro dedicato **Prove A/B**. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
+e che restano consultabili col filtro dedicato **Prove A/B**. I giri si riconoscono dal nome della
+cartella (`…-x-v4-…`): un giro nuovo compare senza modifiche al codice. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
 punteggio assoluto (0-100) tra quelle affidabili, cioè con almeno 5 chat e al massimo il 20% di
 risposte rotte, con rilevazione di parità statistiche sugli intervalli di confidenza (`tiedLeaders`),
 avviso di classifica provvisoria sotto le 5 chat ed elenco delle varianti scartate dal gate;
@@ -3402,8 +3403,9 @@ prevista si ferma prima di completare i dati mentre le altre superano i criteri.
 
 **Chat** (`/ricerca/chat`) è il lettore interattivo delle chat simulate (`GET /research/chats` e
 `GET /research/chats/detail`): permette di filtrare per modello, giro, strumento, gravità o singola
-causa di difetto, saltare direttamente al turno rotto, ispezionare il profilo sintetico con i fattori
-invertiti e aprire il confronto affiancato tra chat gemelle tramite parametro `compare`.
+causa di difetto, il filtro **Giro** elenca i giri presenti nell'indice (v4 compreso, senza voci
+cablate), salta direttamente al turno rotto, ispeziona il profilo sintetico con i fattori
+invertiti e apre il confronto affiancato tra chat gemelle tramite parametro `compare`.
 
 **Documentazione** (`/ricerca/documentazione`) raccoglie i resoconti dei test: indice a
 sinistra (Diario esperimenti, Resoconti, Griglia di valutazione, Decisioni per modello,

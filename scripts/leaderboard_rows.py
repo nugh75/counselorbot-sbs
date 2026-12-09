@@ -11,6 +11,7 @@ import glob
 import json
 import os
 import random
+import re
 import statistics
 import sys
 
@@ -26,25 +27,48 @@ PAIR = ("listen", "clarity", "autonomy")
 UNRELIABLE = 0.20  # share of bot turns with a blocking defect above which a model is flagged
 QUEUE = os.path.join(ROOT, "docs/audit/conversazioni-simulate/queue.json")
 # Rounds («giri»): one version of code and prompts, run on the same situations by every model variant.
-# A folder «<variant>-x-<giro>» belongs to that round; folders without -x- are round v1; other -x- folders
-# are the twins of an experiment (Ricerca → Modifiche) and belong to no round.
+# A folder «<variant>-x-<giro>» belongs to that round; the round is the «v<number>» prefix of the suffix, so a
+# new v5 needs no code. Folders without -x- are round v1; other -x- suffixes are the twins of an experiment
+# (Ricerca → Modifiche) and belong to no round. «storico» marks the rounds always shown (the old ones).
+ROUND_RE = re.compile(r"^v\d+")
 GIRI = {
+    "v4": {"titolo": "Giro v4 · tappe a scelta e niente rilancio", "data": "2026-12-09", "comparabile": True,
+           "descrizione": "Chat gemelle (interruttore spento/acceso) per misurare una chiave alla volta: "
+                          "niente rilancio, sintesi senza domanda, tappe a scelta e sintesi consapevole."},
     "v3-ripresa": {"titolo": "Giro v3 · ripetizione", "data": "2026-12-09", "comparabile": True,
                    "descrizione": "Tre modelli locali di taglia diversa su QSA, QPCC, Savickas e Pensare al futuro, "
                                   "con passaggi espliciti del copione di test."},
     "v3": {"titolo": "Giro v3 · primo tentativo", "data": "2026-12-09", "comparabile": False,
            "descrizione": "Tre modelli locali di taglia diversa su QSA, QPCC, Savickas e Pensare al futuro, "
                           "con passaggio di tappa scelto dallo studente simulato. Copertura delle tappe insufficiente."},
-    "v2": {"titolo": "Giro v2", "data": "2026-12-07", "comparabile": True,
+    "v2": {"titolo": "Giro v2", "data": "2026-12-07", "comparabile": True, "storico": True,
            "descrizione": "Dopo le correzioni delle risposte rotte (PR #1147): solo modelli locali, le stesse 18 situazioni "
                           "(QSA, QPCS, QAP × 6 studenti simulati) per ogni variante."},
-    "v1": {"titolo": "Giro v1", "data": "2026-12-06", "comparabile": False,
+    "v1": {"titolo": "Giro v1", "data": "2026-12-06", "comparabile": False, "storico": True,
            "descrizione": "Codice precedente alle correzioni; modelli locali e API, strumenti e situazioni non uguali per tutti."},
 }
 
 
 def giro(prova: str | None) -> str | None:
-    return "v1" if not prova else prova if prova in GIRI else None
+    """Round of a folder suffix: «v4-nofollowup» → «v4», «v3-ripresa» → «v3-ripresa», twins → None."""
+    if not prova:
+        return "v1"
+    if prova in GIRI:
+        return prova
+    match = ROUND_RE.match(prova)
+    return match.group(0) if match else None
+
+
+def round_entries(done: dict) -> list[dict]:
+    """Known rounds always kept (history) plus those with queue progress, newest first; unknown ones get a default card."""
+    ids = {g for g, info in GIRI.items() if info.get("storico")} | set(done)
+    ordered = sorted(ids, key=lambda g: (int(ROUND_RE.match(g).group(0)[1:]) if ROUND_RE.match(g) else 0, g), reverse=True)
+    entries = []
+    for g in ordered:
+        info = {k: v for k, v in GIRI.get(g, {}).items() if k != "storico"}
+        info = info or {"titolo": f"Giro {g}", "data": None, "comparabile": False, "descrizione": ""}
+        entries.append({"id": g, **info, "avanzamento": done.get(g, {})})
+    return entries
 
 
 def progress(queue_path: str = QUEUE) -> dict:
@@ -56,8 +80,10 @@ def progress(queue_path: str = QUEUE) -> dict:
     out: dict = {}
     for b in blocks:
         folder = os.path.basename(b.get("out", ""))
-        g = folder.split("-x-", 1)[1] if "-x-" in folder else None
-        if g not in GIRI:
+        if "-x-" not in folder:
+            continue
+        g = giro(folder.split("-x-", 1)[1])
+        if g is None:
             continue
         note = b.get("note") or ""
         if b.get("status") == "skipped" and "sostituito" in note:
@@ -286,9 +312,21 @@ def self_test() -> int:
             {"out": "modelli/g-off-x-v2", "status": "done", "note": ""},
             {"out": "modelli/g-off-x-v2", "status": "skipped", "note": "scarto precoce dopo 4 blocchi: troppo lento"},
             {"out": "modelli/g-x-v1", "status": "skipped", "note": "sostituito dal giro v2"},
+            {"out": "modelli/g-off-x-v4-nofollowup", "status": "done", "note": ""},
+            {"out": "modelli/g-off-x-v4-base", "status": "pending", "note": ""},
         ]}, open(q, "w"))
         prog = progress(q)
         assert prog["v2"]["g-off-x-v2"] == {"fatti": 1, "previsti": 2, "fermati": 1, "motivo": "scarto precoce dopo 4 blocchi: troppo lento"}, prog
+        assert prog["v4"]["g-off-x-v4-nofollowup"]["fatti"] == 1 and prog["v4"]["g-off-x-v4-base"]["previsti"] == 1, prog
+        # Rounds are read from the folder suffix, not from a hardcoded list: v4 (and a future v5) work as they are.
+        assert giro(None) == "v1" and giro("v2") == "v2" and giro("v3-ripresa") == "v3-ripresa", (giro(None), giro("v2"), giro("v3-ripresa"))
+        assert giro("v4-nofollowup") == "v4" and giro("v5-nuova") == "v5" and giro("base") is None, (giro("v4-nofollowup"), giro("v5-nuova"), giro("base"))
+        entries = round_entries(prog)
+        assert [e["id"] for e in entries] == ["v4", "v2", "v1"], entries
+        assert entries[0]["titolo"].startswith("Giro v4"), entries[0]
+        assert entries[0]["avanzamento"]["g-off-x-v4-nofollowup"]["fatti"] == 1, entries[0]
+        unknown = round_entries({"v5": {}})
+        assert unknown[0]["id"] == "v5" and unknown[0]["titolo"] == "Giro v5" and unknown[0]["avanzamento"] == {}, unknown
         dec = os.path.join(tmp, "decisioni")
         os.makedirs(os.path.join(dec, "g-off"), exist_ok=True)
         os.makedirs(os.path.join(dec, "g-off-x-v2"), exist_ok=True)
@@ -312,8 +350,7 @@ def main() -> int:
     # Per instrument: same rows, comparisons only between replies to that instrument.
     by_instrument = {ins: rows({"models": models}, ins) for ins, models in (data.get("by_instrument") or {}).items()}
     done = progress()
-    giri = [{"id": g, **info, "avanzamento": done.get(g, {})} for g, info in GIRI.items()
-            if not g.startswith("v3") or g in done]
+    giri = round_entries(done)
     v3_stato = {"tarata": bool(data.get("v3_calibrated")), "pesi": {"A": 2, "B": 2, "C": 1, "D": 1, "E": 1, "F": 1}}
     doc = {"rows": rows(data), "strumenti": by_instrument, "giri": giri, "v3_stato": v3_stato, "meta": [
         {"label": "leaderboard_rows.py", "value": me, "type": "code", "lang": "python"},

@@ -151,9 +151,15 @@ def self_test() -> int:
         }
         json.dump(conv, open(os.path.join(cdir, "qsa-local-confuso.json"), "w"))
         json.dump(dec, open(os.path.join(ddir, "qsa-local-confuso.json"), "w"))
+        # A round is recognised from the folder suffix: «-x-v4-nofollowup» is round v4.
+        v4 = os.path.join(tmp, "modelli", "gemma4_e4b-off-x-v4-nofollowup")
+        os.makedirs(v4, exist_ok=True)
+        json.dump(conv, open(os.path.join(v4, "qsa-local-confuso.json"), "w"))
         idx = build_index(os.path.join(tmp, "modelli"), os.path.join(tmp, "decisioni"))
-        assert len(idx["chats"]) == 1
-        row = idx["chats"][0]
+        assert len(idx["chats"]) == 2
+        row = next(c for c in idx["chats"] if c["cartella"] == "gemma4_12b-off-x-v2")
+        v4_row = next(c for c in idx["chats"] if c["cartella"] == "gemma4_e4b-off-x-v4-nofollowup")
+        assert v4_row["giro"] == "v4" and v4_row["prova"] == "v4-nofollowup", v4_row
         assert row["giro"] == "v2" and row["profilo"] == "invertiti_bassi" and row["ttft_mediana"] == 1.0, row
         assert row["gravita_peggiore"] == "grave" and row["difetti"] == ["disagio ignorato"] and row["assoluto"] == 50.0, row
         assert row["turni_rotti"] == [{"i": 2, "step": "cognitive", "blockers": ["disagio ignorato"], "severity": "grave"}], row

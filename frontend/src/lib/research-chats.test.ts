@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
-import { filterChats, pairSteps, type ChatDetail, type ChatIndexItem } from './research-chats.ts';
+import { chatRounds, filterChats, pairSteps, type ChatDetail, type ChatIndexItem } from './research-chats.ts';
 
 const SAMPLE: ChatIndexItem[] = [
     {
@@ -61,4 +61,11 @@ test('pairSteps aligns turns by step preserving natural step order', () => {
     assert.equal(paired[0].right.length, 1);
     assert.equal(paired[1].right.length, 0);
     assert.equal(paired[2].left.length, 0);
+});
+
+test('chatRounds lists the rounds in the index, newest first, and leaves the twins out', () => {
+    const rounds = chatRounds([
+        { giro: 'v2' }, { giro: 'v1' }, { giro: 'v4' }, { giro: 'v3-ripresa' }, { giro: null }, { giro: 'v5' },
+    ] as ChatIndexItem[]);
+    assert.deepEqual(rounds, ['v5', 'v4', 'v3-ripresa', 'v2', 'v1']);
 });

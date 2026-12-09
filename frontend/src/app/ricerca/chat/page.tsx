@@ -13,6 +13,7 @@ import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import {
+    chatRounds,
     filterChats,
     pairSteps,
     type ChatDetail,
@@ -92,6 +93,7 @@ function ResearchChats() {
     }, [fetchIndex]);
 
     const allChats = useMemo(() => indexData?.chats ?? [], [indexData]);
+    const giri = useMemo(() => chatRounds(allChats), [allChats]);
     const folders = useMemo(() => [...new Set(allChats.map((c) => c.cartella))].sort(), [allChats]);
     const instruments = useMemo(() => [...new Set(allChats.map((c) => c.strumento))].sort(), [allChats]);
     const personas = useMemo(() => [...new Set(allChats.map((c) => c.studente).filter(Boolean))].sort(), [allChats]);
@@ -209,8 +211,7 @@ function ResearchChats() {
                                 <Field label={text('chats.filter.giro')}>
                                     <Select value={giro} onChange={(e) => updateParams({ giro: e.target.value, file: null, turn: null })}>
                                         <option value="all">{text('chats.filter.giroAll')}</option>
-                                        <option value="v2">{text('chats.filter.giroV2')}</option>
-                                        <option value="v1">{text('chats.filter.giroV1')}</option>
+                                        {giri.map((g) => <option key={g} value={g}>{text('chats.filter.giroRound', { id: g })}</option>)}
                                         <option value="twins">{text('chats.filter.giroTwins')}</option>
                                     </Select>
                                 </Field>
