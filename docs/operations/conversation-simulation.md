@@ -197,8 +197,12 @@ La ripetizione del terzo giro usa `--step-advance scripted`. Dopo due
 scambi completati il copione seleziona la tappa successiva. Le stesse
 richieste mirate su pausa, sintesi, passaggio e revisione delle visioni
 vengono provate con ogni modello. Il passaggio è registrato separatamente
-dal segnale del counselor. Su un turno incompleto o fallito, il copione
-si ferma. Il primo tentativo resta consultabile con `--step-advance choice`,
+dal segnale del counselor. Se lo stream si chiude con una risposta
+incompleta e del testo visibile, il simulatore prova a completare il
+turno fino a tre volte sulla stessa tappa, come l’interfaccia. La
+trascrizione conta i tentativi in `continuations`. Se il turno resta
+incompleto o fallisce il percorso si ferma. Il primo tentativo resta
+consultabile con `--step-advance choice`,
 che attendeva una scelta autonoma dello studente sintetico.
 Pensare al futuro conserva schede, scenari e bozza dell'obiettivo nella
 trascrizione JSON. Il salvataggio esplicito è verificato nel pilota.
