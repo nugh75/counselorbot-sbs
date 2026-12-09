@@ -58,3 +58,17 @@ risposta interrotta con testo visibile, il simulatore prova a completare
 il turno fino a tre volte sulla stessa tappa, come fa il sito di test.
 La trascrizione registra i tentativi e indica se il percorso si è fermato.
 [Chat del terzo giro · ripetizione](https://counselorbot-test.ai4educ.org/ricerca/chat?giro=v3-ripresa)
+
+### Prima verifica della ripetizione
+
+Sul QSA, con Gemma 4 E4B e il profilo «in difficoltà», la prima chat
+ha completato nove tappe su undici. L’apertura del profilo cognitivo
+si è completata al primo tentativo di ripresa. Alla richiesta di pausa
+il counselor ha risposto «Restiamo qui» e ha ripreso quando lo
+studente glielo ha chiesto.
+
+L’apertura della sintesi si è fermata con HTTP 502 nella preparazione
+del contesto (`synthesis_context`). I log del backend riportano
+`output_limit` durante la riduzione delle note, sia con Gemma 4 E4B sia
+nel tentativo di ripiego con Gemma 4 12B. In questo caso la richiesta di
+sola sintesi e la tappa delle strategie restano da verificare.
