@@ -3,12 +3,13 @@
 // (scripts/experiment_rows.py delle chat simulate): per ogni modifica al counselor
 // le coppie di varianti prima/dopo, misurate con lo stesso metro della Classifica.
 
-export type CriterionType = 'bloccanti_max' | 'bloccanti_non_peggio' | 'confronto_min' | 'tempo_max' | 'difetto_ridotto';
+export type CriterionType = 'bloccanti_max' | 'bloccanti_non_peggio' | 'confronto_min' | 'tempo_max' | 'difetto_ridotto' | 'quota_max';
 
 export interface Criterion {
     tipo: CriterionType;
     valore?: number;
     difetto?: string;
+    controllo?: string;
     superato: boolean | null;
     valore_misurato: string;
 }

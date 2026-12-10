@@ -454,6 +454,7 @@ const texts = {
     'experiments.crit.confronto_min': ['Confronto diretto: almeno {value} su ascolto, chiarezza, autonomia', 'Direct comparison: at least {value} on listening, clarity, autonomy'],
     'experiments.crit.tempo_max': ['Tempo per risposta al massimo ×{value}', 'Time per reply at most ×{value}'],
     'experiments.crit.difetto_ridotto': ['«{defect}» in calo', '«{defect}» going down'],
+    'experiments.crit.quota_max': ['Risposte con la verifica «{check}» al massimo {value}', 'Replies with check «{check}» at most {value}'],
     'experiments.before': ['Prima', 'Before'],
     'experiments.after': ['Dopo', 'After'],
     'experiments.blocked': ['Risposte bloccate, prima → dopo', 'Blocked replies, before → after'],

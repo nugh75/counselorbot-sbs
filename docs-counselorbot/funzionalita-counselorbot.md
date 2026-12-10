@@ -3399,7 +3399,9 @@ gradini della storia dei giri (`v1 → v2`, punteggio assoluto `0–100` e `rott
 «Confronta le chat gemelle →» che aprono le due trascrizioni affiancate in `/ricerca/chat`.
 I verdetti usano il margine statistico (Wilson al 95%) e il controllo sulle rotture gravi per
 `bloccanti_non_peggio`, e lo stato **funziona in parte** (`parziale`) quando almeno una coppia
-prevista si ferma prima di completare i dati mentre le altre superano i criteri.
+prevista si ferma prima di completare i dati mentre le altre superano i criteri. I criteri
+`quota_max` del giro v4 (es. chiusura con domanda) sono mostrati con la verifica del simulatore
+e la soglia; un tipo di criterio senza etichetta non deve più far cadere l'intera pagina.
 
 **Chat** (`/ricerca/chat`) è il lettore interattivo delle chat simulate (`GET /research/chats` e
 `GET /research/chats/detail`): permette di filtrare per modello, giro, strumento, gravità o singola
