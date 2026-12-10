@@ -404,6 +404,7 @@ const texts = {
     'experiments.fold.example': ['Un esempio dalle chat', 'An example from the chats'],
     'experiments.fold.numbers': ['Tutti i numeri e i grafici', 'All numbers and charts'],
     'experiments.updated': ['Aggiornato: {when}', 'Updated: {when}'],
+    'live.updated': ['aggiornato alle {time}', 'updated at {time}'],
     'experiments.queue': ['{n} blocchi in coda, uno ogni ~{minutes} min', '{n} blocks queued, one every ~{minutes} min'],
     'experiments.pr': ['PR #{n}', 'PR #{n}'],
     'experiments.what': ['Cosa cambia', 'What changes'],

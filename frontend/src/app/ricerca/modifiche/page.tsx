@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { CheckCircle2, CircleHelp, ExternalLink, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Callout } from '@/components/ui/Callout';
@@ -13,6 +13,7 @@ import { BaselinePanel, Fold, StateBadge, VerdictPanel } from '@/components/rese
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
+import { useLiveRefresh } from '@/lib/use-live-refresh';
 import {
     changeState,
     pairVerdict,
@@ -46,25 +47,29 @@ export default function ResearchExperimentsPage() {
     const [data, setData] = useState<Experiments | null>(null);
     const [selected, setSelected] = useState<string | null>(null);
 
-    const fetchExperiments = useCallback(async () => {
-        setLoad('loading');
+    const fetchExperiments = useCallback(async (silent = false): Promise<boolean> => {
+        if (!silent) setLoad('loading');
         try {
             const res = await apiFetch('/api/research/experiments');
-            if (res.status === 404) return setLoad('unavailable');
-            if (!res.ok) return setLoad('error');
+            if (res.status === 404) {
+                setLoad('unavailable');
+                return false;
+            }
+            if (!res.ok) {
+                if (!silent) setLoad('error');
+                return false;
+            }
             const body = (await res.json()) as Experiments;
             setData(body);
             setSelected((current) => current ?? body.changes[0]?.id ?? null);
             setLoad('ready');
+            return true;
         } catch {
-            setLoad('error');
+            if (!silent) setLoad('error');
+            return false;
         }
     }, []);
-
-    useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- first load of the page data
-        void fetchExperiments();
-    }, [fetchExperiments]);
+    const lastUpdated = useLiveRefresh(fetchExperiments);
 
     const change = useMemo(() => data?.changes.find((item) => item.id === selected) ?? null, [data, selected]);
 
@@ -72,6 +77,13 @@ export default function ResearchExperimentsPage() {
         <div className="min-h-screen bg-surface-sunken">
             <section className={cn('page-wide space-y-6 px-4 py-8', SERIES_VARS)}>
                 <PageHeader title={text('experiments.title')} subtitle={text('experiments.subtitle')} />
+                {(lastUpdated || (load === 'ready' && data?.running_block)) && (
+                    <p className="text-xs text-ink-muted">
+                        {lastUpdated && text('live.updated', { time: lastUpdated.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) })}
+                        {lastUpdated && load === 'ready' && data?.running_block && ' · '}
+                        {load === 'ready' && data?.running_block && text('home.dash.running', { id: data.running_block.id })}
+                    </p>
+                )}
                 {load === 'ready' && data?.updated && <UpdatedLine data={data} lang={lang} text={text} />}
                 {load === 'loading' && <SkeletonEntryList rows={3} />}
                 {load === 'unavailable' && <Callout>{text('evaluations.unavailable')}</Callout>}

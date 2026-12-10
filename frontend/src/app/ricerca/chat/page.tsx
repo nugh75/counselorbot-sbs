@@ -12,6 +12,7 @@ import { SkeletonEntryList } from '@/components/ui/Skeleton';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
+import { useLiveRefresh } from '@/lib/use-live-refresh';
 import {
     chatRounds,
     filterChats,
@@ -74,23 +75,27 @@ function ResearchChats() {
         router.replace(q ? `${pathname}?${q}` : pathname, { scroll: false });
     }, [pathname, router, searchParams]);
 
-    const fetchIndex = useCallback(async () => {
-        setLoad('loading');
+    const fetchIndex = useCallback(async (silent = false): Promise<boolean> => {
+        if (!silent) setLoad('loading');
         try {
             const res = await apiFetch('/api/research/chats');
-            if (res.status === 404) return setLoad('unavailable');
-            if (!res.ok) return setLoad('error');
+            if (res.status === 404) {
+                setLoad('unavailable');
+                return false;
+            }
+            if (!res.ok) {
+                if (!silent) setLoad('error');
+                return false;
+            }
             setIndexData(await res.json());
             setLoad('ready');
+            return true;
         } catch {
-            setLoad('error');
+            if (!silent) setLoad('error');
+            return false;
         }
     }, []);
-
-    useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- initial fetch of chat index
-        void fetchIndex();
-    }, [fetchIndex]);
+    const lastUpdated = useLiveRefresh(fetchIndex);
 
     const allChats = useMemo(() => indexData?.chats ?? [], [indexData]);
     const giri = useMemo(() => chatRounds(allChats), [allChats]);
@@ -195,6 +200,11 @@ function ResearchChats() {
         <div className="min-h-screen bg-surface-sunken">
             <section className="page-wide space-y-6 px-4 py-8">
                 <PageHeader title={text('chats.title')} subtitle={text('chats.subtitle')} />
+                {lastUpdated && (
+                    <p className="text-xs text-ink-muted">
+                        {text('live.updated', { time: lastUpdated.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) })}
+                    </p>
+                )}
                 {load === 'loading' && <SkeletonEntryList rows={3} />}
                 {load === 'unavailable' && <Callout>{text('evaluations.unavailable')}</Callout>}
                 {load === 'error' && (
