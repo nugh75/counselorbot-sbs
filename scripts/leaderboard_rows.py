@@ -32,6 +32,9 @@ QUEUE = os.path.join(ROOT, "docs/audit/conversazioni-simulate/queue.json")
 # (Ricerca → Modifiche) and belong to no round. «storico» marks the rounds always shown (the old ones).
 ROUND_RE = re.compile(r"^v\d+")
 GIRI = {
+    "v5": {"titolo": "Giro v5 · una domanda per tappa", "data": "2026-12-11", "comparabile": True,
+           "descrizione": "Prompt riscritti (#1201): una sola domanda all'apertura di ogni tappa, niente rilanci, "
+                          "letture dei fattori e sintesi senza domanda finale. La gemella «prima» è v4-base."},
     "v4": {"titolo": "Giro v4 · tappe a scelta e niente rilancio", "data": "2026-12-09", "comparabile": True,
            "descrizione": "Chat gemelle (interruttore spento/acceso) per misurare una chiave alla volta: "
                           "niente rilancio, sintesi senza domanda, tappe a scelta e sintesi consapevole."},
