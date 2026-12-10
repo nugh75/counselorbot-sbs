@@ -123,14 +123,18 @@ class SimulateConversationsTests(unittest.TestCase):
             a("sl-social", "Parliamo di te con gli altri."), u("sl-social"),
             a("sl-social", "Bene. Ora vediamo la motivazione.", "scripted_next"), u("sl-motivation"),
             a("sl-motivation", "Scegli tu da dove continuare.", "scripted_next"),
+            a("sl-motivation", "Ora puoi scegliere tra la gestione emotiva e le attribuzioni.", "scripted_next"),
+            a("sl-motivation", "Prima di passare alla gestione emotiva, o se preferisci restiamo qui?", "scripted_next"),
             a("sl-synthesis", "Hai lavorato su socialità e motivazione. La tua gestione emotiva è solida."),
             a("sl-synthesis", "Non abbiamo ancora esplorato la gestione emotiva."),
         ])
         self.assertIsNone(checks[0]["stage_announced"])
         self.assertTrue(checks[1]["stage_announced"])
         self.assertFalse(checks[2]["stage_announced"])
-        self.assertTrue(checks[3]["missing_stage_content"])
-        self.assertFalse(checks[4]["missing_stage_content"])
+        self.assertFalse(checks[3]["stage_announced"])  # choice among two open stages (#1199)
+        self.assertTrue(checks[4]["stage_announced"])  # one stage proposed, even with «preferisci»
+        self.assertTrue(checks[5]["missing_stage_content"])
+        self.assertFalse(checks[6]["missing_stage_content"])
         other = {"instrument": "QPCC", "persona": "confuso", "language": "it",
                  "transcript": [{"role": "assistant", "step": "qpcc-sintesi", "content": "x", "checks": {}}]}
         sim.stage_checks(other)
