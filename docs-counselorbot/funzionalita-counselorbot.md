@@ -338,6 +338,15 @@ QSAr, QPCS, QPCC e QAP, anche quando il modello scrive «nome (sigla)». Se il
 modello non risponde, il messaggio di riserva nomina il passo per esteso, senza
 il numero d'ordine.
 
+**Risposte senza pezzi rotti.** Quando un modello locale ragiona tanto da non
+scrivere la risposta, o la tronca a metà frase perché il ragionamento ha esaurito
+lo spazio, l'app riprova subito lo stesso modello senza ragionamento, prima di
+passare al modello di riserva; lo stesso se nel testo italiano compaiono caratteri
+cinesi o giapponesi. Una risposta tagliata dal limite di lunghezza non arriva più
+allo studente come se fosse completa. Dal fondo della risposta spariscono i dati
+interni rimasti a vista (blocchi JSON di note e strategie, recinti ``` aperti,
+righe «---» e marcatori come [AVANZA_STEP] scritti male).
+
 I suggerimenti visibili nei passi descrittivi riguardano il significato dei
 fattori e punteggi, nelle sei lingue. I suggerimenti salvati, anche personalizzati,
 restano disponibili nell’editor amministrativo; durante la descrizione la chat

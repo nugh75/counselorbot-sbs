@@ -2,6 +2,7 @@ import json
 import logging
 import os
 import re
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from functools import partial
 from typing import Optional
@@ -54,11 +55,23 @@ def _json_kwargs(provider: str, json_mode: bool) -> dict:
     return {"json_mode": True} if json_mode and provider in ("ollama", "deepseek") else {}
 
 
+GARBLED_SCRIPT_MESSAGE = "Il modello ha mescolato un alfabeto diverso nella risposta"
+# Ideogrammi e sillabari CJK: in una chat che non li usa sono testo corrotto (es. «su come解释了»).
+_CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]")
+
+
+def foreign_script(result: str, *context: str) -> bool:
+    """True se la risposta contiene caratteri CJK che il contesto della chat non contiene."""
+    return bool(_CJK_RE.search(result or "")) and not any(_CJK_RE.search(part or "") for part in context)
+
+
 def _message_failure_kind(message: str) -> str | None:
     if message.startswith(("Il modello ha restituito una risposta vuota", "Il modello ha terminato senza contenuto")):
         return "empty"
     if "output token limit" in message:
         return "output_limit"
+    if message.startswith(GARBLED_SCRIPT_MESSAGE):
+        return "garbled"
     if "non configurata" in message or message.startswith(("Seleziona un modello", "Provider sconosciuto")):
         return "config"
     return None
@@ -959,6 +972,46 @@ class AIService:
                 targets.append(candidate)
         return targets[:4]
 
+    def _attempt_targets(self, provider, model):
+        """Ogni modello configurato, piu' al massimo una ripresa dello stesso modello quando il
+        fallimento si puo' recuperare: se il ragionamento ha consumato lo spazio della risposta
+        (nessun testo, o testo tagliato dal limite) si riprova senza ragionamento; se compare un
+        alfabeto estraneo si riprova cosi' com'e'. Solo dopo si passa alla riserva."""
+        for target in self._targets(provider, model):
+            yield target, None
+            recovery = self._recovery_after_failure()
+            if recovery:
+                yield target, recovery
+
+    def _recovery_after_failure(self) -> str | None:
+        last = self.last_attempts[-1] if self.last_attempts else {}
+        if last.get("status") != "failed":
+            return None
+        kind = last.get("error_kind")
+        if kind == "garbled":
+            return "again"
+        completion = (self.last_completion or {}).get("status")
+        reasoning_spent = completion in ("reasoning_only", "reasoning_exhausted", "length") or kind == "output_limit"
+        # Solo i modelli locali: la ripresa e' gratuita e lo spegnimento del ragionamento e' reale
+        # (un modello API puo' imporre il ragionamento e ogni ripresa costa).
+        local = last.get("provider") in ("ollama", "llamacpp")
+        if local and reasoning_spent and self._plan().enabled and not self.disable_thinking:
+            return "no_reasoning"
+        return None
+
+    @contextmanager
+    def _recovery(self, mode: str | None, attempt: dict):
+        """Applica la ripresa al solo tentativo in corso (ragionamento spento) e la annota."""
+        saved = self._reasoning_effort_override
+        if mode:
+            attempt["recovery"] = mode
+        if mode == "no_reasoning":
+            self._reasoning_effort_override = "off"
+        try:
+            yield
+        finally:
+            self._reasoning_effort_override = saved
+
     def _attempt_input(self, provider, model, message, system, history, max_tokens, streaming):
         self.last_usage = None
         self.last_thinking = None
@@ -990,26 +1043,13 @@ class AIService:
     def _response_with_fallback(self, message, system, provider, model, max_tokens, history, json_mode):
         self.last_attempts = []
         last_error = None
-        for selected_provider, selected_model in self._targets(provider, model):
+        for (selected_provider, selected_model), recovery in self._attempt_targets(provider, model):
             attempt = {"provider": selected_provider, "model": selected_model, "status": "failed"}
             self.last_attempts.append(attempt)
             try:
-                entry, mt, msg, sys, hist, prepared = self._attempt_input(
-                    selected_provider, selected_model, message, system, history, max_tokens, False)
-                kwargs = {"max_tokens": mt, "history": hist, **_json_kwargs(selected_provider, json_mode)}
-                result = entry['call'](msg, sys, selected_model, **kwargs)
-                if result:
-                    from .chat_logic import split_thinking
-                    extracted, result = split_thinking(result)
-                    if extracted and self.reasoning_enabled:
-                        self.last_thinking = extracted
-                if self.last_completion is None:
-                    self._record_completion(None, bool(result and result.strip()), bool(self.last_thinking))
-                if not result or not result.strip():
-                    raise AIError("Il modello ha restituito una risposta vuota")
-                attempt["status"] = "succeeded"
-                self._attempt_report(attempt)
-                return prepared.restore(result)
+                with self._recovery(recovery, attempt):
+                    return self._call_attempt(selected_provider, selected_model, message, system, history,
+                                              max_tokens, json_mode, attempt)
             except Exception as exc:
                 last_error = exc
                 # Log classifications only; upstream errors can contain request data.
@@ -1025,6 +1065,30 @@ class AIService:
         if isinstance(last_error, ContextCapacityError):
             raise AIError(str(last_error)) from last_error
         raise AIError(f"Nessun modello configurato ha completato la risposta ({type(last_error).__name__}).") from last_error
+
+    def _call_attempt(self, provider, model, message, system, history, max_tokens, json_mode, attempt):
+        """Un tentativo bloccante. Una risposta tagliata dal limite di uscita o con un alfabeto
+        estraneo e' un fallimento: meglio la ripresa o la riserva che un testo rotto allo studente."""
+        entry, mt, msg, sys, hist, prepared = self._attempt_input(
+            provider, model, message, system, history, max_tokens, False)
+        kwargs = {"max_tokens": mt, "history": hist, **_json_kwargs(provider, json_mode)}
+        result = entry['call'](msg, sys, model, **kwargs)
+        if result:
+            from .chat_logic import split_thinking
+            extracted, result = split_thinking(result)
+            if extracted and self.reasoning_enabled:
+                self.last_thinking = extracted
+        if self.last_completion is None:
+            self._record_completion(None, bool(result and result.strip()), bool(self.last_thinking))
+        if not result or not result.strip():
+            raise AIError("Il modello ha restituito una risposta vuota")
+        if (self.last_completion or {}).get("status") in ("length", "reasoning_exhausted"):
+            raise AIError("The model reached its output token limit before completing the response.")
+        if foreign_script(result, message, system, *(item.get("content", "") for item in hist or [])):
+            raise AIError(GARBLED_SCRIPT_MESSAGE)
+        attempt["status"] = "succeeded"
+        self._attempt_report(attempt)
+        return prepared.restore(result)
 
     def call_model(self, provider: str, model: str, user_message: str, system_prompt: str, max_tokens: int = None,
                    json_mode: bool = False):
@@ -1331,13 +1395,17 @@ class AIService:
             timeout=httpx.Timeout(self._int_config("ai_timeout_seconds", 120, 10, 600), connect=10.0),
         )
         response.raise_for_status()
-        message = response.json().get("message", {}) or {}
+        body = response.json()
+        message = body.get("message", {}) or {}
         # Confina il «sto pensando»: preferisci il campo nativo `thinking`; se assente
         # estrai eventuali tag <think> inlineati nel contenuto (fallback model-agnostico).
         from .chat_logic import split_thinking
         extracted, content = split_thinking(message.get("content", "") or "")
         thinking = "\n\n".join(part for part in (message.get("thinking"), extracted) if part)
         self.last_thinking = None if self.disable_thinking else ((thinking or "").strip() or None)
+        # «length»: num_predict finito prima della fine della risposta (spesso consumato dal
+        # ragionamento). Senza questo il testo tagliato passava come completo.
+        self._record_completion(body.get("done_reason"), bool(content.strip()), bool(thinking.strip()))
         return content
 
     def _call_llamacpp(self, user_message, system_prompt, model, max_tokens: int = 8000, history=None):
@@ -1383,12 +1451,19 @@ class AIService:
             user_message = f"CONTEXT OF PREVIOUS CONVERSATIONS:\n{conversation_summary}\n\n{user_message}"
         self.last_attempts = []
         last_error = None
-        for selected_provider, selected_model in self._targets(provider, model):
+        for (selected_provider, selected_model), recovery in self._attempt_targets(provider, model):
             content_seen = False
             reasoning_seen = False
             buffered_content = []
             attempt = {"provider": selected_provider, "model": selected_model, "status": "failed"}
             self.last_attempts.append(attempt)
+            # Ripresa senza ragionamento (vedi _attempt_targets): possibile solo finche' allo
+            # studente non e' arrivato niente, cioe' quando il modello ha solo pensato.
+            saved_override = self._reasoning_effort_override
+            if recovery:
+                attempt["recovery"] = recovery
+            if recovery == "no_reasoning":
+                self._reasoning_effort_override = "off"
             try:
                 entry, mt, msg, sys, hist, prepared = self._attempt_input(
                     selected_provider, selected_model, user_message, system_prompt, history, max_tokens, True)
@@ -1458,6 +1533,8 @@ class AIService:
                 if content_seen:
                     raise AIError("La risposta e stata interrotta dal modello; riprova il turno.") from exc
                 logger.warning("AI stream %s/%s failed before output (%s)", selected_provider, selected_model, type(exc).__name__)
+            finally:
+                self._reasoning_effort_override = saved_override
         if isinstance(last_error, ContextCapacityError):
             raise AIError(str(last_error)) from last_error
         raise AIError(f"Nessun modello configurato ha completato la risposta ({type(last_error).__name__}).") from last_error
