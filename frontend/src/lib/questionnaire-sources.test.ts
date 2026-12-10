@@ -22,6 +22,14 @@ test('the other five languages fill the questionnaire in, in app', () => {
     }
 });
 
+test('QPCS directs every interface language to the official questionnaire', () => {
+    for (const lang of ['it', 'en', 'es', 'fr', 'de', 'sv']) {
+        const source = questionnaireSource('QPCS', lang);
+        assert.equal(source?.kind, 'external');
+        assert.equal(source?.href, 'https://www.competenzestrategiche.it/QPCS/');
+    }
+});
+
 test('agent-led tools have nothing to fill in beforehand', () => {
     // Le credenziali valgono solo per il ramo italiano, e SAVICKAS e IDEA non
     // sono questionari: non devono offrire nessuna sorgente, in nessuna lingua.

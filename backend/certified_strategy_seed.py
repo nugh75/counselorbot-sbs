@@ -553,16 +553,16 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-emotion-regulation",
         "name_it": "Routine per la tensione prima della prova",
-        "recommended_when_it": "Quando S1 (gestione delle emozioni) e' un'area di crescita.",
+        "recommended_when_it": "Quando F2 (gestione dell’ansia) e' un'area di crescita.",
         "description_it": (
             "Preparare una routine breve e ripetibile prima di una verifica: respirazione "
             "lenta, riordino del materiale e una frase che riporti l'attenzione al compito "
             "invece che al giudizio; dopo la prova annotare quanto la tensione ha inciso "
             "davvero sul risultato."
         ),
-        "factor_codes": ["S1"],
+        "factor_codes": ["F2"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S1 emozioni ansia tensione prova respirazione routine",
+        "keywords": "F2 emozioni ansia tensione prova respirazione routine",
         "certified_by": "Import fonti competenze strategiche",
         "source_reference": QPCS_SOURCE,
         "sort_order": 120,
@@ -570,15 +570,15 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-ask-and-explain",
         "name_it": "Chiedere aiuto e rispiegare",
-        "recommended_when_it": "Quando S2 (competenza comunicativa) e' un'area di crescita.",
+        "recommended_when_it": "Quando F1 (collaborazione nel lavoro e nell’apprendimento) o F4 (controllo della comprensione) e' un'area di crescita.",
         "description_it": (
             "Allenare la comunicazione su un compito reale: preparare in anticipo una domanda "
             "precisa da rivolgere al docente o a un compagno e provare a rispiegare a voce un "
             "concetto appena studiato, notando dove la spiegazione si inceppa."
         ),
-        "factor_codes": ["S2"],
+        "factor_codes": ["F1", "F4"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S2 comunicazione chiedere aiuto spiegare gruppo ascolto",
+        "keywords": "F1 F4 comunicazione chiedere aiuto spiegare gruppo ascolto",
         "certified_by": "Import fonti competenze strategiche",
         "source_reference": QPCS_SOURCE,
         "sort_order": 121,
@@ -586,15 +586,15 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-perseverance-microsteps",
         "name_it": "Passi brevi e punto di ripresa",
-        "recommended_when_it": "Quando S3 (volonta' e perseveranza) e' un'area di crescita.",
+        "recommended_when_it": "Quando F3 (autoregolazione e volizione) e' un'area di crescita.",
         "description_it": (
             "Scomporre il compito lungo in passi da venti-venticinque minuti, ciascuno con un "
             "obiettivo dichiarato, e decidere in anticipo il punto da cui riprendere dopo "
             "l'interruzione, cosi' la ripartenza non dipende dalla motivazione del momento."
         ),
-        "factor_codes": ["S3"],
+        "factor_codes": ["F3"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S3 perseveranza volonta tempo scadenze passi obiettivi",
+        "keywords": "F3 perseveranza volonta tempo scadenze passi obiettivi",
         "certified_by": "Import fonti competenze strategiche",
         "source_reference": QPCS_SOURCE,
         "sort_order": 122,
@@ -602,15 +602,15 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-strategy-mix",
         "name_it": "Variare le strategie e distribuirle nel tempo",
-        "recommended_when_it": "Quando S4 (strategie e collaborazione) e' un'area di crescita.",
+        "recommended_when_it": "Quando F4 (metacognizione e processi riflessivi) e' un'area di crescita.",
         "description_it": (
             "Alternare le strategie in base al materiale invece di rileggere sempre: recupero "
             "attivo dai propri appunti, ripasso distribuito a distanza di giorni e una "
             "revisione condivisa con un compagno per verificare cio' che si e' capito."
         ),
-        "factor_codes": ["S4"],
+        "factor_codes": ["F4"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S4 strategie studio appunti ripasso collaborazione gruppo",
+        "keywords": "F4 strategie studio appunti ripasso collaborazione gruppo",
         "certified_by": "Import fonti competenze strategiche",
         "source_reference": f"{QPCS_SOURCE} {EVIDENCE_SOURCE}",
         "sort_order": 123,
@@ -618,15 +618,15 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-life-project-step",
         "name_it": "Dal progetto lontano al passo della settimana",
-        "recommended_when_it": "Quando S5 (fiducia e progetto di vita) e' un'area di crescita.",
+        "recommended_when_it": "Quando F5 (senso e prospettiva di vita e lavoro) o F6 (riconoscere una capacità che si può mettere in pratica) e' un'area di crescita.",
         "description_it": (
             "Tradurre un obiettivo formativo lontano in un passo verificabile entro la "
             "settimana, collegandolo a una capacita' che lo studente si riconosce gia', e "
             "fissare come capira' di averlo compiuto."
         ),
-        "factor_codes": ["S5"],
+        "factor_codes": ["F5", "F6"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S5 fiducia progetto di vita futuro obiettivi decisione",
+        "keywords": "F5 F6 fiducia progetto di vita futuro obiettivi decisione",
         "certified_by": "Import fonti competenze strategiche",
         "source_reference": QPCS_SOURCE,
         "sort_order": 124,
@@ -783,16 +783,16 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-emotion-name-and-scale",
         "name_it": "Dare un nome e una misura alla tensione",
-        "recommended_when_it": "Quando S1 (gestione delle emozioni) e' un'area di crescita.",
+        "recommended_when_it": "Quando F2 (gestione dell’ansia) e' un'area di crescita.",
         "description_it": (
             "Prima di iniziare a studiare o prima di una prova, scrivere che emozione si sta "
             "provando e darle un valore da uno a dieci; rifare la misura dopo dieci minuti di "
             "lavoro effettivo e confrontare i due numeri, perche' la tensione quasi sempre "
             "scende quando il compito e' cominciato."
         ),
-        "factor_codes": ["S1"],
+        "factor_codes": ["F2"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S1 emozioni ansia tensione misura consapevolezza avvio",
+        "keywords": "F2 emozioni ansia tensione misura consapevolezza avvio",
         "certified_by": "Bozza da revisionare",
         "source_reference": QPCS_SOURCE,
         "status": "draft",
@@ -801,15 +801,15 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-emotion-worry-window",
         "name_it": "La finestra delle preoccupazioni",
-        "recommended_when_it": "Quando S1 (gestione delle emozioni) e' un'area di crescita.",
+        "recommended_when_it": "Quando F2 (gestione dell’ansia) e' un'area di crescita.",
         "description_it": (
             "Riservare dieci minuti, sempre gli stessi, per scrivere di getto le preoccupazioni "
             "legate allo studio, e chiudere li' il foglio; quando un pensiero torna durante la "
             "sessione, rimandarlo alla finestra del giorno dopo invece di seguirlo."
         ),
-        "factor_codes": ["S1"],
+        "factor_codes": ["F2"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S1 preoccupazioni scrittura ansia prova rimuginio concentrazione",
+        "keywords": "F2 preoccupazioni scrittura ansia prova rimuginio concentrazione",
         "certified_by": "Bozza da revisionare",
         "source_reference": QPCS_SOURCE,
         "status": "draft",
@@ -818,15 +818,15 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-communication-listen-back",
         "name_it": "Ridire prima di rispondere",
-        "recommended_when_it": "Quando S2 (competenza comunicativa) e' un'area di crescita.",
+        "recommended_when_it": "Quando F1 (collaborazione nel lavoro e nell’apprendimento) e' un'area di crescita.",
         "description_it": (
             "In una discussione o in un lavoro di gruppo, riformulare con parole proprie la "
             "posizione dell'altro e chiedere conferma prima di esporre la propria: il "
             "malinteso emerge subito, e chi ascolta e' piu' disposto a fare lo stesso."
         ),
-        "factor_codes": ["S2"],
+        "factor_codes": ["F1"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S2 comunicazione ascolto riformulare gruppo discussione conflitto",
+        "keywords": "F1 comunicazione ascolto riformulare gruppo discussione conflitto",
         "certified_by": "Bozza da revisionare",
         "source_reference": QPCS_SOURCE,
         "status": "draft",
@@ -835,15 +835,15 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-communication-three-sentence-summary",
         "name_it": "Tre frasi per farsi capire",
-        "recommended_when_it": "Quando S2 (competenza comunicativa) e' un'area di crescita.",
+        "recommended_when_it": "Quando F1 (collaborazione nel lavoro e nell’apprendimento) e' un'area di crescita.",
         "description_it": (
             "Preparare la sintesi di cio' che si e' studiato in tre frasi — di che cosa parla, "
             "perche' conta, che cosa resta aperto — e usarla come apertura sia quando si "
             "espone sia quando si chiede aiuto, cosi' l'interlocutore sa da dove partire."
         ),
-        "factor_codes": ["S2"],
+        "factor_codes": ["F1"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S2 comunicazione sintesi esporre chiedere aiuto chiarezza",
+        "keywords": "F1 comunicazione sintesi esporre chiedere aiuto chiarezza",
         "certified_by": "Bozza da revisionare",
         "source_reference": QPCS_SOURCE,
         "status": "draft",
@@ -852,15 +852,15 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-perseverance-if-then",
         "name_it": "Piano se-allora per gli ostacoli",
-        "recommended_when_it": "Quando S3 (volonta' e perseveranza) e' un'area di crescita.",
+        "recommended_when_it": "Quando F3 (autoregolazione e volizione) e' un'area di crescita.",
         "description_it": (
             "Individuare in anticipo l'ostacolo che con piu' probabilita' fara' interrompere lo "
             "studio e scrivere la risposta gia' decisa nella forma \"se succede X, allora "
             "faccio Y\": nel momento critico non serve piu' decidere, basta eseguire."
         ),
-        "factor_codes": ["S3"],
+        "factor_codes": ["F3"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S3 perseveranza ostacoli intenzioni se allora interruzioni piano",
+        "keywords": "F3 perseveranza ostacoli intenzioni se allora interruzioni piano",
         "certified_by": "Bozza da revisionare",
         "source_reference": f"{QPCS_SOURCE} Gollwitzer, implementation intentions.",
         "status": "draft",
@@ -869,15 +869,15 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-perseverance-visible-progress",
         "name_it": "Rendere visibile l'avanzamento",
-        "recommended_when_it": "Quando S3 (volonta' e perseveranza) e' un'area di crescita.",
+        "recommended_when_it": "Quando F3 (autoregolazione e volizione) o F6 (riconoscere ciò che si riesce a fare) e' un'area di crescita.",
         "description_it": (
             "Tenere una traccia visibile delle sessioni portate a termine — non delle ore "
             "passate al tavolo — cosi' la costanza si misura su cio' che si e' concluso; "
             "dopo un'interruzione si riparte dalla traccia, non da zero."
         ),
-        "factor_codes": ["S3"],
+        "factor_codes": ["F3", "F6"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S3 costanza avanzamento tracciamento sessioni motivazione ripresa",
+        "keywords": "F3 F6 costanza avanzamento tracciamento sessioni motivazione ripresa",
         "certified_by": "Bozza da revisionare",
         "source_reference": QPCS_SOURCE,
         "status": "draft",
@@ -886,15 +886,15 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-collaboration-role-split",
         "name_it": "Ruoli espliciti nel lavoro di gruppo",
-        "recommended_when_it": "Quando S4 (strategie e collaborazione) e' un'area di crescita.",
+        "recommended_when_it": "Quando F1 (collaborazione nel lavoro e nell’apprendimento) e' un'area di crescita.",
         "description_it": (
             "Prima di cominciare un lavoro di gruppo, mettere per iscritto chi fa che cosa "
             "entro quando e chi ricompone i pezzi: la parte piu' fragile di un lavoro condiviso "
             "non e' l'esecuzione, e' il punto in cui i contributi si uniscono."
         ),
-        "factor_codes": ["S4"],
+        "factor_codes": ["F1"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S4 collaborazione gruppo ruoli scadenze coordinamento",
+        "keywords": "F1 collaborazione gruppo ruoli scadenze coordinamento",
         "certified_by": "Bozza da revisionare",
         "source_reference": QPCS_SOURCE,
         "status": "draft",
@@ -903,15 +903,15 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-strategy-fit-to-material",
         "name_it": "Scegliere la strategia in base al materiale",
-        "recommended_when_it": "Quando S4 (strategie e collaborazione) e' un'area di crescita.",
+        "recommended_when_it": "Quando F4 (metacognizione e processi riflessivi) e' un'area di crescita.",
         "description_it": (
             "Distinguere cio' che va ricordato a memoria da cio' che va capito e applicato, e "
             "assegnare a ciascuno la tecnica adatta: recupero attivo e ripasso distribuito per "
             "il primo, spiegazione a se' stessi ed esempi propri per il secondo."
         ),
-        "factor_codes": ["S4"],
+        "factor_codes": ["F4"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S4 strategie materiale memoria comprensione recupero attivo ripasso",
+        "keywords": "F4 strategie materiale memoria comprensione recupero attivo ripasso",
         "certified_by": "Bozza da revisionare",
         "source_reference": f"{QPCS_SOURCE} {EVIDENCE_SOURCE}",
         "status": "draft",
@@ -920,15 +920,15 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-confidence-evidence-log",
         "name_it": "Registro delle prove di competenza",
-        "recommended_when_it": "Quando S5 (fiducia e progetto di vita) e' un'area di crescita.",
+        "recommended_when_it": "Quando F6 (percezione di competenza) e' un'area di crescita.",
         "description_it": (
             "Per due settimane annotare ogni giorno un fatto in cui si e' riusciti in qualcosa "
             "di non banale, con l'ostacolo che c'era: la fiducia cresce su un elenco di prove "
             "verificabili, non su un incoraggiamento generico."
         ),
-        "factor_codes": ["S5"],
+        "factor_codes": ["F6"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S5 fiducia autoefficacia prove registro riuscite ostacoli",
+        "keywords": "F6 fiducia autoefficacia prove registro riuscite ostacoli",
         "certified_by": "Bozza da revisionare",
         "source_reference": QPCS_SOURCE,
         "status": "draft",
@@ -937,19 +937,36 @@ DEFAULT_CERTIFIED_STRATEGIES: list[dict[str, Any]] = [
     {
         "slug": "qpcs-life-project-two-paths",
         "name_it": "Due strade, gli stessi criteri",
-        "recommended_when_it": "Quando S5 (fiducia e progetto di vita) e' un'area di crescita.",
+        "recommended_when_it": "Quando F5 (senso e prospettiva di vita e lavoro) e' un'area di crescita.",
         "description_it": (
             "Descrivere due percorsi formativi possibili e confrontarli sugli stessi tre "
             "criteri, scelti dallo studente prima di guardare le opzioni: cosi' il confronto "
             "non si sposta ogni volta sul criterio che favorisce l'opzione preferita."
         ),
-        "factor_codes": ["S5"],
+        "factor_codes": ["F5"],
         "questionnaire_types": ["QPCS"],
-        "keywords": "S5 progetto di vita scelta criteri confronto percorsi futuro",
+        "keywords": "F5 progetto di vita scelta criteri confronto percorsi futuro",
         "certified_by": "Bozza da revisionare",
         "source_reference": QPCS_SOURCE,
         "status": "draft",
         "sort_order": 159,
+    },
+    {
+        "slug": "qpcs-life-project-meaningful-activity",
+        "name_it": "Riconoscere le attività che danno senso",
+        "recommended_when_it": "Quando F5 (senso e prospettiva di vita e lavoro) e' un'area di crescita.",
+        "description_it": (
+            "Confrontare due attività recenti di studio o di lavoro e annotare che cosa "
+            "si è fatto, per chi contava e perché. Usare un criterio emerso dal confronto "
+            "per scegliere quale opportunità approfondire."
+        ),
+        "factor_codes": ["F5"],
+        "questionnaire_types": ["QPCS"],
+        "keywords": "F5 senso valori prospettiva scelte opportunità lavoro studio",
+        "certified_by": "Bozza da revisionare",
+        "source_reference": QPCS_SOURCE,
+        "status": "draft",
+        "sort_order": 160,
     },
     {
         "slug": "qpcc-speaking-question-first",

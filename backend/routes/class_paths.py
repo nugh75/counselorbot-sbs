@@ -1164,8 +1164,9 @@ async def launch_step(path_id: int, step_id: int, current_user=Depends(auth.get_
         if plan.delivery_mode == "external_it"
         else None
     )
-    if plan.instrument_code == "QPCC":
-        from ..qpcc import FACTORS
+    if plan.instrument_code in ("QPCS", "QPCC"):
+        from .. import qpcs, qpcc
+        FACTORS = (qpcs if plan.instrument_code == "QPCS" else qpcc).FACTORS
         score_factors = [{"code": factor["code"], "label_i18n": factor["labels"],
                           "label_it": factor["labels"]["it"], "label_en": factor["labels"]["en"]}
                          for factor in FACTORS]

@@ -1755,7 +1755,7 @@ def test_profile_step_serves_the_factor_prompt_of_its_instrument():
     # I prompt di analisi fattori QPCS/QPCC/QAP esistevano senza uno step che li
     # usasse. Ora il primo passo dopo il patto legge il profilo e li serve.
     for questionnaire_type, step_id, key, code in (
-        ("QPCS", "qpcs-profilo", "prompt_qpcs_factor", "S1"),
+        ("QPCS", "qpcs-profilo", "prompt_qpcs_factor", "F1"),
         ("QPCC", "qpcc-profilo", "prompt_qpcc_factor", "V1"),
         ("QAP", "qap-profilo", "prompt_qap_factor", "AD1"),
     ):
@@ -1816,7 +1816,7 @@ def test_qpcs_welcome_prompt_is_actually_served_on_the_first_step():
         "phase": "qpcs-intro",
         "use_phase_prompt": True,
         "message": "",
-        "scores_context": "C1: 5/9",
+        "scores_context": "\n".join(f"F{i}: 5/9" for i in range(1, 7)),
         "session_id": "prompt-audit-qpcs-welcome",
         "include_knowledge": False,
         "include_history": False,

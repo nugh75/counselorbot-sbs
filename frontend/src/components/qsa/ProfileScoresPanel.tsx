@@ -74,7 +74,7 @@ export function useScoreGroups(questionnaireType: string, scores: Record<string,
         if (!questionnaire) return [];
         return questionnaire.factorPrefix.map(prefix => ({
             prefix,
-            label: questionnaire.id === 'QPCC' ? t(`dimension.QPCC.${prefix}`) : SIDEBAR_PREFIXES.has(prefix) ? t(`sidebar.${prefix}`) : prefix,
+            label: questionnaire.id === 'QPCC' ? t(`dimension.QPCC.${prefix}`) : prefix === 'F' ? t('profile.section.F') : SIDEBAR_PREFIXES.has(prefix) ? t(`sidebar.${prefix}`) : prefix,
             entries: Object.entries(scores)
                 .filter(([k]) => k.startsWith(prefix))
                 .sort(([a], [b]) => a.localeCompare(b)),

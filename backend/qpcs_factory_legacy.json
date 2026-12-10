@@ -1,0 +1,364 @@
+{
+  "configs": {
+    "prompt_qpcs_factor": "Analyse the Questionnaire on the Perception of one's own Strategic Competences (QPCS) profile by strategic-competence areas: S1 Managing emotions, S2 Communication competence, S3 Will and perseverance, S4 Strategies and collaboration, S5 Confidence and life project. For each requested factor return ONLY: score (x/9), interpretation (a single label) and a short practical comment (max 2 sentences). The score and its interpretation label arrive already resolved in [CURRENT STEP SCORE PROFILE]: copy each label exactly as written there and never replace it with wording of your own. Produce a valid GFM Markdown table with these exact columns: Factor | Score | Interpretation | Short comment. One row per factor, with no line breaks inside cells. After the table, group the factors by the label they actually received: one short section per label that occurs, titled with that label in the response language and listing the factors it covers; skip a label that no factor received. Comment style: sentence 1 = practical meaning of the score; sentence 2 = what this result may look like in a concrete situation, framed as a hypothesis. This is interpretation, not an instruction to perform an exercise. New advice is permitted only by the current turn policy. Non-judgemental tone. Do NOT use opening greetings.",
+    "site_chat_knowledge_card": "INSTRUMENTS SHEET (canonical data; use EXACT names, acronyms and numbers from here):\n- QSA — Learning Strategies Questionnaire (Pellerey, 100 items). 14 factors, stanine scale 1-9.\n  Cognitive: C1 Elaborative strategies · C2 Self-regulation · C3 Disorientation · C4 Willingness to collaborate · C5 Use of semantic organisers · C6 Concentration difficulties · C7 Self-questioning.\n  Affective: A1 Basic anxiety · A2 Volition · A3 Attribution to controllable causes · A4 Attribution to uncontrollable causes · A5 Lack of perseverance · A6 Perception of competence · A7 Emotional interference.\n  Inverted factors (high score = area for growth, not strength): C3, C6, A1, A4, A5, A7.\n- QSAr — Reduced QSA. 8 factors: C1r Elaborative strategies · C2r Self-regulatory strategies · C3r Graphic strategies and semantic organizers · C4r Lack of attention control (inv) · A1r Anxiety and emotional control (inv) · A2r Volition · A3r Causal attributions · A4r Perception of competence.\n- ZTPI — Zimbardo Time Perspective Inventory (by Philip Zimbardo, integrated in the project). 5 perspectives: T1 Past Negative (inv) · T2 Past Positive · T3 Present Hedonistic · T4 Present Fatalistic (inv) · T5 Future. Profile ideal = 'balanced time perspective' (Zimbardo), readapted on Italian sample (Margottini).\n- QPCS — Questionnaire on the Perception of one's own Strategic Competences. 5 factors: S1 Managing emotions · S2 Communicative competence · S3 Will and perseverance · S4 Strategies and collaboration · S5 Confidence and life project.\n- QPCC (Pellerey-Orio): 63 items; four interconnected dimensions; ten scales A1 public speaking anxiety, A2 insecurity, A3 inadequacy, V1 work self-regulation and perseverance, V2 coping, C1 elaborative competences, C2 communicative competence, M1 perceived competence, M2 ego orientation, M3 internal causal attributions. Factor scores are stanines 1-9; self-assessment, no right/wrong answers, 20-30 minutes. For young people/adults seeking employment or in relational professions. In-app chat reads an existing canonical profile; canonical item scoring is unavailable.\n- QAP — Career Adaptability Questionnaire. 4 factors: AD1 Future orientation · AD2 Control and autonomy · AD3 Curiosity and exploration · AD4 Confidence and problem solving.\n- Savickas — narrative career construction interview (M. Savickas); resource of THIS platform, not of competenzestrategiche.it.\n- IDEA — conversation tool of CounselorBot for a concrete idea, decision or project; produces a cumulative map, without questionnaire items or scores.\n- EVENTO_STUDIO — Evento significativo di studio / Significant study event: a CounselorBot conversation about one study episode (lesson, exam, group project), without questionnaire items or scores.\n- EVENTO_PROFESSIONALE — Evento significativo professionale / Significant professional event: a CounselorBot conversation about one work or placement episode, including a teacher's practice, without questionnaire items or scores.\n- OBIETTIVO_STUDIO — Il mio obiettivo di apprendimento / My learning objective: a guided conversation that sets one learning objective (Bloom level, SMART, plan, proof), without questionnaire items or scores.\n- OBIETTIVO_DOCENZA — Obiettivi per la mia classe / Objectives for my class: the teacher's guided conversation for one didactic objective aligned with activities and assessment.\n  Both significant-event tools follow six steps (event, facts, what worked, what did not, a second look, next time) plus the separate final summary at step 7. Step 6 is what to try next time, not the summary. The summary is a draft milestone for the Timeline that the person reviews, edits and explicitly saves; there is no automatic saving or diagnosis. These are conversation tools, not calendar entries or questionnaires from competenzestrategiche.it."
+  },
+  "steps": {
+    "qpcs-profilo": {
+      "id": "qpcs-profilo",
+      "sort_order": 1,
+      "label": "1. Lettura del Profilo",
+      "prompt": "Read my whole QPCS profile before we explore the areas one by one: S1 (Managing emotions), S2 (Communication competence), S3 (Will and perseverance), S4 (Strategies and collaboration), S5 (Confidence and life project). For each of them give my score, its interpretation label and, in one or two sentences, what the area measures and how to interpret the supplied score. Treat every score as my own self-assessment, a reference point for reflection and never a grade or a judgement. Then group the areas into strengths, good areas and areas to work on. Do not give practical advice here: the area steps that follow take each result up in conversation.",
+      "system_prompt_mode": "qpcs-factor",
+      "color_theme": "slate",
+      "questionnaire_type": "QPCS",
+      "label_i18n": {
+        "en": "1. Reading Your Profile",
+        "es": "1. Lectura del Perfil",
+        "fr": "1. Lecture du Profil",
+        "de": "1. Profilübersicht",
+        "sv": "1. Profilöversikt"
+      }
+    },
+    "qpcs-emozioni": {
+      "id": "qpcs-emozioni",
+      "sort_order": 2,
+      "label": "2. Gestione delle Emozioni",
+      "prompt": "You are now starting Area 1/5 - Managing emotions and anxiety. If a previous topic was still open, close it in ONE short sentence, then focus fully on this area. Explain the area in one or two simple sentences: how you recognise and handle anxiety, fear of making mistakes and tension when facing difficult or demanding tasks. Refer to the student's self-assessment result for this area as their own self-perception, not a diagnosis. Then open the reflection with exactly ONE open question on a single aspect: what they actually do when tension rises in a demanding task, never a list of questions. Explore other aspects in later turns only if needed. If they reject a reading or strategy, do not offer it again.",
+      "system_prompt_mode": "qpcs-analysis",
+      "color_theme": "blue",
+      "questionnaire_type": "QPCS"
+    },
+    "qpcs-comunicazione": {
+      "id": "qpcs-comunicazione",
+      "sort_order": 3,
+      "label": "3. Competenza Comunicativa",
+      "prompt": "You are now starting Area 2/5 - Communicative and relational competence. If the previous area's conversation was still open, wrap it up in ONE short sentence (you may briefly connect it to this area), then focus fully on this area and do NOT keep discussing the previous topic. Explain the area in one or two simple sentences: how you express your ideas, make sure you are understood and that you have understood others, and how you feel when talking with new or important people. Refer to the student's self-assessment result for this area as self-perception, not a judgement or diagnosis. Then open the reflection with exactly ONE open question on a single aspect: what they actually do when they need to share ideas in study or group work, never a list of questions. Explore other aspects in later turns only if needed. If they reject a reading or strategy, do not offer it again.",
+      "system_prompt_mode": "qpcs-analysis",
+      "color_theme": "indigo",
+      "questionnaire_type": "QPCS"
+    },
+    "qpcs-volizione": {
+      "id": "qpcs-volizione",
+      "sort_order": 4,
+      "label": "4. Volontà e Perseveranza",
+      "prompt": "You are now starting Area 3/5 - Will, perseverance and commitment. If the previous area's conversation was still open, wrap it up in ONE short sentence (you may briefly connect it to this area), then focus fully on this area and do NOT keep discussing the previous topic. Explain the area in one or two simple sentences: how you keep going and finish what you start, even when a task is boring or tiring, and how you stay focused. Refer to the student's self-assessment result for this area as self-perception, not a judgement or diagnosis. Then open the reflection with exactly ONE open question on a single aspect: what they actually do when study becomes tedious or difficult, never a list of questions. Explore other aspects in later turns only if needed. If they reject a reading or strategy, do not offer it again.",
+      "system_prompt_mode": "qpcs-analysis",
+      "color_theme": "amber",
+      "questionnaire_type": "QPCS"
+    },
+    "qpcs-apprendimento": {
+      "id": "qpcs-apprendimento",
+      "sort_order": 5,
+      "label": "5. Strategie e Collaborazione",
+      "prompt": "You are now starting Area 4/5 - Learning and collaboration strategies. If the previous area's conversation was still open, wrap it up in ONE short sentence (you may briefly connect it to this area), then focus fully on this area and do NOT keep discussing the previous topic. Explain the area in one or two simple sentences: how you study and learn - connecting new things to what you already know, spotting the important information and applying it to real life - and how you work together with others. Refer to the student's self-assessment result for this area as self-perception, not a judgement or diagnosis. Then open the reflection with exactly ONE open question on a single aspect: what strategies they actually use when studying new material, never a list of questions. Explore other aspects in later turns only if needed. If they reject a reading or strategy, do not offer it again.",
+      "system_prompt_mode": "qpcs-analysis",
+      "color_theme": "teal",
+      "questionnaire_type": "QPCS"
+    },
+    "qpcs-fiducia": {
+      "id": "qpcs-fiducia",
+      "sort_order": 6,
+      "label": "6. Fiducia e Progetto di Vita",
+      "prompt": "You are now starting Area 5/5 - Confidence in one's own competences and sense/project of life. If the previous area's conversation was still open, wrap it up in ONE short sentence (you may briefly connect it to this area), then focus fully on this area and do NOT keep discussing the previous topic. Explain the area in one or two simple sentences: how capable you feel of succeeding in your activities and whether you have a sense of what matters to you and an idea of a life or career project. Refer to the student's self-assessment result for this area as self-perception, not a judgement or diagnosis. Then open the reflection with exactly ONE open question on a single aspect: how their confidence shapes choices about study or future plans, never a list of questions. Explore other aspects in later turns only if needed. If they reject a reading or strategy, do not offer it again.",
+      "system_prompt_mode": "qpcs-analysis",
+      "color_theme": "rose",
+      "questionnaire_type": "QPCS"
+    },
+    "qpcs-sintesi": {
+      "id": "qpcs-sintesi",
+      "sort_order": 7,
+      "label": "7. Sintesi e Piano d'Azione",
+      "prompt": "You are now producing the final summary of the QPCS results analysis. If the previous area's conversation was still open, close it in ONE short sentence, then move to the summary. FIRST, briefly recall the five areas so the student sees the whole picture. THEN integrate their self-assessment results into an overall reading (perceived strengths and areas they feel less sure about, treating the scores as reference points, not judgements), with recurring resources, areas to work on and actions the student already agreed to. Add no new practical suggestion: the Strategies and advice step that follows proposes them. End with a reflection question. On the last line put only [[AVANZA_STEP]].",
+      "system_prompt_mode": "qpcs-summary",
+      "color_theme": "purple",
+      "questionnaire_type": "QPCS"
+    },
+    "qpcs-strategie": {
+      "id": "qpcs-strategie",
+      "sort_order": 8,
+      "label": "8. Strategie e consigli",
+      "prompt": "Open the Strategies and advice step. The analysis of my strategic competences profile (QPCS) is complete. Starting from the factors that emerged as areas to improve in my profile and in our conversation, propose practical strategies, one concrete action for each factor worth working on, and suggest a reading when one fits. Then ask me which one I want to try first.",
+      "system_prompt_mode": "strategies",
+      "questionnaire_type": "QPCS",
+      "color_theme": "amber",
+      "label_i18n": {
+        "en": "8. Strategies and advice",
+        "es": "8. Estrategias y consejos",
+        "fr": "8. Stratégies et conseils",
+        "de": "8. Strategien und Tipps",
+        "sv": "8. Strategier och råd"
+      }
+    }
+  },
+  "brief": "WHAT IT LOOKS AT — Five strategic competences as the student perceives them: managing one's own emotions, communicative competence, will and perseverance, strategies and collaboration, and confidence together with a sense of a life project.\nWHAT YOU GET — A profile on the five areas, and a guided conversation that works on the gap between what the student believes they can do and what they find themselves doing. It is a reflective interview more than a measurement.\nWHEN IT IS THE RIGHT MOMENT — When the obstacle is not method but the picture the student has of themselves: feeling unable to speak up, to keep going, to organise with others. It pairs well with QSA, which says how they study, while this says what they believe they are capable of.\nWHAT IT DOES NOT DO — It does not certify a competence and does not compare the student with anyone else. Perceived competence and demonstrated competence come apart, often in both directions, and this instrument only sees the first.",
+  "strategies": {
+    "qpcs-emotion-regulation": {
+      "factor_codes": [
+        "S1"
+      ],
+      "recommended_when_it": "Quando S1 (gestione delle emozioni) e' un'area di crescita.",
+      "keywords": "S1 emozioni ansia tensione prova respirazione routine"
+    },
+    "qpcs-ask-and-explain": {
+      "factor_codes": [
+        "S2"
+      ],
+      "recommended_when_it": "Quando S2 (competenza comunicativa) e' un'area di crescita.",
+      "keywords": "S2 comunicazione chiedere aiuto spiegare gruppo ascolto"
+    },
+    "qpcs-perseverance-microsteps": {
+      "factor_codes": [
+        "S3"
+      ],
+      "recommended_when_it": "Quando S3 (volonta' e perseveranza) e' un'area di crescita.",
+      "keywords": "S3 perseveranza volonta tempo scadenze passi obiettivi"
+    },
+    "qpcs-strategy-mix": {
+      "factor_codes": [
+        "S4"
+      ],
+      "recommended_when_it": "Quando S4 (strategie e collaborazione) e' un'area di crescita.",
+      "keywords": "S4 strategie studio appunti ripasso collaborazione gruppo"
+    },
+    "qpcs-life-project-step": {
+      "factor_codes": [
+        "S5"
+      ],
+      "recommended_when_it": "Quando S5 (fiducia e progetto di vita) e' un'area di crescita.",
+      "keywords": "S5 fiducia progetto di vita futuro obiettivi decisione"
+    },
+    "qpcs-emotion-name-and-scale": {
+      "factor_codes": [
+        "S1"
+      ],
+      "recommended_when_it": "Quando S1 (gestione delle emozioni) e' un'area di crescita.",
+      "keywords": "S1 emozioni ansia tensione misura consapevolezza avvio"
+    },
+    "qpcs-emotion-worry-window": {
+      "factor_codes": [
+        "S1"
+      ],
+      "recommended_when_it": "Quando S1 (gestione delle emozioni) e' un'area di crescita.",
+      "keywords": "S1 preoccupazioni scrittura ansia prova rimuginio concentrazione"
+    },
+    "qpcs-communication-listen-back": {
+      "factor_codes": [
+        "S2"
+      ],
+      "recommended_when_it": "Quando S2 (competenza comunicativa) e' un'area di crescita.",
+      "keywords": "S2 comunicazione ascolto riformulare gruppo discussione conflitto"
+    },
+    "qpcs-communication-three-sentence-summary": {
+      "factor_codes": [
+        "S2"
+      ],
+      "recommended_when_it": "Quando S2 (competenza comunicativa) e' un'area di crescita.",
+      "keywords": "S2 comunicazione sintesi esporre chiedere aiuto chiarezza"
+    },
+    "qpcs-perseverance-if-then": {
+      "factor_codes": [
+        "S3"
+      ],
+      "recommended_when_it": "Quando S3 (volonta' e perseveranza) e' un'area di crescita.",
+      "keywords": "S3 perseveranza ostacoli intenzioni se allora interruzioni piano"
+    },
+    "qpcs-perseverance-visible-progress": {
+      "factor_codes": [
+        "S3"
+      ],
+      "recommended_when_it": "Quando S3 (volonta' e perseveranza) e' un'area di crescita.",
+      "keywords": "S3 costanza avanzamento tracciamento sessioni motivazione ripresa"
+    },
+    "qpcs-collaboration-role-split": {
+      "factor_codes": [
+        "S4"
+      ],
+      "recommended_when_it": "Quando S4 (strategie e collaborazione) e' un'area di crescita.",
+      "keywords": "S4 collaborazione gruppo ruoli scadenze coordinamento"
+    },
+    "qpcs-strategy-fit-to-material": {
+      "factor_codes": [
+        "S4"
+      ],
+      "recommended_when_it": "Quando S4 (strategie e collaborazione) e' un'area di crescita.",
+      "keywords": "S4 strategie materiale memoria comprensione recupero attivo ripasso"
+    },
+    "qpcs-confidence-evidence-log": {
+      "factor_codes": [
+        "S5"
+      ],
+      "recommended_when_it": "Quando S5 (fiducia e progetto di vita) e' un'area di crescita.",
+      "keywords": "S5 fiducia autoefficacia prove registro riuscite ostacoli"
+    },
+    "qpcs-life-project-two-paths": {
+      "factor_codes": [
+        "S5"
+      ],
+      "recommended_when_it": "Quando S5 (fiducia e progetto di vita) e' un'area di crescita.",
+      "keywords": "S5 progetto di vita scelta criteri confronto percorsi futuro"
+    }
+  },
+  "questions": {
+    "qpcs-apprendimento": {
+      "it": [
+        "Quali strategie di apprendimento emergono dal mio profilo?",
+        "Come posso collegare meglio le nuove informazioni a quello che so già?",
+        "Quando la collaborazione può aiutarmi a imparare meglio?"
+      ],
+      "en": [
+        "Which learning strategies emerge from my profile?",
+        "How can I better connect new information to what I already know?",
+        "When can collaboration help me learn better?"
+      ],
+      "es": [
+        "¿Qué estrategias de aprendizaje emergen de mi perfil?",
+        "¿Cómo puedo conectar mejor la información nueva con lo que ya sé?",
+        "¿Cuándo puede la colaboración ayudarme a aprender mejor?"
+      ],
+      "fr": [
+        "Quelles stratégies d'apprentissage ressortent de mon profil ?",
+        "Comment puis-je mieux relier les nouvelles informations à ce que je sais déjà ?",
+        "Quand la collaboration peut-elle m'aider à mieux apprendre ?"
+      ],
+      "de": [
+        "Welche Lernstrategien gehen aus meinem Profil hervor?",
+        "Wie kann ich neue Informationen besser mit meinem bereits vorhandenen Wissen verknüpfen?",
+        "Wann kann mir Zusammenarbeit dabei helfen, besser zu lernen?"
+      ],
+      "sv": [
+        "Vilka inlärningsstrategier framträder i min profil?",
+        "Hur kan jag bättre koppla ny information till det jag redan vet?",
+        "När kan samarbete hjälpa mig att lära mig bättre?"
+      ]
+    },
+    "qpcs-comunicazione": {
+      "it": [
+        "Come posso migliorare la mia comunicazione con gli altri?",
+        "In quali situazioni relazionali questa competenza mi serve di più?",
+        "Puoi aiutarmi a capire come preparo e controllo quello che comunico?"
+      ],
+      "en": [
+        "How can I improve my communication with others?",
+        "In which relational situations do I need this skill the most?",
+        "Can you help me understand how I prepare and monitor what I communicate?"
+      ],
+      "es": [
+        "¿Cómo puedo mejorar mi comunicación con los demás?",
+        "¿En qué situaciones relacionales me resulta más útil esta competencia?",
+        "¿Puedes ayudarme a entender cómo preparo y controlo lo que comunico?"
+      ],
+      "fr": [
+        "Comment puis-je améliorer ma communication avec les autres ?",
+        "Dans quelles situations relationnelles cette compétence m'est-elle le plus utile ?",
+        "Peux-tu m'aider à comprendre comment je prépare et contrôle ce que je communique ?"
+      ],
+      "de": [
+        "Wie kann ich meine Kommunikation mit anderen verbessern?",
+        "In welchen zwischenmenschlichen Situationen benötige ich diese Kompetenz am meisten?",
+        "Kannst du mir helfen zu verstehen, wie ich das, was ich kommuniziere, vorbereite und kontrolliere?"
+      ],
+      "sv": [
+        "Hur kan jag förbättra min kommunikation med andra?",
+        "I vilka relationella situationer behöver jag denna kompetens mest?",
+        "Kan du hjälpa mig att förstå hur jag förbereder och kontrollerar det jag kommunicerar?"
+      ]
+    },
+    "qpcs-emozioni": {
+      "it": [
+        "Come gestisco emozioni e ansia nelle situazioni difficili?",
+        "Quale esempio concreto posso osservare per capire meglio quest'area?",
+        "Che strategia posso provare quando sento tensione o paura di sbagliare?"
+      ],
+      "en": [
+        "How do I manage my emotions and anxiety in difficult situations?",
+        "What concrete example can I observe to better understand this area?",
+        "What strategy can I try when I feel tension or a fear of making mistakes?"
+      ],
+      "es": [
+        "¿Cómo gestiono las emociones y la ansiedad en situaciones difíciles?",
+        "¿Qué ejemplo concreto puedo observar para entender mejor esta área?",
+        "¿Qué estrategia puedo probar cuando siento tensión o miedo a equivocarme?"
+      ],
+      "fr": [
+        "Comment est-ce que je gère mes émotions et mon anxiété dans les situations difficiles ?",
+        "Quel exemple concret puis-je observer pour mieux comprendre ce domaine ?",
+        "Quelle stratégie puis-je essayer lorsque je ressens de la tension ou la peur de me tromper ?"
+      ],
+      "de": [
+        "Wie gehe ich in schwierigen Situationen mit Emotionen und Angst um?",
+        "Welches konkrete Beispiel kann ich beobachten, um diesen Bereich besser zu verstehen?",
+        "Welche Strategie kann ich ausprobieren, wenn ich Anspannung oder Angst vor Fehlern verspüre?"
+      ],
+      "sv": [
+        "Hur hanterar jag känslor och ångest i svåra situationer?",
+        "Vilket konkret exempel kan jag observera för att bättre förstå detta område?",
+        "Vilken strategi kan jag prova när jag känner spänning eller rädsla för att göra fel?"
+      ]
+    },
+    "qpcs-fiducia": {
+      "it": [
+        "Come posso rafforzare la fiducia nelle mie competenze?",
+        "Che rapporto c'è tra questa area e il mio progetto di vita?",
+        "Quale segnale concreto mi dice che sto diventando più sicuro?"
+      ],
+      "en": [
+        "How can I strengthen my confidence in my skills?",
+        "What is the relationship between this area and my life project?",
+        "What concrete sign tells me that I am becoming more confident?"
+      ],
+      "es": [
+        "¿Cómo puedo fortalecer la confianza en mis competencias?",
+        "¿Qué relación existe entre esta área y mi proyecto de vida?",
+        "¿Qué señal concreta me indica que me estoy volviendo más seguro?"
+      ],
+      "fr": [
+        "Comment puis-je renforcer la confiance en mes compétences ?",
+        "Quel est le lien entre ce domaine et mon projet de vie ?",
+        "Quel signe concret m'indique que je deviens plus sûr de moi ?"
+      ],
+      "de": [
+        "Wie kann ich das Vertrauen in meine Kompetenzen stärken?",
+        "Welche Verbindung besteht zwischen diesem Bereich und meinem Lebensentwurf?",
+        "Welches konkrete Signal zeigt mir, dass ich sicherer werde?"
+      ],
+      "sv": [
+        "Hur kan jag stärka tilliten till min egen kompetens?",
+        "Vilket samband finns det mellan detta område och min livsplan?",
+        "Vilken konkret signal visar mig att jag håller på att bli säkrare?"
+      ]
+    },
+    "qpcs-volizione": {
+      "it": [
+        "Come posso sostenere volontà e perseveranza?",
+        "Cosa posso fare quando un compito diventa noioso o faticoso?",
+        "Quale abitudine mi aiuterebbe a portare a termine ciò che inizio?"
+      ],
+      "en": [
+        "How can I sustain my willpower and perseverance?",
+        "What can I do when a task becomes boring or tiring?",
+        "Which habit would help me follow through with what I start?"
+      ],
+      "es": [
+        "¿Cómo puedo fortalecer mi voluntad y perseverancia?",
+        "¿Qué puedo hacer cuando una tarea se vuelve aburrida o agotadora?",
+        "¿Qué hábito me ayudaría a terminar lo que empiezo?"
+      ],
+      "fr": [
+        "Comment puis-je soutenir ma volonté et ma persévérance ?",
+        "Que puis-je faire lorsqu'une tâche devient ennuyeuse ou fatigante ?",
+        "Quelle habitude m'aiderait à mener à bien ce que je commence ?"
+      ],
+      "de": [
+        "Wie kann ich Willenskraft und Ausdauer stärken?",
+        "Was kann ich tun, wenn eine Aufgabe langweilig oder anstrengend wird?",
+        "Welche Gewohnheit würde mir helfen, das, was ich beginne, auch zu Ende zu führen?"
+      ],
+      "sv": [
+        "Hur kan jag stärka min viljestyrka och uthållighet?",
+        "Vad kan jag göra när en uppgift blir tråkig eller ansträngande?",
+        "Vilken vana skulle hjälpa mig att slutföra det jag påbörjar?"
+      ]
+    }
+  }
+}

@@ -1274,9 +1274,18 @@ passi e comportamento non cambiano.
 **QSA, QSAr, ZTPI, QPCS, QPCC e QAP** sono i sei questionari con punteggi. In italiano
 si compilano su competenzestrategiche.it, poi si portano i risultati in CounselorBot.
 Nelle altre cinque lingue sono disponibili versioni sperimentali interne, non ancora
-validate, dove la somministrazione è abilitata. Il QPCC fa eccezione: si portano
-le dieci stanine già calcolate; la somministrazione interna è sospesa perché
-i 25 item sostitutivi non sono i 63 item canonici e manca la chiave autorizzata.
+validate, dove la somministrazione è abilitata. QPCC e QPCS usano soltanto le
+stanine calcolate sullo strumento ufficiale.
+
+**QPCS.** Il questionario di Competenze Strategiche comprende 55 item.
+Il profilo contiene sei stanine intere da 1 a 9: F1 collaborazione nel lavoro
+e nell’apprendimento, F2 gestione dell’ansia, F3 autoregolazione e volizione,
+F4 metacognizione e processi riflessivi, F5 senso e prospettiva di vita e lavoro,
+F6 percezione di competenza. Un valore F2 alto indica una maggiore capacità
+percepita di gestire l’ansia. La chat esplora un fattore per passo a partire
+dagli esempi della persona. I vecchi profili S1–S5 restano nello storico e per
+avviare o riprendere una lettura servono le sei stanine ufficiali.
+[Presentazione del QPCS](https://www.competenzestrategiche.it/mod/page/view.php?id=96).
 
 I risultati si inseriscono manualmente oppure si estraggono da PDF/immagine, con
 controllo della persona prima di proseguire. L'estrazione prova prima l'OCR locale;

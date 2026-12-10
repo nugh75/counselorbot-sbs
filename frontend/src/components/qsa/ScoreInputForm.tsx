@@ -20,7 +20,7 @@ type FormData = { scores: Record<string, string | number> };
 
 // Prefixes with a translated group label (score.prefix.<X>). One colour for every
 // group: the label names it, no rainbow (#962).
-const PREFIX_LABELS = new Set(['C', 'A', 'T', 'P', 'S', 'K', 'AD']);
+const PREFIX_LABELS = new Set(['C', 'A', 'T', 'P', 'S', 'K', 'AD', 'F']);
 
 // La riga sta fuori dal componente: definita dentro, veniva ricreata a ogni
 // render e React la trattava come un tipo nuovo, smontando e rimontando tutti i
@@ -166,9 +166,10 @@ export function ScoreInputForm({
     }));
 
     const onFormSubmit = (data: FormData) => {
+        const canonicalProfile = questionnaire.id === "QPCS" || questionnaire.id === "QPCC";
         const scores = Object.fromEntries(
             Object.entries(data.scores)
-                .filter(([code]) => questionnaire.id !== "QPCC" || questionnaire.factors.some(factor => factor.code === code))
+                .filter(([code]) => !canonicalProfile || questionnaire.factors.some(factor => factor.code === code))
                 .map(([code, value]) => [code, Number(value)]),
         );
         if (persistDraft) clearScoreDraft();

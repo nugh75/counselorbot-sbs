@@ -110,6 +110,9 @@ class CertifiedStrategyMemory:
         for row in rows:
             if questionnaire == 'QPCC' and any(str(code).upper().startswith('K') for code in (row.factor_codes or [])):
                 continue
+            if questionnaire == 'QPCS' and any(str(code).upper() in {'S1', 'S2', 'S3', 'S4', 'S5'}
+                                               for code in (row.factor_codes or [])):
+                continue
             if row.slug in excluded:
                 continue
             if allowed is not None and row.slug not in allowed:
@@ -239,6 +242,12 @@ class CertifiedStrategyMemory:
                 band = 'normal' if code == 'M2' else self._band_for_qsa_score('C1', 10 - int(raw) if code in INVERTED else int(raw))
                 out[code] = {'score': raw, 'band': band, 'label_it': 'Orientamento all’io' if code == 'M2' else _BAND_LABELS['it'][band]}
             return out
+        if questionnaire == 'QPCS':
+            out = {}
+            for code, raw in re.findall(r'\b(F[1-6])\b[^\n\r0-9]{0,160}?([1-9])\s*/\s*9\b', scores_context or ''):
+                band = self._band_for_qsa_score('C1', int(raw))
+                out[code] = {'score': raw, 'band': band, 'label_it': _BAND_LABELS['it'][band]}
+            return out
         if questionnaire not in ("QSA", "QSAR") or not scores_context:
             return {}
         out: dict[str, dict[str, str]] = {}
@@ -277,7 +286,7 @@ class CertifiedStrategyMemory:
         language: str,
     ) -> dict[str, str]:
         codes = [str(code).upper() for code in (row.factor_codes or []) if str(code).strip()]
-        if questionnaire not in ("QSA", "QSAR", "QPCC") or not codes or not score_bands:
+        if questionnaire not in ("QSA", "QSAR", "QPCC", "QPCS") or not codes or not score_bands:
             return {"role": "primary", "note": ""}
 
         code_bands = {code: score_bands[code] for code in codes if code in score_bands}

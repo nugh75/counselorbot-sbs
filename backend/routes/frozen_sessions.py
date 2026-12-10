@@ -32,12 +32,13 @@ def _summary(row: models.FrozenSession) -> schemas.FrozenSessionSummary:
 
 def _detail(row: models.FrozenSession) -> schemas.FrozenSessionDetail:
     data = row.data or {}
-    if row.questionnaire_type == 'QPCC':
-        from ..qpcc import validate_scores
+    if row.questionnaire_type in ('QPCS', 'QPCC'):
+        from .. import qpcs, qpcc
+        instrument = qpcs if row.questionnaire_type == 'QPCS' else qpcc
         try:
-            validate_scores(data.get('scores'))
+            instrument.validate_scores(data.get('scores'))
         except ValueError:
-            raise HTTPException(409, 'qpcc_legacy_profile')
+            raise HTTPException(409, f'{row.questionnaire_type.lower()}_legacy_profile') from None
     return schemas.FrozenSessionDetail(
         **_summary(row).model_dump(exclude={"practice_notebook_id"}),
         messages=data.get("messages") or [],
