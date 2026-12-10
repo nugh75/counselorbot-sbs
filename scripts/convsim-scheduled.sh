@@ -173,3 +173,11 @@ if [ "$(git -C "$ROOT" branch --show-current)" = "$BRANCH" ]; then
 else
   log "not on $BRANCH: transcripts left uncommitted"
 fi
+
+# Chain the next block now instead of idling until the next cron tick (~5 min lost per block, #1191).
+# The new run re-checks everything (production load, graphify, queue); capped so cron takes over regularly.
+chain=${CONVSIM_CHAIN:-0}
+if [ -z "${CONVSIM_BLOCK:-}" ] && [ "$chain" -lt 11 ]; then
+  flock -u 9
+  CONVSIM_CHAIN=$((chain + 1)) exec "$0"
+fi
