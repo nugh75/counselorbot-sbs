@@ -301,17 +301,18 @@ export function settingMatrix(rows: LeaderboardRow[], giro?: Giro): { settings: 
         return byId.get(id)!;
     };
     const giroId = giro?.id ?? null;
+    // The round's own folders share the model row; a named trial (v4-tappe…) gets its own row, queued or not.
+    const trial = (prova: string | null) => (prova && prova !== giroId ? prova : null);
     for (const row of rows) {
         const parsed = row.cartella ? parseFolder(row.cartella) : null;
-        const prova = parsed?.prova && parsed.prova !== giroId ? parsed.prova : null;
         const setting = settingOf(row);
-        const entry = slot(row.modello, prova);
+        const entry = slot(row.modello, trial(parsed?.prova ?? null));
         entry.cells[setting] = { ...entry.cells[setting], row };
         if (typeof row.assoluto === 'number') entry.best = Math.max(entry.best ?? -1, row.assoluto);
     }
     for (const [folder, progress] of Object.entries(giro?.avanzamento ?? {})) {
         const parsed = parseFolder(folder);
-        const entry = slot(parsed.modello, null);
+        const entry = slot(parsed.modello, trial(parsed.prova));
         entry.cells[parsed.setting] = { ...entry.cells[parsed.setting], progress };
     }
     const used = SETTINGS.filter((setting) => [...byId.values()].some((entry) => entry.cells[setting]));
