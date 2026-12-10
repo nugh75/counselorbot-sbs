@@ -113,6 +113,20 @@ test('setting matrix puts each variant in its model row, with empty planned cell
     assert.equal(m.rows[1].cells.off?.progress?.previsti, 18);
 });
 
+test('setting matrix keeps queued trials in their own named rows', () => {
+    const row: LeaderboardRow = { variante: 'a', modello: 'gemma_e4b', cartella: 'gemma_e4b-off-x-v4-base', ragionamento: 'off', lettura: 'no', assoluto: 76, canale: 'local', giro: 'v4' };
+    const giro = { id: 'v4', titolo: 'v4', avanzamento: {
+        'gemma_e4b-off-x-v4-base': { fatti: 16, previsti: 16 },
+        'gemma_e4b-off-x-v4-tappe': { fatti: 0, previsti: 8 },
+        'gemma_e4b-off-x-v4-copertura': { fatti: 0, previsti: 8 },
+    } };
+    const m = settingMatrix([row], giro);
+    assert.deepEqual(m.rows.map((x) => x.id), ['gemma_e4b-x-v4-base', 'gemma_e4b-x-v4-copertura', 'gemma_e4b-x-v4-tappe']);
+    assert.deepEqual(m.rows[0].cells.off?.progress, { fatti: 16, previsti: 16 });
+    assert.equal(m.rows[1].prova, 'v4-copertura');
+    assert.equal(m.rows[2].cells.off?.progress?.previsti, 8);
+});
+
 test('best of a round needs enough chats and few blocking replies', () => {
     const base = { modello: 'x', canale: 'local', bloccanti: 0.05 } as LeaderboardRow;
     const rows = [{ ...base, variante: 'few', assoluto: 90, chat: 2 }, { ...base, variante: 'broken', assoluto: 85, chat: 10, bloccanti: 0.3 },
