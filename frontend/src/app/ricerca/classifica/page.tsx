@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Callout } from '@/components/ui/Callout';
@@ -9,6 +9,7 @@ import { SkeletonEntryList } from '@/components/ui/Skeleton';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
+import { useLiveRefresh } from '@/lib/use-live-refresh';
 import {
     ABSOLUTE_DOMAIN,
     ALL_GIRI,
@@ -76,23 +77,27 @@ export default function ResearchLeaderboardPage() {
     const [instrument, setInstrument] = useState<string>('all');
     const [giro, setGiro] = useState<string | null>(null);
 
-    const fetchLeaderboard = useCallback(async () => {
-        setLoad('loading');
+    const fetchLeaderboard = useCallback(async (silent = false): Promise<boolean> => {
+        if (!silent) setLoad('loading');
         try {
             const res = await apiFetch('/api/research/leaderboard');
-            if (res.status === 404) return setLoad('unavailable');
-            if (!res.ok) return setLoad('error');
+            if (res.status === 404) {
+                setLoad('unavailable');
+                return false;
+            }
+            if (!res.ok) {
+                if (!silent) setLoad('error');
+                return false;
+            }
             setData(await res.json());
             setLoad('ready');
+            return true;
         } catch {
-            setLoad('error');
+            if (!silent) setLoad('error');
+            return false;
         }
     }, []);
-
-    useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- first load of the page data
-        void fetchLeaderboard();
-    }, [fetchLeaderboard]);
+    const lastUpdated = useLiveRefresh(fetchLeaderboard);
 
     const instruments = useMemo(() => instrumentNames(data), [data]);
     const source = instrument === 'all' ? data?.rows : data?.instruments?.[instrument];
@@ -112,6 +117,11 @@ export default function ResearchLeaderboardPage() {
         <div className="min-h-screen bg-surface-sunken">
             <section className="page-wide space-y-6 px-4 py-8">
                 <PageHeader title={text('leaderboard.title')} subtitle={text('leaderboard.subtitle')} />
+                {lastUpdated && (
+                    <p className="text-xs text-ink-muted">
+                        {text('live.updated', { time: lastUpdated.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) })}
+                    </p>
+                )}
                 <Link href="/ricerca/classifica/utenti" className="text-sm font-semibold text-link hover:underline">
                     {text('source.user')} →
                 </Link>
