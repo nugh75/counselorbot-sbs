@@ -101,7 +101,7 @@ export default function ResearchExperimentsPage() {
     );
 }
 
-// Storia dei giri: grafico a gradini e riepilogo v1 -> v2 sulle sole chat comuni.
+// Storia dei giri: grafico a gradini e riepilogo, giro per giro, sulle sole chat comuni al giro precedente.
 function RoundHistoryPanel({ steps, text }: { steps: RoundHistoryStep[]; text: Text }) {
     const scored = steps.filter((s) => typeof s.assoluto === 'number');
     return (
@@ -160,11 +160,23 @@ function RoundHistoryPanel({ steps, text }: { steps: RoundHistoryStep[]; text: T
                             {text('experiments.history.step', { n: step.chat_comuni, variants: step.varianti_comuni })}
                             {typeof step.rotte_grave === 'number' && ` · ${text('experiments.outcome.grave')}: ${(step.rotte_grave * 100).toFixed(1)}%`}
                         </p>
-                        {step.modifiche_promosse.length > 0 && (
-                            <p className="text-xs text-ink-body">
-                                <span className="font-semibold">{text('experiments.history.promoted')} </span>
-                                {step.modifiche_promosse.map((m) => m.pr ? `${m.titolo} (#${m.pr})` : m.titolo).join(' · ')}
-                            </p>
+                        {step.modifiche.length > 0 && (
+                            <div className="space-y-1">
+                                <p className="text-xs font-semibold text-ink-muted">{text('experiments.history.changes')}</p>
+                                <ul className="space-y-1">
+                                    {step.modifiche.map((m) => (
+                                        <li key={m.id} className="flex flex-wrap items-center gap-2 text-xs">
+                                            <StateBadge state={m.verdetto} text={text} />
+                                            <span className="text-ink-body">{m.titolo}</span>
+                                            {m.esito && (
+                                                <span className="ml-auto text-ink-muted">
+                                                    {text(`experiments.esito.${m.esito}` as ResearchTextKey)}
+                                                </span>
+                                            )}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
                         )}
                     </div>
                 ))}
