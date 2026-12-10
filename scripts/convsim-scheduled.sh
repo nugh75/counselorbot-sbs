@@ -131,6 +131,8 @@ mapfile -t args < <(jq -r '.args[]' <<<"$block")
 out_rel=$(jq -r .out <<<"$block")
 out="$AUDIT/$out_rel"
 set_status running ""
+# Show the running block on the Modifiche page now, not only when it ends (#1195).
+python3 "$ROOT/scripts/experiment_rows.py" >/dev/null || log "experiment rows not regenerated"
 log "block $id ($provider, reasoning $reasoning${variant:+, variant $variant}${directive:+, directive $directive}): ${args[*]} -> $out"
 timeout 45m python3 -u "$ROOT/scripts/simulate_conversations.py" "${args[@]}" --out "$out" >/dev/null
 rc=$?
