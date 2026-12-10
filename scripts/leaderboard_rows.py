@@ -328,8 +328,8 @@ def self_test() -> int:
         assert [e["id"] for e in entries] == ["v4", "v2", "v1"], entries
         assert entries[0]["titolo"].startswith("Giro v4"), entries[0]
         assert entries[0]["avanzamento"]["g-off-x-v4-nofollowup"]["fatti"] == 1, entries[0]
-        unknown = round_entries({"v5": {}})
-        assert unknown[0]["id"] == "v5" and unknown[0]["titolo"] == "Giro v5" and unknown[0]["avanzamento"] == {}, unknown
+        unknown = round_entries({"v99": {}})
+        assert unknown[0]["id"] == "v99" and unknown[0]["titolo"] == "Giro v99" and unknown[0]["avanzamento"] == {}, unknown
         dec = os.path.join(tmp, "decisioni")
         os.makedirs(os.path.join(dec, "g-off"), exist_ok=True)
         os.makedirs(os.path.join(dec, "g-off-x-v2"), exist_ok=True)
