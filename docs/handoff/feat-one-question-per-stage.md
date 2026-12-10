@@ -17,11 +17,12 @@ Manca la PR e l'applicazione sul DB reale (la fa il Timoniere).
   usa e getta.
 
 ## Verifiche
-- `DATABASE_URL=… counselorbot_test pytest` sui test prompt/script: verdi.
-- `backend/tests/test_prompt_health.py`, `test_prompt_usage.py`,
-  `test_prompt_factory_alignment.py`, `test_prompt_short_variants.py`: verdi.
-- `make guidance-check` e i comandi di validazione finale da eseguire prima
-  della PR.
+- `DATABASE_URL=…/counselorbot_test pytest` su prompt, contratto, registro,
+  script e prompt health/usage/alignment: verdi.
+- `make guidance-check`: documentazione allineata.
+- `frontend npm run lint`: 0 errori (solo warning preesistenti).
+- `frontend npx tsc --noEmit`: fallisce per asset `public/guide/sv/*.png`
+  mancanti, non toccati da questa modifica.
 
 ## Prossimi passi
 - Eseguire `make guidance-check`, lint/tsc frontend (nessuna modifica frontend).
