@@ -14,7 +14,7 @@ orientamento ripetuta, taccuino a ogni turno). Il rapporto `docs/audit/conversaz
 |---|---|
 | `scripts/dev-convsim-backend.sh` | backend del checkout in Docker su `127.0.0.1:8002`, DB `counselorbot_convsim_test` (solo tabelle di configurazione copiate dalla produzione), segreto `dev-local-only` |
 | `scripts/simulate_conversations.py` | simulatore: personaggi, flussi, controlli, trascrizioni; `--summarize` rigenera il rapporto |
-| `scripts/convsim-scheduled.sh` | esegue **un** blocco della coda per volta (pensato per cron) |
+| `scripts/convsim-scheduled.sh` | esegue un blocco della coda e concatena i successivi (pensato per cron) |
 | `docs/audit/conversazioni-simulate/queue.json` | coda e stato dei blocchi |
 | `docs/audit/conversazioni-simulate.md` | rapporto: tabella modello · ragionamento · strumento con i controlli e i link |
 | `docs/audit/conversazioni-simulate/modelli/<modello>/` (ragionamento `on`), `modelli/<modello>-off/`, `matrice/` | trascrizioni `.md` e dati `.json`, una per conversazione |
@@ -71,6 +71,9 @@ Ogni esecuzione di `convsim-scheduled.sh`:
    lettore delle chat (`render_conversations.py`) sempre sotto il lock, committa i file nuovi o cambiati della sola cartella
    `docs/audit/conversazioni-simulate/` (percorso esplicito, solo sul branch `chore/conversation-simulation`,
    **nessun push**), poi ferma il backend dev se l'aveva avviato lui.
+9. **concatena** il blocco successivo: rilascia il lock e si rilancia subito, ripetendo tutti i controlli,
+   invece di aspettare il prossimo giro di cron (~5 minuti persi a blocco); al massimo 11 rilanci di fila,
+   poi riprende il cron. Con `CONVSIM_BLOCK` impostato esegue solo quel blocco.
 
 Soglie dello scarto precoce, in cima a `scripts/convsim-scheduled.sh` (modificabili):
 
