@@ -73,7 +73,10 @@ ANCHOR_NEW = (
 )
 
 STAY_OLD = "Stay with this area: exactly ONE question per turn on what they do, how they choose and what it produces."
-STAY_OLD_LONG = STAY_OLD + " explore other aspects in later turns only if needed."
+STAY_OLD_LONG = (
+    "Stay with this area: exactly ONE question per turn on what they do, how they choose and what it "
+    "produces; explore other aspects in later turns only if needed."
+)
 STAY_NEW = (
     "Stay with this area: after the opening question ask no further questions; give back what they do, "
     "how they choose and what it produces, in their words."

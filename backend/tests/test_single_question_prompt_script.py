@@ -97,6 +97,27 @@ def test_a_missing_phrase_aborts_before_any_write():
             sqp.SCOPE_CONFIG, "prompt_factor")
 
 
+def test_qpcc_semicolon_variant_is_recognised_and_replaced():
+    # The live QPCC step uses a semicolon before the optional clause.
+    phrase = (
+        "Stay with this area: exactly ONE question per turn on what they do, how they choose "
+        "and what it produces; explore other aspects in later turns only if needed."
+    )
+    with artifact_session() as db:
+        _seed(db)
+        row = db.query(models.GuidedStep).filter_by(id="qpcc-comunicazione").one()
+        row.prompt = phrase
+        db.flush()
+
+        by_key = {(result.scope, result.key): result for result in sqp.plan(db)}
+        assert by_key[(sqp.SCOPE_STEP, "qpcc-comunicazione")].status == sqp.TO_CHANGE
+
+        sqp.apply(db)
+        db.commit()
+        db.refresh(row)
+        assert row.prompt == sqp.STAY_NEW
+
+
 def test_a_row_missing_from_the_database_is_reported_missing():
     with artifact_session() as db:
         _seed(db)

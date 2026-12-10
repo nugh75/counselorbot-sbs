@@ -12,7 +12,8 @@ Manca la PR e l'applicazione sul DB reale (la fa il Timoniere).
   Futuro; QSA e QPCC chiudono la lettura fattori con il nuovo `[ANCHOR]`.
 - Script `scripts/single_question_prompts.py`: tabella A+B, dry-run di default,
   `--apply` in una transazione, stop su frase MANCANTE, revisioni con nota
-  `#1201`, idempotente.
+  `#1201`, idempotente. Riconosce la variante reale «…produces; explore other
+  aspects…» con il punto e virgola.
 - Test: aggiornati quelli sui vecchi testi; nuovo test dello script su Postgres
   usa e getta.
 
