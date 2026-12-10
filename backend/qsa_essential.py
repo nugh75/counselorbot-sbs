@@ -76,7 +76,8 @@ _QSA_TASKS = {
 _CLOSE = (
     "Close the stage only when {done}, or when the person asks to move on (then name the points "
     "still open): restate {what} in one sentence, ask no new question, and put only [[AVANZA_STEP]] "
-    "on the last line. Otherwise keep working on this stage and end with ONE question."
+    "on the last line. Otherwise keep working on this stage: give back what the person said and "
+    "ask no new question."
 )
 _NO_MARKER = " Do not emit [[AVANZA_STEP]] in this opening: the person has not answered yet."
 

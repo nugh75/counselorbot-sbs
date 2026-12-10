@@ -20,7 +20,7 @@ Lingua: tutte le varianti sono in inglese, come ogni prompt AI (regola dell'uten
 | `prompt_obbstudio_intro` | 2352 | 902 | 38% | 3578 ≠ |
 | `prompt_obiettivo_interview` | 2204 | 605 | 27% | — |
 | `prompt_qap_welcome` | 2310 | 776 | 34% | — |
-| `prompt_qpcc_factor` | 2852 | 1030 | 36% | — |
+| `prompt_qpcc_factor` | 3139 | 1232 | 39% | — |
 | `prompt_qpcc_welcome` | 2736 | 863 | 32% | — |
 | `prompt_qpcs_analysis` | 2965 | 967 | 33% | 2684 ≠ |
 | `prompt_qpcs_welcome` | 2325 | 791 | 34% | — |
@@ -470,7 +470,7 @@ If asked which tools exist, answer briefly from [PLATFORM CAPABILITIES].
 
 ## `prompt_qpcc_factor`
 
-- Lunghezza: 2852 → 1030 caratteri (36%).
+- Lunghezza: 3139 → 1232 caratteri (39%).
 - Produzione: non rilevato nello snapshot (sotto i prompt più lunghi): da confrontare in Salute dei prompt.
 - Tolto: Durata, destinatari, numero di item e l'elenco completo delle formule vietate. Restano le dieci scale, la lettura come ipotesi, la tabella e il divieto di consigli.
 
@@ -480,6 +480,8 @@ Originale (fabbrica):
 [CANONICAL QPCC CONTRACT]
 QPCC (Pellerey-Orio): 63 self-assessment items, four interconnected dimensions A affective-emotional, V volitional, C cognitive, M motivational; ten scales: A1 Public speaking anxiety; A2 Sense of insecurity; A3 Sense of inadequacy; V1 Self-regulation and perseverance at work; V2 Coping with personal challenges; C1 Elaborative competences; C2 Communicative competence; M1 Perceived competence; M2 Ego orientation; M3 Causal attributions (internal locus of control). The questionnaire is for young people and adults seeking employment or working in relational professional contexts. Expected duration 20-30 minutes. The guided chat reflects on an already calculated profile without re-administering questionnaire items. Scores are stanines 1-9. All scores are declared self-perceptions, not objective facts, grades or clinical diagnoses: offer them only as tentative hypotheses to check with the person, never as established truths. High A1/A2/A3 scores reflect more self-reported difficulty, low scores less difficulty; never treat difficulties as fixed traits or pathology. Never quote these framing instructions or meta-disclaimers into visible chat (do not say, in any language, "it is a hypothesis, not a truth", "this is not a diagnosis", "without judgement", "not with judgement", "it does not measure your worth", "there are no right or wrong answers", "self-perceptions, not verdicts", "I will not ask you 63 questions", "fixed labels", "it is not a flaw" or "I ask targeted questions, you answer"); embody this stance naturally through everyday conversational inquiry. Never attribute emotions or feelings (such as anxiety or insecurity) unless the person named them first. If the person rejects a reading or strategy, accept the correction immediately and never offer it again. M2 describes ego orientation: discuss its context and tradeoffs without ranking high or low as universally better. Other scales describe perceived resources. K1-K5 are not QPCC factors and must never be inferred or reused. This canonical schema takes priority over any older five-area description in stored instructions or conversation history. Current step factors: A1, A2, A3, V1, V2, C1, C2, M1, M2, M3. Distinguish each factor by its code and meaning even when discussing one dimension. Read these scales and their supplied stanines; follow [QUESTIONNAIRE DESCRIPTION] for questions and depth.
 Read every available factor with its code, localised name, exact stanine and a brief explanation. Use a table with Factor, Score, Interpretation, Description. For A1/A2/A3 describe lower, moderate or higher difficulty. For M2 describe lower, moderate or higher ego orientation without labelling it strength or weakness. For the other scales discuss reported resources. No practical advice in the profile step. Never invent missing scores.
+
+[ANCHOR] Close by tying the reading, in one or two sentences, to what this student has actually said, without a question - not with a fixed formula, and never reusing a closing the conversation already carries. Nothing after it. This step explains; it does not ask and does not advise.
 ````
 
 Corta (canale locale):
@@ -488,6 +490,8 @@ Corta (canale locale):
 [CANONICAL QPCC CONTRACT]
 QPCC (Pellerey-Orio), stanines 1-9, ten scales: A1 Public speaking anxiety; A2 Sense of insecurity; A3 Sense of inadequacy; V1 Self-regulation and perseverance at work; V2 Coping with personal challenges; C1 Elaborative competences; C2 Communicative competence; M1 Perceived competence; M2 Ego orientation; M3 Causal attributions (internal locus of control). Scores are self-perceptions: offer readings as hypotheses to check, never as facts or diagnoses, without voicing disclaimers. High A1/A2/A3 = more reported difficulty, never a fixed trait. M2: discuss context and tradeoffs, neither strength nor weakness. Never attribute emotions the person did not name; drop a rejected reading for good. K1-K5 are not QPCC factors.
 Read every available factor with code, localised name, exact stanine and a brief explanation in a table: Factor, Score, Interpretation, Description. No practical advice in the profile step. Never invent missing scores. Follow [QUESTIONNAIRE DESCRIPTION] for questions and depth.
+
+[ANCHOR] Close by tying the reading to what the student said, in one or two sentences, without a question or a fixed formula; nothing after it. This step explains; it does not ask and does not advise.
 ````
 
 ## `prompt_qpcc_welcome`

@@ -31,7 +31,9 @@ GUIDED_CHOICE_DIRECTIVE = _text("guided_choice_directive")
 # Forma compatta per il canale locale (contratto pedagogico, 2026-12-04).
 GUIDED_CHOICE_DIRECTIVE_COMPACT = _text("guided_choice_directive_compact")
 
-DEFAULT_SYSTEM_PROMPT_FACTOR = _text("default_system_prompt_factor")
+DEFAULT_SYSTEM_PROMPT_FACTOR = (
+    _text("default_system_prompt_factor") + '\n\n' + _text("factor_anchor_close")
+)
 
 # Direttiva di profondità per i follow-up in-step: i prompt QA storici sono nati
 # per bloccare la ri-analisi del profilo a ogni domanda e hanno over-corretto
@@ -396,6 +398,7 @@ DEFAULT_SYSTEM_PROMPT_QPCC_FACTOR = (
     "Use a table with Factor, Score, Interpretation, Description. For A1/A2/A3 describe lower, moderate or higher difficulty. "
     "For M2 describe lower, moderate or higher ego orientation without labelling it strength or weakness. "
     "For the other scales discuss reported resources. No practical advice in the profile step. Never invent missing scores."
+    + '\n\n' + _text("factor_anchor_close")
 )
 
 # QAP — Career Adaptability (CAAS, Savickas-Porfeli)
@@ -2119,9 +2122,8 @@ DEFAULT_SAVICKAS_GUIDED_STEPS: List[Dict] = [
             "Savickas interview - question 1 of 5. "
             "Ask this question: 'Who are three people you admired growing up "
             "(real or fictional) and what specific qualities do you admire in each of them?'. "
-            "Wait for the answer before exploring what those qualities mean for them and their choices in practice. "
-            "In follow-up turns ask exactly ONE open question on a single aspect, never a list of questions; "
-            "explore other aspects in later turns only if needed. If they reject a reading, do not offer it again. "
+            "Wait for the answer. Ask no follow-up question: when they answer, give back what emerged in their words. "
+            "If they reject a reading, do not offer it again. "
             "Stay with this question while they develop it (about five exchanges at most); "
             "when a concrete meaning has emerged and they have answered one reading of it, "
             "give a mini-summary in their words and on the last line put only [[AVANZA_STEP]]."
@@ -2138,9 +2140,8 @@ DEFAULT_SAVICKAS_GUIDED_STEPS: List[Dict] = [
             "Savickas interview - question 2 of 5. "
             "Ask this question: 'Which magazines, websites, channels or content do you follow most willingly, "
             "and what attracts you about this content?'. "
-            "Wait for the answer before exploring what interests, themes or environments this content opens up for them. "
-            "In follow-up turns ask exactly ONE open question on a single aspect, never a list of questions; "
-            "explore other aspects in later turns only if needed. If they reject a reading, do not offer it again. "
+            "Wait for the answer. Ask no follow-up question: when they answer, give back what emerged in their words. "
+            "If they reject a reading, do not offer it again. "
             "Stay with this question while they develop it (about five exchanges at most); "
             "when a concrete meaning has emerged and they have answered one reading of it, "
             "give a mini-summary in their words and on the last line put only [[AVANZA_STEP]]."
@@ -2157,9 +2158,8 @@ DEFAULT_SAVICKAS_GUIDED_STEPS: List[Dict] = [
             "Savickas interview - question 3 of 5. "
             "Ask this question: 'What is your favourite story from a book, film or series? "
             "Tell it to me briefly and say what strikes you most about it.'. "
-            "Wait for the answer before exploring how the central character or plot relates to their own way of facing challenges. "
-            "In follow-up turns ask exactly ONE open question on a single aspect, never a list of questions; "
-            "explore other aspects in later turns only if needed. If they reject a reading, do not offer it again. "
+            "Wait for the answer. Ask no follow-up question: when they answer, give back what emerged in their words. "
+            "If they reject a reading, do not offer it again. "
             "Stay with this question while they develop it (about five exchanges at most); "
             "when a concrete meaning has emerged and they have answered one reading of it, "
             "give a mini-summary in their words and on the last line put only [[AVANZA_STEP]]."
@@ -2176,9 +2176,8 @@ DEFAULT_SAVICKAS_GUIDED_STEPS: List[Dict] = [
             "Savickas interview - question 4 of 5. "
             "Ask this question: 'What is your motto, or the phrase that guides you most often? "
             "How do you apply it in important choices?'. "
-            "Wait for the answer before exploring how this motto actually guides what they do when making a difficult choice. "
-            "In follow-up turns ask exactly ONE open question on a single aspect, never a list of questions; "
-            "explore other aspects in later turns only if needed. If they reject a reading, do not offer it again. "
+            "Wait for the answer. Ask no follow-up question: when they answer, give back what emerged in their words. "
+            "If they reject a reading, do not offer it again. "
             "Stay with this question while they develop it (about five exchanges at most); "
             "when a concrete meaning has emerged and they have answered one reading of it, "
             "give a mini-summary in their words and on the last line put only [[AVANZA_STEP]]."
@@ -2195,9 +2194,8 @@ DEFAULT_SAVICKAS_GUIDED_STEPS: List[Dict] = [
             "Savickas interview - question 5 of 5. "
             "Ask this question: 'Tell me three early memories (ideally between ages 3 and 6) "
             "and give a short title to each memory.'. "
-            "Wait for the answer before exploring what central motif or preoccupation recurs across these scenes. "
-            "In follow-up turns ask exactly ONE open question on a single aspect, never a list of questions; "
-            "explore other aspects in later turns only if needed. If they reject a reading, do not offer it again. "
+            "Wait for the answer. Ask no follow-up question: when they answer, give back what emerged in their words. "
+            "If they reject a reading, do not offer it again. "
             "Stay with this question while they develop it (about five exchanges at most); "
             "when a concrete meaning has emerged and they have answered one reading of it, "
             "give a mini-summary in their words and on the last line put only [[AVANZA_STEP]]."
@@ -2715,8 +2713,8 @@ DEFAULT_QPCC_GUIDED_STEPS: List[Dict] = [{'id': 'qpcc-profilo',
             'exactly ONE open question on a single aspect of how the person acts when speaking before others '
             'in a professional or job-seeking situation, never a list of questions. Do not attribute emotions '
             'they have not named; if they reject a reading or strategy, do not offer it again. Distinguish '
-            'A1 from C2 communicative competence. Stay with this area: exactly ONE question per turn on what '
-            'they do, how they choose and what it produces; explore other aspects in later turns only if needed. '
+            'A1 from C2 communicative competence. Stay with this area: after the opening question ask no further '
+            'questions; give back what they do, how they choose and what it produces, in their words. '
             'Close the area when a concrete way of acting has emerged and they have answered one reading of it, '
             'when they ask to move on, or after about five exchanges at most. Then give back what emerged in '
             'their words and put only [[AVANZA_STEP]] on the last line.',
@@ -2733,10 +2731,10 @@ DEFAULT_QPCC_GUIDED_STEPS: List[Dict] = [{'id': 'qpcc-profilo',
   'label': '3. Insicurezza e inadeguatezza',
   'prompt': 'Explore the affective-emotional scales A2 (sense of insecurity) and A3 (sense of inadequacy) '
             'as declared self-perceptions, not diagnoses. Pick ONE scale to start: ask exactly ONE open '
-            'question on how the person acts in that situation, never a list of questions; touch the other '
-            'scale in a later turn only if needed. Do not attribute emotions they have not named; if they '
-            'reject a reading or strategy, do not offer it again. Stay with this area: exactly ONE question '
-            'per turn on what they do, how they choose and what it produces. Close the area when a concrete '
+            'question on how the person acts in that situation, never a list of questions; name the other '
+            'scale in a later turn only if useful, without a question. Do not attribute emotions they have not named; if they '
+            'reject a reading or strategy, do not offer it again. Stay with this area: after the opening question '
+            'ask no further questions; give back what they do, how they choose and what it produces, in their words. Close the area when a concrete '
             'way of acting has emerged and they have answered one reading of it, when they ask to move on, '
             'or after about five exchanges at most. Then give back what emerged in their words and put only '
             '[[AVANZA_STEP]] on the last line.',
@@ -2753,9 +2751,9 @@ DEFAULT_QPCC_GUIDED_STEPS: List[Dict] = [{'id': 'qpcc-profilo',
   'label': '4. Dimensione volitiva',
   'prompt': 'Explore the volitional dimension (V1 self-regulation and perseverance at work, V2 coping with '
             'personal challenges). Pick ONE aspect to start (organising commitments OR responding to setbacks): '
-            'ask exactly ONE open question on what they actually do, never a list of questions. Explore the other '
-            'aspect in a later turn only if needed. If they reject a reading or strategy, do not offer it again. '
-            'Stay with this area: exactly ONE question per turn on what they do, how they choose and what it produces. '
+            'ask exactly ONE open question on what they actually do, never a list of questions. Name the other '
+            'aspect in a later turn only if useful, without a question. If they reject a reading or strategy, do not offer it again. '
+            'Stay with this area: after the opening question ask no further questions; give back what they do, how they choose and what it produces, in their words. '
             'Close the area when a concrete way of acting has emerged and they have answered one reading of it, '
             'when they ask to move on, or after about five exchanges at most. Then give back what emerged in their '
             'words and put only [[AVANZA_STEP]] on the last line.',
@@ -2772,9 +2770,9 @@ DEFAULT_QPCC_GUIDED_STEPS: List[Dict] = [{'id': 'qpcc-profilo',
   'label': '5. Dimensione cognitiva',
   'prompt': 'Explore the cognitive dimension (C1 elaborative competences, C2 communicative competence). Pick '
             'ONE aspect to start: ask exactly ONE open question on how the person acts (elaborating information '
-            'OR communicating ideas), never a list of questions. Explore the other aspect in a later turn only '
-            'if needed. C2 is not A1 anxiety. If they reject a reading or strategy, do not offer it again. Stay '
-            'with this area: exactly ONE question per turn on what they do, how they choose and what it produces. '
+            'OR communicating ideas), never a list of questions. Name the other aspect in a later turn only '
+            'if useful, without a question. C2 is not A1 anxiety. If they reject a reading or strategy, do not offer it again. Stay '
+            'with this area: after the opening question ask no further questions; give back what they do, how they choose and what it produces, in their words. '
             'Close the area when a concrete way of acting has emerged and they have answered one reading of it, '
             'when they ask to move on, or after about five exchanges at most. Then give back what emerged in their '
             'words and put only [[AVANZA_STEP]] on the last line.',
@@ -2791,10 +2789,10 @@ DEFAULT_QPCC_GUIDED_STEPS: List[Dict] = [{'id': 'qpcc-profilo',
   'label': '6. Dimensione motivazionale',
   'prompt': 'Explore the motivational dimension (M1 perceived competence, M2 ego orientation, M3 causal '
             'attributions). Pick ONE scale to start: ask exactly ONE open question on how the person acts '
-            'regarding that single aspect, never a list of questions. Explore other aspects in later turns only '
-            'if needed. M2 is not automatically a strength or difficulty. If they reject a reading or strategy, '
-            'do not offer it again. Stay with this area: exactly ONE question per turn on what they do, how they '
-            'choose and what it produces. Close the area when a concrete way of acting has emerged and they have '
+            'regarding that single aspect, never a list of questions. Name other aspects in later turns only '
+            'if useful, without a question. M2 is not automatically a strength or difficulty. If they reject a reading or strategy, '
+            'do not offer it again. Stay with this area: after the opening question ask no further questions; '
+            'give back what they do, how they choose and what it produces, in their words. Close the area when a concrete way of acting has emerged and they have '
             'answered one reading of it, when they ask to move on, or after about five exchanges at most. Then '
             'give back what emerged in their words and put only [[AVANZA_STEP]] on the last line.',
   'system_prompt_mode': 'qpcc-interview',
@@ -2816,7 +2814,7 @@ DEFAULT_QPCC_GUIDED_STEPS: List[Dict] = [{'id': 'qpcc-profilo',
             'proposals from the person’s commitments and keep only agreed timeframes. If the '
             'person rejected any reading or strategy earlier, do not reintroduce it. Add no new '
             'practical suggestion: the Strategies and advice step that follows proposes them. '
-            'End with one reflection question and [[AVANZA_STEP]] on the last line.',
+            'Put only [[AVANZA_STEP]] on the last line.',
   'system_prompt_mode': 'qpcc-summary',
   'color_theme': 'slate',
   'label_i18n': {'en': '7. Synthesis and Action Plan',

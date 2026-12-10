@@ -85,6 +85,9 @@ def test_interview_step_prompts_enforce_single_question():
         "ztpi-t4", "ztpi-t5", "cognitive", "affective",
     }
 
+    # #1201: the Savickas steps keep their opening question and ask no follow-up.
+    no_follow_up_steps = {"savickas-q1", "savickas-q2", "savickas-q3", "savickas-q4", "savickas-q5"}
+
     for instrument, steps in ALL_STEP_LISTS:
         for step in steps:
             step_id = step["id"]
@@ -92,6 +95,12 @@ def test_interview_step_prompts_enforce_single_question():
             if step_id in skip_step_ids or re.search(r"-strateg(ie|ies)$", step_id):
                 continue
             prompt = step.get("prompt", "")
+            if step_id in no_follow_up_steps:
+                assert "Ask this question:" in prompt, f"{instrument}:{step_id} missing its opening question"
+                assert "Ask no follow-up question" in prompt, (
+                    f"{instrument}:{step_id} still asks follow-ups"
+                )
+                continue
             assert single_q_indicator.search(prompt), (
                 f"{instrument}:{step_id} missing single-question prescription: {prompt}"
             )
@@ -125,6 +134,14 @@ def test_system_prompt_files_consistency():
     ]
     for filename in files_to_check:
         text = prompt_config._text(filename.replace(".md", ""))
+        if filename == "prompt_qpcc_interview.md":
+            assert "For each step ask ONE open main question tied to the area, at its opening" in text, filename
+            assert "ask no follow-up questions" in text, filename
+            continue
+        if filename == "default_system_prompt_savickas_interview.md":
+            assert "Ask exactly ONE open question per step, at its opening, on a single aspect" in text, filename
+            assert "ask no further questions" in text, filename
+            continue
         assert "exactly ONE open question per turn on a single aspect" in text or "ONE open question per turn" in text, (
             f"{filename} lacks single question directive"
         )

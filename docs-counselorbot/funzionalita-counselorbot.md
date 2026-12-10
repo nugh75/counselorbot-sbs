@@ -324,10 +324,10 @@ amministratore (matrice §5.2 e §5.3 del Privacy Layer):
 
 Nelle chat guidate di QSA, QSAr, ZTPI, QPCS, QPCC e QAP, la descrizione dei
 fattori, delle scale e dei punteggi precede il dialogo sull’esperienza personale.
-Il counselor spiega in poche frasi i fattori e i punteggi che entrano in gioco e
-chiude con un controllo facoltativo (domande di chiarimento, commenti, qualcosa da
-rispiegare o approfondire): nessun quiz o invito sistematico a riconoscersi, raccontare episodi,
-analizzare abitudini o scegliere priorità personali. Si può proseguire dalla
+Il counselor spiega in poche frasi i fattori e i punteggi che entrano in gioco,
+senza una domanda di controllo in chiusura: nessun quiz o invito sistematico a
+riconoscersi, raccontare episodi, analizzare abitudini o scegliere priorità
+personali. Si può proseguire dalla
 lettura senza una risposta personale. Il vincolo resta nei chiarimenti ripetuti,
 alla ripresa, nelle continuazioni e negli approfondimenti aperti dalla lettura.
 
@@ -4572,6 +4572,20 @@ istanze che lo avevano personalizzato, compare come proposta #776 da accettare,
 ignorare o unire; i prompt mai personalizzati si aggiornano da soli. Il confronto
 statico prima/dopo di token e istruzioni è in
 [`docs/prompting/shared-directives-57.md`](../prompting/shared-directives-57.md).
+
+### Una domanda per tappa, all'apertura (#1201)
+
+Nelle chat guidate di QSA, QPCC, Savickas e «Pensare al futuro» ogni tappa porta
+una sola domanda, all'apertura. I turni successivi restituiscono ciò che è
+emerso senza rilanci, domande di controllo o domande finali; le letture dei
+fattori chiudono collegando la lettura alle parole dello studente senza
+domanda, e le sintesi non chiudono con una domanda di riflessione. Restano le
+domande necessarie: l'accordo iniziale, la scelta nei passi «Strategie e
+consigli» e i chiarimenti chiesti dalla persona. I testi di fabbrica delle nuove
+installazioni sono già allineati; sulle installazioni esistenti le righe si
+allineano con una revisione registrata, senza toccare i prompt personalizzati.
+La chiave sperimentale `no_follow_up` resta disponibile per aggiungere il
+blocco esplicito del bilancio delle domande.
 
 ### Una domanda per tappa dietro interruttore (#1160)
 
