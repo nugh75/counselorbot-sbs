@@ -53,7 +53,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import label_decisions as L  # noqa: E402
 import simulate_conversations as S  # noqa: E402
-from leaderboard_rows import GIRI, wilson  # noqa: E402
+from leaderboard_rows import GIRI, ROUND_RE, giro, wilson  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPERIMENTS = os.path.join(ROOT, "docs/audit/esperimenti")
@@ -369,34 +369,106 @@ def runner_status(queue_path: str = QUEUE) -> dict:
     }
 
 
-def storia_giri(specs: list[dict], decisions_dir: str = L.OUT) -> list[dict]:
-    """Chronological progression across rounds (v1 -> v2) evaluated strictly on common chats of shared variants."""
-    if not os.path.isdir(decisions_dir):
-        return []
-    folders = {d for d in os.listdir(decisions_dir) if os.path.isdir(os.path.join(decisions_dir, d))}
-    v2_folders = sorted(d for d in folders if d.endswith("-x-v2") and d[:-5] in folders)
-    paired_v1: list[list[dict]] = []
-    paired_v2: list[list[dict]] = []
+def _prova(folder: str) -> str | None:
+    """Suffix after «-x-» in a folder name; None for the round v1 folders (no «-x-»)."""
+    return folder.split("-x-", 1)[1] if "-x-" in folder else None
+
+
+def _variant(folder: str) -> str:
+    """Model variant shared across rounds: the folder name without its round suffix."""
+    return folder.split("-x-", 1)[0] if "-x-" in folder else folder
+
+
+def _round_title(g: str) -> str:
+    return (GIRI.get(g) or {}).get("titolo") or f"Giro {g}"
+
+
+def _round_date(g: str) -> str:
+    return (GIRI.get(g) or {}).get("data") or ""
+
+
+def _round_key(g: str) -> tuple[int, str]:
+    match = ROUND_RE.match(g)
+    return (int(match.group(0)[1:]) if match else 0, g)
+
+
+def _round_folder(folders: list[str], g: str) -> str:
+    """The folder that stands for a variant in a round: «-x-v3», or «-x-v4-base» when the round also has
+    experiment twins («-x-v4-nofollowup», …) that would otherwise be counted twice."""
+    def rank(folder: str) -> tuple[int, str]:
+        prova = _prova(folder)
+        if prova == g:
+            return (0, folder)
+        if prova == f"{g}-base":
+            return (1, folder)
+        return (2, folder)
+    return min(folders, key=rank)
+
+
+def _round_chats(folder_path: str) -> list[list[dict]]:
+    return [json.load(open(os.path.join(folder_path, name)))["turns"]
+            for name in sorted(os.listdir(folder_path)) if name.endswith(".json")]
+
+
+def _paired(decisions_dir: str, prev: dict[str, str], cur: dict[str, str], prev_id: str, cur_id: str) -> tuple[list, list, list]:
+    """Chats of the shared variants on the files both rounds have, and each variant's score in both rounds."""
+    prev_chats: list[list[dict]] = []
+    cur_chats: list[list[dict]] = []
     per_variant = []
-    for f2 in v2_folders:
-        f1 = f2[:-5]
-        d1, d2 = os.path.join(decisions_dir, f1), os.path.join(decisions_dir, f2)
-        common = sorted({f for f in os.listdir(d1) if f.endswith(".json")} & {f for f in os.listdir(d2) if f.endswith(".json")})
+    for variant in sorted(set(prev) & set(cur)):
+        d_prev, d_cur = os.path.join(decisions_dir, prev[variant]), os.path.join(decisions_dir, cur[variant])
+        common = sorted({f for f in os.listdir(d_prev) if f.endswith(".json")}
+                        & {f for f in os.listdir(d_cur) if f.endswith(".json")})
         if not common:
             continue
-        c1 = [json.load(open(os.path.join(d1, f)))["turns"] for f in common]
-        c2 = [json.load(open(os.path.join(d2, f)))["turns"] for f in common]
-        paired_v1.extend(c1)
-        paired_v2.extend(c2)
-        a1, a2 = L.absolute_score(c1), L.absolute_score(c2)
-        per_variant.append({
-            "variante": f1,
-            "chat_comuni": len(common),
-            "v1": a1["p"] if a1 else None,
-            "v2": a2["p"] if a2 else None,
-        })
-    if not paired_v1:
+        a = [json.load(open(os.path.join(d_prev, f)))["turns"] for f in common]
+        b = [json.load(open(os.path.join(d_cur, f)))["turns"] for f in common]
+        prev_chats.extend(a)
+        cur_chats.extend(b)
+        sa, sb = L.absolute_score(a), L.absolute_score(b)
+        per_variant.append({"variante": variant, "chat_comuni": len(common),
+                            "punteggi": {prev_id: sa["p"] if sa else None, cur_id: sb["p"] if sb else None}})
+    return prev_chats, cur_chats, per_variant
+
+
+def _modification_round(spec: dict, ordered: list[str]) -> str | None:
+    """Round a change was tried in: its `giro`, else the «-x-vN» of its «after» folders, else the first round
+    whose date is not before the change's date."""
+    if spec.get("giro"):
+        return spec["giro"]
+    for pair in spec.get("coppie") or []:
+        prova = _prova(pair.get("dopo") or "")
+        found = giro(prova) if prova else None
+        if found:
+            return found
+    date = spec.get("data") or ""
+    if date:
+        for g in ordered:
+            round_date = _round_date(g)
+            if round_date and round_date >= date:
+                return g
+    return None
+
+
+def _modification_row(spec: dict) -> dict:
+    return {"id": spec.get("id"), "titolo": spec.get("titolo"),
+            "verdetto": spec.get("verdetto"), "esito": (spec.get("esito") or {}).get("stato")}
+
+
+def storia_giri(specs: list[dict], decisions_dir: str = L.OUT) -> list[dict]:
+    """Chronological progression across every round found in the folders, each step measured on the chats it
+    shares with the previous round (the first one on those shared with the next), with the changes tried in it."""
+    if not os.path.isdir(decisions_dir):
         return []
+    folders = sorted(d for d in os.listdir(decisions_dir) if os.path.isdir(os.path.join(decisions_dir, d)))
+    grouped: dict[str, dict[str, list[str]]] = {}
+    for folder in folders:
+        g = giro(_prova(folder))
+        if g is None:
+            continue
+        grouped.setdefault(g, {}).setdefault(_variant(folder), []).append(folder)
+    ordered = sorted(grouped, key=_round_key)
+    canonical = {g: {variant: _round_folder(fs, g) for variant, fs in grouped[g].items()} for g in ordered}
 
     def summary(chats: list[list[dict]]) -> dict:
         bot = [t for ts in chats for t in ts if t.get("role") == "assistant" and not t.get("rete")]
@@ -412,17 +484,30 @@ def storia_giri(specs: list[dict], decisions_dir: str = L.OUT) -> list[dict]:
             "rotte_grave": grave,
         }
 
-    promoted = [
-        {"id": s.get("id"), "titolo": s.get("titolo"), "pr": s.get("pr"), "data": (s.get("esito") or {}).get("data") or s.get("data")}
-        for s in specs if (s.get("esito") or {}).get("stato") == "promossa" or s.get("tipo") == "correzione"
-    ]
-    v1_info, v2_info = GIRI["v1"], GIRI["v2"]
-    return [
-        {"id": "v1", "titolo": v1_info["titolo"], "data": v1_info["data"], "chat_comuni": len(paired_v1),
-         "varianti_comuni": len(per_variant), "modifiche_promosse": [], **summary(paired_v1)},
-        {"id": "v2", "titolo": v2_info["titolo"], "data": v2_info["data"], "chat_comuni": len(paired_v2),
-         "varianti_comuni": len(per_variant), "modifiche_promosse": promoted, "dettagli_varianti": per_variant, **summary(paired_v2)},
-    ]
+    modifications: dict[str, list[dict]] = {}
+    for spec in specs:
+        g = _modification_round(spec, ordered)
+        if g:
+            modifications.setdefault(g, []).append(_modification_row(spec))
+
+    steps = []
+    for i, g in enumerate(ordered):
+        per_variant = None
+        if i > 0:
+            prev_id = ordered[i - 1]
+            _, chats, per_variant = _paired(decisions_dir, canonical[prev_id], canonical[g], prev_id, g)
+        elif len(ordered) > 1:
+            next_id = ordered[1]
+            chats, _, per_variant = _paired(decisions_dir, canonical[g], canonical[next_id], g, next_id)
+        else:
+            chats = [turn for folder in canonical[g].values() for turn in _round_chats(os.path.join(decisions_dir, folder))]
+        step = {"id": g, "titolo": _round_title(g), "data": _round_date(g), "chat_comuni": len(chats),
+                "varianti_comuni": len(per_variant) if per_variant is not None else len(canonical[g]),
+                "modifiche": modifications.get(g, []), **summary(chats)}
+        if per_variant is not None:
+            step["dettagli_varianti"] = per_variant
+        steps.append(step)
+    return steps
 
 
 def self_test() -> int:
@@ -433,8 +518,10 @@ def self_test() -> int:
         os.makedirs(os.path.join(dec, "g-off-x-v2"), exist_ok=True)
         json.dump({"turns": [{"role": "assistant", "grid": {"G1": 1.5}, "blockers": ["troncata"]}]}, open(os.path.join(dec, "g-off", "qsa-local-a.json"), "w"))
         json.dump({"turns": [{"role": "assistant", "grid": {"G1": 3}, "blockers": []}]}, open(os.path.join(dec, "g-off-x-v2", "qsa-local-a.json"), "w"))
-        hist = storia_giri([{"id": "fix1", "titolo": "Fix", "pr": 1147, "data": "2026-12-07", "esito": {"stato": "promossa", "data": "2026-12-07"}}], decisions_dir=dec)
-        assert len(hist) == 2 and hist[0]["assoluto"] == 0.0 and hist[1]["assoluto"] == 100.0 and hist[1]["modifiche_promosse"][0]["pr"] == 1147, hist
+        hist = storia_giri([{"id": "fix1", "titolo": "Fix", "pr": 1147, "data": "2026-12-07", "verdetto": "funziona",
+                             "esito": {"stato": "promossa", "data": "2026-12-07"}}], decisions_dir=dec)
+        assert len(hist) == 2 and hist[0]["assoluto"] == 0.0 and hist[1]["assoluto"] == 100.0, hist
+        assert hist[1]["modifiche"] == [{"id": "fix1", "titolo": "Fix", "verdetto": "funziona", "esito": "promossa"}], hist
         convs = {"a.json": ({"transcript": [{"role": "assistant", "seconds": 5.0}]}, {"turns": [{"role": "assistant", "grid": {"G1": 3}, "blockers": ["ID visibili"]}]})}
         s = side(convs, {"a.json"})
         assert s["assoluto"] == 0.0 and s["rotte_lieve"] == 1.0 and s["rotte_grave"] == 0.0, s
@@ -473,6 +560,7 @@ def main() -> int:
     queue, now = queue_state(), datetime.datetime.now().astimezone()
     me = open(os.path.abspath(__file__)).read()
     order = queue.get("_order") or []
+    modifiche = sorted((measure(s, pairs, queue, now) for s in specs), key=lambda e: e["data"], reverse=True)
     doc = {
         "versione_domande": L.VERSION,
         "giudice": JUDGE,
@@ -480,8 +568,8 @@ def main() -> int:
         "minuti_per_blocco": round(queue.get("_minutes", 15.0)),
         "blocchi_in_coda": len(order),
         **runner_status(),
-        "storia_giri": storia_giri(specs),
-        "modifiche": sorted((measure(s, pairs, queue, now) for s in specs), key=lambda e: e["data"], reverse=True),
+        "storia_giri": storia_giri(modifiche),
+        "modifiche": modifiche,
         "meta": [{"label": "experiment_rows.py", "value": me, "type": "code", "lang": "python"}],
     }
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(EXPERIMENTS, "modifiche.json")
