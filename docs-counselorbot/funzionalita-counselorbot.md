@@ -3406,7 +3406,9 @@ I verdetti usano il margine statistico (Wilson al 95%) e il controllo sulle rott
 `bloccanti_non_peggio`, e lo stato **funziona in parte** (`parziale`) quando almeno una coppia
 prevista si ferma prima di completare i dati mentre le altre superano i criteri. I criteri
 `quota_max` del giro v4 (es. chiusura con domanda) sono mostrati con la verifica del simulatore
-e la soglia; un tipo di criterio senza etichetta non deve più far cadere l'intera pagina.
+e la soglia; la chiusura con domanda conta solo i turni non d'apertura delle tappe di esplorazione
+(`step_kind`), dove agisce `no_follow_up`. Un tipo di criterio senza etichetta non deve più far
+cadere l'intera pagina.
 
 **Chat** (`/ricerca/chat`) è il lettore interattivo delle chat simulate (`GET /research/chats` e
 `GET /research/chats/detail`): permette di filtrare per modello, giro, strumento, gravità o singola
