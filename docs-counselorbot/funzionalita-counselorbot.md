@@ -3395,8 +3395,13 @@ i numeri e mostra da quale file e con quale script sono calcolati. Se la classif
 stata generata, la pagina lo dice.
 
 **Modifiche** (`/ricerca/modifiche`) affianca alle schede per coppia di test gemelle il grafico a
-gradini della storia dei giri (`v1 → v2`, punteggio assoluto `0–100` e `rotte_grave`) e i link
-«Confronta le chat gemelle →» che aprono le due trascrizioni affiancate in `/ricerca/chat`.
+gradini della storia dei giri: un gradino per ogni giro rilevato dalle cartelle (`…-x-vN`, non solo
+v1 e v2), misurato sulle sole chat comuni con il giro precedente (punteggio assoluto `0–100` e
+`rotte_grave`); un giro senza chat comuni col precedente resta visibile con zero chat e valori
+vuoti. Sotto ogni gradino compaiono le modifiche provate in quel giro, ciascuna con verdetto
+(funziona, funziona in parte, non funziona, in misura) colorato col semaforo condiviso ed esito
+(promossa, archiviata, in prova). Inoltre i link «Confronta le chat gemelle →» aprono le due
+trascrizioni affiancate in `/ricerca/chat`.
 I verdetti usano il margine statistico (Wilson al 95%) e il controllo sulle rotture gravi per
 `bloccanti_non_peggio`, e lo stato **funziona in parte** (`parziale`) quando almeno una coppia
 prevista si ferma prima di completare i dati mentre le altre superano i criteri. I criteri

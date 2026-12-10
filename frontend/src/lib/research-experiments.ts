@@ -30,6 +30,13 @@ export interface Side {
     secondi: number | null;
 }
 
+export interface RoundHistoryChange {
+    id: string;
+    titolo: string;
+    verdetto: ChangeState;
+    esito: 'promossa' | 'archiviata' | 'in_prova' | null;
+}
+
 export interface RoundHistoryStep {
     id: string;
     titolo: string;
@@ -41,8 +48,8 @@ export interface RoundHistoryStep {
     assoluto_max: number | null;
     bloccanti: number | null;
     rotte_grave: number | null;
-    modifiche_promosse: { id: string; titolo: string; pr: number | null; data: string }[];
-    dettagli_varianti?: { variante: string; chat_comuni: number; v1: number | null; v2: number | null }[];
+    modifiche: RoundHistoryChange[];
+    dettagli_varianti?: { variante: string; chat_comuni: number; punteggi: Record<string, number | null> }[];
 }
 
 export interface RunnerBlock {
