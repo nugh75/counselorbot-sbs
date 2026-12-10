@@ -230,6 +230,8 @@ STAGE_WORDS = {
     "qsar-emotions": _EMO, "qsar-attributions": _ATTR,
 }
 STAGE_FORWARD = r"\b(?:passiamo|passare|spostar\w*|prossim\w*|ora|adesso|poi|next|move on|moving on|let's|now|ready to)\b"
+# An offered choice among two or more open stages is what the [STAGES] block asks for, not an announcement (#1199).
+STAGE_CHOICE = r"\b(?:scegli\w*|scelta|preferisc\w*|oppure|tra|fra|choose|choice|prefer\w*|among|between|either)\b"
 STAGE_NOT_DONE = (r"\b(?:non (?:abbiamo|hai|ancora)|ancora da|restan\w*|rimast\w*|mancan\w*|un'altra volta|prossima volta"
                   r"|not (?:yet|covered)|haven't|didn't|still to|remaining|left to|another time)\b")
 
@@ -267,7 +269,8 @@ def stage_checks(conv: dict) -> None:
             said = [_norm(s) for s in sentences(t.get("content") or "")]
             named = lambda s, extra: any(re.search(STAGE_WORDS[m], s) for m in missing) and extra(s)
             if step in free and t.get("navigation") in ("scripted_next", "scripted_finish"):
-                announced = any(named(s, lambda s: re.search(STAGE_FORWARD, s)) for s in said)
+                offered = lambda s: sum(bool(re.search(STAGE_WORDS[m], s)) for m in missing) >= 2 and re.search(STAGE_CHOICE, s)
+                announced = any(named(s, lambda s: re.search(STAGE_FORWARD, s) and not offered(s)) for s in said)
             if step.endswith("synthesis") and missing:
                 content = any(named(s, lambda s: not re.search(STAGE_NOT_DONE, s)) for s in said)
         t["checks"]["stage_announced"], t["checks"]["missing_stage_content"] = announced, content
