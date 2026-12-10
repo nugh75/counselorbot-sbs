@@ -56,6 +56,7 @@ import simulate_conversations as S  # noqa: E402
 from leaderboard_rows import GIRI, wilson  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 EXPERIMENTS = os.path.join(ROOT, "docs/audit/esperimenti")
 JUDGE = "d1"
 DIMS = ("listen", "clarity", "autonomy")
@@ -70,9 +71,25 @@ DEFECTS = {
     "sigle_visibili": lambda t: bool((t.get("checks") or {}).get("visible_ids")),
     "ripiego": lambda t: bool((t.get("checks") or {}).get("canned_fallback")),
 }
+
+
+def _exploration_reply(t: dict) -> bool:
+    """Non-opening turn of an `exploration` step, where `no_follow_up` acts (#1188).
+
+    Same rule as backend.prompt_contract.step_kind: intro = welcome step or *-patto,
+    advice = the registry's `strategies` rule, otherwise exploration. v4 turns carry
+    only the step id, so intro steps come from prompt_config.WELCOME_PHASE_IDS and
+    step_mode is left to the registry.
+    """
+    from backend.prompt_contract import step_kind
+    from backend.prompt_config import WELCOME_PHASE_IDS
+    step = t.get("step")
+    return t.get("kind") != "opening" and step_kind(step, None, intro=step in WELCOME_PHASE_IDS) == "exploration"
+
+
 # Direct shares of simulator checks (#1167): name -> (check, which bot turns count).
 QUOTE = {
-    "closing_question": ("closing_question", lambda t: t.get("kind") != "opening"),
+    "closing_question": ("closing_question", _exploration_reply),
     "hold_closing_question": ("closing_question", lambda t: t.get("hold")),
     "stage_announced": ("stage_announced", None),
     "missing_stage_content": ("missing_stage_content", None),
@@ -446,10 +463,19 @@ def self_test() -> int:
         assert check({"tipo": "bloccanti_non_peggio"}, b_side, a_total_spike, {})["superato"] is False
         assert check({"tipo": "bloccanti_non_peggio"}, b_side, a_grave_spike, {})["superato"] is False
         q = {"turni": 4, "bloccanti": 0.0, "difetti": {}, "secondi": 1.0}
-        t = lambda kind, close: {"role": "assistant", "kind": kind, "checks": {"closing_question": close}}
+        t = lambda kind, close, step=None: {"role": "assistant", "step": step, "kind": kind, "checks": {"closing_question": close}}
         before_q = {**q, "quote": quote_shares([{"transcript": [t("opening", True), t("reply", True), t("reply", True)]}])}
         after_q = {**q, "quote": quote_shares([{"transcript": [t("opening", True), t("reply", False), t("reply", True)]}])}
         assert before_q["quote"]["closing_question"] == {"quota": 1.0, "n": 2}, before_q
+        spoken = quote_shares([{"transcript": [
+            t("opening", True, "intro"),
+            t("reply", True, "intro"),
+            t("reply", True, "sl-strategies"),
+            t("reply", True, "cognitive"),
+            t("reply", False, "cognitive"),
+            t("reply", True, "savickas-patto"),
+        ]}])
+        assert spoken["closing_question"] == {"quota": 0.5, "n": 2}, spoken
         crit = {"tipo": "quota_max", "controllo": "closing_question", "valore": 0.5}
         assert check(crit, before_q, after_q, {}) | {} == {**crit, "superato": True, "valore_misurato": "100% (2) → 50% (2)"}
         assert check({**crit, "valore": 0.2}, before_q, after_q, {})["superato"] is False
