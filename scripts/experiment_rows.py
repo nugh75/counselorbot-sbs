@@ -56,7 +56,13 @@ import simulate_conversations as S  # noqa: E402
 from leaderboard_rows import GIRI, wilson  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
+SELF = os.path.dirname(os.path.abspath(__file__))
+# Step id -> intro/exploration/advice, kept honest by
+# backend/tests/test_step_kinds_map.py against backend.prompt_contract.step_kind.
+# The script runs on the host (simulation cron) with the system python, so it
+# must not import the backend (which pulls sqlalchemy).
+with open(os.path.join(SELF, "step_kinds.json")) as _f:
+    STEP_KINDS = json.load(_f)
 EXPERIMENTS = os.path.join(ROOT, "docs/audit/esperimenti")
 JUDGE = "d1"
 DIMS = ("listen", "clarity", "autonomy")
@@ -76,15 +82,12 @@ DEFECTS = {
 def _exploration_reply(t: dict) -> bool:
     """Non-opening turn of an `exploration` step, where `no_follow_up` acts (#1188).
 
-    Same rule as backend.prompt_contract.step_kind: intro = welcome step or *-patto,
-    advice = the registry's `strategies` rule, otherwise exploration. v4 turns carry
-    only the step id, so intro steps come from prompt_config.WELCOME_PHASE_IDS and
-    step_mode is left to the registry.
+    The step kind comes from scripts/step_kinds.json (same rule as
+    backend.prompt_contract.step_kind: intro = welcome step or *-patto, advice =
+    the registry's `strategies` rule, otherwise exploration). A step missing from
+    the map counts as exploration, because custom steps explore.
     """
-    from backend.prompt_contract import step_kind
-    from backend.prompt_config import WELCOME_PHASE_IDS
-    step = t.get("step")
-    return t.get("kind") != "opening" and step_kind(step, None, intro=step in WELCOME_PHASE_IDS) == "exploration"
+    return t.get("kind") != "opening" and STEP_KINDS.get(t.get("step"), "exploration") == "exploration"
 
 
 # Direct shares of simulator checks (#1167): name -> (check, which bot turns count).
