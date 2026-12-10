@@ -248,7 +248,7 @@ function blockedRange(label: string, side: Side): string {
 function criterionLabel(criterion: Criterion, text: Text): string {
     const value = criterion.valore;
     const shown = typeof value === 'number' ? (criterion.tipo === 'tempo_max' ? value.toFixed(2) : `${Math.round(value * 100)}%`) : '';
-    return text(`experiments.crit.${criterion.tipo}` as ResearchTextKey, { value: shown, defect: criterion.difetto ?? '' });
+    return text(`experiments.crit.${criterion.tipo}` as ResearchTextKey, { value: shown, defect: criterion.difetto ?? '', check: criterion.controllo ?? '' });
 }
 
 function ChangeDetail({ change, judge, version, lang, text }: { change: Change; judge: string; version: string; lang: string; text: Text }) {

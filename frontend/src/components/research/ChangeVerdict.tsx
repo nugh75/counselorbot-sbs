@@ -59,7 +59,7 @@ function Mark({ ok }: { ok: boolean | null }) {
 function criterionText(criterion: Criterion, text: Text): string {
     const value = criterion.valore;
     const shown = typeof value === 'number' ? (criterion.tipo === 'tempo_max' ? value.toFixed(2) : `${Math.round(value * 100)}%`) : '';
-    return text(`experiments.crit.${criterion.tipo}` as ResearchTextKey, { value: shown, defect: criterion.difetto ?? '' });
+    return text(`experiments.crit.${criterion.tipo}` as ResearchTextKey, { value: shown, defect: criterion.difetto ?? '', check: criterion.controllo ?? '' });
 }
 
 // Una barra per variante: blocchi fatti sul totale previsto, oppure il motivo per cui si è fermata.
