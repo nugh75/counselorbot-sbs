@@ -3417,6 +3417,13 @@ l’indirizzo cambia, così un documento si può condividere e il tasto indietro
 vedono solo i file Markdown e JSON della cartella dei test dell’istanza: niente al di fuori.
 Pagine in italiano e in inglese.
 
+**Aggiornamento automatico** (#1193). Le pagine **Classifica**, **Modifiche** e **Chat**
+rileggono i dati da sole ogni 60 secondi mentre la scheda è visibile, e subito quando ci si
+torna sopra: filtri, posizione di scorrimento e pannelli aperti restano, l’aggiornamento avviene
+senza spinner a pagina intera e un errore di rete in sottofondo tiene i dati già mostrati. In alto
+una riga discreta riporta «aggiornato alle HH:MM»; in **Modifiche**, se l’API lo fornisce, la
+stessa riga indica anche il blocco in corso.
+
 ## Esportazioni e limiti
 
 Sono disponibili report di sessione e Libretti in PDF, risultati salvati e sintesi
