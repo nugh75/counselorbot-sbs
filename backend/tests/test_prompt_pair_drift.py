@@ -44,12 +44,12 @@ def _block(text: str, sentinel: str) -> str:
     return match.group(0).strip() if match else ""
 
 
-def test_anchor_directive_is_removed_from_every_factor_prompt():
-    # [ANCHOR] e' stato rimosso dai default di fabbrica dei fattori: la regola
-    # della domanda di chiusura variata e agganciata all'esperienza passa nel
-    # contratto di facilitazione (fase 3 dell'audit).
-    for name, prompt in (("QSA", DEFAULT_SYSTEM_PROMPT_FACTOR),
-                         ("QSAr", DEFAULT_SYSTEM_PROMPT_QSAR_FACTOR),
+def test_the_anchor_directive_stays_on_the_qsa_factor_prompt_only():
+    # #1201: QSA reads factors and ties the reading back without a question;
+    # QSAr and ZTPI are outside this round and keep no [ANCHOR].
+    assert "[ANCHOR]" in DEFAULT_SYSTEM_PROMPT_FACTOR
+    assert "without a question" in DEFAULT_SYSTEM_PROMPT_FACTOR
+    for name, prompt in (("QSAr", DEFAULT_SYSTEM_PROMPT_QSAR_FACTOR),
                          ("ZTPI", DEFAULT_SYSTEM_PROMPT_ZTPI_FACTOR)):
         assert "[ANCHOR]" not in prompt, f"{name} factor prompt ha ancora [ANCHOR]"
 

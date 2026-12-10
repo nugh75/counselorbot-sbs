@@ -519,7 +519,10 @@ def turn_contract(*, language: str, questionnaire_type: str, phase: str | None,
     elif advice_step:
         teaching = [EXPLAIN_BRIEFLY[c]]
     else:
-        teaching = [(EXPLAIN_NO_CHECK if no_follow_up else EXPLAIN_AND_CHECK)[c]]
+        # #1201: exploration stages explain and never add a check question; the
+        # stage question lives only at its opening. EXPLAIN_AND_CHECK stays as
+        # history for the registered rule and the old prompts.
+        teaching = [EXPLAIN_NO_CHECK[c]]
     lines = [
         "[TURN CONTRACT]",
         f"Current task: {questionnaire_type or 'counselor chat'}, {phase or 'free conversation'}. Response language: {language}.",

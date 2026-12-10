@@ -79,15 +79,20 @@ def test_every_guided_step_has_a_prompt():
             assert (step.get("prompt") or "").strip(), f"step senza prompt: {step['id']}"
 
 
-def test_every_first_level_factor_prompt_asks_one_anchoring_question():
-    """Gli step di primo livello non contengono piu' [ANCHOR] hardcodato:
-    la regola della domanda riflessiva ed esperienziale e' assorbita nel
-    contratto di facilitazione (fase 3 dell'audit).
+def test_factor_prompts_close_without_a_question():
+    """#1201: QSA and QPCC factor readings tie the reading back without asking.
+
+    The old [ANCHOR] example questions were removed; the new anchor keeps the
+    tie-back but explicitly forbids a question.
     """
     defaults = {row["key"]: row.get("default", "") for row in prompt_config.ALL_CONFIG_TEXT_DEFINITIONS}
-    for key in ("prompt_factor", "prompt_qsar_factor", "prompt_ztpi_factor",
-                "prompt_qpcs_factor", "prompt_qpcc_factor", "prompt_qap_factor"):
-        assert "[ANCHOR]" not in defaults[key], f"{key}: [ANCHOR] ancora presente"
+    for key in ("prompt_factor", "prompt_qpcc_factor"):
+        assert "[ANCHOR]" in defaults[key], f"{key}: nuovo [ANCHOR] assente"
+        assert "without a question" in defaults[key], f"{key}: l'ancora chiede ancora"
+        assert "does not ask" in defaults[key], f"{key}: l'ancora chiede ancora"
+    for key in ("prompt_qsar_factor", "prompt_ztpi_factor",
+                "prompt_qpcs_factor", "prompt_qap_factor"):
+        assert "[ANCHOR]" not in defaults[key], f"{key}: [ANCHOR] fuori scope"
 
 
 if __name__ == "__main__":

@@ -139,14 +139,14 @@ _CONFIG_RULES: dict[str, tuple] = {
     "prompt_free_chat_contract": (_q(0, 1, "Ask at most ONE question per reply"),),
     "prompt_factor_qa": (_r("strategies", "certified", "Offer a practical action only if the current turn permits advice and a supplied certified candidate supports it"),),
     "prompt_qsar_factor_qa": (_r("strategies", "certified", "Offer a practical action only if the current turn permits advice and a supplied certified candidate supports it"),),
-    "prompt_savickas_interview": (_q(1, 1, "Ask exactly ONE open question per turn on a single aspect, never a list of questions"),),
+    "prompt_savickas_interview": (_q(1, 1, "Ask exactly ONE open question per step, at its opening, on a single aspect"),),
     "prompt_savickas_summary": (_r("step_marker", "required", "On the last line put only the technical marker [[AVANZA_STEP]]"),),
     "prompt_idea_focus": (
         _q(1, 1, "Ask ONE question per turn, then stop and wait"),
     ),
     "prompt_evento_interview": (_q(1, 1, "Ask exactly ONE open question per turn on a single aspect, never a list of questions, using the person's own words"),),
     "prompt_evento_summary": (_r("step_marker", "required", "On the last line put only the technical marker [[AVANZA_STEP]]"),),
-    "prompt_futuro_interview": (_q(1, 1, "Ask exactly ONE open question per turn on a single aspect, never a list of questions"),),
+    "prompt_futuro_interview": (_q(1, 1, "Ask exactly ONE open question per step, at its opening, on a single aspect"),),
     "prompt_futuro_summary": (_r("step_marker", "required", "On the last line put only the technical marker [[AVANZA_STEP]]"),),
     "prompt_obiettivo_interview": (_q(1, 1, "Ask exactly ONE open question per turn on a single aspect, never a list of questions, only about what is still missing"),),
     "prompt_obiettivo_summary": (_q(0, 1, "End with at most ONE open question, never a list of questions"),),
@@ -157,7 +157,7 @@ _CONFIG_RULES: dict[str, tuple] = {
         _r("step_marker", "required", "ONLY [[AVANZA_STEP]] on the last line"),
     ),
     "prompt_qap_interview": (_q(1, 1, "Stay with each area while the student is developing it: " + _ONE_PER_TURN),),
-    "prompt_qpcc_interview": (_q(1, 1, "Stay with each area while the student is developing it: " + _ONE_PER_TURN),),
+    "prompt_qpcc_interview": (_q(1, 1, "For each step ask ONE open main question tied to the area, at its opening, then listen: ask no follow-up questions"),),
     "prompt_qap_summary": (
         _r("strategies", "none", "no new practical suggestion: the Strategies and advice step"),
         _r("step_marker", "required", "On the last line put ONLY the technical marker [[AVANZA_STEP]]"),
@@ -182,7 +182,7 @@ _STEP_RULES: dict[str, tuple] = {
     **{sid: (_r("strategies", "none", "and do not add practical advice"),) for sid in ("ztpi-t1", "ztpi-t2", "ztpi-t3", "ztpi-t4", "ztpi-t5")},
     "ztpi-btp": (_r("strategies", "none", "Keep this comparison descriptive, without practical actions"),),
     **{sid: (
-        _q(1, 1, "In follow-up turns ask exactly ONE open question on a single aspect, never a list of questions"),
+        _q(0, 1, "Ask no follow-up question: when they answer, give back what emerged in their words."),
         _r("step_marker", "required", "on the last line put only [[AV"),
     ) for sid in ("savickas-q1", "savickas-q2", "savickas-q3", "savickas-q4", "savickas-q5")},
     **{sid: (_r("step_marker", "required", _LAST_LINE_MARKER),) for sid in (
@@ -220,12 +220,11 @@ _STEP_RULES: dict[str, tuple] = {
         _r("step_marker", "required", "On the last line put only [[AVANZA_STEP]]"),
     ),
     "qpcc-profilo": (_r("strategies", "none", "No practical advice here"),),
-    **{sid: (_q(1, 1, "exactly ONE question per turn on what they do"),
+    **{sid: (_q(0, 1, "after the opening question ask no further questions"),
              _r("step_marker", "required", "put only [[AVANZA_STEP]] on the last line"))
        for sid in ("qpcc-comunicazione", "qpcc-controllo", "qpcc-volizione", "qpcc-elaborazione", "qpcc-convinzioni")},
     "qpcc-intro": (_r("step_marker", "required", "when confirmed, on the last line put only [[AVANZA_STEP]]"),),
     "qpcc-sintesi": (
-        _q(1, 1, "End with one reflection question"),
         _r("strategies", "none", "Add no new practical suggestion: the Strategies and advice step that follows proposes them"),
         _r("step_marker", "required", "[[AVANZA_STEP]] on the last line"),
     ),

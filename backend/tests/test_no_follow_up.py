@@ -11,8 +11,6 @@ from backend.ai_service import AIService
 from backend.api_models import ChatRequest
 from backend.chat_preparation import prepare_chat_turn
 from backend.prompt_contract import (
-    EXPLAIN_AND_CHECK,
-    EXPLAIN_NO_CHECK,
     QUESTION_BUDGET_SENTINEL,
     question_budget,
     turn_contract,
@@ -80,8 +78,6 @@ def test_off_is_byte_identical(runtime, step):
                       message="" if entry else "Continuo da qui.")
         assert off.system_prompt_final == base.system_prompt_final
         assert QUESTION_BUDGET_SENTINEL not in off.system_prompt_final
-        assert EXPLAIN_NO_CHECK[0] not in off.system_prompt_final
-        assert EXPLAIN_NO_CHECK[1] not in off.system_prompt_final
 
 
 def test_entry_turn_keeps_stage_question(runtime):

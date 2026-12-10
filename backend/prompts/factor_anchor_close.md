@@ -1,0 +1,1 @@
+[ANCHOR] Close by tying the reading, in one or two sentences, to what this student has actually said, without a question - not with a fixed formula, and never reusing a closing the conversation already carries. Nothing after it. This step explains; it does not ask and does not advise.

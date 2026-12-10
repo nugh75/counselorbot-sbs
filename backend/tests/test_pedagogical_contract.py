@@ -16,6 +16,7 @@ from backend.prompt_contract import (
     COMMON_RULES,
     COMMON_RULES_COMPACT,
     EXPLAIN_AND_CHECK,
+    EXPLAIN_NO_CHECK,
     step_kind,
     turn_contract,
 )
@@ -33,11 +34,12 @@ def _contract(kind="exploration", compact=False, **kwargs):
 
 
 @pytest.mark.parametrize("compact", [False, True])
-def test_exploration_explains_and_checks_as_the_only_question(compact):
+def test_exploration_explains_without_a_check_question(compact):
     text = _contract(compact=compact)
-    assert EXPLAIN_AND_CHECK[compact] in text
+    assert EXPLAIN_NO_CHECK[compact] in text
+    assert EXPLAIN_AND_CHECK[compact] not in text
     assert "2-4 plain sentences" in text
-    assert "only question" in text or "ONE check" in text
+    assert "check question" in text
     assert "Introduce no new practical action in this turn." in text
     assert not any(old in text for old in OLD_POLICY)
 
@@ -113,13 +115,11 @@ def test_full_forms_stay_on_the_large_channel():
 
 
 @pytest.mark.parametrize("compact", [False, True])
-def test_explaining_turn_asks_only_the_check_and_the_path_choice_waits(compact):
-    # 2026-12-04: the check is the explaining turn's only question; [GUIDED CHOICE] waits a turn.
+def test_explaining_turn_adds_no_check_and_the_path_choice_waits(compact):
+    # #1201: explaining no longer ends with a check; the guided choice waits.
     contract = _contract(compact=compact)
     choice = (GUIDED_CHOICE_DIRECTIVE, GUIDED_CHOICE_DIRECTIVE_COMPACT)[compact]
-    assert ("choice of direction", "path choice")[compact] in EXPLAIN_AND_CHECK[compact]
-    assert "turn contract's check" in choice
-    envelope = contract + "\n" + choice
-    # The deferral is stated once, in the turn contract; GUIDED CHOICE only points to it.
-    assert envelope.count("next turn") == 1
-    assert "next turn" in EXPLAIN_AND_CHECK[compact]
+    assert EXPLAIN_NO_CHECK[compact] in contract
+    assert EXPLAIN_AND_CHECK[compact] not in contract
+    assert "no check question" in choice
+    assert "later turn" in choice
