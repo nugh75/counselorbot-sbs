@@ -352,6 +352,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
     "it": {
         "title": "CounselorBot - Risultati Questionario",
         "type": "Tipo", "date": "Data", "session": "ID Sessione",
+        "stages_covered": "Tappe svolte", "stages_missing": "Tappe non svolte",
         "by_factor": "Punteggi per fattore:", "scores": "Punteggi:",
         "legend": "Legenda:", "strength": "Forza", "normal": "Nella Norma",
         "growth": "Area di Crescita",
@@ -377,6 +378,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
     "en": {
         "title": "CounselorBot - Questionnaire Results",
         "type": "Type", "date": "Date", "session": "Session ID",
+        "stages_covered": "Stages covered", "stages_missing": "Stages not covered",
         "by_factor": "Scores by factor:", "scores": "Scores:",
         "legend": "Legend:", "strength": "Strength", "normal": "Within Norm",
         "growth": "Area for Growth",
@@ -402,6 +404,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
     "es": {
         "title": "CounselorBot - Resultados del Cuestionario",
         "type": "Tipo", "date": "Fecha", "session": "ID de Sesión",
+        "stages_covered": "Etapas realizadas", "stages_missing": "Etapas no realizadas",
         "by_factor": "Puntuaciones por factor:", "scores": "Puntuaciones:",
         "legend": "Leyenda:", "strength": "Fortaleza", "normal": "Dentro de la Norma",
         "growth": "Área de Mejora",
@@ -427,6 +430,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
     "fr": {
         "title": "CounselorBot - Résultats du Questionnaire",
         "type": "Type", "date": "Date", "session": "ID de Session",
+        "stages_covered": "Étapes réalisées", "stages_missing": "Étapes non réalisées",
         "by_factor": "Scores par facteur :", "scores": "Scores :",
         "legend": "Légende :", "strength": "Force", "normal": "Dans la Norme",
         "growth": "Axe de Progrès",
@@ -452,6 +456,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
     "de": {
         "title": "CounselorBot - Fragebogen-Ergebnisse",
         "type": "Typ", "date": "Datum", "session": "Sitzungs-ID",
+        "stages_covered": "Durchgeführte Etappen", "stages_missing": "Nicht durchgeführte Etappen",
         "by_factor": "Werte pro Faktor:", "scores": "Werte:",
         "legend": "Legende:", "strength": "Stärke", "normal": "Im Normbereich",
         "growth": "Entwicklungsbereich",
@@ -477,6 +482,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
     "sv": {
         "title": "CounselorBot - Frågeformulärsresultat",
         "type": "Typ", "date": "Datum", "session": "Sessions-ID",
+        "stages_covered": "Genomförda steg", "stages_missing": "Icke genomförda steg",
         "by_factor": "Poäng per faktor:", "scores": "Poäng:",
         "legend": "Förklaring:", "strength": "Styrka", "normal": "Inom Normen",
         "growth": "Utvecklingsområde",
@@ -981,6 +987,7 @@ def generate_questionnaire_pdf(
     recommendations: dict[str, list[dict]] | None = None,
     mode: str = "full",
     visual_workspace: dict | None = None,
+    stage_coverage: dict | None = None,
 ) -> BytesIO:
     """Genera un PDF dei risultati nella lingua selezionata, restituisce BytesIO.
 
@@ -1019,6 +1026,16 @@ def generate_questionnaire_pdf(
         text_color=APP_TEXT_MUTED,
     )
     pdf.ln(2)
+
+    # Tappe a scelta (F6): riga svolte/non svolte, solo quando ci sono dati.
+    if stage_coverage and (stage_coverage.get("covered") or stage_coverage.get("missing")):
+        rows = []
+        if stage_coverage.get("covered"):
+            rows.append(f"{ui['stages_covered']}: {', '.join(stage_coverage['covered'])}")
+        if stage_coverage.get("missing"):
+            rows.append(f"{ui['stages_missing']}: {', '.join(stage_coverage['missing'])}")
+        _text_card(pdf, "\n".join(rows), content_w, fill=APP_SURFACE, border=APP_BORDER, text_color=APP_TEXT_MUTED)
+        pdf.ln(2)
 
     # La sintesi e le scelte aprono il documento che lo studente porta con se'.
     if summary_text and summary_text.strip():

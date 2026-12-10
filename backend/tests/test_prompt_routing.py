@@ -214,3 +214,96 @@ def test_long_journey_requires_all_chunks_and_no_silent_tail_cut():
             return ""
     with pytest.raises(AIError):
         journey_context(messages, "it", max_chars=200, ai=FailingNotes())
+
+
+def test_reduction_retries_output_limit_with_a_larger_budget():
+    messages = [{"role": "student", "text": "Beginning " + "x" * 500 + " Final correction"}]
+
+    class InterruptedThenSuccessful:
+        def __init__(self):
+            self.budgets = []
+
+        def get_response(self, *args, **kwargs):
+            self.budgets.append(kwargs["max_tokens"])
+            if len(self.budgets) == 1:
+                raise AIError("The model reached its output token limit before completing the response.")
+            return "Beginning preserved; final correction preserved."
+
+    ai = InterruptedThenSuccessful()
+    context, coverage = journey_context(messages, "it", max_chars=200, ai=ai)
+
+    assert coverage == "complete"
+    assert ai.budgets[:2] == [600, 1200]
+    assert context.startswith("[Part 1/")
+    assert context.endswith("]\nBeginning preserved; final correction preserved.")
+
+
+def test_reduction_output_limit_falls_back_to_the_verbatim_chunk():
+    original = "Beginning " + "x" * 500 + " Final correction"
+    messages = [{"role": "student", "text": original}]
+
+    class AlwaysInterruptedFirstChunk:
+        def __init__(self):
+            self.calls = []
+
+        def get_response(self, user_message, *args, **kwargs):
+            self.calls.append((user_message, kwargs["max_tokens"]))
+            if user_message.startswith("Part 1/"):
+                raise AIError("The model reached its output token limit before completing the response.")
+            return "Later evidence preserved."
+
+    ai = AlwaysInterruptedFirstChunk()
+    context, coverage = journey_context(messages, "it", max_chars=200, ai=ai)
+
+    assert coverage == "raw_fallback"
+    assert "Student: " + original[:190] in context
+    assert "Later evidence preserved." in context
+    assert [budget for _, budget in ai.calls[:2]] == [600, 1200]
+
+
+def test_reduction_recovers_when_the_provider_wraps_the_output_limit():
+    """AIService wraps failovers in a generic AIError; the cause is still output_limit.
+
+    Every configured model fails on output_limit, so `_response_with_fallback`
+    raises `AIError("Nessun modello configurato ... (AIError)")` with the real
+    output_limit AIError as its cause. The synthesis reduction must still recover
+    (retry, then verbatim fallback) instead of returning a 502.
+    """
+    original = "Beginning " + "x" * 500 + " Final correction"
+    messages = [{"role": "student", "text": original}]
+
+    class WrappedLimit:
+        def __init__(self):
+            self.budgets = []
+
+        def get_response(self, *args, **kwargs):
+            self.budgets.append(kwargs["max_tokens"])
+            raise AIError(
+                "Nessun modello configurato ha completato la risposta (AIError)."
+            ) from AIError(
+                "The model reached its output token limit before completing the response."
+            )
+
+    ai = WrappedLimit()
+    context, coverage = journey_context(messages, "it", max_chars=200, ai=ai)
+
+    assert coverage == "raw_fallback"
+    assert "Student: " + original[:190] in context
+    assert ai.budgets[:2] == [600, 1200]
+
+
+def test_reduction_does_not_retry_or_hide_other_errors():
+    messages = [{"role": "student", "text": "Beginning " + "x" * 500 + " Final correction"}]
+
+    class Unavailable:
+        def __init__(self):
+            self.calls = 0
+
+        def get_response(self, *args, **kwargs):
+            self.calls += 1
+            raise AIError("Provider unavailable")
+
+    ai = Unavailable()
+    with pytest.raises(AIError, match="Provider unavailable"):
+        journey_context(messages, "it", max_chars=200, ai=ai)
+    assert ai.calls == 1

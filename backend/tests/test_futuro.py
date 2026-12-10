@@ -69,6 +69,13 @@ def test_private_blocks_are_parsed_hidden_and_capped():
     assert [card["kind"] for card in draft["cards"]] == ["real", "opposite", "real"]
     assert len(draft["scenarios"]) == 3
     assert futuro_blocks.strip_for_display("Testo\n```futuro_cards\n{\"cards\": [") == "Testo"
+    assert futuro_blocks.strip_for_display("Testo\n```futuro_scenari\n{\"scenarios\": [") == "Testo"
+    assert futuro_blocks.extract(text.replace("futuro_scenarios", "futuro_scenari")) == (cleaned, draft)
+    _, payload, _ = scenarios.split("```")
+    tagged = "<futuro_scenari" + payload.removeprefix("futuro_scenarios") + "</futuro_scenari>"
+    assert futuro_blocks.extract("Risposta visibile.\n" + tagged)[1]["scenarios"] == draft["scenarios"]
+    assert futuro_blocks.strip_for_display("Risposta visibile.\n<futuro_scenari\n{\"scenarios\": [") == "Risposta visibile."
+    assert futuro_blocks.strip_for_display("Risposta visibile.\n<fut") == "Risposta visibile."
     assert futuro_blocks.directive("futuro-riconosco") and "futuro_cards" in futuro_blocks.directive("futuro-riconosco")
     assert "futuro_scenarios" in futuro_blocks.directive("futuro-scenari")
     assert futuro_blocks.directive("futuro-mondo") == ""
@@ -81,7 +88,7 @@ def test_chat_hands_cards_scenarios_and_goal_to_the_client_and_hides_them(monkey
     summary = "Hai scelto un primo passo."
     raw = (
         summary + "\n\n```futuro_cards\n" + json.dumps({"cards": [{"text": "Curiosità", "kind": "real"}]}) + "\n```"
-        + "\n```futuro_scenarios\n" + json.dumps({"scenarios": [{"title": "Uno", "story": "Storia", "steps": ["Passo"]}]}) + "\n```"
+        + "\n```futuro_scenari\n" + json.dumps({"scenarios": [{"title": "Uno", "story": "Storia", "steps": ["Passo"]}]}) + "\n```"
         + "\n```goal\n" + json.dumps({"title": "Provare il laboratorio", "motivation": "Mi interessa"}) + "\n```"
         + "\n[[AVANZA_STEP]]"
     )

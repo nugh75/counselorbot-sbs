@@ -17,7 +17,7 @@ const ROW = 'flex min-h-control w-full items-center gap-2 px-4 py-2 text-left te
 // si apre sotto la barra, a tutta larghezza sul telefono. Disclosure come gli
 // altri pannelli dell'header (non un drawer modale): Tab lo attraversa, Escape
 // lo chiude e riporta il focus al pulsante. Gruppi titolati nell'ordine
-// navigazione (aree) → supporto → conversazione → account e preferenze. Le
+// navigazione (aree) → ricerca → supporto → conversazione → account e preferenze. Le
 // riprese non stanno più qui: vivono nelle schede di «Primi passi / Riprendi il
 // filo» e nell'Area personale. Le voci dell'account sono quelle del menu desktop.
 export function HeaderMenu({ links, current, pathname, authenticated, account, servicesHref, servicesLabel, logoutHref, icons }: {
@@ -43,6 +43,7 @@ export function HeaderMenu({ links, current, pathname, authenticated, account, s
     const instrument = useSyncExternalStore(subscribeToInstrument, getSelectedInstrumentId, () => null);
     const areas = links.filter((link) => link.group === 'area');
     const support = links.filter((link) => link.group === 'support');
+    const research = links.filter((link) => link.group === 'research');
 
     const renderLink = (link: HeaderLink) => {
         const Icon = icons[link.key];
@@ -80,6 +81,7 @@ export function HeaderMenu({ links, current, pathname, authenticated, account, s
                 >
                     <nav aria-label={t('header.menuNavigation')} className="divide-y divide-line">
                         {areas.length > 0 && <MenuGroup title={t('header.area')}>{areas.map(renderLink)}</MenuGroup>}
+                        {research.length > 0 && <MenuGroup title={t('header.research')}>{research.map(renderLink)}</MenuGroup>}
                         <MenuGroup title={t('header.support')}>{support.map(renderLink)}</MenuGroup>
                     </nav>
                     {(instrument || authenticated) && (

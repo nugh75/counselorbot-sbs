@@ -266,10 +266,15 @@ def is_teacher(groups) -> bool:
     return any(marker in group for group in lowered for marker in TEACHER_GROUP_MARKERS)
 
 
+def is_staff(identity: dict) -> bool:
+    """Docente, ricercatore o admin: il ruolo dei piani e delle pagine di ricerca."""
+    return bool(identity.get("is_admin") or identity.get("is_researcher") or is_teacher(identity.get("groups")))
+
+
 async def get_current_plan_manager(identity: dict = Depends(get_current_user)) -> dict:
     """Admin, ricercatori e docenti: gestione piani di somministrazione.
     La visibilita' per-piano resta scopata in _visible_plan_query."""
-    if not identity["is_admin"] and not identity.get("is_researcher") and not is_teacher(identity.get("groups")):
+    if not is_staff(identity):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Accesso riservato ad amministratori, ricercatori e docenti",

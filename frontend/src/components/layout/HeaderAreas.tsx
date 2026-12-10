@@ -10,10 +10,17 @@ import type { HeaderLink, HeaderLinkKey } from '@/lib/header-navigation';
 // Ingresso alle aree nella barra desktop (P4): con una sola area un link
 // «Area studente»; con più aree un selettore «Area» che mostra l'area corrente
 // e apre l'elenco filtrato per ruolo. Disclosure come gli altri pannelli.
-export function HeaderAreas({ areas, current, icons }: { areas: HeaderLink[]; current: HeaderLinkKey | null; icons: Record<HeaderLinkKey, LucideIcon> }) {
+// Lo stesso selettore serve il gruppo «Ricerca» (`labelKey`, `panelId`).
+export function HeaderAreas({ areas, current, icons, labelKey = 'header.area', panelId = 'area-panel' }: {
+    areas: HeaderLink[];
+    current: HeaderLinkKey | null;
+    icons: Record<HeaderLinkKey, LucideIcon>;
+    labelKey?: string;
+    panelId?: string;
+}) {
     const { t } = useI18n();
     const pathname = usePathname();
-    const { open, containerRef, triggerRef, triggerProps, onBlur, close } = useDisclosure('area-panel');
+    const { open, containerRef, triggerRef, triggerProps, onBlur, close } = useDisclosure(panelId);
 
     if (areas.length === 0) return null;
     if (areas.length === 1) {
@@ -39,11 +46,11 @@ export function HeaderAreas({ areas, current, icons }: { areas: HeaderLink[]; cu
                 data-current={currentArea ? 'true' : undefined}
             >
                 {Icon && <Icon className="h-4 w-4 shrink-0" />}
-                <span className="whitespace-nowrap">{currentArea ? t(currentArea.labelKey) : t('header.area')}</span>
+                <span className="whitespace-nowrap">{currentArea ? t(currentArea.labelKey) : t(labelKey)}</span>
                 <ChevronDown className="h-4 w-4 shrink-0" />
             </button>
             {open && (
-                <div id="area-panel" className="header-panel absolute left-0 top-full z-[60] mt-2 w-64 rounded-control border border-line bg-surface py-1 shadow-pop">
+                <div id={panelId} className="header-panel absolute left-0 top-full z-[60] mt-2 w-64 rounded-control border border-line bg-surface py-1 shadow-pop">
                     {areas.map((area) => {
                         const AreaIcon = icons[area.key];
                         return (

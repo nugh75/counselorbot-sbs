@@ -75,6 +75,14 @@ def _login(client, username, password=PASSWORD):
     return client.post("/institute-auth/login", json={"username": username, "password": password})
 
 
+def _use_session(client, token):
+    # httpx >=0.29 keeps the server-set cookie (domain testserver.local) and adds
+    # a second one for the default empty domain, so a bare cookies.set no longer
+    # replaces the active session. Clear first, then set the one cookie to send.
+    client.cookies.clear()
+    client.cookies.set(local_auth.COOKIE_NAME, token)
+
+
 def _me(client):
     return client.get("/auth/me").json()
 
@@ -181,7 +189,7 @@ def test_admin_updates_role_and_deactivates(institute, db):
     prof_cookie = institute.cookies.get(local_auth.COOKIE_NAME)
     assert _login(institute, "preside").status_code == 200
     assert institute.patch(f"/institute-admin/users/{account.id}", json={"is_active": False}).status_code == 200
-    institute.cookies.set(local_auth.COOKIE_NAME, prof_cookie)
+    _use_session(institute, prof_cookie)
     assert _me(institute)["authenticated"] is False
     assert _login(institute, "prof-da-cambiare").status_code == 401
 
@@ -238,7 +246,7 @@ def test_change_password_revokes_other_sessions_but_keeps_current(institute, db)
         "current_password": PASSWORD, "new_password": "password-nuova",
     }).status_code == 204
     assert _me(institute)["authenticated"] is True
-    institute.cookies.set(local_auth.COOKIE_NAME, other)
+    _use_session(institute, other)
     assert _me(institute)["authenticated"] is False
 
 

@@ -30,6 +30,7 @@ from .. import (
     control_markers,
     database,
     event_booklet,
+    experimental_directives,
     futuro_blocks,
     goal_draft,
     model_pricing,
@@ -37,6 +38,7 @@ from .. import (
     personal_api,
     pii,
     recommendation_blocks,
+    stage_layout,
     thread_guard,
 )
 from .. import recommendation_service as _recommendation_service
@@ -73,6 +75,7 @@ from ..chat_logic import (
     full_prompt_logging_enabled,
     is_empty_response_error,
     reflective_empty_fallback,
+    strip_closing_question,
     strip_markdown,
     strip_thinking,
 )
@@ -91,6 +94,7 @@ from ..guided_text_i18n import (
     resolve_text,
 )
 from ..i18n_fields import localized
+from ..journey_context import SYNTHESIS_STEPS, JourneyContextError
 from ..idea_map import (
     IDEA_INSTRUMENT,
     IdeaMapError,
@@ -497,6 +501,9 @@ async def get_guided_ui_texts(questionnaire_type: str = "QSA", lang: str = "it",
             ),
             "system_prompt_mode": s.system_prompt_mode,
             "color_theme": s.color_theme,
+            # Tappe a scelta (F4): solo il blocco libero è riordinabile. Un
+            # passo aggiunto a mano dall'admin non è nell'elenco e resta fisso.
+            "free_order": stage_layout.stage_kind(s) == "free",
             "suggested_questions": public_suggestions(s, lang, questions_by_step.get(s.id, [])),
         }
         for s in steps
@@ -530,8 +537,37 @@ async def get_guided_ui_texts(questionnaire_type: str = "QSA", lang: str = "it",
         result["text_guided_questions_intro"] = _sanitize_ztpi_user_text(result["text_guided_questions_intro"], lang)
         result["text_guided_conclusion"] = _sanitize_ztpi_user_text(result["text_guided_conclusion"], lang)
 
+    # Interruttore del selettore delle tappe (F4): spento = interfaccia di oggi.
+    result["stage_choice_ui"] = (
+        str(cfg_get("stage_choice_ui", "false") or "").strip().lower()
+        in {"true", "1", "on", "yes"}
+    )
+    # F2 (#1160): la stessa chiave sperimentale arriva al client, che accende le
+    # risposte rapide delle tappe senza domanda finale. Spenta = nessun cambio.
+    result["no_follow_up"] = experimental_directives.is_enabled(ai_service.config, "no_follow_up")
+
     return result
 
+
+@router.get("/guided/progress")
+async def get_guided_progress(
+    session_id: str,
+    questionnaire_type: str = "QSA",
+    db: Session = Depends(get_db),
+    identity: dict = Depends(auth.get_identity_view_as),
+):
+    """Tappe fatte e mancanti di una sessione, solo per il proprietario (F4)."""
+    username = identity.get("username") or ""
+    from .memory import _require_session_owner
+    _require_session_owner(db, session_id, username)
+    progress = stage_layout.stage_progress(db, session_id, questionnaire_type, username)
+    return {
+        "session_id": session_id,
+        "questionnaire_type": questionnaire_type,
+        "covered": progress.covered,
+        "missing": progress.missing,
+        "current": progress.current,
+    }
 
 
 def _apply_idea_patch(response_content: str, *, questionnaire_type: str, username: str | None,
@@ -700,6 +736,36 @@ def _student_requests(request: ChatRequest) -> list[dict]:
     return recommendation_blocks.question_sentences(request.message)
 
 
+def _guided_hold_intent(request: ChatRequest) -> Literal["pause", "summary"] | None:
+    if not request.phase or request.internal_message or request.use_phase_prompt:
+        return None
+    message = request.memory_message if request.memory_message is not None else request.message
+    return control_markers.guided_hold_intent(message, request.language or "it")
+
+
+def _stage_coverage_details(db: Session, *, session_id: str, questionnaire_type: str,
+                            username: str | None, configs: dict | None,
+                            phase: str | None) -> dict | None:
+    """Tappe svolte/mancanti nell'evento di log della sintesi (F6).
+
+    Solo con `stage_coverage` accesa, in un percorso libero e sul turno di
+    sintesi: niente query extra sugli altri turni.
+    """
+    if (phase or "") not in SYNTHESIS_STEPS or not stage_layout.is_free_order(questionnaire_type):
+        return None
+    if not experimental_directives.is_enabled(configs, "stage_coverage"):
+        return None
+    progress = stage_layout.stage_progress(db, session_id, questionnaire_type, username or "")
+    return {"covered": progress.covered, "missing": progress.missing}
+
+
+def _preparation_failure(exc: AIError, request: ChatRequest, session_id: str) -> HTTPException:
+    stage = "synthesis_context" if isinstance(exc, JourneyContextError) else "preparation"
+    logger.warning("Chat failure: stage=%s phase=%s session=%s", stage, request.phase, session_id)
+    code = exc.code if exc.code in personal_api.CONNECTION_ERROR_CODES else "chat.errors.connection"
+    return HTTPException(502, detail={"error_code": code}, headers={"X-Counselorbot-Chat-Stage": stage})
+
+
 def _apply_revisit(db: Session, request: ChatRequest, identity: dict, session_id: str) -> str | None:
     """Turn a «Riprendi» click into the turn that takes up that one request.
 
@@ -726,6 +792,7 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
     conversation_id = conversation_id_for(session_id, request.conversation_id)
     request.language = _normalize_language(request.language)
     revisit_slug = _apply_revisit(db, request, identity, session_id)
+    hold_step = _guided_hold_intent(request)
 
     if request.preview and not bool(identity.get("is_admin")):
         raise HTTPException(status_code=403, detail="Solo gli amministratori possono utilizzare la modalità anteprima sandbox")
@@ -734,6 +801,7 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
     # 1. Retrieve Configuration and System Prompt based on Mode
     personal_api.bind_counselor(db, request.counselor_id)
     ai_service = AIService(db, username=identity.get("username") if identity.get("authenticated") else None)
+    hold_no_question = experimental_directives.is_enabled(ai_service.config, "hold_no_question")
     c_provider, c_model, c_persona, c_name, c_disable_thinking, c_reasoning_budget, c_reasoning_effort = _resolve_counselor(db, request.counselor_id)
     _apply_counselor_overrides(ai_service, c_disable_thinking, c_reasoning_budget, c_reasoning_effort)
     _apply_reasoning_effort(ai_service, request.reasoning_effort)
@@ -755,11 +823,10 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
         prepared = prepare_chat_turn(
             db, ai_service, request, session_id, identity,
             c_persona=c_persona, counselor_name=c_name, provider=c_provider, model=c_model,
-            create_anonymous_code=False, allow_generation=True,
+            create_anonymous_code=False, allow_generation=hold_step != "pause",
         )
     except AIError as exc:
-        code = exc.code if exc.code in personal_api.CONNECTION_ERROR_CODES else "chat.errors.connection"
-        raise HTTPException(502, detail={"error_code": code}) from None
+        raise _preparation_failure(exc, request, session_id) from None
     prompt_key = prepared.prompt_key
     phase_prompt_key = prepared.phase_prompt_key
     effective_message = prepared.effective_message
@@ -789,13 +856,16 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
 
     # 4. Get AI Response (KNOWLEDGE nel system, continuity nella history -> no summary).
     try:
-        response_content = ai_service.get_response(
-            full_message, system_prompt_final, request.mode,
-            conversation_summary="",
-            max_tokens=max_tokens,
-            provider=c_provider, model=c_model,
-            history=history,
-        )
+        if hold_step == "pause":
+            response_content = reflective_empty_fallback(language=request.language, hold_step=True)
+        else:
+            response_content = ai_service.get_response(
+                full_message, system_prompt_final, request.mode,
+                conversation_summary="",
+                max_tokens=max_tokens,
+                provider=c_provider, model=c_model,
+                history=history,
+            )
     except AIError as e:
         if is_empty_response_error(e):
             response_content = ""
@@ -805,7 +875,7 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
             _log_error(db, session_id, str(e), identity=identity, questionnaire_type=questionnaire_type,
                        mode=request.mode, phase=request.phase, conversation_id=conversation_id,
                        generation_details=generation_details(ai_service))
-            raise HTTPException(status_code=502, detail=str(e))
+            raise HTTPException(status_code=502, detail=str(e), headers={"X-Counselorbot-Chat-Stage": "generation"})
 
     # I blocchi privati escono subito: non devono raggiungere lo studente, il
     # transcript, il log o il PDF. Per primi i segnali di controllo, in ogni chat.
@@ -853,6 +923,10 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
     )
     response_content = _strip_generic_acknowledgement(response_content)
     response_content, truncated = _limit_visible_words(response_content, effective_response_length)
+    if hold_step or truncated:
+        control_signals = []
+    if hold_step and hold_no_question:
+        response_content = strip_closing_question(response_content)
     if truncated:
         recommended = recommendation_blocks.retain_visible(
             recommended, response_content, readings=reading_candidates, strategies=strategy_candidates,
@@ -860,13 +934,13 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
 
     if not response_content.strip() and not control_signals:
         is_entry = not bool((request.message or "").strip())
-        response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry)
+        response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry, hold_step=bool(hold_step))
 
     if _should_sanitize_ztpi_text(request.mode, request.phase):
         step_label = _sanitize_ztpi_step_label(step_label, request.language)
 
     exploration_event, control_signals = exploration_transition(
-        request, control_signals if not truncated else [], title=localized(step, "label", request.language) if step else "", has_content=bool(response_content.strip()),
+        request, control_signals, title=localized(step, "label", request.language) if step else "", has_content=bool(response_content.strip()),
     )
     if request.exploration:
         booklet_draft = goal_draft_value = None
@@ -939,6 +1013,13 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
         "reasoning_present": bool(getattr(ai_service, "last_thinking", None)),
         "completion": getattr(ai_service, "last_completion", None),
     }, "user_input", "effective_user_input", "bot_response")
+    stage_coverage = _stage_coverage_details(
+        db, session_id=session_id, questionnaire_type=questionnaire_type,
+        username=identity.get("username") if identity else None,
+        configs=ai_service.config, phase=request.phase,
+    )
+    if stage_coverage is not None:
+        _details["stage_coverage"] = stage_coverage
     if full_prompt_logging_enabled(db):
         _details["envelope"] = pii.redact_envelope(
             build_log_envelope(system_prompt_final, full_message, history)
@@ -1040,6 +1121,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
     conversation_id = conversation_id_for(session_id, request.conversation_id)
     request.language = _normalize_language(request.language)
     revisit_slug = _apply_revisit(db, request, identity, session_id)
+    hold_step = _guided_hold_intent(request)
 
     if request.preview and not bool(identity.get("is_admin")):
         raise HTTPException(status_code=403, detail="Solo gli amministratori possono utilizzare la modalità anteprima sandbox")
@@ -1048,6 +1130,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
     # Preparazione (usa la db della richiesta, ancora aperta qui)
     personal_api.bind_counselor(db, request.counselor_id)
     ai_service = AIService(db, username=identity.get("username") if identity.get("authenticated") else None)
+    hold_no_question = experimental_directives.is_enabled(ai_service.config, "hold_no_question")
     c_provider, c_model, c_persona, c_name, c_disable_thinking, c_reasoning_budget, c_reasoning_effort = _resolve_counselor(db, request.counselor_id)
     _apply_counselor_overrides(ai_service, c_disable_thinking, c_reasoning_budget, c_reasoning_effort)
     _apply_reasoning_effort(ai_service, request.reasoning_effort)
@@ -1069,11 +1152,10 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
         prepared = prepare_chat_turn(
             db, ai_service, request, session_id, identity,
             c_persona=c_persona, counselor_name=c_name, provider=c_provider, model=c_model,
-            create_anonymous_code=False, allow_generation=True,
+            create_anonymous_code=False, allow_generation=hold_step != "pause",
         )
     except AIError as exc:
-        code = exc.code if exc.code in personal_api.CONNECTION_ERROR_CODES else "chat.errors.connection"
-        raise HTTPException(502, detail={"error_code": code}) from None
+        raise _preparation_failure(exc, request, session_id) from None
     prompt_key = prepared.prompt_key
     phase_prompt_key = prepared.phase_prompt_key
     effective_message = prepared.effective_message
@@ -1180,6 +1262,13 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                 "usage": usage,
                 "cost_usd": cost_usd,
             }, "user_input", "effective_user_input", "bot_response")
+            stage_coverage = _stage_coverage_details(
+                log_db, session_id=session_id, questionnaire_type=questionnaire_type,
+                username=identity.get("username") if identity else None,
+                configs=ai_service.config, phase=request.phase,
+            )
+            if stage_coverage is not None:
+                _details["stage_coverage"] = stage_coverage
             if full_prompt_logging_enabled(log_db):
                 _details["envelope"] = pii.redact_envelope(
                     build_log_envelope(system_prompt_final, full_message, history)
@@ -1241,13 +1330,17 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
         idea_revision_id = None
         splitter = ThinkStreamSplitter()
         try:
-            for item in ai_service.stream_response(
-                full_message, system_prompt_final, request.mode,
-                conversation_summary="",
-                max_tokens=max_tokens,
-                provider=c_provider, model=c_model,
-                history=history,
-            ):
+            if hold_step == "pause":
+                items = ({"type": "content", "text": reflective_empty_fallback(language=request.language, hold_step=True)},)
+            else:
+                items = ai_service.stream_response(
+                    full_message, system_prompt_final, request.mode,
+                    conversation_summary="",
+                    max_tokens=max_tokens,
+                    provider=c_provider, model=c_model,
+                    history=history,
+                )
+            for item in items:
                 if isinstance(item, dict) and item.get("type") == "usage":
                     usage_info = item.get("usage")
                     continue
@@ -1377,6 +1470,10 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                 )
             response_content = strip_thinking(response_content)
             response_content, truncated = _limit_visible_words(response_content, effective_response_length)
+            if hold_step or truncated:
+                control_signals = []
+            if hold_step and hold_no_question:
+                response_content = strip_closing_question(response_content)
             if truncated:
                 recommended = recommendation_blocks.retain_visible(
                     recommended, response_content, readings=reading_candidates, strategies=strategy_candidates,
@@ -1422,9 +1519,14 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
                         required_codes=required_factor_codes,
                     )
                     retry = strip_thinking(retry)
-                    retry, _ = _limit_visible_words(retry, effective_response_length)
+                    retry, retry_truncated = _limit_visible_words(retry, effective_response_length)
+                    if hold_step or retry_truncated:
+                        control_signals = []
+                    if hold_step and hold_no_question:
+                        retry = strip_closing_question(retry)
                     if retry.strip() or control_signals:
                         response_content, recommended = retry, retry_recommended
+                        truncated = retry_truncated
                         idea_revision_id = retry_revision_id or idea_revision_id
                         yield f"data: {_json.dumps({'display': response_content})}\n\n"
                 except Exception:
@@ -1432,7 +1534,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
 
                 if not response_content.strip() and not control_signals:
                     is_entry = not bool((request.message or "").strip())
-                    response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry)
+                    response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry, hold_step=bool(hold_step))
                     yield f"data: {_json.dumps({'display': response_content, 'delta': response_content})}\n\n"
 
             is_profile_turn = (
@@ -1528,7 +1630,8 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
 
             if is_empty_response_error(e) and not visible_this_stream and not request.partial_response:
                 is_entry = not bool((request.message or "").strip())
-                response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry)
+                control_signals = []
+                response_content = reflective_empty_fallback(step_label, request.language, is_entry=is_entry, hold_step=bool(hold_step))
                 yield f"data: {_json.dumps({'display': response_content, 'delta': response_content})}\n\n"
                 if request.internal_message:
                     _transcript_user = ""
@@ -1574,7 +1677,7 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
             if visible_all and ("token limit" in err_str or "output token limit" in err_str or "interrotta" in err_str):
                 logger.warning(f"Stream chat session {session_id} interrotto con testo visibile presente ({len(visible_all)} car.): {e}")
                 response_content = visible_all
-                yield f"data: {_json.dumps({'done': True, 'incomplete': True, 'response': response_content, 'session_id': session_id, 'conversation_id': conversation_id, 'event_booklet': booklet_draft, 'goal_draft': goal_draft_value, 'futuro_cards': futuro_draft['cards'], 'futuro_scenarios': futuro_draft['scenarios'], 'control_signals': control_signals or []})}\n\n"
+                yield f"data: {_json.dumps({'done': True, 'incomplete': True, 'response': response_content, 'session_id': session_id, 'conversation_id': conversation_id, 'event_booklet': booklet_draft, 'goal_draft': goal_draft_value, 'futuro_cards': futuro_draft['cards'], 'futuro_scenarios': futuro_draft['scenarios'], 'control_signals': []})}\n\n"
                 return
             logger.error(f"Errore stream chat session {session_id}: {e}")
             yield f"data: {_json.dumps({'error': str(e), **({'error_code': e.code} if isinstance(e, AIError) and e.code else {})})}\n\n"

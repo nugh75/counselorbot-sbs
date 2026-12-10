@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Bot, GraduationCap, House, Route, Settings, User, type LucideIcon } from 'lucide-react';
+import { BookOpen, Bot, ClipboardCheck, FileText, GitCompare, GraduationCap, House, LayoutDashboard, MessageSquare, Route, Settings, Trophy, User, type LucideIcon } from 'lucide-react';
 import { HeaderAccount, SignInLink } from './HeaderAccount';
 import { HeaderAreas } from './HeaderAreas';
 import { HeaderAISource } from './HeaderAISource';
@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 import { getAuthUrls, getIdentity, logoutHref, type Identity } from '@/lib/auth';
 import { currentHeaderLink, headerNavigation, type HeaderLinkKey } from '@/lib/header-navigation';
 import { useUserAccess } from '@/lib/use-user-access';
+import { useResearchAccess } from '@/lib/use-research-access';
 import { useI18n } from '@/lib/i18n-context';
 import { useResumeOverview } from '@/lib/resume-overview';
 import { orientationLabelKey } from '@/lib/orientation-name';
@@ -29,6 +30,12 @@ const LINK_ICONS: Record<HeaderLinkKey, LucideIcon> = {
     profile: User,
     'teacher-panel': GraduationCap,
     admin: Settings,
+    'research-home': LayoutDashboard,
+    'research-leaderboard': Trophy,
+    'research-experiments': GitCompare,
+    'research-chats': MessageSquare,
+    'research-evaluations': ClipboardCheck,
+    'research-docs': FileText,
 };
 
 const SEPARATOR = 'mx-1 h-5 w-px shrink-0 bg-line';
@@ -42,13 +49,14 @@ export function Header() {
     // esiste una traccia d'uso, poi «Riprendi il filo». Lo stato arriva dalle
     // stesse schede calcolate dal server.
     const resume = useResumeOverview(Boolean(identity?.authenticated));
+    const research = useResearchAccess(Boolean(identity?.authenticated));
 
     useEffect(() => {
         getIdentity().then(setIdentity);
     }, []);
 
     // Una sola descrizione delle voci per barra e menu (P3 dell'audit navbar).
-    const nav = headerNavigation({ identity, access, accessLoading });
+    const nav = headerNavigation({ identity, access, accessLoading, research });
     const current = currentHeaderLink(nav.links, pathname);
     const staff = Boolean(identity && (identity.is_admin || identity.is_researcher || isTeacher(identity)));
     const orientationLabel = orientationLabelKey(Boolean(resume.data?.started), staff);
@@ -62,6 +70,7 @@ export function Header() {
     const workInline = (
         <nav aria-label={t('header.navigation')} className="hidden shrink-0 items-center gap-1 lg:flex">
             <HeaderAreas areas={links.filter(link => link.group === 'area')} current={current} icons={LINK_ICONS} />
+            <HeaderAreas areas={links.filter(link => link.group === 'research')} current={current} icons={LINK_ICONS} labelKey="header.research" panelId="research-panel" />
             {links.filter(link => link.group === 'support').map((link) => {
                 const Icon = LINK_ICONS[link.key];
                 return (
@@ -104,11 +113,15 @@ export function Header() {
                     <div className="ml-auto flex min-w-0 items-center gap-1">
                         {/* Contesto della conversazione: strumento e counselor scelti,
                             Riprendi. Selezioni salvate, non la prova di una chat aperta. */}
-                        <div role="group" aria-label={t('header.conversation')} className="header-group hidden shrink-0 items-center gap-1 lg:flex">
-                            <HeaderInstrument />
-                            {nav.authenticated && <HeaderCounselor />}
-                            {nav.authenticated && <HeaderAISource />}
-                        </div>
+                        {/* Istanza solo ricerca: niente chat, quindi niente strumento,
+                            counselor e fonte AI. */}
+                        {!research?.only && (
+                            <div role="group" aria-label={t('header.conversation')} className="header-group hidden shrink-0 items-center gap-1 lg:flex">
+                                <HeaderInstrument />
+                                {nav.authenticated && <HeaderCounselor />}
+                                {nav.authenticated && <HeaderAISource />}
+                            </div>
+                        )}
 
                         {!nav.loading && (
                             <>

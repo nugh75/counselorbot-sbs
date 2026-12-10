@@ -17,7 +17,7 @@ import { QUESTIONNAIRES } from '@/lib/questionnaires';
 import { ChatContinuation, useChatContinuation } from '@/components/ui/ChatContinuation';
 import { ChatProviderError } from '@/lib/chat-stream';
 import { createStreamedMessage, type StreamedMessage } from '@/lib/streamed-message';
-import { canSelectPhase, emptyCheckpoint, emptyNavigation, explorationPayload, type ExplorationEvent, type GuidedCheckpoint } from '@/lib/guided-navigation';
+import { canSelectPhase, emptyCheckpoint, emptyNavigation, explorationPayload, nextTargets, type ExplorationEvent, type GuidedCheckpoint } from '@/lib/guided-navigation';
 import { navigationCopy } from '@/lib/guided-navigation-copy';
 import { chatErrorText } from '@/lib/i18n-personal-api';
 import { apiFetch } from '@/lib/auth';
@@ -101,6 +101,7 @@ interface StepDef {
     color_theme: string;
     prompt?: string;
     suggested_questions?: string[];
+    free_order?: boolean;
 }
 
 interface GuidedChatInterfaceProps {
@@ -443,6 +444,16 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
     const [currentPhase, setCurrentPhase] = useState<string>('');
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [navigation, setNavigation] = useState(emptyNavigation);
+    // Tappe a scelta (F4): interruttore, tappe libere, coperte lato server e
+    // selettore aperto. Spento = interfaccia di oggi.
+    const [stageChoiceOn, setStageChoiceOn] = useState(false);
+    // F2 (#1160): interruttore `no_follow_up`, spento di default. Acceso, le
+    // tappe di QSA/QSAr/ZTPI/QPCS offrono le risposte rapide anche senza essere
+    // percorsi a intervista.
+    const [noFollowUpOn, setNoFollowUpOn] = useState(false);
+    const [stageCovered, setStageCovered] = useState<string[]>([]);
+    const [stageChoices, setStageChoices] = useState<string[] | null>(null);
+    const [confirmSynthesis, setConfirmSynthesis] = useState(false);
     const [explorationTitle, setExplorationTitle] = useState('');
     const [showExplorationForm, setShowExplorationForm] = useState(false);
     const activeExploration = navigation.explorations.find(row => row.id === navigation.active_exploration_id);
@@ -769,6 +780,8 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
                     ...(essential || isGoalInstrument(questionnaireType) ? [] : [FIXED_QUESTIONS_ID, FIXED_CONCLUSION_ID]),
                 ];
                 setPhases(phaseOrder);
+                setStageChoiceOn(Boolean(data.stage_choice_ui));
+                setNoFollowUpOn(Boolean(data.no_follow_up));
                 const sessionScope = `${questionnaireType}:${sessionId}`;
                 const shouldRestoreSession = loadedSessionScopeRef.current !== sessionScope;
 
@@ -900,6 +913,18 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
         return () => { isMounted = false; };
     }, [questionnaireType, sessionId, activeLocale, t, frozenSnapshot, pathStarted, essential, pathLoadAttempt]);
 
+    // Tappe a scelte (F4): senza snapshot il progresso arriva dal server, così
+    // le spunte coincidono dopo una ricarica nella stessa sessione.
+    useEffect(() => {
+        if (!stageChoiceOn || essential || !sessionId || frozenSnapshot) return;
+        let active = true;
+        fetch(`/api/guided/progress?session_id=${encodeURIComponent(sessionId)}&questionnaire_type=${encodeURIComponent(questionnaireType)}`)
+            .then(res => (res.ok ? res.json() : null))
+            .then(data => { if (active && data && Array.isArray(data.covered)) setStageCovered(data.covered); })
+            .catch(() => {});
+        return () => { active = false; };
+    }, [stageChoiceOn, essential, sessionId, questionnaireType, frozenSnapshot]);
+
     // Helpers for current phase
     const getStepDef = (phaseId: string): StepDef | undefined => steps.find(s => s.id === phaseId);
 
@@ -908,6 +933,20 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
         if (phaseId === FIXED_CONCLUSION_ID) return conclusionLabel;
         return getStepDef(phaseId)?.label || phaseId;
     };
+
+    // Tappe libere e stato (fatte/mancanti) per il selettore e il pannello.
+    const stageFreeIds = useMemo(() => steps.filter(step => step.free_order).map(step => step.id), [steps]);
+    const stageIsFreeOrder = stageChoiceOn && stageFreeIds.length > 0;
+    const stageDone = useMemo(() => {
+        const done = new Set([...navigation.completed, ...stageCovered]);
+        return stageFreeIds.filter(id => done.has(id));
+    }, [navigation.completed, stageCovered, stageFreeIds]);
+    const stageMissing = stageFreeIds.filter(id => !stageDone.includes(id));
+    const stageSynthesisTarget = useMemo(() => {
+        if (!stageFreeIds.length) return undefined;
+        const last = Math.max(...stageFreeIds.map(id => phases.indexOf(id)));
+        return phases[last + 1];
+    }, [phases, stageFreeIds]);
 
     const recordMemoryEvent = async (phaseId: string, completedStep: boolean, userMessage = '') => {
         if (!sessionId || !phaseId) return;
@@ -1276,6 +1315,11 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
         setMessages(prev => [...prev, { role: 'user', content: userMessage, phaseId: currentPhase, explorationId: activeExploration?.id }]);
         setInput('');
         if (!activeExploration) setUserMessagesInPhase(prev => prev + 1);
+        // Una tappa libera è coperta appena lo studente ci scrive: stessa
+        // evidenza che usa il server per il progresso.
+        if (stageIsFreeOrder && stageFreeIds.includes(currentPhase)) {
+            setStageCovered(prev => (prev.includes(currentPhase) ? prev : [...prev, currentPhase]));
+        }
 
         // Patto dei percorsi a intervista: l'accettazione localizzata avanza
         // senza chiamare l'AI.
@@ -1443,6 +1487,18 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
         setCurrentPhase(target);
     };
 
+    // Tappe a scelta (F4): scelta di una tappa o salto alla sintesi.
+    const chooseStage = (target: string) => {
+        setStageChoices(null);
+        setConfirmSynthesis(false);
+        selectPhase(target);
+    };
+    const goToSynthesis = () => {
+        setStageChoices(null);
+        setConfirmSynthesis(false);
+        if (stageSynthesisTarget) selectPhase(stageSynthesisTarget);
+    };
+
     const openExploration = (id?: string) => {
         if (isLoading || agreementLocked || activeExploration) return;
         const existing = navigation.explorations.find(row => row.id === id);
@@ -1491,6 +1547,24 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
         setShowAdvanceSuggestion(false);
         setNavigation(prev => ({ ...prev, completed: [...new Set([...prev.completed, currentPhase])] }));
         await recordMemoryEvent(currentPhase, true, userMessage);
+        // Tappe a scelta (F4): da una tappa libera non si va in ordine, si
+        // scelgono le tappe rimaste (o si va alla sintesi quando non ne restano).
+        if (stageIsFreeOrder) {
+            const covered = [...new Set([...navigation.completed, currentPhase, ...stageCovered])];
+            const choice = nextTargets(phases, stageFreeIds, covered, currentPhase, accepted);
+            if (choice.mode === 'choose') {
+                setStageChoices(choice.options);
+                setConfirmSynthesis(false);
+                return true;
+            }
+            if (choice.mode === 'synthesis' && choice.options[0]) {
+                saveCurrentCheckpoint();
+                setInput('');
+                stickToBottom.current = true;
+                setCurrentPhase(choice.options[0]);
+                return true;
+            }
+        }
         const target = phases[phases.indexOf(currentPhase) + 1];
         if (target) {
             // AI completion is still inside its request; avoid the manual busy guard.
@@ -1700,7 +1774,7 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
         analysisStep: isAnalysisStep(currentPhase),
         suggestion: showAdvanceSuggestion,
         userMessages: userMessagesInPhase,
-    })).filter((reply) => reply.action !== 'advance' || hasNextPhase)
+    }, noFollowUpOn)).filter((reply) => reply.action !== 'advance' || hasNextPhase)
         .map(({ key, ...reply }) => ({ ...reply, label: t(key) }));
     // Annuncio per screen reader. Il trascritto è un role="log": va bene per
     // navigarlo, ma da solo non dice nulla mentre la risposta arriva. Un
@@ -1728,12 +1802,17 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
     const essentialSummary = essential && isEssentialSummaryPhase(currentPhase);
     const hasStepNavigation = phases.length > 0;
 
-    const nextStepLabel = t(advanceLabelKey(questionnaireType, currentPhase));
-    // Nella barra in fondo: fase in cui si è e fase a cui si punta.
+    const nextStepLabel = stageIsFreeOrder && stageFreeIds.includes(currentPhase)
+        ? t('guided.stageChoice.next')
+        : t(advanceLabelKey(questionnaireType, currentPhase));
+    // Nella barra in fondo: fase in cui si è e fase a cui si punta. Da una
+    // tappa libera la prossima dipende dalla scelta, quindi non si anticipa
+    // (la fase calcolata resta quella lineare; cambia solo l'etichetta).
     const targetPhase = hasNextPhase
         ? phases[phases.indexOf(currentPhase) + 1]
         : undefined;
-    const targetPhaseLabel = targetPhase ? getPhaseLabel(targetPhase) : null;
+    const hideStageTarget = stageIsFreeOrder && stageFreeIds.includes(currentPhase);
+    const targetPhaseLabel = targetPhase && !hideStageTarget ? getPhaseLabel(targetPhase) : null;
     const stepButtonClass = 'h-control w-[44px] shrink-0 p-0';
     const messageActionClass = 'chat-action-item flex min-h-control w-full items-center gap-2 rounded-control px-2 text-left text-sm text-ink-muted hover:bg-surface-sunken disabled:opacity-50';
     const renderStepNavigation = () => (
@@ -1780,6 +1859,49 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
         </div>
         {renderStepNavigation()}
     </nav> : null;
+
+    // Tappe a scelta (F4): il pannello separa apertura fissa, blocco libero e
+    // chiusura fissa. Fuori dal flag resta l'elenco unico di oggi.
+    const stageFirstFreeIndex = stageIsFreeOrder ? Math.min(...stageFreeIds.map(id => phases.indexOf(id))) : -1;
+    const stageLastFreeIndex = stageIsFreeOrder ? Math.max(...stageFreeIds.map(id => phases.indexOf(id))) : -1;
+    const stageOpeningPhases = stageIsFreeOrder ? phases.slice(0, stageFirstFreeIndex) : [];
+    const stageFreePhases = stageIsFreeOrder ? phases.slice(stageFirstFreeIndex, stageLastFreeIndex + 1) : [];
+    const stageClosingPhases = stageIsFreeOrder ? phases.slice(stageLastFreeIndex + 1) : [];
+
+    const renderPhaseRow = (phaseId: string, closePanel: () => void) => {
+        const isActive = !activeExploration && currentPhase === phaseId;
+        const phaseIndex = phases.indexOf(phaseId);
+        const isFreeStage = stageIsFreeOrder && stageFreeIds.includes(phaseId);
+        const isDone = isFreeStage ? stageDone.includes(phaseId) : navigation.completed.includes(phaseId);
+        const visited = navigation.visited.includes(phaseId);
+        return (
+            <div key={phaseId}>
+                <button type="button" data-path-phase={phaseId} aria-current={isActive ? 'step' : undefined}
+                    disabled={isLoading || !canNavigate(phaseId)}
+                    onClick={() => { selectPhase(phaseId); closePanel(); }}
+                    className={cn('flex min-h-control w-full items-center gap-2 rounded-control p-2 text-left text-xs transition-colors focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-50', isActive ? 'bg-surface-raised font-semibold text-ink' : 'text-ink-muted hover:bg-surface-sunken')}>
+                    <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs', isActive || visited ? 'border-ink-body bg-ink-body text-surface' : 'border-line-strong bg-surface')}>
+                        {isDone ? <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                            : isFreeStage ? (isActive ? <span aria-hidden="true">•</span> : null)
+                            : phaseIndex + 1}
+                    </span>
+                    <span className="min-w-0 flex-1">{getPhaseLabel(phaseId)}</span>
+                    {isFreeStage && isActive && <span className="text-[10px] text-ink-muted">{t('guided.stageChoice.current')}</span>}
+                    {isFreeStage && !isDone && !isActive && <span className="text-[10px] text-ink-muted">{t('guided.stageChoice.missing')}</span>}
+                    {phaseId === stageSynthesisTarget && stageMissing.length > 0 && <span className="text-[10px] text-ink-muted">{t('guided.stageChoice.synthesisMissing', { count: stageMissing.length })}</span>}
+                    {(isDone || visited) && <span className="sr-only">{isDone ? navCopy.completed : navCopy.visited}</span>}
+                </button>
+                {navigation.explorations.filter(row => row.origin_phase === phaseId).map(branch => (
+                    <button type="button" key={branch.id} disabled={isLoading || !!activeExploration}
+                        aria-label={`${navCopy.resume}: ${branch.title}`} aria-current={activeExploration?.id === branch.id ? 'true' : undefined}
+                        onClick={() => { openExploration(branch.id); closePanel(); }}
+                        className="ml-4 flex min-h-control w-[calc(100%-1rem)] items-center gap-2 rounded-control px-2 text-left text-xs text-link hover:bg-brand-soft disabled:opacity-50">
+                        <GitBranch className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="break-words">{branch.title}</span>
+                    </button>
+                ))}
+            </div>
+        );
+    };
 
     const renderConversationOptions = (openPanel: (panel?: 'path' | 'scores' | 'resources' | 'idea') => void) => (
         <ChatActionsPopover label={chatLayoutLabel(activeLocale, 'options')}>
@@ -1871,34 +1993,15 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
 
                     <div className="space-y-2">
                         {agreementLocked && <p className="text-xs text-ink-muted">{navCopy.agreement}</p>}
-                        {sidebarPhases.map((phaseId) => {
-                            const isActive = !activeExploration && currentPhase === phaseId;
-                            const phaseIndex = phases.indexOf(phaseId);
-                            const isDone = navigation.completed.includes(phaseId);
-                            const visited = navigation.visited.includes(phaseId);
-                            return (
-                                <div key={phaseId}>
-                                    <button type="button" data-path-phase={phaseId} aria-current={isActive ? 'step' : undefined}
-                                        disabled={isLoading || !canNavigate(phaseId)}
-                                        onClick={() => { selectPhase(phaseId); closePanel(); }}
-                                        className={cn('flex min-h-control w-full items-center gap-2 rounded-control p-2 text-left text-xs transition-colors focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-50', isActive ? 'bg-surface-raised font-semibold text-ink' : 'text-ink-muted hover:bg-surface-sunken')}>
-                                        <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs', isActive || visited ? 'border-ink-body bg-ink-body text-surface' : 'border-line-strong bg-surface')}>
-                                            {isDone ? <CheckCircle2 className="h-3 w-3" aria-hidden="true" /> : phaseIndex + 1}
-                                        </span>
-                                        <span className="min-w-0 flex-1">{getPhaseLabel(phaseId)}</span>
-                                        {(isDone || visited) && <span className="sr-only">{isDone ? navCopy.completed : navCopy.visited}</span>}
-                                    </button>
-                                    {navigation.explorations.filter(row => row.origin_phase === phaseId).map(branch => (
-                                        <button type="button" key={branch.id} disabled={isLoading || !!activeExploration}
-                                            aria-label={`${navCopy.resume}: ${branch.title}`} aria-current={activeExploration?.id === branch.id ? 'true' : undefined}
-                                            onClick={() => { openExploration(branch.id); closePanel(); }}
-                                            className="ml-4 flex min-h-control w-[calc(100%-1rem)] items-center gap-2 rounded-control px-2 text-left text-xs text-link hover:bg-brand-soft disabled:opacity-50">
-                                            <GitBranch className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="break-words">{branch.title}</span>
-                                        </button>
-                                    ))}
-                                </div>
-                            );
-                        })}
+                        {stageIsFreeOrder ? (
+                            <>
+                                {stageOpeningPhases.map(phaseId => renderPhaseRow(phaseId, closePanel))}
+                                <p className="px-2 pt-1 text-[10px] font-semibold tracking-wide text-ink-muted">{t('guided.stageChoice.freeHeader')}</p>
+                                {stageFreePhases.map(phaseId => renderPhaseRow(phaseId, closePanel))}
+                                {stageClosingPhases.length > 0 && <p className="px-2 pt-1 text-[10px] font-semibold tracking-wide text-ink-muted">{t('guided.stageChoice.closingHeader')}</p>}
+                                {stageClosingPhases.map(phaseId => renderPhaseRow(phaseId, closePanel))}
+                            </>
+                        ) : sidebarPhases.map(phaseId => renderPhaseRow(phaseId, closePanel))}
                     </div>
 
                     </div>
@@ -2130,6 +2233,42 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
                     </div>
                 ) : (
                     <form onSubmit={handleSend} className="border-t border-line bg-surface">
+                        {stageChoices && !activeExploration && (
+                            <div className="space-y-2 border-b border-line bg-surface-sunken p-3 sm:p-4" data-stage-choice>
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <p className="text-sm font-semibold text-ink-body">{t('guided.stageChoice.title')}</p>
+                                    <span className="text-xs text-ink-muted">{t('guided.stageChoice.count', { done: stageDone.length, total: stageFreeIds.length })}</span>
+                                </div>
+                                {confirmSynthesis ? (
+                                    <div className="space-y-2 rounded-control border border-line bg-surface p-3">
+                                        <p className="text-sm text-ink-body">{t('guided.stageChoice.confirm', { count: stageMissing.length, stages: stageMissing.map(getPhaseLabel).join(', ') })}</p>
+                                        <div className="flex flex-wrap gap-2">
+                                            <Button type="button" onClick={goToSynthesis}>{t('guided.stageChoice.confirmYes')}</Button>
+                                            <Button type="button" variant="ghost" onClick={() => setConfirmSynthesis(false)}>{t('guided.stageChoice.confirmNo')}</Button>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="space-y-2">
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {stageChoices.map(id => (
+                                                <button key={id} type="button" onClick={() => chooseStage(id)}
+                                                    className="min-h-control rounded-control border border-line bg-surface px-3 text-xs font-semibold text-ink-muted transition-colors hover:border-brand-line hover:bg-brand-soft hover:text-link">
+                                                    {getPhaseLabel(id)}
+                                                </button>
+                                            ))}
+                                        </div>
+                                        <div className="flex flex-wrap gap-2">
+                                            {stageSynthesisTarget && (
+                                                <Button type="button" variant="secondary" onClick={() => (stageMissing.length ? setConfirmSynthesis(true) : goToSynthesis())}>
+                                                    {t('guided.stageChoice.synthesis')}
+                                                </Button>
+                                            )}
+                                            <Button type="button" variant="ghost" onClick={() => setStageChoices(null)}>{t('guided.stageChoice.stay')}</Button>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        )}
                         {!activeExploration && (essentialSummary || goalFinal) && <p className="px-3 pt-2 text-sm text-ink-muted">{chatPreferenceLabel(activeLocale, "followup")}</p>}
                         {isIdea && !activeExploration && sessionId && (
                             <IdeaBranchBar

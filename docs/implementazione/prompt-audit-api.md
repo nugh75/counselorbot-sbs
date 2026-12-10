@@ -39,4 +39,6 @@ Una fase inesistente può essere visualizzata nel dry-run con `runtime_valid=fal
 
 I log conversazionali salvano l'envelope preparato (`system_prompt_final`, `full_message`, `history`), insieme a `model_attempts`, `context_budget` e, per le sintesi, `journey_coverage`. Il provider e il modello sono quelli effettivamente usati. La persistenza del prompt completo dipende da `log_full_prompt` e rispetta la redazione PII. L'audit live restituisce l'envelope adattato al tentativo riuscito: in caso di ripiego, la preparazione riparte dall'input completo, prima dei tagli del primo modello.
 
+Nella riduzione del percorso, un `output_limit` su una singola parte provoca un solo nuovo tentativo con 1200 token invece di 600. Se anche il secondo tentativo raggiunge il limite, la parte originale è conservata verbatim negli evidence e `journey_coverage` vale `raw_fallback`: la sintesi può proseguire senza accettare una nota troncata, ma export e verifiche non la considerano una riduzione completa. La classificazione segue anche la catena delle cause, così il ripiego vale pure quando i modelli di riserva esauriti avvolgono l'errore in un `AIError` generico. Gli altri errori del provider restano bloccanti.
+
 Configurazione e verifiche: [audit e piano del 5 settembre 2026](../audits/2026-09-05-prompt-coherence.md).

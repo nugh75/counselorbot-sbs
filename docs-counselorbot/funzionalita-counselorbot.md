@@ -358,6 +358,43 @@ le tre fasi restano le stesse: lettura del profilo, focus ed esempio, azione;
 la scelta personale del focus avviene nell’esperienza e può essere saltata.
 Savickas, Eventi, IDEA e Obiettivi conservano le proprie domande narrative.
 
+**Tappe a scelta nei percorsi liberi (interruttore `stage_choice_ui`).** Su QSA e
+QSAr, con l’interruttore acceso, le letture del profilo restano l’apertura fissa e
+la sintesi la chiusura fissa; le aree centrali (sei per il QSA, cinque per il QSAr)
+si possono svolgere in qualsiasi ordine. A fine tappa il counselor restituisce ciò
+che è emerso e la schermata propone le tappe ancora mancanti, con il conteggio
+«fatte N di M»; «Vai alla sintesi» con tappe mancanti chiede conferma una volta
+elencandole. Il pannello «Percorso» separa apertura, blocco libero («Scegli tu
+l’ordine») e chiusura («Alla fine»), con spunte coerenti dopo una ricarica o la
+ripresa della stessa sessione (`GET /guided/progress`, solo per il proprietario).
+L’elenco delle tappe libere vive nel codice (`backend/stage_layout.py`): un passo
+aggiunto a mano dall’admin resta fisso. Con l’interruttore acceso anche il bot
+Telegram, dopo una tappa libera, sostituisce «Prossimo passo» con un pulsante per
+ogni tappa mancante più «Sintesi» e «Concludi»; la ripresa ripropone le tappe
+mancanti e i callback con un id estraneo al blocco o allo strumento sono
+rifiutati. Con l’interruttore spento (default) l’interfaccia, il bot e i percorsi
+restano quelli di oggi; Savickas, Evento, Futuro, Obiettivo e gli altri percorsi
+lineari non cambiano.
+
+Con la chiave `stage_choice` accesa (config `experimental_directives`, spenta per
+default) cambia anche ciò che il counselor sa del percorso: in una tappa libera
+riceve un blocco `[STAGES]` con le tappe coperte e quelle ancora aperte (per nome,
+nella lingua della risposta, senza id) e la sintesi che viene dopo, al posto di
+«Next guided step». Quando la tappa ha dato abbastanza, restituisce ciò che è
+emerso, ricorda che lo studente sceglie tra le tappe rimaste senza anticiparne i
+punteggi e segnala la fine con `AVANZA_STEP`; non propone né apre lui una tappa.
+Nelle tappe fisse e nei percorsi lineari il contesto resta identico.
+
+Con la chiave `stage_coverage` accesa (config `experimental_directives`, spenta per
+default) la sintesi di un percorso libero riceve un blocco `[STAGE COVERAGE]` con le
+tappe svolte e quelle non svolte (per nome, senza id) e l’istruzione di sintetizzare
+solo ciò che è emerso nelle tappe coperte: le tappe mancanti si nominano in una frase
+come ancora aperte, senza leggerne punteggi o contenuti, e nessun contenuto viene
+attribuito a una tappa non svolta. Il riepilogo di sessione e il PDF aggiungono la
+riga «Tappe svolte / non svolte»; l’evento di log della sintesi porta `covered` e
+`missing`. Con la chiave spenta, o fuori dai percorsi liberi, sintesi, report e PDF
+restano quelli di oggi.
+
 **Interessi RIASEC (O*NET Interest Profiler Short Form).** Lo strumento
 `RIASEC` usa la Short Form da 60 item dell’O*NET Interest Profiler (10 per area
 Realistico, Investigativo, Artistico, Sociale, Imprenditoriale, Convenzionale),
@@ -397,8 +434,12 @@ un primo passo — in sei lingue, senza voti, etichette o diagnosi e con scelte
 reversibili. L'età e la scuola, se la persona le indica nel patto, calibrano il
 linguaggio; i risultati dei questionari restano contesto implicito e non vengono
 riassunti. Al passo 3 il modello propone card private di punti di forza
-(reali, affini, opposti o distrattori) e al passo 5 tre scenari narrativi
-privati: la persona li riceve come dati, sceglie e modifica; al passo 6 la chat
+(reali, affini, opposti o distrattori) e al passo 5 tre scenari narrativi.
+Ogni visione appare in una scheda con un racconto breve e due passi possibili.
+Le schede arrivano complete: il testo visibile resta essenziale e i blocchi
+etichettati degli scenari (con fence o tag, `futuro_scenari`/`futuro_scenarios`)
+vengono letti e nascosti, senza residui nella chat. La persona può scegliere e
+modificare le schede. Al passo 6 la chat
 **propone** di salvare il primo passo come obiettivo personale, ma la scrittura
 avviene solo su azione esplicita con l'API degli obiettivi esistente. La lettura
 «Come pensa il futuro» è descrittiva, con citazioni verificate, visibile allo
@@ -490,7 +531,10 @@ reindirizzamento permanente, così il ruolo viene risolto a ogni visita. La
 La presentazione offre quattro ingressi illustrati: **Primi passi / Riprendi il filo**, **Analisi
 questionari**, **Percorsi guidati**, **Area studente e strumenti**. La Primi passi / Riprendi il filo
 consiglia da quale strumento partire e non somministra questionari né produce
-punteggi; «Analisi questionari» apre il **taccuino** (`/profilo/taccuino`),
+punteggi; le schede di ripresa includono il forum non letto dello studente, ma i dati
+del forum (titoli, post, letture) restano nell'interfaccia e non entrano mai nel prompt
+della chat né in altri contesti IA, RAG, PDF o export;
+«Analisi questionari» apre il **taccuino** (`/profilo/taccuino`),
 «Percorsi guidati» la sezione omonima del catalogo (`/profilo#tools-guided`) e
 «Area studente e strumenti» il catalogo (`/profilo#profile-instrument-catalog`);
 il collegamento secondario «Vedi tutte le attività e i percorsi» apre l'Area
@@ -1255,9 +1299,9 @@ alcuni fattori sono invertiti. Non si fanno diagnosi. La scheda di ciascuno stru
 (`/strumenti/<codice>`) ne spiega finalità, svolgimento e dati necessari.
 
 In tutte le chat guidate, comprese le conversazioni narrative, gli Obiettivi,
-IDEA, gli strumenti personalizzati e le varianti essenziali, ogni risposta del
-counselor include una breve cornice: dove si è, lo scopo attuale e cosa segue nel
-percorso reale. Prima di aprire un approfondimento, anche richiesto dalla persona,
+IDEA, gli strumenti personalizzati e le varianti essenziali, il counselor
+orienta la persona quando apre un passo o quando il dialogo cambia direzione.
+Prima di aprire un approfondimento, anche richiesto dalla persona,
 il counselor inquadra un tema e offre la scelta di soffermarsi o proseguire.
 L'assenso a una proposta precisa è già una scelta; una domanda puntuale riceve
 un chiarimento senza una conferma aggiuntiva. L'approfondimento esplora un aspetto
@@ -1266,6 +1310,17 @@ counselor fa il punto e offre di continuare o riprendere il percorso. Una rispos
 breve non vale come consenso. Chi prosegue lascia il tema senza giustificarsi e
 senza vederselo riproporre subito. La scelta occupa l'unica domanda principale
 del turno; patti iniziali e sintesi senza domande mantengono i loro vincoli.
+
+Con una richiesta esplicita come «mi fermo qui», la chat conferma la pausa
+e lascia aperto il passo. Con «fammi solo un riassunto», il counselor
+riassume e il passo resta aperto. Anche una risposta interrotta lascia
+disponibile il passo corrente. La persona può riprendere dallo stesso
+punto o scegliere di passare al successivo. Se chiede esplicitamente il passo
+successivo, la richiesta è rispettata senza altre domande. La frase di
+orientamento arriva all'apertura di un passo o quando cambia direzione, non in
+ogni risposta. Se la preparazione o la generazione falliscono con un 502, la
+risposta porta l'header diagnostico `X-Counselorbot-Chat-Stage` con la fase
+(`preparation`, `synthesis_context` o `generation`).
 
 La soglia configurata degli scambi ora richiama periodicamente questa scelta
 nel prompt, lasciando spazio all’approfondimento tra un richiamo e il successivo:
@@ -1355,7 +1410,12 @@ Nella sintesi di fine percorso (`journey_context`), la riduzione bounded dell'ev
 la regola esplicita di preservazione delle ipotesi (`preserve_hypotheses=True` per tutti i dialoghi
 di questionario ed eventi significativi), garantendo che le letture del counselor e le risposte
 dello studente (confermate, corrette con le sue parole, o rifiutate) vengano conservate senza mai
-presentare una lettura rifiutata come concordata.
+presentare una lettura rifiutata come concordata. Se la riduzione di una parte raggiunge il limite di
+output, il server ritenta una volta con un budget doppio; se anche il secondo tentativo si interrompe,
+conserva quella parte originale senza troncamenti e registra `journey_coverage=raw_fallback`, permettendo
+alla sintesi di proseguire senza dichiarare una riduzione completa. Il ripiego scatta anche quando tutti i
+modelli della catena sono esauriti e l'errore arriva avvolto in un `AIError` generico: la classificazione
+segue la causa, così un `output_limit` nascosto non interrompe più la sintesi. Gli altri errori restano bloccanti.
 
 Il guardiano del filo (`thread_guard`) è stato esteso con l'asse `interpretation_open` (severità
 subito successiva ad `advice_grounded`), che rileva se il counselor afferma interpretazioni come
@@ -3269,6 +3329,103 @@ documentali, registri, costi e strumenti di audit. Il ruolo docente non concede
 questi permessi. Le credenziali di sistema dei provider sono gestite centralmente in ai4educ
 Console; CounselorBot mostra stato e controlli senza consentire di modificarle.
 
+### Ricerca: Valutazioni (#1140, dicembre 2026)
+
+Il menu ha una sezione **Ricerca**, visibile solo dove l’istanza la accende
+(`RESEARCH_PAGES=true`, oggi l’istanza di test; spenta di default e in produzione) e solo a
+docenti, ricercatori e amministratori. Studenti e ospiti non la vedono e le sue pagine
+rispondono come inesistenti. Sul desktop compare accanto al selettore «Area»; sotto i
+1024 px è un gruppo «Ricerca» del pannello «Menu».
+
+La prima voce è **Valutazioni** (`/ricerca/valutazioni`): docenti e ricercatori danno il
+loro giudizio su casi presi dalle chat simulate, per tarare i modelli di decisione (prima
+prova: quali domande suggerite togliere dalla barra laterale e quale mettere in alto).
+L’elenco mostra le prove con l’avanzamento personale («3 segnati su 10») e il pulsante
+Apri o Riprendi, che riparte dal primo caso non segnato.
+
+Si lavora un caso alla volta. A sinistra i dati del caso (strumento, turno e simili), il taccuino dello studente noto al counselor, il profilo dei punteggi con i fattori invertiti, il cassetto apribile con la conversazione precedente dall’inizio (cieca rispetto al modello e priva di turni futuri), il turno precedente completo del counselor (non più troncato) e lo scambio da valutare in evidenza; a destra le
+voci da giudicare: con due azioni (es. «Togli» e «Metti in alto»: una voce non può averle
+entrambe) ogni voce ha i suoi due pulsanti; con una sola azione la domanda (es. «Quale risposta
+gestisce meglio la richiesta?») compare una volta come intestazione e le voci («Risposta A»,
+«Equivalenti e adeguate»…) sono le scelte, a selezione singola o multipla secondo l’azione; oppure i voti sulla scala (con l’opzione **Non rispondo**, `0`,
+se non si riesce a giudicare la singola domanda), una nota facoltativa, **Segnato · avanti** e
+**Non rispondo sul caso · avanti** (`skipped: true`, per chiudere l’intero caso quando non si
+riesce a rispondere, senza influenzare le metriche di accordo inter-valutatore e col giudice).
+Ogni scelta si salva da sola; i pallini in alto mostrano i casi segnati, «non rispondo»,
+iniziati o da fare e portano a un caso, le frecce ← → (anche da tastiera) scorrono i casi.
+Pagina in italiano e in inglese; le altre lingue leggono l’inglese.
+
+Ognuno vede solo le proprie risposte. Le prove sono file `valutazione.json` del diario
+degli esperimenti, non dati della piattaforma; le risposte finiscono su GitHub solo in forma
+anonima, con un identificativo del valutatore che non contiene nomi né email. Solo dopo che
+il valutatore ha completato tutti i casi di un task si sblocca il riepilogo di calibrazione
+anonimo (`GET /research/evaluations/{task_id}/calibration`): mostra il numero di valutatori
+anonimi, l’accordo tra valutatori umani e l’accordo Umano ↔ Giudice con i casi di disaccordo
+cliccabili (nessun dato personale esposto, e il confronto resta nascosto finché la prova non
+è finita per preservare la cecità del giudizio).
+
+### Ricerca: Classifica e Documentazione (#1141, dicembre 2026)
+
+Stesso accesso delle Valutazioni: il menu **Ricerca** comprende ora **Ricerca** (`/ricerca`, dashboard operativa con stato del runner/coda in corso, giro corrente, miglior configurazione, stato delle modifiche rispetto alla baseline e avanzamento delle prove umane), **Classifica** (`/ricerca/classifica`), Nella home di Ricerca il selettore **Origine delle chat** passa da **Chat simulate** a
+**Chat utenti anonimizzate**. Anche in **Valutazioni** le due origini occupano sezioni
+distinte. Gli estratti degli utenti hanno solo testo anonimizzato e contesto selezionato,
+con i giudizi umani di ascolto, fedeltà, riflessione, percorso, consigli e forma.
+La **Classifica delle chat utenti** (`/ricerca/classifica/utenti`)
+mostra una media per criterio su scala 0–100 e il numero di estratti valutati.
+Entrano solo i giudizi completati, con pari peso per estratto e senza le astensioni.
+L’archivio privato e gli aggregati sono disponibili nell’istanza dedicata alla ricerca.
+Per preparazione, controllo delle informazioni identificative e pubblicazione degli estratti
+si veda [Valutare le chat degli utenti](../docs/operations/research-user-chats.md).
+
+**Modifiche** (`/ricerca/modifiche`), **Chat** (`/ricerca/chat`), **Valutazioni** (`/ricerca/valutazioni`) e **Documentazione** (`/ricerca/documentazione`).
+
+**Classifica** (`/ricerca/classifica`) mostra come vanno i modelli provati nelle chat
+simulate, per **giro**: un giro è una versione del codice e dei prompt provata da ogni
+variante del modello (con o senza ragionamento, con o senza lettura del messaggio) sulle
+stesse situazioni. La pagina apre sul giro più recente; un selettore passa al giro precedente
+(segnalando con un avviso se un giro come v1 non è direttamente confrontabile) o a «Tutti i giri»,
+escludendo le chat delle prove gemelle A/B (girate solo su singoli questionari per isolare una
+modifica al prompt), la cui esclusione è spiegata nella pagina e nella sezione «Come si legge e limiti»
+e che restano consultabili col filtro dedicato **Prove A/B**. I giri si riconoscono dal nome della
+cartella (`…-x-v4-…`): un giro nuovo compare senza modifiche al codice. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
+punteggio assoluto (0-100) tra quelle affidabili, cioè con almeno 5 chat e al massimo il 20% di
+risposte rotte, con rilevazione di parità statistiche sugli intervalli di confidenza (`tiedLeaders`),
+avviso di classifica provvisoria sotto le 5 chat ed elenco delle varianti scartate dal gate;
+una tabella modello × impostazione (adattata a schede su schermi stretti) con il punteggio e
+l’avanzamento di ogni variante; il pannello delta tra giri (`v2 − v1` sulle chat comuni con IC);
+il riquadro qualità v3 a 6 aree. Durante la taratura presenta, per i filtri corrispondenti,
+la lettura provvisoria di Codex con fonte, scenario, risposte lette e conteggi per area.
+La griglia tarata usa i punteggi ufficiali del giudice; le risposte rotte divise per gravità (grave, media, lieve) e per singola causa,
+con collegamenti cliccabili che aprono direttamente `/ricerca/chat` filtrato su quel difetto e
+variante; un grafico qualità contro velocità. Il resto (forza nei confronti a coppie, mappa per
+strumento, griglia, costi, tabella con tutti i numeri) è nella sezione chiusa «Dettagli».
+Restano i filtri Tutti / Locali / API e per strumento. La nota «Come si legge e limiti» spiega
+i numeri e mostra da quale file e con quale script sono calcolati. Se la classifica non è ancora
+stata generata, la pagina lo dice.
+
+**Modifiche** (`/ricerca/modifiche`) affianca alle schede per coppia di test gemelle il grafico a
+gradini della storia dei giri (`v1 → v2`, punteggio assoluto `0–100` e `rotte_grave`) e i link
+«Confronta le chat gemelle →» che aprono le due trascrizioni affiancate in `/ricerca/chat`.
+I verdetti usano il margine statistico (Wilson al 95%) e il controllo sulle rotture gravi per
+`bloccanti_non_peggio`, e lo stato **funziona in parte** (`parziale`) quando almeno una coppia
+prevista si ferma prima di completare i dati mentre le altre superano i criteri. I criteri
+`quota_max` del giro v4 (es. chiusura con domanda) sono mostrati con la verifica del simulatore
+e la soglia; un tipo di criterio senza etichetta non deve più far cadere l'intera pagina.
+
+**Chat** (`/ricerca/chat`) è il lettore interattivo delle chat simulate (`GET /research/chats` e
+`GET /research/chats/detail`): permette di filtrare per modello, giro, strumento, gravità o singola
+causa di difetto, il filtro **Giro** elenca i giri presenti nell'indice (v4 compreso, senza voci
+cablate), salta direttamente al turno rotto, ispeziona il profilo sintetico con i fattori
+invertiti e apre il confronto affiancato tra chat gemelle tramite parametro `compare`.
+
+**Documentazione** (`/ricerca/documentazione`) raccoglie i resoconti dei test: indice a
+sinistra (Diario esperimenti, Resoconti, Griglia di valutazione, Decisioni per modello,
+Chat simulate; le cartelle per modello si aprono a richiesta), documento a destra con
+tabelle e blocchi apribili. I link tra documenti aprono il documento nella stessa pagina e
+l’indirizzo cambia, così un documento si può condividere e il tasto indietro funziona. Si
+vedono solo i file Markdown e JSON della cartella dei test dell’istanza: niente al di fuori.
+Pagine in italiano e in inglese.
+
 ## Esportazioni e limiti
 
 Sono disponibili report di sessione e Libretti in PDF, risultati salvati e sintesi
@@ -3319,6 +3476,12 @@ Per le future app desktop il frontend stabilisce l'origine di ogni richiesta ver
 **Accesso locale dell'app desktop (PR #591).** Con `COUNSELORBOT_AUTH_PROVIDER=local` il guscio chiede al backend locale un link monouso e apre `/accesso-locale`: il token viaggia nel frammento e non arriva al server, il riscatto imposta il cookie `cb_session` (30 giorni, solo dal PC) e porta a `/docente`. Messaggi localizzati per token assente, scaduto o già usato ed errore in italiano, inglese, spagnolo, francese, tedesco e svedese; `/accesso-locale` e `/logout` sono esclusi dai cancelli di configurazione e orientamento. In assenza della variabile o con un valore diverso resta l'accesso ai4auth di sempre: web e produzione non cambiano. La Guida interfaccia (`/guide`) e gli screenshot restano invariati perché le due pagine esistono solo nell'app desktop.
 
 ### Sezioni della configurazione
+
+**Istruzioni di prova.** Un'istruzione nuova per il counselor si prova da sola
+prima di entrare nei prompt: ha una chiave (per ora `distress_first`, «prima il
+disagio») e si accende con la configurazione `experimental_directives`. Spenta,
+non cambia nulla; viene accesa solo nell'istanza di test, per misurarne l'effetto
+nella pagina Ricerca → Modifiche.
 
 In **Amministrazione → Configurazione & Prompt** la sezione si sceglie dal
 filtro **Sezione**, non da una fila di pulsanti. Il filtro raggruppa
@@ -4405,6 +4568,19 @@ ignorare o unire; i prompt mai personalizzati si aggiornano da soli. Il confront
 statico prima/dopo di token e istruzioni è in
 [`docs/prompting/shared-directives-57.md`](../prompting/shared-directives-57.md).
 
+### Una domanda per tappa dietro interruttore (#1160)
+
+Esiste una direttiva di prova `no_follow_up` (`backend/experimental_directives.py`),
+spenta per default: finché la configurazione `experimental_directives` è vuota i
+prompt restano identici. Accesa, il contratto del turno tiene la domanda di tappa
+solo all'apertura e vieta la domanda finale nei turni successivi; accordi e passi
+«Strategie e consigli» restano invariati e i prompt di passo personalizzati non
+vengono riscritti. Le risposte rapide di QSA, QSAr, ZTPI e QPCS si accendono con
+la stessa chiave, letta da `/qsa/guided-ui-texts`. La misura prima/dopo con chat gemelle e le
+soglie sono in
+[`docs/plans/2026-12-09-tappe-a-scelta-e-rilancio.md`](../docs/plans/2026-12-09-tappe-a-scelta-e-rilancio.md)
+(§8).
+
 ### Modalità maintainer per promozione a testo di fabbrica (#777)
 
 Sulle sole istanze configurate esplicitamente come istanza maintainer
@@ -4463,3 +4639,14 @@ contesto del modello, il blocco viene tolto per intero prima dello storico,
 mentre il contesto della piattaforma configurato resta. Nell'Assistente la
 guida resta citata come fonte. La selezione è lessicale: una domanda in una
 lingua diversa da quella della guida trova meno corrispondenze.
+
+### Sintesi e pausa senza domanda di rilancio (interruttore `hold_no_question`, dicembre 2026)
+
+Nelle chat guidate, quando lo studente chiede solo un riassunto o una pausa, la
+risposta può chiudersi senza l'ultima domanda di rilancio. La regola è un
+interruttore sperimentale della config `experimental_directives`, spento per
+default: con l'interruttore spento il testo resta identico a prima. Acceso, il
+server toglie solo l'ultima frase della sintesi se è interrogativa, mai l'unica
+frase e mai un punto interrogativo che sta dentro una citazione o a metà testo;
+lo streaming consegna già pulito il testo nel frame finale. Non tocca gli altri
+turni della chat né le domande necessarie (accordo iniziale, chiarimenti).

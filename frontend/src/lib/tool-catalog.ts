@@ -183,7 +183,7 @@ export function orientationSkippedThisVisit(): boolean {
 }
 
 export function orientationGateBypass(pathname: string, search = ''): boolean {
-    const exemptPaths = ['/inizia', '/counselor', '/profilo', '/pqbl', '/filo', '/login', '/logout', '/accesso-locale', '/unisciti', '/gruppo', '/register', '/guide', '/telegram-link', '/questionario'];
+    const exemptPaths = ['/inizia', '/counselor', '/profilo', '/pqbl', '/filo', '/login', '/logout', '/accesso-locale', '/unisciti', '/gruppo', '/register', '/guide', '/telegram-link', '/questionario', '/ricerca'];
     if (exemptPaths.some((path) => pathname.startsWith(path))) return true;
     if (pathname !== '/') return false;
     const params = new URLSearchParams(search);

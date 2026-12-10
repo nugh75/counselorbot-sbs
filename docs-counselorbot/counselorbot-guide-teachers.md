@@ -152,7 +152,8 @@ when the person gives them in the agreement, calibrate the language; questionnai
 results remain implicit background and are not summarised again.
 
 At step 3 the model proposes private strength cards and at step 5 three private
-narrative scenarios; the person chooses and edits them. At step 6 the chat
+narrative scenarios, returned as complete cards without leftover technical
+blocks in the chat; the person chooses and edits them. At step 6 the chat
 **proposes** saving the first step as a personal goal, but nothing is written
 without the person's explicit action. The descriptive reading «Come pensa il
 futuro» is visible to the student and to the class teachers, with verified quotes;

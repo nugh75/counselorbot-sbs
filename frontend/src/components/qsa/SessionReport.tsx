@@ -19,6 +19,8 @@ const labels = {
         downloadSuccess: 'Report scaricato con successo. Ritorno alla pagina principale…',
         returnHome: 'Torna alla pagina principale',
         error: 'Il download non è riuscito. Riprova.',
+        stagesCovered: 'Tappe svolte',
+        stagesMissing: 'Tappe non svolte',
     },
     en: {
         title: 'Your session summary',
@@ -29,6 +31,8 @@ const labels = {
         downloadSuccess: 'Report downloaded successfully. Returning to main page…',
         returnHome: 'Back to main page',
         error: 'Download failed. Please try again.',
+        stagesCovered: 'Stages covered',
+        stagesMissing: 'Stages not covered',
     },
     es: {
         title: 'El resumen de tu recorrido',
@@ -39,6 +43,8 @@ const labels = {
         downloadSuccess: 'Informe descargado con éxito. Volviendo a la página principal…',
         returnHome: 'Volver a la página principal',
         error: 'La descarga ha fallado. Reintenta.',
+        stagesCovered: 'Etapas realizadas',
+        stagesMissing: 'Etapas no realizadas',
     },
     fr: {
         title: 'Le résumé de votre parcours',
@@ -49,6 +55,8 @@ const labels = {
         downloadSuccess: 'Rapport téléchargé avec succès. Retour à la page principale…',
         returnHome: 'Retour à la page principale',
         error: 'Le téléchargement a échoué. Réessayez.',
+        stagesCovered: 'Étapes réalisées',
+        stagesMissing: 'Étapes non réalisées',
     },
     de: {
         title: 'Deine Zusammenfassung',
@@ -59,6 +67,8 @@ const labels = {
         downloadSuccess: 'Bericht erfolgreich heruntergeladen. Zurück zur Hauptseite…',
         returnHome: 'Zurück zur Hauptseite',
         error: 'Download fehlgeschlagen. Versuche es erneut.',
+        stagesCovered: 'Durchgeführte Etappen',
+        stagesMissing: 'Nicht durchgeführte Etappen',
     },
     sv: {
         title: 'Sammanfattning av din session',
@@ -69,6 +79,8 @@ const labels = {
         downloadSuccess: 'Rapporten har laddats ner. Återgår till startsidan…',
         returnHome: 'Tillbaka till startsidan',
         error: 'Nedladdningen misslyckades. Försök igen.',
+        stagesCovered: 'Genomförda steg',
+        stagesMissing: 'Icke genomförda steg',
     },
 };
 
@@ -83,7 +95,11 @@ export function SessionReport({
 }) {
     const { lang, t } = useI18n();
     const copy = labels[lang] || labels.it;
-    const [summary, setSummary] = useState<{ summary: string | null; status: string } | null>(null);
+    const [summary, setSummary] = useState<{
+        summary: string | null;
+        status: string;
+        stage_coverage?: { covered: string[]; missing: string[] };
+    } | null>(null);
     const [downloading, setDownloading] = useState(false);
     const [downloaded, setDownloaded] = useState(false);
     const [error, setError] = useState(false);
@@ -154,6 +170,25 @@ export function SessionReport({
                 </div>
             ) : (
                 <p className="text-sm text-ink-muted">{copy.empty}</p>
+            )}
+
+            {summary?.stage_coverage && (
+                summary.stage_coverage.covered.length > 0 || summary.stage_coverage.missing.length > 0
+            ) && (
+                <div className="rounded-card border border-line bg-surface-sunken p-3 text-sm text-ink space-y-1">
+                    {summary.stage_coverage.covered.length > 0 && (
+                        <p>
+                            <span className="font-semibold">{copy.stagesCovered}:</span>{' '}
+                            {summary.stage_coverage.covered.join(', ')}
+                        </p>
+                    )}
+                    {summary.stage_coverage.missing.length > 0 && (
+                        <p>
+                            <span className="font-semibold">{copy.stagesMissing}:</span>{' '}
+                            {summary.stage_coverage.missing.join(', ')}
+                        </p>
+                    )}
+                </div>
             )}
 
             <div className="space-y-3 pt-2">

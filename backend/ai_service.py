@@ -65,13 +65,7 @@ def foreign_script(result: str, *context: str) -> bool:
     return bool(_CJK_RE.search(result or "")) and not any(_CJK_RE.search(part or "") for part in context)
 
 
-def failure_kind(exc: BaseException) -> str:
-    """Categoria del fallimento per i log, senza testo del provider (puo' contenere dati).
-
-    Solo stringhe fisse decise qui: vuota, limite di uscita, timeout, http_<codice>,
-    connessione, configurazione, altrimenti il nome della classe.
-    """
-    message = str(exc) if isinstance(exc, AIError) else ""
+def _message_failure_kind(message: str) -> str | None:
     if message.startswith(("Il modello ha restituito una risposta vuota", "Il modello ha terminato senza contenuto")):
         return "empty"
     if "output token limit" in message:
@@ -80,10 +74,25 @@ def failure_kind(exc: BaseException) -> str:
         return "garbled"
     if "non configurata" in message or message.startswith(("Seleziona un modello", "Provider sconosciuto")):
         return "config"
+    return None
+
+
+def failure_kind(exc: BaseException) -> str:
+    """Categoria del fallimento per i log, senza testo del provider (puo' contenere dati).
+
+    Solo stringhe fisse decise qui: vuota, limite di uscita, timeout, http_<codice>,
+    connessione, configurazione, altrimenti il nome della classe. Un fallimento
+    avvolto (es. tutti i modelli di riserva esauriti) conserva la categoria della
+    causa: un `output_limit` resta `output_limit` anche dentro il wrapper generico.
+    """
     seen: set[int] = set()
     current: Optional[BaseException] = exc
     while current is not None and id(current) not in seen:
         seen.add(id(current))
+        if isinstance(current, AIError):
+            kind = _message_failure_kind(str(current))
+            if kind:
+                return kind
         name = type(current).__name__.lower()
         if "timeout" in name or "timedout" in name:
             return "timeout"

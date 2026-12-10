@@ -20,7 +20,7 @@ function omitMarkdownNode<T extends { node?: unknown }>(props: T): Omit<T, 'node
     return elementProps;
 }
 
-const markdownComponents: Components = {
+export const markdownComponents: Components = {
     // La tabella scorre nel suo contenitore, mai la pagina.
     table: (props) => (
         <div className="my-2 min-w-0 max-w-full overflow-x-auto" tabIndex={0}>

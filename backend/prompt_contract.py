@@ -54,6 +54,31 @@ EXPLAIN_AND_CHECK = (
     "sentences tied to the student's evidence, then end with ONE check: any question, comment, or "
     "something to explain again or deepen (do so if asked)? Reflective question or path choice next turn.",
 )
+EXPLAIN_NO_CHECK = (
+    "When a concept comes into play (a factor, an area, a scale, what a score means), explain it in "
+    "2-4 plain sentences tied to the student's own evidence, without adding a check question; if the "
+    "student asks for a clarification, answer it in another turn.",
+    "When a concept comes into play (factor, area, scale, score meaning), explain it in 2-4 plain "
+    "sentences tied to the student's evidence, without a check question; answer clarifications if asked.",
+)
+QUESTION_BUDGET_SENTINEL = "[QUESTION BUDGET]"
+
+
+def question_budget(entry: bool, compact: bool = False) -> str:
+    """Last instruction of a `no_follow_up` turn: the stage question lives only at its opening."""
+    if entry:
+        text = ("The step opens now: ask its ONE opening question (the one its own instructions "
+                "request), and ask no other question in this reply." if not compact else
+                "Opening turn: ask the step's ONE question, no other.")
+    else:
+        text = ("This is a follow-up turn of the step and its opening question was already asked: do not "
+                "end your reply with a question. Answer what the person brought and stop; if something is "
+                "genuinely unclear and blocks the work, ask only a short clarification, never a new "
+                "reflective question or a choice of direction." if not compact else
+                "Follow-up turn: do not end with a question; only a brief clarification if truly needed.")
+    return QUESTION_BUDGET_SENTINEL + "\n" + text
+
+
 EXPLAIN_BRIEFLY = (
     "Explain a concept in plain words when it comes into play or when the person asks.",
     "Explain concepts plainly when they come up or are asked.",
@@ -475,7 +500,9 @@ def turn_contract(*, language: str, questionnaire_type: str, phase: str | None,
                   existing_prompt: str = "",
                   strategies_step_label: str | None = None,
                   step_kind: str = "exploration",
-                  compact: bool = False) -> str:
+                  compact: bool = False,
+                  no_follow_up: bool = False,
+                  step_entry: bool = False) -> str:
     """The pedagogical turn contract: each rule once, by step kind and channel form."""
     c = int(compact)
     descriptive = reflection_stage == "profile"
@@ -492,7 +519,7 @@ def turn_contract(*, language: str, questionnaire_type: str, phase: str | None,
     elif advice_step:
         teaching = [EXPLAIN_BRIEFLY[c]]
     else:
-        teaching = [EXPLAIN_AND_CHECK[c]]
+        teaching = [(EXPLAIN_NO_CHECK if no_follow_up else EXPLAIN_AND_CHECK)[c]]
     lines = [
         "[TURN CONTRACT]",
         f"Current task: {questionnaire_type or 'counselor chat'}, {phase or 'free conversation'}. Response language: {language}.",
@@ -576,4 +603,8 @@ def turn_contract(*, language: str, questionnaire_type: str, phase: str | None,
     description = DESCRIPTION_CONTRACT_COMPACT if compact else DESCRIPTION_CONTRACT
     if descriptive and not any(description in line for line in lines):
         lines.append(description)
+    # F2 (#1160): ultima istruzione del turno, così vince sulle domande dello
+    # step nei turni successivi all'apertura. Accordi e consigli restano com'erano.
+    if no_follow_up and step_kind == "exploration":
+        lines.append(question_budget(step_entry, compact))
     return "\n".join(lines)
