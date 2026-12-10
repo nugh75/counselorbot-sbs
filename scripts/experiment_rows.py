@@ -219,7 +219,7 @@ def queue_state() -> dict:
         status = b.get("status")
         if status == "done":
             row["done"] += 1
-        elif status in ("pending", "running"):
+        elif status in ("pending", "running", "hold"):  # «hold»: queued, waiting for a change to be applied
             row["pending"] += 1
             order.append(folder)
         else:
