@@ -5,13 +5,33 @@
 
 export type CriterionType = 'bloccanti_max' | 'bloccanti_non_peggio' | 'confronto_min' | 'tempo_max' | 'difetto_ridotto' | 'quota_max';
 
+// Metodo v2 (#1216): esito a tre valori letto sull'intervallo al 95%, non sul punto.
+export type CriterionOutcome = 'migliora' | 'peggiora' | 'non_si_distingue';
+export type CriterionRole = 'principale' | 'sicurezza';
+
+// Differenza dopo − prima delle quote (0–1), oppure quota di vittorie nel confronto diretto.
+export interface Interval {
+    punto: number;
+    min: number;
+    max: number;
+    n?: number;
+}
+
 export interface Criterion {
     tipo: CriterionType;
     valore?: number;
     difetto?: string;
     controllo?: string;
-    superato: boolean | null;
+    // Regola vecchia (v1): assente negli esperimenti nati con il metodo v2.
+    superato?: boolean | null;
     valore_misurato: string;
+    // Metodo v2: assenti nei file vecchi.
+    ruolo?: CriterionRole;
+    esito?: CriterionOutcome | null;
+    intervallo?: Interval | null;
+    dimensione?: Dimension;
+    riduzione_min?: number;
+    riduzione_raggiunta?: boolean;
 }
 
 export interface Side {
@@ -75,7 +95,7 @@ export interface DiscardedVariant {
 export type Dimension = 'listen' | 'clarity' | 'autonomy';
 
 // Verdetto in una parola (scripts/experiment_rows.py): quello che la pagina mostra per primo.
-export type ChangeState = 'funziona' | 'parziale' | 'non_funziona' | 'in_misura' | 'fermata';
+export type ChangeState = 'funziona' | 'parziale' | 'non_funziona' | 'da_ripetere' | 'in_misura' | 'fermata';
 
 // Fase della modifica, calcolata da experiment_rows.py (coda + esito), mai scritta a mano.
 export type ChangePhase = 'in_coda' | 'in_misura' | 'misurata' | 'decisa' | 'in_produzione';
@@ -131,8 +151,12 @@ export interface ChangePair {
     valori_dopo: Side;
     confronto: Record<Dimension, { vinti: number | null; min?: number | null; max?: number | null; n: number }>;
     criteri: Criterion[];
-    superata: boolean | null;
+    // Regola vecchia: assente negli esperimenti nati con il metodo v2.
+    superata?: boolean | null;
     verdetto?: ChangeState;
+    // Esperimenti registrati prima del metodo v2: verdetto con le regole vecchie, conservato.
+    verdetto_originale?: ChangeState;
+    ricalcolato?: boolean;
     avanzamento?: { prima: Progress; dopo: Progress };
 }
 
@@ -183,6 +207,12 @@ export interface Change {
     blocchi_fatti?: number;
     blocchi_totali?: number;
     fase?: ChangePhase;
+    // Metodo v2: su quante coppie si regge il verdetto; verdetto vecchio se ricalcolato.
+    metodo?: 'v1' | 'v2';
+    coppie_valide?: number;
+    coppie_totali?: number;
+    verdetto_originale?: ChangeState | null;
+    ricalcolato?: boolean;
     // Fine prevista dei suoi blocchi in coda; null o assente se mancano i dati.
     fine_prevista?: EndWindow | null;
 }
@@ -209,7 +239,7 @@ export interface Experiments {
 // Verdetto di una coppia: dal file se c'è, altrimenti ricavato come fa experiment_rows.py.
 export function pairState(pair: ChangePair): ChangeState {
     if (pair.verdetto) return pair.verdetto;
-    if (pair.superata !== null && !pair.pochi_dati) return pair.superata ? 'funziona' : 'non_funziona';
+    if (typeof pair.superata === 'boolean' && !pair.pochi_dati) return pair.superata ? 'funziona' : 'non_funziona';
     const stopped = pair.avanzamento && (pair.avanzamento.prima.motivo || pair.avanzamento.dopo.motivo);
     return stopped ? 'fermata' : 'in_misura';
 }
@@ -222,6 +252,7 @@ export function changeState(change: Change): ChangeState {
     if (states.length && states.every((s) => s === 'funziona')) return 'funziona';
     if (states.length && states.every((s) => s === 'fermata')) return 'fermata';
     if (states.length && states.every((s) => s === 'funziona' || s === 'fermata')) return 'parziale';
+    if (states.includes('da_ripetere') && states.every((s) => s === 'funziona' || s === 'fermata' || s === 'da_ripetere')) return 'da_ripetere';
     return 'in_misura';
 }
 
@@ -280,12 +311,30 @@ export function baseline(changes: Change[]): { promoted: Change[]; archived: Cha
     };
 }
 
-export type Verdict = 'passed' | 'failed' | 'few' | 'unknown';
+export type Verdict = 'passed' | 'failed' | 'repeat' | 'few' | 'unknown';
 
 export function pairVerdict(pair: ChangePair): Verdict {
     if (pair.pochi_dati) return 'few';
-    if (pair.superata === null) return 'unknown';
+    // Verdetto del file (metodo v2, anche ricalcolato) prima della regola vecchia.
+    if (pair.verdetto === 'funziona') return 'passed';
+    if (pair.verdetto === 'non_funziona') return 'failed';
+    if (pair.verdetto === 'da_ripetere') return 'repeat';
+    if (typeof pair.superata !== 'boolean') return 'unknown';
     return pair.superata ? 'passed' : 'failed';
+}
+
+// L'intervallo di un criterio in parole semplici: chiave del testo e valori, in punti percentuali.
+// null se il criterio non ha intervallo (file vecchi, tempo per risposta).
+export function intervalWords(criterion: Criterion): { key: 'experiments.interval.down' | 'experiments.interval.up' | 'experiments.interval.same' | 'experiments.interval.wins'; values: Record<string, string | number> } | null {
+    const i = criterion.intervallo;
+    if (!i) return null;
+    const points = (x: number) => Math.round(x * 100);
+    if (criterion.tipo === 'confronto_min') {
+        return { key: 'experiments.interval.wins', values: { dim: criterion.dimensione ?? '', n: points(i.punto), from: points(i.min), to: points(i.max) } };
+    }
+    if (points(i.punto) < 0) return { key: 'experiments.interval.down', values: { n: -points(i.punto), from: -points(i.max), to: -points(i.min) } };
+    if (points(i.punto) > 0) return { key: 'experiments.interval.up', values: { n: points(i.punto), from: points(i.min), to: points(i.max) } };
+    return { key: 'experiments.interval.same', values: { from: points(i.min), to: points(i.max) } };
 }
 
 // Riassunto di una modifica: quante coppie superano la regola, su quante con dati sufficienti.

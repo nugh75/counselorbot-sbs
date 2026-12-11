@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, CheckCircle2, ChevronRight, CircleDashed, CirclePause, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ChevronRight, CircleDashed, CirclePause, MinusCircle, RotateCcw, XCircle } from 'lucide-react';
 import type { ResearchTextKey } from '@/lib/i18n-research';
 import {
     baseline,
     changePhase,
     changeState,
     endEstimate,
+    intervalWords,
     isProvisional,
     pairState,
     progressShare,
@@ -28,9 +29,10 @@ type Text = (key: ResearchTextKey, values?: Record<string, string | number>) => 
 // prima di tutto il resto. Colori a semaforo (docs/design.md §2.9): verde funziona,
 // rosso non funziona, giallo in misura, grigio fermata. Finché la misura non è finita
 // (verdetto null) tutto resta neutro: «risultato provvisorio», mai il rosso di bocciatura.
+// «Da ripetere» (metodo v2, #1216) è giallo: l'effetto non si distingue, non è una bocciatura.
 
-const STATE_POSITION: Record<ChangeState, number | null> = { funziona: 1, parziale: 0.65, non_funziona: 0, in_misura: 0.5, fermata: null };
-const STATE_ICON = { funziona: CheckCircle2, parziale: AlertTriangle, non_funziona: XCircle, in_misura: CircleDashed, fermata: CirclePause } as const;
+const STATE_POSITION: Record<ChangeState, number | null> = { funziona: 1, parziale: 0.65, non_funziona: 0, da_ripetere: 0.5, in_misura: 0.5, fermata: null };
+const STATE_ICON = { funziona: CheckCircle2, parziale: AlertTriangle, non_funziona: XCircle, da_ripetere: RotateCcw, in_misura: CircleDashed, fermata: CirclePause } as const;
 
 export function StateBadge({ state, text, large = false, neutral = false }: { state: ChangeState; text: Text; large?: boolean; neutral?: boolean }) {
     const Icon = STATE_ICON[state];
@@ -94,6 +96,42 @@ function Mark({ ok, neutral = false }: { ok: boolean | null; neutral?: boolean }
         : <XCircle className="h-4 w-4 shrink-0 text-danger" aria-hidden="true" />;
 }
 
+// Esito a tre valori (metodo v2): verde migliora, rosso peggiora, neutro se non si distingue.
+function OutcomeMark({ criterion, neutral }: { criterion: Criterion; neutral: boolean }) {
+    if (!criterion.esito) return <CircleDashed className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />;
+    if (criterion.esito === 'non_si_distingue' || criterion.riduzione_raggiunta === false)
+        return <MinusCircle className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />;
+    if (criterion.esito === 'migliora') return <CheckCircle2 className={cn('h-4 w-4 shrink-0', neutral ? 'text-ink-muted' : 'text-success')} aria-hidden="true" />;
+    return <XCircle className={cn('h-4 w-4 shrink-0', neutral ? 'text-ink-muted' : 'text-danger')} aria-hidden="true" />;
+}
+
+// «Migliora · effetto cercato · cala di 30 punti, fra 18 e 41».
+function outcomeText(criterion: Criterion, text: Text): string | null {
+    if (!criterion.esito) return null;
+    const words = intervalWords(criterion);
+    const interval = words
+        ? text(words.key, words.key === 'experiments.interval.wins' && criterion.dimensione
+            ? { ...words.values, dim: text(`experiments.dim.${criterion.dimensione}` as ResearchTextKey) }
+            : words.values)
+        : null;
+    const missed = criterion.riduzione_raggiunta === false && typeof criterion.riduzione_min === 'number'
+        ? text('experiments.reduction.missed', { n: Math.round(criterion.riduzione_min * 100) })
+        : null;
+    return [text(`experiments.outcome.${criterion.esito}` as ResearchTextKey),
+        criterion.ruolo ? text(`experiments.role.${criterion.ruolo}` as ResearchTextKey) : null, interval, missed]
+        .filter(Boolean).join(' · ');
+}
+
+// Etichetta «ricalcolato» e, sempre visibile, il verdetto dato con le regole vecchie.
+function Recomputed({ original, text }: { original: ChangeState | null | undefined; text: Text }) {
+    return (
+        <span className="inline-flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
+            <span className="rounded-full border border-line px-2 py-0.5 font-semibold">{text('experiments.recomputed')}</span>
+            {original && <span>{text('experiments.originalVerdict', { state: text(`experiments.state.${original}` as ResearchTextKey) })}</span>}
+        </span>
+    );
+}
+
 function criterionText(criterion: Criterion, text: Text): string {
     const value = criterion.valore;
     const shown = typeof value === 'number' ? (criterion.tipo === 'tempo_max' ? value.toFixed(2) : `${Math.round(value * 100)}%`) : '';
@@ -134,14 +172,23 @@ function PairVerdict({ pair, text, provisional }: { pair: ChangePair; text: Text
                 <p className="min-w-0 flex-1 font-semibold text-ink">{pair.etichetta}</p>
                 <StateBadge state={pairState(pair)} text={text} neutral={provisional} />
             </div>
+            {pair.ricalcolato && <Recomputed original={pair.verdetto_originale} text={text} />}
             <ul className="space-y-1.5 text-sm">
-                {pair.criteri.map((criterion, index) => (
-                    <li key={`${criterion.tipo}-${index}`} className="flex items-start gap-2">
-                        <Mark ok={criterion.superato} neutral={provisional} />
-                        <span className="min-w-0 flex-1 text-ink-body">{criterionText(criterion, text)}</span>
-                        <span className="shrink-0 tabular-nums font-semibold text-ink">{criterion.valore_misurato || '–'}</span>
-                    </li>
-                ))}
+                {pair.criteri.map((criterion, index) => {
+                    const outcome = outcomeText(criterion, text);
+                    return (
+                        <li key={`${criterion.tipo}-${index}`} className="flex items-start gap-2">
+                            {criterion.esito !== undefined
+                                ? <OutcomeMark criterion={criterion} neutral={provisional} />
+                                : <Mark ok={criterion.superato ?? null} neutral={provisional} />}
+                            <span className="min-w-0 flex-1 text-ink-body">
+                                {criterionText(criterion, text)}
+                                {outcome && <span className="block text-xs text-ink-muted">{outcome}</span>}
+                            </span>
+                            <span className="shrink-0 tabular-nums font-semibold text-ink">{criterion.valore_misurato || '–'}</span>
+                        </li>
+                    );
+                })}
             </ul>
             <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
@@ -216,6 +263,14 @@ export function VerdictPanel({ change, locale, text, dataFrom, nextUpdate }: {
                     ? text('experiments.provisional.means', { state: text(`experiments.state.${state}` as ResearchTextKey) })
                     : text(`experiments.state.${state}.means` as ResearchTextKey)}
             </p>
+            {(change.ricalcolato || typeof change.coppie_totali === 'number') && (
+                <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted">
+                    {change.ricalcolato && <Recomputed original={provisional ? null : change.verdetto_originale} text={text} />}
+                    {typeof change.coppie_valide === 'number' && typeof change.coppie_totali === 'number' && (
+                        <span>{text('experiments.validPairs', { valid: change.coppie_valide, total: change.coppie_totali })}</span>
+                    )}
+                </div>
+            )}
             {phase === 'misurata' && <p className="text-sm font-semibold text-ink">{text('experiments.phase.misurata.means')}</p>}
             <div className="grid gap-3 md:grid-cols-2">
                 {change.tipo === 'correzione'

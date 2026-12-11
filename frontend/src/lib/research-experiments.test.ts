@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node runs TypeScript files directly.
-import { baseline, changeState, changeSummary, endEstimate, pairOutcome, pairState, pairVerdict, progressShare, topDefects } from './research-experiments.ts';
+import { baseline, changeState, changeSummary, endEstimate, intervalWords, pairOutcome, pairState, pairVerdict, progressShare, topDefects } from './research-experiments.ts';
 import type { Change, ChangePair } from './research-experiments';
 
 const side = (difetti: Record<string, number>) => ({ turni: 10, bloccanti: 0.1, difetti, secondi: 5 });
@@ -116,4 +116,26 @@ test('the end estimate is shown as written by the script, or not at all', () => 
     const later = endEstimate({ da: '2026-12-12T09:00+01:00', a: '2026-12-12T10:00+01:00' }, null, null, 'it', now);
     assert.equal(later?.next, null);
     assert.notEqual(later?.from, hm('2026-12-12T09:00+01:00'));
+});
+
+test('method v2: the file verdict wins, da_ripetere is its own state, old files still read', () => {
+    assert.equal(pairVerdict(pair({ superata: false, verdetto: 'funziona', verdetto_originale: 'non_funziona', ricalcolato: true })), 'passed');
+    assert.equal(pairVerdict(pair({ superata: undefined, verdetto: 'da_ripetere' })), 'repeat');
+    assert.equal(pairVerdict(pair({ superata: undefined, verdetto: 'in_misura' })), 'unknown');
+    assert.equal(pairState(pair({ superata: undefined, verdetto: undefined })), 'in_misura');
+    const change = (states: ChangePair[]) => ({ coppie: states }) as unknown as Change;
+    assert.equal(changeState(change([pair({ verdetto: 'funziona' }), pair({ verdetto: 'da_ripetere' })])), 'da_ripetere');
+    assert.equal(changeState(change([pair({ verdetto: 'da_ripetere' }), pair({ verdetto: 'non_funziona' })])), 'non_funziona');
+});
+
+test('the interval is said in points: falls, rises, same, wins', () => {
+    const quota = { tipo: 'quota_max', controllo: 'closing_question', valore_misurato: '' } as const;
+    assert.deepEqual(intervalWords({ ...quota, intervallo: { punto: -0.3, min: -0.41, max: -0.18 } }),
+        { key: 'experiments.interval.down', values: { n: 30, from: 18, to: 41 } });
+    assert.deepEqual(intervalWords({ ...quota, intervallo: { punto: 0.05, min: -0.03, max: 0.12 } }),
+        { key: 'experiments.interval.up', values: { n: 5, from: -3, to: 12 } });
+    assert.equal(intervalWords({ ...quota, intervallo: { punto: 0, min: -0.29, max: 0.29 } })?.key, 'experiments.interval.same');
+    assert.deepEqual(intervalWords({ tipo: 'confronto_min', valore_misurato: '', dimensione: 'clarity', intervallo: { punto: 0.37, min: 0.29, max: 0.46, n: 128 } }),
+        { key: 'experiments.interval.wins', values: { dim: 'clarity', n: 37, from: 29, to: 46 } });
+    assert.equal(intervalWords({ ...quota, superato: false }), null);
 });
