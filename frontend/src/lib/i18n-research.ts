@@ -177,6 +177,8 @@ const texts = {
         'These variants («base», «disagio», etc.) are twin chats run only on a targeted subset of situations (e.g. QSA and QSAr) to isolate a single prompt change. They should not be compared directly against full-round model scores.',
     ],
     'leaderboard.giro.experimentsGoChanges': ['Vedi i verdetti in Modifiche →', 'See verdicts in Changes →'],
+    'leaderboard.giro.twinsNote': ['Le prove delle modifiche si leggono in', 'Tests of changes are read in'],
+    'leaderboard.giro.twinsLink': ['Modifiche →', 'Changes →'],
     'leaderboard.giro.experimentsGoChats': ['Confronta le chat gemelle →', 'Compare twin chats →'],
     'leaderboard.giro.progress': ['Chat fatte nel giro', 'Chats done in the round'],
     'leaderboard.giro.done': ['{done} di {planned} chat', '{done} of {planned} chats'],

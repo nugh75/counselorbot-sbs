@@ -3378,7 +3378,12 @@ stesse situazioni. La pagina apre sul giro più recente; un selettore passa al g
 escludendo le chat delle prove gemelle A/B (girate solo su singoli questionari per isolare una
 modifica al prompt), la cui esclusione è spiegata nella pagina e nella sezione «Come si legge e limiti»
 e che restano consultabili col filtro dedicato **Prove A/B**. I giri si riconoscono dal nome della
-cartella (`…-x-v4-…`): un giro nuovo compare senza modifiche al codice. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
+cartella (`…-x-v4-…`): un giro nuovo compare senza modifiche al codice, e titolo, data e
+descrizione stanno in un file dati (`scripts/leaderboard_giri.json`; un giro non elencato si chiama
+«Giro vN»). Le gemelle di un esperimento, anche quelle che portano il nome di un giro (nel v4:
+niente rilancio, sintesi senza domanda, tappe a scelta…), escono dalla matrice del giro, che tiene
+solo le varianti base (nel v4 una riga per modello); sotto la matrice una riga rimanda a
+**Modifiche**, dove le prove si leggono. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
 punteggio assoluto (0-100) tra quelle affidabili, cioè con almeno 5 chat e al massimo il 20% di
 risposte rotte, con rilevazione di parità statistiche sugli intervalli di confidenza (`tiedLeaders`),
 avviso di classifica provvisoria sotto le 5 chat ed elenco delle varianti scartate dal gate;

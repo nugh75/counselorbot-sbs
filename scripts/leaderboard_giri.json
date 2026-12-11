@@ -1,0 +1,17 @@
+{
+ "_nota": "Giri della classifica (scripts/leaderboard_rows.py). Un giro nuovo si aggiunge qui, senza toccare il codice; un giro non elencato compare come «Giro vN». «base»: suffissi delle cartelle che formano la matrice del giro (le altre cartelle del giro sono gemelle di un esperimento). «storico»: giro mostrato sempre.",
+ "giri": {
+  "v5": {"titolo": "Giro v5 · una domanda per tappa", "data": "2026-12-11", "comparabile": true,
+         "descrizione": "Prompt riscritti (#1201): una sola domanda all'apertura di ogni tappa, niente rilanci, letture dei fattori e sintesi senza domanda finale. La gemella «prima» è v4-base."},
+  "v4": {"titolo": "Giro v4 · tappe a scelta e niente rilancio", "data": "2026-12-09", "comparabile": true, "base": ["v4-base"],
+         "descrizione": "Chat gemelle (interruttore spento/acceso) per misurare una chiave alla volta: niente rilancio, sintesi senza domanda, tappe a scelta e sintesi consapevole."},
+  "v3-ripresa": {"titolo": "Giro v3 · ripetizione", "data": "2026-12-09", "comparabile": true,
+                 "descrizione": "Tre modelli locali di taglia diversa su QSA, QPCC, Savickas e Pensare al futuro, con passaggi espliciti del copione di test."},
+  "v3": {"titolo": "Giro v3 · primo tentativo", "data": "2026-12-09", "comparabile": false,
+         "descrizione": "Tre modelli locali di taglia diversa su QSA, QPCC, Savickas e Pensare al futuro, con passaggio di tappa scelto dallo studente simulato. Copertura delle tappe insufficiente."},
+  "v2": {"titolo": "Giro v2", "data": "2026-12-07", "comparabile": true, "storico": true,
+         "descrizione": "Dopo le correzioni delle risposte rotte (PR #1147): solo modelli locali, le stesse 18 situazioni (QSA, QPCS, QAP × 6 studenti simulati) per ogni variante."},
+  "v1": {"titolo": "Giro v1", "data": "2026-12-06", "comparabile": false, "storico": true,
+         "descrizione": "Codice precedente alle correzioni; modelli locali e API, strumenti e situazioni non uguali per tutti."}
+ }
+}
