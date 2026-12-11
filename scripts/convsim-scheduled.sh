@@ -19,9 +19,9 @@
 #   6. runs the block with a 45-minute timeout (the simulator resumes what is already saved);
 #   7. early discard, per model + reasoning variant: from its GATE_MIN_BLOCKS-th finished block on,
 #      if its aggregated checks break a threshold below, its remaining blocks become "skipped";
-#   8. regenerates docs/audit/conversazioni-simulate.md, the labels (label_decisions.py), the leaderboard rows and the chat
-#      reader (render_conversations.py), commits the new files of
-#      docs/audit/conversazioni-simulate/ (explicit path, no push).
+#   8. post-work (#1215): after every block the light steps the Ricerca pages need (leaderboard rows, experiment rows,
+#      chat index); once a group of blocks is over the heavy ones too (report, labels with label_decisions.py, chat
+#      reader with render_conversations.py); then commits the files it regenerates (explicit paths, no push).
 # Log: .convsim/scheduled.log. Never touches production data.
 set -uo pipefail
 
@@ -44,12 +44,74 @@ DM_MODEL=tev1:4b-q4_K_M  # decision model in generation for the "lettura" varian
 DM_TIMEOUT=20
 # API blocks ("provider" other than ollama): spend cap in USD over all API calls of the test DB since the start date
 API_BUDGET="${CONVSIM_API_BUDGET:-10}" API_SINCE=2026-12-06
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="${CONVSIM_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"  # CONVSIM_ROOT: dry-run tests only (scripts/tests)
 AUDIT="$ROOT/docs/audit/conversazioni-simulate"
 Q="$AUDIT/queue.json"
 mkdir -p "$ROOT/.convsim"
 exec >>"$ROOT/.convsim/scheduled.log" 2>&1
 log() { echo "$(date -Is) $*"; }
+# A block the picker below would take: pending (or running, left by an interruption), under 3 attempts, API within budget.
+PICKABLE='(.status == "pending" or .status == "running") and .attempts < 3 and ($api or ((.provider // "ollama") == "ollama"))'
+
+# --- post-work (#1215) ---------------------------------------------------------
+# Measured on 213 blocks (Dec 2026): post-work took a median 296 s per block, of which the labels 276 s, the report
+# 11 s, the experiment rows 7 s, the rest about 1 s each. The labels are incremental (cached turns and pairs), so
+# batching them saves only their fixed cost per run (~40 s: decision models loaded and unloaded, every file read),
+# not their work. Light steps, after every block: what the Ricerca pages read (leaderboard rows, experiment rows,
+# chat index). The early discard reads only the transcripts and the queue, so it does not depend on them. Heavy
+# steps: report, labels, chat reader, when a group is over, when POST_WORK_EVERY blocks are owed them (interleaved
+# folders, as in round v5, would otherwise freeze the label numbers for the whole round) and always when nothing is
+# left to pick. A group is the blocks of one output folder (as the early discard): it is over when the picker would
+# take none of its blocks any more. BACKLOG lists the owed folders, one line per block, so a run cut short (kill,
+# reboot, labels failed) catches up on a later one.
+BACKLOG="$ROOT/.convsim/post-work-pending"
+POST_WORK_EVERY="${CONVSIM_POST_WORK_EVERY:-8}"
+step() {  # step <log text> <command...>: run it quietly and log the text with its duration
+  local what=$1 t0=$SECONDS; shift
+  if "$@" >/dev/null; then log "$what ($((SECONDS - t0)) s)"; else log "$what: failed ($((SECONDS - t0)) s)"; return 1; fi
+}
+heavy_due() {  # POST_WORK_EVERY blocks owed, a folder of the backlog has no block left to pick, or nothing left to pick
+  [ -s "$BACKLOG" ] || return 1
+  [ "$(grep -c . "$BACKLOG")" -ge "$POST_WORK_EVERY" ] && return 0
+  jq -e --argjson api "$api_ok" --rawfile backlog "$BACKLOG" "[.blocks[] | select($PICKABLE) | .out] as \$left
+    | (\$left | length) == 0 or any(\$backlog | split(\"\\n\")[] | select(. != \"\"); . as \$f | any(\$left[]; . == \$f) | not)" \
+    "$Q" >/dev/null
+}
+commit_data() {  # commit_data <message> <log text>: only the files the runner regenerates; other work here stays out
+  local paths=() p
+  for p in "$AUDIT" "$ROOT/docs/audit/conversazioni-simulate.md" "$ROOT/docs/audit/esperimenti/modifiche.json"; do
+    [ -e "$p" ] && paths+=("$p")
+  done
+  if [ "$(git -C "$ROOT" branch --show-current)" = "$BRANCH" ]; then
+    git -C "$ROOT" add -- "${paths[@]}"
+    git -C "$ROOT" diff --cached --quiet -- "${paths[@]}" \
+      || { git -C "$ROOT" commit -q -m "$1" -- "${paths[@]}" && log "$2"; }
+  else
+    log "not on $BRANCH: transcripts left uncommitted"
+  fi
+}
+post_work() {  # post_work <commit message> <log text>; post_t0 = when the block ended (gate included in the total)
+  local t0=${post_t0:-$SECONDS} heavy=false done_ok=true
+  heavy_due && heavy=true
+  if $heavy; then
+    step "report regenerated" python3 "$ROOT/scripts/simulate_conversations.py" --summarize
+    # Labels (cached: only the new turns go to the decision models), still under our lock. SIGINT, not SIGTERM, on
+    # timeout: Python then runs its finally blocks and saves the pair judgments made so far (coppie.json), so a long
+    # catch-up resumes from there instead of starting over.
+    step "labels regenerated" env CONVSIM_LOCK_HELD=1 timeout -s INT -k 2m 30m python3 "$ROOT/scripts/label_decisions.py" --ollama "$OLLAMA_URL" \
+      || done_ok=false
+  fi
+  step "leaderboard rows regenerated" python3 "$ROOT/scripts/leaderboard_rows.py"
+  step "experiment rows regenerated" python3 "$ROOT/scripts/experiment_rows.py"
+  step "chat index regenerated" python3 "$ROOT/scripts/chat_index.py"
+  if $heavy; then
+    step "chat reader regenerated" python3 "$ROOT/scripts/render_conversations.py" || done_ok=false
+    # The heavy steps cover every folder at once; kept when they failed, so the next block retries them.
+    $done_ok && : >"$BACKLOG"
+  fi
+  commit_data "$1" "$2"
+  log "post-work $($heavy && echo heavy || echo light): $((SECONDS - t0)) s"
+}
 
 exec 9>"$ROOT/.convsim/scheduled.lock"
 flock -n 9 || { log "skip: another run holds the lock"; exit 0; }
@@ -75,9 +137,12 @@ spent=$(psql_q counselorbot_convsim_test "SELECT coalesce(sum(cost_usd), 0) FROM
 api_ok=$(awk -v s="$spent" -v b="$API_BUDGET" 'BEGIN { print (s < b) ? "true" : "false" }')
 [ "$api_ok" = true ] || log "API budget reached (spent $spent USD of $API_BUDGET): API blocks are left pending"
 # The lock is ours, so a block left "running" was cut short (reboot, kill): it is pending again.
-id=${CONVSIM_BLOCK:-$(jq -r --argjson api "$api_ok" '[.blocks[] | select((.status == "pending" or .status == "running") and .attempts < 3)
-  | select($api or ((.provider // "ollama") == "ollama"))][0].id // empty' "$Q")}  # CONVSIM_BLOCK: run that one
-[ -n "$id" ] || { log "queue empty"; exit 0; }
+id=${CONVSIM_BLOCK:-$(jq -r --argjson api "$api_ok" "[.blocks[] | select($PICKABLE)][0].id // empty" "$Q")}  # CONVSIM_BLOCK: run that one
+if [ -z "$id" ]; then
+  # Nothing left to pick: the heavy post-work still owed (last group, or a run cut short) is done now.
+  heavy_due && post_work "docs: refresh simulated conversation reports" "committed post-work"
+  log "queue empty"; exit 0
+fi
 block=$(jq -c --arg id "$id" '.blocks[] | select(.id == $id)' "$Q")
 set_status() {
   local tmp; tmp=$(mktemp)
@@ -136,6 +201,8 @@ python3 "$ROOT/scripts/experiment_rows.py" >/dev/null || log "experiment rows no
 log "block $id ($provider, reasoning $reasoning${variant:+, variant $variant}${directive:+, directive $directive}): ${args[*]} -> $out"
 timeout 45m python3 -u "$ROOT/scripts/simulate_conversations.py" "${args[@]}" --out "$out" >/dev/null
 rc=$?
+post_t0=$SECONDS
+echo "$out_rel" >>"$BACKLOG"  # its group is owed the heavy post-work
 attempts=$(jq -r --arg id "$id" '.blocks[] | select(.id == $id) | .attempts' "$Q")
 case "$rc" in
   0) set_status done "" ;;
@@ -160,21 +227,7 @@ if [ -n "$model" ]; then
   fi
 fi
 
-python3 "$ROOT/scripts/simulate_conversations.py" --summarize >/dev/null && log "report regenerated"
-# Labels (cached: only the new turns go to the decision models) and chat reader, still under our lock.
-CONVSIM_LOCK_HELD=1 timeout 30m python3 "$ROOT/scripts/label_decisions.py" --ollama "$OLLAMA_URL" >/dev/null && log "labels regenerated"
-python3 "$ROOT/scripts/leaderboard_rows.py" >/dev/null && log "leaderboard rows regenerated"
-python3 "$ROOT/scripts/experiment_rows.py" >/dev/null && log "experiment rows regenerated"
-python3 "$ROOT/scripts/chat_index.py" >/dev/null && log "chat index regenerated"
-python3 "$ROOT/scripts/render_conversations.py" >/dev/null && log "chat reader regenerated"
-# Commit only the audit folder (explicit path: other work in this tree stays out), never push.
-if [ "$(git -C "$ROOT" branch --show-current)" = "$BRANCH" ]; then
-  git -C "$ROOT" add -- "$AUDIT"
-  git -C "$ROOT" diff --cached --quiet -- "$AUDIT" \
-    || { git -C "$ROOT" commit -q -m "docs: add simulated conversation $id" -- "$AUDIT" && log "committed $id"; }
-else
-  log "not on $BRANCH: transcripts left uncommitted"
-fi
+post_work "docs: add simulated conversation $id" "committed $id"
 
 # Chain the next block now instead of idling until the next cron tick (~5 min lost per block, #1191).
 # The new run re-checks everything (production load, graphify, queue); capped so cron takes over regularly.
