@@ -22,10 +22,10 @@ Proposta: `docs/proposte/riordino-test.md` (PR #1205).
 | 3 | Procedura test → produzione | #1208 | #1210 unita | fatto; niente applicato a nessun database |
 | 4 | Gemelle fuori dalla matrice | #1211 | #1213 unita | fatto; installato nel worktree dati (742fee49e) |
 | 5 | Stima di fine unica | #1212 | #1214 unita | fatto; installato nel worktree dati (742fee49e) |
-| 6 | Dopo-lavoro leggero | #1215 | — | costruttore `f6-dopolavoro` (pane w2:p11, compito 3be7df7b) |
-| 7 | Criteri a tre esiti + ricalcolo | #1216 | — | costruttore `f7-criteri` (pane w2:p12, compito cbf87ff0) |
-| 8 | Un comando per l'esperimento | — | — | in attesa (coda: solo a v5 finito) |
-| 9 | Riordino delle pagine | — | — | in attesa |
+| 6 | Dopo-lavoro leggero | #1215 | #1217 unita | fatto; runner installato (2f44b9568). Risparmio vero circa 7%, non metà; recupero ogni 8 blocchi |
+| 7 | Criteri a tre esiti + ricalcolo | #1216 | #1218 unita | fatto; installato (f45ab933c); v4: 1 non funziona, 3 da ripetere |
+| 8 | Un comando per l'esperimento | #1219 | — | costruttore `f8-comando` (pane w2:p13, compito a1fe8ab7); installazione e `archivia` solo a v5 finito |
+| 9 | Riordino delle pagine (3 PR) | #1220 (9a) | — | 9a «Oggi» + menu: costruttore `f9a-oggi` (pane w2:p14, compito 1c617440); poi 9b Modifiche a schede, 9c Modelli snella |
 
 ## Verifiche
 
@@ -36,9 +36,10 @@ Proposta: `docs/proposte/riordino-test.md` (PR #1205).
 ## Prossimi passi
 
 1. Fetta 1: all'ok dell'utente scrivere `esito` nei 4 `esperimento.json` del worktree dati (lock, copia atomica, commit con percorsi espliciti).
-2. Rivedere e unire le PR delle fette 6 e 7; installare `convsim-scheduled.sh` ed `experiment_rows.py` nel worktree dati (lock, cp + mv, commit esplicito); rebuild dell'istanza di test.
-3. Poi fetta 8 (coda solo a v5 finito) e 9 (3 PR).
-4. Dopo la fetta 1: togliere `stato` e `scheda.decisione.stato` dagli `esperimento.json` (non più letti).
+2. Rivedere e unire le PR delle fette 8 e 9a; rebuild dell'istanza di test dopo ogni fetta del sito.
+3. Fetta 8: installare gli script e lanciare `archivia` SOLO con 0 blocchi pending/running (all'ultimo controllo: 21 pending).
+4. Poi 9b e 9c, una alla volta (stesse pagine).
+5. Dopo la fetta 1: togliere `stato` e `scheda.decisione.stato` dagli `esperimento.json` (non più letti).
 
 ## Blocchi e rischi
 
