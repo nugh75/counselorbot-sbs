@@ -83,11 +83,21 @@ etichette 276 s, rapporto 11 s, righe delle Modifiche 7 s, il resto circa 1 s a 
 | Quando | Passi |
 |---|---|
 | dopo ogni blocco | scarto precoce (invariato), righe dei Modelli (`leaderboard_rows.py`), righe delle Modifiche (`experiment_rows.py`), indice delle chat (`chat_index.py`), commit |
-| a fine gruppo | in più: rapporto (`simulate_conversations.py --summarize`), etichette (`label_decisions.py`), lettore delle chat (`render_conversations.py`) |
+| a fine gruppo, ogni `CONVSIM_POST_WORK_EVERY` blocchi (default 8) e a coda vuota | in più: rapporto (`simulate_conversations.py --summarize`), etichette (`label_decisions.py`), lettore delle chat (`render_conversations.py`) |
 
 - **Gruppo** = i blocchi di una cartella `out` (la stessa unità dello scarto precoce). È finito quando il runner non
   ne prenderebbe più nessuno (fatti, scartati, falliti, tentativi esauriti o API oltre il tetto); in ogni caso i passi
   pesanti girano quando la coda non ha più niente da prendere.
+- **Recupero periodico**: con cartelle intercalate (giro v5: un blocco per modello a turno) nessun gruppo finisce prima
+  del giro; i passi pesanti partono quindi anche quando l'arretrato arriva a `CONVSIM_POST_WORK_EVERY` blocchi (default 8).
+- **Quanto si risparmia davvero**: le etichette sono incrementali (turni e confronti a coppie in cache: lavorano solo
+  sulle chat nuove; nel giro v5 ~42 turni e 100-450 confronti nuovi a blocco). Rinviarle non toglie lavoro: toglie solo
+  il costo fisso di ogni esecuzione (stimato ≤ 40 s dalle esecuzioni più brevi del log, 55 s con ~13 confronti nuovi:
+  caricare e scaricare i modelli decisionali sulla GPU, rileggere tutte le chat) più rapporto (11 s) e lettore (~1 s).
+  Con un recupero ogni 8 blocchi il giro dura circa 45 s in meno a blocco su ~615 s (~7%); il guadagno grande è
+  che il blocco successivo parte ~4,5 minuti prima e le pagine mostrano subito il blocco nuovo.
+- Le etichette hanno un tetto di 30 minuti e vengono fermate con SIGINT: i confronti già fatti restano in
+  `coppie.json` e il recupero successivo riparte da lì (con SIGTERM andavano persi).
 - **Arretrato**: ogni blocco finito scrive la sua cartella in `.convsim/post-work-pending`; i passi pesanti, riusciti,
   svuotano il file. Se il runner viene interrotto o le etichette falliscono, la cartella resta lì e i passi pesanti
   girano al blocco successivo o, a coda vuota, al primo cron utile (commit `docs: refresh simulated conversation reports`).
@@ -95,7 +105,7 @@ etichette 276 s, rapporto 11 s, righe delle Modifiche 7 s, il resto circa 1 s a 
   Uno scarto chiude il gruppo, quindi i passi pesanti partono subito.
 - Modelli e Modifiche si ricalcolano a ogni blocco (avanzamento dei blocchi, stime di fine, costi), ma i numeri che
   vengono dalle etichette (`classifica.json`, punteggi della griglia, difetti bloccanti, confronti a coppie) e il
-  lettore delle chat si aggiornano a fine gruppo. L'indice delle chat mostra subito le chat nuove. Il rapporto `conversazioni-simulate.md` lo riscrive già il simulatore a fine blocco.
+  lettore delle chat si aggiornano al recupero successivo (fine gruppo o ogni 8 blocchi). L'indice delle chat mostra subito le chat nuove. Il rapporto `conversazioni-simulate.md` lo riscrive già il simulatore a fine blocco.
 - Ogni passo scrive nel log la sua durata (`labels regenerated (270 s)`), e ogni blocco una riga
   `post-work light|heavy: N s` con il totale.
 - Prova a secco, senza worktree dati, istanza di test né DB (repo git finto, script e comandi finti):

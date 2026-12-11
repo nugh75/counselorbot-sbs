@@ -15,9 +15,12 @@ PR aperta verso main, da rivedere e unire dal Timoniere. Script nuovo da install
 - Riga `committed <id>` invariata (la legge experiment_rows.py per la stima di fine).
 - `scripts/tests/test_convsim_scheduled.py`: prova a secco con repo git finto e script/comandi finti.
 - Doc: `docs/operations/conversation-simulation.md` § «Dopo-lavoro».
+- Revisione: etichette incrementali → risparmio reale ~45 s/blocco (~7% del giro), non metà del giro.
+  Recupero periodico ogni `CONVSIM_POST_WORK_EVERY` blocchi (default 8). Timeout etichette con SIGINT
+  (SIGTERM perdeva i confronti di `coppie.json` fatti fino a lì: un recupero lungo non sarebbe mai finito).
 
 ## Verifiche
-- `python3 -m pytest scripts/tests/test_convsim_scheduled.py -q` → 4 passed; mutazioni (pesante sempre,
+- `python3 -m pytest scripts/tests/test_convsim_scheduled.py -q` → 6 passed; mutazioni (pesante sempre,
   arretrato mai svuotato, modifiche.json fuori dal commit) → i test falliscono.
 - `bash -n` ok; shellcheck non installato (non eseguito); `make guidance-check` ok.
 
@@ -27,6 +30,6 @@ PR aperta verso main, da rivedere e unire dal Timoniere. Script nuovo da install
   commit del nuovo runner li includerà.
 
 ## Rischi
-- Durante un giro i numeri dalle etichette (griglia, bloccanti, confronti) in Modelli/Modifiche restano
-  fermi fino a fine gruppo; in v5 le cartelle sono intercalate, quindi fine gruppo ≈ fine giro.
+- I numeri dalle etichette in Modelli/Modifiche restano indietro al massimo 8 blocchi.
+- Un recupero di 8 blocchi v5 può superare 30 min: si interrompe, salva, e riprende al blocco dopo.
 - Etichette che falliscono sempre → si ritentano a ogni blocco (come oggi).
