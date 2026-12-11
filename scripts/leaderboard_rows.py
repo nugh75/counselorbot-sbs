@@ -16,6 +16,7 @@ import statistics
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import esperimento as E  # noqa: E402
 import label_decisions as L  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -121,11 +122,8 @@ def role(folder: str, roles: dict | None) -> dict:
 
 
 def queue_blocks(queue_path: str = QUEUE) -> list:
-    try:
-        blocks = json.load(open(queue_path))["blocks"]
-    except (OSError, ValueError, KeyError, TypeError):
-        return []
-    return blocks if isinstance(blocks, list) else []
+    """Blocks of the queue and of its archive queue-archivio.json (#1219); missing or broken files give none."""
+    return E.queue_blocks(queue_path)
 
 
 def progress(queue_path: str = QUEUE, roles: dict | None = None) -> dict:

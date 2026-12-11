@@ -16,6 +16,8 @@ orientamento ripetuta, taccuino a ogni turno). Il rapporto `docs/audit/conversaz
 | `scripts/simulate_conversations.py` | simulatore: personaggi, flussi, controlli, trascrizioni; `--summarize` rigenera il rapporto |
 | `scripts/convsim-scheduled.sh` | esegue un blocco della coda e concatena i successivi (pensato per cron) |
 | `docs/audit/conversazioni-simulate/queue.json` | coda e stato dei blocchi |
+| `docs/audit/conversazioni-simulate/queue-archivio.json` | blocchi fatti e saltati dei giri chiusi, tolti dalla coda da `scripts/esperimento.py archivia`; stesso formato, letto insieme alla coda |
+| `scripts/esperimento.py` | un esperimento dall'inizio alla fine: registrazione, coda, decisione, archivio (sezione qui sotto) |
 | `docs/audit/conversazioni-simulate.md` | rapporto: tabella modello · ragionamento · strumento con i controlli e i link |
 | `docs/audit/conversazioni-simulate/modelli/<modello>/` (ragionamento `on`), `modelli/<modello>-off/`, `matrice/` | trascrizioni `.md` e dati `.json`, una per conversazione |
 | `docs/audit/conversazioni-simulate/chat/` | **lettore delle chat**: `README.md` indice, un `.md` per conversazione con dati ed etichette di ogni turno (`scripts/render_conversations.py`) |
@@ -366,11 +368,58 @@ ogni turno, in un riquadro apribile:
 Lo rigenera il run programmato dopo ogni blocco; a mano `python3 scripts/render_conversations.py`. Sono solo file generati:
 i dati restano nei `.json` di `modelli/` e `decisioni/`.
 
+## Un esperimento dall'inizio alla fine
+
+Un comando solo, `scripts/esperimento.py`, al posto di uno script `accoda.py` per giro e del JSON scritto a mano
+(#1219). Si lancia nel worktree dati; ogni sottocomando che scrive prende il lock del runner
+(`.convsim/scheduled.lock`, aspetta al massimo `--attesa` secondi, default 3600) e sostituisce i file in modo atomico.
+
+```bash
+# 1. Registrare, prima della coda: scheda, criteri, campione minimo. Un id già usato è rifiutato.
+python3 scripts/esperimento.py nuovo 2026-12-12-una-domanda --titolo "Una domanda per tappa" --chiave no_follow_up \
+  --issue 1201 --campione-minimo 16 \
+  --criterio quota_max,controllo=closing_question,valore=0.2,riduzione_min=0.3 \
+  --criterio bloccanti_non_peggio --criterio confronto_min,valore=0.45 \
+  --problema-breve "…" --problema "…" --passo "…" --passo "…" --invariato "…" --dove "…" \
+  --meglio "…" --rischio "…" --prima "…" --dopo "…"          # oppure --scheda scheda.json
+# 2. Accodare base e gemella: stessi blocchi e stessi semi sui due lati. Prima a secco.
+python3 scripts/esperimento.py accoda 2026-12-12-una-domanda --giro v6 \
+  --modelli gemma4:e4b,gemma4:12b,qwen3.8:27B --strumenti QSA,QPCC --semi 17,23 --base v4-base --dry-run
+# 3. A blocchi finiti, la decisione con il motivo (e la produzione, solo se promossa).
+python3 scripts/esperimento.py chiudi 2026-12-12-una-domanda --esito promossa --motivo "…" --produzione "PR #1234, 2026-12-20"
+# 4. A giro finito (nessun blocco in coda né in corso), la coda si alleggerisce.
+python3 scripts/esperimento.py archivia --dry-run && python3 scripts/esperimento.py archivia
+```
+
+- **`nuovo`** scrive `docs/audit/esperimenti/<id>/esperimento.json` con `metodo: "v2"`, `registrato` (data e ora),
+  `campione_minimo`, i criteri con `ruolo` (default come `experiment_rows.py`) e `esito` `in_prova`; niente `stato`
+  a mano (la fase la calcola `experiment_rows.py`). Un criterio principale chiede `riduzione_min`. I criteri si
+  scrivono `tipo,chiave=valore,…`; si possono registrare di nuovo con `criteri <id> --criterio …` solo finché
+  nessun blocco dell'esperimento è fatto, poi il comando rifiuta.
+- **`accoda`** aggiunge, per ogni modello × situazione × seme, il blocco base e la gemella con `esperimento: <id>` e
+  `ruolo: base | gemella`; la gemella accende la `chiave` (`directive`). Situazioni: `--strumenti` per i quattro
+  personaggi dei giri v3-v5 (o `--personaggi`), oppure `--situazioni QSA:confuso,QPCC:ritorno`. Cartelle:
+  gemella `<modello>-<ragionamento>-x-<giro>-<tag>` (tag = id senza data e trattini, `--tag` per cambiarlo), base
+  `--base <suffisso>` di una cartella esistente (es. `v4-base`) oppure `<giro>-<tag>-base`. Una base già in coda,
+  in archivio o con la chat salvata per quel seme non si riaccoda; ripetere il comando non aggiunge niente.
+  Aggiorna `coppie` nell'esperimento. Argomenti del simulatore come nei giri v3-v5, `--extra "…"` per altri.
+- **`chiudi`** scrive `esito` (`promossa`, `archiviata`, `da_ripetere`) con data e motivo; rifiuta senza motivo e
+  finché l'esperimento ha blocchi in coda o in corso.
+- **`archivia`** sposta in `queue-archivio.json` i blocchi `done` e `skipped` dei giri chiusi (blocchi senza
+  `esperimento`, o di un esperimento non più `in_prova`); rifiuta se c'è un blocco in coda o in corso. Runner,
+  `experiment_rows.py`, `leaderboard_rows.py`, rapporto e lettore delle chat leggono i due file insieme: stessi
+  conteggi, `fase`, `blocchi_totali`, storia dei giri e scarto precoce. Il runner pesca i blocchi solo dalla coda.
+
+**Più semi.** Con un seme diverso da 17 la chat si salva come `<strumento>-<canale>-<personaggio>-s<seme>.json` e
+porta `seed` nel file; con 17 il nome resta quello di sempre. «Già fatto» guarda il nome, quindi distingue i semi;
+le coppie prima/dopo si formano sullo stesso nome (stesso strumento, personaggio e seme).
+
 ## Leggere lo stato
 
 ```bash
 cd ~/orca/workspaces/counselorbot-sbs/conversation-sim
 jq -r '.blocks[] | "\(.status)\t\(.attempts)\t\(.reasoning)\t\(.id)\t\(.note)"' docs/audit/conversazioni-simulate/queue.json
+# blocchi archiviati (giri chiusi): docs/audit/conversazioni-simulate/queue-archivio.json, stesso formato
 tail -20 .convsim/scheduled.log          # una riga per evento: skip, blocco, esito
 cat docs/audit/conversazioni-simulate.md
 ```
