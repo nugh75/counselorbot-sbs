@@ -72,7 +72,7 @@ const texts = {
     'evaluations.saved': ['Salvato', 'Saved'],
     'evaluations.saveError': ['Salvataggio non riuscito: riprova con un altro clic.', 'Save failed: click again to retry.'],
     'evaluations.allDone': ['Hai segnato tutti i casi di questa prova. Grazie!', 'You have marked every case of this task. Thank you!'],
-    'leaderboard.title': ['Classifica dei modelli', 'Model leaderboard'],
+    'leaderboard.title': ['Modelli', 'Models'],
     'leaderboard.subtitle': [
         'I modelli provati nelle chat simulate, confrontati a coppie e controllati con la griglia di valutazione.',
         'The models tried in the simulated chats, compared in pairs and checked with the evaluation grid.',

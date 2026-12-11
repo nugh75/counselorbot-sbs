@@ -66,7 +66,7 @@ test('one description drives the bar, the Area selector and the menu at every wi
 });
 
 test('links keep their order, destinations and groups', () => {
-    assert.deepEqual(HEADER_LINKS.map((link: HeaderLink) => link.key), ['orientation', 'assistant', 'guide', 'presentation', 'profile', 'teacher-panel', 'admin', 'research-home', 'research-leaderboard', 'research-experiments', 'research-chats', 'research-evaluations', 'research-docs']);
+    assert.deepEqual(HEADER_LINKS.map((link: HeaderLink) => link.key), ['orientation', 'assistant', 'guide', 'presentation', 'profile', 'teacher-panel', 'admin', 'research-home', 'research-experiments', 'research-leaderboard', 'research-chats', 'research-evaluations', 'research-docs']);
     for (const link of HEADER_LINKS as readonly HeaderLink[]) assert.equal(link.href, ENTRY_HREFS[FIXTURE_ENTRY[link.key]], link.key);
     // The «Area» selector of P4 reads this group: Studente, Docente, Amministrazione.
     assert.deepEqual(HEADER_LINKS.filter((link: HeaderLink) => link.group === 'area').map((link: HeaderLink) => link.key), ['presentation', 'profile', 'teacher-panel', 'admin']);
@@ -206,7 +206,7 @@ for (const [key, pathname, search, expected] of CURRENT_CASES) {
 test('a research-only instance shows only the research links', () => {
     const sections = ['home', 'leaderboard', 'experiments', 'chats', 'evaluations', 'docs'] as const;
     const researchOnly = nav('R', { research: { sections: [...sections], only: true } });
-    assert.deepEqual(keys(researchOnly), ['research-home', 'research-leaderboard', 'research-experiments', 'research-chats', 'research-evaluations', 'research-docs']);
+    assert.deepEqual(keys(researchOnly), ['research-home', 'research-experiments', 'research-leaderboard', 'research-chats', 'research-evaluations', 'research-docs']);
     assert.equal(currentHeaderLink(researchOnly.links, '/ricerca/classifica'), 'research-leaderboard');
     assert.equal(currentHeaderLink(researchOnly.links, '/ricerca'), 'research-home');
     assert.ok(keys(nav('R', { research: { sections: [...sections], only: false } })).includes('orientation'));
