@@ -3376,7 +3376,7 @@ L’archivio privato e gli aggregati sono disponibili nell’istanza dedicata al
 Per preparazione, controllo delle informazioni identificative e pubblicazione degli estratti
 si veda [Valutare le chat degli utenti](../docs/operations/research-user-chats.md).
 
-**Modifiche** (`/ricerca/modifiche`), **Chat** (`/ricerca/chat`), **Valutazioni** (`/ricerca/valutazioni`) e **Documentazione** (`/ricerca/documentazione`).
+**Modifiche** (`/ricerca/modifiche`), **Chat** (`/ricerca/chat`), **Valutazioni** (`/ricerca/valutazioni`), **Documentazione** (`/ricerca/documentazione`) e **Prova chat** (`/ricerca/prova`).
 
 **Home «Oggi» e voce «Modelli» (#1220).** Il menu Ricerca segue ora l'ordine **Oggi ·
 Modifiche · Modelli · Chat · Valutazioni · Documentazione**. La home `/ricerca` si chiama
@@ -3511,6 +3511,17 @@ tabelle e blocchi apribili. I link tra documenti aprono il documento nella stess
 l’indirizzo cambia, così un documento si può condividere e il tasto indietro funziona. Si
 vedono solo i file Markdown e JSON della cartella dei test dell’istanza: niente al di fuori.
 Pagine in italiano e in inglese.
+
+**Prova chat** (`/ricerca/prova`, #1232) apre la chat dell'app dall'istanza di test, dove
+`RESEARCH_ONLY` rimanda ogni altra pagina alla ricerca. In cima un avviso ricorda che è
+un'istanza di test con dati di prova. Si sceglie lo strumento (tutti quelli attivi tranne RIASEC,
+che si compila solo nel questionario) e il counselor; il counselor diventa la preferenza
+dell'account e si entra nel flusso normale della chat come uno studente: inserimento dei
+punteggi a mano o da PDF, impostazioni, chat guidata o libera, con le stesse API e gli stessi
+interruttori della produzione. Finché si resta in questo giro restano aperte solo la chat (`/`),
+la scelta del counselor (`/counselor`) e la preparazione del taccuino (`/inizia`); ogni altra
+uscita della chat (area studente, area docente, filo) riporta a Prova chat, e aprire un'altra
+pagina della ricerca chiude il giro. In produzione la voce non esiste.
 
 **Aggiornamento automatico** (#1193). Le pagine **Classifica**, **Modifiche** e **Chat**
 rileggono i dati da sole ogni 60 secondi mentre la scheda è visibile, e subito quando ci si
