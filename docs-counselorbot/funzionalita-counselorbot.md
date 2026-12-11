@@ -3421,6 +3421,13 @@ Accanto al verdetto c'è la **fase** calcolata (in coda, in misura, da decidere,
 produzione), al posto dello stato scritto a mano: «da decidere» quando i blocchi sono finiti e
 manca la decisione; per una modifica decisa la pagina mostra la decisione (promossa, archiviata,
 da ripetere) e il suo motivo. Le modifiche da ripetere restano fuori dalla base attuale.
+**Criteri a tre esiti** (#1216): ogni criterio dice se il «dopo» **migliora**, **peggiora** o
+**non si distingue** dal «prima», guardando l'intervallo e non il solo valore, con una frase
+semplice («cala di 30 punti, fra 18 e 41»), e se è l'effetto cercato o un criterio che non deve
+peggiorare. Il verdetto **da ripetere** (giallo, non rosso) vuol dire che niente peggiora ma
+l'effetto non si vede ancora: servono più chat. La pagina dice su quante coppie si regge il
+verdetto; le modifiche registrate prima di queste regole portano l'etichetta «ricalcolato» e,
+sempre visibile, il verdetto originale.
 
 **Chat** (`/ricerca/chat`) è il lettore interattivo delle chat simulate (`GET /research/chats` e
 `GET /research/chats/detail`): permette di filtrare per modello, giro, strumento, gravità o singola
