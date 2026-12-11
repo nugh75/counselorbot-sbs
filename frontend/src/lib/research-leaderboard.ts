@@ -357,6 +357,28 @@ export function tiedLeaders(rows: LeaderboardRow[]): { leaders: LeaderboardRow[]
     return { leaders: [], provisional: false };
 }
 
+// «Si distinguono davvero?» sugli intervalli al 95% del punteggio assoluto già calcolati:
+// «yes» se il primo non si sovrappone a nessuno, «no» se si sovrappone a tutti, altrimenti «partly».
+// Stesse varianti di tiedLeaders (affidabili, con abbastanza chat se ce ne sono), così la risposta
+// concorda con il modello indicato in testa. Servono almeno due righe con intervallo; senza
+// (file dati vecchi) nessuna risposta.
+export function modelsDistinct(rows: LeaderboardRow[]): {
+    kind: 'yes' | 'no' | 'partly';
+    top: LeaderboardRow;
+    tied: LeaderboardRow[];
+    below: LeaderboardRow[];
+} | null {
+    const reliable = absoluteRows(rows).filter(isReliable);
+    const ready = reliable.filter((row) => (row.chat ?? 0) >= FEW_CHATS);
+    const ranked = (ready.length > 0 ? ready : reliable)
+        .filter((row) => typeof row.assoluto_min === 'number' && typeof row.assoluto_max === 'number');
+    if (ranked.length < 2) return null;
+    const [top, ...others] = ranked;
+    const tied = others.filter((row) => intervalsOverlap(top, row));
+    const below = others.filter((row) => !intervalsOverlap(top, row));
+    return { kind: tied.length === 0 ? 'yes' : below.length === 0 ? 'no' : 'partly', top, tied, below };
+}
+
 export function discardedInGiro(giro: Giro | undefined): { folder: string; fermati: number; motivo: string }[] {
     return Object.entries(giro?.avanzamento ?? {})
         .filter(([, cell]) => (cell.fermati ?? 0) > 0 && Boolean(cell.motivo))

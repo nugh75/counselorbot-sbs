@@ -77,6 +77,27 @@ const texts = {
         'I modelli provati nelle chat simulate, confrontati a coppie e controllati con la griglia di valutazione.',
         'The models tried in the simulated chats, compared in pairs and checked with the evaluation grid.',
     ],
+    // Pagina Modelli snella (#1225): tre risposte in alto, dettagli e giri precedenti chiusi.
+    'models.q1': ['1. Quale modello usare', '1. Which model to use'],
+    'models.q2': ['2. Quanto è buono', '2. How good it is'],
+    'models.q3': ['3. Si distinguono davvero?', '3. Do they really differ?'],
+    'models.distinct.yes': [
+        'Sì. {top} è sopra tutti gli altri: il suo intervallo al 95% non tocca quello di nessun altro modello.',
+        'Yes. {top} is above all the others: its 95% interval does not touch that of any other model.',
+    ],
+    'models.distinct.no': [
+        'No. L\u2019intervallo al 95% di {top} si sovrappone a quello di tutti gli altri ({tied}): la differenza può essere caso. Servono più chat.',
+        'No. The 95% interval of {top} overlaps with all the others ({tied}): the gap may be chance. More chats are needed.',
+    ],
+    'models.distinct.partly': [
+        'In parte. {top} non si distingue da {tied}, ma è sopra {below}: lì gli intervalli al 95% non si toccano.',
+        'Partly. {top} cannot be told apart from {tied}, but it is above {below}: there the 95% intervals do not touch.',
+    ],
+    'models.past': ['Giri precedenti e modelli scartati', 'Earlier rounds and discarded models'],
+    'models.past.note': [
+        'Il confronto con il giro precedente, le varianti fermate presto e le prove gemelle tolte dalla classifica.',
+        'The comparison with the previous round, the variants stopped early and the twin tests kept out of the ranking.',
+    ],
     'leaderboard.missing': ['La classifica non è ancora stata generata.', 'The leaderboard has not been generated yet.'],
     'leaderboard.filter': ['Modelli', 'Models'],
     'leaderboard.filter.all': ['Tutti', 'All'],
@@ -282,8 +303,8 @@ const texts = {
     ],
     'leaderboard.details': ['Dettagli', 'Details'],
     'leaderboard.details.note': [
-        'Confronti a coppie e forza, mappa per strumento, griglia, costi e la tabella con tutti i numeri, per le stesse chat scelte in alto.',
-        'Pairwise comparisons and strength, map by instrument, grid, costs and the table with every figure, for the same chats chosen above.',
+        'Per strumento, aree v3, gravità delle risposte rotte, velocità, confronti a coppie, griglia, costi, tutti i numeri e il metodo, per le stesse chat scelte in alto.',
+        'By instrument, v3 areas, severity of broken replies, speed, pairwise comparisons, grid, costs, every figure and the method, for the same chats chosen above.',
     ],
     'leaderboard.col.absolute': ['Assoluto (0-100)', 'Absolute (0-100)'],
     'leaderboard.howTo.absolute': [
