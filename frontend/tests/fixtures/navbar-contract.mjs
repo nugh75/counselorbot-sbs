@@ -115,6 +115,7 @@ export const LABELS = {
     experiments: 'Modifiche',
     researchChats: 'Chat',
     docs: 'Documentazione',
+    playground: 'Prova chat',
     privacy: 'Privacy e consensi',
     // Desktop «Area» selector outside the areas; inside one it names the area.
     area: 'Area',
@@ -164,6 +165,7 @@ export const ENTRY_HREFS = {
     experiments: '/ricerca/modifiche',
     researchChats: '/ricerca/chat',
     docs: '/ricerca/documentazione',
+    playground: '/ricerca/prova',
     counselor: '/counselor',
 };
 

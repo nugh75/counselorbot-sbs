@@ -558,6 +558,20 @@ const texts = {
     'experiments.fold.models': ['Dettagli per modello', 'Details by model'],
     'experiments.direct.cell': ['{dim}: vince il {n}% ({from}–{to}%, {cases} casi)', '{dim}: wins {n}% ({from}–{to}%, {cases} cases)'],
     'experiments.cases': ['{n} casi', '{n} cases'],
+    'home.playground': ['Apri la chat dell’app come uno studente: strumento, counselor, punteggi a mano, chat guidata o libera.', 'Open the app chat as a student would: instrument, counselor, manual scores, guided or free chat.'],
+    'playground.title': ['Prova chat', 'Try the chat'],
+    'playground.subtitle': [
+        'Scegli strumento e counselor: la chat si apre come nell’app, con le stesse API e le stesse impostazioni. Uscendo dalla chat torni qui.',
+        'Choose an instrument and a counselor: the chat opens as in the app, with the same APIs and settings. Leaving the chat brings you back here.',
+    ],
+    'playground.testInstance': ['Istanza di test: dati di prova, non produzione.', 'Test instance: trial data, not production.'],
+    'playground.instrument': ['Strumento', 'Instrument'],
+    'playground.instrumentHelp': [
+        'Dopo il counselor l’app chiede come inserire i punteggi (a mano o da PDF), poi chat guidata o libera. Gli strumenti senza punteggi aprono subito la chat.',
+        'After the counselor the app asks how to enter the scores (by hand or from a PDF), then guided or free chat. Instruments without scores open the chat straight away.',
+    ],
+    'playground.unavailable': ['Pagina non disponibile.', 'Page not available.'],
+    'playground.error': ['Non è stato possibile aprire la chat. Riprova.', 'The chat could not be opened. Try again.'],
     'chats.title': ['Esplora e confronta chat', 'Explore & compare chats'],
     'chats.subtitle': [
         'Filtra le conversazioni simulate per modello, giro, strumento, gravità o causa dell’errore, oppure confronta due varianti fianco a fianco.',

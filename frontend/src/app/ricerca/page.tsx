@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ClipboardCheck, FileText, GitCompare, MessageSquare, Trophy, type LucideIcon } from 'lucide-react';
+import { ClipboardCheck, FileText, GitCompare, MessageSquare, MessagesSquare, Trophy, type LucideIcon } from 'lucide-react';
 import { Callout } from '@/components/ui/Callout';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SkeletonEntryList } from '@/components/ui/Skeleton';
@@ -33,6 +33,7 @@ const SECTIONS: { href: string; icon: LucideIcon; title: ResearchTextKey; body: 
     { href: '/ricerca/chat', icon: MessageSquare, title: 'chats.title', body: 'home.chats' },
     { href: '/ricerca/valutazioni', icon: ClipboardCheck, title: 'evaluations.title', body: 'home.evaluations' },
     { href: '/ricerca/documentazione', icon: FileText, title: 'docs.title', body: 'home.docs' },
+    { href: '/ricerca/prova', icon: MessagesSquare, title: 'playground.title', body: 'home.playground' },
 ];
 
 // Giorno della decisione (AAAA-MM-GG) come giorno/mese nella lingua della pagina.
