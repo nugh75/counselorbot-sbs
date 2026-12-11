@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight, MessageSquareQuote } from 'lucide-react';
 import type { ResearchTextKey } from '@/lib/i18n-research';
-import { pairOutcome, type Change, type ChangeCard, type ChangePair, type ExampleReply } from '@/lib/research-experiments';
+import { isProvisional, pairOutcome, type Change, type ChangeCard, type ChangePair, type ExampleReply } from '@/lib/research-experiments';
 import { cn } from '@/lib/utils';
 
 type Text = (key: ResearchTextKey, values?: Record<string, string | number>) => string;
@@ -172,7 +172,7 @@ export function ChangeOutcome({ change, verdict, locale, text }: { change: Chang
             <div className="grid gap-3 md:grid-cols-2">
                 {change.coppie.map((pair) => <PairStory key={pair.dopo} pair={pair} verdict={verdict(pair)} locale={locale} text={text} />)}
             </div>
-            {decision?.testo && (
+            {decision?.testo && !isProvisional(change) && (
                 <dl className="grid gap-x-4 gap-y-2 text-sm md:grid-cols-[10rem_1fr]">
                     <Row label={text('experiments.decision')}>{decision.testo}</Row>
                 </dl>

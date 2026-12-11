@@ -3443,6 +3443,13 @@ senza spinner a pagina intera e un errore di rete in sottofondo tiene i dati gi�
 una riga discreta riporta «aggiornato alle HH:MM»; in **Modifiche**, se l’API lo fornisce, la
 stessa riga indica anche il blocco in corso.
 
+**Fine prevista** (#1212). La home di Ricerca e la pagina **Modifiche** mostrano la stessa frase,
+per esempio «Fine prevista fra le 13:30 e le 14:30 · dati delle 12:56, prossimo aggiornamento
+verso le 13:10»: un intervallo calcolato sui tempi reali degli ultimi blocchi, con l’ora dei dati
+mostrati e quella attesa del prossimo aggiornamento. Una modifica ancora in misura indica la fine
+dei suoi blocchi al posto del testo scritto a mano nella scheda. Se i blocchi misurati sono troppo
+pochi o la coda è vuota, la frase non compare.
+
 ## Esportazioni e limiti
 
 Sono disponibili report di sessione e Libretti in PDF, risultati salvati e sintesi
