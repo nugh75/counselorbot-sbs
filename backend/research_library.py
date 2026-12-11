@@ -284,6 +284,10 @@ def experiments() -> dict:
         "updated": data.get("aggiornato"),
         "minutes_per_block": data.get("minuti_per_blocco"),
         "queued_blocks": data.get("blocchi_in_coda"),
+        # Unica stima di fine (experiment_rows.py): il sito la mostra così com'è, senza ricalcolarla.
+        "end": data.get("fine_prevista") if isinstance(data.get("fine_prevista"), dict) else None,
+        "data_from": data.get("dati_del"),
+        "next_update": data.get("prossimo_aggiornamento"),
         "running_block": data.get("blocco_in_corso") if isinstance(data.get("blocco_in_corso"), dict) else None,
         "last_block": data.get("ultimo_blocco") if isinstance(data.get("ultimo_blocco"), dict) else None,
         "discarded": discarded,
