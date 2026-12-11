@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node runs TypeScript files directly.
-import { baseline, changeHref, changeState, changeSummary, compactMeasure, criterionArrow, dataFreshness, endEstimate, linkedChangeId, phaseGroups, todaySummary, intervalWords, pairOutcome, pairState, pairVerdict, progressShare, topDefects } from './research-experiments.ts';
+import { baseline, changeHref, changeState, changeSummary, compactMeasure, criterionArrow, dataFreshness, knownCheck, endEstimate, linkedChangeId, phaseGroups, todaySummary, intervalWords, pairOutcome, pairState, pairVerdict, progressShare, topDefects } from './research-experiments.ts';
 import type { Change, ChangePair } from './research-experiments';
 
 const side = (difetti: Record<string, number>) => ({ turni: 10, bloccanti: 0.1, difetti, secondi: 5 });
@@ -226,4 +226,11 @@ test('the arrow follows the three-way outcome and the good side of each criterio
     // Old files without outcome: no arrow.
     assert.equal(criterionArrow({ ...quota, superato: true }), null);
     assert.equal(criterionArrow({ ...quota, esito: null }), null);
+});
+
+test('known simulator checks get a plain name, unknown ones fall back to the technical name', () => {
+    assert.equal(knownCheck('closing_question'), 'closing_question');
+    assert.equal(knownCheck('missing_stage_content'), 'missing_stage_content');
+    assert.equal(knownCheck('new_check'), null);
+    assert.equal(knownCheck(undefined), null);
 });

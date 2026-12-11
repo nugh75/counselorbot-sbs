@@ -19,6 +19,7 @@ import {
     changePhase,
     compactMeasure,
     criterionArrow,
+    knownCheck,
     dataFreshness,
     isProvisional,
     linkedChangeId,
@@ -397,7 +398,11 @@ function ChangeMatrix({ change, open, text }: { change: Change; open: boolean; t
     const criteria = change.coppie[0]?.criteri ?? [];
     const provisional = isProvisional(change);
     if (criteria.length === 0) return null;
-    const shortLabel = (criterion: Criterion) => text(`experiments.short.${criterion.tipo}` as ResearchTextKey, { defect: criterion.difetto ?? '', check: criterion.controllo ?? '' });
+    const shortLabel = (criterion: Criterion) => {
+        const check = knownCheck(criterion.controllo);
+        return check ? text(`experiments.check.${check}`)
+            : text(`experiments.short.${criterion.tipo}` as ResearchTextKey, { defect: criterion.difetto ?? '', check: criterion.controllo ?? '' });
+    };
     return (
         <div className="space-y-1 pt-1">
             {provisional && <p className="text-xs text-ink-muted">{text('experiments.matrix.provisional')}</p>}

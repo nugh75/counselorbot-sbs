@@ -453,6 +453,15 @@ export function dataFreshness(
     return data ? { data, next: clock(nextUpdate, locale, now) } : null;
 }
 
+// Verifiche del simulatore con un nome in parole semplici (i18n-research `experiments.check.*`);
+// le altre si mostrano col nome tecnico, come ripiego.
+export const KNOWN_CHECKS = ['closing_question', 'hold_closing_question', 'stage_announced', 'missing_stage_content'] as const;
+export type KnownCheck = (typeof KNOWN_CHECKS)[number];
+
+export function knownCheck(name: string | null | undefined): KnownCheck | null {
+    return name && (KNOWN_CHECKS as readonly string[]).includes(name) ? (name as KnownCheck) : null;
+}
+
 // Tabella compatta della scheda: «prima → dopo» senza i conteggi tra parentesi; per il
 // confronto diretto la quota di vittorie sulla dimensione decisiva. File vecchi: la misura com'è.
 export function compactMeasure(criterion: Criterion): string {
