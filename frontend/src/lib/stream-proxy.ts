@@ -5,7 +5,7 @@ import { chatHTTPErrorCode } from './chat-errors.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { applyRequestOrigin } from './request-origin.ts';
 
-const authHeaders = ['cookie', 'x-forwarded-auth-secret', 'x-forwarded-host', 'remote-user', 'remote-email', 'remote-name', 'remote-groups', 'x-view-as', 'x-counselorbot-language'];
+const authHeaders = ['cookie', 'x-forwarded-auth-secret', 'x-forwarded-host', 'remote-user', 'remote-email', 'remote-name', 'remote-groups', 'x-view-as', 'x-counselorbot-language', 'x-research-config'];
 
 export async function proxyChatStream(request: Request, path: string): Promise<Response> {
     const headers = new Headers({ 'Content-Type': 'application/json' });

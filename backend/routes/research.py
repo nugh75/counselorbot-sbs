@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from .. import research_evaluations as evaluations
 from .. import research_library as library
+from .. import research_playground as playground
 from .. import research_user_evaluations as user_evaluations
 from ..database import get_db
 from ..research_pages import RESEARCH_SECTIONS, require_research_pages, research_only_enabled
@@ -25,6 +26,14 @@ def research_sections():
     `only`: l'istanza serve solo la ricerca, il frontend porta ogni altra
     pagina a /ricerca e il menu mostra solo queste sezioni."""
     return {"sections": list(RESEARCH_SECTIONS), "only": research_only_enabled()}
+
+
+@router.get("/playground")
+def playground_catalog():
+    """Prova chat (#1234): modelli provati nei blocchi, istruzioni di prova ed esperimenti.
+
+    Sola lettura dai file di RESEARCH_DOCS_DIR; nessun dato dei preset del DB."""
+    return playground.catalog()
 
 
 @router.get("/evaluations")

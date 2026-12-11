@@ -4,6 +4,8 @@
 import { createAuthUrls } from './auth-urls.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { getRuntimeConfig } from './runtime-config.ts';
+// @ts-expect-error -- Node's direct TypeScript runner requires the extension.
+import { applyPlaygroundHeader } from './research-playground.ts';
 
 export interface Identity {
     email: string;
@@ -75,11 +77,14 @@ export function clearViewAs(): void {
     if (typeof window !== 'undefined') window.sessionStorage.removeItem(VIEW_AS_KEY);
 }
 
+// Header della sessione di questa scheda: anteprima ruoli e, col segno della
+// «Prova chat» attivo, la sua configurazione di prova (#1234). Ci passano
+// apiFetch e la chat in streaming.
 export function withViewAsHeaders(headers?: HeadersInit): Headers {
     const next = new Headers(headers);
     const account = getViewAsAccount();
     if (account) next.set('X-View-As', account.username);
-    return next;
+    return applyPlaygroundHeader(next);
 }
 
 export function apiFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {

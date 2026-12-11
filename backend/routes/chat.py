@@ -38,6 +38,7 @@ from .. import (
     personal_api,
     pii,
     recommendation_blocks,
+    research_playground,
     stage_layout,
     thread_guard,
 )
@@ -176,7 +177,7 @@ def _usage_cost_usd(usage: dict | None, provider: str | None = None, model: str 
     return model_pricing.estimate_cost_usd(provider, model, usage)
 
 
-def _resolve_counselor(db, counselor_id):
+def _resolve_counselor(db, counselor_id, research: research_playground.SessionConfig | None = None):
     """(provider, model, persona, name, disable_thinking, reasoning_budget, reasoning_effort) dal counselor + preset.
 
     provider/model None -> usa la config globale; persona None -> nessun prefisso
@@ -205,6 +206,11 @@ def _resolve_counselor(db, counselor_id):
             disable_thinking = bool(preset.disable_thinking)
             reasoning_budget = preset.reasoning_budget
             reasoning_effort = getattr(preset, "reasoning_effort", None)
+    if research is not None and research.model is not None:
+        # Prova chat (#1234): il modello provato nei blocchi, come fa il runner sul
+        # preset del counselor (provider, modello, ragionamento); il resto del preset resta.
+        provider, model, reasoning = research.model
+        disable_thinking = reasoning == "off"
     return provider, model, counselor.persona, counselor.name, disable_thinking, reasoning_budget, reasoning_effort
 
 
@@ -444,7 +450,12 @@ _REFLECTION_FIXED_QUESTIONS = {
 
 
 @router.get("/qsa/guided-ui-texts")
-async def get_guided_ui_texts(questionnaire_type: str = "QSA", lang: str = "it", db: Session = Depends(get_db)):
+async def get_guided_ui_texts(
+    questionnaire_type: str = "QSA",
+    lang: str = "it",
+    db: Session = Depends(get_db),
+    research: research_playground.SessionDependency = None,
+):
     """Public endpoint with guided-chat UI texts/labels and step definitions.
 
     Pass ?questionnaire_type=QSAr, ZTPI or SAVICKAS for dedicated guided paths.
@@ -453,6 +464,7 @@ async def get_guided_ui_texts(questionnaire_type: str = "QSA", lang: str = "it",
     """
     lang = _normalize_language(lang)
     ai_service = AIService(db)
+    research_playground.apply_config(ai_service.config, research)
     _ensure_questionnaire_guided_steps(db, questionnaire_type)
     cfg_get = ai_service.config.get
 
@@ -787,7 +799,8 @@ def _apply_revisit(db: Session, request: ChatRequest, identity: dict, session_id
 
 
 @router.post("/chat")
-async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Session = Depends(get_db), identity: dict = Depends(auth.get_identity_view_as)):
+async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Session = Depends(get_db), identity: dict = Depends(auth.get_identity_view_as),
+               research: research_playground.SessionDependency = None):
     session_id = request.session_id or str(uuid.uuid4())
     conversation_id = conversation_id_for(session_id, request.conversation_id)
     request.language = _normalize_language(request.language)
@@ -801,8 +814,9 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
     # 1. Retrieve Configuration and System Prompt based on Mode
     personal_api.bind_counselor(db, request.counselor_id)
     ai_service = AIService(db, username=identity.get("username") if identity.get("authenticated") else None)
+    research_playground.apply_config(ai_service.config, research)
     hold_no_question = experimental_directives.is_enabled(ai_service.config, "hold_no_question")
-    c_provider, c_model, c_persona, c_name, c_disable_thinking, c_reasoning_budget, c_reasoning_effort = _resolve_counselor(db, request.counselor_id)
+    c_provider, c_model, c_persona, c_name, c_disable_thinking, c_reasoning_budget, c_reasoning_effort = _resolve_counselor(db, request.counselor_id, research)
     _apply_counselor_overrides(ai_service, c_disable_thinking, c_reasoning_budget, c_reasoning_effort)
     _apply_reasoning_effort(ai_service, request.reasoning_effort)
     step = db.query(models.GuidedStep).filter(models.GuidedStep.id == request.phase).first() if request.phase else None
@@ -1106,7 +1120,8 @@ async def chat(request: ChatRequest, background_tasks: BackgroundTasks, db: Sess
 
 
 @router.post("/chat/stream")
-async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), identity: dict = Depends(auth.get_identity_view_as)):
+async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), identity: dict = Depends(auth.get_identity_view_as),
+                      research: research_playground.SessionDependency = None):
     """
     Variante streaming di /chat (Server-Sent Events).
     Eventi: {"delta": "..."} per ogni pezzo, poi {"done": true, "response": <full>, "session_id": ...}.
@@ -1130,8 +1145,9 @@ async def chat_stream(request: ChatRequest, db: Session = Depends(get_db), ident
     # Preparazione (usa la db della richiesta, ancora aperta qui)
     personal_api.bind_counselor(db, request.counselor_id)
     ai_service = AIService(db, username=identity.get("username") if identity.get("authenticated") else None)
+    research_playground.apply_config(ai_service.config, research)
     hold_no_question = experimental_directives.is_enabled(ai_service.config, "hold_no_question")
-    c_provider, c_model, c_persona, c_name, c_disable_thinking, c_reasoning_budget, c_reasoning_effort = _resolve_counselor(db, request.counselor_id)
+    c_provider, c_model, c_persona, c_name, c_disable_thinking, c_reasoning_budget, c_reasoning_effort = _resolve_counselor(db, request.counselor_id, research)
     _apply_counselor_overrides(ai_service, c_disable_thinking, c_reasoning_budget, c_reasoning_effort)
     _apply_reasoning_effort(ai_service, request.reasoning_effort)
     step = db.query(models.GuidedStep).filter(models.GuidedStep.id == request.phase).first() if request.phase else None

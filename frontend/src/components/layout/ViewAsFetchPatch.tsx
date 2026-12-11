@@ -4,7 +4,8 @@
 // X-View-As con l'account demo: cosi' il backend scopa i dati per-utente a
 // quell'account fittizio (non all'admin). L'install avviene al caricamento del
 // modulo (non in useEffect) per precedere i fetch nei componenti.
-import { getViewAsAccount } from '@/lib/auth';
+import { getViewAsAccount, withViewAsHeaders } from '@/lib/auth';
+import { playgroundHeaderValue } from '@/lib/research-playground';
 
 let installed = false;
 
@@ -20,10 +21,9 @@ function installFetchPatch() {
                     ? input.toString()
                     : input.url;
             if (url.startsWith('/api') || url.includes('/api/')) {
-                const account = getViewAsAccount();
-                if (account) {
-                    const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
-                    headers.set('X-View-As', account.username);
+                // Anche la configurazione della «Prova chat» (#1234), col suo segno attivo.
+                if (getViewAsAccount() || playgroundHeaderValue()) {
+                    const headers = withViewAsHeaders(init?.headers ?? (input instanceof Request ? input.headers : undefined));
                     return originalFetch(input, { ...init, headers });
                 }
             }
