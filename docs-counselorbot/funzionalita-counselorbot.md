@@ -3390,7 +3390,15 @@ di pulsanti mostra un solo gruppo o **Tutte**. Ogni scheda è chiusa e dice in p
 che cosa cambia, il verdetto oppure **Risultato provvisorio (N blocchi su M)** in colore neutro,
 su quante coppie si regge il verdetto, l'etichetta «ricalcolato» con il verdetto originale, la fine
 prevista se è in misura, la decisione con il motivo se è decisa e «in produzione dal…» se è in
-produzione. Il titolo apre la scheda con i dettagli di sempre: coppie, criteri con esito e
+produzione. Per le modifiche con coppie gemelle, già a scheda chiusa, una tabella compatta ha una
+riga per modello e una colonna per criterio: in ogni cella «prima → dopo» (per il confronto diretto la
+quota di vittorie sulla dimensione decisiva) e una freccia dall'esito a tre valori (↓ o ↑ verso il lato
+buono se migliora, il verso opposto se peggiora, «=» se non si distingue), verde o rossa solo a verdetto
+dato; l'intervallo in parole è nel testo accessibile e compare sotto il numero a scheda aperta. Le
+coppie fermate o con pochi dati sono marcate («fermata», «pochi dati») senza colore di bocciatura; i
+file vecchi senza esito mostrano solo «prima → dopo». La tabella scorre in orizzontale sugli schermi
+stretti. Sotto: quando è stata scritta la regola e i link **[scheda]** (apre la scheda) e **[chat]**
+(chat gemelle della prima coppia). Il titolo apre la scheda con i dettagli di sempre: coppie, criteri con esito e
 intervallo in parole, scheda dell'esperimento, avvisi, grafici e i link alle chat gemelle. Il
 link della home (`?modifica=<id>`) apre quella scheda e ci porta lì. Base attuale resta sotto i
 gruppi; storia dei giri e «Come si aggiunge una modifica» sono in fondo, chiuse. I file vecchi
