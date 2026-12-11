@@ -67,13 +67,39 @@ Ogni esecuzione di `convsim-scheduled.sh`:
    calcola le metriche aggregate delle sue conversazioni; se una soglia è superata, i suoi blocchi ancora `pending`
    diventano `skipped` con il motivo (in `queue.json` e nella sezione «Modelli scartati» del rapporto) e la coda
    passa oltre; l'altra variante dello stesso modello resta in coda;
-8. rigenera `docs/audit/conversazioni-simulate.md`, le etichette (`label_decisions.py`, solo i turni nuovi) e il
-   lettore delle chat (`render_conversations.py`) sempre sotto il lock, committa i file nuovi o cambiati della sola cartella
-   `docs/audit/conversazioni-simulate/` (percorso esplicito, solo sul branch `chore/conversation-simulation`,
-   **nessun push**), poi ferma il backend dev se l'aveva avviato lui.
+8. **dopo-lavoro** (#1215, vedi sotto): dopo ogni blocco i passi leggeri, a fine gruppo anche quelli pesanti, sempre
+   sotto il lock; poi committa i file che il runner rigenera, con percorsi espliciti: la cartella
+   `docs/audit/conversazioni-simulate/`, `docs/audit/conversazioni-simulate.md` e `docs/audit/esperimenti/modifiche.json`
+   (solo sul branch `chore/conversation-simulation`, **nessun push**; il resto del worktree, es. `graphify-out/`, resta fuori).
 9. **concatena** il blocco successivo: rilascia il lock e si rilancia subito, ripetendo tutti i controlli,
    invece di aspettare il prossimo giro di cron (~5 minuti persi a blocco); al massimo 11 rilanci di fila,
    poi riprende il cron. Con `CONVSIM_BLOCK` impostato esegue solo quel blocco.
+
+### Dopo-lavoro: leggero a ogni blocco, pesante a fine gruppo
+
+Misura sul log reale (213 blocchi, dicembre 2026): simulazione mediana 319 s, dopo-lavoro mediano 296 s, di cui
+etichette 276 s, rapporto 11 s, righe delle Modifiche 7 s, il resto circa 1 s a passo. Ora:
+
+| Quando | Passi |
+|---|---|
+| dopo ogni blocco | scarto precoce (invariato), righe dei Modelli (`leaderboard_rows.py`), righe delle Modifiche (`experiment_rows.py`), indice delle chat (`chat_index.py`), commit |
+| a fine gruppo | in più: rapporto (`simulate_conversations.py --summarize`), etichette (`label_decisions.py`), lettore delle chat (`render_conversations.py`) |
+
+- **Gruppo** = i blocchi di una cartella `out` (la stessa unità dello scarto precoce). È finito quando il runner non
+  ne prenderebbe più nessuno (fatti, scartati, falliti, tentativi esauriti o API oltre il tetto); in ogni caso i passi
+  pesanti girano quando la coda non ha più niente da prendere.
+- **Arretrato**: ogni blocco finito scrive la sua cartella in `.convsim/post-work-pending`; i passi pesanti, riusciti,
+  svuotano il file. Se il runner viene interrotto o le etichette falliscono, la cartella resta lì e i passi pesanti
+  girano al blocco successivo o, a coda vuota, al primo cron utile (commit `docs: refresh simulated conversation reports`).
+- Lo **scarto precoce** legge solo trascrizioni e `queue.json`, non etichette né rapporto: funziona come prima.
+  Uno scarto chiude il gruppo, quindi i passi pesanti partono subito.
+- Modelli e Modifiche si ricalcolano a ogni blocco (avanzamento dei blocchi, stime di fine, costi), ma i numeri che
+  vengono dalle etichette (`classifica.json`, punteggi della griglia, difetti bloccanti, confronti a coppie) e il
+  lettore delle chat si aggiornano a fine gruppo. L'indice delle chat mostra subito le chat nuove. Il rapporto `conversazioni-simulate.md` lo riscrive già il simulatore a fine blocco.
+- Ogni passo scrive nel log la sua durata (`labels regenerated (270 s)`), e ogni blocco una riga
+  `post-work light|heavy: N s` con il totale.
+- Prova a secco, senza worktree dati, istanza di test né DB (repo git finto, script e comandi finti):
+  `python3 -m pytest scripts/tests/test_convsim_scheduled.py -q`.
 
 Soglie dello scarto precoce, in cima a `scripts/convsim-scheduled.sh` (modificabili):
 
