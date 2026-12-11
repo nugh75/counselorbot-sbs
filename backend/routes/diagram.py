@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
-from .. import auth, database, models, personal_api
+from .. import auth, database, models, personal_api, research_playground
 from ..ai_service import AIError, AIService
 from ..diagram_icon_catalog import DIAGRAM_ICONS, ICON_CATALOG, ICON_SELECTION_PROMPT
 from ..diagram_render import (
@@ -247,6 +247,7 @@ async def diagram_from_message(
     request: FromMessageRequest,
     db: Session = Depends(get_db),
     identity: dict = Depends(auth.get_identity_view_as),
+    research: research_playground.SessionDependency = None,
 ):
     """Ricava uno spec dal testo di un messaggio gia' scritto e lo disegna."""
     _require_feature(db)
@@ -260,7 +261,7 @@ async def diagram_from_message(
             raise HTTPException(status_code=422, detail=str(exc))
     base_prompt = SPEC_ONLY_SYSTEM_PROMPT + factor_selection_prompt(questionnaire_type)
     c_provider, c_model, _persona, _name, disable_thinking, reasoning_budget, reasoning_effort = _resolve_counselor(
-        db, request.counselor_id
+        db, request.counselor_id, research
     )
 
     # La voce della chat prima, la riserva dopo: il disegno esce comunque anche
