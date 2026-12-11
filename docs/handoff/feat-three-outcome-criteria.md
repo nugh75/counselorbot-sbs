@@ -27,4 +27,4 @@ PR aperta verso main, da rivedere dal Timoniere. Script nuovi da installare nel 
 ## Blocchi e rischi
 - Da confermare: unità di `riduzione_min` (frazione come `valore`), principale che migliora meno di
   `riduzione_min` = `non_funziona`, esperimenti senza principali (basta un criterio che migliora).
-- Bug registrato: test_research_round_history fallisce già su main (forma riga di #1207).
+- test_research_round_history (fallimento già su main dopo #1207): test allineato alla riga nuova, 3 passed.
