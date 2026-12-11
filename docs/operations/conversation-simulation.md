@@ -285,6 +285,20 @@ Misure della Classifica (dettaglio e motivazioni nella griglia, «Come si legge�
 
 Una **modifica** al counselor si registra prima della prova in `docs/audit/esperimenti/<cartella>/esperimento.json` (cosa cambia, coppie di varianti prima/dopo, criteri di successo): regole e criteri nel README del diario degli esperimenti. In `experiment_rows.py`, `bloccanti_non_peggio` verifica che né i bloccanti totali né le rotture gravi superino il limite superiore Wilson al 95% del «prima», e `change_verdict` assegna `parziale` (non `funziona`) se una delle coppie previste si ferma (`fermata`) mentre le altre funzionano. Il metro resta quello della Classifica; se cambia, si ricalcolano tutti i dati con la regola nuova e non si confrontano numeri di versioni diverse.
 
+Il **verdetto** di una modifica (`verdetto`) esce solo a blocchi finiti (#1207): finché un blocco delle sue cartelle (prima e dopo di ogni coppia) è `pending`, `running` o `hold` nella coda, `verdetto` è `null` e `risultato_provvisorio` dice cosa darebbe il calcolo adesso; `blocchi_fatti` / `blocchi_totali` contano i blocchi fatti e fatti + in attesa di quelle cartelle (una cartella condivisa conta una volta). Le modifiche senza blocchi in coda, comprese le vecchie, hanno il verdetto come prima. La pagina Modifiche mostra allora «Risultato provvisorio (N blocchi su M)» in colore neutro, senza il rosso di bocciatura.
+
+Ogni modifica ha anche una **fase** calcolata (`fase`), che sostituisce i campi scritti a mano `stato` e `scheda.decisione.stato` (non più copiati in `modifiche.json` né mostrati):
+
+| `fase` | quando |
+|---|---|
+| `in_coda` | nessun blocco fatto |
+| `in_misura` | qualche blocco ancora in attesa o in corso |
+| `misurata` | blocchi finiti, `esito.stato` ancora `in_prova`: la pagina scrive «da decidere» |
+| `decisa` | `esito.stato` è `promossa`, `archiviata` o `da_ripetere` (decisione e motivo in pagina) |
+| `in_produzione` | `esito.produzione` valorizzato |
+
+`esito.stato` ammette `in_prova`, `promossa`, `archiviata`, `da_ripetere`; un valore diverso finisce negli `avvisi`. Il sito regge anche un `modifiche.json` vecchio, senza `fase` né `risultato_provvisorio`: la fase si ricava da `esito` e `verdetto`.
+
 ## Leggere le chat
 
 `docs/audit/conversazioni-simulate/chat/README.md`: una riga per conversazione (modello, variante di ragionamento,

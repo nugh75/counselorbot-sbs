@@ -3409,6 +3409,13 @@ prevista si ferma prima di completare i dati mentre le altre superano i criteri.
 e la soglia; la chiusura con domanda conta solo i turni non d'apertura delle tappe di esplorazione
 (`step_kind`), dove agisce `no_follow_up`. Un tipo di criterio senza etichetta non deve più far
 cadere l'intera pagina.
+Il verdetto di una modifica compare solo quando tutti i suoi blocchi in coda sono finiti
+(#1207): prima la pagina mostra **Risultato provvisorio (N blocchi su M)** in colore neutro, con il
+valore di passaggio scritto sotto, e i criteri delle coppie restano senza il rosso di bocciatura.
+Accanto al verdetto c'è la **fase** calcolata (in coda, in misura, da decidere, decisa, in
+produzione), al posto dello stato scritto a mano: «da decidere» quando i blocchi sono finiti e
+manca la decisione; per una modifica decisa la pagina mostra la decisione (promossa, archiviata,
+da ripetere) e il suo motivo. Le modifiche da ripetere restano fuori dalla base attuale.
 
 **Chat** (`/ricerca/chat`) è il lettore interattivo delle chat simulate (`GET /research/chats` e
 `GET /research/chats/detail`): permette di filtrare per modello, giro, strumento, gravità o singola
