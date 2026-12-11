@@ -4,11 +4,14 @@ import { AlertTriangle, CheckCircle2, ChevronRight, CircleDashed, CirclePause, X
 import type { ResearchTextKey } from '@/lib/i18n-research';
 import {
     baseline,
+    changePhase,
     changeState,
+    isProvisional,
     pairState,
     progressShare,
     type Change,
     type ChangePair,
+    type ChangePhase,
     type ChangeState,
     type Criterion,
     type FixMetric,
@@ -21,14 +24,15 @@ type Text = (key: ResearchTextKey, values?: Record<string, string | number>) => 
 
 // Verdetto delle modifiche (Ricerca → Modifiche): la risposta a «ha funzionato?» viene
 // prima di tutto il resto. Colori a semaforo (docs/design.md §2.9): verde funziona,
-// rosso non funziona, giallo in misura, grigio fermata.
+// rosso non funziona, giallo in misura, grigio fermata. Finché la misura non è finita
+// (verdetto null) tutto resta neutro: «risultato provvisorio», mai il rosso di bocciatura.
 
 const STATE_POSITION: Record<ChangeState, number | null> = { funziona: 1, parziale: 0.65, non_funziona: 0, in_misura: 0.5, fermata: null };
 const STATE_ICON = { funziona: CheckCircle2, parziale: AlertTriangle, non_funziona: XCircle, in_misura: CircleDashed, fermata: CirclePause } as const;
 
-export function StateBadge({ state, text, large = false }: { state: ChangeState; text: Text; large?: boolean }) {
+export function StateBadge({ state, text, large = false, neutral = false }: { state: ChangeState; text: Text; large?: boolean; neutral?: boolean }) {
     const Icon = STATE_ICON[state];
-    const position = STATE_POSITION[state];
+    const position = neutral ? null : STATE_POSITION[state];
     return (
         <span
             className={cn('inline-flex items-center gap-1.5 rounded-control font-semibold uppercase tracking-wide text-ink',
@@ -41,6 +45,37 @@ export function StateBadge({ state, text, large = false }: { state: ChangeState;
     );
 }
 
+// Misura non finita: colore neutro e quanti blocchi sono fatti.
+export function ProvisionalBadge({ done, total, text, large = false }: { done?: number; total?: number; text: Text; large?: boolean }) {
+    return (
+        <span
+            className={cn('inline-flex items-center gap-1.5 rounded-control bg-surface-sunken font-semibold uppercase tracking-wide text-ink',
+                large ? 'px-3 py-1.5 text-sm' : 'px-2 py-0.5 text-xs')}
+        >
+            <CircleDashed className={large ? 'h-4 w-4' : 'h-3.5 w-3.5'} aria-hidden="true" />
+            {typeof done === 'number' && typeof total === 'number' && total > 0
+                ? text('experiments.provisional', { done, total })
+                : text('experiments.provisional.short')}
+        </span>
+    );
+}
+
+// Verdetto della modifica, oppure il risultato provvisorio se qualche blocco è ancora in coda.
+export function ChangeBadge({ change, text, large = false }: { change: Change; text: Text; large?: boolean }) {
+    return isProvisional(change)
+        ? <ProvisionalBadge done={change.blocchi_fatti} total={change.blocchi_totali} text={text} large={large} />
+        : <StateBadge state={changeState(change)} text={text} large={large} />;
+}
+
+// Fase calcolata (in coda → in produzione): sostituisce lo stato scritto a mano.
+export function PhaseBadge({ phase, text }: { phase: ChangePhase; text: Text }) {
+    return (
+        <span className="inline-flex items-center rounded-full border border-line px-2 py-0.5 text-xs font-semibold text-ink-body">
+            {text(`experiments.phase.${phase}` as ResearchTextKey)}
+        </span>
+    );
+}
+
 const pct = (value: number | null | undefined) => (typeof value === 'number' ? `${Math.round(value * 100)}%` : '–');
 
 function when(iso: string | null | undefined, locale: string): string {
@@ -49,7 +84,8 @@ function when(iso: string | null | undefined, locale: string): string {
     return Number.isNaN(date.getTime()) ? iso : date.toLocaleString(locale, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 }
 
-function Mark({ ok }: { ok: boolean | null }) {
+function Mark({ ok, neutral = false }: { ok: boolean | null; neutral?: boolean }) {
+    if (ok === false && neutral) return <XCircle className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />;
     if (ok === null) return <CircleDashed className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />;
     return ok
         ? <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
@@ -89,17 +125,17 @@ function ProgressRow({ label, progress, locale, text }: { label: string; progres
     );
 }
 
-function PairVerdict({ pair, locale, text }: { pair: ChangePair; locale: string; text: Text }) {
+function PairVerdict({ pair, locale, text, provisional }: { pair: ChangePair; locale: string; text: Text; provisional: boolean }) {
     return (
         <div className="space-y-3 rounded-control border border-line p-3">
             <div className="flex flex-wrap items-center gap-2">
                 <p className="min-w-0 flex-1 font-semibold text-ink">{pair.etichetta}</p>
-                <StateBadge state={pairState(pair)} text={text} />
+                <StateBadge state={pairState(pair)} text={text} neutral={provisional} />
             </div>
             <ul className="space-y-1.5 text-sm">
                 {pair.criteri.map((criterion, index) => (
                     <li key={`${criterion.tipo}-${index}`} className="flex items-start gap-2">
-                        <Mark ok={criterion.superato} />
+                        <Mark ok={criterion.superato} neutral={provisional} />
                         <span className="min-w-0 flex-1 text-ink-body">{criterionText(criterion, text)}</span>
                         <span className="shrink-0 tabular-nums font-semibold text-ink">{criterion.valore_misurato || '–'}</span>
                     </li>
@@ -146,23 +182,42 @@ function MetricVerdict({ metric, locale, text }: { metric: FixMetric; locale: st
 
 export function VerdictPanel({ change, locale, text }: { change: Change; locale: string; text: Text }) {
     const state = changeState(change);
+    const provisional = isProvisional(change);
+    const phase = changePhase(change);
     const decision = change.esito;
+    const decided = phase === 'decisa' || phase === 'in_produzione';
     const next = decision?.riprova ?? change.scheda?.decisione?.testo;
     return (
         <section className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card">
             <div className="flex flex-wrap items-center gap-3">
                 <h3 className="min-w-0 flex-1 text-xs font-semibold uppercase tracking-wide text-ink-muted">{text('experiments.didItWork')}</h3>
-                <StateBadge state={state} text={text} large />
+                <PhaseBadge phase={phase} text={text} />
+                <ChangeBadge change={change} text={text} large />
             </div>
-            <p className="text-sm text-ink-body">{text(`experiments.state.${state}.means` as ResearchTextKey)}</p>
+            <p className="text-sm text-ink-body">
+                {provisional
+                    ? text('experiments.provisional.means', { state: text(`experiments.state.${state}` as ResearchTextKey) })
+                    : text(`experiments.state.${state}.means` as ResearchTextKey)}
+            </p>
+            {phase === 'misurata' && <p className="text-sm font-semibold text-ink">{text('experiments.phase.misurata.means')}</p>}
             <div className="grid gap-3 md:grid-cols-2">
                 {change.tipo === 'correzione'
                     ? (change.metriche ?? []).map((metric) => <MetricVerdict key={metric.difetto} metric={metric} locale={locale} text={text} />)
-                    : change.coppie.map((pair) => <PairVerdict key={pair.dopo} pair={pair} locale={locale} text={text} />)}
+                    : change.coppie.map((pair) => <PairVerdict key={pair.dopo} pair={pair} locale={locale} text={text} provisional={provisional} />)}
             </div>
-            {(decision?.motivo || next) && (
+            {((decided && decision) || next) && (
                 <dl className="grid gap-x-4 gap-y-2 text-sm md:grid-cols-[10rem_1fr]">
-                    {decision?.motivo && <><dt className="font-semibold text-ink-muted">{text('experiments.decision.why')}</dt><dd className="text-ink-body">{decision.motivo}</dd></>}
+                    {decided && decision && (
+                        <>
+                            <dt className="font-semibold text-ink-muted">{text('experiments.decision')}</dt>
+                            <dd className="text-ink-body">
+                                {text(`experiments.esito.${decision.stato}` as ResearchTextKey)}
+                                {decision.data ? ` · ${decision.data}` : ''}
+                                {decision.produzione ? ` · ${text('experiments.phase.production', { where: decision.produzione })}` : ''}
+                            </dd>
+                        </>
+                    )}
+                    {decided && decision?.motivo && <><dt className="font-semibold text-ink-muted">{text('experiments.decision.why')}</dt><dd className="text-ink-body">{decision.motivo}</dd></>}
                     {next && <><dt className="font-semibold text-ink-muted">{text('experiments.decision.next')}</dt><dd className="text-ink-body">{next}</dd></>}
                 </dl>
             )}

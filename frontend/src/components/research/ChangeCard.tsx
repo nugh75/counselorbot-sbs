@@ -172,12 +172,9 @@ export function ChangeOutcome({ change, verdict, locale, text }: { change: Chang
             <div className="grid gap-3 md:grid-cols-2">
                 {change.coppie.map((pair) => <PairStory key={pair.dopo} pair={pair} verdict={verdict(pair)} locale={locale} text={text} />)}
             </div>
-            {(decision?.testo || change.stato) && (
+            {decision?.testo && (
                 <dl className="grid gap-x-4 gap-y-2 text-sm md:grid-cols-[10rem_1fr]">
-                    <Row label={text('experiments.decision')}>
-                        {decision?.stato && <span className="mr-2 rounded-full bg-surface-sunken px-2 py-0.5 text-xs font-semibold text-ink">{decision.stato}</span>}
-                        {decision?.testo ?? change.stato}
-                    </Row>
+                    <Row label={text('experiments.decision')}>{decision.testo}</Row>
                 </dl>
             )}
         </Section>
