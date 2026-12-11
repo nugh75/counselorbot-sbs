@@ -16,7 +16,7 @@ misses one of SCHEDA_REQUIRED is still measured, but gets `avvisi` and a warning
 Verdict (`verdetto`, what the page shows first) per pair and per change:
   funziona        all criteria met with enough data (FEW_CHATS chats, FEW_PAIRS comparisons)
   non_funziona    at least one criterion failed with enough data
-  in_misura       not enough data yet; `avanzamento` says how many blocks are done, pending and when they end
+  in_misura       not enough data yet; `avanzamento` says how many blocks are done and pending
   fermata         the queue will not bring more data (the variant was discarded or skipped): `motivo` says why
   parziale        some planned pairs work and the rest stopped (`fermata`), without failing
 A change is non_funziona if one complete pair fails, funziona if every pair works, fermata if every pair
@@ -28,6 +28,13 @@ Verdict only when the blocks are finished: while any queue block of the change's
 every pair) is pending, running or on hold, `verdetto` is null and `risultato_provvisorio` holds what the
 verdict would be now. `blocchi_fatti` / `blocchi_totali` count the done and done + waiting blocks of those
 folders. A change with no waiting block (older changes too) gets its verdict as before.
+
+End estimate, the only one the site shows (it never computes its own): `fine_prevista` {da, a} for the whole
+queue (top level) and for each change with waiting blocks (its last waiting block). The range is q1..q3 of the
+last CYCLES block cycles (start to start in the runner log, post-work and pauses included) times the blocks
+ahead, plus what is left of the cycle in progress (q1/q3 minus the minutes already spent). Below MIN_CYCLES
+measured cycles, or with nothing waiting, it is null. `dati_del` is when the last block finished (the data
+shown), `prossimo_aggiornamento` when the cycle in progress should end (null when the runner is idle).
 
 Stage (`fase`), one per change, computed and never written by hand:
   in_coda        no block done yet
@@ -83,6 +90,9 @@ FEW_CHATS, FEW_PAIRS = 5, 20  # below either, a verdict is shown as «pochi dati
 MIN_FIX_REPLIES = 40  # replies after a fix before its direct metric gives a verdict
 QUEUE = os.path.join(L.AUDIT, "queue.json")
 LOG = os.path.join(ROOT, ".convsim", "scheduled.log")
+# End estimate: block cycles (start to start, post-work and pauses included) read from the runner log.
+CYCLES, MIN_CYCLES = 40, 5  # last cycles used; below MIN_CYCLES no end time is given
+STALE_CYCLES = 3  # a cycle never closed in the log is idle after this many q3
 # Defects measured directly on the bot text, for fixes (same patterns as the simulator checks).
 DOUBLED = re.compile(r"\*{0,2}([A-ZÀ-Ú][\wà-ù'’]+(?: [\wà-ù'’]+){0,4})\*{0,2} \(\1\)")
 DEFECTS = {
@@ -254,12 +264,15 @@ def phase(esito: dict | None, started: bool, waiting: bool) -> str:
     return "in_misura" if waiting else "misurata"
 
 
-def queue_state() -> dict:
+def queue_state(queue_path: str | None = None, log_path: str | None = None, now: datetime.datetime | None = None) -> dict:
     """{model folder: {done, pending, stopped, note, last}} from the simulation queue, plus `_order` (pending ids
-    in run order) and `_minutes` (median minutes between block starts, from the runner log)."""
-    q = json.load(open(QUEUE)) if os.path.exists(QUEUE) else {"blocks": []}
+    in run order), `_running` (how many of them are running now), `_minutes` (median minutes between block
+    starts, from the runner log), `_quartiles` (q1, median, q3 of those minutes; None below MIN_CYCLES) and
+    `_elapsed` (minutes already spent by the block cycle in progress, None when the runner is idle)."""
+    queue_path, log_path = queue_path or QUEUE, log_path or LOG
+    q = json.load(open(queue_path)) if os.path.exists(queue_path) else {"blocks": []}
     out = collections.defaultdict(lambda: {"done": 0, "pending": 0, "stopped": 0, "note": "", "last": None})
-    order = []
+    order, running = [], 0
     for b in q["blocks"]:
         folder = (b.get("out") or "").removeprefix("modelli/")
         row = out[folder]
@@ -269,28 +282,82 @@ def queue_state() -> dict:
         elif status in ("pending", "running", "hold"):  # «hold»: queued, waiting for a change to be applied
             row["pending"] += 1
             order.append(folder)
+            running += status == "running"
         else:
             row["stopped"] += 1
             row["note"] = b.get("note") or row["note"]
             row["last"] = b.get("updated") or row["last"]
-    starts = []
-    if os.path.exists(LOG):
-        for line in open(LOG).read().splitlines()[-4000:]:
-            if re.match(r"^\S+ block \S+ \(", line):
-                starts.append(datetime.datetime.fromisoformat(line.split()[0]))
-    gaps = [(b - a).total_seconds() / 60 for a, b in zip(starts[-40:], starts[-39:])]
-    out["_order"], out["_minutes"] = order, (statistics.median(gaps) if gaps else 15.0)
+    starts, last_id, closed = [], None, False
+    if os.path.exists(log_path):
+        for line in open(log_path).read().splitlines()[-4000:]:
+            start = re.match(r"^(\S+) block (\S+) \(", line)
+            if start:
+                starts.append(datetime.datetime.fromisoformat(start.group(1)))
+                last_id, closed = start.group(2), False
+            elif last_id and re.match(rf"^\S+ (committed {re.escape(last_id)}$|not on )", line):
+                closed = True  # the cycle of the last started block is over (post-work included)
+    recent = starts[-(CYCLES + 1):]
+    gaps = [(b - a).total_seconds() / 60 for a, b in zip(recent, recent[1:])]
+    quartiles = tuple(statistics.quantiles(gaps, n=4, method="inclusive")) if len(gaps) >= MIN_CYCLES else None
+    elapsed = None
+    if starts and (running or not closed):
+        now = now or datetime.datetime.now().astimezone()
+        elapsed = max((now - starts[-1]).total_seconds() / 60, 0.0)
+        # A cycle never closed in the log (nothing to commit, runner killed) stops counting after a long while.
+        if not running and quartiles and elapsed > STALE_CYCLES * quartiles[2]:
+            elapsed = None
+    out["_order"], out["_running"] = order, running
+    out["_minutes"] = statistics.median(gaps) if gaps else 15.0
+    out["_quartiles"], out["_elapsed"] = quartiles, elapsed
     return out
 
 
-def progress(folder: str, queue: dict, now: datetime.datetime) -> dict:
-    """Blocks of one variant: done, pending, stopped (with the reason), estimated end of its pending blocks."""
-    row = queue.get(folder) or {"done": 0, "pending": 0, "stopped": 0, "note": "", "last": None}
+def _remaining(queue: dict) -> tuple[float, float] | None:
+    """(low, high) minutes left to the cycle in progress: q1 and q3 of a cycle minus the time already spent.
+    A cycle already longer than q3 may end any moment, within one more interquartile range."""
+    q, elapsed = queue.get("_quartiles"), queue.get("_elapsed")
+    if not q or elapsed is None:
+        return None
+    q1, _, q3 = q
+    return max(q1 - elapsed, 0.0), max(q3 - elapsed, q3 - q1)
+
+
+def end_window(ahead: int, queue: dict, now: datetime.datetime) -> dict | None:
+    """Expected end {da, a} (ISO) of the cycle in progress plus `ahead` more blocks, from the quartiles of the
+    last block cycles (pauses included). None when the cycles measured are too few or nothing is left."""
+    q = queue.get("_quartiles")
+    if not q:
+        return None
+    current = _remaining(queue)
+    if ahead <= 0 and current is None:
+        return None
+    low, high = current or (0.0, 0.0)
+    at = lambda minutes: (now + datetime.timedelta(minutes=minutes)).isoformat(timespec="minutes")
+    return {"da": at(low + ahead * q[0]), "a": at(high + ahead * q[2])}
+
+
+def folders_end(folders: set[str], queue: dict, now: datetime.datetime) -> dict | None:
+    """Expected end of the last waiting block of `folders` (None if none is waiting)."""
     order = queue.get("_order") or []
-    last = max((i for i, f in enumerate(order) if f == folder), default=None)
-    end = (now + datetime.timedelta(minutes=(last + 1) * queue.get("_minutes", 15.0))).isoformat(timespec="minutes") if last is not None else None
+    last = max((i for i, f in enumerate(order) if f in folders), default=None)
+    if last is None:
+        return None
+    return end_window(last + 1 - queue.get("_running", 0), queue, now)
+
+
+def estimate(queue: dict, now: datetime.datetime, last_done: str | None) -> dict:
+    """The one end estimate of the whole queue, with the time of the data shown and of their next refresh."""
+    current = _remaining(queue)
+    nxt = (now + datetime.timedelta(minutes=sum(current) / 2)).isoformat(timespec="minutes") if current else None
+    return {"fine_prevista": end_window(len(queue.get("_order") or []) - queue.get("_running", 0), queue, now),
+            "dati_del": last_done or now.isoformat(timespec="minutes"), "prossimo_aggiornamento": nxt}
+
+
+def progress(folder: str, queue: dict) -> dict:
+    """Blocks of one variant: done, pending, stopped (with the reason)."""
+    row = queue.get(folder) or {"done": 0, "pending": 0, "stopped": 0, "note": "", "last": None}
     return {"fatti": row["done"], "in_coda": row["pending"], "fermati": row["stopped"],
-            "motivo": row["note"] if row["pending"] == 0 and row["stopped"] else "", "fine_stimata": end}
+            "motivo": row["note"] if row["pending"] == 0 and row["stopped"] else ""}
 
 
 def pair_verdict(row: dict) -> str:
@@ -393,7 +460,7 @@ def measure(spec: dict, pairs: list, queue: dict | None = None, now: datetime.da
         few = len(common) < FEW_CHATS or min(h2h[d]["n"] for d in DIMS) < FEW_PAIRS
         row = {**pair, "chat": len(common), "pochi_dati": few, "strumenti": sorted({n.split("-")[0].upper() for n in common}),
                "valori_prima": b, "valori_dopo": a, "confronto": h2h, "criteri": checks, "superata": verdict,
-               "avanzamento": {"prima": progress(pair["prima"], queue, now), "dopo": progress(pair["dopo"], queue, now)}}
+               "avanzamento": {"prima": progress(pair["prima"], queue), "dopo": progress(pair["dopo"], queue)}}
         row["verdetto"] = pair_verdict(row)
         rows.append(row)
     for warning in warnings:
@@ -401,9 +468,11 @@ def measure(spec: dict, pairs: list, queue: dict | None = None, now: datetime.da
     verdict = change_verdict([r["verdetto"] for r in rows])
     done, waiting = change_blocks(spec, queue)
     started = done > 0 or any(r["chat"] for r in rows)
+    folders = {p[k] for p in spec["coppie"] for k in ("prima", "dopo") if p.get(k)}
     return {**{k: v for k, v in without_manual_state(spec).items() if k != "coppie"}, "coppie": rows, "avvisi": warnings,
             "verdetto": None if waiting else verdict, "risultato_provvisorio": verdict if waiting else None,
-            "blocchi_fatti": done, "blocchi_totali": done + waiting, "fase": phase(spec.get("esito"), started, waiting > 0)}
+            "blocchi_fatti": done, "blocchi_totali": done + waiting, "fase": phase(spec.get("esito"), started, waiting > 0),
+            "fine_prevista": folders_end(folders, queue, now) if waiting else None}
 
 
 def runner_status(queue_path: str = QUEUE) -> dict:
@@ -660,6 +729,59 @@ def self_test() -> int:
         assert "stato" not in running and running["scheda"]["decisione"] == {"testo": "t"}, running
         assert spec["stato"] == "a mano" and spec["scheda"]["decisione"]["stato"] == "a mano"
         assert esito_warnings({"esito": {"stato": "forse"}}) and not esito_warnings({"esito": {"stato": "da_ripetere"}})
+        assert "fine_prevista" not in running["coppie"][0]["avanzamento"]["dopo"] and running["fine_prevista"] is None
+        # One end estimate (#1212): quartiles of the last cycles, minus the time spent by the cycle in progress.
+        tz = datetime.timezone(datetime.timedelta(hours=1))
+        now = datetime.datetime(2026, 12, 11, 12, 0, tzinfo=tz)
+        qpath, lpath = os.path.join(tmp, "queue.json"), os.path.join(tmp, "scheduled.log")
+
+        def runner(statuses: list[tuple[str, str]], gaps: list[float], since: float, tail: str = "") -> dict:
+            json.dump({"blocks": [{"id": f"b{i}", "out": f"modelli/{out}", "status": st} for i, (out, st) in enumerate(statuses)]}, open(qpath, "w"))
+            t, lines = now - datetime.timedelta(minutes=since + sum(gaps)), []
+            for i, gap in enumerate([*gaps, None]):
+                lines.append(f"{t.isoformat(timespec='seconds')} block c{i} (ollama, reasoning off): --only QSA")
+                if gap is not None:
+                    lines.append(f"{(t + datetime.timedelta(minutes=gap - 1)).isoformat(timespec='seconds')} committed c{i}")
+                    t += datetime.timedelta(minutes=gap)
+            open(lpath, "w").write("\n".join(lines) + (f"\n{tail}" if tail else "") + "\n")
+            return queue_state(qpath, lpath, now)
+
+        at = lambda m: (now + datetime.timedelta(minutes=m)).isoformat(timespec="minutes")
+        gaps = [10, 12, 13, 14, 16] * 2  # q1 12, median 13, q3 14
+        q = runner([("new", "running"), ("new", "pending"), ("new", "pending")], gaps, since=5)
+        assert q["_quartiles"] == (12, 13, 14) and q["_elapsed"] == 5 and q["_running"] == 1, dict(q)
+        est = estimate(q, now, "2026-12-11T11:53:00+01:00")
+        assert est == {"fine_prevista": {"da": at(7 + 2 * 12), "a": at(9 + 2 * 14)},
+                       "dati_del": "2026-12-11T11:53:00+01:00", "prossimo_aggiornamento": at(8)}, est
+        assert folders_end({"new"}, q, now) == est["fine_prevista"] and folders_end({"other"}, q, now) is None
+        # Block running for longer than the median (and q3): it may end any moment, within one more IQR.
+        q = runner([("new", "running"), ("new", "pending"), ("new", "pending")], gaps, since=20)
+        est = estimate(q, now, None)
+        assert est["fine_prevista"] == {"da": at(2 * 12), "a": at(2 + 2 * 14)} and est["prossimo_aggiornamento"] == at(1), est
+        assert est["dati_del"] == now.isoformat(timespec="minutes"), est
+        # Post-work: the block is done but its cycle is not closed in the log yet.
+        q = runner([("new", "done"), ("new", "pending")], gaps, since=8)
+        assert q["_elapsed"] == 8 and estimate(q, now, None)["fine_prevista"] == {"da": at(4 + 12), "a": at(6 + 14)}
+        # Empty queue, runner idle: nothing shown.
+        q = runner([("new", "done")], gaps, since=30, tail=f"{(now - datetime.timedelta(minutes=29)).isoformat()} committed c10")
+        assert q["_elapsed"] is None and estimate(q, now, None)["fine_prevista"] is None, dict(q)
+        assert estimate(q, now, None)["prossimo_aggiornamento"] is None
+        # Runner idle with blocks waiting (paused): no cycle to subtract, the window starts now.
+        q = runner([("new", "pending")], gaps, since=300)
+        assert q["_elapsed"] is None and estimate(q, now, None)["fine_prevista"] == {"da": at(12), "a": at(14)}, dict(q)
+        # Few cycles measured: no estimate, for the queue and for the change.
+        q = runner([("new", "running"), ("new", "pending")], [13, 13, 13], since=5)
+        assert q["_quartiles"] is None and estimate(q, now, None)["fine_prevista"] is None
+        globals()["conversations"] = lambda folder: fake.get(folder, {})
+        try:
+            few = measure(spec, h2h, q, now)
+            q = runner([("base", "done"), ("new", "running"), ("new", "pending"), ("other", "pending")], gaps, since=5)
+            timed = measure(spec, h2h, q, now)
+        finally:
+            globals()["conversations"] = real
+        assert few["fine_prevista"] is None and few["verdetto"] is None, few
+        assert timed["fine_prevista"] == {"da": at(7 + 12), "a": at(9 + 14)}, timed["fine_prevista"]
+        assert (timed["verdetto"], timed["risultato_provvisorio"], timed["fase"]) == (None, "non_funziona", "in_misura"), timed
     print("self-test ok")
     return 0
 
@@ -673,9 +795,11 @@ def main() -> int:
         spec["cartella"] = os.path.relpath(os.path.dirname(path), os.path.join(ROOT, "docs/audit"))
         specs.append(spec)
     pairs = L.cached_pairs(JUDGE)
-    queue, now = queue_state(), datetime.datetime.now().astimezone()
+    now = datetime.datetime.now().astimezone()
+    queue = queue_state(now=now)
     me = open(os.path.abspath(__file__)).read()
     order = queue.get("_order") or []
+    status = runner_status()
     modifiche = sorted((measure(s, pairs, queue, now) for s in specs), key=lambda e: e["data"], reverse=True)
     doc = {
         "versione_domande": L.VERSION,
@@ -683,7 +807,8 @@ def main() -> int:
         "aggiornato": now.isoformat(timespec="minutes"),
         "minuti_per_blocco": round(queue.get("_minutes", 15.0)),
         "blocchi_in_coda": len(order),
-        **runner_status(),
+        **estimate(queue, now, (status["ultimo_blocco"] or {}).get("updated") or None),
+        **status,
         "storia_giri": storia_giri(modifiche),
         "modifiche": modifiche,
         "meta": [{"label": "experiment_rows.py", "value": me, "type": "code", "lang": "python"}],
