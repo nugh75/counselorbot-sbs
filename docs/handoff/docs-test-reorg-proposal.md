@@ -10,15 +10,16 @@ Proposta: `docs/proposte/riordino-test.md` (PR #1205).
 
 ## Fatto
 
-- Decisioni dell'utente annotate nella proposta (sezione 6).
+- Decisioni dell'utente annotate nella proposta (sezione 6); PR #1205 unita.
+- Fetta 1, proposta al Timoniere: niente-rilancio archiviare; sintesi-copertura archiviare; sintesi-senza-domanda ripetere con più semi; tappe-a-scelta archiviare. In più: correggere `dove` in una-domanda.
 
 ## Fette
 
 | # | Fetta | Issue | PR | Stato |
 |---|---|---|---|---|
-| 1 | Chiudere il v4 a mano | — | — | da avviare (proposta di decisione al Timoniere) |
-| 2 | Verdetto solo a blocchi finiti, stato unico | — | — | da avviare |
-| 3 | Procedura test → produzione | — | — | in attesa |
+| 1 | Chiudere il v4 a mano | #1206 | — | proposta inviata al Timoniere; `esito` solo dopo l'ok dell'utente |
+| 2 | Verdetto solo a blocchi finiti, stato unico | #1207 | — | costruttore `f2-verdetto` (pane w2:pX, worktree `counselorbot-sbs-f2`, compito 6d380186) |
+| 3 | Procedura test → produzione | #1208 | — | costruttore `f3-prompt` (pane w2:pY, worktree `counselorbot-sbs-f3`, compito f227d2c7) |
 | 4 | Gemelle fuori dalla matrice | — | — | in attesa |
 | 5 | Stima di fine unica | — | — | in attesa |
 | 6 | Dopo-lavoro leggero | — | — | in attesa |
@@ -32,9 +33,9 @@ Proposta: `docs/proposte/riordino-test.md` (PR #1205).
 
 ## Prossimi passi
 
-1. Unire #1205.
-2. Fetta 1: proposta di decisione sui 4 esperimenti v4, al Timoniere; `esito` solo dopo l'ok dell'utente.
-3. Fetta 2: issue, compito, worktree, costruttore.
+1. Fetta 1: all'ok dell'utente scrivere `esito` nei 4 `esperimento.json` del worktree dati (lock, copia atomica, commit con percorsi espliciti).
+2. Rivedere e unire le PR delle fette 2 e 3; dopo la 2 installare `experiment_rows.py` nel worktree dati e ricostruire l'istanza di test.
+3. Poi fette 4-5-6, 7 (con ricalcolo), 8 e 9.
 
 ## Blocchi e rischi
 
