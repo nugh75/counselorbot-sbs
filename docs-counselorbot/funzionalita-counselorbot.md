@@ -3381,6 +3381,21 @@ riferimento del giro base più recente e le valutazioni aperte. Ogni modifica ap
 in Modifiche (`/ricerca/modifiche?modifica=<id>`). La voce «Classifica» si chiama **Modelli**
 in tutte le lingue; l'indirizzo `/ricerca/classifica` non cambia.
 
+**Modifiche a schede per fase (#1222).** La pagina **Modifiche** raggruppa le modifiche per
+fase, in quest'ordine: **in misura**, **da decidere**, **decise**, **in produzione**, **in coda**;
+un gruppo vuoto non compare. In alto, accanto a «aggiornato alle HH:MM» e al blocco in corso, una
+riga dice l'ora dei dati e il prossimo aggiornamento previsto («dati delle 09:15, prossimo
+aggiornamento verso le 09:24»), così la pagina non sembra ferma tra un blocco e l'altro. Una fila
+di pulsanti mostra un solo gruppo o **Tutte**. Ogni scheda è chiusa e dice in poche righe: titolo,
+che cosa cambia, il verdetto oppure **Risultato provvisorio (N blocchi su M)** in colore neutro,
+su quante coppie si regge il verdetto, l'etichetta «ricalcolato» con il verdetto originale, la fine
+prevista se è in misura, la decisione con il motivo se è decisa e «in produzione dal…» se è in
+produzione. Il titolo apre la scheda con i dettagli di sempre: coppie, criteri con esito e
+intervallo in parole, scheda dell'esperimento, avvisi, grafici e i link alle chat gemelle. Il
+link della home (`?modifica=<id>`) apre quella scheda e ci porta lì. Base attuale resta sotto i
+gruppi; storia dei giri e «Come si aggiunge una modifica» sono in fondo, chiuse. I file vecchi
+senza fase si leggono con la fase ricavata da esito e verdetto.
+
 **Classifica** (`/ricerca/classifica`) mostra come vanno i modelli provati nelle chat
 simulate, per **giro**: un giro è una versione del codice e dei prompt provata da ogni
 variante del modello (con o senza ragionamento, con o senza lettura del messaggio) sulle
