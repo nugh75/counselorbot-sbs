@@ -66,5 +66,6 @@ def test_changes_go_to_their_round_by_giro_then_folder_then_date(tmp_path):
     assert steps["v1"]["modifiche"] == []
     assert {m["id"] for m in steps["v2"]["modifiche"]} == {"by-folder", "by-date"}
     assert steps["v3"]["modifiche"] == [
-        {"id": "by-giro", "titolo": "Per giro", "verdetto": "funziona", "esito": "promossa"}]
+        {"id": "by-giro", "titolo": "Per giro", "verdetto": "funziona", "risultato_provvisorio": None, "fase": None,
+         "esito": "promossa"}]
     assert steps["v4"]["modifiche"] == []
