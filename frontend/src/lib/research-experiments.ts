@@ -33,8 +33,11 @@ export interface Side {
 export interface RoundHistoryChange {
     id: string;
     titolo: string;
-    verdetto: ChangeState;
-    esito: 'promossa' | 'archiviata' | 'in_prova' | null;
+    // null finché la misura non è finita (vedi Change.verdetto).
+    verdetto: ChangeState | null;
+    risultato_provvisorio?: ChangeState | null;
+    fase?: ChangePhase | null;
+    esito: ChangeDecision['stato'] | null;
 }
 
 export interface RoundHistoryStep {
@@ -74,6 +77,9 @@ export type Dimension = 'listen' | 'clarity' | 'autonomy';
 // Verdetto in una parola (scripts/experiment_rows.py): quello che la pagina mostra per primo.
 export type ChangeState = 'funziona' | 'parziale' | 'non_funziona' | 'in_misura' | 'fermata';
 
+// Fase della modifica, calcolata da experiment_rows.py (coda + esito), mai scritta a mano.
+export type ChangePhase = 'in_coda' | 'in_misura' | 'misurata' | 'decisa' | 'in_produzione';
+
 // Blocchi di una variante nella coda delle chat simulate.
 export interface Progress {
     fatti: number;
@@ -100,7 +106,7 @@ export interface FixMetric {
 
 // Decisione presa sul verdetto: le promosse formano la «base attuale» contro cui si misura il resto.
 export interface ChangeDecision {
-    stato: 'promossa' | 'archiviata' | 'in_prova';
+    stato: 'promossa' | 'archiviata' | 'da_ripetere' | 'in_prova';
     data: string | null;
     produzione: string | null;
     motivo?: string;
@@ -144,7 +150,8 @@ export interface ChangeCard {
         dopo?: ExampleReply;
         nota?: string;
     };
-    decisione?: { stato?: string; testo?: string };
+    // `decisione.stato`, scritto a mano, non si legge più: lo sostituisce Change.fase.
+    decisione?: { testo?: string };
 }
 
 export interface Change {
@@ -153,7 +160,6 @@ export interface Change {
     titolo: string;
     cosa_cambia: string;
     pr: number | null;
-    stato?: string;
     regola_fissata: 'prima' | 'dopo';
     regola_fonte?: string;
     cartella?: string;
@@ -163,7 +169,13 @@ export interface Change {
     tipo?: 'prova' | 'correzione';
     metriche?: FixMetric[];
     esito?: ChangeDecision;
-    verdetto?: ChangeState;
+    // null mentre qualche blocco è ancora in coda: allora vale `risultato_provvisorio`.
+    // I file vecchi non hanno né questi campi né `fase`.
+    verdetto?: ChangeState | null;
+    risultato_provvisorio?: ChangeState | null;
+    blocchi_fatti?: number;
+    blocchi_totali?: number;
+    fase?: ChangePhase;
 }
 
 export interface Experiments {
@@ -191,12 +203,28 @@ export function pairState(pair: ChangePair): ChangeState {
 
 export function changeState(change: Change): ChangeState {
     if (change.verdetto) return change.verdetto;
+    if (change.verdetto === null && change.risultato_provvisorio) return change.risultato_provvisorio;
     const states = change.tipo === 'correzione' ? (change.metriche ?? []).map((m) => m.verdetto) : change.coppie.map(pairState);
     if (states.includes('non_funziona')) return 'non_funziona';
     if (states.length && states.every((s) => s === 'funziona')) return 'funziona';
     if (states.length && states.every((s) => s === 'fermata')) return 'fermata';
     if (states.length && states.every((s) => s === 'funziona' || s === 'fermata')) return 'parziale';
     return 'in_misura';
+}
+
+// Verdetto non ancora dato: la misura non è finita e il risultato è solo provvisorio.
+export function isProvisional(change: Pick<Change, 'verdetto'>): boolean {
+    return change.verdetto === null;
+}
+
+const DECIDED: ChangeDecision['stato'][] = ['promossa', 'archiviata', 'da_ripetere'];
+
+// Fase dal file; per i file vecchi (senza `fase`) ricavata da esito e verdetto.
+export function changePhase(change: Change): ChangePhase {
+    if (change.fase) return change.fase;
+    if (change.esito?.produzione) return 'in_produzione';
+    if (change.esito && DECIDED.includes(change.esito.stato)) return 'decisa';
+    return isProvisional(change) || changeState(change) === 'in_misura' ? 'in_misura' : 'misurata';
 }
 
 // Quota di blocchi già fatti di una variante (0–1); null se la variante non è in coda.
@@ -206,10 +234,14 @@ export function progressShare(progress: Progress | undefined): number | null {
     return planned > 0 ? progress.fatti / planned : null;
 }
 
-// Base attuale: le modifiche promosse e quelle archiviate, le più recenti prima; le altre sono in prova.
+// Base attuale: le modifiche promosse e quelle archiviate, le più recenti prima; le altre (in prova o da ripetere) restano fuori.
 export function baseline(changes: Change[]): { promoted: Change[]; archived: Change[]; trial: Change[] } {
-    const by = (stato: ChangeDecision['stato']) => changes.filter((c) => (c.esito?.stato ?? 'in_prova') === stato);
-    return { promoted: by('promossa'), archived: by('archiviata'), trial: by('in_prova') };
+    const stato = (c: Change) => c.esito?.stato ?? 'in_prova';
+    return {
+        promoted: changes.filter((c) => stato(c) === 'promossa'),
+        archived: changes.filter((c) => stato(c) === 'archiviata'),
+        trial: changes.filter((c) => stato(c) !== 'promossa' && stato(c) !== 'archiviata'),
+    };
 }
 
 export type Verdict = 'passed' | 'failed' | 'few' | 'unknown';

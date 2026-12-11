@@ -80,3 +80,24 @@ test('progress share and baseline', () => {
     const base = baseline(list);
     assert.deepEqual([base.promoted.map((c) => c.id), base.archived.map((c) => c.id), base.trial.map((c) => c.id)], [['a'], ['b'], ['c']]);
 });
+
+test('a verdict held back while blocks are queued reads as provisional, never as a failure', async () => {
+    // @ts-expect-error -- Node runs TypeScript files directly.
+    const { changePhase, isProvisional } = await import('./research-experiments.ts');
+    const running = { coppie: [minimal({ superata: false })], verdetto: null, risultato_provvisorio: 'non_funziona', blocchi_fatti: 20, blocchi_totali: 48, fase: 'in_misura' } as unknown as Change;
+    assert.equal(isProvisional(running), true);
+    assert.equal(changeState(running), 'non_funziona');
+    assert.equal(changePhase(running), 'in_misura');
+    const old = { coppie: [minimal({ superata: true })], verdetto: 'funziona' } as unknown as Change;
+    assert.equal(isProvisional(old), false);
+    assert.equal(changePhase(old), 'misurata');
+    assert.equal(changePhase({ ...old, esito: { stato: 'da_ripetere', data: null, produzione: null } }), 'decisa');
+    assert.equal(changePhase({ ...old, esito: { stato: 'promossa', data: null, produzione: 'PR #1' } }), 'in_produzione');
+    assert.equal(changePhase({ ...old, verdetto: undefined, coppie: [minimal({})] } as unknown as Change), 'in_misura');
+});
+
+test('changes to repeat stay out of the baseline, with the ones on trial', () => {
+    const c = (id: string, stato?: 'promossa' | 'archiviata' | 'da_ripetere') => ({ id, coppie: [], esito: stato ? { stato, data: null, produzione: null } : undefined }) as unknown as Change;
+    const out = baseline([c('a', 'promossa'), c('b', 'archiviata'), c('c', 'da_ripetere'), c('d')]);
+    assert.deepEqual([out.promoted, out.archived, out.trial].map((l) => l.map((x) => x.id)), [['a'], ['b'], ['c', 'd']]);
+});
