@@ -285,6 +285,8 @@ Misure della Classifica (dettaglio e motivazioni nella griglia, «Come si legge�
 
 Una **modifica** al counselor si registra prima della prova in `docs/audit/esperimenti/<cartella>/esperimento.json` (cosa cambia, coppie di varianti prima/dopo, criteri di successo): regole e criteri nel README del diario degli esperimenti. In `experiment_rows.py`, `bloccanti_non_peggio` verifica che né i bloccanti totali né le rotture gravi superino il limite superiore Wilson al 95% del «prima», e `change_verdict` assegna `parziale` (non `funziona`) se una delle coppie previste si ferma (`fermata`) mentre le altre funzionano. Il metro resta quello della Classifica; se cambia, si ricalcolano tutti i dati con la regola nuova e non si confrontano numeri di versioni diverse.
 
+Una modifica promossa che cambia i prompt salvati nel database arriva in produzione con un piano versionato in `scripts/prompt_changes/`, prova a secco, ok scritto dell'utente e copia di ritorno: procedura in `docs/operations/prompt-promotion.md`.
+
 ## Leggere le chat
 
 `docs/audit/conversazioni-simulate/chat/README.md`: una riga per conversazione (modello, variante di ragionamento,
