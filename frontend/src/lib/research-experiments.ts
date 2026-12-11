@@ -433,3 +433,22 @@ export function todaySummary(changes: Change[], decisions = 4): { measuring: Cha
             .slice(0, decisions),
     };
 }
+
+// Pagina «Modifiche»: ordine dei gruppi di schede (docs/proposte/riordino-test.md §3).
+export const PHASE_ORDER: ChangePhase[] = ['in_misura', 'misurata', 'decisa', 'in_produzione', 'in_coda'];
+
+// Schede raggruppate per fase, nell'ordine sopra; i gruppi vuoti non compaiono.
+// Fase dal file, ricavata per i file vecchi (changePhase).
+export function phaseGroups(changes: Change[]): { phase: ChangePhase; changes: Change[] }[] {
+    return PHASE_ORDER
+        .map((phase) => ({ phase, changes: changes.filter((c) => changePhase(c) === phase) }))
+        .filter((group) => group.changes.length > 0);
+}
+
+// «Dati delle 09:15 · prossimo aggiornamento verso le 09:24»: null se il file non ha l'ora dei dati.
+export function dataFreshness(
+    dataFrom: string | null | undefined, nextUpdate: string | null | undefined, locale: string, now: Date = new Date(),
+): { data: string; next: string | null } | null {
+    const data = clock(dataFrom, locale, now);
+    return data ? { data, next: clock(nextUpdate, locale, now) } : null;
+}
