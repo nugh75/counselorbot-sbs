@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
-import { CheckCircle2, CircleHelp, ExternalLink, XCircle } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { CheckCircle2, ChevronDown, CircleHelp, ExternalLink, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Callout } from '@/components/ui/Callout';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -9,20 +9,28 @@ import { SkeletonEntryList } from '@/components/ui/Skeleton';
 import { ChartCard, SERIES_VARS } from '@/components/research/LeaderboardCharts';
 import { BeforeAfterLegend, DefectLegend, DirectBars, Dumbbell, StackedDefects } from '@/components/research/ExperimentCharts';
 import { ChangeExample, ChangeExplainer, ChangeOutcome } from '@/components/research/ChangeCard';
-import { BaselinePanel, ChangeBadge, EndEstimateLine, Fold, PhaseBadge, ProvisionalBadge, StateBadge, VerdictPanel } from '@/components/research/ChangeVerdict';
+import Link from 'next/link';
+import { BaselinePanel, ChangeBadge, EndEstimateLine, Fold, outcomeText, ProvisionalBadge, Recomputed, StateBadge, VerdictPanel } from '@/components/research/ChangeVerdict';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import { useLiveRefresh } from '@/lib/use-live-refresh';
 import {
     changePhase,
+    compactMeasure,
+    criterionArrow,
+    knownCheck,
+    dataFreshness,
     isProvisional,
     linkedChangeId,
+    pairState,
     pairVerdict,
+    phaseGroups,
     prUrl,
     topDefects,
     type Change,
     type ChangePair,
+    type ChangePhase,
     type Criterion,
     type Dimension,
     type Experiments,
@@ -47,7 +55,11 @@ export default function ResearchExperimentsPage() {
     const text = useCallback<Text>((key, values) => researchText(lang, key, values), [lang]);
     const [load, setLoad] = useState<Load>('loading');
     const [data, setData] = useState<Experiments | null>(null);
-    const [selected, setSelected] = useState<string | null>(null);
+    // Schede aperte: tutte chiuse, tranne quella chiesta dall'indirizzo (`?modifica=<id>`, home «Oggi»).
+    const [open, setOpen] = useState<Set<string> | null>(null);
+    const [filter, setFilter] = useState<ChangePhase | 'all'>('all');
+    const scrollTo = useRef<string | null>(null);
+    const linkedDone = useRef(false);
 
     const fetchExperiments = useCallback(async (silent = false): Promise<boolean> => {
         if (!silent) setLoad('loading');
@@ -63,7 +75,12 @@ export default function ResearchExperimentsPage() {
             }
             const body = (await res.json()) as Experiments;
             setData(body);
-            setSelected((current) => current ?? linkedChangeId(body.changes, window.location.search) ?? body.changes[0]?.id ?? null);
+            if (!linkedDone.current) {
+                linkedDone.current = true;
+                const linked = linkedChangeId(body.changes, window.location.search);
+                setOpen(new Set(linked ? [linked] : []));
+                scrollTo.current = linked;
+            }
             setLoad('ready');
             return true;
         } catch {
@@ -73,19 +90,39 @@ export default function ResearchExperimentsPage() {
     }, []);
     const lastUpdated = useLiveRefresh(fetchExperiments);
 
-    const change = useMemo(() => data?.changes.find((item) => item.id === selected) ?? null, [data, selected]);
+    // Porta alla scheda chiesta, una volta sola, appena è sulla pagina.
+    useEffect(() => {
+        const id = scrollTo.current;
+        const card = id && load === 'ready' ? document.getElementById(cardId(id)) : null;
+        if (!card) return;
+        card.scrollIntoView({ block: 'start' });
+        scrollTo.current = null;
+    }, [load, open, filter]);
+
+    const toggle = useCallback((id: string) => setOpen((current) => {
+        const next = new Set(current ?? []);
+        if (next.has(id)) next.delete(id); else next.add(id);
+        return next;
+    }), []);
+    // Dalla base attuale: apre la scheda e ci porta lì.
+    const reveal = useCallback((id: string) => {
+        setFilter('all');
+        setOpen((current) => new Set([...(current ?? []), id]));
+        scrollTo.current = id;
+    }, []);
+    // Riga in alto: ora dei dati e prossimo aggiornamento, così la pagina non sembra ferma.
+    const fresh = load === 'ready' ? dataFreshness(data?.data_from, data?.next_update, lang) : null;
+    const topLine = [
+        fresh && `${text('estimate.data', { time: fresh.data })}${fresh.next ? `, ${text('estimate.next', { time: fresh.next })}` : ''}`,
+        lastUpdated && text('live.updated', { time: lastUpdated.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) }),
+        load === 'ready' && data?.running_block && text('home.dash.running', { id: data.running_block.id }),
+    ].filter(Boolean).join(' · ');
 
     return (
         <div className="min-h-screen bg-surface-sunken">
             <section className={cn('page-wide space-y-6 px-4 py-8', SERIES_VARS)}>
                 <PageHeader title={text('experiments.title')} subtitle={text('experiments.subtitle')} />
-                {(lastUpdated || (load === 'ready' && data?.running_block)) && (
-                    <p className="text-xs text-ink-muted">
-                        {lastUpdated && text('live.updated', { time: lastUpdated.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }) })}
-                        {lastUpdated && load === 'ready' && data?.running_block && ' · '}
-                        {load === 'ready' && data?.running_block && text('home.dash.running', { id: data.running_block.id })}
-                    </p>
-                )}
+                {topLine && <p className="text-xs text-ink-muted first-letter:uppercase">{topLine}</p>}
                 {load === 'ready' && data?.updated && <UpdatedLine data={data} lang={lang} text={text} />}
                 {load === 'loading' && <SkeletonEntryList rows={3} />}
                 {load === 'unavailable' && <Callout>{text('evaluations.unavailable')}</Callout>}
@@ -98,16 +135,16 @@ export default function ResearchExperimentsPage() {
                 {load === 'ready' && data && (!data.available || data.changes.length === 0) && <Callout>{text('experiments.missing')}</Callout>}
                 {load === 'ready' && data?.available && data.changes.length > 0 && (
                     <>
+                        <PhaseCards data={data} open={open ?? new Set()} onToggle={toggle} filter={filter} onFilter={setFilter} lang={lang} text={text} />
+                        <BaselinePanel changes={data.changes} onSelect={reveal} text={text} />
                         {data.storia_giri && data.storia_giri.length > 0 && (
-                            <RoundHistoryPanel steps={data.storia_giri} text={text} />
+                            <Fold title={text('experiments.history.title')}>
+                                <RoundHistoryPanel steps={data.storia_giri} text={text} />
+                            </Fold>
                         )}
-                        <BaselinePanel changes={data.changes} onSelect={setSelected} text={text} />
-                        <ChangeList changes={data.changes} selected={selected} onSelect={setSelected} text={text} />
-                        {change && <ChangeDetail change={change} judge={data.judge ?? '–'} version={data.version ?? '–'} dataFrom={data.data_from} nextUpdate={data.next_update} lang={lang} text={text} />}
-                        <section className="space-y-2 rounded-card border border-line bg-surface p-4 shadow-card">
-                            <h2 className="text-base font-semibold text-ink">{text('experiments.howTo')}</h2>
+                        <Fold title={text('experiments.howTo')}>
                             <p className="text-sm text-ink-body">{text('experiments.howTo.body')}</p>
-                        </section>
+                        </Fold>
                     </>
                 )}
             </section>
@@ -115,12 +152,11 @@ export default function ResearchExperimentsPage() {
     );
 }
 
-// Storia dei giri: grafico a gradini e riepilogo, giro per giro, sulle sole chat comuni al giro precedente.
+// Storia dei giri (in fondo, chiusa): grafico a gradini e riepilogo, giro per giro, sulle sole chat comuni al giro precedente.
 function RoundHistoryPanel({ steps, text }: { steps: RoundHistoryStep[]; text: Text }) {
     const scored = steps.filter((s) => typeof s.assoluto === 'number');
     return (
-        <section className="space-y-3 rounded-card border border-line bg-surface p-4 shadow-card">
-            <h2 className="text-base font-semibold text-ink">{text('experiments.history.title')}</h2>
+        <div className="space-y-3">
             <p className="text-sm text-ink-muted">{text('experiments.history.note')}</p>
             {scored.length >= 2 && (
                 <div className="overflow-x-auto">
@@ -195,11 +231,12 @@ function RoundHistoryPanel({ steps, text }: { steps: RoundHistoryStep[]; text: T
                     </div>
                 ))}
             </div>
-        </section>
+        </div>
     );
 }
 
-// «Aggiornato alle 21:03 · 330 blocchi in coda, uno ogni ~20 min» e sotto la stessa stima di fine della home.
+// «Aggiornato alle 21:03 · 330 blocchi in coda, uno ogni ~20 min» e sotto la stessa stima di fine della home
+// (ora dei dati e prossimo aggiornamento stanno nella riga in alto).
 function UpdatedLine({ data, lang, text }: { data: Experiments; lang: string; text: Text }) {
     const date = data.updated ? new Date(data.updated) : null;
     const shown = date && !Number.isNaN(date.getTime())
@@ -210,7 +247,7 @@ function UpdatedLine({ data, lang, text }: { data: Experiments; lang: string; te
                 {text('experiments.updated', { when: shown })}
                 {typeof data.queued_blocks === 'number' && ` · ${text('experiments.queue', { n: data.queued_blocks, minutes: data.minutes_per_block ?? '–' })}`}
             </p>
-            <EndEstimateLine end={data.end} dataFrom={data.data_from} nextUpdate={data.next_update} locale={lang} text={text} className="text-sm text-ink-muted" />
+            <EndEstimateLine end={data.end} locale={lang} text={text} className="text-sm text-ink-muted" />
         </>
     );
 }
@@ -232,39 +269,199 @@ function VerdictBadge({ verdict, text, neutral = false }: { verdict: Verdict; te
     );
 }
 
-function ChangeList({ changes, selected, onSelect, text }: { changes: Change[]; selected: string | null; onSelect: (id: string) => void; text: Text }) {
+const cardId = (id: string) => `modifica-${id}`;
+
+// Filtri e gruppi per fase (docs/proposte/riordino-test.md §3): in misura, da decidere,
+// decise, in produzione, in coda; i gruppi vuoti non si mostrano.
+function PhaseCards({ data, open, onToggle, filter, onFilter, lang, text }: {
+    data: Experiments; open: Set<string>; onToggle: (id: string) => void; filter: ChangePhase | 'all'; onFilter: (f: ChangePhase | 'all') => void; lang: string; text: Text;
+}) {
+    const groups = phaseGroups(data.changes);
+    const shown = groups.filter((group) => filter === 'all' || group.phase === filter);
+    const chip = (active: boolean) => cn('min-h-control rounded-full border px-3 py-1 text-sm font-semibold first-letter:uppercase transition-colors',
+        active ? 'border-brand bg-brand-soft text-ink' : 'border-line bg-surface text-ink-body hover:border-line-strong');
     return (
-        <nav aria-label={text('experiments.list')}>
-            <ul className="grid gap-3 md:grid-cols-2">
-                {changes.map((change) => {
-                    const active = change.id === selected;
-                    return (
-                        <li key={change.id}>
-                            <button
-                                type="button"
-                                aria-pressed={active}
-                                onClick={() => onSelect(change.id)}
-                                className={cn(
-                                    'flex h-full w-full flex-col gap-1 rounded-card border bg-surface p-4 text-left shadow-card transition-colors',
-                                    active ? 'border-brand ring-2 ring-brand/30' : 'border-line hover:border-line-strong',
-                                )}
-                            >
-                                <span className="flex flex-wrap items-center gap-2">
-                                    <ChangeBadge change={change} text={text} />
-                                    <PhaseBadge phase={changePhase(change)} text={text} />
-                                    <span className="text-xs text-ink-muted tabular-nums">{change.data}{change.pr ? ` · ${text('experiments.pr', { n: change.pr })}` : ''}</span>
-                                </span>
-                                <span className="text-base font-semibold text-ink">{change.titolo}</span>
-                                {change.scheda?.problema_breve && <span className="text-sm text-ink-body">{change.scheda.problema_breve}</span>}
-                                <span className="text-sm text-ink-muted">
-                                    {change.tipo === 'correzione' ? text('experiments.fix') : change.coppie.map((pair) => pair.etichetta).join(' · ')}
-                                </span>
-                            </button>
-                        </li>
-                    );
-                })}
-            </ul>
-        </nav>
+        <section className="space-y-6" aria-label={text('experiments.list')}>
+            {groups.length > 1 && (
+                <div role="group" aria-label={text('experiments.filter')} className="flex flex-wrap gap-2">
+                    {groups.map((group) => (
+                        <button key={group.phase} type="button" aria-pressed={filter === group.phase} onClick={() => onFilter(group.phase)} className={chip(filter === group.phase)}>
+                            {text('experiments.group', { phase: text(`experiments.phase.${group.phase}` as ResearchTextKey), n: group.changes.length })}
+                        </button>
+                    ))}
+                    <button type="button" aria-pressed={filter === 'all'} onClick={() => onFilter('all')} className={chip(filter === 'all')}>
+                        {text('experiments.filter.all')}
+                    </button>
+                </div>
+            )}
+            {shown.map((group) => (
+                <section key={group.phase} className="space-y-3" aria-labelledby={`fase-${group.phase}`}>
+                    <h2 id={`fase-${group.phase}`} className="text-base font-semibold text-ink first-letter:uppercase">
+                        {text('experiments.group', { phase: text(`experiments.phase.${group.phase}` as ResearchTextKey), n: group.changes.length })}
+                    </h2>
+                    <ul className="space-y-3">
+                        {group.changes.map((change) => (
+                            <li key={change.id}>
+                                <PhaseCard change={change} data={data} open={open.has(change.id)} onToggle={onToggle} lang={lang} text={text} />
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ))}
+        </section>
+    );
+}
+
+// Scheda chiusa in poche righe: titolo, che cosa cambia, verdetto (o risultato provvisorio
+// neutro), coppie, ricalcolo, fine prevista se in misura, decisione o produzione se decisa.
+// Aperta: i dettagli di sempre (coppie, criteri, scheda dell'esperimento, avvisi, grafici).
+function PhaseCard({ change, data, open, onToggle, lang, text }: {
+    change: Change; data: Experiments; open: boolean; onToggle: (id: string) => void; lang: string; text: Text;
+}) {
+    const phase = changePhase(change);
+    const provisional = isProvisional(change);
+    const decision = change.esito;
+    const decided = phase === 'decisa' || phase === 'in_produzione';
+    const detailId = `${cardId(change.id)}-dettagli`;
+    return (
+        <article id={cardId(change.id)} className={cn('scroll-mt-4 rounded-card border bg-surface shadow-card', open ? 'border-brand' : 'border-line')}>
+            <div className="space-y-1.5 p-4">
+                <div className="flex flex-wrap items-center gap-2">
+                    <ChangeBadge change={change} text={text} />
+                    <span className="text-xs text-ink-muted tabular-nums">{change.data}{change.pr ? ` · ${text('experiments.pr', { n: change.pr })}` : ''}</span>
+                </div>
+                <h3>
+                    <button type="button" aria-expanded={open} aria-controls={detailId} onClick={() => onToggle(change.id)}
+                        className="flex min-h-control w-full items-start gap-3 text-left text-base font-semibold text-ink hover:text-link">
+                        <span className="min-w-0 flex-1">{change.titolo}</span>
+                        <span className="sr-only">{text(open ? 'experiments.close' : 'experiments.open')}</span>
+                        <ChevronDown className={cn('mt-0.5 h-5 w-5 shrink-0 text-ink-muted transition-transform', open && 'rotate-180')} aria-hidden="true" />
+                    </button>
+                </h3>
+                {change.cosa_cambia && <p className="truncate text-sm text-ink-body" title={change.cosa_cambia}>{change.cosa_cambia}</p>}
+                {(change.ricalcolato || (typeof change.coppie_valide === 'number' && typeof change.coppie_totali === 'number')) && (
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted">
+                        {typeof change.coppie_valide === 'number' && typeof change.coppie_totali === 'number' && (
+                            <span>{text('experiments.validPairs', { valid: change.coppie_valide, total: change.coppie_totali })}</span>
+                        )}
+                        {change.ricalcolato && <Recomputed original={provisional ? null : change.verdetto_originale} text={text} />}
+                    </div>
+                )}
+                {phase === 'in_misura' && <EndEstimateLine end={change.fine_prevista} locale={lang} text={text} />}
+                {decided && decision && (
+                    <div className="text-sm text-ink-body">
+                        <p>
+                            <span className="font-semibold text-ink-muted">{text('experiments.decision')}: </span>
+                            {text(`experiments.esito.${decision.stato}` as ResearchTextKey)}
+                            {phase === 'in_produzione' && (decision.data
+                                ? ` · ${text('experiments.liveSince', { when: decision.data })}${decision.produzione ? ` (${decision.produzione})` : ''}`
+                                : decision.produzione ? ` · ${text('experiments.phase.production', { where: decision.produzione })}` : '')}
+                        </p>
+                        {decision.motivo && <p className="line-clamp-2 text-xs text-ink-muted">{text('experiments.decision.why')}: {decision.motivo}</p>}
+                    </div>
+                )}
+                {change.tipo !== 'correzione' && change.coppie.length > 0 && <ChangeMatrix change={change} open={open} text={text} />}
+                <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-ink-muted">
+                    {change.tipo !== 'correzione' && (
+                        <span className={cn('min-w-0 flex-1', change.regola_fissata === 'dopo' && 'text-warning')}>
+                            {text('experiments.rule')}: {text(change.regola_fissata === 'prima' ? 'experiments.rule.before' : 'experiments.rule.after')}
+                        </span>
+                    )}
+                    <button type="button" aria-expanded={open} aria-controls={detailId} onClick={() => onToggle(change.id)}
+                        className="ml-auto font-semibold text-link hover:underline">
+                        [{text('experiments.link.card')}]
+                    </button>
+                    {change.coppie[0] && (
+                        <Link href={`/ricerca/chat?folder=${encodeURIComponent(change.coppie[0].dopo)}&compare=${encodeURIComponent(change.coppie[0].prima)}`}
+                            className="font-semibold text-link hover:underline" title={text('experiments.compareTwins')}>
+                            [{text('experiments.link.chat')}]
+                        </Link>
+                    )}
+                </div>
+            </div>
+            {open && (
+                <div id={detailId} className="border-t border-line p-4">
+                    <ChangeDetail change={change} judge={data.judge ?? '–'} version={data.version ?? '–'} dataFrom={data.data_from} nextUpdate={data.next_update} lang={lang} text={text} />
+                </div>
+            )}
+        </article>
+    );
+}
+
+const ARROW = { down: '↓', up: '↑', same: '=' } as const;
+
+// Tabella dello schema (riordino-test.md §3): una riga per modello (coppia), una colonna per
+// criterio; in ogni cella «prima → dopo» e la freccia dell'esito a tre valori, l'intervallo in
+// parole nel testo accessibile e, a scheda aperta, anche sotto il numero. Coppie fermate o con
+// pochi dati marcate in chiaro; risultato provvisorio senza colori di promozione o bocciatura.
+function ChangeMatrix({ change, open, text }: { change: Change; open: boolean; text: Text }) {
+    const criteria = change.coppie[0]?.criteri ?? [];
+    const provisional = isProvisional(change);
+    if (criteria.length === 0) return null;
+    const shortLabel = (criterion: Criterion) => {
+        const check = knownCheck(criterion.controllo);
+        return check ? text(`experiments.check.${check}`)
+            : text(`experiments.short.${criterion.tipo}` as ResearchTextKey, { defect: criterion.difetto ?? '', check: criterion.controllo ?? '' });
+    };
+    return (
+        <div className="space-y-1 pt-1">
+            {provisional && <p className="text-xs text-ink-muted">{text('experiments.matrix.provisional')}</p>}
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={text('experiments.matrix')}>
+                <table className="w-full min-w-[34rem] border-separate border-spacing-0 text-sm text-ink-body">
+                    <thead>
+                        <tr>
+                            <th scope="col" className="border-b border-line px-2 py-1 text-left text-xs font-semibold text-ink-muted">{text('experiments.matrix.model')}</th>
+                            {criteria.map((criterion, index) => (
+                                <th key={`${criterion.tipo}-${index}`} scope="col" title={criterionLabel(criterion, text)}
+                                    className="border-b border-line px-2 py-1 text-left text-xs font-semibold text-ink-muted">
+                                    {shortLabel(criterion)}
+                                </th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {change.coppie.map((pair) => {
+                            const stopped = pairState(pair) === 'fermata';
+                            const why = pair.avanzamento?.dopo.motivo || pair.avanzamento?.prima.motivo || undefined;
+                            return (
+                                <tr key={pair.dopo}>
+                                    <th scope="row" className="border-b border-line px-2 py-1.5 text-left align-top font-normal">
+                                        <span className="block text-ink">{pair.etichetta}</span>
+                                        {(stopped || pair.pochi_dati) && (
+                                            <span className="mt-0.5 flex flex-wrap gap-1">
+                                                {stopped && <span title={why} className="rounded-full border border-line px-1.5 text-xs font-semibold text-ink-muted">{text('experiments.state.fermata')}</span>}
+                                                {pair.pochi_dati && <span className="rounded-full border border-line px-1.5 text-xs font-semibold text-ink-muted">{text('experiments.verdict.few')}</span>}
+                                            </span>
+                                        )}
+                                    </th>
+                                    {criteria.map((_, index) => {
+                                        const criterion = pair.criteri[index];
+                                        if (!criterion) return <td key={index} className="border-b border-line px-2 py-1.5 text-ink-muted">–</td>;
+                                        const arrow = criterionArrow(criterion);
+                                        const words = outcomeText(criterion, text);
+                                        const tone = provisional || !arrow || arrow === 'same' || criterion.esito === 'non_si_distingue'
+                                            ? 'text-ink-muted' : criterion.esito === 'migliora' ? 'text-success' : 'text-danger';
+                                        const dim = criterion.tipo === 'confronto_min' && criterion.dimensione && criterion.intervallo
+                                            ? text(`experiments.dim.${criterion.dimensione}` as ResearchTextKey) : null;
+                                        return (
+                                            <td key={index} className="border-b border-line px-2 py-1.5 align-top"
+                                                title={[criterion.valore_misurato, words].filter(Boolean).join(' · ') || undefined}>
+                                                <span className="whitespace-nowrap tabular-nums">
+                                                    {compactMeasure(criterion)}
+                                                    {dim && <span className="text-xs text-ink-muted"> {dim}</span>}
+                                                    {arrow && <span className={cn('ml-1.5 font-semibold', tone)} aria-hidden="true">{ARROW[arrow]}</span>}
+                                                </span>
+                                                {words && <span className={open ? 'block text-xs text-ink-muted' : 'sr-only'}>{words}</span>}
+                                            </td>
+                                        );
+                                    })}
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     );
 }
 
@@ -313,8 +510,6 @@ function ChangeDetail({ change, judge, version, dataFrom, nextUpdate, lang, text
     return (
         <div className="space-y-4">
             <div className="flex flex-wrap items-start gap-2">
-                <h2 className="min-w-0 flex-1 text-xl font-semibold text-ink">{change.titolo}</h2>
-                <span className="text-sm text-ink-muted tabular-nums">{change.data}</span>
                 {change.pr && (
                     <a href={prUrl(change.pr)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-link underline underline-offset-2">
                         {text('experiments.pr', { n: change.pr })}<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
