@@ -9,6 +9,11 @@ Fatto, PR aperta verso main (non in bozza). Seconda PR di tre: la pagina Modelli
 - Scheda chiusa: verdetto o «Risultato provvisorio (N blocchi su M)» neutro (`ChangeBadge`), data/PR,
   titolo (pulsante che apre), `cosa_cambia` su una riga, «verdetto su N coppie su M», «ricalcolato»
   + verdetto originale, fine prevista se in misura, decisione + motivo se decisa, «in produzione dal…».
+- Tabella dello schema (revisione PR): riga per coppia, colonna per criterio (`experiments.short.*`),
+  cella `compactMeasure` («prima → dopo» senza conteggi; confronto = quota vinta sulla dimensione) +
+  freccia `criterionArrow` (esito a tre valori, verso del lato buono), parole dell'intervallo in
+  title/sr-only e visibili a scheda aperta; «fermata»/«pochi dati» neutri; colori solo a verdetto dato.
+  Riga sotto: regola prima/dopo + [scheda] (apre) + [chat] (gemelle della prima coppia).
 - Scheda aperta: `ChangeDetail` di prima (VerdictPanel con coppie, criteri, link chat gemelle; scheda;
   esempio; numeri e grafici; avvisi), solo senza il titolo ripetuto.
 - Riga in alto: «dati delle HH:MM, prossimo aggiornamento verso le HH:MM» + aggiornato alle + blocco
@@ -20,14 +25,12 @@ Fatto, PR aperta verso main (non in bozza). Seconda PR di tre: la pagina Modelli
 - Testi nuovi IT/EN in i18n-research.ts (le uniche lingue del file). Guida funzionalità aggiornata.
 
 ## Verifiche
-- node --test research-*.test.ts: 53/53 verdi.
+- node --test research-*.test.ts: 55/55 verdi (dopo merge di origin/main).
 - tsc --noEmit: 0 errori (con next-env.d.ts temporaneo, file ignorato da git).
 - eslint sui file toccati: pulito. npm run i18n:check: ok. make guidance-check: ok.
 
 ## Da confermare
-- Lo schema mostra nella scheda una tabella modello × criterio con frecce: non fatta (il compito
-  elenca solo righe di sintesi); i criteri per coppia restano nella scheda aperta.
-- Link «[chat]» dalla scheda chiusa non aggiunto: le chat gemelle si aprono dalla scheda aperta.
+- [chat] porta alle gemelle della prima coppia; le altre coppie dalla scheda aperta.
 - «Base attuale» lasciata aperta sotto i gruppi (lo schema non la cita).
 
 ## Blocchi e rischi
