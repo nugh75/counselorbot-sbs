@@ -98,12 +98,12 @@ export const HEADER_LINKS: readonly (HeaderLink & { visible: Visible })[] = [
         visible: ({ research }) => hasResearchSection(research, 'home'),
     },
     {
-        key: 'research-leaderboard', href: '/ricerca/classifica', labelKey: 'nav.researchLeaderboard', group: 'research',
-        visible: ({ research }) => hasResearchSection(research, 'leaderboard'),
-    },
-    {
         key: 'research-experiments', href: '/ricerca/modifiche', labelKey: 'nav.researchExperiments', group: 'research',
         visible: ({ research }) => hasResearchSection(research, 'experiments'),
+    },
+    {
+        key: 'research-leaderboard', href: '/ricerca/classifica', labelKey: 'nav.researchLeaderboard', group: 'research',
+        visible: ({ research }) => hasResearchSection(research, 'leaderboard'),
     },
     {
         key: 'research-chats', href: '/ricerca/chat', labelKey: 'nav.researchChats', group: 'research',

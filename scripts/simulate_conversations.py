@@ -50,6 +50,7 @@ VARIANT = os.environ.get("CONVSIM_VARIANT", "")
 DM_GENERATION = ({"lettura": os.environ.get("CONVSIM_DM_READING"), "strategie": os.environ.get("CONVSIM_DM_STRATEGY")}
                  if VARIANT == "lettura" else None)
 SEED = None  # --seed: same student sampling across a model sweep
+USUAL_SEED = 17  # the queue's seed: its chats keep the old names; another seed adds -s<seed> (label_decisions.chat_seed)
 OUT_ROOT = Path(__file__).resolve().parent.parent / "docs" / "audit" / "conversazioni-simulate"
 REPORT = OUT_ROOT.parent / "conversazioni-simulate.md"
 REFERENCE = "riferimento-api"  # first runs with API student and judge: kept, not aggregated
@@ -599,7 +600,7 @@ def run_conversation(
     free_stages: int = 0,
 ) -> dict:
     channel = "local" if PROVIDER in ("ollama", "llamacpp") else "api"
-    done = outdir / f"{instrument.lower()}-{channel}-{persona}.json"
+    done = outdir / f"{chat_stem(instrument, channel, persona, SEED)}.json"  # per seed: a second seed is not «done»
     if done.exists():  # ponytail: resume after a crash/restart; delete the .json to rerun one conversation
         return apply_checks(json.loads(done.read_text(encoding="utf-8")))  # checks may have been refined since
     lang = PERSONAS[persona][0]
@@ -759,6 +760,8 @@ def run_conversation(
     if instrument in FREE_STAGES and (stage_order != "fixed" or free_stages):
         conv["free_stages"] = [step for step, _ in stage_plan(instrument, persona, stage_order, free_stages) if step in FREE_STAGES[instrument]]
     conv["expected"], conv["student_model"], conv["reasoning"] = (PROVIDER, LOCAL_MODEL), STUDENT_MODEL, REASONING
+    if SEED is not None:
+        conv["seed"] = SEED
     conv["cost_usd"] = round(sum(r.get("cost_usd") or 0 for r in logs), 6)
     # When the chat ended: fixes are measured on the chats finished after the fixed backend went live.
     conv["finished"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")
@@ -810,8 +813,13 @@ def apply_checks(conv: dict) -> dict:
     return conv
 
 
+def chat_stem(instrument: str, channel: str, persona: str, seed: int | None) -> str:
+    """File name of a chat: -s<seed> only for a seed other than the usual one, so the older names stay valid."""
+    return f"{instrument.lower()}-{channel}-{persona}" + (f"-s{seed}" if seed not in (None, USUAL_SEED) else "")
+
+
 def write_transcript(conv: dict, outdir: Path) -> None:
-    name = f"{conv['instrument'].lower()}-{conv['channel']}-{conv['persona']}"
+    name = chat_stem(conv["instrument"], conv["channel"], conv["persona"], conv.get("seed"))
     out = [f"# {conv['instrument']} · canale {conv['channel']} (counselor {conv['counselor_id']}) · studente sintetico «{conv['persona']}»", ""]
     providers = sorted({f"{r['provider']}/{r['model']}" for r in conv["logs"]})
     out += [f"Lingua `{conv['language']}` · counselor: {', '.join(providers) or 'n/d'} · ragionamento {conv.get('reasoning', 'on')}"
@@ -1015,9 +1023,10 @@ def summarize(root: Path) -> int:
         write_transcript(conv, path.parent)
         convs.append(conv | {"_path": rel})
     text = summary_md(aggregate(convs), convs, reference)
-    queue = root / "queue.json"
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from esperimento import queue_blocks  # the active queue and its archive (#1219)
     skipped = {}
-    for b in (json.loads(queue.read_text(encoding="utf-8"))["blocks"] if queue.exists() else []):
+    for b in queue_blocks(str(root / "queue.json")):
         if b["status"] == "skipped":
             skipped.setdefault(f"{b.get('model') or '?'} · ragionamento {b.get('reasoning', 'on')}", [0, b.get("note", "")])[0] += 1
     if skipped:

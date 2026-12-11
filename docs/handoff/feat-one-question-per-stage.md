@@ -28,7 +28,8 @@ Manca la PR e l'applicazione sul DB reale (la fa il Timoniere).
 ## Prossimi passi
 - Eseguire `make guidance-check`, lint/tsc frontend (nessuna modifica frontend).
 - Commit atomici e PR non in bozza; aggiungere la PR al project board.
-- Il Timoniere esegue lo script nel container: prima dry-run, poi `--apply`.
+- Il Timoniere applica il piano `scripts/prompt_changes/2026-12-11-una-domanda.json`
+  (ex `single_question_prompts.py`, #1208) con `docs/operations/prompt-promotion.md`.
 
 ## Blocchi e rischi
 - `legacy_italian_prompts.py` è uno snapshot storico per il matching della

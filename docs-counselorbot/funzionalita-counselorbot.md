@@ -3370,6 +3370,40 @@ si veda [Valutare le chat degli utenti](../docs/operations/research-user-chats.m
 
 **Modifiche** (`/ricerca/modifiche`), **Chat** (`/ricerca/chat`), **Valutazioni** (`/ricerca/valutazioni`) e **Documentazione** (`/ricerca/documentazione`).
 
+**Home «Oggi» e voce «Modelli» (#1220).** Il menu Ricerca segue ora l'ordine **Oggi ·
+Modifiche · Modelli · Chat · Valutazioni · Documentazione**. La home `/ricerca` si chiama
+**Oggi** e risponde a tre domande: che cosa gira adesso (le modifiche in misura con i blocchi
+fatti sul totale e la stessa stima di fine di Modifiche; «Niente in misura adesso» se la coda
+è vuota), che cosa aspetta una decisione (**Da decidere**: le modifiche misurate e non ancora
+decise, con il verdetto e la marca «ricalcolato» accanto al verdetto originale) e che cosa è
+già deciso (**Ultime decisioni**, con la produzione quando c'è). Seguono il modello di
+riferimento del giro base più recente e le valutazioni aperte. Ogni modifica apre la sua scheda
+in Modifiche (`/ricerca/modifiche?modifica=<id>`). La voce «Classifica» si chiama **Modelli**
+in tutte le lingue; l'indirizzo `/ricerca/classifica` non cambia.
+
+**Modifiche a schede per fase (#1222).** La pagina **Modifiche** raggruppa le modifiche per
+fase, in quest'ordine: **in misura**, **da decidere**, **decise**, **in produzione**, **in coda**;
+un gruppo vuoto non compare. In alto, accanto a «aggiornato alle HH:MM» e al blocco in corso, una
+riga dice l'ora dei dati e il prossimo aggiornamento previsto («dati delle 09:15, prossimo
+aggiornamento verso le 09:24»), così la pagina non sembra ferma tra un blocco e l'altro. Una fila
+di pulsanti mostra un solo gruppo o **Tutte**. Ogni scheda è chiusa e dice in poche righe: titolo,
+che cosa cambia, il verdetto oppure **Risultato provvisorio (N blocchi su M)** in colore neutro,
+su quante coppie si regge il verdetto, l'etichetta «ricalcolato» con il verdetto originale, la fine
+prevista se è in misura, la decisione con il motivo se è decisa e «in produzione dal…» se è in
+produzione. Per le modifiche con coppie gemelle, già a scheda chiusa, una tabella compatta ha una
+riga per modello e una colonna per criterio: in ogni cella «prima → dopo» (per il confronto diretto la
+quota di vittorie sulla dimensione decisiva) e una freccia dall'esito a tre valori (↓ o ↑ verso il lato
+buono se migliora, il verso opposto se peggiora, «=» se non si distingue), verde o rossa solo a verdetto
+dato; l'intervallo in parole è nel testo accessibile e compare sotto il numero a scheda aperta. Le
+coppie fermate o con pochi dati sono marcate («fermata», «pochi dati») senza colore di bocciatura; i
+file vecchi senza esito mostrano solo «prima → dopo». La tabella scorre in orizzontale sugli schermi
+stretti. Sotto: quando è stata scritta la regola e i link **[scheda]** (apre la scheda) e **[chat]**
+(chat gemelle della prima coppia). Il titolo apre la scheda con i dettagli di sempre: coppie, criteri con esito e
+intervallo in parole, scheda dell'esperimento, avvisi, grafici e i link alle chat gemelle. Il
+link della home (`?modifica=<id>`) apre quella scheda e ci porta lì. Base attuale resta sotto i
+gruppi; storia dei giri e «Come si aggiunge una modifica» sono in fondo, chiuse. I file vecchi
+senza fase si leggono con la fase ricavata da esito e verdetto.
+
 **Classifica** (`/ricerca/classifica`) mostra come vanno i modelli provati nelle chat
 simulate, per **giro**: un giro è una versione del codice e dei prompt provata da ogni
 variante del modello (con o senza ragionamento, con o senza lettura del messaggio) sulle
@@ -3378,7 +3412,12 @@ stesse situazioni. La pagina apre sul giro più recente; un selettore passa al g
 escludendo le chat delle prove gemelle A/B (girate solo su singoli questionari per isolare una
 modifica al prompt), la cui esclusione è spiegata nella pagina e nella sezione «Come si legge e limiti»
 e che restano consultabili col filtro dedicato **Prove A/B**. I giri si riconoscono dal nome della
-cartella (`…-x-v4-…`): un giro nuovo compare senza modifiche al codice. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
+cartella (`…-x-v4-…`): un giro nuovo compare senza modifiche al codice, e titolo, data e
+descrizione stanno in un file dati (`scripts/leaderboard_giri.json`; un giro non elencato si chiama
+«Giro vN»). Le gemelle di un esperimento, anche quelle che portano il nome di un giro (nel v4:
+niente rilancio, sintesi senza domanda, tappe a scelta…), escono dalla matrice del giro, che tiene
+solo le varianti base (nel v4 una riga per modello); sotto la matrice una riga rimanda a
+**Modifiche**, dove le prove si leggono. In alto: cosa cambia nel giro e quante chat sono fatte; la migliore variante per
 punteggio assoluto (0-100) tra quelle affidabili, cioè con almeno 5 chat e al massimo il 20% di
 risposte rotte, con rilevazione di parità statistiche sugli intervalli di confidenza (`tiedLeaders`),
 avviso di classifica provvisoria sotto le 5 chat ed elenco delle varianti scartate dal gate;
@@ -3393,6 +3432,21 @@ strumento, griglia, costi, tabella con tutti i numeri) è nella sezione chiusa �
 Restano i filtri Tutti / Locali / API e per strumento. La nota «Come si legge e limiti» spiega
 i numeri e mostra da quale file e con quale script sono calcolati. Se la classifica non è ancora
 stata generata, la pagina lo dice.
+
+**Pagina Modelli snella (#1225).** La pagina (titolo **Modelli**, indirizzo sempre
+`/ricerca/classifica`) mette in alto, sotto i selettori di giro, canale e strumento e la testa del
+giro, tre risposte in ordine: **1. Quale modello usare** (la frase sul modello di riferimento, con
+la stessa regola della home: parità statistica o classifica provvisoria quando serve); **2. Quanto è
+buono** (la matrice modello × impostazione del giro, solo varianti base, con sotto la riga «Le prove
+delle modifiche si leggono in Modifiche»), seguita dal grafico qualità contro velocità (punteggio
+assoluto con il suo intervallo al 95% per ogni variante); **3. Si distinguono davvero?** (sì, no o in parte, in
+parole, dagli intervalli al 95% del punteggio assoluto già calcolati, sulle stesse varianti della
+risposta 1; se gli intervalli mancano, per esempio in un file dati vecchio, la frase non compare).
+Tutto il resto è in due sezioni chiuse: **Dettagli** (per strumento, aree v3, dimensioni e
+griglia, forza nei confronti a coppie, gravità delle risposte rotte, velocità contro forza, costi, tutti i
+numeri e il metodo «Come si legge e limiti») e, in fondo, **Giri precedenti e modelli scartati**
+(confronto con il giro precedente, varianti fermate dallo scarto precoce e il rimando alle prove
+gemelle A/B, che si aprono da lì). Nessun dato è stato tolto: i riquadri sono solo riordinati.
 
 **Modifiche** (`/ricerca/modifiche`) affianca alle schede per coppia di test gemelle il grafico a
 gradini della storia dei giri: un gradino per ogni giro rilevato dalle cartelle (`…-x-vN`, non solo
@@ -3409,6 +3463,20 @@ prevista si ferma prima di completare i dati mentre le altre superano i criteri.
 e la soglia; la chiusura con domanda conta solo i turni non d'apertura delle tappe di esplorazione
 (`step_kind`), dove agisce `no_follow_up`. Un tipo di criterio senza etichetta non deve più far
 cadere l'intera pagina.
+Il verdetto di una modifica compare solo quando tutti i suoi blocchi in coda sono finiti
+(#1207): prima la pagina mostra **Risultato provvisorio (N blocchi su M)** in colore neutro, con il
+valore di passaggio scritto sotto, e i criteri delle coppie restano senza il rosso di bocciatura.
+Accanto al verdetto c'è la **fase** calcolata (in coda, in misura, da decidere, decisa, in
+produzione), al posto dello stato scritto a mano: «da decidere» quando i blocchi sono finiti e
+manca la decisione; per una modifica decisa la pagina mostra la decisione (promossa, archiviata,
+da ripetere) e il suo motivo. Le modifiche da ripetere restano fuori dalla base attuale.
+**Criteri a tre esiti** (#1216): ogni criterio dice se il «dopo» **migliora**, **peggiora** o
+**non si distingue** dal «prima», guardando l'intervallo e non il solo valore, con una frase
+semplice («cala di 30 punti, fra 18 e 41»), e se è l'effetto cercato o un criterio che non deve
+peggiorare. Il verdetto **da ripetere** (giallo, non rosso) vuol dire che niente peggiora ma
+l'effetto non si vede ancora: servono più chat. La pagina dice su quante coppie si regge il
+verdetto; le modifiche registrate prima di queste regole portano l'etichetta «ricalcolato» e,
+sempre visibile, il verdetto originale.
 
 **Chat** (`/ricerca/chat`) è il lettore interattivo delle chat simulate (`GET /research/chats` e
 `GET /research/chats/detail`): permette di filtrare per modello, giro, strumento, gravità o singola
@@ -3430,6 +3498,13 @@ torna sopra: filtri, posizione di scorrimento e pannelli aperti restano, l’agg
 senza spinner a pagina intera e un errore di rete in sottofondo tiene i dati già mostrati. In alto
 una riga discreta riporta «aggiornato alle HH:MM»; in **Modifiche**, se l’API lo fornisce, la
 stessa riga indica anche il blocco in corso.
+
+**Fine prevista** (#1212). La home di Ricerca e la pagina **Modifiche** mostrano la stessa frase,
+per esempio «Fine prevista fra le 13:30 e le 14:30 · dati delle 12:56, prossimo aggiornamento
+verso le 13:10»: un intervallo calcolato sui tempi reali degli ultimi blocchi, con l’ora dei dati
+mostrati e quella attesa del prossimo aggiornamento. Una modifica ancora in misura indica la fine
+dei suoi blocchi al posto del testo scritto a mano nella scheda. Se i blocchi misurati sono troppo
+pochi o la coda è vuota, la frase non compare.
 
 ## Esportazioni e limiti
 

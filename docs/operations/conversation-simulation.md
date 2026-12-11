@@ -16,6 +16,8 @@ orientamento ripetuta, taccuino a ogni turno). Il rapporto `docs/audit/conversaz
 | `scripts/simulate_conversations.py` | simulatore: personaggi, flussi, controlli, trascrizioni; `--summarize` rigenera il rapporto |
 | `scripts/convsim-scheduled.sh` | esegue un blocco della coda e concatena i successivi (pensato per cron) |
 | `docs/audit/conversazioni-simulate/queue.json` | coda e stato dei blocchi |
+| `docs/audit/conversazioni-simulate/queue-archivio.json` | blocchi fatti e saltati dei giri chiusi, tolti dalla coda da `scripts/esperimento.py archivia`; stesso formato, letto insieme alla coda |
+| `scripts/esperimento.py` | un esperimento dall'inizio alla fine: registrazione, coda, decisione, archivio (sezione qui sotto) |
 | `docs/audit/conversazioni-simulate.md` | rapporto: tabella modello · ragionamento · strumento con i controlli e i link |
 | `docs/audit/conversazioni-simulate/modelli/<modello>/` (ragionamento `on`), `modelli/<modello>-off/`, `matrice/` | trascrizioni `.md` e dati `.json`, una per conversazione |
 | `docs/audit/conversazioni-simulate/chat/` | **lettore delle chat**: `README.md` indice, un `.md` per conversazione con dati ed etichette di ogni turno (`scripts/render_conversations.py`) |
@@ -67,13 +69,49 @@ Ogni esecuzione di `convsim-scheduled.sh`:
    calcola le metriche aggregate delle sue conversazioni; se una soglia è superata, i suoi blocchi ancora `pending`
    diventano `skipped` con il motivo (in `queue.json` e nella sezione «Modelli scartati» del rapporto) e la coda
    passa oltre; l'altra variante dello stesso modello resta in coda;
-8. rigenera `docs/audit/conversazioni-simulate.md`, le etichette (`label_decisions.py`, solo i turni nuovi) e il
-   lettore delle chat (`render_conversations.py`) sempre sotto il lock, committa i file nuovi o cambiati della sola cartella
-   `docs/audit/conversazioni-simulate/` (percorso esplicito, solo sul branch `chore/conversation-simulation`,
-   **nessun push**), poi ferma il backend dev se l'aveva avviato lui.
+8. **dopo-lavoro** (#1215, vedi sotto): dopo ogni blocco i passi leggeri, a fine gruppo anche quelli pesanti, sempre
+   sotto il lock; poi committa i file che il runner rigenera, con percorsi espliciti: la cartella
+   `docs/audit/conversazioni-simulate/`, `docs/audit/conversazioni-simulate.md` e `docs/audit/esperimenti/modifiche.json`
+   (solo sul branch `chore/conversation-simulation`, **nessun push**; il resto del worktree, es. `graphify-out/`, resta fuori).
 9. **concatena** il blocco successivo: rilascia il lock e si rilancia subito, ripetendo tutti i controlli,
    invece di aspettare il prossimo giro di cron (~5 minuti persi a blocco); al massimo 11 rilanci di fila,
    poi riprende il cron. Con `CONVSIM_BLOCK` impostato esegue solo quel blocco.
+
+### Dopo-lavoro: leggero a ogni blocco, pesante a fine gruppo
+
+Misura sul log reale (213 blocchi, dicembre 2026): simulazione mediana 319 s, dopo-lavoro mediano 296 s, di cui
+etichette 276 s, rapporto 11 s, righe delle Modifiche 7 s, il resto circa 1 s a passo. Ora:
+
+| Quando | Passi |
+|---|---|
+| dopo ogni blocco | scarto precoce (invariato), righe dei Modelli (`leaderboard_rows.py`), righe delle Modifiche (`experiment_rows.py`), indice delle chat (`chat_index.py`), commit |
+| a fine gruppo, ogni `CONVSIM_POST_WORK_EVERY` blocchi (default 8) e a coda vuota | in più: rapporto (`simulate_conversations.py --summarize`), etichette (`label_decisions.py`), lettore delle chat (`render_conversations.py`) |
+
+- **Gruppo** = i blocchi di una cartella `out` (la stessa unità dello scarto precoce). È finito quando il runner non
+  ne prenderebbe più nessuno (fatti, scartati, falliti, tentativi esauriti o API oltre il tetto); in ogni caso i passi
+  pesanti girano quando la coda non ha più niente da prendere.
+- **Recupero periodico**: con cartelle intercalate (giro v5: un blocco per modello a turno) nessun gruppo finisce prima
+  del giro; i passi pesanti partono quindi anche quando l'arretrato arriva a `CONVSIM_POST_WORK_EVERY` blocchi (default 8).
+- **Quanto si risparmia davvero**: le etichette sono incrementali (turni e confronti a coppie in cache: lavorano solo
+  sulle chat nuove; nel giro v5 ~42 turni e 100-450 confronti nuovi a blocco). Rinviarle non toglie lavoro: toglie solo
+  il costo fisso di ogni esecuzione (stimato ≤ 40 s dalle esecuzioni più brevi del log, 55 s con ~13 confronti nuovi:
+  caricare e scaricare i modelli decisionali sulla GPU, rileggere tutte le chat) più rapporto (11 s) e lettore (~1 s).
+  Con un recupero ogni 8 blocchi il giro dura circa 45 s in meno a blocco su ~615 s (~7%); il guadagno grande è
+  che il blocco successivo parte ~4,5 minuti prima e le pagine mostrano subito il blocco nuovo.
+- Le etichette hanno un tetto di 30 minuti e vengono fermate con SIGINT: i confronti già fatti restano in
+  `coppie.json` e il recupero successivo riparte da lì (con SIGTERM andavano persi).
+- **Arretrato**: ogni blocco finito scrive la sua cartella in `.convsim/post-work-pending`; i passi pesanti, riusciti,
+  svuotano il file. Se il runner viene interrotto o le etichette falliscono, la cartella resta lì e i passi pesanti
+  girano al blocco successivo o, a coda vuota, al primo cron utile (commit `docs: refresh simulated conversation reports`).
+- Lo **scarto precoce** legge solo trascrizioni e `queue.json`, non etichette né rapporto: funziona come prima.
+  Uno scarto chiude il gruppo, quindi i passi pesanti partono subito.
+- Modelli e Modifiche si ricalcolano a ogni blocco (avanzamento dei blocchi, stime di fine, costi), ma i numeri che
+  vengono dalle etichette (`classifica.json`, punteggi della griglia, difetti bloccanti, confronti a coppie) e il
+  lettore delle chat si aggiornano al recupero successivo (fine gruppo o ogni 8 blocchi). L'indice delle chat mostra subito le chat nuove. Il rapporto `conversazioni-simulate.md` lo riscrive già il simulatore a fine blocco.
+- Ogni passo scrive nel log la sua durata (`labels regenerated (270 s)`), e ogni blocco una riga
+  `post-work light|heavy: N s` con il totale.
+- Prova a secco, senza worktree dati, istanza di test né DB (repo git finto, script e comandi finti):
+  `python3 -m pytest scripts/tests/test_convsim_scheduled.py -q`.
 
 Soglie dello scarto precoce, in cima a `scripts/convsim-scheduled.sh` (modificabili):
 
@@ -181,7 +219,8 @@ Sono liste di parole (nomi delle tappe in `STAGE_WORDS`): segnalano dove guardar
 Il runner, con la chiave `stage_choice`, accende anche `stage_choice_ui` nel DB di test.
 In `experiment_rows.py` il criterio `quota_max` (`controllo` tra `closing_question`,
 `hold_closing_question`, `stage_announced`, `missing_stage_content`) confronta la quota
-del «dopo» con la soglia del piano (§8), ricalcolando i controlli dalle trascrizioni.
+del «dopo» con la soglia del piano (§8), ricalcolando i controlli dalle trascrizioni. Con il metodo v2
+(#1216) decide la differenza dopo − prima letta sull'intervallo, non la soglia: vedi «Verdetto a tre esiti».
 
 ## Variante lettura (decision model in generazione)
 
@@ -281,9 +320,39 @@ Misure della Classifica (dettaglio e motivazioni nella griglia, «Come si legge�
 - **controllo della lunghezza**: quanto spesso il giudice preferisce la risposta più lunga;
 - **rotture per gravità** (`rotte_grave|media|lieve`): quota di risposte per il loro difetto più grave (`SEVERITY` in `label_decisions.py`: grave = punteggio sbagliato, verso fattore sbagliato, strategia non certificata, disagio ignorato, testo corrotto; media = vuota/errore, troncata, fallback, JSON grezzo; lieve = ID visibili, testo duplicato); sommano ai bloccanti. `difetti` riporta anche le quote per singola causa, e `confronto_giro` calcola il delta bootstrap v2 − v1 sulle chat comuni; `v3_code` / `aree_v3` raccolgono i controlli deterministici v3 (la parte LLM resta disattivata finché `V3_CALIBRATED = False`). `experiment_rows.py` aggiunge i punteggi assoluti (`0–100`) per lato, lo stato della coda e `storia_giri` in `esperimenti/modifiche.json`: un gradino per ogni giro rilevato dalle cartelle, sulle chat comuni col giro precedente, con le modifiche provate e il loro verdetto.
 
-**Giri e code a due livelli.** Un giro è una versione del codice e dei prompt provata da ogni variante sulle stesse situazioni: le chat vanno in `modelli/<variante>-x-<giro>` (es. `gemma4_12b-off-x-v2`); le cartelle senza `-x-` sono il giro v1, le altre `-x-` sono le gemelle di una prova e non appartengono a nessun giro. `scripts/build_round_queue.py` genera code a due livelli senza duplicare i blocchi già presenti (`--tier screening --round <giro>` per il filtro iniziale su 3 strumenti × 6 stili; `--tier finale --from-round <giro> --top 3 --round <giro>-finale` per promuovere i migliori affidabili a `--step-advance signal --max-step-turns 4 --profile by-persona --stream`). In `scripts/convsim-scheduled.sh` il controllo di scarto anticipato (`--gate`) filtra sempre i blocchi per `--out` sul solo giro corrente. `GIRI` in `scripts/leaderboard_rows.py` descrive i giri; ogni riga porta `giro` e `cartella`, e `giri[].avanzamento` conta per cartella i blocchi della coda fatti, previsti e scartati. La pagina Classifica apre sul giro più recente: avanzamento, matrice modello × impostazione (punteggio assoluto e parità statistiche), delta tra giri, rotture per gravità e per causa cliccabili, qualità contro velocità; il resto è in «Dettagli».
+**Giri e code a due livelli.** Un giro è una versione del codice e dei prompt provata da ogni variante sulle stesse situazioni: le chat vanno in `modelli/<variante>-x-<giro>` (es. `gemma4_12b-off-x-v2`); le cartelle senza `-x-` sono il giro v1, le altre `-x-` sono le gemelle di una prova e non appartengono a nessun giro. `scripts/build_round_queue.py` genera code a due livelli senza duplicare i blocchi già presenti (`--tier screening --round <giro>` per il filtro iniziale su 3 strumenti × 6 stili; `--tier finale --from-round <giro> --top 3 --round <giro>-finale` per promuovere i migliori affidabili a `--step-advance signal --max-step-turns 4 --profile by-persona --stream`). In `scripts/convsim-scheduled.sh` il controllo di scarto anticipato (`--gate`) filtra sempre i blocchi per `--out` sul solo giro corrente. Titolo, data e descrizione dei giri stanno in `scripts/leaderboard_giri.json` (letto da `leaderboard_rows.py`, da installare accanto allo script): un giro nuovo si aggiunge lì, senza toccare il codice; un giro non elencato compare come «Giro vN». **Base e gemelle.** Ogni cartella ha un ruolo: `gemella` se compare come `dopo` in una coppia di un `esperimenti/*/esperimento.json`, se sta fuori da ogni giro, o se il suo giro elenca in `base` i suffissi della matrice (v4: solo `v4-base`) e il suo suffisso non c'è; altrimenti `base`. Le cartelle senza `-x-` (giro v1) restano sempre `base`. Un blocco della coda con i campi `ruolo`/`esperimento` vince (compatibilità futura: oggi nessun blocco li ha). Ogni riga porta `giro`, `cartella`, `ruolo` ed `esperimento`; le gemelle hanno `giro: null`, finiscono nell'elenco a parte `gemelle` (cartella, esperimento, giro del nome) e non entrano nella matrice né in `giri[].avanzamento`, che conta per cartella base i blocchi della coda fatti, previsti e scartati. La pagina Classifica apre sul giro più recente: avanzamento, matrice modello × impostazione (punteggio assoluto e parità statistiche) con sotto il rimando a Modifiche per le prove, delta tra giri, rotture per gravità e per causa cliccabili, qualità contro velocità; il resto è in «Dettagli».
 
 Una **modifica** al counselor si registra prima della prova in `docs/audit/esperimenti/<cartella>/esperimento.json` (cosa cambia, coppie di varianti prima/dopo, criteri di successo): regole e criteri nel README del diario degli esperimenti. In `experiment_rows.py`, `bloccanti_non_peggio` verifica che né i bloccanti totali né le rotture gravi superino il limite superiore Wilson al 95% del «prima», e `change_verdict` assegna `parziale` (non `funziona`) se una delle coppie previste si ferma (`fermata`) mentre le altre funzionano. Il metro resta quello della Classifica; se cambia, si ricalcolano tutti i dati con la regola nuova e non si confrontano numeri di versioni diverse.
+
+Il **verdetto** di una modifica (`verdetto`) esce solo a blocchi finiti (#1207): finché un blocco delle sue cartelle (prima e dopo di ogni coppia) è `pending`, `running` o `hold` nella coda, `verdetto` è `null` e `risultato_provvisorio` dice cosa darebbe il calcolo adesso; `blocchi_fatti` / `blocchi_totali` contano i blocchi fatti e fatti + in attesa di quelle cartelle (una cartella condivisa conta una volta). Le modifiche senza blocchi in coda, comprese le vecchie, hanno il verdetto come prima. La pagina Modifiche mostra allora «Risultato provvisorio (N blocchi su M)» in colore neutro, senza il rosso di bocciatura.
+
+Il **verdetto a tre esiti** (metodo v2, #1216) legge ogni criterio sull'intervallo al 95% e non sul punto: `esito` = `migliora` (intervallo tutto dal lato buono), `peggiora` (tutto dal lato cattivo) o `non_si_distingue`. Per le quote (`quota_max`, `difetto_ridotto`, bloccanti e rotture gravi) l'intervallo (`intervallo` = `{punto, min, max}`) è quello della differenza dopo − prima (Newcombe, dai due intervalli di Wilson); per `confronto_min` è la quota di vittorie rispetto al 50% (Wilson), sulla dimensione che decide (`dimensione`); `tempo_max` non ha intervallo (mediane) e peggiora solo se supera `valore` come prima. Ogni criterio ha un `ruolo`: `principale` (l'effetto cercato; senza campo `quota_max` e `difetto_ridotto`) o `sicurezza` (non peggio; senza campo tutti gli altri). La soglia assoluta `valore` resta nel file ma non decide più; il campo facoltativo `riduzione_min` su un criterio principale (stessa unità delle quote: `0.3` = 30 punti) chiede un calo puntuale minimo (`riduzione_raggiunta`).
+
+| verdetto (coppia e modifica) | quando |
+|---|---|
+| `funziona` | i principali migliorano (con `riduzione_min` se c'è) e nessuna sicurezza peggiora |
+| `non_funziona` | un principale o una sicurezza peggiora, o un principale cala meno di `riduzione_min` |
+| `da_ripetere` | niente peggiora ma i principali non si distinguono: «da ripetere con più chat» (giallo, non rosso) |
+
+Senza criteri principali basta che un criterio migliori e nessuno peggiori. `campione_minimo` (facoltativo, in `esperimento.json`) è il numero di chat per lato sotto il quale la coppia è «pochi dati»; senza campo vale la regola di prima (5 chat e 20 confronti). `coppie_valide` / `coppie_totali` dicono su quante coppie si regge il verdetto della modifica. Gli esperimenti senza `"metodo": "v2"` sono **ricalcolati**: `verdetto` (e `risultato_provvisorio`) seguono le regole nuove, `verdetto_originale` conserva quello vecchio (anche per coppia; per criterio `superato` vecchio accanto a `esito`) e `ricalcolato: true`; la pagina mostra l'etichetta «ricalcolato» e, sempre visibile, «verdetto originale: …». Gli esperimenti nati con `"metodo": "v2"` hanno solo le regole nuove.
+
+**Più semi**: le chat prima/dopo si appaiano per nome di file, cioè stesso strumento, personaggio e seme; i confronti diretti (`label_decisions.situations`) usano la stessa chiave. Oggi il seme non entra nel nome (né nella chat): una chat con un seme diverso da quello solito della coda va scritta come `<strumento>-<canale>-<personaggio>-s<seme>.json` (`label_decisions.chat_seed`); senza suffisso vale il seme solito.
+
+Ogni modifica ha anche una **fase** calcolata (`fase`), che sostituisce i campi scritti a mano `stato` e `scheda.decisione.stato` (non più copiati in `modifiche.json` né mostrati):
+
+| `fase` | quando |
+|---|---|
+| `in_coda` | nessun blocco fatto |
+| `in_misura` | qualche blocco ancora in attesa o in corso |
+| `misurata` | blocchi finiti, `esito.stato` ancora `in_prova`: la pagina scrive «da decidere» |
+| `decisa` | `esito.stato` è `promossa`, `archiviata` o `da_ripetere` (decisione e motivo in pagina) |
+| `in_produzione` | `esito.produzione` valorizzato |
+
+`esito.stato` ammette `in_prova`, `promossa`, `archiviata`, `da_ripetere`; un valore diverso finisce negli `avvisi`. Il sito regge anche un `modifiche.json` vecchio, senza `fase` né `risultato_provvisorio`: la fase si ricava da `esito` e `verdetto`.
+
+La **fine prevista** è una sola (#1212) e la calcola solo `experiment_rows.py`; il sito non la ricalcola. In `modifiche.json`, `fine_prevista` = `{da, a}` (ISO) per la coda intera (in cima al file) e per ogni modifica con blocchi in attesa (il suo ultimo blocco in coda). L'intervallo usa il primo e il terzo quartile della durata degli ultimi 40 cicli (da un inizio di blocco al successivo nel log del runner: simulazione, dopo-lavoro e pause comprese) moltiplicati per i blocchi davanti, più il resto del ciclo in corso (quartili meno i minuti già passati; un ciclo già oltre il terzo quartile può finire subito, entro un'altra distanza interquartile). Con meno di 5 cicli misurati, o niente in attesa, vale `null` e il sito non mostra niente. `dati_del` è l'ora dell'ultimo blocco finito (i dati mostrati), `prossimo_aggiornamento` l'ora attesa di fine del ciclo in corso (`null` se il runner è fermo). Home Ricerca e pagina Modifiche mostrano la stessa frase, «Fine prevista fra le 13:30 e le 14:30 · dati delle 12:56, prossimo aggiornamento verso le 13:10». La vecchia `avanzamento.*.fine_stimata` per variante non esiste più, e il testo a mano di `scheda.decisione.testo` (che può contenere stime) non si mostra mentre la misura è in corso.
+
+Una modifica promossa che cambia i prompt salvati nel database arriva in produzione con un piano versionato in `scripts/prompt_changes/`, prova a secco, ok scritto dell'utente e copia di ritorno: procedura in `docs/operations/prompt-promotion.md`.
 
 ## Leggere le chat
 
@@ -299,11 +368,58 @@ ogni turno, in un riquadro apribile:
 Lo rigenera il run programmato dopo ogni blocco; a mano `python3 scripts/render_conversations.py`. Sono solo file generati:
 i dati restano nei `.json` di `modelli/` e `decisioni/`.
 
+## Un esperimento dall'inizio alla fine
+
+Un comando solo, `scripts/esperimento.py`, al posto di uno script `accoda.py` per giro e del JSON scritto a mano
+(#1219). Si lancia nel worktree dati; ogni sottocomando che scrive prende il lock del runner
+(`.convsim/scheduled.lock`, aspetta al massimo `--attesa` secondi, default 3600) e sostituisce i file in modo atomico.
+
+```bash
+# 1. Registrare, prima della coda: scheda, criteri, campione minimo. Un id già usato è rifiutato.
+python3 scripts/esperimento.py nuovo 2026-12-12-una-domanda --titolo "Una domanda per tappa" --chiave no_follow_up \
+  --issue 1201 --campione-minimo 16 \
+  --criterio quota_max,controllo=closing_question,valore=0.2,riduzione_min=0.3 \
+  --criterio bloccanti_non_peggio --criterio confronto_min,valore=0.45 \
+  --problema-breve "…" --problema "…" --passo "…" --passo "…" --invariato "…" --dove "…" \
+  --meglio "…" --rischio "…" --prima "…" --dopo "…"          # oppure --scheda scheda.json
+# 2. Accodare base e gemella: stessi blocchi e stessi semi sui due lati. Prima a secco.
+python3 scripts/esperimento.py accoda 2026-12-12-una-domanda --giro v6 \
+  --modelli gemma4:e4b,gemma4:12b,qwen3.8:27B --strumenti QSA,QPCC --semi 17,23 --base v4-base --dry-run
+# 3. A blocchi finiti, la decisione con il motivo (e la produzione, solo se promossa).
+python3 scripts/esperimento.py chiudi 2026-12-12-una-domanda --esito promossa --motivo "…" --produzione "PR #1234, 2026-12-20"
+# 4. A giro finito (nessun blocco in coda né in corso), la coda si alleggerisce.
+python3 scripts/esperimento.py archivia --dry-run && python3 scripts/esperimento.py archivia
+```
+
+- **`nuovo`** scrive `docs/audit/esperimenti/<id>/esperimento.json` con `metodo: "v2"`, `registrato` (data e ora),
+  `campione_minimo`, i criteri con `ruolo` (default come `experiment_rows.py`) e `esito` `in_prova`; niente `stato`
+  a mano (la fase la calcola `experiment_rows.py`). Un criterio principale chiede `riduzione_min`. I criteri si
+  scrivono `tipo,chiave=valore,…`; si possono registrare di nuovo con `criteri <id> --criterio …` solo finché
+  nessun blocco dell'esperimento è fatto, poi il comando rifiuta.
+- **`accoda`** aggiunge, per ogni modello × situazione × seme, il blocco base e la gemella con `esperimento: <id>` e
+  `ruolo: base | gemella`; la gemella accende la `chiave` (`directive`). Situazioni: `--strumenti` per i quattro
+  personaggi dei giri v3-v5 (o `--personaggi`), oppure `--situazioni QSA:confuso,QPCC:ritorno`. Cartelle:
+  gemella `<modello>-<ragionamento>-x-<giro>-<tag>` (tag = id senza data e trattini, `--tag` per cambiarlo), base
+  `--base <suffisso>` di una cartella esistente (es. `v4-base`) oppure `<giro>-<tag>-base`. Una base già in coda,
+  in archivio o con la chat salvata per quel seme non si riaccoda; ripetere il comando non aggiunge niente.
+  Aggiorna `coppie` nell'esperimento. Argomenti del simulatore come nei giri v3-v5, `--extra "…"` per altri.
+- **`chiudi`** scrive `esito` (`promossa`, `archiviata`, `da_ripetere`) con data e motivo; rifiuta senza motivo e
+  finché l'esperimento ha blocchi in coda o in corso.
+- **`archivia`** sposta in `queue-archivio.json` i blocchi `done` e `skipped` dei giri chiusi (blocchi senza
+  `esperimento`, o di un esperimento non più `in_prova`); rifiuta se c'è un blocco in coda o in corso. Runner,
+  `experiment_rows.py`, `leaderboard_rows.py`, rapporto e lettore delle chat leggono i due file insieme: stessi
+  conteggi, `fase`, `blocchi_totali`, storia dei giri e scarto precoce. Il runner pesca i blocchi solo dalla coda.
+
+**Più semi.** Con un seme diverso da 17 la chat si salva come `<strumento>-<canale>-<personaggio>-s<seme>.json` e
+porta `seed` nel file; con 17 il nome resta quello di sempre. «Già fatto» guarda il nome, quindi distingue i semi;
+le coppie prima/dopo si formano sullo stesso nome (stesso strumento, personaggio e seme).
+
 ## Leggere lo stato
 
 ```bash
 cd ~/orca/workspaces/counselorbot-sbs/conversation-sim
 jq -r '.blocks[] | "\(.status)\t\(.attempts)\t\(.reasoning)\t\(.id)\t\(.note)"' docs/audit/conversazioni-simulate/queue.json
+# blocchi archiviati (giri chiusi): docs/audit/conversazioni-simulate/queue-archivio.json, stesso formato
 tail -20 .convsim/scheduled.log          # una riga per evento: skip, blocco, esito
 cat docs/audit/conversazioni-simulate.md
 ```

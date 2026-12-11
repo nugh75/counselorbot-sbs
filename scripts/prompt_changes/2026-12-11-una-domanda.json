@@ -1,0 +1,291 @@
+{
+  "id": "2026-12-11-una-domanda",
+  "issue": 1201,
+  "note": "#1201 una domanda per tappa, all'apertura",
+  "changes": [
+    {
+      "scope": "config",
+      "key": "prompt_factor",
+      "label": "ancora fattori QSA",
+      "before": [
+        "[ANCHOR] Close with ONE short question that ties the reading to the student's own experience, drawn from what this student has actually said and from the factors just read - not from a fixed set of openers. Vary it between steps and never reuse a closing formula the conversation already carries. One question, at the very end, and nothing after it. This step explains and asks; it does not advise."
+      ],
+      "after": "[ANCHOR] Close by tying the reading, in one or two sentences, to what this student has actually said, without a question - not with a fixed formula, and never reusing a closing the conversation already carries. Nothing after it. This step explains; it does not ask and does not advise."
+    },
+    {
+      "scope": "config",
+      "key": "prompt_qpcc_factor",
+      "label": "ancora fattori QPCC",
+      "before": [
+        "[ANCHOR] Close with ONE short question that ties the reading to the student's own experience, drawn from what this student has actually said and from the factors just read - not from a fixed set of openers. Vary it between steps and never reuse a closing formula the conversation already carries. One question, at the very end, and nothing after it. This step explains and asks; it does not advise."
+      ],
+      "after": "[ANCHOR] Close by tying the reading, in one or two sentences, to what this student has actually said, without a question - not with a fixed formula, and never reusing a closing the conversation already carries. Nothing after it. This step explains; it does not ask and does not advise."
+    },
+    {
+      "scope": "config",
+      "key": "prompt_savickas_interview",
+      "label": "Savickas: una domanda principale per tappa",
+      "before": [
+        "Conduct a structured narrative interview, one question at a time."
+      ],
+      "after": "Conduct a structured narrative interview: one main question per step, asked at its opening."
+    },
+    {
+      "scope": "config",
+      "key": "prompt_savickas_interview",
+      "label": "Savickas: niente follow-up",
+      "before": [
+        "When you receive short answers, ask ONE concrete follow-up, then wait for the next answer. For each step ask few questions: one main question and at most two follow-ups."
+      ],
+      "after": "After the main question ask no follow-up questions: give back what the person said in their own words; if the answer is short, say they can add an example if they wish."
+    },
+    {
+      "scope": "config",
+      "key": "prompt_savickas_interview",
+      "label": "Savickas: limite in scambi",
+      "before": [
+        "When the step is complete (or you reach the limit),"
+      ],
+      "after": "When the step is complete (or after about five exchanges),"
+    },
+    {
+      "scope": "config",
+      "key": "prompt_savickas_interview",
+      "label": "Savickas: restituzione senza verifica",
+      "before": [
+        "Periodically restate briefly what has emerged to check understanding."
+      ],
+      "after": "Periodically restate briefly what has emerged."
+    },
+    {
+      "scope": "config",
+      "key": "prompt_qpcc_interview",
+      "label": "QPCC: niente follow-up",
+      "before": [
+        "For each step ask ONE open main question tied to the area, listen, and add at most two concrete follow-up micro-questions. When you receive short answers, invite a real example. When the area is covered (or you reach the follow-up limit) "
+      ],
+      "after": "For each step ask ONE open main question tied to the area, at its opening, then listen: ask no follow-up questions. When you receive short answers, say they can add a real example if they wish. When the area is covered (or after about five exchanges) "
+    },
+    {
+      "scope": "config",
+      "key": "prompt_futuro_interview",
+      "label": "Futuro: una domanda per tappa",
+      "before": [
+        "Ask exactly ONE open question per turn on a single aspect, never a list of questions, using the person's own words; explore other aspects in later turns only if needed."
+      ],
+      "after": "Ask exactly ONE open question per step, at its opening, on a single aspect, using the person's own words; in later turns ask no further questions: give back what they said and, if useful, name one aspect they could add."
+    },
+    {
+      "scope": "config",
+      "key": "prompt_savickas_summary",
+      "label": "Savickas: sintesi senza domanda",
+      "before": [
+        " End with a reflection question useful for the next step. On the last line"
+      ],
+      "after": " On the last line"
+    },
+    {
+      "scope": "config",
+      "key": "prompt_qpcc_summary",
+      "label": "QPCC: sintesi senza domanda",
+      "before": [
+        " End with a reflection question useful for the next step. On the last line"
+      ],
+      "after": " On the last line"
+    },
+    {
+      "scope": "config",
+      "key": "prompt_futuro_summary",
+      "label": "Futuro: sintesi senza domanda",
+      "before": [
+        " End with a reflective question about what they take away. On the last line"
+      ],
+      "after": " On the last line"
+    },
+    {
+      "scope": "guided_step",
+      "key": "savickas-q1",
+      "label": "Savickas: niente follow-up",
+      "before": [
+        "Wait for the answer before asking one useful follow-up in a later turn."
+      ],
+      "after": "Ask no follow-up question: when they answer, give back what emerged in their words."
+    },
+    {
+      "scope": "guided_step",
+      "key": "savickas-q2",
+      "label": "Savickas: niente follow-up",
+      "before": [
+        "Wait for the answer before asking one useful follow-up in a later turn."
+      ],
+      "after": "Ask no follow-up question: when they answer, give back what emerged in their words."
+    },
+    {
+      "scope": "guided_step",
+      "key": "savickas-q3",
+      "label": "Savickas: niente follow-up",
+      "before": [
+        "Wait for the answer before asking one useful follow-up in a later turn."
+      ],
+      "after": "Ask no follow-up question: when they answer, give back what emerged in their words."
+    },
+    {
+      "scope": "guided_step",
+      "key": "savickas-q4",
+      "label": "Savickas: niente follow-up",
+      "before": [
+        "Wait for the answer before asking one useful follow-up in a later turn."
+      ],
+      "after": "Ask no follow-up question: when they answer, give back what emerged in their words."
+    },
+    {
+      "scope": "guided_step",
+      "key": "savickas-q5",
+      "label": "Savickas: niente follow-up",
+      "before": [
+        "Wait for the answer before asking one useful follow-up in a later turn."
+      ],
+      "after": "Ask no follow-up question: when they answer, give back what emerged in their words."
+    },
+    {
+      "scope": "guided_step",
+      "key": "qpcc-comunicazione",
+      "label": "QPCC: niente follow-up",
+      "before": [
+        "Stay with this area: exactly ONE question per turn on what they do, how they choose and what it produces; explore other aspects in later turns only if needed.",
+        "Stay with this area: exactly ONE question per turn on what they do, how they choose and what it produces."
+      ],
+      "after": "Stay with this area: after the opening question ask no further questions; give back what they do, how they choose and what it produces, in their words."
+    },
+    {
+      "scope": "guided_step",
+      "key": "qpcc-controllo",
+      "label": "QPCC: niente follow-up",
+      "before": [
+        "Stay with this area: exactly ONE question per turn on what they do, how they choose and what it produces; explore other aspects in later turns only if needed.",
+        "Stay with this area: exactly ONE question per turn on what they do, how they choose and what it produces."
+      ],
+      "after": "Stay with this area: after the opening question ask no further questions; give back what they do, how they choose and what it produces, in their words."
+    },
+    {
+      "scope": "guided_step",
+      "key": "qpcc-controllo",
+      "label": "QPCC: altra scala nominata",
+      "before": [
+        "touch the other scale in a later turn only if needed"
+      ],
+      "after": "name the other scale in a later turn only if useful, without a question"
+    },
+    {
+      "scope": "guided_step",
+      "key": "qpcc-volizione",
+      "label": "QPCC: niente follow-up",
+      "before": [
+        "Stay with this area: exactly ONE question per turn on what they do, how they choose and what it produces; explore other aspects in later turns only if needed.",
+        "Stay with this area: exactly ONE question per turn on what they do, how they choose and what it produces."
+      ],
+      "after": "Stay with this area: after the opening question ask no further questions; give back what they do, how they choose and what it produces, in their words."
+    },
+    {
+      "scope": "guided_step",
+      "key": "qpcc-volizione",
+      "label": "QPCC: altro aspetto nominato",
+      "before": [
+        "Explore the other aspect in a later turn only if needed."
+      ],
+      "after": "Name the other aspect in a later turn only if useful, without a question."
+    },
+    {
+      "scope": "guided_step",
+      "key": "qpcc-elaborazione",
+      "label": "QPCC: niente follow-up",
+      "before": [
+        "Stay with this area: exactly ONE question per turn on what they do, how they choose and what it produces; explore other aspects in later turns only if needed.",
+        "Stay with this area: exactly ONE question per turn on what they do, how they choose and what it produces."
+      ],
+      "after": "Stay with this area: after the opening question ask no further questions; give back what they do, how they choose and what it produces, in their words."
+    },
+    {
+      "scope": "guided_step",
+      "key": "qpcc-elaborazione",
+      "label": "QPCC: altro aspetto nominato",
+      "before": [
+        "Explore the other aspect in a later turn only if needed."
+      ],
+      "after": "Name the other aspect in a later turn only if useful, without a question."
+    },
+    {
+      "scope": "guided_step",
+      "key": "qpcc-convinzioni",
+      "label": "QPCC: niente follow-up",
+      "before": [
+        "Stay with this area: exactly ONE question per turn on what they do, how they choose and what it produces; explore other aspects in later turns only if needed.",
+        "Stay with this area: exactly ONE question per turn on what they do, how they choose and what it produces."
+      ],
+      "after": "Stay with this area: after the opening question ask no further questions; give back what they do, how they choose and what it produces, in their words."
+    },
+    {
+      "scope": "guided_step",
+      "key": "qpcc-convinzioni",
+      "label": "QPCC: altri aspetti nominati",
+      "before": [
+        "Explore other aspects in later turns only if needed."
+      ],
+      "after": "Name other aspects in later turns only if useful, without a question."
+    },
+    {
+      "scope": "guided_step",
+      "key": "qpcc-sintesi",
+      "label": "QPCC: sintesi senza domanda",
+      "before": [
+        "End with one reflection question and [[AVANZA_STEP]] on the last line."
+      ],
+      "after": "Put only [[AVANZA_STEP]] on the last line."
+    },
+    {
+      "scope": "guided_step",
+      "key": "futuro-accende",
+      "label": "Futuro: restituzione senza domande",
+      "before": [
+        "In later turns explore, one aspect at a time, what they learn informally in those moments, what they would do even without a reward, and what makes them want to continue."
+      ],
+      "after": "In later turns, without new questions, give back one aspect at a time: what they learn informally in those moments, what they would do even without a reward, and what makes them want to continue."
+    },
+    {
+      "scope": "guided_step",
+      "key": "futuro-accende",
+      "label": "Futuro: esempio restituito",
+      "before": [
+        "if an example comes, ask what exactly they do in it."
+      ],
+      "after": "if an example comes, give back what exactly they do in it."
+    },
+    {
+      "scope": "guided_step",
+      "key": "futuro-riconosco",
+      "label": "Futuro: confronto descrittivo",
+      "before": [
+        "compare their choice with the data in a descriptive, tentative way and ask what they recognise or what does not fit"
+      ],
+      "after": "compare their choice with the data in a descriptive, tentative way, saying what seems to fit and what does not"
+    },
+    {
+      "scope": "guided_step",
+      "key": "futuro-passo",
+      "label": "Futuro: passo restituito",
+      "before": [
+        "In later turns help them make it concrete but small: what exactly, when, with whom, and how they will notice it happened."
+      ],
+      "after": "In later turns, without new questions, help them make it concrete but small by giving back what exactly, when, with whom and how they will notice it happened, as far as they said it."
+    },
+    {
+      "scope": "guided_step",
+      "key": "futuro-passo",
+      "label": "Futuro: sintesi senza domanda",
+      "before": [
+        " Close by asking what they take away from the path. On the last line"
+      ],
+      "after": " On the last line"
+    }
+  ]
+}

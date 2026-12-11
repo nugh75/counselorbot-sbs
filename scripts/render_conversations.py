@@ -18,6 +18,7 @@ import json
 import os
 import sys
 
+import esperimento as E
 from label_decisions import AUDIT, DIM_NAMES, DIMS, aggregate
 
 CHAT = os.path.join(AUDIT, "chat")
@@ -31,12 +32,12 @@ KINDS = {"minimal": "risposta minima", "refuses": "rifiuta", "meaning": "chiede 
 
 
 def blocks() -> dict:
-    """{(out, INSTRUMENT, persona): queue block} for seed and date."""
-    q = json.load(open(os.path.join(AUDIT, "queue.json")))
+    """{(out, INSTRUMENT, persona) and (out, INSTRUMENT, persona, seed): queue block} for seed and date, from the
+    active queue and its archive (#1219). The seed key tells apart the chats of one situation run with two seeds."""
     out = {}
-    for b in q["blocks"]:
-        a = dict(zip(b["args"][::2], b["args"][1::2]))
-        out[(b["out"], a.get("--only", "").upper(), a.get("--personas"))] = b | {"seed": a.get("--seed")}
+    for b in E.queue_blocks(os.path.join(AUDIT, "queue.json")):
+        key, seed = (b["out"], (E.arg(b, "--only") or "").upper(), E.arg(b, "--personas")), E.arg(b, "--seed")
+        out[key] = out[key + (seed,)] = b | {"seed": seed}
     return out
 
 
@@ -197,7 +198,8 @@ def main() -> int:
         conv = json.load(open(path))
         dpath = os.path.join(AUDIT, "decisioni", rel)
         dec = json.load(open(dpath)) if os.path.exists(dpath) else None
-        block = q.get(("modelli/" + os.path.dirname(rel), conv["instrument"], conv.get("persona")))
+        key = ("modelli/" + os.path.dirname(rel), conv["instrument"], conv.get("persona"))
+        block = q.get(key + (str(conv["seed"]),)) if conv.get("seed") is not None else q.get(key)
         text, info = render(rel, conv, dec, block)
         md = os.path.join(CHAT, rel[:-5] + ".md")
         os.makedirs(os.path.dirname(md), exist_ok=True)

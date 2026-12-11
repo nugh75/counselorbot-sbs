@@ -73,6 +73,12 @@ Validazione senza avviare nulla:
 docker compose -f docker-compose.test.yml --env-file .env.test-instance.example config
 ```
 
+## Prompt promossi
+
+Un prompt provato qui arriva in produzione solo con un piano versionato, prova a
+secco e ok scritto dell'utente: `docs/operations/prompt-promotion.md`. Container
+del test per `scripts/prompt-change.sh`: `counselorbot_test_backend`.
+
 ## Primo avvio
 
 1. `cp .env.test-instance.example .env.test-instance` nella checkout principale;

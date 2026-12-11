@@ -178,6 +178,13 @@ def test_experiments_are_served_and_a_missing_file_is_reported(api):
     assert body["available"] is True and body["judge"] == "d1" and body["version"] == "v7"
     assert (body["updated"], body["minutes_per_block"], body["queued_blocks"]) == ("2026-12-06T21:03+01:00", 20, 330)
     assert body["changes"] == [{"id": "a", "coppie": []}]
+    assert (body["end"], body["data_from"], body["next_update"]) == (None, None, None)
+    write(root, library.EXPERIMENTS_FILE, json.dumps({"modifiche": [], "dati_del": "2026-12-11T12:56+01:00",
+                                                      "fine_prevista": {"da": "2026-12-11T13:30+01:00", "a": "2026-12-11T14:30+01:00"},
+                                                      "prossimo_aggiornamento": "2026-12-11T13:10+01:00"}))
+    body = client.get("/research/experiments").json()
+    assert body["end"] == {"da": "2026-12-11T13:30+01:00", "a": "2026-12-11T14:30+01:00"}
+    assert (body["data_from"], body["next_update"]) == ("2026-12-11T12:56+01:00", "2026-12-11T13:10+01:00")
 
 
 def test_chats_index_detail_and_round_channel(api):

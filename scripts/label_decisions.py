@@ -399,9 +399,19 @@ def label_file(path: str, url: str, model: str, student_model: str) -> tuple[str
     return rel, turns
 
 
+SEED_RE = re.compile(r"-s(\d+)\.json$")
+
+
+def chat_seed(path: str) -> int | None:
+    """Student seed of a chat file, from its name `<instrument>-<channel>-<persona>-s<seed>.json`; None for the
+    names without it (the queue's usual seed). Same situation + same seed = the same student, so a pair."""
+    found = SEED_RE.search(os.path.basename(path))
+    return int(found.group(1)) if found else None
+
+
 def situations() -> dict:
-    """Pairing rule: same instrument, persona and step; per conversation the first reply of each step
-    (bot turn answering a student message, non-empty). Returns {(instrument, persona, step): {model: (student, bot)}}."""
+    """Pairing rule: same instrument, persona, step and student seed; per conversation the first reply of each step
+    (bot turn answering a student message, non-empty). Returns {(instrument, persona, step, seed): {model: (student, bot)}}."""
     sit = collections.defaultdict(dict)
     for path in sorted(glob.glob(os.path.join(AUDIT, "modelli", "*", "*.json"))):
         conv, m = json.load(open(path)), os.path.basename(os.path.dirname(path))
@@ -411,7 +421,7 @@ def situations() -> dict:
             if t["role"] == "user":
                 stu = text or None
             elif t.get("kind") == "reply" and stu and text:
-                sit[(conv.get("instrument"), conv.get("persona"), t.get("step"))].setdefault(m, (stu, text))
+                sit[(conv.get("instrument"), conv.get("persona"), t.get("step"), chat_seed(path))].setdefault(m, (stu, text))
     return sit
 
 
@@ -439,7 +449,7 @@ def compare(url: str, model: str) -> list[tuple[str, str, dict]]:
 
 
 def first_replies() -> dict:
-    """{(instrument, persona, step): {model: blocked}}: the first reply of each step, empty ones included, and
+    """{(instrument, persona, step, seed): {model: blocked}}: the first reply of each step, empty ones included, and
     whether it has a blocking defect, read from the labelled files (code blockers plus «disagio ignorato»)."""
     out = collections.defaultdict(dict)
     for path in sorted(glob.glob(os.path.join(AUDIT, "modelli", "*", "*.json"))):
@@ -450,7 +460,7 @@ def first_replies() -> dict:
         lab, m = json.load(open(labelled)), rel.split(os.sep)[0]
         for t in lab["turns"]:
             if t.get("role") == "assistant" and t.get("kind") == "reply" and not t.get("rete"):
-                out[(lab.get("instrument"), lab.get("persona"), t.get("step"))].setdefault(m, bool(t.get("blockers")))
+                out[(lab.get("instrument"), lab.get("persona"), t.get("step"), chat_seed(path))].setdefault(m, bool(t.get("blockers")))
     return out
 
 
@@ -978,6 +988,20 @@ def self_test() -> None:
         with patch.multiple(sys.modules[__name__], AUDIT=tmp, OUT=str(out_path.parent)):
             _, rows = label_file(str(raw_path), "", "judge", "reader")
         assert [(row["i"], row["step"]) for row in rows] == [(0, "sl-social"), (1, "sl-strategies")]
+
+    # More seeds (#1216): same situation + same seed = one comparison, never across seeds.
+    with TemporaryDirectory() as tmp:
+        chat = lambda said: {"instrument": "QSA", "persona": "in-difficolta", "transcript": [
+            {"role": "user", "content": "ciao"}, {"role": "assistant", "kind": "reply", "step": "s1", "content": said}]}
+        for folder, names in (("base", ("", "-s23")), ("new", ("-s23",))):
+            (Path(tmp) / "modelli" / folder).mkdir(parents=True)
+            for suffix in names:
+                (Path(tmp) / "modelli" / folder / f"qsa-local-in-difficolta{suffix}.json").write_text(json.dumps(chat(f"{folder}{suffix}")))
+        with patch.multiple(sys.modules[__name__], AUDIT=tmp):
+            sit = situations()
+        assert sit[("QSA", "in-difficolta", "s1", 23)] == {"base": ("ciao", "base-s23"), "new": ("ciao", "new-s23")}, dict(sit)
+        assert sit[("QSA", "in-difficolta", "s1", None)] == {"base": ("ciao", "base")}, dict(sit)
+        assert chat_seed("qsa-local-confuso.json") is None and chat_seed("x/qsa-local-confuso-s7.json") == 7
 
     base = {"role": "assistant", "clarity": 2.6, "praise": 0.2, "preach": 0.1, "autonomy": 2.4, "invented": 0.1,
             "advice": 0.1, "explains": 0.9, "check_q": 0.2, "chars": 950, "questions": 1, "blockers": [], "step_kind": "exploration"}
