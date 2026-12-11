@@ -16,7 +16,9 @@ from fastapi import Depends, HTTPException, Request, status
 from . import auth
 
 # Sezioni del menu «Ricerca», nell'ordine in cui il frontend le mostra.
-RESEARCH_SECTIONS = ("home", "leaderboard", "experiments", "chats", "evaluations", "docs")
+# `playground` («Prova chat», #1232) apre la chat dell'app dall'istanza di test:
+# nessuna rotta sua, riusa le API della chat.
+RESEARCH_SECTIONS = ("home", "leaderboard", "experiments", "chats", "evaluations", "docs", "playground")
 
 _TRUE = {"1", "true", "yes", "on"}
 _REPO_ROOT = Path(__file__).resolve().parent.parent

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Bot, ClipboardCheck, FileText, GitCompare, GraduationCap, House, LayoutDashboard, MessageSquare, Route, Settings, Trophy, User, type LucideIcon } from 'lucide-react';
+import { BookOpen, Bot, ClipboardCheck, FileText, GitCompare, GraduationCap, House, LayoutDashboard, MessageSquare, MessagesSquare, Route, Settings, Trophy, User, type LucideIcon } from 'lucide-react';
 import { HeaderAccount, SignInLink } from './HeaderAccount';
 import { HeaderAreas } from './HeaderAreas';
 import { HeaderAISource } from './HeaderAISource';
@@ -36,6 +36,7 @@ const LINK_ICONS: Record<HeaderLinkKey, LucideIcon> = {
     'research-chats': MessageSquare,
     'research-evaluations': ClipboardCheck,
     'research-docs': FileText,
+    'research-playground': MessagesSquare,
 };
 
 const SEPARATOR = 'mx-1 h-5 w-px shrink-0 bg-line';
