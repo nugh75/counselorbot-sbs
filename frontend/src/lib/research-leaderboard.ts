@@ -9,6 +9,9 @@ export interface LeaderboardRow {
     // null per le chat gemelle di una prova (Ricerca → Modifiche).
     cartella?: string | null;
     giro?: string | null;
+    // «gemella» di un esperimento (con il suo id) o «base» del giro; assente nei file vecchi.
+    ruolo?: 'base' | 'gemella' | null;
+    esperimento?: string | null;
     ragionamento?: string | null;
     lettura?: string | null;
     chat?: number | null;

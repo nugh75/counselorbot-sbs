@@ -188,6 +188,14 @@ export default function ResearchLeaderboardPage() {
                         )}
                         {instrument !== 'all' && <Callout>{text('leaderboard.instrument.only', { name: instrument })}</Callout>}
                         {giroInfo && <ModelSettingMatrix rows={rows} giro={instrument === 'all' && channel !== 'api' ? giroInfo : undefined} text={text} />}
+                        {giroInfo && (
+                            <p className="text-xs text-ink-muted">
+                                {text('leaderboard.giro.twinsNote')}{' '}
+                                <Link href="/ricerca/modifiche" className="font-semibold text-link hover:underline">
+                                    {text('leaderboard.giro.twinsLink')}
+                                </Link>
+                            </p>
+                        )}
                         {rows.length === 0 ? (
                             !giroInfo && <Callout>{text('leaderboard.noRows')}</Callout>
                         ) : (
