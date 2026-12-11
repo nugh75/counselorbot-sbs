@@ -433,3 +433,48 @@ export function todaySummary(changes: Change[], decisions = 4): { measuring: Cha
             .slice(0, decisions),
     };
 }
+
+// Pagina «Modifiche»: ordine dei gruppi di schede (docs/proposte/riordino-test.md §3).
+export const PHASE_ORDER: ChangePhase[] = ['in_misura', 'misurata', 'decisa', 'in_produzione', 'in_coda'];
+
+// Schede raggruppate per fase, nell'ordine sopra; i gruppi vuoti non compaiono.
+// Fase dal file, ricavata per i file vecchi (changePhase).
+export function phaseGroups(changes: Change[]): { phase: ChangePhase; changes: Change[] }[] {
+    return PHASE_ORDER
+        .map((phase) => ({ phase, changes: changes.filter((c) => changePhase(c) === phase) }))
+        .filter((group) => group.changes.length > 0);
+}
+
+// «Dati delle 09:15 · prossimo aggiornamento verso le 09:24»: null se il file non ha l'ora dei dati.
+export function dataFreshness(
+    dataFrom: string | null | undefined, nextUpdate: string | null | undefined, locale: string, now: Date = new Date(),
+): { data: string; next: string | null } | null {
+    const data = clock(dataFrom, locale, now);
+    return data ? { data, next: clock(nextUpdate, locale, now) } : null;
+}
+
+// Verifiche del simulatore con un nome in parole semplici (i18n-research `experiments.check.*`);
+// le altre si mostrano col nome tecnico, come ripiego.
+export const KNOWN_CHECKS = ['closing_question', 'hold_closing_question', 'stage_announced', 'missing_stage_content'] as const;
+export type KnownCheck = (typeof KNOWN_CHECKS)[number];
+
+export function knownCheck(name: string | null | undefined): KnownCheck | null {
+    return name && (KNOWN_CHECKS as readonly string[]).includes(name) ? (name as KnownCheck) : null;
+}
+
+// Tabella compatta della scheda: «prima → dopo» senza i conteggi tra parentesi; per il
+// confronto diretto la quota di vittorie sulla dimensione decisiva. File vecchi: la misura com'è.
+export function compactMeasure(criterion: Criterion): string {
+    if (criterion.tipo === 'confronto_min' && criterion.intervallo) return `${Math.round(criterion.intervallo.punto * 100)}%`;
+    const shown = (criterion.valore_misurato ?? '').replace(/\s*\([^)]*\)/g, '').trim();
+    return shown || '–';
+}
+
+// Freccia dall'esito a tre valori: il verso dice dove va il numero (giù è meglio per le quote,
+// su per il confronto diretto); «same» se non si distingue o il calo richiesto non c'è. null nei file vecchi.
+export function criterionArrow(criterion: Criterion): 'down' | 'up' | 'same' | null {
+    if (!criterion.esito) return null;
+    if (criterion.esito === 'non_si_distingue' || criterion.riduzione_raggiunta === false) return 'same';
+    const higherIsBetter = criterion.tipo === 'confronto_min';
+    return (criterion.esito === 'migliora') === higherIsBetter ? 'up' : 'down';
+}

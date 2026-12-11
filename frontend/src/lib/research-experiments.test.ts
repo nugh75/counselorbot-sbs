@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node runs TypeScript files directly.
-import { baseline, changeHref, changeState, changeSummary, endEstimate, linkedChangeId, todaySummary, intervalWords, pairOutcome, pairState, pairVerdict, progressShare, topDefects } from './research-experiments.ts';
+import { baseline, changeHref, changeState, changeSummary, compactMeasure, criterionArrow, dataFreshness, knownCheck, endEstimate, linkedChangeId, phaseGroups, todaySummary, intervalWords, pairOutcome, pairState, pairVerdict, progressShare, topDefects } from './research-experiments.ts';
 import type { Change, ChangePair } from './research-experiments';
 
 const side = (difetti: Record<string, number>) => ({ turni: 10, bloccanti: 0.1, difetti, secondi: 5 });
@@ -177,4 +177,60 @@ test('the link to a change card opens that change, unknown ids are ignored', () 
     assert.equal(linkedChangeId(changes, href.split('?')[1]), '2026-12-09-niente rilancio');
     assert.equal(linkedChangeId(changes, '?modifica=missing'), null);
     assert.equal(linkedChangeId(changes, ''), null);
+});
+
+test('the changes page groups cards by phase in the agreed order and hides empty groups', () => {
+    const changes = [
+        change({ id: 'next', fase: 'in_coda' }),
+        change({ id: 'live', fase: 'in_produzione', esito: { stato: 'promossa', data: '2026-12-06', produzione: 'PR #1' } }),
+        change({ id: 'wait-a', fase: 'misurata', verdetto: 'da_ripetere' }),
+        change({ id: 'run', fase: 'in_misura', verdetto: null, risultato_provvisorio: 'non_funziona' }),
+        change({ id: 'wait-b', fase: 'misurata', verdetto: 'non_funziona' }),
+    ];
+    assert.deepEqual(phaseGroups(changes).map((g) => [g.phase, g.changes.map((c) => c.id)]), [
+        ['in_misura', ['run']], ['misurata', ['wait-a', 'wait-b']], ['in_produzione', ['live']], ['in_coda', ['next']],
+    ]);
+    assert.deepEqual(phaseGroups([]), []);
+    // Old files without `fase`: the phase is derived, as in the home page.
+    const legacy = phaseGroups([change({ id: 'old', esito: { stato: 'archiviata', data: '2026-11-01', produzione: null } }), change({ id: 'done', verdetto: 'funziona' })]);
+    assert.deepEqual(legacy.map((g) => [g.phase, g.changes.map((c) => c.id)]), [['misurata', ['done']], ['decisa', ['old']]]);
+});
+
+test('the freshness line shows the data time and the next update, or nothing', () => {
+    const now = new Date('2026-12-11T09:20:00+01:00');
+    const hm = (iso: string) => new Date(iso).toLocaleTimeString('it', { hour: '2-digit', minute: '2-digit' });
+    assert.deepEqual(dataFreshness('2026-12-11T09:15:16+01:00', '2026-12-11T09:24+01:00', 'it', now),
+        { data: hm('2026-12-11T09:15:16+01:00'), next: hm('2026-12-11T09:24+01:00') });
+    assert.deepEqual(dataFreshness('2026-12-11T09:15:16+01:00', null, 'it', now), { data: hm('2026-12-11T09:15:16+01:00'), next: null });
+    assert.equal(dataFreshness(undefined, undefined, 'it', now), null);
+    assert.equal(dataFreshness('x', 'y', 'it', now), null);
+});
+
+test('the compact cell: before → after without counts, the win share for the direct comparison', () => {
+    assert.equal(compactMeasure({ tipo: 'quota_max', valore_misurato: '77% (138) → 73% (140)' }), '77% → 73%');
+    assert.equal(compactMeasure({ tipo: 'bloccanti_non_peggio', valore_misurato: '7.3% → 7.5% (gravi 6.9% → 6.3%)' }), '7.3% → 7.5%');
+    assert.equal(compactMeasure({ tipo: 'confronto_min', valore_misurato: '40% · 39% · 43%', dimensione: 'clarity', intervallo: { punto: 0.3889, min: 0.29, max: 0.5 } }), '39%');
+    // Old files: no interval, the measure as written.
+    assert.equal(compactMeasure({ tipo: 'confronto_min', valore_misurato: '40% · 39% · 43%' }), '40% · 39% · 43%');
+    assert.equal(compactMeasure({ tipo: 'tempo_max', valore_misurato: '' }), '–');
+});
+
+test('the arrow follows the three-way outcome and the good side of each criterion', () => {
+    const quota = { tipo: 'quota_max', valore_misurato: '' } as const;
+    assert.equal(criterionArrow({ ...quota, esito: 'migliora' }), 'down');
+    assert.equal(criterionArrow({ ...quota, esito: 'peggiora' }), 'up');
+    assert.equal(criterionArrow({ ...quota, esito: 'non_si_distingue' }), 'same');
+    assert.equal(criterionArrow({ ...quota, esito: 'migliora', riduzione_raggiunta: false }), 'same');
+    assert.equal(criterionArrow({ tipo: 'confronto_min', valore_misurato: '', esito: 'migliora' }), 'up');
+    assert.equal(criterionArrow({ tipo: 'confronto_min', valore_misurato: '', esito: 'peggiora' }), 'down');
+    // Old files without outcome: no arrow.
+    assert.equal(criterionArrow({ ...quota, superato: true }), null);
+    assert.equal(criterionArrow({ ...quota, esito: null }), null);
+});
+
+test('known simulator checks get a plain name, unknown ones fall back to the technical name', () => {
+    assert.equal(knownCheck('closing_question'), 'closing_question');
+    assert.equal(knownCheck('missing_stage_content'), 'missing_stage_content');
+    assert.equal(knownCheck('new_check'), null);
+    assert.equal(knownCheck(undefined), null);
 });
