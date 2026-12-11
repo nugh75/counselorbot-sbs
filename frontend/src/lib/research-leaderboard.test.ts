@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
-import { ALL_GIRI, EXPERIMENTS_GIRO, absoluteRows, bestAbsolute, countExperimentRows, defaultGiro, discardedInGiro, filterRows, giroProgress, giroRows, intervalsOverlap, isExperimentRow, parseFolder, settingMatrix, headline, instrumentNames, isReliable, percent, score, scoreInterval, sortRows, tiedLeaders, winShare, type LeaderboardRow } from './research-leaderboard.ts';
+import { ALL_GIRI, EXPERIMENTS_GIRO, absoluteRows, bestAbsolute, countExperimentRows, defaultGiro, discardedInGiro, filterRows, giroProgress, giroRows, intervalsOverlap, isExperimentRow, parseFolder, settingMatrix, headline, instrumentNames, isReliable, modelsDistinct, percent, score, scoreInterval, sortRows, tiedLeaders, winShare, type LeaderboardRow } from './research-leaderboard.ts';
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { headerNavigation } from './header-navigation.ts';
 import type { ResearchSection } from './research-access';
@@ -166,4 +166,29 @@ test('discardedInGiro extracts stopped variants and keeps round twins out of gir
     assert.deepEqual(giroRows(rows, 'v2').map((r) => r.variante), ['v2']);
     assert.deepEqual(giroRows(rows, ALL_GIRI).map((r) => r.variante), ['v2']);
     assert.deepEqual(giroRows(rows, EXPERIMENTS_GIRO).map((r) => r.variante), ['twin']);
+});
+
+test('modelsDistinct answers yes, no or partly from the absolute 95% intervals', () => {
+    const base = { modello: 'x', canale: 'local', bloccanti: 0.05, chat: 10 } as LeaderboardRow;
+    const a = { ...base, variante: 'a', assoluto: 78, assoluto_min: 72, assoluto_max: 84 };
+    const b = { ...base, variante: 'b', assoluto: 75, assoluto_min: 70, assoluto_max: 80 };
+    const c = { ...base, variante: 'c', assoluto: 62, assoluto_min: 55, assoluto_max: 68 };
+    const partly = modelsDistinct([c, b, a]);
+    assert.equal(partly?.kind, 'partly');
+    assert.equal(partly?.top.variante, 'a');
+    assert.deepEqual(partly?.tied.map((r) => r.variante), ['b']);
+    assert.deepEqual(partly?.below.map((r) => r.variante), ['c']);
+    assert.equal(modelsDistinct([a, c])?.kind, 'yes');
+    assert.equal(modelsDistinct([a, b])?.kind, 'no');
+    // Come tiedLeaders: le varianti non affidabili non entrano nel confronto.
+    assert.equal(modelsDistinct([a, { ...c, bloccanti: 0.5 }]), null);
+});
+
+test('modelsDistinct stays silent without two intervals (old data files)', () => {
+    const base = { modello: 'x', canale: 'local', bloccanti: 0.05, chat: 10 } as LeaderboardRow;
+    assert.equal(modelsDistinct([]), null);
+    assert.equal(modelsDistinct([{ ...base, variante: 'a', assoluto: 78, assoluto_min: 72, assoluto_max: 84 }]), null);
+    // Righe senza intervallo (file dati vecchi) non contano: nessuna frase.
+    assert.equal(modelsDistinct([{ ...base, variante: 'a', assoluto: 78 }, { ...base, variante: 'b', assoluto: 70 }]), null);
+    assert.equal(modelsDistinct(ROWS), null);
 });
