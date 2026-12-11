@@ -19,6 +19,7 @@ import { ChatProviderError } from '@/lib/chat-stream';
 import { createStreamedMessage, type StreamedMessage } from '@/lib/streamed-message';
 import { canSelectPhase, emptyCheckpoint, emptyNavigation, explorationPayload, nextTargets, type ExplorationEvent, type GuidedCheckpoint } from '@/lib/guided-navigation';
 import { navigationCopy } from '@/lib/guided-navigation-copy';
+import { stageRequest } from '@/lib/guided-stage-request';
 import { chatErrorText } from '@/lib/i18n-personal-api';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
@@ -1441,7 +1442,7 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
                     // segnalare una risposta mancante.
                     const nextPhase = phases[phases.indexOf(currentPhase) + 1];
                     const reply = !cleanText && nextPhase ? `${t(advanceLabelKey(questionnaireType, currentPhase))}: ${getPhaseLabel(nextPhase)}` : cleanText;
-                    return await advanceSpeaking(reply, onPartial, () => advancePhase()) || undefined;
+                    return await advanceSpeaking(reply, onPartial, () => advancePhase(userMessage)) || undefined;
                 }
             }
             return cleanText || undefined;
@@ -1551,7 +1552,17 @@ export function GuidedChatInterface({ counselorId, scores, questionnaireType, on
         // scelgono le tappe rimaste (o si va alla sintesi quando non ne restano).
         if (stageIsFreeOrder) {
             const covered = [...new Set([...navigation.completed, currentPhase, ...stageCovered])];
-            const choice = nextTargets(phases, stageFreeIds, covered, currentPhase, accepted);
+            // #1230: la tappa nominata dallo studente vince sull'ordine.
+            const asked = stageRequest({ phases, freeIds: stageFreeIds, covered, current: currentPhase, message: userMessage, accepted,
+                labels: Object.fromEntries(stageFreeIds.map(id => [id, getPhaseLabel(id)])) });
+            if (asked?.mode === 'jump') {
+                saveCurrentCheckpoint();
+                setInput('');
+                stickToBottom.current = true;
+                setCurrentPhase(asked.target);
+                return true;
+            }
+            const choice = asked ?? nextTargets(phases, stageFreeIds, covered, currentPhase, accepted);
             if (choice.mode === 'choose') {
                 setStageChoices(choice.options);
                 setConfirmSynthesis(false);
