@@ -21,8 +21,21 @@ Verdict (`verdetto`, what the page shows first) per pair and per change:
   parziale        some planned pairs work and the rest stopped (`fermata`), without failing
 A change is non_funziona if one complete pair fails, funziona if every pair works, fermata if every pair
 stopped, parziale if some pairs work and the rest stopped, otherwise in_misura. `esito` in esperimento.json
-(promossa | archiviata | in_prova) is the decision taken on the verdict: promoted changes form the «base
-attuale» the next changes are measured against.
+(promossa | archiviata | da_ripetere | in_prova) is the decision taken on the verdict: promoted changes form the
+«base attuale» the next changes are measured against.
+
+Verdict only when the blocks are finished: while any queue block of the change's folders (prima and dopo of
+every pair) is pending, running or on hold, `verdetto` is null and `risultato_provvisorio` holds what the
+verdict would be now. `blocchi_fatti` / `blocchi_totali` count the done and done + waiting blocks of those
+folders. A change with no waiting block (older changes too) gets its verdict as before.
+
+Stage (`fase`), one per change, computed and never written by hand:
+  in_coda        no block done yet
+  in_misura      some blocks still pending or running
+  misurata       blocks finished, esito still in_prova: the decision is missing
+  decisa         esito.stato is promossa, archiviata or da_ripetere
+  in_produzione  esito.produzione is set
+The hand-written `stato` and `scheda.decisione.stato` are not copied to modifiche.json.
 
 Fixes (`"tipo": "correzione"`): a deterministic defect, measured directly on the simulated replies instead of
 twin chats. `metriche`: [{"nome", "difetto": one of DEFECTS, "strumenti": [...], "attivo_dal": ISO time the fixed
@@ -98,6 +111,8 @@ QUOTE = {
     "missing_stage_content": ("missing_stage_content", None),
 }
 SCHEDA_REQUIRED = ("problema_breve", "problema", "passi", "attese", "prima", "dopo")
+DECIDED = ("promossa", "archiviata", "da_ripetere")
+ESITI = ("in_prova", *DECIDED)
 
 
 def conversations(folder: str) -> dict[str, tuple[dict, dict]]:
@@ -205,6 +220,38 @@ def card_warnings(spec: dict) -> list[str]:
     """Missing fields of the plain-words card: without them nobody remembers, days later, what was changed."""
     card = spec.get("scheda") if isinstance(spec.get("scheda"), dict) else {}
     return [f"scheda senza «{key}»" for key in SCHEDA_REQUIRED if not card.get(key)]
+
+
+def esito_warnings(spec: dict) -> list[str]:
+    stato = (spec.get("esito") or {}).get("stato")
+    return [f"esito.stato «{stato}» non ammesso ({' | '.join(ESITI)})"] if stato and stato not in ESITI else []
+
+
+def without_manual_state(spec: dict) -> dict:
+    """The spec minus the hand-written states (`stato`, `scheda.decisione.stato`): `fase` replaces them."""
+    out = {k: v for k, v in spec.items() if k != "stato"}
+    card = out.get("scheda")
+    if isinstance(card, dict) and isinstance(card.get("decisione"), dict):
+        out["scheda"] = {**card, "decisione": {k: v for k, v in card["decisione"].items() if k != "stato"}}
+    return out
+
+
+def change_blocks(spec: dict, queue: dict) -> tuple[int, int]:
+    """(done, waiting) queue blocks of the change's folders; a folder shared by two pairs counts once."""
+    folders = {p[k] for p in spec.get("coppie") or [] for k in ("prima", "dopo") if p.get(k)}
+    rows = [queue[f] for f in sorted(folders) if f in queue]
+    return sum(r["done"] for r in rows), sum(r["pending"] for r in rows)
+
+
+def phase(esito: dict | None, started: bool, waiting: bool) -> str:
+    esito = esito or {}
+    if esito.get("produzione"):
+        return "in_produzione"
+    if esito.get("stato") in DECIDED:
+        return "decisa"
+    if not started:
+        return "in_coda"
+    return "in_misura" if waiting else "misurata"
 
 
 def queue_state() -> dict:
@@ -328,11 +375,13 @@ def fix_metrics(spec: dict) -> list[dict]:
 def measure(spec: dict, pairs: list, queue: dict | None = None, now: datetime.datetime | None = None) -> dict:
     queue = queue if queue is not None else queue_state()
     now = now or datetime.datetime.now().astimezone()
+    warnings = card_warnings(spec) + esito_warnings(spec)
     if spec.get("tipo") == "correzione":
         metrics = fix_metrics(spec)
-        warnings = card_warnings(spec)
-        return {**spec, "coppie": [], "metriche": metrics, "avvisi": warnings,
-                "verdetto": change_verdict([m["verdetto"] for m in metrics])}
+        verdict = change_verdict([m["verdetto"] for m in metrics])
+        started = any(m["risposte_dopo"] for m in metrics)
+        return {**without_manual_state(spec), "coppie": [], "metriche": metrics, "avvisi": warnings,
+                "verdetto": verdict, "fase": phase(spec.get("esito"), started, verdict == "in_misura")}
     rows = []
     for pair in spec["coppie"]:
         before, after = conversations(pair["prima"]), conversations(pair["dopo"])
@@ -347,11 +396,14 @@ def measure(spec: dict, pairs: list, queue: dict | None = None, now: datetime.da
                "avanzamento": {"prima": progress(pair["prima"], queue, now), "dopo": progress(pair["dopo"], queue, now)}}
         row["verdetto"] = pair_verdict(row)
         rows.append(row)
-    warnings = card_warnings(spec)
     for warning in warnings:
         print(f"{spec.get('id')}: {warning}", file=sys.stderr)
-    return {**{k: v for k, v in spec.items() if k != "coppie"}, "coppie": rows, "avvisi": warnings,
-            "verdetto": change_verdict([r["verdetto"] for r in rows])}
+    verdict = change_verdict([r["verdetto"] for r in rows])
+    done, waiting = change_blocks(spec, queue)
+    started = done > 0 or any(r["chat"] for r in rows)
+    return {**{k: v for k, v in without_manual_state(spec).items() if k != "coppie"}, "coppie": rows, "avvisi": warnings,
+            "verdetto": None if waiting else verdict, "risultato_provvisorio": verdict if waiting else None,
+            "blocchi_fatti": done, "blocchi_totali": done + waiting, "fase": phase(spec.get("esito"), started, waiting > 0)}
 
 
 def runner_status(queue_path: str = QUEUE) -> dict:
@@ -471,8 +523,9 @@ def _modification_round(spec: dict, ordered: list[str]) -> str | None:
 
 
 def _modification_row(spec: dict) -> dict:
-    return {"id": spec.get("id"), "titolo": spec.get("titolo"),
-            "verdetto": spec.get("verdetto"), "esito": (spec.get("esito") or {}).get("stato")}
+    return {"id": spec.get("id"), "titolo": spec.get("titolo"), "verdetto": spec.get("verdetto"),
+            "risultato_provvisorio": spec.get("risultato_provvisorio"), "fase": spec.get("fase"),
+            "esito": (spec.get("esito") or {}).get("stato")}
 
 
 def storia_giri(specs: list[dict], decisions_dir: str = L.OUT) -> list[dict]:
@@ -541,7 +594,8 @@ def self_test() -> int:
         hist = storia_giri([{"id": "fix1", "titolo": "Fix", "pr": 1147, "data": "2026-12-07", "verdetto": "funziona",
                              "esito": {"stato": "promossa", "data": "2026-12-07"}}], decisions_dir=dec)
         assert len(hist) == 2 and hist[0]["assoluto"] == 0.0 and hist[1]["assoluto"] == 100.0, hist
-        assert hist[1]["modifiche"] == [{"id": "fix1", "titolo": "Fix", "verdetto": "funziona", "esito": "promossa"}], hist
+        assert hist[1]["modifiche"] == [{"id": "fix1", "titolo": "Fix", "verdetto": "funziona", "risultato_provvisorio": None,
+                                         "fase": None, "esito": "promossa"}], hist
         convs = {"a.json": ({"transcript": [{"role": "assistant", "seconds": 5.0}]}, {"turns": [{"role": "assistant", "grid": {"G1": 3}, "blockers": ["ID visibili"]}]})}
         s = side(convs, {"a.json"})
         assert s["assoluto"] == 0.0 and s["rotte_lieve"] == 1.0 and s["rotte_grave"] == 0.0, s
@@ -573,6 +627,39 @@ def self_test() -> int:
         assert change_verdict(["funziona", "fermata"]) == "parziale"
         assert change_verdict(["fermata", "fermata"]) == "fermata"
         assert change_verdict(["funziona", "funziona"]) == "funziona"
+        # Verdict only when the blocks are finished (#1207).
+        chat = lambda blocked: ({"transcript": [{"role": "assistant", "seconds": 5.0}]},
+                                {"turns": [{"role": "assistant", "grid": {"G1": 3}, "blockers": ["troncata"] if blocked else []}]})
+        fake = {"base": {f"qsa-{i}.json": chat(False) for i in range(6)}, "new": {f"qsa-{i}.json": chat(True) for i in range(6)}}
+        h2h = [("base", "new", {d: 0.5 for d in DIMS})] * FEW_PAIRS
+        spec = {"id": "x", "data": "2026-12-11", "stato": "a mano", "scheda": {**{k: "x" for k in SCHEDA_REQUIRED}, "decisione": {"stato": "a mano", "testo": "t"}},
+                "coppie": [{"etichetta": "m", "prima": "base", "dopo": "new"}], "criteri": [{"tipo": "bloccanti_max", "valore": 0.2}],
+                "esito": {"stato": "in_prova", "produzione": None}}
+        row = lambda done, pending: {"done": done, "pending": pending, "stopped": 0, "note": "", "last": None}
+        now = datetime.datetime(2026, 12, 11, 12, 0)
+        real = globals()["conversations"]
+        globals()["conversations"] = lambda folder: fake.get(folder, {})
+        try:
+            running = measure(spec, h2h, {"base": row(16, 0), "new": row(7, 9), "_order": ["new"] * 9, "_minutes": 15.0}, now)
+            finished = measure(spec, h2h, {"base": row(16, 0), "new": row(16, 0), "_order": [], "_minutes": 15.0}, now)
+            old = measure(spec, h2h, {"_order": [], "_minutes": 15.0}, now)
+            decided = measure({**spec, "esito": {"stato": "da_ripetere"}}, h2h, {"base": row(16, 0), "new": row(16, 0)}, now)
+            live = measure({**spec, "esito": {"stato": "promossa", "produzione": "PR #1"}}, h2h, {}, now)
+            queued = measure({**spec, "coppie": [{"etichetta": "m", "prima": "a", "dopo": "b"}]}, h2h,
+                             {"a": row(0, 16), "b": row(0, 16)}, now)
+        finally:
+            globals()["conversations"] = real
+        assert running["coppie"][0]["verdetto"] == "non_funziona", running["coppie"][0]
+        assert (running["verdetto"], running["risultato_provvisorio"]) == (None, "non_funziona"), running
+        assert (running["blocchi_fatti"], running["blocchi_totali"], running["fase"]) == (23, 32, "in_misura"), running
+        assert (finished["verdetto"], finished["risultato_provvisorio"], finished["fase"]) == ("non_funziona", None, "misurata")
+        assert (old["verdetto"], old["blocchi_totali"], old["fase"]) == ("non_funziona", 0, "misurata"), old
+        assert (decided["fase"], decided["avvisi"]) == ("decisa", []), decided
+        assert live["fase"] == "in_produzione", live
+        assert (queued["fase"], queued["verdetto"], queued["blocchi_totali"]) == ("in_coda", None, 32), queued
+        assert "stato" not in running and running["scheda"]["decisione"] == {"testo": "t"}, running
+        assert spec["stato"] == "a mano" and spec["scheda"]["decisione"]["stato"] == "a mano"
+        assert esito_warnings({"esito": {"stato": "forse"}}) and not esito_warnings({"esito": {"stato": "da_ripetere"}})
     print("self-test ok")
     return 0
 
