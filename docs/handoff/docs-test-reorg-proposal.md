@@ -4,11 +4,11 @@ Milestone #59, issue madre #1204, compito Diario fd57c1df. Proposta: `docs/propo
 
 ## Stato
 
-Tutte le fette di codice sono in main e sul sito di test. Restano due passi che aspettano altro.
+Tutte le fette di codice sono in main e sul sito di test. Resta un passo: installare la fetta 8 a giro v5 finito.
 
 | # | Fetta | Issue | PR | Stato |
 |---|---|---|---|---|
-| 1 | Chiudere il v4 a mano | #1206 | — | **in attesa dell'ok dell'utente**; `esito` non scritto |
+| 1 | Chiudere il v4 a mano | #1206 (chiusa) | — | fatto: `esito` scritto con l'ok dell'utente (9db56276d) |
 | 2 | Verdetto solo a blocchi finiti, stato unico | #1207 | #1209 | fatto, installato |
 | 3 | Procedura test → produzione | #1208 | #1210 | fatto; niente applicato a nessun database |
 | 4 | Gemelle fuori dalla matrice | #1211 | #1213 | fatto, installato |
@@ -21,6 +21,8 @@ Tutte le fette di codice sono in main e sul sito di test. Restano due passi che 
 ## Fatto fuori dalle PR (worktree dati, sotto lock, commit espliciti)
 
 - Script installati: 8be196a10, 742fee49e, 2f44b9568, f45ab933c.
+- 9db56276d (fetta 1, ok dell'utente con la correzione del Timoniere): niente-rilancio archiviata (sostituita dal v5),
+  sintesi-copertura archiviata, sintesi-senza-domanda e tappe-a-scelta da ripetere con più semi.
 - 3d674f032: tolti `stato` e `scheda.decisione.stato` da 8 `esperimento.json`; corretto `dove` in una-domanda.
   Saltato `2026-12-06-prima-il-disagio` (formato del file non riproducibile): i campi restano, ma non sono più letti.
 
@@ -33,15 +35,15 @@ Tutte le fette di codice sono in main e sul sito di test. Restano due passi che 
 
 ## Prossimi passi
 
-1. Fetta 1, all'ok dell'utente (proposta: archiviare niente-rilancio, sintesi-copertura, tappe-a-scelta; ripetere
-   sintesi-senza-domanda): `scripts/esperimento.py chiudi <id> --esito … --motivo …`, poi chiudere #1206.
-2. Fetta 8, solo con 0 blocchi pending/running: passi nel corpo della PR #1223 (copia degli script con lock,
+1. Fetta 8, solo con 0 blocchi pending/running: passi nel corpo della PR #1223 (copia degli script con lock,
    `archivia --dry-run`, `archivia`, rigenerare le righe), poi commit con percorsi espliciti.
-3. Chiudere #1204 e la milestone quando 1 e 2 sono fatti.
+2. Chiudere #1204 e la milestone quando la fetta 8 è installata; compito fd57c1df a «fatto».
+3. Le due modifiche «da ripetere» si riaccodano con `scripts/esperimento.py accoda … --semi` dopo il passo 1 (decide il Timoniere quando).
 
 ## Blocchi e rischi
 
-- Le notifiche al Timoniere sono rimaste in coda (`recipient_not_ready`): l'ok sulla fetta 1 non è arrivato.
+- Le notifiche al Timoniere restano in coda (`recipient_not_ready`): gli avanzamenti si leggono qui.
+- Avanzamento 11/12: fetta 1 scritta e #1206 chiusa; un controllo in sottofondo aspetta la coda vuota per la fetta 8.
 - Ogni rebuild dell'istanza di test tiene il lock del runner: quattro rebuild sono costati al v5 circa 30 minuti.
 - I numeri delle etichette nelle pagine arrivano ogni 8 blocchi (`CONVSIM_POST_WORK_EVERY`).
 - Il giro v5 non compare nella matrice Modelli (ha solo cartelle gemelle): si legge in Modifiche.
