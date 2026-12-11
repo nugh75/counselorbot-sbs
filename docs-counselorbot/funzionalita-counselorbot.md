@@ -3383,24 +3383,36 @@ in tutte le lingue; l'indirizzo `/ricerca/classifica` non cambia.
 
 **Modifiche a schede per fase (#1222).** La pagina **Modifiche** raggruppa le modifiche per
 fase, in quest'ordine: **in misura**, **da decidere**, **decise**, **in produzione**, **in coda**;
-un gruppo vuoto non compare. In alto, accanto a «aggiornato alle HH:MM» e al blocco in corso, una
-riga dice l'ora dei dati e il prossimo aggiornamento previsto («dati delle 09:15, prossimo
-aggiornamento verso le 09:24»), così la pagina non sembra ferma tra un blocco e l'altro. Una fila
-di pulsanti mostra un solo gruppo o **Tutte**. Ogni scheda è chiusa e dice in poche righe: titolo,
-che cosa cambia, il verdetto oppure **Risultato provvisorio (N blocchi su M)** in colore neutro,
-su quante coppie si regge il verdetto, l'etichetta «ricalcolato» con il verdetto originale, la fine
-prevista se è in misura, la decisione con il motivo se è decisa e «in produzione dal…» se è in
-produzione. Per le modifiche con coppie gemelle, già a scheda chiusa, una tabella compatta ha una
-riga per modello e una colonna per criterio: in ogni cella «prima → dopo» (per il confronto diretto la
-quota di vittorie sulla dimensione decisiva) e una freccia dall'esito a tre valori (↓ o ↑ verso il lato
-buono se migliora, il verso opposto se peggiora, «=» se non si distingue), verde o rossa solo a verdetto
-dato; l'intervallo in parole è nel testo accessibile e compare sotto il numero a scheda aperta. Le
-coppie fermate o con pochi dati sono marcate («fermata», «pochi dati») senza colore di bocciatura; i
-file vecchi senza esito mostrano solo «prima → dopo». La tabella scorre in orizzontale sugli schermi
-stretti. Sotto: quando è stata scritta la regola e i link **[scheda]** (apre la scheda) e **[chat]**
-(chat gemelle della prima coppia). Il titolo apre la scheda con i dettagli di sempre: coppie, criteri con esito e
-intervallo in parole, scheda dell'esperimento, avvisi, grafici e i link alle chat gemelle. Il
-link della home (`?modifica=<id>`) apre quella scheda e ci porta lì. Base attuale resta sotto i
+un gruppo vuoto non compare. In alto una sola riga con l'ora: dati delle…, prossimo
+aggiornamento previsto, blocchi in coda e blocco in corso («dati delle 09:15, prossimo
+aggiornamento verso le 09:24 · 0 blocchi in coda, uno ogni ~10 min»), e sotto la fine prevista
+della coda se c'è. Una fila di pulsanti mostra un solo gruppo o **Tutte**.
+
+**Scheda leggibile (#1228).** Ogni scheda dice: titolo e, a destra, fase e decisione
+(«misurata · da decidere», «decisa · archiviata», «in produzione»; in misura il risultato
+provvisorio con i blocchi fatti), mai un verdetto. Sotto, **un solo esito a parole**, ricavato
+dagli esiti per modello e criterio e colorato con il semaforo comune: per esempio «Esito:
+funziona su 2 modelli su 3, peggiora autonomia su qwen3.8 27B». Un modello «funziona» se un
+effetto cercato migliora (senza effetti cercati, un criterio qualsiasi) e niente peggiora; i
+modelli fermati o con pochi dati restano fuori dal conto e sono contati a parte. Finché la misura
+non è finita l'esito è «provvisorio» e neutro. Poi la tabella: una riga per modello (il nome senza
+«senza ragionamento» quando resta distinto), una colonna per criterio con il nome in parole
+semplici (domande finali, domanda dopo sintesi o pausa, risposte rotte…) e il **confronto diretto
+con le tre dimensioni** (ascolto · chiarezza · autonomia). In ogni cella «prima→dopo» senza
+conteggi (69→72) e il segno dell'esito: ↓✓ o ↑✓ migliora, «=» non si distingue, ↓✗ o ↑✗
+peggiora, con la cella verde o rossa del semaforo solo a verdetto dato; al passaggio del mouse
+l'intervallo e il numero di casi. Sotto: il **punteggio del giudice** prima→dopo per modello
+(76→78 · 76→73 · 79→75), la legenda dei segni, la **decisione** («da prendere», «dopo la
+misura» o la decisione presa con il motivo) e **Confronta chat** con un link alle chat gemelle
+per ogni modello. Il «Prossimo passo» compare solo con la riprova scritta nella decisione (o il
+testo della scheda finché la modifica è in coda): a blocchi finiti il testo scritto prima non si
+mostra più. Tre pulsanti aprono sotto la scheda **Dettagli per modello** (l'esito di ogni
+modello, il verdetto della regola con «ricalcolato» e il verdetto originale, i criteri per esteso
+con l'intervallo, l'avanzamento, la regola, il metro e i grafici), **Cosa è stato cambiato** e
+**Un esempio dalle chat**. Nel metodo a tre esiti i criteri non mostrano più la soglia assoluta
+della regola vecchia. Le schede degli esperimenti v4 e precedenti si leggono allo stesso modo;
+senza esito per criterio vale la regola vecchia e la tabella mostra solo i numeri. Il link della
+home (`?modifica=<id>`) apre i dettagli di quella scheda e ci porta lì. Base attuale resta sotto i
 gruppi; storia dei giri e «Come si aggiunge una modifica» sono in fondo, chiuse. I file vecchi
 senza fase si leggono con la fase ricavata da esito e verdetto.
 
@@ -3496,8 +3508,8 @@ Pagine in italiano e in inglese.
 rileggono i dati da sole ogni 60 secondi mentre la scheda è visibile, e subito quando ci si
 torna sopra: filtri, posizione di scorrimento e pannelli aperti restano, l’aggiornamento avviene
 senza spinner a pagina intera e un errore di rete in sottofondo tiene i dati già mostrati. In alto
-una riga discreta riporta «aggiornato alle HH:MM»; in **Modifiche**, se l’API lo fornisce, la
-stessa riga indica anche il blocco in corso.
+una riga discreta riporta «aggiornato alle HH:MM»; in **Modifiche** la riga è una sola, con l’ora
+dei dati, la coda e, se l’API lo fornisce, il blocco in corso.
 
 **Fine prevista** (#1212). La home di Ricerca e la pagina **Modifiche** mostrano la stessa frase,
 per esempio «Fine prevista fra le 13:30 e le 14:30 · dati delle 12:56, prossimo aggiornamento

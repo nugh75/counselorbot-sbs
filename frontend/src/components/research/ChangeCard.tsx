@@ -1,14 +1,13 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight, MessageSquareQuote } from 'lucide-react';
 import type { ResearchTextKey } from '@/lib/i18n-research';
-import { isProvisional, pairOutcome, type Change, type ChangeCard, type ChangePair, type ExampleReply } from '@/lib/research-experiments';
+import type { ChangeCard, ExampleReply } from '@/lib/research-experiments';
 import { cn } from '@/lib/utils';
 
 type Text = (key: ResearchTextKey, values?: Record<string, string | number>) => string;
 
 // Scheda della modifica (Ricerca → Modifiche): cosa è stato fatto, in parole semplici,
-// prima dei numeri. Testi da esperimento.json → `scheda`; «Com'è andata» dai dati.
+// prima dei numeri. Testi da esperimento.json → `scheda`.
 
 function Section({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
     return (
@@ -108,75 +107,6 @@ export function ChangeExample({ card, text }: { card: ChangeCard; text: Text }) 
                 </div>
             )}
             {example.nota && <p className="text-xs text-ink-muted">{example.nota}</p>}
-        </Section>
-    );
-}
-
-const pct = (value: number | null | undefined) => (typeof value === 'number' ? `${Math.round(value * 100)}%` : '–');
-
-function PairStory({ pair, verdict, locale, text }: { pair: ChangePair; verdict: ReactNode; locale: string; text: Text }) {
-    const out = pairOutcome(pair);
-    const times = (x: number, digits: number) => x.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
-    const speed = out.speed === null ? '–'
-        : out.speed > 1.05 ? text('experiments.outcome.slower', { x: times(out.speed, 2) })
-            : out.speed < 0.95 ? text('experiments.outcome.faster', { x: times(1 / out.speed, 1) })
-                : text('experiments.outcome.sameSpeed');
-    return (
-        <div className="space-y-2 rounded-control border border-line p-3">
-            <div className="flex flex-wrap items-center gap-2">
-                <p className="min-w-0 flex-1 text-sm font-semibold text-ink">{pair.etichetta}</p>
-                {verdict}
-            </div>
-            <ul className="space-y-1 text-sm text-ink-body">
-                {typeof pair.valori_prima.assoluto === 'number' && typeof pair.valori_dopo.assoluto === 'number' && (
-                    <li>
-                        <span className="font-semibold">{text('experiments.outcome.absolute')}</span>: {pair.valori_prima.assoluto.toFixed(1)} → {pair.valori_dopo.assoluto.toFixed(1)}
-                    </li>
-                )}
-                {typeof pair.valori_prima.rotte_grave === 'number' && typeof pair.valori_dopo.rotte_grave === 'number' && (
-                    <li>
-                        <span className="font-semibold">{text('experiments.outcome.grave')}</span>: {pct(pair.valori_prima.rotte_grave)} → {pct(pair.valori_dopo.rotte_grave)}
-                    </li>
-                )}
-                <li>
-                    <span className="font-semibold">{text('experiments.outcome.blocked')}</span>: {pct(out.blocked.before)} → {pct(out.blocked.after)}
-                    {' — '}{text(`experiments.outcome.trend.${out.blocked.trend}` as ResearchTextKey)}
-                </li>
-                {out.defect && (
-                    <li>
-                        <span className="font-semibold">«{out.defect.name}»</span>: {pct(out.defect.before)} → {pct(out.defect.after)}
-                    </li>
-                )}
-                <li>
-                    <span className="font-semibold">{text('experiments.outcome.quality')}</span>: {text(`experiments.outcome.quality.${out.quality}` as ResearchTextKey)}
-                    <span className="text-ink-muted"> ({out.shares.map(pct).join(' · ')})</span>
-                </li>
-                <li><span className="font-semibold">{text('experiments.outcome.speed')}</span>: {speed}</li>
-            </ul>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-                <span>{text('experiments.chats', { n: pair.chat, instruments: pair.strumenti.join(', ') })}</span>
-                <Link href={`/ricerca/chat?folder=${encodeURIComponent(pair.dopo)}&compare=${encodeURIComponent(pair.prima)}`}
-                    className="ml-auto font-semibold text-link hover:underline">
-                    {text('experiments.compareTwins')}
-                </Link>
-            </div>
-        </div>
-    );
-}
-
-export function ChangeOutcome({ change, verdict, locale, text }: { change: Change; verdict: (pair: ChangePair) => ReactNode; locale: string; text: Text }) {
-    const decision = change.scheda?.decisione;
-    return (
-        <Section title={text('experiments.outcome')}>
-            <p className="text-xs text-ink-muted">{text('experiments.outcome.note')}</p>
-            <div className="grid gap-3 md:grid-cols-2">
-                {change.coppie.map((pair) => <PairStory key={pair.dopo} pair={pair} verdict={verdict(pair)} locale={locale} text={text} />)}
-            </div>
-            {decision?.testo && !isProvisional(change) && (
-                <dl className="grid gap-x-4 gap-y-2 text-sm md:grid-cols-[10rem_1fr]">
-                    <Row label={text('experiments.decision')}>{decision.testo}</Row>
-                </dl>
-            )}
         </Section>
     );
 }
