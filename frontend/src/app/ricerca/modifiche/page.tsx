@@ -222,6 +222,7 @@ function VerdictBadge({ verdict, text, neutral = false }: { verdict: Verdict; te
             'inline-flex items-center gap-1 rounded-control px-2 py-0.5 text-xs font-semibold',
             !neutral && verdict === 'passed' && 'bg-success-soft text-success',
             !neutral && verdict === 'failed' && 'bg-danger-soft text-danger',
+            !neutral && verdict === 'repeat' && 'bg-warning-soft text-warning',
             (neutral || verdict === 'few' || verdict === 'unknown') && 'bg-surface-sunken text-ink-muted',
         )}>
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -401,8 +402,12 @@ function CriteriaTable({ change, text }: { change: Change; text: Text }) {
     const neutral = isProvisional(change);
     const mark = (criterion: Criterion | undefined) => {
         if (!criterion) return '–';
-        const Icon = criterion.superato === true ? CheckCircle2 : criterion.superato === false ? XCircle : CircleHelp;
-        const tone = neutral || criterion.superato === null ? 'text-ink-muted' : criterion.superato ? 'text-success' : 'text-danger';
+        // Metodo v2: decide l'esito sull'intervallo; nei file vecchi la regola `superato`.
+        const ok = criterion.esito !== undefined
+            ? (criterion.esito === 'peggiora' ? false : criterion.esito === 'migliora' && criterion.riduzione_raggiunta !== false ? true : null)
+            : criterion.superato ?? null;
+        const Icon = ok === true ? CheckCircle2 : ok === false ? XCircle : CircleHelp;
+        const tone = neutral || ok === null ? 'text-ink-muted' : ok ? 'text-success' : 'text-danger';
         return (
             <span className={cn('inline-flex items-center gap-1', tone)}>
                 <Icon className="h-4 w-4" aria-hidden="true" />

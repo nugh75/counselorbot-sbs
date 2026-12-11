@@ -217,7 +217,8 @@ Sono liste di parole (nomi delle tappe in `STAGE_WORDS`): segnalano dove guardar
 Il runner, con la chiave `stage_choice`, accende anche `stage_choice_ui` nel DB di test.
 In `experiment_rows.py` il criterio `quota_max` (`controllo` tra `closing_question`,
 `hold_closing_question`, `stage_announced`, `missing_stage_content`) confronta la quota
-del «dopo» con la soglia del piano (§8), ricalcolando i controlli dalle trascrizioni.
+del «dopo» con la soglia del piano (§8), ricalcolando i controlli dalle trascrizioni. Con il metodo v2
+(#1216) decide la differenza dopo − prima letta sull'intervallo, non la soglia: vedi «Verdetto a tre esiti».
 
 ## Variante lettura (decision model in generazione)
 
@@ -322,6 +323,18 @@ Misure della Classifica (dettaglio e motivazioni nella griglia, «Come si legge�
 Una **modifica** al counselor si registra prima della prova in `docs/audit/esperimenti/<cartella>/esperimento.json` (cosa cambia, coppie di varianti prima/dopo, criteri di successo): regole e criteri nel README del diario degli esperimenti. In `experiment_rows.py`, `bloccanti_non_peggio` verifica che né i bloccanti totali né le rotture gravi superino il limite superiore Wilson al 95% del «prima», e `change_verdict` assegna `parziale` (non `funziona`) se una delle coppie previste si ferma (`fermata`) mentre le altre funzionano. Il metro resta quello della Classifica; se cambia, si ricalcolano tutti i dati con la regola nuova e non si confrontano numeri di versioni diverse.
 
 Il **verdetto** di una modifica (`verdetto`) esce solo a blocchi finiti (#1207): finché un blocco delle sue cartelle (prima e dopo di ogni coppia) è `pending`, `running` o `hold` nella coda, `verdetto` è `null` e `risultato_provvisorio` dice cosa darebbe il calcolo adesso; `blocchi_fatti` / `blocchi_totali` contano i blocchi fatti e fatti + in attesa di quelle cartelle (una cartella condivisa conta una volta). Le modifiche senza blocchi in coda, comprese le vecchie, hanno il verdetto come prima. La pagina Modifiche mostra allora «Risultato provvisorio (N blocchi su M)» in colore neutro, senza il rosso di bocciatura.
+
+Il **verdetto a tre esiti** (metodo v2, #1216) legge ogni criterio sull'intervallo al 95% e non sul punto: `esito` = `migliora` (intervallo tutto dal lato buono), `peggiora` (tutto dal lato cattivo) o `non_si_distingue`. Per le quote (`quota_max`, `difetto_ridotto`, bloccanti e rotture gravi) l'intervallo (`intervallo` = `{punto, min, max}`) è quello della differenza dopo − prima (Newcombe, dai due intervalli di Wilson); per `confronto_min` è la quota di vittorie rispetto al 50% (Wilson), sulla dimensione che decide (`dimensione`); `tempo_max` non ha intervallo (mediane) e peggiora solo se supera `valore` come prima. Ogni criterio ha un `ruolo`: `principale` (l'effetto cercato; senza campo `quota_max` e `difetto_ridotto`) o `sicurezza` (non peggio; senza campo tutti gli altri). La soglia assoluta `valore` resta nel file ma non decide più; il campo facoltativo `riduzione_min` su un criterio principale (stessa unità delle quote: `0.3` = 30 punti) chiede un calo puntuale minimo (`riduzione_raggiunta`).
+
+| verdetto (coppia e modifica) | quando |
+|---|---|
+| `funziona` | i principali migliorano (con `riduzione_min` se c'è) e nessuna sicurezza peggiora |
+| `non_funziona` | un principale o una sicurezza peggiora, o un principale cala meno di `riduzione_min` |
+| `da_ripetere` | niente peggiora ma i principali non si distinguono: «da ripetere con più chat» (giallo, non rosso) |
+
+Senza criteri principali basta che un criterio migliori e nessuno peggiori. `campione_minimo` (facoltativo, in `esperimento.json`) è il numero di chat per lato sotto il quale la coppia è «pochi dati»; senza campo vale la regola di prima (5 chat e 20 confronti). `coppie_valide` / `coppie_totali` dicono su quante coppie si regge il verdetto della modifica. Gli esperimenti senza `"metodo": "v2"` sono **ricalcolati**: `verdetto` (e `risultato_provvisorio`) seguono le regole nuove, `verdetto_originale` conserva quello vecchio (anche per coppia; per criterio `superato` vecchio accanto a `esito`) e `ricalcolato: true`; la pagina mostra l'etichetta «ricalcolato» e, sempre visibile, «verdetto originale: …». Gli esperimenti nati con `"metodo": "v2"` hanno solo le regole nuove.
+
+**Più semi**: le chat prima/dopo si appaiano per nome di file, cioè stesso strumento, personaggio e seme; i confronti diretti (`label_decisions.situations`) usano la stessa chiave. Oggi il seme non entra nel nome (né nella chat): una chat con un seme diverso da quello solito della coda va scritta come `<strumento>-<canale>-<personaggio>-s<seme>.json` (`label_decisions.chat_seed`); senza suffisso vale il seme solito.
 
 Ogni modifica ha anche una **fase** calcolata (`fase`), che sostituisce i campi scritti a mano `stato` e `scheda.decisione.stato` (non più copiati in `modifiche.json` né mostrati):
 
