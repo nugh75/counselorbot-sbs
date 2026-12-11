@@ -26,12 +26,13 @@ CHARS_PER_TOKEN = 4  # local models report no output tokens: visible text / 4 is
 PAIR = ("listen", "clarity", "autonomy")
 UNRELIABLE = 0.20  # share of bot turns with a blocking defect above which a model is flagged
 QUEUE = os.path.join(ROOT, "docs/audit/conversazioni-simulate/queue.json")
+EXPERIMENTS = os.path.join(ROOT, "docs/audit/esperimenti")
 GIRI_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "leaderboard_giri.json")
 # Rounds («giri»): one version of code and prompts, run on the same situations by every model variant.
 # A folder «<variant>-x-<giro>» belongs to that round; the round is the «v<number>» prefix of the suffix, so a
 # new v5 needs no code. Folders without -x- are round v1; other -x- suffixes are the twins of an experiment
 # (Ricerca → Modifiche) and belong to no round. Titles, dates and descriptions live in leaderboard_giri.json
-# («storico» marks the rounds always shown).
+# («storico» marks the rounds always shown, «base» the folder suffixes that make up the round's matrix).
 ROUND_RE = re.compile(r"^v\d+")
 
 
@@ -69,19 +70,77 @@ def round_entries(done: dict) -> list[dict]:
     return entries
 
 
-def progress(queue_path: str = QUEUE) -> dict:
-    """Per round and variant folder: blocks done, planned and stopped in the queue (replaced old queue items excluded)."""
+def load_roles(exp_dir: str = EXPERIMENTS, blocks: list | None = None) -> dict:
+    """What makes a folder a twin: experiment pairs (esperimento.json «coppie») and queue blocks that already say it.
+
+    {"dopo": folder → experiment id, "prima": folder → experiment id, "coda": folder → {ruolo, esperimento}}.
+    Missing or broken files give empty maps: every round folder is then «base».
+    """
+    dopo: dict = {}
+    prima: dict = {}
+    for path in sorted(glob.glob(os.path.join(exp_dir, "*", "esperimento.json"))):
+        try:
+            exp = json.load(open(path))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(exp, dict):
+            continue
+        exp_id = exp.get("id") or os.path.basename(os.path.dirname(path))
+        for pair in exp.get("coppie") or []:
+            if not isinstance(pair, dict):
+                continue
+            if pair.get("dopo"):
+                dopo.setdefault(pair["dopo"], exp_id)
+            if pair.get("prima"):
+                prima.setdefault(pair["prima"], exp_id)
+    coda: dict = {}
+    for b in blocks or []:
+        if isinstance(b, dict) and b.get("ruolo") in ("base", "gemella"):
+            coda[os.path.basename(b.get("out", ""))] = {"ruolo": b["ruolo"], "esperimento": b.get("esperimento")}
+    return {"dopo": dopo, "prima": prima, "coda": coda}
+
+
+def role(folder: str, roles: dict | None) -> dict:
+    """{"ruolo": "base" | "gemella", "esperimento": id | None} of a model folder.
+
+    A queue block that names its role wins. Otherwise a folder outside every round, a folder that is the «dopo»
+    of an experiment pair, or a round folder whose suffix is not among the round's «base» suffixes
+    (leaderboard_giri.json) is a twin; the rest is «base». Folders without -x- (round v1) are always «base».
+    """
+    roles = roles or {}
+    if folder in roles.get("coda", {}):
+        return roles["coda"][folder]
+    exp = roles.get("dopo", {}).get(folder) or roles.get("prima", {}).get(folder)
+    if "-x-" not in folder:
+        return {"ruolo": "base", "esperimento": None}
+    prova = folder.split("-x-", 1)[1]
+    g = giro(prova)
+    base_suffixes = (GIRI.get(g) or {}).get("base") if g else None
+    twin = g is None or folder in roles.get("dopo", {}) or (isinstance(base_suffixes, list) and prova not in base_suffixes)
+    return {"ruolo": "gemella", "esperimento": exp} if twin else {"ruolo": "base", "esperimento": None}
+
+
+def queue_blocks(queue_path: str = QUEUE) -> list:
     try:
         blocks = json.load(open(queue_path))["blocks"]
-    except (OSError, ValueError, KeyError):
-        return {}
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    return blocks if isinstance(blocks, list) else []
+
+
+def progress(queue_path: str = QUEUE, roles: dict | None = None) -> dict:
+    """Per round and variant folder: blocks done, planned and stopped in the queue (replaced old queue items
+    and experiment twins excluded)."""
+    blocks = queue_blocks(queue_path)
+    if roles is None:
+        roles = load_roles(blocks=blocks)
     out: dict = {}
     for b in blocks:
         folder = os.path.basename(b.get("out", ""))
         if "-x-" not in folder:
             continue
         g = giro(folder.split("-x-", 1)[1])
-        if g is None:
+        if g is None or role(folder, roles)["ruolo"] == "gemella":
             continue
         note = b.get("note") or ""
         if b.get("status") == "skipped" and "sostituito" in note:
@@ -236,13 +295,15 @@ def costs(folder: str, instrument: str | None = None) -> dict:
     }
 
 
-def rows(data: dict, instrument: str | None = None, decisions_dir: str = DECISIONS) -> list[dict]:
+def rows(data: dict, instrument: str | None = None, decisions_dir: str = DECISIONS, roles: dict | None = None) -> list[dict]:
     out = []
     for m in data["models"]:
         won = [m["pairwise"][d]["won"] for d in PAIR if d in m["pairwise"]]
         variant = ("senza ragionamento" if m["reasoning"] == "off" else "con ragionamento") + (" + lettura" if m["lettura"] else "")
         variant += f" · prova «{m['prova']}»" if m.get("prova") else ""
-        g = giro(m.get("prova"))
+        ruolo = role(m["folder"], roles)
+        # Twins of an experiment stay out of the round matrix (giro None): they are read in Ricerca → Modifiche.
+        g = giro(m.get("prova")) if ruolo["ruolo"] == "base" else None
         base_folder = m["folder"].split("-x-", 1)[0]
         turns_n = m["turns"] or 0
         difetti = (
@@ -254,6 +315,8 @@ def rows(data: dict, instrument: str | None = None, decisions_dir: str = DECISIO
             "variante": f"{m['model']} · {variant}",
             "cartella": m["folder"],
             "giro": g,
+            "ruolo": ruolo["ruolo"],
+            "esperimento": ruolo["esperimento"],
             "modello": m["model"],
             "ragionamento": m["reasoning"],
             "lettura": "sì" if m["lettura"] else "no",
@@ -302,6 +365,15 @@ def rows(data: dict, instrument: str | None = None, decisions_dir: str = DECISIO
     ))
 
 
+def twins(table: list[dict]) -> list[dict]:
+    """Experiment twins kept apart from the round matrix: folder, experiment and the round named in the folder."""
+    return [
+        {"cartella": r["cartella"], "esperimento": r.get("esperimento"),
+         "giro_cartella": giro(r["cartella"].split("-x-", 1)[1]) if "-x-" in r["cartella"] else "v1"}
+        for r in sorted(table, key=lambda r: r["cartella"]) if r.get("ruolo") == "gemella"
+    ]
+
+
 def self_test() -> int:
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
@@ -312,21 +384,48 @@ def self_test() -> int:
             {"out": "modelli/g-x-v1", "status": "skipped", "note": "sostituito dal giro v2"},
             {"out": "modelli/g-off-x-v4-nofollowup", "status": "done", "note": ""},
             {"out": "modelli/g-off-x-v4-base", "status": "pending", "note": ""},
+            {"out": "modelli/g-off-x-v5-unadomanda", "status": "done", "note": ""},
+            {"out": "modelli/g-off-x-v6-nuovo", "status": "done", "note": "", "ruolo": "base"},
         ]}, open(q, "w"))
-        prog = progress(q)
+        # Twins come from the experiment pairs: «dopo» is a twin; a round with «base» suffixes keeps only those.
+        exp = os.path.join(tmp, "esperimenti")
+        os.makedirs(os.path.join(exp, "e1"))
+        json.dump({"id": "e1", "coppie": [{"prima": "g-off-x-v4-base", "dopo": "g-off-x-v5-unadomanda"},
+                                          {"prima": "g-off-x-v4-tappe", "dopo": "g-off-x-v6-nuovo"}]},
+                  open(os.path.join(exp, "e1", "esperimento.json"), "w"))
+        os.makedirs(os.path.join(exp, "rotto"))
+        open(os.path.join(exp, "rotto", "esperimento.json"), "w").write("{non json")
+        roles = load_roles(exp, queue_blocks(q))
+        assert role("g-off-x-v4-base", roles) == {"ruolo": "base", "esperimento": None}, role("g-off-x-v4-base", roles)
+        assert role("g-off-x-v5-unadomanda", roles) == {"ruolo": "gemella", "esperimento": "e1"}
+        assert role("g-off-x-v4-tappe", roles) == {"ruolo": "gemella", "esperimento": "e1"}  # not a v4 «base» suffix
+        assert role("g-off-x-v4-nofollowup", roles)["ruolo"] == "gemella"
+        assert role("g-off-x-v6-nuovo", roles)["ruolo"] == "base"  # the queue block says so: it wins over the pair
+        assert role("g-off", roles)["ruolo"] == "base" and role("g-x-v2", roles)["ruolo"] == "base"
+        assert role("g-off-x-disagio", roles)["ruolo"] == "gemella"  # outside every round
+        assert role("g-off-x-v4-base", load_roles(os.path.join(tmp, "manca")))["ruolo"] == "base"
+        prog = progress(q, roles)
         assert prog["v2"]["g-off-x-v2"] == {"fatti": 1, "previsti": 2, "fermati": 1, "motivo": "scarto precoce dopo 4 blocchi: troppo lento"}, prog
-        assert prog["v4"]["g-off-x-v4-nofollowup"]["fatti"] == 1 and prog["v4"]["g-off-x-v4-base"]["previsti"] == 1, prog
+        assert list(prog["v4"]) == ["g-off-x-v4-base"] and "v5" not in prog and prog["v6"]["g-off-x-v6-nuovo"]["fatti"] == 1, prog
+        # Round cards come from the data file; a round it does not list gets «Giro vN», a broken file none.
+        assert GIRI["v4"]["titolo"].startswith("Giro v4") and GIRI["v4"]["base"] == ["v4-base"], GIRI.get("v4")
+        broken = os.path.join(tmp, "giri.json")
+        open(broken, "w").write("[]")
+        assert load_giri(broken) == {} and load_giri(os.path.join(tmp, "manca.json")) == {}
         # Rounds are read from the folder suffix, not from a hardcoded list: v4 (and a future v5) work as they are.
         assert giro(None) == "v1" and giro("v2") == "v2" and giro("v3-ripresa") == "v3-ripresa", (giro(None), giro("v2"), giro("v3-ripresa"))
         assert giro("v4-nofollowup") == "v4" and giro("v5-nuova") == "v5" and giro("base") is None, (giro("v4-nofollowup"), giro("v5-nuova"), giro("base"))
         entries = round_entries(prog)
-        assert [e["id"] for e in entries] == ["v4", "v2", "v1"], entries
-        assert entries[0]["titolo"].startswith("Giro v4"), entries[0]
-        assert entries[0]["avanzamento"]["g-off-x-v4-nofollowup"]["fatti"] == 1, entries[0]
-        assert GIRI["v4"]["titolo"].startswith("Giro v4"), GIRI.get("v4")
-        broken = os.path.join(tmp, "giri.json")
-        open(broken, "w").write("[]")
-        assert load_giri(broken) == {} and load_giri(os.path.join(tmp, "manca.json")) == {}
+        assert [e["id"] for e in entries] == ["v6", "v4", "v2", "v1"], entries
+        assert entries[0]["titolo"] == "Giro v6" and entries[1]["titolo"].startswith("Giro v4") and "base" not in entries[1], entries[:2]
+        assert entries[1]["avanzamento"]["g-off-x-v4-base"]["previsti"] == 1, entries[1]
+        model = lambda folder, prova: {"folder": folder, "model": "g", "reasoning": "off", "lettura": False, "prova": prova,  # noqa: E731
+                                       "pairwise": {}, "turns": 0, "chats": 1, "scores": {}, "overall": None, "blocked": 0, "seconds_median": None}
+        table = rows({"models": [model("g-off-x-v4-base", "v4-base"), model("g-off-x-v5-unadomanda", "v5-unadomanda")]}, roles=roles)
+        by_folder = {r["cartella"]: r for r in table}
+        assert by_folder["g-off-x-v4-base"]["giro"] == "v4" and by_folder["g-off-x-v4-base"]["ruolo"] == "base", by_folder
+        assert by_folder["g-off-x-v5-unadomanda"]["giro"] is None and by_folder["g-off-x-v5-unadomanda"]["esperimento"] == "e1", by_folder
+        assert twins(table) == [{"cartella": "g-off-x-v5-unadomanda", "esperimento": "e1", "giro_cartella": "v5"}], twins(table)
         unknown = round_entries({"v99": {}})
         assert unknown[0]["id"] == "v99" and unknown[0]["titolo"] == "Giro v99" and unknown[0]["avanzamento"] == {}, unknown
         dec = os.path.join(tmp, "decisioni")
@@ -350,11 +449,13 @@ def main() -> int:
     data = json.load(open(SRC))
     me = open(os.path.abspath(__file__)).read()
     # Per instrument: same rows, comparisons only between replies to that instrument.
-    by_instrument = {ins: rows({"models": models}, ins) for ins, models in (data.get("by_instrument") or {}).items()}
-    done = progress()
+    roles = load_roles(blocks=queue_blocks())
+    by_instrument = {ins: rows({"models": models}, ins, roles=roles) for ins, models in (data.get("by_instrument") or {}).items()}
+    done = progress(roles=roles)
     giri = round_entries(done)
+    all_rows = rows(data, roles=roles)
     v3_stato = {"tarata": bool(data.get("v3_calibrated")), "pesi": {"A": 2, "B": 2, "C": 1, "D": 1, "E": 1, "F": 1}}
-    doc = {"rows": rows(data), "strumenti": by_instrument, "giri": giri, "v3_stato": v3_stato, "meta": [
+    doc = {"rows": all_rows, "strumenti": by_instrument, "giri": giri, "gemelle": twins(all_rows), "v3_stato": v3_stato, "meta": [
         {"label": "leaderboard_rows.py", "value": me, "type": "code", "lang": "python"},
         {"label": "Input", "value": "docs/audit/conversazioni-simulate/decisioni/classifica.json"},
         {"label": "Generato", "value": data["generated"]},
