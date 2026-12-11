@@ -14,6 +14,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import esperimento as E  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIT = os.path.join(ROOT, "docs/audit/conversazioni-simulate")
 DEFAULT_QUEUE = os.path.join(AUDIT, "queue.json")
@@ -118,8 +121,8 @@ def finale_blocks(
     return blocks
 
 
-def merge_queue(queue_doc: dict, new_blocks: list[dict], prepend: bool = True) -> tuple[dict, int]:
-    existing_ids = {b["id"] for b in queue_doc.get("blocks", [])}
+def merge_queue(queue_doc: dict, new_blocks: list[dict], prepend: bool = True, archived_ids=()) -> tuple[dict, int]:
+    existing_ids = {b["id"] for b in queue_doc.get("blocks", [])} | set(archived_ids)  # archived: queue-archivio.json
     to_add = [b for b in new_blocks if b["id"] not in existing_ids]
     blocks = (to_add + queue_doc.get("blocks", [])) if prepend else (queue_doc.get("blocks", []) + to_add)
     return {**queue_doc, "blocks": blocks}, len(to_add)
@@ -183,7 +186,7 @@ def main(argv=None) -> int:
         blocks = finale_blocks(args.round, variants, seed=args.seed)
 
     queue_doc = json.load(open(args.queue, encoding="utf-8")) if os.path.exists(args.queue) else {"blocks": []}
-    updated, added = merge_queue(queue_doc, blocks, prepend=True)
+    updated, added = merge_queue(queue_doc, blocks, prepend=True, archived_ids={b.get("id") for b in E.queue_blocks(args.queue)})
     summary = {"tier": args.tier, "round": args.round, "variants": variants, "generated": len(blocks), "would_add": added}
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     if args.write and not args.dry_run:

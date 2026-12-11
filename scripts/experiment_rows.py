@@ -91,6 +91,7 @@ import statistics
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import esperimento as E  # noqa: E402
 import label_decisions as L  # noqa: E402
 import simulate_conversations as S  # noqa: E402
 from leaderboard_rows import GIRI, ROUND_RE, giro, wilson  # noqa: E402
@@ -375,7 +376,7 @@ def queue_state(queue_path: str | None = None, log_path: str | None = None, now:
     starts, from the runner log), `_quartiles` (q1, median, q3 of those minutes; None below MIN_CYCLES) and
     `_elapsed` (minutes already spent by the block cycle in progress, None when the runner is idle)."""
     queue_path, log_path = queue_path or QUEUE, log_path or LOG
-    q = json.load(open(queue_path)) if os.path.exists(queue_path) else {"blocks": []}
+    q = {"blocks": E.queue_blocks(queue_path)}  # active queue and its archive (#1219)
     out = collections.defaultdict(lambda: {"done": 0, "pending": 0, "stopped": 0, "note": "", "last": None})
     order, running = [], 0
     for b in q["blocks"]:
@@ -609,9 +610,8 @@ def measure(spec: dict, pairs: list, queue: dict | None = None, now: datetime.da
 
 
 def runner_status(queue_path: str = QUEUE) -> dict:
-    """Running block, last finished block and early-discarded variants from queue.json."""
-    q = json.load(open(queue_path)) if os.path.exists(queue_path) else {"blocks": []}
-    blocks = q.get("blocks") or []
+    """Running block, last finished block and early-discarded variants from queue.json and its archive."""
+    blocks = E.queue_blocks(queue_path)
     running = next((b for b in blocks if b.get("status") == "running"), None)
     done = [b for b in blocks if b.get("status") == "done" and b.get("updated")]
     last_done = max(done, key=lambda b: b.get("updated") or "") if done else None

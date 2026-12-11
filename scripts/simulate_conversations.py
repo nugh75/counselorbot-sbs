@@ -1023,9 +1023,10 @@ def summarize(root: Path) -> int:
         write_transcript(conv, path.parent)
         convs.append(conv | {"_path": rel})
     text = summary_md(aggregate(convs), convs, reference)
-    queue = root / "queue.json"
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from esperimento import queue_blocks  # the active queue and its archive (#1219)
     skipped = {}
-    for b in (json.loads(queue.read_text(encoding="utf-8"))["blocks"] if queue.exists() else []):
+    for b in queue_blocks(str(root / "queue.json")):
         if b["status"] == "skipped":
             skipped.setdefault(f"{b.get('model') or '?'} · ragionamento {b.get('reasoning', 'on')}", [0, b.get("note", "")])[0] += 1
     if skipped:
