@@ -299,6 +299,8 @@ Ogni modifica ha anche una **fase** calcolata (`fase`), che sostituisce i campi 
 
 `esito.stato` ammette `in_prova`, `promossa`, `archiviata`, `da_ripetere`; un valore diverso finisce negli `avvisi`. Il sito regge anche un `modifiche.json` vecchio, senza `fase` né `risultato_provvisorio`: la fase si ricava da `esito` e `verdetto`.
 
+Una modifica promossa che cambia i prompt salvati nel database arriva in produzione con un piano versionato in `scripts/prompt_changes/`, prova a secco, ok scritto dell'utente e copia di ritorno: procedura in `docs/operations/prompt-promotion.md`.
+
 ## Leggere le chat
 
 `docs/audit/conversazioni-simulate/chat/README.md`: una riga per conversazione (modello, variante di ragionamento,
