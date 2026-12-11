@@ -87,7 +87,14 @@ export interface Progress {
     fermati: number;
     // Non vuoto quando la coda non porterà altri dati (variante scartata o saltata).
     motivo: string;
-    fine_stimata: string | null;
+    // Solo nei file vecchi: la fine prevista ora è una sola, `Change.fine_prevista`.
+    fine_stimata?: string | null;
+}
+
+// Intervallo di fine previsto, calcolato solo da experiment_rows.py (ISO con fuso).
+export interface EndWindow {
+    da: string;
+    a: string;
 }
 
 // Correzione di un bug: metrica diretta sul testo, prima e dopo che il backend corretto è entrato in funzione.
@@ -176,6 +183,8 @@ export interface Change {
     blocchi_fatti?: number;
     blocchi_totali?: number;
     fase?: ChangePhase;
+    // Fine prevista dei suoi blocchi in coda; null o assente se mancano i dati.
+    fine_prevista?: EndWindow | null;
 }
 
 export interface Experiments {
@@ -186,6 +195,10 @@ export interface Experiments {
     updated?: string | null;
     minutes_per_block?: number | null;
     queued_blocks?: number | null;
+    // Unica stima di fine della coda, con l'ora dei dati e del prossimo aggiornamento.
+    end?: EndWindow | null;
+    data_from?: string | null;
+    next_update?: string | null;
     running_block?: RunnerBlock | null;
     last_block?: RunnerBlock | null;
     discarded?: DiscardedVariant[];
@@ -225,6 +238,29 @@ export function changePhase(change: Change): ChangePhase {
     if (change.esito?.produzione) return 'in_produzione';
     if (change.esito && DECIDED.includes(change.esito.stato)) return 'decisa';
     return isProvisional(change) || changeState(change) === 'in_misura' ? 'in_misura' : 'misurata';
+}
+
+// Orario breve: solo l'ora se è oggi, altrimenti anche il giorno.
+function clock(iso: string | null | undefined, locale: string, now: Date): string | null {
+    if (!iso) return null;
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return null;
+    const time: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit' };
+    return date.toDateString() === now.toDateString()
+        ? date.toLocaleTimeString(locale, time)
+        : date.toLocaleString(locale, { weekday: 'short', day: 'numeric', ...time });
+}
+
+// Stima di fine così come la scrive experiment_rows.py, senza ricalcoli: null se il file
+// non ne ha una (dati insufficienti o file vecchio), e allora il sito non mostra niente.
+export function endEstimate(
+    end: EndWindow | null | undefined, dataFrom: string | null | undefined, nextUpdate: string | null | undefined,
+    locale: string, now: Date = new Date(),
+): { from: string; to: string; data: string | null; next: string | null } | null {
+    const from = clock(end?.da, locale, now);
+    const to = clock(end?.a, locale, now);
+    if (!from || !to) return null;
+    return { from, to, data: clock(dataFrom, locale, now), next: clock(nextUpdate, locale, now) };
 }
 
 // Quota di blocchi già fatti di una variante (0–1); null se la variante non è in coda.

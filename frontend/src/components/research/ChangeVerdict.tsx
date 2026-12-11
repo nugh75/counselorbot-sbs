@@ -6,6 +6,7 @@ import {
     baseline,
     changePhase,
     changeState,
+    endEstimate,
     isProvisional,
     pairState,
     progressShare,
@@ -14,6 +15,7 @@ import {
     type ChangePhase,
     type ChangeState,
     type Criterion,
+    type EndWindow,
     type FixMetric,
     type Progress,
 } from '@/lib/research-experiments';
@@ -99,7 +101,7 @@ function criterionText(criterion: Criterion, text: Text): string {
 }
 
 // Una barra per variante: blocchi fatti sul totale previsto, oppure il motivo per cui si è fermata.
-function ProgressRow({ label, progress, locale, text }: { label: string; progress: Progress | undefined; locale: string; text: Text }) {
+function ProgressRow({ label, progress, text }: { label: string; progress: Progress | undefined; text: Text }) {
     const share = progressShare(progress);
     if (!progress) return null;
     const stopped = Boolean(progress.motivo);
@@ -115,17 +117,17 @@ function ProgressRow({ label, progress, locale, text }: { label: string; progres
                     </div>
                     <span className="shrink-0 tabular-nums text-ink-body">{text('experiments.progress.blocks', { done: progress.fatti, total: progress.fatti + progress.in_coda })}</span>
                 </div>
-                <p className={cn('text-xs', stopped ? 'text-danger' : 'text-ink-muted')}>
-                    {stopped ? text('experiments.progress.stopped', { why: progress.motivo })
-                        : done ? text('experiments.progress.done')
-                            : text('experiments.progress.end', { when: when(progress.fine_stimata, locale) })}
-                </p>
+                {(stopped || done) && (
+                    <p className={cn('text-xs', stopped ? 'text-danger' : 'text-ink-muted')}>
+                        {stopped ? text('experiments.progress.stopped', { why: progress.motivo }) : text('experiments.progress.done')}
+                    </p>
+                )}
             </div>
         </div>
     );
 }
 
-function PairVerdict({ pair, locale, text, provisional }: { pair: ChangePair; locale: string; text: Text; provisional: boolean }) {
+function PairVerdict({ pair, text, provisional }: { pair: ChangePair; text: Text; provisional: boolean }) {
     return (
         <div className="space-y-3 rounded-control border border-line p-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -149,8 +151,8 @@ function PairVerdict({ pair, locale, text, provisional }: { pair: ChangePair; lo
                         {text('experiments.compareTwins')}
                     </Link>
                 </div>
-                <ProgressRow label={text('experiments.before')} progress={pair.avanzamento?.prima} locale={locale} text={text} />
-                <ProgressRow label={text('experiments.after')} progress={pair.avanzamento?.dopo} locale={locale} text={text} />
+                <ProgressRow label={text('experiments.before')} progress={pair.avanzamento?.prima} text={text} />
+                <ProgressRow label={text('experiments.after')} progress={pair.avanzamento?.dopo} text={text} />
             </div>
         </div>
     );
@@ -180,13 +182,28 @@ function MetricVerdict({ metric, locale, text }: { metric: FixMetric; locale: st
     );
 }
 
-export function VerdictPanel({ change, locale, text }: { change: Change; locale: string; text: Text }) {
+// Stima di fine scritta da experiment_rows.py, la stessa frase in home e in Modifiche; niente se manca.
+export function EndEstimateLine({ end, dataFrom, nextUpdate, locale, text, className = 'text-xs text-ink-muted' }: {
+    end: EndWindow | null | undefined; dataFrom?: string | null; nextUpdate?: string | null; locale: string; text: Text; className?: string;
+}) {
+    const estimate = endEstimate(end, dataFrom, nextUpdate, locale);
+    if (!estimate) return null;
+    const data = estimate.data ? ` · ${text('estimate.data', { time: estimate.data })}` : '';
+    const next = estimate.next ? `${data ? ', ' : ' · '}${text('estimate.next', { time: estimate.next })}` : '';
+    return <p className={className}>{text('estimate.end', { from: estimate.from, to: estimate.to })}{data}{next}</p>;
+}
+
+export function VerdictPanel({ change, locale, text, dataFrom, nextUpdate }: {
+    change: Change; locale: string; text: Text; dataFrom?: string | null; nextUpdate?: string | null;
+}) {
     const state = changeState(change);
     const provisional = isProvisional(change);
     const phase = changePhase(change);
     const decision = change.esito;
     const decided = phase === 'decisa' || phase === 'in_produzione';
-    const next = decision?.riprova ?? change.scheda?.decisione?.testo;
+    // Misura in corso: al posto del testo a mano (che può contenere stime di tempo) la fine prevista calcolata.
+    const next = decision?.riprova ?? (provisional ? null : change.scheda?.decisione?.testo);
+    const showEnd = !next && provisional && endEstimate(change.fine_prevista, dataFrom, nextUpdate, locale) !== null;
     return (
         <section className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card">
             <div className="flex flex-wrap items-center gap-3">
@@ -203,9 +220,9 @@ export function VerdictPanel({ change, locale, text }: { change: Change; locale:
             <div className="grid gap-3 md:grid-cols-2">
                 {change.tipo === 'correzione'
                     ? (change.metriche ?? []).map((metric) => <MetricVerdict key={metric.difetto} metric={metric} locale={locale} text={text} />)
-                    : change.coppie.map((pair) => <PairVerdict key={pair.dopo} pair={pair} locale={locale} text={text} provisional={provisional} />)}
+                    : change.coppie.map((pair) => <PairVerdict key={pair.dopo} pair={pair} text={text} provisional={provisional} />)}
             </div>
-            {((decided && decision) || next) && (
+            {((decided && decision) || next || showEnd) && (
                 <dl className="grid gap-x-4 gap-y-2 text-sm md:grid-cols-[10rem_1fr]">
                     {decided && decision && (
                         <>
@@ -219,6 +236,14 @@ export function VerdictPanel({ change, locale, text }: { change: Change; locale:
                     )}
                     {decided && decision?.motivo && <><dt className="font-semibold text-ink-muted">{text('experiments.decision.why')}</dt><dd className="text-ink-body">{decision.motivo}</dd></>}
                     {next && <><dt className="font-semibold text-ink-muted">{text('experiments.decision.next')}</dt><dd className="text-ink-body">{next}</dd></>}
+                    {showEnd && (
+                        <>
+                            <dt className="font-semibold text-ink-muted">{text('experiments.decision.next')}</dt>
+                            <dd className="text-ink-body">
+                                <EndEstimateLine end={change.fine_prevista} dataFrom={dataFrom} nextUpdate={nextUpdate} locale={locale} text={text} className="" />
+                            </dd>
+                        </>
+                    )}
                 </dl>
             )}
         </section>

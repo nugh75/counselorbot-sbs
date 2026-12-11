@@ -6,7 +6,7 @@ import { ClipboardCheck, FileText, GitCompare, MessageSquare, Trophy, type Lucid
 import { Callout } from '@/components/ui/Callout';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SkeletonEntryList } from '@/components/ui/Skeleton';
-import { ChangeBadge } from '@/components/research/ChangeVerdict';
+import { ChangeBadge, EndEstimateLine } from '@/components/research/ChangeVerdict';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
@@ -139,12 +139,10 @@ export default function ResearchHomePage() {
                             )}
                             {typeof exp?.queued_blocks === 'number' && exp.queued_blocks > 0 && (
                                 <p className="text-xs text-ink-muted">
-                                    {text('home.dash.eta', {
-                                        n: exp.queued_blocks,
-                                        hours: ((exp.queued_blocks * (exp.minutes_per_block ?? 10)) / 60).toFixed(1),
-                                    })}
+                                    {text('experiments.queue', { n: exp.queued_blocks, minutes: exp.minutes_per_block ?? '–' })}
                                 </p>
                             )}
+                            <EndEstimateLine end={exp?.end} dataFrom={exp?.data_from} nextUpdate={exp?.next_update} locale={lang} text={text} />
                             {discarded.length > 0 && (
                                 <p className="text-xs text-ink-muted">{text('home.dash.discarded', { n: discarded.length })}</p>
                             )}

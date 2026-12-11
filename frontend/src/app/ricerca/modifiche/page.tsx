@@ -9,7 +9,7 @@ import { SkeletonEntryList } from '@/components/ui/Skeleton';
 import { ChartCard, SERIES_VARS } from '@/components/research/LeaderboardCharts';
 import { BeforeAfterLegend, DefectLegend, DirectBars, Dumbbell, StackedDefects } from '@/components/research/ExperimentCharts';
 import { ChangeExample, ChangeExplainer, ChangeOutcome } from '@/components/research/ChangeCard';
-import { BaselinePanel, ChangeBadge, Fold, PhaseBadge, ProvisionalBadge, StateBadge, VerdictPanel } from '@/components/research/ChangeVerdict';
+import { BaselinePanel, ChangeBadge, EndEstimateLine, Fold, PhaseBadge, ProvisionalBadge, StateBadge, VerdictPanel } from '@/components/research/ChangeVerdict';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
@@ -102,7 +102,7 @@ export default function ResearchExperimentsPage() {
                         )}
                         <BaselinePanel changes={data.changes} onSelect={setSelected} text={text} />
                         <ChangeList changes={data.changes} selected={selected} onSelect={setSelected} text={text} />
-                        {change && <ChangeDetail change={change} judge={data.judge ?? '–'} version={data.version ?? '–'} lang={lang} text={text} />}
+                        {change && <ChangeDetail change={change} judge={data.judge ?? '–'} version={data.version ?? '–'} dataFrom={data.data_from} nextUpdate={data.next_update} lang={lang} text={text} />}
                         <section className="space-y-2 rounded-card border border-line bg-surface p-4 shadow-card">
                             <h2 className="text-base font-semibold text-ink">{text('experiments.howTo')}</h2>
                             <p className="text-sm text-ink-body">{text('experiments.howTo.body')}</p>
@@ -198,16 +198,19 @@ function RoundHistoryPanel({ steps, text }: { steps: RoundHistoryStep[]; text: T
     );
 }
 
-// «Aggiornato alle 21:03 · 330 blocchi in coda, uno ogni ~20 min»: la pagina si ricalcola dopo ogni blocco.
+// «Aggiornato alle 21:03 · 330 blocchi in coda, uno ogni ~20 min» e sotto la stessa stima di fine della home.
 function UpdatedLine({ data, lang, text }: { data: Experiments; lang: string; text: Text }) {
     const date = data.updated ? new Date(data.updated) : null;
     const shown = date && !Number.isNaN(date.getTime())
         ? date.toLocaleString(lang, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : data.updated ?? '–';
     return (
-        <p className="text-sm text-ink-muted">
-            {text('experiments.updated', { when: shown })}
-            {typeof data.queued_blocks === 'number' && ` · ${text('experiments.queue', { n: data.queued_blocks, minutes: data.minutes_per_block ?? '–' })}`}
-        </p>
+        <>
+            <p className="text-sm text-ink-muted">
+                {text('experiments.updated', { when: shown })}
+                {typeof data.queued_blocks === 'number' && ` · ${text('experiments.queue', { n: data.queued_blocks, minutes: data.minutes_per_block ?? '–' })}`}
+            </p>
+            <EndEstimateLine end={data.end} dataFrom={data.data_from} nextUpdate={data.next_update} locale={lang} text={text} className="text-sm text-ink-muted" />
+        </>
     );
 }
 
@@ -278,7 +281,9 @@ function criterionLabel(criterion: Criterion, text: Text): string {
     return text(`experiments.crit.${criterion.tipo}` as ResearchTextKey, { value: shown, defect: criterion.difetto ?? '', check: criterion.controllo ?? '' });
 }
 
-function ChangeDetail({ change, judge, version, lang, text }: { change: Change; judge: string; version: string; lang: string; text: Text }) {
+function ChangeDetail({ change, judge, version, dataFrom, nextUpdate, lang, text }: {
+    change: Change; judge: string; version: string; dataFrom?: string | null; nextUpdate?: string | null; lang: string; text: Text;
+}) {
     const pct = (v: number | null) => (v === null ? null : Math.round(v * 1000) / 10);
     const blockedMax = Math.max(40, ...change.coppie.flatMap((p) => [pct(p.valori_prima.bloccanti) ?? 0, pct(p.valori_dopo.bloccanti) ?? 0]).map((v) => Math.ceil(v / 10) * 10));
     const secondsTop = Math.max(10, ...change.coppie.flatMap((p) => [p.valori_prima.secondi ?? 0, p.valori_dopo.secondi ?? 0]));
@@ -317,7 +322,7 @@ function ChangeDetail({ change, judge, version, lang, text }: { change: Change; 
             {change.avvisi && change.avvisi.length > 0 && (
                 <Callout variant="warning">{text('experiments.card.warnings', { list: change.avvisi.join(', ') })}</Callout>
             )}
-            <VerdictPanel change={change} locale={lang} text={text} />
+            <VerdictPanel change={change} locale={lang} text={text} dataFrom={dataFrom} nextUpdate={nextUpdate} />
             <Fold title={text('experiments.fold.what')}>
                 <ChangeExplainer card={scheda} fallback={change.cosa_cambia} text={text} />
             </Fold>

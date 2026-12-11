@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node runs TypeScript files directly.
-import { baseline, changeState, changeSummary, pairOutcome, pairState, pairVerdict, progressShare, topDefects } from './research-experiments.ts';
+import { baseline, changeState, changeSummary, endEstimate, pairOutcome, pairState, pairVerdict, progressShare, topDefects } from './research-experiments.ts';
 import type { Change, ChangePair } from './research-experiments';
 
 const side = (difetti: Record<string, number>) => ({ turni: 10, bloccanti: 0.1, difetti, secondi: 5 });
@@ -45,7 +45,7 @@ test('the outcome calls a change only when the intervals say so', () => {
     assert.equal(even.quality, 'mixed');
 });
 
-const progress = (fatti: number, in_coda: number, motivo = '') => ({ fatti, in_coda, fermati: motivo ? 20 : 0, motivo, fine_stimata: null });
+const progress = (fatti: number, in_coda: number, motivo = '') => ({ fatti, in_coda, fermati: motivo ? 20 : 0, motivo });
 const minimal = (over: Partial<ChangePair>): ChangePair => ({
     etichetta: 'x', prima: 'a', dopo: 'b', chat: 10, pochi_dati: false, strumenti: [],
     valori_prima: { turni: 0, bloccanti: null, difetti: {}, secondi: null },
@@ -100,4 +100,20 @@ test('changes to repeat stay out of the baseline, with the ones on trial', () =>
     const c = (id: string, stato?: 'promossa' | 'archiviata' | 'da_ripetere') => ({ id, coppie: [], esito: stato ? { stato, data: null, produzione: null } : undefined }) as unknown as Change;
     const out = baseline([c('a', 'promossa'), c('b', 'archiviata'), c('c', 'da_ripetere'), c('d')]);
     assert.deepEqual([out.promoted, out.archived, out.trial].map((l) => l.map((x) => x.id)), [['a'], ['b'], ['c', 'd']]);
+});
+
+test('the end estimate is shown as written by the script, or not at all', () => {
+    const now = new Date('2026-12-11T12:58:00+01:00');
+    const end = { da: '2026-12-11T13:30+01:00', a: '2026-12-11T14:30+01:00' };
+    const shown = endEstimate(end, '2026-12-11T12:56:10+01:00', '2026-12-11T13:10+01:00', 'it', now);
+    const hm = (iso: string) => new Date(iso).toLocaleTimeString('it', { hour: '2-digit', minute: '2-digit' });
+    assert.deepEqual(shown, { from: hm(end.da), to: hm(end.a), data: hm('2026-12-11T12:56:10+01:00'), next: hm('2026-12-11T13:10+01:00') });
+    // Old files and too few measured blocks: nothing to show.
+    assert.equal(endEstimate(undefined, '2026-12-11T12:56+01:00', null, 'it', now), null);
+    assert.equal(endEstimate(null, null, null, 'it', now), null);
+    assert.equal(endEstimate({ da: 'x', a: 'y' }, null, null, 'it', now), null);
+    // Idle runner: no next update; an end on another day carries the day.
+    const later = endEstimate({ da: '2026-12-12T09:00+01:00', a: '2026-12-12T10:00+01:00' }, null, null, 'it', now);
+    assert.equal(later?.next, null);
+    assert.notEqual(later?.from, hm('2026-12-12T09:00+01:00'));
 });
