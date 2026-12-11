@@ -214,7 +214,21 @@ Costo: S = mezza giornata di un costruttore, M = 1–2 giorni, L = più PR.
 Ordine consigliato: 1 e 2 subito (il v5 finisce oggi e riceverebbe un verdetto prematuro); 3 prima di
 promuovere qualsiasi prompt del v5; 4–6 insieme; 7 dopo una breve discussione sul metodo; 8 e 9 per ultimi.
 
-## 6. Decisioni che servono dall'utente
+## 6. Decisioni dell'utente
+
+**Decise l'11 dicembre 2026**: l'utente ha approvato il piano e tutte e cinque le raccomandazioni qui sotto.
+
+| # | Decisione presa |
+|---|---|
+| 1 | Verdetto a **tre esiti**, letti sull'intervallo, con soglie relative alla partenza |
+| 2 | v4 e v5 **ricalcolati** con le regole nuove e marcati «ricalcolato»; il verdetto originale resta visibile |
+| 3 | Campione più largo con **più semi** sulle stesse situazioni, non più personaggi |
+| 4 | Prompt in produzione applicati dal **Timoniere**, solo dopo ok scritto dell'utente e prova a secco mostrata prima |
+| 5 | La voce «Classifica» diventa **«Modelli»** |
+
+Lavoro seguito nella milestone «Riordino del sito test e dei test» (issue madre #1204).
+
+Le domande com'erano state poste:
 
 1. **Metodo del verdetto** (fetta 7): va bene passare a tre esiti con intervalli e soglie relative?
    Consiglio: sì. Le soglie attuali bocciano anche modifiche neutre.
