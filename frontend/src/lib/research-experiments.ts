@@ -362,52 +362,7 @@ export function prUrl(pr: number): string {
     return `https://github.com/nugh75/counselorbot-sbs/pull/${pr}`;
 }
 
-export type Trend = 'down' | 'up' | 'same';
-export type Quality = 'better' | 'worse' | 'even' | 'mixed' | 'unknown';
-
-export interface PairOutcome {
-    blocked: { before: number | null; after: number | null; trend: Trend };
-    quality: Quality;
-    shares: (number | null)[];
-    speed: number | null;
-    defect: { name: string; before: number; after: number } | null;
-}
-
 const DIMS: Dimension[] = ['listen', 'clarity', 'autonomy'];
-
-// «Com'è andata», ricavato dai numeri e mai scritto a mano: un cambiamento conta solo
-// quando gli intervalli al 95% non si toccano (bloccanti) o escludono il 50% (confronto diretto).
-export function pairOutcome(pair: ChangePair, criteria: Criterion[] = pair.criteri): PairOutcome {
-    const b = pair.valori_prima;
-    const a = pair.valori_dopo;
-    let trend: Trend = 'same';
-    if (typeof b.bloccanti_min === 'number' && typeof b.bloccanti_max === 'number'
-        && typeof a.bloccanti_min === 'number' && typeof a.bloccanti_max === 'number') {
-        if (a.bloccanti_max < b.bloccanti_min) trend = 'down';
-        else if (a.bloccanti_min > b.bloccanti_max) trend = 'up';
-    }
-    const calls = DIMS.map((d) => {
-        const cell = pair.confronto[d];
-        if (!cell || cell.vinti === null) return null;
-        if (typeof cell.min === 'number' && cell.min > 0.5) return 'better';
-        if (typeof cell.max === 'number' && cell.max < 0.5) return 'worse';
-        return 'even';
-    });
-    let quality: Quality = 'unknown';
-    if (calls.every((c) => c !== null)) {
-        const better = calls.includes('better');
-        const worse = calls.includes('worse');
-        quality = better && worse ? 'mixed' : better ? 'better' : worse ? 'worse' : 'even';
-    }
-    const named = criteria.find((c) => c.tipo === 'difetto_ridotto')?.difetto;
-    return {
-        blocked: { before: b.bloccanti, after: a.bloccanti, trend },
-        quality,
-        shares: DIMS.map((d) => pair.confronto[d]?.vinti ?? null),
-        speed: b.secondi && a.secondi ? a.secondi / b.secondi : null,
-        defect: named ? { name: named, before: b.difetti[named] ?? 0, after: a.difetti[named] ?? 0 } : null,
-    };
-}
 
 // Indirizzo della scheda di una modifica nella pagina «Modifiche».
 export function changeHref(id: string): string {
@@ -462,11 +417,19 @@ export function knownCheck(name: string | null | undefined): KnownCheck | null {
     return name && (KNOWN_CHECKS as readonly string[]).includes(name) ? (name as KnownCheck) : null;
 }
 
-// Tabella compatta della scheda: «prima → dopo» senza i conteggi tra parentesi; per il
-// confronto diretto la quota di vittorie sulla dimensione decisiva. File vecchi: la misura com'è.
-export function compactMeasure(criterion: Criterion): string {
-    if (criterion.tipo === 'confronto_min' && criterion.intervallo) return `${Math.round(criterion.intervallo.punto * 100)}%`;
-    const shown = (criterion.valore_misurato ?? '').replace(/\s*\([^)]*\)/g, '').trim();
+// Cella della tabella della scheda: «prima→dopo» senza conteggi né segni di percentuale
+// (69% (222) → 72% (224) diventa 69→72); per il confronto diretto le tre dimensioni,
+// ascolto·chiarezza·autonomia, dalla coppia se c'è, altrimenti dalla misura scritta.
+export function compactMeasure(criterion: Criterion, confronto?: ChangePair['confronto']): string {
+    if (criterion.tipo === 'confronto_min') {
+        const cells = confronto ? DIMS.map((d) => confronto[d]?.vinti) : null;
+        if (cells?.some((v) => typeof v === 'number')) {
+            return cells.map((v) => (typeof v === 'number' ? String(Math.round(v * 100)) : '–')).join('·');
+        }
+        const written = (criterion.valore_misurato ?? '').replace(/%/g, '').split('·').map((v) => v.trim()).filter(Boolean);
+        return written.length ? written.join('·') : '–';
+    }
+    const shown = (criterion.valore_misurato ?? '').replace(/\s*\([^)]*\)/g, '').replace(/%/g, '').replace(/\s*→\s*/g, '→').trim();
     return shown || '–';
 }
 
@@ -477,4 +440,87 @@ export function criterionArrow(criterion: Criterion): 'down' | 'up' | 'same' | n
     if (criterion.esito === 'non_si_distingue' || criterion.riduzione_raggiunta === false) return 'same';
     const higherIsBetter = criterion.tipo === 'confronto_min';
     return (criterion.esito === 'migliora') === higherIsBetter ? 'up' : 'down';
+}
+
+// Scheda leggibile (#1228): che cosa vale una modifica per un modello, in una parola,
+// ricavato dagli esiti per criterio. Funziona se un effetto cercato migliora (o, senza
+// effetti cercati, un criterio qualsiasi) e niente peggiora. File vecchi senza esito: la regola vecchia.
+export type PairResult = 'works' | 'worse' | 'none' | 'stopped' | 'fails' | 'unknown';
+
+const improves = (c: Criterion) => c.esito === 'migliora' && c.riduzione_raggiunta !== false;
+
+export function pairResult(pair: ChangePair): PairResult {
+    if (pair.pochi_dati || pairState(pair) === 'fermata') return 'stopped';
+    const read = pair.criteri.filter((c) => c.esito !== undefined && c.esito !== null);
+    if (read.length === 0) {
+        const verdict = pairVerdict(pair);
+        return verdict === 'passed' ? 'works' : verdict === 'failed' ? 'fails' : 'unknown';
+    }
+    if (read.some((c) => c.esito === 'peggiora')) return 'worse';
+    const sought = read.filter((c) => c.ruolo === 'principale');
+    return (sought.length ? sought : read).some(improves) ? 'works' : 'none';
+}
+
+// Nome del modello senza «senza/con ragionamento», solo se i nomi restano distinti.
+export function modelLabels(pairs: ChangePair[]): string[] {
+    const short = pairs.map((p) => p.etichetta.replace(/\s+(senza|con) ragionamento$/i, '').trim() || p.etichetta);
+    return new Set(short).size === short.length ? short : pairs.map((p) => p.etichetta);
+}
+
+export interface ChangeHeadline {
+    unit: 'models' | 'fixes';
+    works: number;
+    // Modelli (o metriche) con dati sufficienti: il denominatore dell'esito.
+    measured: number;
+    stopped: number;
+    worse: { model: string; criterion: Criterion }[];
+    provisional: boolean;
+    // Posizione sul semaforo comune (0 peggio … 1 meglio); null se neutro.
+    position: number | null;
+}
+
+// L'esito unico della scheda: su quanti modelli funziona e che cosa peggiora dove.
+// Stessa scala dei verdetti: funziona 1, in parte 0.65, nessun effetto 0.5, peggiora 0–0.35.
+export function changeHeadline(change: Change): ChangeHeadline {
+    const provisional = isProvisional(change);
+    if (change.tipo === 'correzione') {
+        const read = (change.metriche ?? []).filter((m) => m.verdetto !== 'in_misura' && m.verdetto !== 'fermata');
+        const works = read.filter((m) => m.verdetto === 'funziona').length;
+        const position = provisional || read.length === 0 ? null : works === read.length ? 1 : works > 0 ? 0.65 : 0;
+        return { unit: 'fixes', works, measured: read.length, stopped: (change.metriche ?? []).length - read.length, worse: [], provisional, position };
+    }
+    const labels = modelLabels(change.coppie);
+    const results = change.coppie.map(pairResult);
+    const worse = change.coppie.flatMap((pair, i) => (results[i] === 'worse'
+        ? pair.criteri.filter((c) => c.esito === 'peggiora').map((criterion) => ({ model: labels[i], criterion }))
+        : []));
+    const measured = results.filter((r) => r !== 'stopped').length;
+    const works = results.filter((r) => r === 'works').length;
+    let position: number | null = null;
+    if (!provisional && measured > 0) {
+        if (worse.length) position = works > 0 ? 0.35 : 0;
+        else if (results.includes('fails')) position = works > 0 ? 0.35 : 0;
+        else position = works === measured ? 1 : works > 0 ? 0.65 : 0.5;
+    }
+    return { unit: 'models', works, measured, stopped: results.length - measured, worse, provisional, position };
+}
+
+// «Prossimo passo»: la riprova scritta con la decisione; il testo a mano della scheda solo
+// finché la modifica è in coda. In misura vale la fine prevista, a blocchi finiti il testo è scaduto.
+export function nextStep(change: Change): string | null {
+    if (change.esito?.riprova) return change.esito.riprova;
+    return changePhase(change) === 'in_coda' ? change.scheda?.decisione?.testo ?? null : null;
+}
+
+// Colonna del confronto diretto in più quando nessun criterio lo legge ma i dati ci sono.
+export function directColumn(change: Change): boolean {
+    if (change.coppie.some((p) => p.criteri.some((c) => c.tipo === 'confronto_min'))) return false;
+    return change.coppie.some((p) => DIMS.some((d) => typeof p.confronto[d]?.vinti === 'number'));
+}
+
+// Punteggio 0-100 del giudice, prima → dopo, per modello; null se nessuna coppia lo ha.
+export function judgeScores(pairs: ChangePair[]): ({ before: number; after: number } | null)[] | null {
+    const scores = pairs.map((p) => (typeof p.valori_prima.assoluto === 'number' && typeof p.valori_dopo.assoluto === 'number'
+        ? { before: Math.round(p.valori_prima.assoluto), after: Math.round(p.valori_dopo.assoluto) } : null));
+    return scores.some(Boolean) ? scores : null;
 }

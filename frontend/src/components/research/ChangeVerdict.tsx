@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
 import { AlertTriangle, CheckCircle2, ChevronRight, CircleDashed, CirclePause, MinusCircle, RotateCcw, XCircle } from 'lucide-react';
 import type { ResearchTextKey } from '@/lib/i18n-research';
 import {
@@ -9,15 +8,18 @@ import {
     endEstimate,
     intervalWords,
     isProvisional,
+    knownCheck,
+    modelLabels,
+    pairResult,
     pairState,
     progressShare,
     type Change,
     type ChangePair,
-    type ChangePhase,
     type ChangeState,
     type Criterion,
     type EndWindow,
     type FixMetric,
+    type PairResult,
     type Progress,
 } from '@/lib/research-experiments';
 import { cn } from '@/lib/utils';
@@ -64,18 +66,17 @@ export function ProvisionalBadge({ done, total, text, large = false }: { done?: 
     );
 }
 
-// Verdetto della modifica, oppure il risultato provvisorio se qualche blocco è ancora in coda.
-export function ChangeBadge({ change, text, large = false }: { change: Change; text: Text; large?: boolean }) {
-    return isProvisional(change)
-        ? <ProvisionalBadge done={change.blocchi_fatti} total={change.blocchi_totali} text={text} large={large} />
-        : <StateBadge state={changeState(change)} text={text} large={large} />;
-}
-
-// Fase calcolata (in coda → in produzione): sostituisce lo stato scritto a mano.
-export function PhaseBadge({ phase, text }: { phase: ChangePhase; text: Text }) {
+// Stato della scheda in alto a destra: fase e decisione («misurata · da decidere»), mai un
+// verdetto. In misura il risultato provvisorio con i blocchi fatti.
+export function CardStatus({ change, text }: { change: Change; text: Text }) {
+    const phase = changePhase(change);
+    if (phase === 'in_misura') return <ProvisionalBadge done={change.blocchi_fatti} total={change.blocchi_totali} text={text} />;
+    const label = phase === 'misurata' ? text('experiments.status.misurata')
+        : phase === 'decisa' && change.esito ? text('experiments.status.decisa', { esito: text(`experiments.esito.${change.esito.stato}` as ResearchTextKey) })
+            : text(`experiments.phase.${phase}` as ResearchTextKey);
     return (
-        <span className="inline-flex items-center rounded-full border border-line px-2 py-0.5 text-xs font-semibold text-ink-body">
-            {text(`experiments.phase.${phase}` as ResearchTextKey)}
+        <span className="inline-flex items-center rounded-control border border-line px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-ink-body">
+            {label}
         </span>
     );
 }
@@ -132,7 +133,21 @@ export function Recomputed({ original, text }: { original: ChangeState | null | 
     );
 }
 
-function criterionText(criterion: Criterion, text: Text): string {
+// Nome del criterio in parole semplici: il controllo del simulatore se noto, altrimenti il tipo.
+export function criterionShort(criterion: Criterion, text: Text): string {
+    const check = knownCheck(criterion.controllo);
+    return check ? text(`experiments.check.${check}`)
+        : text(`experiments.short.${criterion.tipo}` as ResearchTextKey, { defect: criterion.difetto ?? '', check: criterion.controllo ?? '' });
+}
+
+// Criterio per esteso. Metodo a tre esiti: il nome semplice e il ruolo, senza la soglia
+// assoluta della regola vecchia (che non decide più). File vecchi: la regola con la soglia.
+export function criterionLabel(criterion: Criterion, text: Text): string {
+    if (criterion.esito !== undefined) {
+        const name = criterionShort(criterion, text);
+        const role = criterion.ruolo ? text(`experiments.role.${criterion.ruolo}` as ResearchTextKey) : null;
+        return [name.charAt(0).toLocaleUpperCase() + name.slice(1), role].filter(Boolean).join(' · ');
+    }
     const value = criterion.valore;
     const shown = typeof value === 'number' ? (criterion.tipo === 'tempo_max' ? value.toFixed(2) : `${Math.round(value * 100)}%`) : '';
     return text(`experiments.crit.${criterion.tipo}` as ResearchTextKey, { value: shown, defect: criterion.difetto ?? '', check: criterion.controllo ?? '' });
@@ -165,14 +180,32 @@ function ProgressRow({ label, progress, text }: { label: string; progress: Progr
     );
 }
 
-function PairVerdict({ pair, text, provisional }: { pair: ChangePair; text: Text; provisional: boolean }) {
+const RESULT_POSITION: Record<PairResult, number | null> = { works: 1, none: 0.5, worse: 0, fails: 0, stopped: null, unknown: null };
+
+// Esito del modello in una parola, sul semaforo comune; neutro finché la misura non è finita.
+export function ResultBadge({ result, text, neutral = false }: { result: PairResult; text: Text; neutral?: boolean }) {
+    const position = neutral ? null : RESULT_POSITION[result];
+    return (
+        <span className="inline-flex items-center rounded-control px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-ink"
+            style={{ background: position === null ? 'var(--surface-sunken)' : scaleColor(position) }}>
+            {text(`experiments.model.${result}` as ResearchTextKey)}
+        </span>
+    );
+}
+
+// Dettagli di un modello: l'esito in una parola, poi (in piccolo) il verdetto della regola,
+// con «ricalcolato» e il verdetto originale; i criteri per esteso con l'intervallo.
+function PairVerdict({ pair, label, text, provisional }: { pair: ChangePair; label: string; text: Text; provisional: boolean }) {
     return (
         <div className="space-y-3 rounded-control border border-line p-3">
             <div className="flex flex-wrap items-center gap-2">
-                <p className="min-w-0 flex-1 font-semibold text-ink">{pair.etichetta}</p>
-                <StateBadge state={pairState(pair)} text={text} neutral={provisional} />
+                <p className="min-w-0 flex-1 font-semibold text-ink" title={pair.etichetta}>{label}</p>
+                <ResultBadge result={pairResult(pair)} text={text} neutral={provisional} />
             </div>
-            {pair.ricalcolato && <Recomputed original={pair.verdetto_originale} text={text} />}
+            <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                <span>{text('experiments.ruleVerdict', { state: text(`experiments.state.${pairState(pair)}` as ResearchTextKey) })}</span>
+                {pair.ricalcolato && <Recomputed original={pair.verdetto_originale} text={text} />}
+            </div>
             <ul className="space-y-1.5 text-sm">
                 {pair.criteri.map((criterion, index) => {
                     const outcome = outcomeText(criterion, text);
@@ -182,7 +215,7 @@ function PairVerdict({ pair, text, provisional }: { pair: ChangePair; text: Text
                                 ? <OutcomeMark criterion={criterion} neutral={provisional} />
                                 : <Mark ok={criterion.superato ?? null} neutral={provisional} />}
                             <span className="min-w-0 flex-1 text-ink-body">
-                                {criterionText(criterion, text)}
+                                {criterionShort(criterion, text)}
                                 {outcome && <span className="block text-xs text-ink-muted">{outcome}</span>}
                             </span>
                             <span className="shrink-0 tabular-nums font-semibold text-ink">{criterion.valore_misurato || '–'}</span>
@@ -191,13 +224,7 @@ function PairVerdict({ pair, text, provisional }: { pair: ChangePair; text: Text
                 })}
             </ul>
             <div className="space-y-2">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-                    <span>{text('experiments.progress.chats', { n: pair.chat })}</span>
-                    <Link href={`/ricerca/chat?folder=${encodeURIComponent(pair.dopo)}&compare=${encodeURIComponent(pair.prima)}`}
-                        className="ml-auto font-semibold text-link hover:underline">
-                        {text('experiments.compareTwins')}
-                    </Link>
-                </div>
+                <p className="text-xs text-ink-muted">{text('experiments.chats', { n: pair.chat, instruments: pair.strumenti.join(', ') })}</p>
                 <ProgressRow label={text('experiments.before')} progress={pair.avanzamento?.prima} text={text} />
                 <ProgressRow label={text('experiments.after')} progress={pair.avanzamento?.dopo} text={text} />
             </div>
@@ -240,68 +267,35 @@ export function EndEstimateLine({ end, dataFrom, nextUpdate, locale, text, class
     return <p className={className}>{text('estimate.end', { from: estimate.from, to: estimate.to })}{data}{next}</p>;
 }
 
-export function VerdictPanel({ change, locale, text, dataFrom, nextUpdate }: {
-    change: Change; locale: string; text: Text; dataFrom?: string | null; nextUpdate?: string | null;
-}) {
-    const state = changeState(change);
+// «Dettagli per modello» (chiuso): qui, e solo qui, il verdetto della regola, «ricalcolato»
+// e il verdetto originale; poi un riquadro per modello (o per metrica, nelle correzioni).
+export function ModelDetails({ change, judge, version, locale, text }: { change: Change; judge: string; version: string; locale: string; text: Text }) {
     const provisional = isProvisional(change);
-    const phase = changePhase(change);
-    const decision = change.esito;
-    const decided = phase === 'decisa' || phase === 'in_produzione';
-    // Misura in corso: al posto del testo a mano (che può contenere stime di tempo) la fine prevista calcolata.
-    const next = decision?.riprova ?? (provisional ? null : change.scheda?.decisione?.testo);
-    const showEnd = !next && provisional && endEstimate(change.fine_prevista, dataFrom, nextUpdate, locale) !== null;
+    const labels = modelLabels(change.coppie);
     return (
-        <section className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card">
-            <div className="flex flex-wrap items-center gap-3">
-                <h3 className="min-w-0 flex-1 text-xs font-semibold uppercase tracking-wide text-ink-muted">{text('experiments.didItWork')}</h3>
-                <PhaseBadge phase={phase} text={text} />
-                <ChangeBadge change={change} text={text} large />
+        <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted">
+                <span>{text('experiments.ruleVerdict', { state: text(`experiments.state.${changeState(change)}` as ResearchTextKey) })}</span>
+                {change.ricalcolato && <Recomputed original={provisional ? null : change.verdetto_originale} text={text} />}
+                {typeof change.coppie_valide === 'number' && typeof change.coppie_totali === 'number' && (
+                    <span>{text('experiments.validPairs', { valid: change.coppie_valide, total: change.coppie_totali })}</span>
+                )}
             </div>
-            <p className="text-sm text-ink-body">
-                {provisional
-                    ? text('experiments.provisional.means', { state: text(`experiments.state.${state}` as ResearchTextKey) })
-                    : text(`experiments.state.${state}.means` as ResearchTextKey)}
-            </p>
-            {(change.ricalcolato || typeof change.coppie_totali === 'number') && (
-                <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted">
-                    {change.ricalcolato && <Recomputed original={provisional ? null : change.verdetto_originale} text={text} />}
-                    {typeof change.coppie_valide === 'number' && typeof change.coppie_totali === 'number' && (
-                        <span>{text('experiments.validPairs', { valid: change.coppie_valide, total: change.coppie_totali })}</span>
-                    )}
-                </div>
-            )}
-            {phase === 'misurata' && <p className="text-sm font-semibold text-ink">{text('experiments.phase.misurata.means')}</p>}
             <div className="grid gap-3 md:grid-cols-2">
                 {change.tipo === 'correzione'
                     ? (change.metriche ?? []).map((metric) => <MetricVerdict key={metric.difetto} metric={metric} locale={locale} text={text} />)
-                    : change.coppie.map((pair) => <PairVerdict key={pair.dopo} pair={pair} text={text} provisional={provisional} />)}
+                    : change.coppie.map((pair, i) => <PairVerdict key={pair.dopo} pair={pair} label={labels[i]} text={text} provisional={provisional} />)}
             </div>
-            {((decided && decision) || next || showEnd) && (
-                <dl className="grid gap-x-4 gap-y-2 text-sm md:grid-cols-[10rem_1fr]">
-                    {decided && decision && (
-                        <>
-                            <dt className="font-semibold text-ink-muted">{text('experiments.decision')}</dt>
-                            <dd className="text-ink-body">
-                                {text(`experiments.esito.${decision.stato}` as ResearchTextKey)}
-                                {decision.data ? ` · ${decision.data}` : ''}
-                                {decision.produzione ? ` · ${text('experiments.phase.production', { where: decision.produzione })}` : ''}
-                            </dd>
-                        </>
-                    )}
-                    {decided && decision?.motivo && <><dt className="font-semibold text-ink-muted">{text('experiments.decision.why')}</dt><dd className="text-ink-body">{decision.motivo}</dd></>}
-                    {next && <><dt className="font-semibold text-ink-muted">{text('experiments.decision.next')}</dt><dd className="text-ink-body">{next}</dd></>}
-                    {showEnd && (
-                        <>
-                            <dt className="font-semibold text-ink-muted">{text('experiments.decision.next')}</dt>
-                            <dd className="text-ink-body">
-                                <EndEstimateLine end={change.fine_prevista} dataFrom={dataFrom} nextUpdate={nextUpdate} locale={locale} text={text} className="" />
-                            </dd>
-                        </>
-                    )}
-                </dl>
+            {change.tipo !== 'correzione' && (
+                <div className="space-y-1 text-xs text-ink-muted">
+                    <p className={cn(change.regola_fissata === 'dopo' && 'text-warning')}>
+                        {text('experiments.rule')}: {text(change.regola_fissata === 'prima' ? 'experiments.rule.before' : 'experiments.rule.after')}
+                        {change.regola_fonte ? ` · ${change.regola_fonte}` : ''}
+                    </p>
+                    <p>{text('experiments.ruler', { judge, version })}</p>
+                </div>
             )}
-        </section>
+        </div>
     );
 }
 
