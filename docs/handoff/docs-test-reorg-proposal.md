@@ -20,10 +20,10 @@ Proposta: `docs/proposte/riordino-test.md` (PR #1205).
 | 1 | Chiudere il v4 a mano | #1206 | — | proposta inviata al Timoniere; `esito` solo dopo l'ok dell'utente |
 | 2 | Verdetto solo a blocchi finiti, stato unico | #1207 | #1209 unita | fatto; script installato nel worktree dati (commit 8be196a10) |
 | 3 | Procedura test → produzione | #1208 | #1210 unita | fatto; niente applicato a nessun database |
-| 4 | Gemelle fuori dalla matrice | #1211 | — | costruttore `f4-gemelle` (pane w2:pZ, worktree `counselorbot-sbs-f4-gemelle`, compito f1c94bd9) |
-| 5 | Stima di fine unica | #1212 | — | costruttore `f5-stima` (pane w2:p0, worktree `counselorbot-sbs-f5-stima`, compito 6f28f988) |
-| 6 | Dopo-lavoro leggero | — | — | in attesa |
-| 7 | Criteri a tre esiti + ricalcolo | — | — | in attesa |
+| 4 | Gemelle fuori dalla matrice | #1211 | #1213 unita | fatto; installato nel worktree dati (742fee49e) |
+| 5 | Stima di fine unica | #1212 | #1214 unita | fatto; installato nel worktree dati (742fee49e) |
+| 6 | Dopo-lavoro leggero | #1215 | — | costruttore `f6-dopolavoro` (pane w2:p11, compito 3be7df7b) |
+| 7 | Criteri a tre esiti + ricalcolo | #1216 | — | costruttore `f7-criteri` (pane w2:p12, compito cbf87ff0) |
 | 8 | Un comando per l'esperimento | — | — | in attesa (coda: solo a v5 finito) |
 | 9 | Riordino delle pagine | — | — | in attesa |
 
@@ -36,8 +36,8 @@ Proposta: `docs/proposte/riordino-test.md` (PR #1205).
 ## Prossimi passi
 
 1. Fetta 1: all'ok dell'utente scrivere `esito` nei 4 `esperimento.json` del worktree dati (lock, copia atomica, commit con percorsi espliciti).
-2. Rivedere e unire le PR delle fette 4 e 5; installare gli script nel worktree dati (lock, cp + mv, commit esplicito); rebuild dell'istanza di test.
-3. Poi fetta 6, 7 (con ricalcolo), 8 (coda solo a v5 finito) e 9.
+2. Rivedere e unire le PR delle fette 6 e 7; installare `convsim-scheduled.sh` ed `experiment_rows.py` nel worktree dati (lock, cp + mv, commit esplicito); rebuild dell'istanza di test.
+3. Poi fetta 8 (coda solo a v5 finito) e 9 (3 PR).
 4. Dopo la fetta 1: togliere `stato` e `scheda.decisione.stato` dagli `esperimento.json` (non più letti).
 
 ## Blocchi e rischi
