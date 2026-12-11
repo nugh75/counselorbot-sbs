@@ -3438,11 +3438,12 @@ stata generata, la pagina lo dice.
 giro, tre risposte in ordine: **1. Quale modello usare** (la frase sul modello di riferimento, con
 la stessa regola della home: parità statistica o classifica provvisoria quando serve); **2. Quanto è
 buono** (la matrice modello × impostazione del giro, solo varianti base, con sotto la riga «Le prove
-delle modifiche si leggono in Modifiche»); **3. Si distinguono davvero?** (sì, no o in parte, in
+delle modifiche si leggono in Modifiche»), seguita dal grafico qualità contro velocità (punteggio
+assoluto con il suo intervallo al 95% per ogni variante); **3. Si distinguono davvero?** (sì, no o in parte, in
 parole, dagli intervalli al 95% del punteggio assoluto già calcolati, sulle stesse varianti della
 risposta 1; se gli intervalli mancano, per esempio in un file dati vecchio, la frase non compare).
 Tutto il resto è in due sezioni chiuse: **Dettagli** (per strumento, aree v3, dimensioni e
-griglia, forza nei confronti a coppie, gravità delle risposte rotte, velocità, costi, tutti i
+griglia, forza nei confronti a coppie, gravità delle risposte rotte, velocità contro forza, costi, tutti i
 numeri e il metodo «Come si legge e limiti») e, in fondo, **Giri precedenti e modelli scartati**
 (confronto con il giro precedente, varianti fermate dallo scarto precoce e il rimando alle prove
 gemelle A/B, che si aprono da lì). Nessun dato è stato tolto: i riquadri sono solo riordinati.
