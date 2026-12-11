@@ -208,14 +208,22 @@ def parse(raw: str | None) -> SessionConfig | None:
     return SessionConfig(model=model, directives=tuple(key for key in keys if key in directives))
 
 
-def allowed(identity: dict) -> bool:
-    return research_pages_enabled() and research_only_enabled() and can_use_research_pages(identity)
+def instance_allows() -> bool:
+    """Solo l'istanza di test: pagine di ricerca accese e interfaccia solo ricerca."""
+    return research_pages_enabled() and research_only_enabled()
 
 
-async def session_config(request: Request, identity: dict = Depends(auth.get_identity_view_as)) -> SessionConfig | None:
-    """Dipendenza delle rotte della chat: la scelta della Prova chat, o None (chat normale)."""
+async def session_config(request: Request) -> SessionConfig | None:
+    """Dipendenza delle rotte della chat: la scelta della Prova chat, o None (chat normale).
+
+    Senza header o fuori dall'istanza di test esce subito, senza risolvere l'identità:
+    in produzione le rotte pubbliche (testi della chat guidata) non fanno chiamate in più.
+    """
     raw = request.headers.get(HEADER)
-    if not raw or not allowed(identity):
+    if not raw or not instance_allows():
+        return None
+    identity = await auth.get_identity_view_as(request, await auth.get_identity(request))
+    if not can_use_research_pages(identity):
         return None
     return parse(raw)
 

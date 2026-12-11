@@ -137,7 +137,7 @@ def test_apply_config_without_choice_leaves_db_config():
 
 
 @pytest.fixture
-def probe(docs):
+def probe(docs, monkeypatch):
     identity = dict(TEACHER)
     app = FastAPI()
 
@@ -145,7 +145,10 @@ def probe(docs):
     def _probe(chosen=Depends(research_playground.session_config)):
         return None if chosen is None else {"model": chosen.model, "directives": list(chosen.directives)}
 
-    app.dependency_overrides[auth.get_identity] = lambda: dict(identity)
+    async def fake_identity(request):
+        return dict(identity)
+
+    monkeypatch.setattr(auth, "get_identity", fake_identity)
     with TestClient(app) as client:
         yield client, identity
 
@@ -173,6 +176,24 @@ def test_session_config_ignored_for_students(probe):
     identity.clear()
     identity.update(STUDENT)
     assert client.get("/probe", headers=header(GEMMA_OFF, ["distress_first"])).json() is None
+
+
+def test_session_config_skips_identity_outside_test_instance(docs, monkeypatch):
+    """Production: no header or flags off means no identity lookup at all."""
+    async def boom(request):
+        raise AssertionError("identity resolved")
+
+    monkeypatch.setattr(auth, "get_identity", boom)
+    monkeypatch.setenv("RESEARCH_ONLY", "false")
+    app = FastAPI()
+
+    @app.get("/probe")
+    def _probe(chosen=Depends(research_playground.session_config)):
+        return chosen is None
+
+    with TestClient(app) as client:
+        assert client.get("/probe").json() is True
+        assert client.get("/probe", headers=header(GEMMA_OFF)).json() is True
 
 
 def test_session_config_ignores_untested_model(probe):
