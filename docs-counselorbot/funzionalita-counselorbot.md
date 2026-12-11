@@ -355,7 +355,15 @@ la sintesi la chiusura fissa; le aree centrali (sei per il QSA, cinque per il QS
 si possono svolgere in qualsiasi ordine. A fine tappa il counselor restituisce ciò
 che è emerso e la schermata propone le tappe ancora mancanti, con il conteggio
 «fatte N di M»; «Vai alla sintesi» con tappe mancanti chiede conferma una volta
-elencandole. Il pannello «Percorso» separa apertura, blocco libero («Scegli tu
+elencandole. Se lo studente scrive di voler passare a una tappa precisa
+(«passiamo alla dimensione sociale», «let's move on to emotions»), alla chiusura
+della tappa il percorso va direttamente lì invece che alla successiva in ordine:
+vale da una tappa libera e dalle tappe di apertura quando l’apertura è tutta svolta.
+Il riconoscimento è deterministico, nel codice (`frontend/src/lib/guided-stage-request.ts`):
+parole chiave per tappa in tutte le lingue dell’interfaccia più l’etichetta mostrata;
+le tappe saltate restano mancanti. Se la richiesta di cambiare tappa ha un nome
+ambiguo o non riconosciuto, compaiono i pulsanti delle tappe rimaste; «avanti»
+senza nome segue l’ordine come prima. Il pannello «Percorso» separa apertura, blocco libero («Scegli tu
 l’ordine») e chiusura («Alla fine»), con spunte coerenti dopo una ricarica o la
 ripresa della stessa sessione (`GET /guided/progress`, solo per il proprietario).
 L’elenco delle tappe libere vive nel codice (`backend/stage_layout.py`): un passo
