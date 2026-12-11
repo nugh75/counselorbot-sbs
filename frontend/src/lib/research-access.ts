@@ -1,6 +1,13 @@
 // @ts-expect-error -- Node's direct TypeScript runner requires the extension.
 import { apiFetch } from './auth.ts';
 
+// Segno e configurazione della prova vivono in research-playground.ts (auth.ts
+// li legge per l'header); qui restano esportati per chi li usava già.
+// @ts-expect-error -- Node's direct TypeScript runner requires the extension.
+export { PLAYGROUND_CHAT_PATHS, playgroundActive, setPlaygroundActive } from './research-playground.ts';
+// @ts-expect-error -- Node's direct TypeScript runner requires the extension.
+import { PLAYGROUND_CHAT_PATHS } from './research-playground.ts';
+
 // Pagine «Ricerca» (#1140, #1141): esistono solo con RESEARCH_PAGES=true sul
 // backend e per docenti, ricercatori e admin. GET /research elenca le sezioni
 // visibili; un 404 (flag spento, ruolo non ammesso) le nasconde tutte. Il
@@ -25,28 +32,12 @@ export function isResearchPath(pathname: string): boolean {
 // aperte solo quelle rotte; ogni altra uscita della chat (area studente,
 // docente, filo...) torna alla pagina di prova invece che alla panoramica.
 export const RESEARCH_PLAYGROUND = '/ricerca/prova';
-export const PLAYGROUND_CHAT_PATHS: readonly string[] = ['/', '/counselor', '/inizia'];
-const PLAYGROUND_FLAG = 'cb-research-playground';
 
 // Dove portare chi, sull'istanza solo ricerca, apre `pathname`; `null` se resta.
 export function researchOnlyTarget(pathname: string, playground: boolean): string | null {
     if (isResearchPath(pathname)) return null;
     if (!playground) return RESEARCH_HOME;
     return PLAYGROUND_CHAT_PATHS.includes(pathname) ? null : RESEARCH_PLAYGROUND;
-}
-
-type FlagStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
-const sessionStore = (): FlagStorage | null => (typeof window === 'undefined' ? null : window.sessionStorage);
-
-export function playgroundActive(storage: FlagStorage | null = sessionStore()): boolean {
-    try { return storage?.getItem(PLAYGROUND_FLAG) === '1'; } catch { return false; }
-}
-
-export function setPlaygroundActive(active: boolean, storage: FlagStorage | null = sessionStore()): void {
-    try {
-        if (active) storage?.setItem(PLAYGROUND_FLAG, '1');
-        else storage?.removeItem(PLAYGROUND_FLAG);
-    } catch { /* storage non disponibile: il redirect resta quello di sempre */ }
 }
 
 export function hasResearchSection(access: ResearchAccess | null | undefined, section: ResearchSection): boolean {

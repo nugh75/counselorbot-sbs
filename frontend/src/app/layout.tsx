@@ -7,6 +7,7 @@ import { CounselorNavigation } from '@/components/layout/CounselorNavigation';
 import { Header } from '@/components/layout/Header';
 import { RolePreviewBanner } from '@/components/layout/RolePreviewBanner';
 import { ResearchOnlyRedirect } from '@/components/layout/ResearchOnlyRedirect';
+import { ResearchPlaygroundBar } from '@/components/layout/ResearchPlaygroundBar';
 import { ViewAsFetchPatch } from '@/components/layout/ViewAsFetchPatch';
 import { I18nProvider } from '@/lib/i18n-context';
 import { Toaster } from '@/components/ui/Toast';
@@ -75,6 +76,7 @@ export default function RootLayout({
                         <ResearchOnlyRedirect />
                         <Header />
                         <main id="contenuto" className="pt-20 px-4 pb-12">
+                            <ResearchPlaygroundBar />
                             <AccountSetupGate><OrientationGate>{children}</OrientationGate></AccountSetupGate>
                         </main>
                         <RolePreviewBanner />
