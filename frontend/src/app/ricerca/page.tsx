@@ -6,12 +6,12 @@ import { ClipboardCheck, FileText, GitCompare, MessageSquare, Trophy, type Lucid
 import { Callout } from '@/components/ui/Callout';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SkeletonEntryList } from '@/components/ui/Skeleton';
-import { StateBadge } from '@/components/research/ChangeVerdict';
+import { ChangeBadge } from '@/components/research/ChangeVerdict';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import type { EvaluationTaskSummary } from '@/lib/research-evaluations';
-import { baseline, changeState, type Experiments } from '@/lib/research-experiments';
+import { baseline, type Experiments } from '@/lib/research-experiments';
 import {
     ABSOLUTE_DOMAIN,
     ALL_GIRI,
@@ -203,7 +203,7 @@ export default function ResearchHomePage() {
                                     </p>
                                     {exp?.changes[0] && (
                                         <div className="flex flex-wrap items-center gap-2 text-sm">
-                                            <StateBadge state={changeState(exp.changes[0])} text={text} />
+                                            <ChangeBadge change={exp.changes[0]} text={text} />
                                             <span className="min-w-0 flex-1 truncate font-medium text-ink">
                                                 {text('home.dash.latest', { title: exp.changes[0].titolo })}
                                             </span>

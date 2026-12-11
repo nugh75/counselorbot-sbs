@@ -9,13 +9,14 @@ import { SkeletonEntryList } from '@/components/ui/Skeleton';
 import { ChartCard, SERIES_VARS } from '@/components/research/LeaderboardCharts';
 import { BeforeAfterLegend, DefectLegend, DirectBars, Dumbbell, StackedDefects } from '@/components/research/ExperimentCharts';
 import { ChangeExample, ChangeExplainer, ChangeOutcome } from '@/components/research/ChangeCard';
-import { BaselinePanel, Fold, StateBadge, VerdictPanel } from '@/components/research/ChangeVerdict';
+import { BaselinePanel, ChangeBadge, Fold, PhaseBadge, ProvisionalBadge, StateBadge, VerdictPanel } from '@/components/research/ChangeVerdict';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import { useLiveRefresh } from '@/lib/use-live-refresh';
 import {
-    changeState,
+    changePhase,
+    isProvisional,
     pairVerdict,
     prUrl,
     topDefects,
@@ -178,7 +179,7 @@ function RoundHistoryPanel({ steps, text }: { steps: RoundHistoryStep[]; text: T
                                 <ul className="space-y-1">
                                     {step.modifiche.map((m) => (
                                         <li key={m.id} className="flex flex-wrap items-center gap-2 text-xs">
-                                            <StateBadge state={m.verdetto} text={text} />
+                                            {m.verdetto ? <StateBadge state={m.verdetto} text={text} /> : <ProvisionalBadge text={text} />}
                                             <span className="text-ink-body">{m.titolo}</span>
                                             {m.esito && (
                                                 <span className="ml-auto text-ink-muted">
@@ -210,14 +211,15 @@ function UpdatedLine({ data, lang, text }: { data: Experiments; lang: string; te
     );
 }
 
-function VerdictBadge({ verdict, text }: { verdict: Verdict; text: Text }) {
+// `neutral`: misura non finita, niente colori di promozione o bocciatura.
+function VerdictBadge({ verdict, text, neutral = false }: { verdict: Verdict; text: Text; neutral?: boolean }) {
     const Icon = verdict === 'passed' ? CheckCircle2 : verdict === 'failed' ? XCircle : CircleHelp;
     return (
         <span className={cn(
             'inline-flex items-center gap-1 rounded-control px-2 py-0.5 text-xs font-semibold',
-            verdict === 'passed' && 'bg-success-soft text-success',
-            verdict === 'failed' && 'bg-danger-soft text-danger',
-            (verdict === 'few' || verdict === 'unknown') && 'bg-surface-sunken text-ink-muted',
+            !neutral && verdict === 'passed' && 'bg-success-soft text-success',
+            !neutral && verdict === 'failed' && 'bg-danger-soft text-danger',
+            (neutral || verdict === 'few' || verdict === 'unknown') && 'bg-surface-sunken text-ink-muted',
         )}>
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             {text(`experiments.verdict.${verdict}` as ResearchTextKey)}
@@ -243,7 +245,8 @@ function ChangeList({ changes, selected, onSelect, text }: { changes: Change[]; 
                                 )}
                             >
                                 <span className="flex flex-wrap items-center gap-2">
-                                    <StateBadge state={changeState(change)} text={text} />
+                                    <ChangeBadge change={change} text={text} />
+                                    <PhaseBadge phase={changePhase(change)} text={text} />
                                     <span className="text-xs text-ink-muted tabular-nums">{change.data}{change.pr ? ` · ${text('experiments.pr', { n: change.pr })}` : ''}</span>
                                 </span>
                                 <span className="text-base font-semibold text-ink">{change.titolo}</span>
@@ -325,7 +328,7 @@ function ChangeDetail({ change, judge, version, lang, text }: { change: Change; 
             )}
             {change.tipo !== 'correzione' && change.coppie.length > 0 && (
                 <Fold title={text('experiments.fold.numbers')}>
-                    <ChangeOutcome change={change} locale={lang} verdict={(pair) => <VerdictBadge verdict={pairVerdict(pair)} text={text} />} text={text} />
+                    <ChangeOutcome change={change} locale={lang} verdict={(pair) => <VerdictBadge verdict={pairVerdict(pair)} text={text} neutral={isProvisional(change)} />} text={text} />
                     <section className="space-y-4 rounded-card border border-line bg-surface p-4 shadow-card">
                         <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{text('experiments.numbers')}</h3>
                         <dl className="grid gap-3 text-sm md:grid-cols-[10rem_1fr]">
@@ -390,11 +393,13 @@ function ChangeDetail({ change, judge, version, lang, text }: { change: Change; 
 
 function CriteriaTable({ change, text }: { change: Change; text: Text }) {
     const criteria = change.coppie[0]?.criteri ?? [];
+    const neutral = isProvisional(change);
     const mark = (criterion: Criterion | undefined) => {
         if (!criterion) return '–';
         const Icon = criterion.superato === true ? CheckCircle2 : criterion.superato === false ? XCircle : CircleHelp;
+        const tone = neutral || criterion.superato === null ? 'text-ink-muted' : criterion.superato ? 'text-success' : 'text-danger';
         return (
-            <span className={cn('inline-flex items-center gap-1', criterion.superato === true ? 'text-success' : criterion.superato === false ? 'text-danger' : 'text-ink-muted')}>
+            <span className={cn('inline-flex items-center gap-1', tone)}>
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 <span className="text-ink-body tabular-nums">{criterion.valore_misurato || '–'}</span>
             </span>
@@ -424,7 +429,7 @@ function CriteriaTable({ change, text }: { change: Change; text: Text }) {
                     ))}
                     <tr>
                         <th scope="row" className="px-3 py-2 text-left font-semibold text-ink">{text('experiments.verdict')}</th>
-                        {change.coppie.map((pair) => <td key={pair.dopo} className="px-3 py-2"><VerdictBadge verdict={pairVerdict(pair)} text={text} /></td>)}
+                        {change.coppie.map((pair) => <td key={pair.dopo} className="px-3 py-2"><VerdictBadge verdict={pairVerdict(pair)} text={text} neutral={neutral} /></td>)}
                     </tr>
                 </tbody>
             </table>
