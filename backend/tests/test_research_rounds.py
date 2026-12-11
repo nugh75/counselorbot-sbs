@@ -19,9 +19,10 @@ def test_round_is_read_from_the_suffix_not_a_numbered_list():
 
 
 def test_round_entries_show_v4_and_unknown_rounds_without_code():
-    done = {"v4": {"g-x-v4-base": {"fatti": 1, "previsti": 2, "fermati": 0, "motivo": ""}}, "v5": {}}
+    # v99 is not in scripts/leaderboard_giri.json: it gets the default card, no code change needed.
+    done = {"v4": {"g-x-v4-base": {"fatti": 1, "previsti": 2, "fermati": 0, "motivo": ""}}, "v99": {}}
     entries = rows.round_entries(done)
-    assert [entry["id"] for entry in entries] == ["v5", "v4", "v2", "v1"]
+    assert [entry["id"] for entry in entries] == ["v99", "v4", "v2", "v1"]
     assert entries[1]["titolo"].startswith("Giro v4")
     assert entries[1]["avanzamento"]["g-x-v4-base"]["fatti"] == 1
-    assert entries[0]["titolo"] == "Giro v5"
+    assert entries[0]["titolo"] == "Giro v99"

@@ -26,30 +26,25 @@ CHARS_PER_TOKEN = 4  # local models report no output tokens: visible text / 4 is
 PAIR = ("listen", "clarity", "autonomy")
 UNRELIABLE = 0.20  # share of bot turns with a blocking defect above which a model is flagged
 QUEUE = os.path.join(ROOT, "docs/audit/conversazioni-simulate/queue.json")
+GIRI_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "leaderboard_giri.json")
 # Rounds («giri»): one version of code and prompts, run on the same situations by every model variant.
 # A folder «<variant>-x-<giro>» belongs to that round; the round is the «v<number>» prefix of the suffix, so a
 # new v5 needs no code. Folders without -x- are round v1; other -x- suffixes are the twins of an experiment
-# (Ricerca → Modifiche) and belong to no round. «storico» marks the rounds always shown (the old ones).
+# (Ricerca → Modifiche) and belong to no round. Titles, dates and descriptions live in leaderboard_giri.json
+# («storico» marks the rounds always shown).
 ROUND_RE = re.compile(r"^v\d+")
-GIRI = {
-    "v5": {"titolo": "Giro v5 · una domanda per tappa", "data": "2026-12-11", "comparabile": True,
-           "descrizione": "Prompt riscritti (#1201): una sola domanda all'apertura di ogni tappa, niente rilanci, "
-                          "letture dei fattori e sintesi senza domanda finale. La gemella «prima» è v4-base."},
-    "v4": {"titolo": "Giro v4 · tappe a scelta e niente rilancio", "data": "2026-12-09", "comparabile": True,
-           "descrizione": "Chat gemelle (interruttore spento/acceso) per misurare una chiave alla volta: "
-                          "niente rilancio, sintesi senza domanda, tappe a scelta e sintesi consapevole."},
-    "v3-ripresa": {"titolo": "Giro v3 · ripetizione", "data": "2026-12-09", "comparabile": True,
-                   "descrizione": "Tre modelli locali di taglia diversa su QSA, QPCC, Savickas e Pensare al futuro, "
-                                  "con passaggi espliciti del copione di test."},
-    "v3": {"titolo": "Giro v3 · primo tentativo", "data": "2026-12-09", "comparabile": False,
-           "descrizione": "Tre modelli locali di taglia diversa su QSA, QPCC, Savickas e Pensare al futuro, "
-                          "con passaggio di tappa scelto dallo studente simulato. Copertura delle tappe insufficiente."},
-    "v2": {"titolo": "Giro v2", "data": "2026-12-07", "comparabile": True, "storico": True,
-           "descrizione": "Dopo le correzioni delle risposte rotte (PR #1147): solo modelli locali, le stesse 18 situazioni "
-                          "(QSA, QPCS, QAP × 6 studenti simulati) per ogni variante."},
-    "v1": {"titolo": "Giro v1", "data": "2026-12-06", "comparabile": False, "storico": True,
-           "descrizione": "Codice precedente alle correzioni; modelli locali e API, strumenti e situazioni non uguali per tutti."},
-}
+
+
+def load_giri(path: str = GIRI_FILE) -> dict:
+    """Round cards from the data file; a missing or broken file means no known round (each gets «Giro vN»)."""
+    try:
+        giri = json.load(open(path)).get("giri")
+    except (OSError, ValueError, AttributeError):
+        return {}
+    return {str(k): v for k, v in giri.items() if isinstance(v, dict)} if isinstance(giri, dict) else {}
+
+
+GIRI = load_giri()
 
 
 def giro(prova: str | None) -> str | None:
@@ -68,8 +63,8 @@ def round_entries(done: dict) -> list[dict]:
     ordered = sorted(ids, key=lambda g: (int(ROUND_RE.match(g).group(0)[1:]) if ROUND_RE.match(g) else 0, g), reverse=True)
     entries = []
     for g in ordered:
-        info = {k: v for k, v in GIRI.get(g, {}).items() if k != "storico"}
-        info = info or {"titolo": f"Giro {g}", "data": None, "comparabile": False, "descrizione": ""}
+        info = {k: v for k, v in GIRI.get(g, {}).items() if k not in ("storico", "base")}
+        info = {"titolo": f"Giro {g}", "data": None, "comparabile": False, "descrizione": "", **info}
         entries.append({"id": g, **info, "avanzamento": done.get(g, {})})
     return entries
 
@@ -328,6 +323,10 @@ def self_test() -> int:
         assert [e["id"] for e in entries] == ["v4", "v2", "v1"], entries
         assert entries[0]["titolo"].startswith("Giro v4"), entries[0]
         assert entries[0]["avanzamento"]["g-off-x-v4-nofollowup"]["fatti"] == 1, entries[0]
+        assert GIRI["v4"]["titolo"].startswith("Giro v4"), GIRI.get("v4")
+        broken = os.path.join(tmp, "giri.json")
+        open(broken, "w").write("[]")
+        assert load_giri(broken) == {} and load_giri(os.path.join(tmp, "manca.json")) == {}
         unknown = round_entries({"v99": {}})
         assert unknown[0]["id"] == "v99" and unknown[0]["titolo"] == "Giro v99" and unknown[0]["avanzamento"] == {}, unknown
         dec = os.path.join(tmp, "decisioni")
