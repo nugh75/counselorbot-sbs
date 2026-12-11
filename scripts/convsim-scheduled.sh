@@ -95,8 +95,10 @@ post_work() {  # post_work <commit message> <log text>; post_t0 = when the block
   heavy_due && heavy=true
   if $heavy; then
     step "report regenerated" python3 "$ROOT/scripts/simulate_conversations.py" --summarize
-    # Labels (cached: only the new turns go to the decision models), still under our lock.
-    step "labels regenerated" env CONVSIM_LOCK_HELD=1 timeout 30m python3 "$ROOT/scripts/label_decisions.py" --ollama "$OLLAMA_URL" \
+    # Labels (cached: only the new turns go to the decision models), still under our lock. SIGINT, not SIGTERM, on
+    # timeout: Python then runs its finally blocks and saves the pair judgments made so far (coppie.json), so a long
+    # catch-up resumes from there instead of starting over.
+    step "labels regenerated" env CONVSIM_LOCK_HELD=1 timeout -s INT -k 2m 30m python3 "$ROOT/scripts/label_decisions.py" --ollama "$OLLAMA_URL" \
       || done_ok=false
   fi
   step "leaderboard rows regenerated" python3 "$ROOT/scripts/leaderboard_rows.py"

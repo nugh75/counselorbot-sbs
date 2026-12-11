@@ -198,3 +198,7 @@ def test_periodic_catch_up_with_interleaved_folders(tmp_path):
     log = (root / ".convsim/scheduled.log").read_text()
     assert log.count("post-work heavy") == 4 and log.count("post-work light") == 5
 
+
+def test_labels_timeout_interrupts_with_sigint():
+    # SIGINT lets label_decisions.py save its pair cache in its finally block; SIGTERM would lose it.
+    assert "timeout -s INT -k 2m 30m python3 \"$ROOT/scripts/label_decisions.py\"" in RUNNER.read_text()
