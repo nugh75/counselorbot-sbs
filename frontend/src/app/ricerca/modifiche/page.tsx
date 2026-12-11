@@ -9,16 +9,20 @@ import { SkeletonEntryList } from '@/components/ui/Skeleton';
 import { ChartCard, SERIES_VARS } from '@/components/research/LeaderboardCharts';
 import { BeforeAfterLegend, DefectLegend, DirectBars, Dumbbell, StackedDefects } from '@/components/research/ExperimentCharts';
 import { ChangeExample, ChangeExplainer, ChangeOutcome } from '@/components/research/ChangeCard';
-import { BaselinePanel, ChangeBadge, EndEstimateLine, Fold, ProvisionalBadge, Recomputed, StateBadge, VerdictPanel } from '@/components/research/ChangeVerdict';
+import Link from 'next/link';
+import { BaselinePanel, ChangeBadge, EndEstimateLine, Fold, outcomeText, ProvisionalBadge, Recomputed, StateBadge, VerdictPanel } from '@/components/research/ChangeVerdict';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import { useLiveRefresh } from '@/lib/use-live-refresh';
 import {
     changePhase,
+    compactMeasure,
+    criterionArrow,
     dataFreshness,
     isProvisional,
     linkedChangeId,
+    pairState,
     pairVerdict,
     phaseGroups,
     prUrl,
@@ -355,6 +359,24 @@ function PhaseCard({ change, data, open, onToggle, lang, text }: {
                         {decision.motivo && <p className="line-clamp-2 text-xs text-ink-muted">{text('experiments.decision.why')}: {decision.motivo}</p>}
                     </div>
                 )}
+                {change.tipo !== 'correzione' && change.coppie.length > 0 && <ChangeMatrix change={change} open={open} text={text} />}
+                <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-ink-muted">
+                    {change.tipo !== 'correzione' && (
+                        <span className={cn('min-w-0 flex-1', change.regola_fissata === 'dopo' && 'text-warning')}>
+                            {text('experiments.rule')}: {text(change.regola_fissata === 'prima' ? 'experiments.rule.before' : 'experiments.rule.after')}
+                        </span>
+                    )}
+                    <button type="button" aria-expanded={open} aria-controls={detailId} onClick={() => onToggle(change.id)}
+                        className="ml-auto font-semibold text-link hover:underline">
+                        [{text('experiments.link.card')}]
+                    </button>
+                    {change.coppie[0] && (
+                        <Link href={`/ricerca/chat?folder=${encodeURIComponent(change.coppie[0].dopo)}&compare=${encodeURIComponent(change.coppie[0].prima)}`}
+                            className="font-semibold text-link hover:underline" title={text('experiments.compareTwins')}>
+                            [{text('experiments.link.chat')}]
+                        </Link>
+                    )}
+                </div>
             </div>
             {open && (
                 <div id={detailId} className="border-t border-line p-4">
@@ -362,6 +384,79 @@ function PhaseCard({ change, data, open, onToggle, lang, text }: {
                 </div>
             )}
         </article>
+    );
+}
+
+const ARROW = { down: '↓', up: '↑', same: '=' } as const;
+
+// Tabella dello schema (riordino-test.md §3): una riga per modello (coppia), una colonna per
+// criterio; in ogni cella «prima → dopo» e la freccia dell'esito a tre valori, l'intervallo in
+// parole nel testo accessibile e, a scheda aperta, anche sotto il numero. Coppie fermate o con
+// pochi dati marcate in chiaro; risultato provvisorio senza colori di promozione o bocciatura.
+function ChangeMatrix({ change, open, text }: { change: Change; open: boolean; text: Text }) {
+    const criteria = change.coppie[0]?.criteri ?? [];
+    const provisional = isProvisional(change);
+    if (criteria.length === 0) return null;
+    const shortLabel = (criterion: Criterion) => text(`experiments.short.${criterion.tipo}` as ResearchTextKey, { defect: criterion.difetto ?? '', check: criterion.controllo ?? '' });
+    return (
+        <div className="space-y-1 pt-1">
+            {provisional && <p className="text-xs text-ink-muted">{text('experiments.matrix.provisional')}</p>}
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={text('experiments.matrix')}>
+                <table className="w-full min-w-[34rem] border-separate border-spacing-0 text-sm text-ink-body">
+                    <thead>
+                        <tr>
+                            <th scope="col" className="border-b border-line px-2 py-1 text-left text-xs font-semibold text-ink-muted">{text('experiments.matrix.model')}</th>
+                            {criteria.map((criterion, index) => (
+                                <th key={`${criterion.tipo}-${index}`} scope="col" title={criterionLabel(criterion, text)}
+                                    className="border-b border-line px-2 py-1 text-left text-xs font-semibold text-ink-muted">
+                                    {shortLabel(criterion)}
+                                </th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {change.coppie.map((pair) => {
+                            const stopped = pairState(pair) === 'fermata';
+                            const why = pair.avanzamento?.dopo.motivo || pair.avanzamento?.prima.motivo || undefined;
+                            return (
+                                <tr key={pair.dopo}>
+                                    <th scope="row" className="border-b border-line px-2 py-1.5 text-left align-top font-normal">
+                                        <span className="block text-ink">{pair.etichetta}</span>
+                                        {(stopped || pair.pochi_dati) && (
+                                            <span className="mt-0.5 flex flex-wrap gap-1">
+                                                {stopped && <span title={why} className="rounded-full border border-line px-1.5 text-xs font-semibold text-ink-muted">{text('experiments.state.fermata')}</span>}
+                                                {pair.pochi_dati && <span className="rounded-full border border-line px-1.5 text-xs font-semibold text-ink-muted">{text('experiments.verdict.few')}</span>}
+                                            </span>
+                                        )}
+                                    </th>
+                                    {criteria.map((_, index) => {
+                                        const criterion = pair.criteri[index];
+                                        if (!criterion) return <td key={index} className="border-b border-line px-2 py-1.5 text-ink-muted">–</td>;
+                                        const arrow = criterionArrow(criterion);
+                                        const words = outcomeText(criterion, text);
+                                        const tone = provisional || !arrow || arrow === 'same' || criterion.esito === 'non_si_distingue'
+                                            ? 'text-ink-muted' : criterion.esito === 'migliora' ? 'text-success' : 'text-danger';
+                                        const dim = criterion.tipo === 'confronto_min' && criterion.dimensione && criterion.intervallo
+                                            ? text(`experiments.dim.${criterion.dimensione}` as ResearchTextKey) : null;
+                                        return (
+                                            <td key={index} className="border-b border-line px-2 py-1.5 align-top"
+                                                title={[criterion.valore_misurato, words].filter(Boolean).join(' · ') || undefined}>
+                                                <span className="whitespace-nowrap tabular-nums">
+                                                    {compactMeasure(criterion)}
+                                                    {dim && <span className="text-xs text-ink-muted"> {dim}</span>}
+                                                    {arrow && <span className={cn('ml-1.5 font-semibold', tone)} aria-hidden="true">{ARROW[arrow]}</span>}
+                                                </span>
+                                                {words && <span className={open ? 'block text-xs text-ink-muted' : 'sr-only'}>{words}</span>}
+                                            </td>
+                                        );
+                                    })}
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     );
 }
 

@@ -106,7 +106,7 @@ function OutcomeMark({ criterion, neutral }: { criterion: Criterion; neutral: bo
 }
 
 // «Migliora · effetto cercato · cala di 30 punti, fra 18 e 41».
-function outcomeText(criterion: Criterion, text: Text): string | null {
+export function outcomeText(criterion: Criterion, text: Text): string | null {
     if (!criterion.esito) return null;
     const words = intervalWords(criterion);
     const interval = words

@@ -452,3 +452,20 @@ export function dataFreshness(
     const data = clock(dataFrom, locale, now);
     return data ? { data, next: clock(nextUpdate, locale, now) } : null;
 }
+
+// Tabella compatta della scheda: «prima → dopo» senza i conteggi tra parentesi; per il
+// confronto diretto la quota di vittorie sulla dimensione decisiva. File vecchi: la misura com'è.
+export function compactMeasure(criterion: Criterion): string {
+    if (criterion.tipo === 'confronto_min' && criterion.intervallo) return `${Math.round(criterion.intervallo.punto * 100)}%`;
+    const shown = (criterion.valore_misurato ?? '').replace(/\s*\([^)]*\)/g, '').trim();
+    return shown || '–';
+}
+
+// Freccia dall'esito a tre valori: il verso dice dove va il numero (giù è meglio per le quote,
+// su per il confronto diretto); «same» se non si distingue o il calo richiesto non c'è. null nei file vecchi.
+export function criterionArrow(criterion: Criterion): 'down' | 'up' | 'same' | null {
+    if (!criterion.esito) return null;
+    if (criterion.esito === 'non_si_distingue' || criterion.riduzione_raggiunta === false) return 'same';
+    const higherIsBetter = criterion.tipo === 'confronto_min';
+    return (criterion.esito === 'migliora') === higherIsBetter ? 'up' : 'down';
+}
