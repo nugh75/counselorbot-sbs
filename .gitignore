@@ -55,3 +55,6 @@ session_memory_dev/
 deploy/school-server/.env.school
 deploy/school-server/backups/
 .convsim/
+
+# Copie di ritorno di scripts/prompt-change.sh (#1208)
+prompt-change-backups/
