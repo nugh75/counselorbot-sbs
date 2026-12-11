@@ -24,8 +24,8 @@ Proposta: `docs/proposte/riordino-test.md` (PR #1205).
 | 5 | Stima di fine unica | #1212 | #1214 unita | fatto; installato nel worktree dati (742fee49e) |
 | 6 | Dopo-lavoro leggero | #1215 | #1217 unita | fatto; runner installato (2f44b9568). Risparmio vero circa 7%, non metà; recupero ogni 8 blocchi |
 | 7 | Criteri a tre esiti + ricalcolo | #1216 | #1218 unita | fatto; installato (f45ab933c); v4: 1 non funziona, 3 da ripetere |
-| 8 | Un comando per l'esperimento | #1219 | — | costruttore `f8-comando` (pane w2:p13, compito a1fe8ab7); installazione e `archivia` solo a v5 finito |
-| 9 | Riordino delle pagine (3 PR) | #1220 (9a) | — | 9a «Oggi» + menu: costruttore `f9a-oggi` (pane w2:p14, compito 1c617440); poi 9b Modifiche a schede, 9c Modelli snella |
+| 8 | Un comando per l'esperimento | #1219 | #1223 unita | codice in main; NON installato nel worktree dati: aspetta 0 blocchi pending/running (passi nella PR #1223) |
+| 9 | Riordino delle pagine (3 PR) | #1220, #1222, #1225 | #1221 e #1224 unite | 9a e 9b fatte; 9c Modelli snella: costruttore `f9c-modelli` (pane w2:p16, compito d3ecf692) |
 
 ## Verifiche
 
@@ -35,15 +35,16 @@ Proposta: `docs/proposte/riordino-test.md` (PR #1205).
 
 ## Prossimi passi
 
-1. Fetta 1: all'ok dell'utente scrivere `esito` nei 4 `esperimento.json` del worktree dati (lock, copia atomica, commit con percorsi espliciti).
-2. Rivedere e unire le PR delle fette 8 e 9a; rebuild dell'istanza di test dopo ogni fetta del sito.
-3. Fetta 8: installare gli script e lanciare `archivia` SOLO con 0 blocchi pending/running (all'ultimo controllo: 21 pending).
-4. Poi 9b e 9c, una alla volta (stesse pagine).
-5. Dopo la fetta 1: togliere `stato` e `scheda.decisione.stato` dagli `esperimento.json` (non più letti).
+1. Fetta 1: all'ok dell'utente, `scripts/esperimento.py chiudi <id> --esito … --motivo …` per i 4 esperimenti v4 (dopo l'installazione della fetta 8) e correzione di `dove` in una-domanda.
+2. Rivedere e unire la PR della 9c; un solo rebuild dell'istanza di test alla fine.
+3. A v5 finito (0 pending/running): installare gli script della fetta 8 nel worktree dati (lock, cp + mv, commit esplicito), poi `archivia --dry-run` e `archivia`.
+4. Togliere `stato` e `scheda.decisione.stato` dagli `esperimento.json` (non più letti).
+5. PR finale con questo handoff.
 
 ## Blocchi e rischi
 
-- Le notifiche al Timoniere rispondono `recipient_not_ready` (restano in coda): l'ok sulla fetta 1 non è ancora arrivato.
+- Le notifiche al Timoniere restano in coda (`recipient_not_ready`): l'ok sulla fetta 1 non è ancora arrivato.
+- Ogni rebuild dell'istanza di test tiene il lock del runner per alcuni minuti: tre rebuild sono costati al v5 circa 25 minuti. Raggruppare i rebuild.
 - Helper di lancio dei costruttori: solo nello scratchpad della sessione, non nel repo; i comandi sono nel compito.
 - Worktree dati `conversation-sim`: runner ogni 5 minuti sotto lock `.convsim/scheduled.lock`; script nuovi solo dopo il merge, con lock e copia atomica.
 - Formato di `queue.json` (fetta 8) solo a giro v5 finito.
