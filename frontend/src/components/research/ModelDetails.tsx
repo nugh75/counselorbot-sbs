@@ -80,10 +80,7 @@ export function ModelDetails({ data, rows, instrument, instruments, showV3, lang
                             <SeverityTable rows={rows} text={text} />
                             <QualityReliability rows={rows} text={text} />
                         </div>
-                        <div className="grid gap-4 xl:grid-cols-2">
-                            <SpeedAbsolute rows={rows} text={text} />
-                            <SpeedQuality rows={rows} text={text} />
-                        </div>
+                        <SpeedQuality rows={rows} text={text} />
                         <CostTable rows={rows} lang={lang} text={text} />
                         <LeaderboardTable rows={rows} text={text} />
                     </>
@@ -268,8 +265,9 @@ function SeverityTable({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
     );
 }
 
-// Velocità contro punteggio assoluto: in alto a sinistra le varianti buone e rapide.
-function SpeedAbsolute({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
+// Velocità contro punteggio assoluto con il suo intervallo: in alto a sinistra le varianti buone e rapide.
+// Sta in testa alla pagina (il grafico «punteggio con intervalli» dello schema), non nei Dettagli.
+export function SpeedAbsolute({ rows, text }: { rows: LeaderboardRow[]; text: Text }) {
     const points: ScatterPoint[] = rows
         .filter((row) => typeof row.assoluto === 'number' && typeof row.secondi_risposta === 'number')
         .map((row) => ({

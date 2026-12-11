@@ -37,7 +37,7 @@ import {
 } from '@/lib/research-leaderboard';
 import { cn } from '@/lib/utils';
 import { valueColor } from '@/lib/value-scale';
-import { Card, ModelDetails, type Text } from '@/components/research/ModelDetails';
+import { Card, ModelDetails, SpeedAbsolute, type Text } from '@/components/research/ModelDetails';
 import { DELTA_DOMAIN, PastRounds } from '@/components/research/ModelHistory';
 
 type Load = 'loading' | 'ready' | 'unavailable' | 'error';
@@ -164,6 +164,7 @@ export default function ResearchLeaderboardPage() {
                                 )}
                             </Question>
                         )}
+                        {rows.length > 0 && <SpeedAbsolute rows={rows} text={text} />}
                         {!isExperimentsView && <DistinctAnswer rows={rows} text={text} />}
                         <ModelDetails
                             data={data} rows={rows} instrument={instrument} instruments={instruments}
