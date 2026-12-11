@@ -21,7 +21,7 @@ PR aperta verso main, da controllare e mergiare dal Timoniere.
   `ResearchPlaygroundBar` in cima al main sulle rotte della chat.
 
 ## Verifiche
-- pytest `test_research_playground.py` 30/30 (senza DB). Suite vicine: unici fallimenti
+- pytest `test_research_playground.py` 31/31 (senza DB; identità risolta solo con header e istanza di test). Suite vicine: unici fallimenti
   `KeyError: DATABASE_URL` (test con DB, non girati: serve `.env`, vietato).
 - `npm test` 1117/1117, `npm run lint` 0 errori, `npm run build` ok, `make guidance-check` ok.
 
