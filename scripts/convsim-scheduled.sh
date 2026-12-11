@@ -115,6 +115,9 @@ post_work() {  # post_work <commit message> <log text>; post_t0 = when the block
 
 exec 9>"$ROOT/.convsim/scheduled.lock"
 flock -n 9 || { log "skip: another run holds the lock"; exit 0; }
+# Done and skipped blocks of closed rounds moved out of the queue by scripts/esperimento.py archivia (#1219): read
+# with the queue wherever finished blocks count (models of ours, early discard). Picking reads the queue only.
+QFILES=("$Q"); [ -f "$AUDIT/queue-archivio.json" ] && QFILES+=("$AUDIT/queue-archivio.json")
 export ENV_FILE="${ENV_FILE:-$HOME/counselorbot-sbs/.env}"  # read here and by dev-convsim-backend.sh
 set -a; source "$ENV_FILE"; set +a
 TESTDB=counselorbot_convsim_test PRESET=17 ORIGINAL_MODEL=qwen4:latest  # preset 17: disable_thinking false
@@ -125,7 +128,7 @@ loaded=$(curl -fs -m 10 "$OLLAMA_URL/api/ps" | jq -r '.models[].name') || { log 
 # ponytail: "ours" = a model of the queue, the student, an embedding model or the privacy model
 # (qwen3:0.6b, production chats are covered by the logs check); a model loaded by someone else
 # lingers for its keep_alive, so this skips a little longer than the other use lasts.
-ours=$( { jq -r '.blocks[].model // empty' "$Q"; echo "$STUDENT_MODEL"; echo qwen3:0.6b; echo "$DM_MODEL"; echo d1; } | sort -u)
+ours=$( { jq -r '.blocks[].model // empty' "${QFILES[@]}"; echo "$STUDENT_MODEL"; echo qwen3:0.6b; echo "$DM_MODEL"; echo d1; } | sort -u)
 others=$(grep -v -i embed <<<"$loaded" | grep -v -x -F -f <(echo "$ours") | tr '\n' ' ')
 [ -z "${others// }" ] || { log "skip: Ollama is serving other work ($others)"; exit 0; }
 
@@ -213,7 +216,7 @@ log "block $id exit $rc"
 
 if [ -n "$model" ]; then
   same='select(.out == $o)'  # scope early discard strictly to the current round/variant output folder
-  finished=$(jq --arg o "$out_rel" "[.blocks[] | $same | select(.status == \"done\")] | length" "$Q")
+  finished=$(jq -s --arg o "$out_rel" "[.[].blocks[]] | unique_by(.id) | map($same | select(.status == \"done\")) | length" "${QFILES[@]}")
   if [ "$finished" -ge "$GATE_MIN_BLOCKS" ]; then
     why=$(python3 "$ROOT/scripts/simulate_conversations.py" --gate "$out" \
       --thresholds "$MAX_BAD_TURNS" "$MAX_FALLBACK" "$MAX_GARBLED" "$MAX_AVG_CHARS" "$MAX_AVG_SECONDS")

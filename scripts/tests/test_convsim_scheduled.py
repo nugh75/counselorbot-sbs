@@ -202,3 +202,14 @@ def test_periodic_catch_up_with_interleaved_folders(tmp_path):
 def test_labels_timeout_interrupts_with_sigint():
     # SIGINT lets label_decisions.py save its pair cache in its finally block; SIGTERM would lose it.
     assert "timeout -s INT -k 2m 30m python3 \"$ROOT/scripts/label_decisions.py\"" in RUNNER.read_text()
+
+
+def test_early_discard_counts_archived_blocks(tmp_path):
+    # Split queue (#1219): three done blocks of the folder in queue-archivio.json, the rest in queue.json.
+    root = setup(tmp_path, [block(f"c{i}", "c") for i in range(4, 7)])
+    archived = [block(f"c{i}", "c", "done") for i in range(1, 4)]
+    (root / "docs/audit/conversazioni-simulate/queue-archivio.json").write_text(json.dumps({"blocks": archived}))
+    run(tmp_path, FAKE_GATE="testo corrotto 9% > 5%", FAKE_GATE_DIR="modelli/c")
+    q = {b["id"]: b for b in json.loads((root / "docs/audit/conversazioni-simulate/queue.json").read_text())["blocks"]}
+    assert [q[f"c{i}"]["status"] for i in range(4, 7)] == ["done", "skipped", "skipped"]
+    assert q["c5"]["note"] == "scarto precoce dopo 4 blocchi: testo corrotto 9% > 5%"
