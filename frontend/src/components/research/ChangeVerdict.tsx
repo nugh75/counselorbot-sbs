@@ -123,7 +123,7 @@ function outcomeText(criterion: Criterion, text: Text): string | null {
 }
 
 // Etichetta «ricalcolato» e, sempre visibile, il verdetto dato con le regole vecchie.
-function Recomputed({ original, text }: { original: ChangeState | null | undefined; text: Text }) {
+export function Recomputed({ original, text }: { original: ChangeState | null | undefined; text: Text }) {
     return (
         <span className="inline-flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
             <span className="rounded-full border border-line px-2 py-0.5 font-semibold">{text('experiments.recomputed')}</span>

@@ -17,6 +17,7 @@ import { useLiveRefresh } from '@/lib/use-live-refresh';
 import {
     changePhase,
     isProvisional,
+    linkedChangeId,
     pairVerdict,
     prUrl,
     topDefects,
@@ -62,7 +63,7 @@ export default function ResearchExperimentsPage() {
             }
             const body = (await res.json()) as Experiments;
             setData(body);
-            setSelected((current) => current ?? body.changes[0]?.id ?? null);
+            setSelected((current) => current ?? linkedChangeId(body.changes, window.location.search) ?? body.changes[0]?.id ?? null);
             setLoad('ready');
             return true;
         } catch {

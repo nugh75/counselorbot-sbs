@@ -6,19 +6,17 @@ import { ClipboardCheck, FileText, GitCompare, MessageSquare, Trophy, type Lucid
 import { Callout } from '@/components/ui/Callout';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SkeletonEntryList } from '@/components/ui/Skeleton';
-import { ChangeBadge, EndEstimateLine } from '@/components/research/ChangeVerdict';
+import { EndEstimateLine, Recomputed, StateBadge } from '@/components/research/ChangeVerdict';
 import { apiFetch } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n-context';
 import { researchText, type ResearchTextKey } from '@/lib/i18n-research';
 import type { EvaluationTaskSummary } from '@/lib/research-evaluations';
-import { baseline, type Experiments } from '@/lib/research-experiments';
+import { changeHref, changeState, todaySummary, type Change, type Experiments } from '@/lib/research-experiments';
 import {
     ABSOLUTE_DOMAIN,
     ALL_GIRI,
     FEW_CHATS,
     defaultGiro,
-    discardedInGiro,
-    giroProgress,
     giroRows,
     percent,
     shortName,
@@ -30,14 +28,45 @@ import { valueColor } from '@/lib/value-scale';
 type Text = (key: ResearchTextKey, values?: Record<string, string | number>) => string;
 
 const SECTIONS: { href: string; icon: LucideIcon; title: ResearchTextKey; body: ResearchTextKey }[] = [
-    { href: '/ricerca/classifica', icon: Trophy, title: 'leaderboard.title', body: 'home.leaderboard' },
     { href: '/ricerca/modifiche', icon: GitCompare, title: 'experiments.title', body: 'home.experiments' },
+    { href: '/ricerca/classifica', icon: Trophy, title: 'leaderboard.title', body: 'home.leaderboard' },
     { href: '/ricerca/chat', icon: MessageSquare, title: 'chats.title', body: 'home.chats' },
     { href: '/ricerca/valutazioni', icon: ClipboardCheck, title: 'evaluations.title', body: 'home.evaluations' },
     { href: '/ricerca/documentazione', icon: FileText, title: 'docs.title', body: 'home.docs' },
 ];
 
-// Cruscotto «Ricerca»: stato live della coda, miglior configurazione, ultime modifiche e valutazioni umane.
+// Giorno della decisione (AAAA-MM-GG) come giorno/mese nella lingua della pagina.
+function shortDay(day: string | null | undefined, locale: string): string {
+    const match = day?.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!match) return '';
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])).toLocaleDateString(locale, { day: '2-digit', month: '2-digit' });
+}
+
+const CARD = 'flex flex-col gap-2 rounded-card border border-line bg-surface p-4 shadow-card';
+const CARD_TITLE = 'text-xs font-semibold uppercase tracking-wide text-ink-muted';
+
+// Una modifica in misura: blocchi fatti sul totale, senza verdetto (la misura non è finita).
+function MeasuringRow({ change, text }: { change: Change; text: Text }) {
+    const done = change.blocchi_fatti ?? 0;
+    const total = change.blocchi_totali ?? 0;
+    return (
+        <div className="space-y-1">
+            <div className="flex flex-wrap items-baseline gap-2">
+                <Link href={changeHref(change.id)} className="min-w-0 flex-1 text-base font-semibold text-ink hover:underline">{change.titolo}</Link>
+                {total > 0 && <span className="text-sm tabular-nums text-ink-body">{text('experiments.progress.blocks', { done, total })}</span>}
+            </div>
+            {total > 0 && (
+                <div className="h-2.5 overflow-hidden rounded-full bg-surface-sunken" role="progressbar"
+                    aria-label={change.titolo} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
+                    <div className="h-full rounded-full bg-brand" style={{ width: `${Math.round((done / total) * 100)}%` }} />
+                </div>
+            )}
+        </div>
+    );
+}
+
+// Home «Oggi» (docs/proposte/riordino-test.md §3): che cosa gira, quando finisce, che cosa aspetta
+// una decisione, le ultime decisioni, il modello di riferimento e le valutazioni aperte.
 export default function ResearchHomePage() {
     const { lang } = useI18n();
     const text = useCallback<Text>((key, values) => researchText(lang, key, values), [lang]);
@@ -73,14 +102,12 @@ export default function ResearchHomePage() {
 
     const activeGiroId = useMemo(() => defaultGiro(lb), [lb]);
     const activeGiro = useMemo(() => lb?.giri?.find((g) => g.id === activeGiroId), [lb, activeGiroId]);
-    const progress = useMemo(() => giroProgress(activeGiro), [activeGiro]);
-    const discarded = useMemo(() => discardedInGiro(activeGiro), [activeGiro]);
     const activeRows = useMemo(
         () => (lb?.rows ? giroRows(lb.rows, activeGiroId === ALL_GIRI ? ALL_GIRI : activeGiroId) : []),
         [lb, activeGiroId],
     );
     const leaderState = useMemo(() => tiedLeaders(activeRows), [activeRows]);
-    const expSummary = useMemo(() => (exp?.changes ? baseline(exp.changes) : null), [exp]);
+    const today = useMemo(() => todaySummary(exp?.changes ?? []), [exp]);
     const evalTotals = useMemo(() => {
         if (!evals) return null;
         const matching = evals.filter((item) => (item.source ?? 'simulated') === source);
@@ -109,52 +136,62 @@ export default function ResearchHomePage() {
                 {unavailable && <Callout>{text('evaluations.unavailable')}</Callout>}
                 {!loading && !unavailable && source === 'simulated' && (
                     <div className="grid gap-4 md:grid-cols-2">
-                        <article className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4 shadow-card">
-                            <h2 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{text('home.dash.queue')}</h2>
-                            {activeGiro ? (
-                                <>
-                                    <p className="text-base font-semibold text-ink">
-                                        {activeGiro.titolo}{activeGiro.data ? ` · ${activeGiro.data}` : ''}
-                                    </p>
-                                    {progress.planned > 0 && (
-                                        <div className="space-y-1">
-                                            <div className="h-2.5 overflow-hidden rounded-full bg-surface-sunken" role="progressbar"
-                                                aria-label={text('leaderboard.giro.progress')} aria-valuemin={0} aria-valuemax={progress.planned} aria-valuenow={progress.done}>
-                                                <div className="h-full rounded-full bg-brand" style={{ width: `${Math.round((progress.done / progress.planned) * 100)}%` }} />
-                                            </div>
-                                            <p className="text-xs tabular-nums text-ink-muted">
-                                                {text('leaderboard.giro.done', { done: progress.done, planned: progress.planned })}
-                                            </p>
-                                        </div>
-                                    )}
-                                </>
-                            ) : (
-                                <p className="text-sm text-ink-muted">{text('leaderboard.missing')}</p>
-                            )}
-                            {exp?.running_block && (
-                                <p className="text-sm text-ink-body">{text('home.dash.running', { id: exp.running_block.id })}</p>
-                            )}
-                            {!exp?.running_block && exp?.last_block && (
-                                <p className="text-sm text-ink-body">{text('home.dash.last', { id: exp.last_block.id })}</p>
-                            )}
-                            {typeof exp?.queued_blocks === 'number' && exp.queued_blocks > 0 && (
-                                <p className="text-xs text-ink-muted">
-                                    {text('experiments.queue', { n: exp.queued_blocks, minutes: exp.minutes_per_block ?? '–' })}
-                                </p>
-                            )}
+                        <article className={`${CARD} md:col-span-2`}>
+                            <h2 className={CARD_TITLE}>{text('home.now.title')}</h2>
+                            {today.measuring.length > 0
+                                ? today.measuring.map((change) => <MeasuringRow key={change.id} change={change} text={text} />)
+                                : <p className="text-sm text-ink-muted">{text('home.now.none')}</p>}
                             <EndEstimateLine end={exp?.end} dataFrom={exp?.data_from} nextUpdate={exp?.next_update} locale={lang} text={text} />
-                            {discarded.length > 0 && (
-                                <p className="text-xs text-ink-muted">{text('home.dash.discarded', { n: discarded.length })}</p>
+                        </article>
+
+                        <article className={CARD}>
+                            <h2 className={CARD_TITLE}>{text('home.decide.title', { n: today.toDecide.length })}</h2>
+                            {today.toDecide.length > 0 ? (
+                                <ul className="space-y-2">
+                                    {today.toDecide.map((change) => (
+                                        <li key={change.id} className="space-y-1">
+                                            <div className="flex flex-wrap items-center gap-2 text-sm">
+                                                <Link href={changeHref(change.id)} className="min-w-0 flex-1 font-medium text-link hover:underline">{change.titolo}</Link>
+                                                <StateBadge state={changeState(change)} text={text} />
+                                            </div>
+                                            {change.ricalcolato && <Recomputed original={change.verdetto_originale} text={text} />}
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p className="text-sm text-ink-muted">{text('home.decide.none')}</p>
                             )}
-                            <Link href="/ricerca/classifica" className="mt-auto pt-1 text-sm font-semibold text-link hover:underline">
-                                {text('leaderboard.title')} →
-                            </Link>
+                        </article>
+
+                        <article className={CARD}>
+                            <h2 className={CARD_TITLE}>{text('home.decisions.title')}</h2>
+                            {today.decided.length > 0 ? (
+                                <ul className="space-y-2">
+                                    {today.decided.map((change) => (
+                                        <li key={change.id} className="text-sm">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <Link href={changeHref(change.id)} className="min-w-0 flex-1 font-medium text-link hover:underline">{change.titolo}</Link>
+                                                {change.esito && (
+                                                    <span className="text-xs text-ink-muted">
+                                                        {text(`experiments.esito.${change.esito.stato}` as ResearchTextKey)} {shortDay(change.esito.data, lang)}
+                                                    </span>
+                                                )}
+                                            </div>
+                                            {change.esito?.produzione && (
+                                                <p className="text-xs text-ink-muted">{text('experiments.phase.production', { where: change.esito.produzione })}</p>
+                                            )}
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p className="text-sm text-ink-muted">{text('home.decisions.none')}</p>
+                            )}
                         </article>
 
                         <article className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4 shadow-card">
                             <div className="flex flex-wrap items-center gap-2">
                                 <h2 className="min-w-0 flex-1 text-xs font-semibold uppercase tracking-wide text-ink-muted">
-                                    {text('home.dash.best', { giro: activeGiro?.titolo ?? '–' })}
+                                    {text('home.dash.reference', { giro: activeGiro?.titolo ?? '–' })}
                                 </h2>
                                 {leaderState.provisional && (
                                     <span className="rounded-control bg-surface-sunken px-2 py-0.5 text-xs text-ink-muted">
@@ -189,30 +226,6 @@ export default function ResearchHomePage() {
                             )}
                             <Link href="/ricerca/classifica" className="mt-auto pt-1 text-sm font-semibold text-link hover:underline">
                                 {text('leaderboard.matrix')} →
-                            </Link>
-                        </article>
-
-                        <article className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4 shadow-card">
-                            <h2 className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{text('home.dash.changes')}</h2>
-                            {expSummary ? (
-                                <>
-                                    <p className="text-sm text-ink-body">
-                                        {text('home.dash.promoted', { promoted: expSummary.promoted.length, trial: expSummary.trial.length })}
-                                    </p>
-                                    {exp?.changes[0] && (
-                                        <div className="flex flex-wrap items-center gap-2 text-sm">
-                                            <ChangeBadge change={exp.changes[0]} text={text} />
-                                            <span className="min-w-0 flex-1 truncate font-medium text-ink">
-                                                {text('home.dash.latest', { title: exp.changes[0].titolo })}
-                                            </span>
-                                        </div>
-                                    )}
-                                </>
-                            ) : (
-                                <p className="text-sm text-ink-muted">{text('experiments.missing')}</p>
-                            )}
-                            <Link href="/ricerca/modifiche" className="mt-auto pt-1 text-sm font-semibold text-link hover:underline">
-                                {text('experiments.title')} →
                             </Link>
                         </article>
 

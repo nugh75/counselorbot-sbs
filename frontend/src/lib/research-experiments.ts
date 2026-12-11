@@ -408,3 +408,28 @@ export function pairOutcome(pair: ChangePair, criteria: Criterion[] = pair.crite
         defect: named ? { name: named, before: b.difetti[named] ?? 0, after: a.difetti[named] ?? 0 } : null,
     };
 }
+
+// Indirizzo della scheda di una modifica nella pagina «Modifiche».
+export function changeHref(id: string): string {
+    return `/ricerca/modifiche?modifica=${encodeURIComponent(id)}`;
+}
+
+// Modifica chiesta dall'indirizzo (`?modifica=<id>`), solo se esiste nei dati.
+export function linkedChangeId(changes: Change[], search: string): string | null {
+    const id = new URLSearchParams(search).get('modifica');
+    return id && changes.some((change) => change.id === id) ? id : null;
+}
+
+// Home «Oggi»: che cosa è in misura, che cosa aspetta una decisione, le ultime decisioni
+// (le più recenti prima). Fase dal file, ricavata per i file vecchi (changePhase).
+export function todaySummary(changes: Change[], decisions = 4): { measuring: Change[]; toDecide: Change[]; decided: Change[] } {
+    const decidedOn = (c: Change) => c.esito?.data ?? c.data ?? '';
+    return {
+        measuring: changes.filter((c) => changePhase(c) === 'in_misura'),
+        toDecide: changes.filter((c) => changePhase(c) === 'misurata'),
+        decided: changes
+            .filter((c) => changePhase(c) === 'decisa' || changePhase(c) === 'in_produzione')
+            .sort((a, b) => decidedOn(b).localeCompare(decidedOn(a)))
+            .slice(0, decisions),
+    };
+}
