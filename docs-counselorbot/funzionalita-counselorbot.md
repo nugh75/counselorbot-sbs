@@ -3523,6 +3523,20 @@ la scelta del counselor (`/counselor`) e la preparazione del taccuino (`/inizia`
 uscita della chat (area studente, area docente, filo) riporta a Prova chat, e aprire un'altra
 pagina della ricerca chiude il giro. In produzione la voce non esiste.
 
+La **configurazione di prova** (#1234) fa provare le stesse combinazioni degli esperimenti.
+**Modello**: «quello del counselor» oppure una delle combinazioni provate nei blocchi di
+simulazione (provider, modello, ragionamento acceso o spento), le più recenti prima.
+**Istruzioni di prova**: le chiavi delle istruzioni sperimentali (per esempio `distress_first`,
+`hold_no_question`, `stage_choice`), ognuna con il titolo e l'esito degli esperimenti che la
+usano; sostituiscono quelle accese nel database e `stage_choice` accende anche il selettore
+delle tappe. **Da un esperimento** precompila modello e lato: «prima» con la chiave spenta,
+«dopo» con la chiave accesa; per un esperimento senza chiave (prompt riscritti, già nel database)
+la pagina avverte che non si riproduce come interruttore. La scelta vale solo per la sessione del
+browser e non scrive nulla nel database: il server la accetta solo sull'istanza di test, per
+docenti, ricercatori e admin, e solo se il modello è tra quelli provati; altrimenti la chat resta
+quella del counselor. A chat aperta una barra sottile in cima riporta counselor, modello e
+istruzioni accese, con **Cambia** per tornare a Prova chat con le scelte precompilate.
+
 **Aggiornamento automatico** (#1193). Le pagine **Classifica**, **Modifiche** e **Chat**
 rileggono i dati da sole ogni 60 secondi mentre la scheda è visibile, e subito quando ci si
 torna sopra: filtri, posizione di scorrimento e pannelli aperti restano, l’aggiornamento avviene
