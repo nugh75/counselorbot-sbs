@@ -185,3 +185,16 @@ def test_early_discard_unchanged_and_closes_the_group(tmp_path):
     assert not any(h in got["c3"] for h in HEAVY)
     assert set(HEAVY) <= got["c4"]  # discarded: nothing left to pick in its folder, heavy at once
     assert set(HEAVY) <= got["d1"]
+
+
+def test_periodic_catch_up_with_interleaved_folders(tmp_path):
+    # Round v5 style: three folders interleaved, so no group ends before the round does.
+    blocks = [block(f"{f}{i}", f) for i in range(1, 4) for f in ("e", "g", "q")]
+    root = setup(tmp_path, blocks)
+    run(tmp_path, CONVSIM_POST_WORK_EVERY="4")
+    heavy = [bid for bid, calls in phases(tmp_path) if "label_decisions" in calls]
+    # e2: 4th block owed while every folder still has blocks to run (periodic catch-up); e3, g3, q3 end their groups
+    assert heavy == ["e2", "e3", "g3", "q3"], heavy
+    log = (root / ".convsim/scheduled.log").read_text()
+    assert log.count("post-work heavy") == 4 and log.count("post-work light") == 5
+

@@ -55,19 +55,24 @@ PICKABLE='(.status == "pending" or .status == "running") and .attempts < 3 and (
 
 # --- post-work (#1215) ---------------------------------------------------------
 # Measured on 213 blocks (Dec 2026): post-work took a median 296 s per block, of which the labels 276 s, the report
-# 11 s, the experiment rows 7 s, the rest about 1 s each. Light steps, after every block: what the Ricerca pages
-# read (leaderboard rows, experiment rows, chat index). The early discard reads only the transcripts and the queue,
-# so it does not depend on them. Heavy steps, once a group is over: report, labels, chat reader. A group is the
-# blocks of one output folder (as the early discard): it is over when the picker would take none of its blocks any
-# more, and always when nothing is left to pick. Folders still owed the heavy steps are listed in BACKLOG, so a run
-# cut short (kill, reboot, labels failed) catches up on a later one.
+# 11 s, the experiment rows 7 s, the rest about 1 s each. The labels are incremental (cached turns and pairs), so
+# batching them saves only their fixed cost per run (~40 s: decision models loaded and unloaded, every file read),
+# not their work. Light steps, after every block: what the Ricerca pages read (leaderboard rows, experiment rows,
+# chat index). The early discard reads only the transcripts and the queue, so it does not depend on them. Heavy
+# steps: report, labels, chat reader, when a group is over, when POST_WORK_EVERY blocks are owed them (interleaved
+# folders, as in round v5, would otherwise freeze the label numbers for the whole round) and always when nothing is
+# left to pick. A group is the blocks of one output folder (as the early discard): it is over when the picker would
+# take none of its blocks any more. BACKLOG lists the owed folders, one line per block, so a run cut short (kill,
+# reboot, labels failed) catches up on a later one.
 BACKLOG="$ROOT/.convsim/post-work-pending"
+POST_WORK_EVERY="${CONVSIM_POST_WORK_EVERY:-8}"
 step() {  # step <log text> <command...>: run it quietly and log the text with its duration
   local what=$1 t0=$SECONDS; shift
   if "$@" >/dev/null; then log "$what ($((SECONDS - t0)) s)"; else log "$what: failed ($((SECONDS - t0)) s)"; return 1; fi
 }
-heavy_due() {  # a folder of the backlog has no block left to pick, or nothing is left to pick at all
+heavy_due() {  # POST_WORK_EVERY blocks owed, a folder of the backlog has no block left to pick, or nothing left to pick
   [ -s "$BACKLOG" ] || return 1
+  [ "$(grep -c . "$BACKLOG")" -ge "$POST_WORK_EVERY" ] && return 0
   jq -e --argjson api "$api_ok" --rawfile backlog "$BACKLOG" "[.blocks[] | select($PICKABLE) | .out] as \$left
     | (\$left | length) == 0 or any(\$backlog | split(\"\\n\")[] | select(. != \"\"); . as \$f | any(\$left[]; . == \$f) | not)" \
     "$Q" >/dev/null
