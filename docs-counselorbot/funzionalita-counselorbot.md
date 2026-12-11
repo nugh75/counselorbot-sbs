@@ -3410,6 +3410,20 @@ Restano i filtri Tutti / Locali / API e per strumento. La nota «Come si legge e
 i numeri e mostra da quale file e con quale script sono calcolati. Se la classifica non è ancora
 stata generata, la pagina lo dice.
 
+**Pagina Modelli snella (#1225).** La pagina (titolo **Modelli**, indirizzo sempre
+`/ricerca/classifica`) mette in alto, sotto i selettori di giro, canale e strumento e la testa del
+giro, tre risposte in ordine: **1. Quale modello usare** (la frase sul modello di riferimento, con
+la stessa regola della home: parità statistica o classifica provvisoria quando serve); **2. Quanto è
+buono** (la matrice modello × impostazione del giro, solo varianti base, con sotto la riga «Le prove
+delle modifiche si leggono in Modifiche»); **3. Si distinguono davvero?** (sì, no o in parte, in
+parole, dagli intervalli al 95% del punteggio assoluto già calcolati, sulle stesse varianti della
+risposta 1; se gli intervalli mancano, per esempio in un file dati vecchio, la frase non compare).
+Tutto il resto è in due sezioni chiuse: **Dettagli** (per strumento, aree v3, dimensioni e
+griglia, forza nei confronti a coppie, gravità delle risposte rotte, velocità, costi, tutti i
+numeri e il metodo «Come si legge e limiti») e, in fondo, **Giri precedenti e modelli scartati**
+(confronto con il giro precedente, varianti fermate dallo scarto precoce e il rimando alle prove
+gemelle A/B, che si aprono da lì). Nessun dato è stato tolto: i riquadri sono solo riordinati.
+
 **Modifiche** (`/ricerca/modifiche`) affianca alle schede per coppia di test gemelle il grafico a
 gradini della storia dei giri: un gradino per ogni giro rilevato dalle cartelle (`…-x-vN`, non solo
 v1 e v2), misurato sulle sole chat comuni con il giro precedente (punteggio assoluto `0–100` e
