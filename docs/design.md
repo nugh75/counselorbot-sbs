@@ -249,7 +249,7 @@ tinta più o meno scura) per dire «buono/cattivo».
 - Il colore non è mai l'unico canale: il numero resta scritto nella casella e la
   legenda spiega la scala. Le caselle incerte restano tratteggiate sopra il colore.
 
-Applicata in Ricerca → Classifica: «Griglia di valutazione» (relativa per colonna)
+Applicata in Ricerca → Modelli (ex Classifica): «Griglia di valutazione» (relativa per colonna)
 e «Forza per strumento» (centrata sul 50%).
 
 ---

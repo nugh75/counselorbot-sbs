@@ -3370,6 +3370,17 @@ si veda [Valutare le chat degli utenti](../docs/operations/research-user-chats.m
 
 **Modifiche** (`/ricerca/modifiche`), **Chat** (`/ricerca/chat`), **Valutazioni** (`/ricerca/valutazioni`) e **Documentazione** (`/ricerca/documentazione`).
 
+**Home «Oggi» e voce «Modelli» (#1220).** Il menu Ricerca segue ora l'ordine **Oggi ·
+Modifiche · Modelli · Chat · Valutazioni · Documentazione**. La home `/ricerca` si chiama
+**Oggi** e risponde a tre domande: che cosa gira adesso (le modifiche in misura con i blocchi
+fatti sul totale e la stessa stima di fine di Modifiche; «Niente in misura adesso» se la coda
+è vuota), che cosa aspetta una decisione (**Da decidere**: le modifiche misurate e non ancora
+decise, con il verdetto e la marca «ricalcolato» accanto al verdetto originale) e che cosa è
+già deciso (**Ultime decisioni**, con la produzione quando c'è). Seguono il modello di
+riferimento del giro base più recente e le valutazioni aperte. Ogni modifica apre la sua scheda
+in Modifiche (`/ricerca/modifiche?modifica=<id>`). La voce «Classifica» si chiama **Modelli**
+in tutte le lingue; l'indirizzo `/ricerca/classifica` non cambia.
+
 **Classifica** (`/ricerca/classifica`) mostra come vanno i modelli provati nelle chat
 simulate, per **giro**: un giro è una versione del codice e dei prompt provata da ogni
 variante del modello (con o senza ragionamento, con o senza lettura del messaggio) sulle

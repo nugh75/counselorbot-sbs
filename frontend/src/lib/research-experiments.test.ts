@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 // @ts-expect-error -- Node runs TypeScript files directly.
-import { baseline, changeState, changeSummary, endEstimate, intervalWords, pairOutcome, pairState, pairVerdict, progressShare, topDefects } from './research-experiments.ts';
+import { baseline, changeHref, changeState, changeSummary, endEstimate, linkedChangeId, todaySummary, intervalWords, pairOutcome, pairState, pairVerdict, progressShare, topDefects } from './research-experiments.ts';
 import type { Change, ChangePair } from './research-experiments';
 
 const side = (difetti: Record<string, number>) => ({ turni: 10, bloccanti: 0.1, difetti, secondi: 5 });
@@ -138,4 +138,43 @@ test('the interval is said in points: falls, rises, same, wins', () => {
     assert.deepEqual(intervalWords({ tipo: 'confronto_min', valore_misurato: '', dimensione: 'clarity', intervallo: { punto: 0.37, min: 0.29, max: 0.46, n: 128 } }),
         { key: 'experiments.interval.wins', values: { dim: 'clarity', n: 37, from: 29, to: 46 } });
     assert.equal(intervalWords({ ...quota, superato: false }), null);
+});
+
+const change = (over: Partial<Change>): Change => ({
+    id: 'c', data: '2026-12-01', titolo: 't', cosa_cambia: '', pr: null, regola_fissata: 'prima', coppie: [], ...over,
+});
+
+test('today: measuring, to decide and latest decisions, newest first', () => {
+    const changes = [
+        change({ id: 'run', fase: 'in_misura', verdetto: null, risultato_provvisorio: 'non_funziona', blocchi_fatti: 75, blocchi_totali: 96 }),
+        change({ id: 'wait', fase: 'misurata', verdetto: 'da_ripetere', ricalcolato: true, verdetto_originale: 'non_funziona' }),
+        change({ id: 'old', fase: 'decisa', esito: { stato: 'archiviata', data: '2026-12-05', produzione: null } }),
+        change({ id: 'live', fase: 'in_produzione', esito: { stato: 'promossa', data: '2026-12-06', produzione: 'PR #1' } }),
+        change({ id: 'next', fase: 'in_coda' }),
+    ];
+    const today = todaySummary(changes);
+    assert.deepEqual(today.measuring.map((c) => c.id), ['run']);
+    assert.deepEqual(today.toDecide.map((c) => c.id), ['wait']);
+    assert.deepEqual(today.decided.map((c) => c.id), ['live', 'old']);
+    assert.equal(todaySummary(changes, 1).decided.length, 1);
+});
+
+test('today: an empty queue or an old file without phases still reads', () => {
+    assert.deepEqual(todaySummary([]), { measuring: [], toDecide: [], decided: [] });
+    const legacy = [
+        change({ id: 'promoted', esito: { stato: 'promossa', data: '2026-11-01', produzione: 'PR #2' } }),
+        change({ id: 'measured', verdetto: 'funziona' }),
+    ];
+    const today = todaySummary(legacy);
+    assert.deepEqual(today.decided.map((c) => c.id), ['promoted']);
+    assert.deepEqual(today.toDecide.map((c) => c.id), ['measured']);
+});
+
+test('the link to a change card opens that change, unknown ids are ignored', () => {
+    const changes = [change({ id: '2026-12-09-niente rilancio' })];
+    const href = changeHref('2026-12-09-niente rilancio');
+    assert.equal(href, '/ricerca/modifiche?modifica=2026-12-09-niente%20rilancio');
+    assert.equal(linkedChangeId(changes, href.split('?')[1]), '2026-12-09-niente rilancio');
+    assert.equal(linkedChangeId(changes, '?modifica=missing'), null);
+    assert.equal(linkedChangeId(changes, ''), null);
 });
