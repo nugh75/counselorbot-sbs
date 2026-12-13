@@ -10,11 +10,13 @@ collegati risultano salienti nel materiale gia' presente nella conversazione
 from __future__ import annotations
 
 import re
+import time
 from typing import Dict, List
 
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from . import models
+from . import decision_models, models
 from .content_version_service import served_locale
 from .i18n_fields import localized
 from .memory_embeddings import memory_embedder
@@ -79,6 +81,8 @@ class CertifiedStrategyMemory:
         ai_service=None,
         excluded_ids: set[str] | None = None,
         allowed_ids: set[str] | None = None,
+        channel: str = "grande",
+        message: str = "",
     ) -> List[Dict[str, str]]:
         questionnaire = (questionnaire_type or "").upper()
         rows = (
@@ -136,9 +140,28 @@ class CertifiedStrategyMemory:
             matched_on[row.id] = sorted(codes & salient) or [f"scope:{questionnaire}"]
             eligible.append(row)
 
+        # Solo canale locale: il modello decisionale ordina i candidati gia'
+        # filtrati. Il canale grande non lo interroga mai.
+        selection = {"method": "default", "latency_ms": None}
+        decided = None
+        config = getattr(ai_service, "config", None) or {}
+        # ponytail: con candidati <= limit passano tutti, la chiamata non cambia la scelta.
+        if channel == "locale" and len(eligible) > limit and decision_models.enabled(config):
+            started = time.monotonic()
+            decided = self._decision_rank(
+                db, eligible, questionnaire, message or query,
+                sorted({code for codes in matched_on.values() for code in codes}),
+                language, limit, config,
+            )
+            selection["latency_ms"] = round((time.monotonic() - started) * 1000)
+            if decided:
+                selection["method"] = "decision"
+        if ai_service is not None:
+            ai_service.last_strategy_selection = selection
+
         selected = None
         query_terms = self._terms(query)
-        if query_terms or scores_context:
+        if not decided and (query_terms or scores_context):
             documents = [
                 f"{row.keywords or ''} "
                 f"{self._localized(db, row, 'name', language)} "
@@ -151,7 +174,9 @@ class CertifiedStrategyMemory:
             if ranked is not None:
                 selected = [eligible[index] for index in ranked]
 
-        if selected is None:
+        if decided:
+            selected = decided
+        elif selected is None:
             # Il gating sui fattori e' gia' il filtro di pertinenza: le keyword qui
             # servono solo a ordinare, non a escludere (a differenza di StrategyMemory).
             candidates = [
@@ -216,6 +241,40 @@ class CertifiedStrategyMemory:
         return "\n".join(lines)[:MAX_CERTIFIED_CONTEXT_CHARS]
 
     # --- helpers ---
+    def _decision_rank(self, db, eligible, questionnaire, message, codes, language, limit, config):
+        """Primi `limit` candidati per probabilita' della domanda Choice, senza "none"."""
+        factors = (
+            db.query(models.Factor)
+            .filter(func.upper(models.Factor.instrument_code) == questionnaire)
+            .all()
+        ) if codes else []
+        names = [localized(f, "label", language) or f.code for f in factors if f.code.upper() in codes]
+        criteria = {
+            row.slug: f"{self._localized(db, row, 'name', language)}. {self._localized(db, row, 'description', language)}"
+            for row in eligible
+        }
+        criteria["none"] = "None of these strategies fits what the student describes."
+        answers = decision_models.ask(
+            config,
+            {"pick": {
+                "type": "choice",
+                "instructions": "Which study strategy would help most with the difficulty the student describes in `student_message`?",
+                "criteria": criteria,
+            }},
+            {"student_message": message, "salient_factors": ", ".join(names)},
+        )
+        probabilities = ((answers or {}).get("pick") or {}).get("probabilities")
+        if not isinstance(probabilities, dict):
+            return None
+        by_slug = {row.slug: row for row in eligible}
+        # "none" spesso vince il primo posto: non e' una strategia, fuori dalla classifica.
+        ranked = sorted(
+            (slug for slug, p in probabilities.items() if slug in by_slug and isinstance(p, (int, float))),
+            key=lambda slug: probabilities[slug],
+            reverse=True,
+        )
+        return [by_slug[slug] for slug in ranked[:limit]]
+
     def _factors_satisfied(self, row: models.CertifiedStrategy, salient: set[str]) -> bool:
         codes = {str(code).upper() for code in (row.factor_codes or []) if str(code).strip()}
         if not codes:

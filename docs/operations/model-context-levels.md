@@ -24,6 +24,17 @@ quella chiamata. Mai `ContextCapacityError` per colpa della sola riserva; il log
 `local_reasoning_reduced` o `local_reasoning_disabled` con riserva pianificata,
 effettiva e motivo. Il canale grande resta invariato.
 
+Sul canale locale le **strategie certificate** possono essere scelte da un
+modello decisionale Ollama (System One, `POST <ollama>/v1/systemone`), dopo il
+filtro sui fattori di sempre: una domanda Choice con messaggio dello studente e
+fattori salienti, criteri = nome + descrizione localizzata, primi `limit` per
+probabilità con «none» escluso. Config: `decision_strategy_ranking` (default
+`false`), `decision_model` (default `d1`, da scaricare con `ollama pull d1`),
+`decision_timeout_seconds` (default 2). Timeout, errore o risposta vuota: resta
+l'ordinamento di sempre. Il log del turno riporta `strategy_selection`
+(`method` = `decision` | `default`, `latency_ms`). Il canale grande non
+interroga mai il modello decisionale.
+
 ```text
 Generale → Contesto per modello
   Livelli: Totale | Ristretto | Minimo | Aggiungi livello

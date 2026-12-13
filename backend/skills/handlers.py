@@ -222,6 +222,8 @@ def certified_strategies(ctx: SkillContext, params: dict) -> SkillOutput:
             if isinstance(params.get("allowed_strategies"), list)
             else None
         ),
+        channel=ctx.handler_options.get("model_channel", "grande"),
+        message=ctx.message,
     )
     entries = _allowed(entries, params.get("allowed_strategies"))
     text = certified_strategy_memory.render_context(entries, ctx.language or "it")
