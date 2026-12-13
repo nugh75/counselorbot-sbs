@@ -306,7 +306,7 @@ function HomeFlow() {
             return;
         }
         if (currentScores !== null && !isReusableProfile(questionnaire.id, currentScores)) {
-            toast.error(t('q.QPCC.legacyProfile'));
+            toast.error(t(`q.${questionnaire.id}.legacyProfile`));
             setScores(null);
             setStep('method-select');
             return;
@@ -472,8 +472,8 @@ function HomeFlow() {
                     if (err instanceof FrozenSessionAccessError && err.detail === 'tool_disabled_for_class') {
                         toast.error(t('session.disabledForClass'));
                         returnToStudentArea();
-                    } else if (err instanceof FrozenSessionAccessError && err.detail === 'qpcc_legacy_profile') {
-                        toast.error(t('q.QPCC.legacyProfile'));
+                    } else if (err instanceof FrozenSessionAccessError && ['qpcs_legacy_profile', 'qpcc_legacy_profile'].includes(err.detail)) {
+                        toast.error(t(err.detail === 'qpcs_legacy_profile' ? 'q.QPCS.legacyProfile' : 'q.QPCC.legacyProfile'));
                         returnToStudentArea();
                     } else if (err instanceof FrozenSessionAccessError && err.detail === 'tool_unavailable') {
                         toast.error(t('session.toolUnavailable'));

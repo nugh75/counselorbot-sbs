@@ -68,19 +68,15 @@ TOOL_BRIEFS: dict[str, str] = {
         "with time that the student can recognise and work on."
     ),
     "QPCS": (
-        "WHAT IT LOOKS AT — Five strategic competences as the student perceives them: managing "
-        "one's own emotions, communicative competence, will and perseverance, strategies and "
-        "collaboration, and confidence together with a sense of a life project.\n"
-        "WHAT YOU GET — A profile on the five areas, and a guided conversation that works on the "
-        "gap between what the student believes they can do and what they find themselves doing. "
-        "It is a reflective interview more than a measurement.\n"
-        "WHEN IT IS THE RIGHT MOMENT — When the obstacle is not method but the picture the student "
-        "has of themselves: feeling unable to speak up, to keep going, to organise with others. It "
-        "pairs well with QSA, which says how they study, while this says what they believe they are "
-        "capable of.\n"
-        "WHAT IT DOES NOT DO — It does not certify a competence and does not compare the student "
-        "with anyone else. Perceived competence and demonstrated competence come apart, often in "
-        "both directions, and this instrument only sees the first."
+        "WHAT IT LOOKS AT — Six self-perceived strategic competences in learning and work: "
+        "collaboration, anxiety management, self-regulation and volition, metacognition, "
+        "meaning and perspective in life and work, and perceived competence.\n"
+        "WHAT YOU GET — A guided reading of all six stanines F1–F6 imported from "
+        "Competenze Strategiche, using concrete examples from learning and work.\n"
+        "WHEN IT IS THE RIGHT MOMENT — At the end of secondary or vocational education, "
+        "when entering higher education, or for young people and adults reflecting on "
+        "their resources in learning and work. Reflect on what the person perceives and "
+        "which practical examples help them put that perception in context."
     ),
     "QPCC": (
         "WHAT IT LOOKS AT — Ten scales of perceived competence and of beliefs about oneself, in four "

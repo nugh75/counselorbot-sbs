@@ -513,16 +513,17 @@ def test_ztpi_score_profile_resolves_zone():
 def test_competence_score_profile_resolves_labels_in_the_answer_language():
     # QPCS/QPCC/QAP non ricevevano nessun blocco punteggi: le etichette le
     # dettava il prompt, in inglese, e uscivano cosi' dentro risposte italiane.
-    from backend.chat_logic import _COMPETENCE_IT_FACTOR_NAMES, _apply_competence_step_profile_directive
+    from backend.chat_logic import _apply_competence_step_profile_directive
+    from backend.qpcs import names
 
-    scores = "PROFILO QPCS DELLO STUDENTE:\n- S1: 2/9\n- S2: 5/9\n- S5: 8/9"
+    scores = "PROFILO QPCS DELLO STUDENTE:\n- F2: 2/9\n- F1: 5/9\n- F6: 8/9"
     out = _apply_competence_step_profile_directive(
-        "BASE", "QPCS", "it", scores, set(), _COMPETENCE_IT_FACTOR_NAMES["QPCS"])
-    assert "- S1 (Gestione delle emozioni): 2/9 = Un fattore su cui lavorare" in out
+        "BASE", "QPCS", "it", scores, set(), names())
+    assert "- F2 (Gestione dell’ansia): 2/9 = Un fattore su cui lavorare" in out
     # I nomi sono testo che lo studente legge: accenti veri, non apostrofi.
-    assert _COMPETENCE_IT_FACTOR_NAMES["QPCS"]["S3"] == "Volontà e perseveranza"
-    assert "- S2 (Competenza comunicativa): 5/9 = Buono" in out
-    assert "- S5 (Fiducia e progetto di vita): 8/9 = Un tuo punto di forza" in out
+    assert names()["F3"] == "Autoregolazione e volizione"
+    assert "- F1 (Collaborazione nel lavoro e nell’apprendimento): 5/9 = Buono" in out
+    assert "- F6 (Percezione di competenza): 8/9 = Un tuo punto di forza" in out
     # Le etichette QSA restano fuori: questi strumenti le vietano da sempre.
     assert "Adeguato" not in out and "Forza:" not in out
 
@@ -555,10 +556,10 @@ def test_competence_factor_names_fall_back_to_the_catalog_for_other_languages():
         def query(self, *a, **k): return _Query(self.rows)
 
     db = _Db([_Factor("S1", {"en": "Managing emotions", "fr": "Gestion des émotions"})])
-    assert competence_factor_names(db, "QPCS", "it")["S1"] == "Gestione delle emozioni"
-    assert competence_factor_names(db, "QPCS", "fr")["S1"] == "Gestion des émotions"
-    # Lingua senza etichetta: resta il codice, mai un misto di lingue.
-    assert competence_factor_names(db, "QPCS", "sv")["S1"] == "S1"
+    assert competence_factor_names(db, "QPCS", "it")["F2"] == "Gestione dell’ansia"
+    assert competence_factor_names(db, "QPCS", "fr")["F2"] == "Gestion de l’anxiété"
+    # Le etichette ufficiali sono disponibili in tutte le lingue.
+    assert competence_factor_names(db, "QPCS", "sv")["F2"] == "Hantering av oro"
     assert competence_factor_names(db, "QSA", "it") == {}
 
 

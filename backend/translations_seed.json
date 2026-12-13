@@ -1062,139 +1062,106 @@
           "Kan du föreslå en praktisk övning baserad på mina kompetenser?"
         ]
       },
-      "qpcs-emozioni": {
-        "en": [
-          "How do I manage my emotions and anxiety in difficult situations?",
-          "What concrete example can I observe to better understand this area?",
-          "What strategy can I try when I feel tension or a fear of making mistakes?"
-        ],
-        "es": [
-          "¿Cómo gestiono las emociones y la ansiedad en situaciones difíciles?",
-          "¿Qué ejemplo concreto puedo observar para entender mejor esta área?",
-          "¿Qué estrategia puedo probar cuando siento tensión o miedo a equivocarme?"
-        ],
-        "fr": [
-          "Comment est-ce que je gère mes émotions et mon anxiété dans les situations difficiles ?",
-          "Quel exemple concret puis-je observer pour mieux comprendre ce domaine ?",
-          "Quelle stratégie puis-je essayer lorsque je ressens de la tension ou la peur de me tromper ?"
-        ],
-        "de": [
-          "Wie gehe ich in schwierigen Situationen mit Emotionen und Angst um?",
-          "Welches konkrete Beispiel kann ich beobachten, um diesen Bereich besser zu verstehen?",
-          "Welche Strategie kann ich ausprobieren, wenn ich Anspannung oder Angst vor Fehlern verspüre?"
-        ],
-        "sv": [
-          "Hur hanterar jag känslor och ångest i svåra situationer?",
-          "Vilket konkret exempel kan jag observera för att bättre förstå detta område?",
-          "Vilken strategi kan jag prova när jag känner spänning eller rädsla för att göra fel?"
-        ]
-      },
       "qpcs-comunicazione": {
         "en": [
-          "How can I improve my communication with others?",
-          "In which relational situations do I need this skill the most?",
-          "Can you help me understand how I prepare and monitor what I communicate?"
+          "What did I do to help the group work together?"
         ],
         "es": [
-          "¿Cómo puedo mejorar mi comunicación con los demás?",
-          "¿En qué situaciones relacionales me resulta más útil esta competencia?",
-          "¿Puedes ayudarme a entender cómo preparo y controlo lo que comunico?"
+          "¿Qué hice para ayudar al grupo a trabajar en equipo?"
         ],
         "fr": [
-          "Comment puis-je améliorer ma communication avec les autres ?",
-          "Dans quelles situations relationnelles cette compétence m'est-elle le plus utile ?",
-          "Peux-tu m'aider à comprendre comment je prépare et contrôle ce que je communique ?"
+          "Qu’ai-je fait pour aider le groupe à travailler ensemble ?"
         ],
         "de": [
-          "Wie kann ich meine Kommunikation mit anderen verbessern?",
-          "In welchen zwischenmenschlichen Situationen benötige ich diese Kompetenz am meisten?",
-          "Kannst du mir helfen zu verstehen, wie ich das, was ich kommuniziere, vorbereite und kontrolliere?"
+          "Was habe ich getan, damit die Gruppe zusammenarbeiten konnte?"
         ],
         "sv": [
-          "Hur kan jag förbättra min kommunikation med andra?",
-          "I vilka relationella situationer behöver jag denna kompetens mest?",
-          "Kan du hjälpa mig att förstå hur jag förbereder och kontrollerar det jag kommunicerar?"
+          "Vad gjorde jag för att hjälpa gruppen att samarbeta?"
+        ]
+      },
+      "qpcs-emozioni": {
+        "en": [
+          "What do I do when anxiety rises during a difficult task?"
+        ],
+        "es": [
+          "¿Qué hago cuando siento más ansiedad ante una tarea difícil?"
+        ],
+        "fr": [
+          "Que fais-je lorsque l’anxiété augmente face à une tâche difficile ?"
+        ],
+        "de": [
+          "Was tue ich, wenn mich eine schwierige Aufgabe zunehmend beunruhigt?"
+        ],
+        "sv": [
+          "Vad gör jag när oron ökar under en svår uppgift?"
         ]
       },
       "qpcs-volizione": {
         "en": [
-          "How can I sustain my willpower and perseverance?",
-          "What can I do when a task becomes boring or tiring?",
-          "Which habit would help me follow through with what I start?"
+          "How do I get started again when my plan is not working?"
         ],
         "es": [
-          "¿Cómo puedo fortalecer mi voluntad y perseverancia?",
-          "¿Qué puedo hacer cuando una tarea se vuelve aburrida o agotadora?",
-          "¿Qué hábito me ayudaría a terminar lo que empiezo?"
+          "¿Cómo retomo la tarea cuando mi plan no funciona?"
         ],
         "fr": [
-          "Comment puis-je soutenir ma volonté et ma persévérance ?",
-          "Que puis-je faire lorsqu'une tâche devient ennuyeuse ou fatigante ?",
-          "Quelle habitude m'aiderait à mener à bien ce que je commence ?"
+          "Comment est-ce que je reprends quand mon plan ne fonctionne pas ?"
         ],
         "de": [
-          "Wie kann ich Willenskraft und Ausdauer stärken?",
-          "Was kann ich tun, wenn eine Aufgabe langweilig oder anstrengend wird?",
-          "Welche Gewohnheit würde mir helfen, das, was ich beginne, auch zu Ende zu führen?"
+          "Wie mache ich weiter, wenn mein Plan nicht funktioniert?"
         ],
         "sv": [
-          "Hur kan jag stärka min viljestyrka och uthållighet?",
-          "Vad kan jag göra när en uppgift blir tråkig eller ansträngande?",
-          "Vilken vana skulle hjälpa mig att slutföra det jag påbörjar?"
+          "Hur börjar jag om när min plan inte fungerar?"
         ]
       },
       "qpcs-apprendimento": {
         "en": [
-          "Which learning strategies emerge from my profile?",
-          "How can I better connect new information to what I already know?",
-          "When can collaboration help me learn better?"
+          "How do I check that I understand, and when do I change strategy?"
         ],
         "es": [
-          "¿Qué estrategias de aprendizaje emergen de mi perfil?",
-          "¿Cómo puedo conectar mejor la información nueva con lo que ya sé?",
-          "¿Cuándo puede la colaboración ayudarme a aprender mejor?"
+          "¿Cómo compruebo que he entendido y cuándo cambio de estrategia?"
         ],
         "fr": [
-          "Quelles stratégies d'apprentissage ressortent de mon profil ?",
-          "Comment puis-je mieux relier les nouvelles informations à ce que je sais déjà ?",
-          "Quand la collaboration peut-elle m'aider à mieux apprendre ?"
+          "Comment vérifier que j’ai compris, et quand changer de stratégie ?"
         ],
         "de": [
-          "Welche Lernstrategien gehen aus meinem Profil hervor?",
-          "Wie kann ich neue Informationen besser mit meinem bereits vorhandenen Wissen verknüpfen?",
-          "Wann kann mir Zusammenarbeit dabei helfen, besser zu lernen?"
+          "Woran erkenne ich, dass ich etwas verstanden habe, und wann ändere ich meine Strategie?"
         ],
         "sv": [
-          "Vilka inlärningsstrategier framträder i min profil?",
-          "Hur kan jag bättre koppla ny information till det jag redan vet?",
-          "När kan samarbete hjälpa mig att lära mig bättre?"
+          "Hur vet jag att jag har förstått, och när byter jag strategi?"
+        ]
+      },
+      "qpcs-prospettiva": {
+        "en": [
+          "Which experience in learning or work felt meaningful to me?"
+        ],
+        "es": [
+          "¿Qué experiencia de estudio o trabajo tuvo sentido para mí?"
+        ],
+        "fr": [
+          "Quelle expérience d’apprentissage ou de travail a eu du sens pour moi ?"
+        ],
+        "de": [
+          "Welche Lern- oder Arbeitserfahrung war für mich besonders sinnvoll?"
+        ],
+        "sv": [
+          "Vilken erfarenhet av lärande eller arbete kändes meningsfull för mig?"
         ]
       },
       "qpcs-fiducia": {
         "en": [
-          "How can I strengthen my confidence in my skills?",
-          "What is the relationship between this area and my life project?",
-          "What concrete sign tells me that I am becoming more confident?"
+          "Which experience shows me that I can handle this task?"
         ],
         "es": [
-          "¿Cómo puedo fortalecer la confianza en mis competencias?",
-          "¿Qué relación existe entre esta área y mi proyecto de vida?",
-          "¿Qué señal concreta me indica que me estoy volviendo más seguro?"
+          "¿Qué experiencia me muestra que puedo afrontar esta tarea?"
         ],
         "fr": [
-          "Comment puis-je renforcer la confiance en mes compétences ?",
-          "Quel est le lien entre ce domaine et mon projet de vie ?",
-          "Quel signe concret m'indique que je deviens plus sûr de moi ?"
+          "Quelle expérience me montre que je peux faire face à cette tâche ?"
         ],
         "de": [
-          "Wie kann ich das Vertrauen in meine Kompetenzen stärken?",
-          "Welche Verbindung besteht zwischen diesem Bereich und meinem Lebensentwurf?",
-          "Welches konkrete Signal zeigt mir, dass ich sicherer werde?"
+          "Welche Erfahrung zeigt mir, dass ich diese Aufgabe bewältigen kann?"
         ],
         "sv": [
-          "Hur kan jag stärka tilliten till min egen kompetens?",
-          "Vilket samband finns det mellan detta område och min livsplan?",
-          "Vilken konkret signal visar mig att jag håller på att bli säkrare?"
+          "Vilken erfarenhet visar mig att jag kan klara den här uppgiften?"
         ]
       },
       "qpcs-sintesi": {

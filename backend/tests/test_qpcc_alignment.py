@@ -242,7 +242,7 @@ def test_telegram_restarts_an_obsolete_state_before_saving_or_calling_a_model(mo
     with artifact_session() as db:
         state = models.TelegramConversationState(telegram_user_id=242, telegram_chat_id=242, username='fixture', language='it', state='in_step', questionnaire_type='QPCC', scores={'K1':8})
         db.add(state);db.commit()
-        assert not asyncio.run(telegram_state._require_qpcc_scores(db,state))
+        assert not asyncio.run(telegram_state._require_official_profile(db,state))
         assert state.state == 'enter_scores' and state.scores == {}
         assert len(sent) == 2 and 'dieci stanine' in sent[0]
         assert all(code in sent[1] for code in CODES)

@@ -6,7 +6,7 @@ truth for each ID, its English operational meaning, its Italian preview label,
 and the Lucide component used for new assets.
 
 Open [the searchable catalogue](diagrams/icon-catalog.html) to review all 100,
-or the [41 factor bindings](diagrams/factor-symbols.html).
+or the [53 factor bindings](diagrams/factor-symbols.html).
 The preview is self-contained and works offline; search accepts Italian labels,
 English meanings and IDs. It is a review artifact, not a new application page.
 
@@ -20,7 +20,7 @@ the icon or supplies another. Exact general dictionary terms and curated aliases
 fill missing icons; unmatched concepts may still omit `icon` or return `null`.
 Labels remain authoritative: an unmet goal must not become an achievement.
 
-`diagram_factor_symbols.json` binds all 41 catalogued factors of QSA, QSAr, ZTPI,
+`diagram_factor_symbols.json` binds all 53 catalogued factors of QSA, QSAr, ZTPI,
 QPCS, QPCC and QAP to existing icons. Labels reuse the application's six language
 translations; tests compare every binding with the instrument catalogue and
 `pdf_generator.FACTOR_TRANS`. Node `factor` metadata uses a namespaced ID such as
@@ -93,7 +93,7 @@ legacy IDs, mixed diagrams with explicit `null`, full prompt retention, PDF imag
 embedding, and idempotent migration with custom-text preservation. Live synthetic
 examples cover planning, comparison with an unmet goal, and low self-efficacy.
 Factor regression checks cover a saved QSA diagram whose model omitted every
-icon, all 41 factors in six languages, metadata preservation, conflicting and
+icon, all 53 factors in six languages, metadata preservation, conflicting and
 multi-factor labels, low/high levels, and dictionary retention through fallback
 and repair. Representative light/dark renders and the catalogue at desktop/mobile
 sizes are checked alongside SVG/PNG/PDF exports.

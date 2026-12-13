@@ -71,11 +71,24 @@ Rileva l'orientamento temporale del soggetto (passato, presente e futuro), che i
 
 ## 4. QPCS (Questionario di Percezione delle Competenze Strategiche)
 
-Valuta le macro-competenze percepite per lo studio universitario e l'apprendimento permanente.
+Autovalutazione di 55 item di Michele Pellerey per riflettere sulle competenze
+strategiche nell’apprendimento e nel lavoro, anche nelle transizioni formative
+e professionali. Le sei scale dirette riportano stanine intere da 1 a 9.
 
-*   **Autori**: Michele Pellerey et al.
-*   **Struttura**: Focalizzato sulla percezione dell'efficacia nello studio autoregolato.
-*   **Fattori chiave**: Autoefficacia percepita, capacità di pianificazione, gestione del tempo e problem solving.
+1. F1 Collaborazione nel lavoro e nell’apprendimento.
+2. F2 Gestione dell’ansia.
+3. F3 Autoregolazione e volizione.
+4. F4 Metacognizione e processi riflessivi.
+5. F5 Senso e prospettiva di vita e lavoro.
+6. F6 Percezione di competenza.
+
+CounselorBot legge i risultati ufficiali tramite inserimento manuale o
+estrazione da un documento. La somministrazione interna richiederebbe la
+chiave e le norme validate. I profili S1–S5 precedenti restano consultabili
+come storico e richiedono un nuovo profilo per aprire un’analisi.
+
+[Presentazione](https://www.competenzestrategiche.it/mod/page/view.php?id=96) e
+[interpretazione del profilo](https://www.competenzestrategiche.it/mod/page/view.php?id=114).
 
 ---
 

@@ -39,7 +39,7 @@ SCORES = {
     'QSA': 'C1: 7/9\nC3: 8/9\nA1: 2/9',
     'QSAr': 'C1r: 7/9\nC2r: 8/9\nA1r: 2/9',
     'ZTPI': 'T1: 2.5\nT2: 3.5\nT3: 3.0\nT4: 2.0\nT5: 4.0',
-    'QPCS': 'S1: 3/9\nS2: 7/9\nS3: 5/9\nS4: 6/9\nS5: 4/9',
+    'QPCS': 'F1: 3/9\nF2: 7/9\nF3: 5/9\nF4: 6/9\nF5: 4/9\nF6: 5/9',
     'QPCC': '\n'.join(f'{code}: {index % 9 + 1}/9' for index, code in enumerate(
         ['A1', 'A2', 'A3', 'V1', 'V2', 'C1', 'C2', 'M1', 'M2', 'M3'])),
     'QAP': 'AD1: 7/9\nAD2: 3/9\nAD3: 5/9\nAD4: 6/9',

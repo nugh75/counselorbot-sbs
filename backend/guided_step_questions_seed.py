@@ -224,31 +224,12 @@ DEFAULT_GUIDED_STEP_QUESTIONS: dict[str, dict[str, list[str]]] = {
             "Quale area dovrei rafforzare per prima?",
             "Puoi propormi un esercizio pratico sulle mie competenze?",
         ],
-        "qpcs-emozioni": [
-            "Come gestisco emozioni e ansia nelle situazioni difficili?",
-            "Quale esempio concreto posso osservare per capire meglio quest'area?",
-            "Che strategia posso provare quando sento tensione o paura di sbagliare?",
-        ],
-        "qpcs-comunicazione": [
-            "Come posso migliorare la mia comunicazione con gli altri?",
-            "In quali situazioni relazionali questa competenza mi serve di più?",
-            "Puoi aiutarmi a capire come preparo e controllo quello che comunico?",
-        ],
-        "qpcs-volizione": [
-            "Come posso sostenere volontà e perseveranza?",
-            "Cosa posso fare quando un compito diventa noioso o faticoso?",
-            "Quale abitudine mi aiuterebbe a portare a termine ciò che inizio?",
-        ],
-        "qpcs-apprendimento": [
-            "Quali strategie di apprendimento emergono dal mio profilo?",
-            "Come posso collegare meglio le nuove informazioni a quello che so già?",
-            "Quando la collaborazione può aiutarmi a imparare meglio?",
-        ],
-        "qpcs-fiducia": [
-            "Come posso rafforzare la fiducia nelle mie competenze?",
-            "Che rapporto c'è tra questa area e il mio progetto di vita?",
-            "Quale segnale concreto mi dice che sto diventando più sicuro?",
-        ],
+        "qpcs-comunicazione": ["Che cosa ho fatto di concreto per aiutare il gruppo a lavorare insieme?"],
+        "qpcs-emozioni": ["Che cosa faccio quando sale l’ansia in un compito difficile?"],
+        "qpcs-volizione": ["Come riparto quando mi accorgo che il mio piano non funziona?"],
+        "qpcs-apprendimento": ["Come mi accorgo di aver capito e quando cambio strategia?"],
+        "qpcs-prospettiva": ["Quale esperienza di studio o di lavoro mi ha dato più senso?"],
+        "qpcs-fiducia": ["Quale esperienza mi fa capire di essere capace di affrontare questo compito?"],
         "qpcs-sintesi": [
             "Quali risorse ricorrenti emergono dal percorso QPCS?",
             "Quali aree di crescita dovrei affrontare con priorità?",

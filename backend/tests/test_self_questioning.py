@@ -30,7 +30,7 @@ ALL_STEPS = [step for path in (
     DEFAULT_QPCS_GUIDED_STEPS, DEFAULT_QPCC_GUIDED_STEPS, DEFAULT_QAP_GUIDED_STEPS,
     DEFAULT_SAVICKAS_GUIDED_STEPS,
 ) for step in path]
-AREAS = [step for step in DEFAULT_QPCS_GUIDED_STEPS if step["sort_order"] in range(2, 7)]
+AREAS = [step for step in DEFAULT_QPCS_GUIDED_STEPS if step["sort_order"] in range(2, 8)]
 AREA_STEPS = [step for step in ALL_STEPS
               if step["id"] not in WELCOME_PHASE_IDS | SYNTHESIS_STEPS | {"savickas-patto"}
               and step["system_prompt_mode"] in {
@@ -43,7 +43,7 @@ SESSION = "synthetic-self-questioning"
 SCORES_BY_TYPE = {
     "QSA": " ".join([*(f"C{i}" for i in range(1, 8)), *(f"A{i}" for i in range(1, 8))]),
     "QSAr": "C1r C2r C3r C4r A1r A2r A3r A4r", "ZTPI": "T1 T2 T3 T4 T5",
-    "QPCS": "S1 S2 S3 S4 S5", "QPCC": "A1 A2 A3 V1 V2 C1 C2 M1 M2 M3",
+    "QPCS": "F1 F2 F3 F4 F5 F6", "QPCC": "A1 A2 A3 V1 V2 C1 C2 M1 M2 M3",
     "QAP": "AD1 AD2 AD3 AD4", "SAVICKAS": "",
 }
 SCORES_BY_TYPE = {key: "\n".join(f"{code}: 5/9" for code in value.split())
@@ -153,7 +153,7 @@ def test_profile_allows_optional_understanding_without_changing_the_agreement(ru
     assert "[SELF-QUESTIONING]" not in agreement.system_prompt_final
 
 
-def test_synthesis_reads_questions_from_all_five_areas_with_attribution_and_corrections(runtime):
+def test_synthesis_reads_questions_from_all_six_areas_with_attribution_and_corrections(runtime):
     db, _ = runtime
     own_question = "Cosa mi aiuta a riprendere il filo?"
     corrected = "Come scelgo cosa approfondire?"
@@ -163,8 +163,9 @@ def test_synthesis_reads_questions_from_all_five_areas_with_attribution_and_corr
         ("Non so che domanda farmi.", "Quale aspetto vorresti capire meglio?"),
         ("Non voglio una domanda qui. Ho collegato due idee nel progetto.", "Va bene."),
         ("Ritiro la domanda sul filo. La mia domanda è: " + corrected, "La teniamo aperta."),
+        ("Mi chiedo come capire quando sono pronto.", "Possiamo tornarci."),
     ]
-    for step, (user, bot) in zip(AREAS, turns):
+    for step, (user, bot) in zip(AREAS, turns, strict=True):
         db.add(models.Log(session_id=SESSION, conversation_id="synthetic-conversation",
                           username=IDENTITY["username"], questionnaire_type="QPCS",
                           action="chat_message", details={"user_input": user, "bot_response": bot, "phase": step["id"]}))
@@ -175,7 +176,7 @@ def test_synthesis_reads_questions_from_all_five_areas_with_attribution_and_corr
                       details={"user_input": "FOREIGN_SESSION"}))
     db.flush()
     evidence = session_evidence(db, SESSION, IDENTITY["username"], None)
-    assert len(evidence) == 10
+    assert len(evidence) == 12
     prepared = prepare(runtime, "qpcs-sintesi")
     journey = prepared.components["journey_evidence"]
     for user, bot in turns:
@@ -244,7 +245,7 @@ def test_shared_wording_preserves_instrument_specific_tasks(runtime, step):
     else:
         assert "preserve the current step's core questions, order, consent" in contract
         assert "step's question budget" in contract
-    # These tools have factor readings or narrative topics, not QPCS's five areas.
+    # These tools have factor readings or narrative topics, not QPCS's six areas.
     assert "five areas" not in contract and "current profile reading" not in contract
 
 

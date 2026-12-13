@@ -22,7 +22,7 @@ interface ProfileVisualizationProps {
 }
 
 // Sezioni del profilo (label tradotta via i18n: profile.section.<X>)
-const SECTION_PREFIXES = new Set(['C', 'A', 'T', 'S', 'K', 'AD']);
+const SECTION_PREFIXES = new Set(['C', 'A', 'T', 'S', 'K', 'AD', 'F']);
 
 type Translator = (key: string, vars?: Record<string, string | number>) => string;
 

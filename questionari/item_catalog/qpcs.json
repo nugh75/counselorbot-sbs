@@ -28,11 +28,90 @@
     }
   },
   "report_scale": {
-    "type": "to_define",
-    "min": null,
-    "max": null
+    "type": "stanine",
+    "min": 1,
+    "max": 9
   },
-  "factors": [],
+  "factors": [
+    {
+      "code": "F1",
+      "dimension": "collaboration",
+      "orientation": "resource",
+      "labels": {
+        "it": "Collaborazione nel lavoro e nell’apprendimento",
+        "en": "Collaboration at work and in learning",
+        "es": "Colaboración en el trabajo y el aprendizaje",
+        "fr": "Collaboration au travail et dans les apprentissages",
+        "de": "Zusammenarbeit beim Lernen und Arbeiten",
+        "sv": "Samarbete i arbete och lärande"
+      }
+    },
+    {
+      "code": "F2",
+      "dimension": "anxiety_management",
+      "orientation": "resource",
+      "labels": {
+        "it": "Gestione dell’ansia",
+        "en": "Managing anxiety",
+        "es": "Gestión de la ansiedad",
+        "fr": "Gestion de l’anxiété",
+        "de": "Umgang mit Angst",
+        "sv": "Hantering av oro"
+      }
+    },
+    {
+      "code": "F3",
+      "dimension": "self_regulation",
+      "orientation": "resource",
+      "labels": {
+        "it": "Autoregolazione e volizione",
+        "en": "Self-regulation and volition",
+        "es": "Autorregulación y volición",
+        "fr": "Autorégulation et volition",
+        "de": "Selbstregulation und Volition",
+        "sv": "Självreglering och viljestyrning"
+      }
+    },
+    {
+      "code": "F4",
+      "dimension": "metacognition",
+      "orientation": "resource",
+      "labels": {
+        "it": "Metacognizione e processi riflessivi",
+        "en": "Metacognition and reflective processes",
+        "es": "Metacognición y procesos reflexivos",
+        "fr": "Métacognition et processus réflexifs",
+        "de": "Metakognition und Reflexionsprozesse",
+        "sv": "Metakognition och reflektion"
+      }
+    },
+    {
+      "code": "F5",
+      "dimension": "life_perspective",
+      "orientation": "resource",
+      "labels": {
+        "it": "Senso e prospettiva di vita e lavoro",
+        "en": "Meaning and perspective in life and work",
+        "es": "Sentido y perspectiva de vida y trabajo",
+        "fr": "Sens et perspective de vie et de travail",
+        "de": "Sinn und Perspektive in Leben und Beruf",
+        "sv": "Mening och perspektiv i liv och arbete"
+      }
+    },
+    {
+      "code": "F6",
+      "dimension": "perceived_competence",
+      "orientation": "resource",
+      "labels": {
+        "it": "Percezione di competenza",
+        "en": "Perceived competence",
+        "es": "Percepción de competencia",
+        "fr": "Sentiment de compétence",
+        "de": "Wahrgenommene Kompetenz",
+        "sv": "Upplevd kompetens"
+      }
+    }
+  ],
   "items": [
     {
       "id": "QPCS-001",

@@ -18,6 +18,7 @@ from .privacy.errors import PrivacyError
 from .privacy.gateway import AIGateway, context_for
 from .privacy.policy import is_trusted_local
 from .privacy.types import AIRequest, Target
+from .qpcs import CODES as QPCS_FACTORS
 from .vision_service import VisionError
 
 logger = logging.getLogger(__name__)
@@ -48,7 +49,7 @@ QSA_FACTORS = tuple(f"C{index}" for index in range(1, 8)) + tuple(
 QUESTIONNAIRE_FACTORS = {
     "QSA": QSA_FACTORS,
     "QSAr": ("C1r", "C2r", "C3r", "C4r", "A1r", "A2r", "A3r", "A4r"),
-    "QPCS": ("S1", "S2", "S3", "S4", "S5"),
+    "QPCS": QPCS_FACTORS,
     "QPCC": ("A1", "A2", "A3", "V1", "V2", "C1", "C2", "M1", "M2", "M3"),
     "QAP": ("AD1", "AD2", "AD3", "AD4"),
 }

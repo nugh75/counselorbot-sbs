@@ -432,84 +432,82 @@
     ]
   },
   {
-    "id": "QPCS:S1",
-    "icon": "heart",
-    "labels": {
-      "it": "Gestione delle emozioni",
-      "en": "Managing emotions",
-      "es": "Gestión de las emociones",
-      "fr": "Gestion des émotions",
-      "de": "Emotionsmanagement",
-      "sv": "Hantera känslor"
-    },
-    "aliases": [
-      "Managing emotions",
-      "Hantera känslor"
-    ]
-  },
-  {
-    "id": "QPCS:S2",
-    "icon": "dialogue",
-    "labels": {
-      "it": "Competenza comunicativa",
-      "en": "Communicative competence",
-      "es": "Competencia comunicativa",
-      "fr": "Compétence communicationnelle",
-      "de": "Kommunikative Kompetenz",
-      "sv": "Kommunikativ kompetens"
-    },
-    "aliases": [
-      "Communicative competence",
-      "Kommunikativ kompetens"
-    ]
-  },
-  {
-    "id": "QPCS:S3",
-    "icon": "repeat",
-    "labels": {
-      "it": "Volontà e perseveranza",
-      "en": "Will & perseverance",
-      "es": "Voluntad y perseverancia",
-      "fr": "Volonté et persévérance",
-      "de": "Wille und Ausdauer",
-      "sv": "Vilja & uthållighet"
-    },
-    "aliases": [
-      "Will & perseverance",
-      "Vilja & uthållighet"
-    ]
-  },
-  {
-    "id": "QPCS:S4",
+    "id": "QPCS:F1",
     "icon": "cooperation",
     "labels": {
-      "it": "Strategie e collaborazione",
-      "en": "Strategies & collaboration",
-      "es": "Estrategias y colaboración",
-      "fr": "Stratégies et collaboration",
-      "de": "Strategien und Zusammenarbeit",
-      "sv": "Strategier & samarbete"
+      "it": "Collaborazione nel lavoro e nell’apprendimento",
+      "en": "Collaboration at work and in learning",
+      "es": "Colaboración en el trabajo y el aprendizaje",
+      "fr": "Collaboration au travail et dans les apprentissages",
+      "de": "Zusammenarbeit beim Lernen und Arbeiten",
+      "sv": "Samarbete i arbete och lärande"
     },
-    "aliases": [
-      "Strategies & collaboration",
-      "Strategier & samarbete"
-    ]
+    "aliases": []
   },
   {
-    "id": "QPCS:S5",
+    "id": "QPCS:F2",
+    "icon": "heart",
+    "labels": {
+      "it": "Gestione dell’ansia",
+      "en": "Managing anxiety",
+      "es": "Gestión de la ansiedad",
+      "fr": "Gestion de l’anxiété",
+      "de": "Umgang mit Angst",
+      "sv": "Hantering av oro"
+    },
+    "aliases": []
+  },
+  {
+    "id": "QPCS:F3",
+    "icon": "repeat",
+    "labels": {
+      "it": "Autoregolazione e volizione",
+      "en": "Self-regulation and volition",
+      "es": "Autorregulación y volición",
+      "fr": "Autorégulation et volition",
+      "de": "Selbstregulation und Volition",
+      "sv": "Självreglering och viljestyrning"
+    },
+    "aliases": []
+  },
+  {
+    "id": "QPCS:F4",
+    "icon": "cooperation",
+    "labels": {
+      "it": "Metacognizione e processi riflessivi",
+      "en": "Metacognition and reflective processes",
+      "es": "Metacognición y procesos reflexivos",
+      "fr": "Métacognition et processus réflexifs",
+      "de": "Metakognition und Reflexionsprozesse",
+      "sv": "Metakognition och reflektion"
+    },
+    "aliases": []
+  },
+  {
+    "id": "QPCS:F5",
     "icon": "route",
     "labels": {
-      "it": "Fiducia e progetto di vita",
-      "en": "Confidence & life project",
-      "es": "Confianza y proyecto de vida",
-      "fr": "Confiance et projet de vie",
-      "de": "Vertrauen und Lebensentwurf",
-      "sv": "Tilltro & livsprojekt"
+      "it": "Senso e prospettiva di vita e lavoro",
+      "en": "Meaning and perspective in life and work",
+      "es": "Sentido y perspectiva de vida y trabajo",
+      "fr": "Sens et perspective de vie et de travail",
+      "de": "Sinn und Perspektive in Leben und Beruf",
+      "sv": "Mening och perspektiv i liv och arbete"
     },
-    "aliases": [
-      "Confidence & life project",
-      "Tilltro & livsprojekt"
-    ]
+    "aliases": []
+  },
+  {
+    "id": "QPCS:F6",
+    "icon": "route",
+    "labels": {
+      "it": "Percezione di competenza",
+      "en": "Perceived competence",
+      "es": "Percepción de competencia",
+      "fr": "Sentiment de compétence",
+      "de": "Wahrgenommene Kompetenz",
+      "sv": "Upplevd kompetens"
+    },
+    "aliases": []
   },
   {
     "id": "QPCC:A1",

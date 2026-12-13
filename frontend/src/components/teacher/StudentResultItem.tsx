@@ -94,7 +94,7 @@ function StudentResultDetails({ path, username, result, sharePath }: { path: str
     if (resource.failed || !resource.data) return <Callout variant="danger"><p>{l('detailError')}</p><Button variant="secondary" onClick={() => void resource.reload()}>{t('setup.retry')}</Button></Callout>;
     const data = resource.data;
     const questionnaire = QUESTIONNAIRES[data.questionnaire_type as QuestionnaireType];
-    const legacy = data.questionnaire_type === 'QPCC' && !isReusableProfile('QPCC', data.scores);
+    const legacy = !isReusableProfile(data.questionnaire_type, data.scores);
     const reading = data.reading;
     const hasReading = reading && (reading.strengths.length || reading.growth_areas.length || reading.note.trim());
 
@@ -105,7 +105,7 @@ function StudentResultDetails({ path, username, result, sharePath }: { path: str
         {pdfError && <Callout variant="danger">{l('pdfError')}</Callout>}
         <section className="space-y-2" aria-label={t('profile.factorBreakdown')}>
             <h3 className="font-semibold text-ink">{t('profile.factorBreakdown')}</h3>
-            {legacy ? <p>{t('q.QPCC.legacyProfile')}</p> : data.riasec
+            {legacy ? <p>{t(`q.${data.questionnaire_type}.legacyProfile`)}</p> : data.riasec
                 ? <RiasecProfile dimensions={data.riasec.dimensions} showCode code={data.riasec.holland_code} />
                 : data.scores && Object.keys(data.scores).length > 0 && questionnaire
                 ? <ProfileVisualization scores={data.scores} questionnaire={questionnaire} />

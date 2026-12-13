@@ -302,10 +302,12 @@ class QuestionnaireResultCreate(ServerAssignedProvenance):
 
     @model_validator(mode='before')
     @classmethod
-    def canonical_qpcc(cls, data):
-        if isinstance(data, dict) and str(data.get('questionnaire_type', '')).upper() == 'QPCC':
-            from .qpcc import validate_scores
-            validate_scores(data.get('scores'))
+    def canonical_profile(cls, data):
+        if isinstance(data, dict):
+            code = str(data.get('questionnaire_type', '')).upper()
+            if code in ('QPCS', 'QPCC'):
+                from . import qpcs, qpcc
+                (qpcs if code == 'QPCS' else qpcc).validate_scores(data.get('scores'))
         return data
 
 
@@ -976,10 +978,10 @@ class PracticeResultCreate(BaseModel):
 
     @model_validator(mode='before')
     @classmethod
-    def canonical_qpcc(cls, data):
-        if isinstance(data, dict) and data.get('questionnaire_type') == 'QPCC':
-            from .qpcc import validate_scores
-            validate_scores(data.get('scores'))
+    def canonical_profile(cls, data):
+        if isinstance(data, dict) and data.get('questionnaire_type') in ('QPCS', 'QPCC'):
+            from . import qpcs, qpcc
+            (qpcs if data['questionnaire_type'] == 'QPCS' else qpcc).validate_scores(data.get('scores'))
         return data
 
 

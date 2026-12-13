@@ -6,6 +6,19 @@ import type { Lang } from './i18n';
 type Dict = Record<string, string>;
 
 const it: Dict = {
+    'factor.QPCS.F1.name': "Collaborazione nel lavoro e nell’apprendimento",
+    'factor.QPCS.F1.desc': "Collaborazione nel lavoro e nell’apprendimento",
+    'factor.QPCS.F2.name': "Gestione dell’ansia",
+    'factor.QPCS.F2.desc': "Gestione dell’ansia",
+    'factor.QPCS.F3.name': "Autoregolazione e volizione",
+    'factor.QPCS.F3.desc': "Autoregolazione e volizione",
+    'factor.QPCS.F4.name': "Metacognizione e processi riflessivi",
+    'factor.QPCS.F4.desc': "Metacognizione e processi riflessivi",
+    'factor.QPCS.F5.name': "Senso e prospettiva di vita e lavoro",
+    'factor.QPCS.F5.desc': "Senso e prospettiva di vita e lavoro",
+    'factor.QPCS.F6.name': "Percezione di competenza",
+    'factor.QPCS.F6.desc': "Percezione di competenza",
+    'score.prefix.F': 'QPCS', 'profile.section.F': 'QPCS',
     'factor.C1.name': 'Strategie elaborative', 'factor.C1.desc': 'Capacità di elaborare le informazioni',
     'factor.C2.name': 'Autoregolazione', 'factor.C2.desc': 'Capacità di regolare il proprio studio',
     'factor.C3.name': 'Disorientamento', 'factor.C3.desc': 'Senso di confusione nello studio',
@@ -110,6 +123,19 @@ const it: Dict = {
 };
 
 const en: Dict = {
+    'factor.QPCS.F1.name': "Collaboration at work and in learning",
+    'factor.QPCS.F1.desc': "Collaboration at work and in learning",
+    'factor.QPCS.F2.name': "Managing anxiety",
+    'factor.QPCS.F2.desc': "Managing anxiety",
+    'factor.QPCS.F3.name': "Self-regulation and volition",
+    'factor.QPCS.F3.desc': "Self-regulation and volition",
+    'factor.QPCS.F4.name': "Metacognition and reflective processes",
+    'factor.QPCS.F4.desc': "Metacognition and reflective processes",
+    'factor.QPCS.F5.name': "Meaning and perspective in life and work",
+    'factor.QPCS.F5.desc': "Meaning and perspective in life and work",
+    'factor.QPCS.F6.name': "Perceived competence",
+    'factor.QPCS.F6.desc': "Perceived competence",
+    'score.prefix.F': 'QPCS', 'profile.section.F': 'QPCS',
     'factor.C1.name': 'Elaborative strategies', 'factor.C1.desc': 'Ability to process information',
     'factor.C2.name': 'Self-regulation', 'factor.C2.desc': 'Ability to regulate one\'s own study',
     'factor.C3.name': 'Disorientation', 'factor.C3.desc': 'Sense of confusion while studying',
@@ -214,6 +240,19 @@ const en: Dict = {
 };
 
 const es: Dict = {
+    'factor.QPCS.F1.name': "Colaboración en el trabajo y el aprendizaje",
+    'factor.QPCS.F1.desc': "Colaboración en el trabajo y el aprendizaje",
+    'factor.QPCS.F2.name': "Gestión de la ansiedad",
+    'factor.QPCS.F2.desc': "Gestión de la ansiedad",
+    'factor.QPCS.F3.name': "Autorregulación y volición",
+    'factor.QPCS.F3.desc': "Autorregulación y volición",
+    'factor.QPCS.F4.name': "Metacognición y procesos reflexivos",
+    'factor.QPCS.F4.desc': "Metacognición y procesos reflexivos",
+    'factor.QPCS.F5.name': "Sentido y perspectiva de vida y trabajo",
+    'factor.QPCS.F5.desc': "Sentido y perspectiva de vida y trabajo",
+    'factor.QPCS.F6.name': "Percepción de competencia",
+    'factor.QPCS.F6.desc': "Percepción de competencia",
+    'score.prefix.F': 'QPCS', 'profile.section.F': 'QPCS',
     'factor.C1.name': 'Estrategias elaborativas', 'factor.C1.desc': 'Capacidad de procesar la información',
     'factor.C2.name': 'Autorregulación', 'factor.C2.desc': 'Capacidad de regular el propio estudio',
     'factor.C3.name': 'Desorientación', 'factor.C3.desc': 'Sensación de confusión al estudiar',
@@ -318,6 +357,19 @@ const es: Dict = {
 };
 
 const fr: Dict = {
+    'factor.QPCS.F1.name': "Collaboration au travail et dans les apprentissages",
+    'factor.QPCS.F1.desc': "Collaboration au travail et dans les apprentissages",
+    'factor.QPCS.F2.name': "Gestion de l’anxiété",
+    'factor.QPCS.F2.desc': "Gestion de l’anxiété",
+    'factor.QPCS.F3.name': "Autorégulation et volition",
+    'factor.QPCS.F3.desc': "Autorégulation et volition",
+    'factor.QPCS.F4.name': "Métacognition et processus réflexifs",
+    'factor.QPCS.F4.desc': "Métacognition et processus réflexifs",
+    'factor.QPCS.F5.name': "Sens et perspective de vie et de travail",
+    'factor.QPCS.F5.desc': "Sens et perspective de vie et de travail",
+    'factor.QPCS.F6.name': "Sentiment de compétence",
+    'factor.QPCS.F6.desc': "Sentiment de compétence",
+    'score.prefix.F': 'QPCS', 'profile.section.F': 'QPCS',
     'factor.C1.name': "Stratégies d'élaboration", 'factor.C1.desc': "Capacité à traiter l'information",
     'factor.C2.name': 'Autorégulation', 'factor.C2.desc': 'Capacité à réguler son propre travail',
     'factor.C3.name': 'Désorientation', 'factor.C3.desc': 'Sentiment de confusion pendant les études',
@@ -422,6 +474,19 @@ const fr: Dict = {
 };
 
 const de: Dict = {
+    'factor.QPCS.F1.name': "Zusammenarbeit beim Lernen und Arbeiten",
+    'factor.QPCS.F1.desc': "Zusammenarbeit beim Lernen und Arbeiten",
+    'factor.QPCS.F2.name': "Umgang mit Angst",
+    'factor.QPCS.F2.desc': "Umgang mit Angst",
+    'factor.QPCS.F3.name': "Selbstregulation und Volition",
+    'factor.QPCS.F3.desc': "Selbstregulation und Volition",
+    'factor.QPCS.F4.name': "Metakognition und Reflexionsprozesse",
+    'factor.QPCS.F4.desc': "Metakognition und Reflexionsprozesse",
+    'factor.QPCS.F5.name': "Sinn und Perspektive in Leben und Beruf",
+    'factor.QPCS.F5.desc': "Sinn und Perspektive in Leben und Beruf",
+    'factor.QPCS.F6.name': "Wahrgenommene Kompetenz",
+    'factor.QPCS.F6.desc': "Wahrgenommene Kompetenz",
+    'score.prefix.F': 'QPCS', 'profile.section.F': 'QPCS',
     'factor.C1.name': 'Elaborationsstrategien', 'factor.C1.desc': 'Fähigkeit, Informationen zu verarbeiten',
     'factor.C2.name': 'Selbstregulation', 'factor.C2.desc': 'Fähigkeit, das eigene Lernen zu steuern',
     'factor.C3.name': 'Desorientierung', 'factor.C3.desc': 'Gefühl der Verwirrung beim Lernen',
@@ -526,6 +591,19 @@ const de: Dict = {
 };
 
 const sv: Dict = {
+    'factor.QPCS.F1.name': "Samarbete i arbete och lärande",
+    'factor.QPCS.F1.desc': "Samarbete i arbete och lärande",
+    'factor.QPCS.F2.name': "Hantering av oro",
+    'factor.QPCS.F2.desc': "Hantering av oro",
+    'factor.QPCS.F3.name': "Självreglering och viljestyrning",
+    'factor.QPCS.F3.desc': "Självreglering och viljestyrning",
+    'factor.QPCS.F4.name': "Metakognition och reflektion",
+    'factor.QPCS.F4.desc': "Metakognition och reflektion",
+    'factor.QPCS.F5.name': "Mening och perspektiv i liv och arbete",
+    'factor.QPCS.F5.desc': "Mening och perspektiv i liv och arbete",
+    'factor.QPCS.F6.name': "Upplevd kompetens",
+    'factor.QPCS.F6.desc': "Upplevd kompetens",
+    'score.prefix.F': 'QPCS', 'profile.section.F': 'QPCS',
     'factor.C1.name': 'Bearbetningsstrategier', 'factor.C1.desc': 'Förmåga att bearbeta information',
     'factor.C2.name': 'Självreglering', 'factor.C2.desc': 'Förmåga att reglera sina egna studier',
     'factor.C3.name': 'Desorientering', 'factor.C3.desc': 'Känsla av förvirring under studierna',

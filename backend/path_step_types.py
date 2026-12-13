@@ -615,8 +615,9 @@ def personal_result_qualifies(db, step, username, result):
 
 
 def valid_scores(db, instrument_code, scores):
-    if instrument_code == "QPCC":
-        from .qpcc import validate_scores
+    if instrument_code in ("QPCS", "QPCC"):
+        from . import qpcs, qpcc
+        validate_scores = (qpcs if instrument_code == "QPCS" else qpcc).validate_scores
         try:
             validate_scores(scores)
             return True

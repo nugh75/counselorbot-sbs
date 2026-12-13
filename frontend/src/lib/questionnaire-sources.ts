@@ -5,7 +5,7 @@
 //
 // In italiano i sei questionari si compilano su competenzestrategiche.it e qui
 // si lavora sui risultati; nelle altre cinque lingue si compilano dentro
-// CounselorBot. SAVICKAS, IDEA e gli eventi non sono questionari: non hanno
+// CounselorBot dove disponibili. Per il QPCS si importano i risultati ufficiali. SAVICKAS, IDEA e gli eventi non sono questionari: non hanno
 // nulla da compilare prima, e per loro non esiste sorgente.
 //
 // La tabella qui sotto e' anche l'elenco degli strumenti che hanno qualcosa da
@@ -25,7 +25,7 @@ export const STRATEGIC_COMPETENCES_URLS: Record<string, string> = {
     QAP: 'https://www.competenzestrategiche.it/QAP/',
 };
 
-// Credenziali del sito esterno: valgono solo per il ramo italiano.
+// Accesso alla versione italiana sul sito esterno.
 export const STRATEGIC_COMPETENCES_CODE = '1087';
 export const STRATEGIC_COMPETENCES_PASSWORD = 'counselor';
 
@@ -45,7 +45,7 @@ export function questionnaireSource(id: string, lang: string): QuestionnaireSour
     const external = STRATEGIC_COMPETENCES_URLS[id];
     if (!external) return null;
 
-    if (lang === 'it') {
+    if (lang === 'it' || id === 'QPCS') {
         return {
             kind: 'external',
             href: external,
