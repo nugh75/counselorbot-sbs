@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import random
 import re
 from datetime import UTC, datetime
 from functools import partial
@@ -209,6 +210,32 @@ def configured_fallback_targets(config: dict) -> list:
         if provider and model:
             targets.append((provider, model))
     return targets
+
+
+def configured_weighted_random_targets(config: dict) -> list:
+    """Lista [(provider, model, weight)] per la selezione casuale pesata.
+
+    Configurata via chiave `ai_weighted_random_models` (JSON array di oggetti
+    {provider, model, weight}). Ignora voci incomplete o con peso <= 0.
+    """
+    raw = config.get("ai_weighted_random_models", "[]")
+    try:
+        parsed = json.loads(raw) if isinstance(raw, str) else raw
+    except (TypeError, ValueError):
+        return []
+    pool = []
+    for item in parsed or []:
+        if not isinstance(item, dict):
+            continue
+        provider = str(item.get("provider") or "").strip()
+        model = str(item.get("model") or "").strip()
+        try:
+            weight = float(item.get("weight", 0))
+        except (TypeError, ValueError):
+            continue
+        if provider and model and weight > 0:
+            pool.append((provider, model, weight))
+    return pool
 
 
 def budget_fallback_targets(config: dict) -> list:
@@ -935,6 +962,13 @@ class AIService:
             if not selected:
                 raise AIError(f"Seleziona un modello per {chosen}")
             return chosen, selected
+        weighted = configured_weighted_random_targets(self.config)
+        if weighted:
+            candidates = [(p, m) for p, m, _ in weighted]
+            weights = [w for _, _, w in weighted]
+            picked_provider, picked_model = random.choices(candidates, weights=weights, k=1)[0]
+            logger.info("Weighted random model selected: %s/%s", picked_provider, picked_model)
+            return picked_provider, picked_model
         return chosen, self.config.get("model_name", "gpt-4o")
 
     @staticmethod

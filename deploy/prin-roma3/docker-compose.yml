@@ -1,0 +1,126 @@
+# Dedicated Docker Compose for the PRIN 2022 VM (prin-orientamento.uniroma3.it)
+# Runs on the shared `main` codebase using standalone school-server + institute auth.
+# Usage from repository root:
+#   docker compose -f deploy/prin-roma3/docker-compose.yml --env-file .env up -d --build
+name: counselorbot-10-step
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: counselorbot_postgres
+    restart: always
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - default
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+      args:
+        PYTHON_BASE_IMAGE: ${COUNSELORBOT_PYTHON_BASE_IMAGE:-python:3.12-slim}
+    command: ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+    container_name: counselorbot_backend
+    expose:
+      - "8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - ../../.env
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      - COUNSELORBOT_PROFILE=school-server
+      - AUTH_PROVIDER=institute
+      - AI4AUTH_VERIFY_URL=
+      - AI4AUTH_PUBLIC_HOST=${COUNSELORBOT_HOSTNAME:-prin-orientamento.uniroma3.it}
+      - COUNSELORBOT_INSTANCE_NAME=${COUNSELORBOT_INSTANCE_NAME:-prin-orientamento}
+      - COUNSELORBOT_HOSTNAME=${COUNSELORBOT_HOSTNAME:-prin-orientamento.uniroma3.it}
+      - COUNSELORBOT_PUBLIC_ORIGIN=${COUNSELORBOT_PUBLIC_ORIGIN:-https://prin-orientamento.uniroma3.it}
+      - ADMIN_GROUPS=admins
+      - ADMIN_SYNC_DISABLED=1
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://192.168.129.14:11434}
+      - OLLAMA_PRELOAD=false
+      - COUNSELOR_TRANSLATE_DISABLED=1
+      - PRIVACY_GATEWAY_MODE=transitional
+      - PRIVACY_LOCAL_HOSTS=${PRIVACY_LOCAL_HOSTS:-192.168.129.14,host.docker.internal}
+      - SESSION_MEMORY_DIR=/app/session_memory
+      - RAG_DOCS_DIR=/app/docs
+      - RAG_INDEX_DIR=/app/rag_index
+      - COUNSELORBOT_DOCS_DIR=/app/docs-counselorbot
+      - QSA_PDF_STORAGE_DIR=/app/uploads/qsa
+      - IDEA_SOURCES_STORAGE_DIR=/app/uploads/idea-sources
+      - RAG_DYNAMIC_COLLECTIONS_DIR=/app/rag-collections
+      - CHATGPT_CREDENTIALS_DIR=/app/chatgpt_credentials
+      - PERSONAL_API_CREDENTIALS_DIR=/app/personal_api_credentials
+    volumes:
+      - session_memory:/app/session_memory
+      - ../../knowledge:/app/knowledge:ro
+      - ../../docs:/app/docs
+      - ../../docs-counselorbot:/app/docs-counselorbot
+      - rag_collections:/app/rag-collections
+      - rag_index:/app/rag_index
+      - uploads:/app/uploads
+      - chatgpt_credentials:/app/chatgpt_credentials
+      - personal_api_credentials:/app/personal_api_credentials
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/auth/me', timeout=5)"]
+      interval: 20s
+      timeout: 10s
+      retries: 6
+      start_period: 90s
+    restart: unless-stopped
+    networks:
+      - default
+      - proxy-network
+
+  frontend:
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile
+      args:
+        NODE_BASE_IMAGE: ${COUNSELORBOT_NODE_BASE_IMAGE:-node:22-alpine}
+        BACKEND_ORIGIN: http://backend:8000
+    container_name: counselorbot_frontend
+    expose:
+      - "3000"
+    environment:
+      - BACKEND_ORIGIN=http://backend:8000
+      - NEXT_TELEMETRY_DISABLED=1
+      - COUNSELORBOT_AUTH_PROVIDER=institute
+      - COUNSELORBOT_APP_URL=${COUNSELORBOT_PUBLIC_ORIGIN:-https://prin-orientamento.uniroma3.it}
+      - COUNSELORBOT_PUBLIC_ORIGIN=${COUNSELORBOT_PUBLIC_ORIGIN:-https://prin-orientamento.uniroma3.it}
+      - COUNSELORBOT_PROJECT_ID=${COUNSELORBOT_INSTANCE_NAME:-prin-orientamento}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - default
+      - proxy-network
+
+volumes:
+  postgres_data:
+  session_memory:
+  rag_collections:
+  rag_index:
+  uploads:
+  chatgpt_credentials:
+  personal_api_credentials:
+
+networks:
+  default:
+  proxy-network:
+    external: true

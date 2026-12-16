@@ -21,13 +21,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/counselorbot",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/counselorbot/:path*",
-        destination: "/:path*",
+        source: "/counselorbot/:path+",
+        destination: "/:path+",
         permanent: true,
       },
       ...legacyRouteRedirects,
