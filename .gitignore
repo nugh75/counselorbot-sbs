@@ -58,3 +58,7 @@ deploy/school-server/backups/
 
 # Copie di ritorno di scripts/prompt-change.sh (#1208)
 prompt-change-backups/
+
+# Istanza PRIN Roma Tre: segreti e backup locali
+deploy/prin-roma3/.env
+backup_pre_*.sql
